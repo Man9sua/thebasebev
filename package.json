@@ -71,6 +71,8 @@
   },
   "overrides": {
     "fast-glob": "$fast-glob",
-    "glob@>=9 <14.0.2": "^14.0.2"
+    "glob@>=9 <14.0.2": "^14.0.2",
+    "@node-minify/terser": { "terser": "^5.51.3" },
+    "miniflare": { "ws": "^8.23.0" }
   }
 }

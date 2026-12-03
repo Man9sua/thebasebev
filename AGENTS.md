@@ -112,4 +112,5 @@ Report each step's real outcome. A failed deploy or a failing check is reported 
 - `develop`: integration branch. Every push to `develop` runs CI and deploys the `the-base-staging` Worker on `workers.dev` only.
 - Work on `feature/*`, `fix/*`, `migration/*` or `content/*`; open a PR toward `develop`, then promote reviewed releases to `main`. Blog content PRs (`content/blog-*`) go straight to `main`, because their merge is what publishes them.
 - Agents never push to `main` or `develop` directly and never merge their own PRs. See `context/AUTO_DEPLOY.md`.
+- For CEO blog publishing, push article sources from the GitHub account `thebasebev-creator` to `content/blog-*` based on current `main`. That push authorizes publication. GitHub prepares the blog indexes, checks the release, merges a content PR into `main` and starts Deploy. The editorial session needs repository push access.
 - Never force-push shared branches. Never commit build output, browser artifacts, credentials, tokens, or Cloudflare secrets.

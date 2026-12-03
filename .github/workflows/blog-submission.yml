@@ -1,0 +1,14 @@
+name: Submit blog articles
+
+on:
+  push:
+    branches: ['content/blog-*']
+
+permissions: {}
+
+jobs:
+  submit:
+    if: github.actor == 'thebasebev-creator' && !github.event.deleted
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Blog push received."
