@@ -33,6 +33,7 @@ export const SITE_NAV = [
 export const SITE_NAV_SECONDARY = [
   { label: "Private label", href: "/private-labeling" },
   { label: "Resources", href: "/resources" },
+  { label: "Showroom", href: "/showroom" },
   { label: "Contacts", href: "/contacts" },
 ] as const;
 
@@ -47,6 +48,7 @@ export const FOOTER_LINKS = {
     { label: "About Us", href: "/about-us" },
     { label: "Distributors", href: "/distributors" },
     { label: "R&D", href: "/rnd" },
+    { label: "Showroom & tasting", href: "/showroom" },
     { label: "Contacts", href: "/contacts" },
   ],
   resources: [

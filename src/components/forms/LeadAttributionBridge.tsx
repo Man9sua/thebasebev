@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
 import { countryCodeFromPath, countryPath } from "@/lib/country-paths";
-import { pageMarket } from "@/lib/market-preference";
 import {
   LEGACY_FORM_NAMES,
   resolveLeadFormType,
@@ -14,6 +13,7 @@ import {
   type FirstTouchAttribution,
   type LeadPayload,
 } from "@/lib/leads";
+import { trackLeadSuccess } from "@/lib/tracking";
 
 const OWNED_TILDA_FORM_IDS = new Set([
   "form861442702",
@@ -43,10 +43,6 @@ const COUNTRY_DIAL_CODES: Record<string, string> = {
   ru: "+7",
   us: "+1",
   sa: "+966",
-};
-
-type DataLayerWindow = Window & {
-  dataLayer?: Array<Record<string, unknown>>;
 };
 
 function getFormValue(formData: FormData, names: string[]): string | undefined {
@@ -234,11 +230,8 @@ function setPending(form: HTMLFormElement, pending: boolean) {
   });
 }
 
-function completeLegacySuccess(form: HTMLFormElement) {
-  const formId = form.id || form.name || "lead-form";
-  const dataLayerWindow = window as DataLayerWindow;
-  dataLayerWindow.dataLayer = dataLayerWindow.dataLayer ?? [];
-  dataLayerWindow.dataLayer.push({ event: `submit_${formId}`, ...pageMarket(window.location.pathname) });
+function completeLegacySuccess(form: HTMLFormElement, lead: LeadPayload) {
+  trackLeadSuccess(form, lead);
 
   const successUrl =
     form.dataset.successUrl ||
@@ -354,7 +347,7 @@ export function LeadAttributionBridge() {
             throw new Error(getApiErrorMessage(body));
           }
 
-          completeLegacySuccess(form);
+          completeLegacySuccess(form, payload);
         })
         .catch((error: unknown) => {
           const message =

@@ -194,6 +194,7 @@ export function ContactPage() {
             <article key={fact.title} className={styles.fact}>
               <h3>{fact.title}</h3>
               <p>{fact.text}</p>
+              {fact.title === "Showroom in Al Quoz" && <SiteLink href="/showroom">Book a tasting →</SiteLink>}
             </article>
           ))}
         </div>

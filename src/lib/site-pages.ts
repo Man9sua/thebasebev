@@ -519,11 +519,61 @@ export function normalizeSitePath(parts?: string[]) {
   return routeParts?.length ? `/${routeParts.map(decodeURIComponent).join("/")}` : "/";
 }
 
+// Owner-approved (Dec 2026) titles and descriptions that replace the Tilda
+// export values: The Base is positioned as a beverage ingredients manufacturer.
+const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: string }>> = {
+  "/": {
+    title: "Beverage Ingredients Manufacturer in UAE | The Base",
+    description: "UAE manufacturer of beverage ingredients for cafés and distributors: 600+ flavours, purées and sauces. HACCP, ISO 22000, Halal. No minimum order, free samples.",
+  },
+  "/catalog": {
+    title: "Beverage Ingredients Catalog: Frappe, Matcha, Purées | The Base",
+    description: "24 lines of beverage ingredients for HoReCa: frappe, matcha, chocolate, chai, milkshake, iced tea, purées and sauces. UAE prices and next-day delivery.",
+  },
+  "/private-labeling": {
+    title: "Private Label Beverage Ingredients, Made in UAE | The Base",
+    description: "Your brand, our UAE factory: private label powders, purées and sauces across 24 product lines. Custom recipes, HACCP, ISO 22000 and Halal certified production.",
+  },
+  "/contacts": {
+    title: "Contact The Base | Beverage Ingredients Supplier, Dubai",
+    description: "Wholesale orders, free samples, private label and distribution. Contact The Base in Dubai or book a tasting at our Al Quoz showroom, Mon to Sat 9:00 to 18:00.",
+  },
+  "/distributors": {
+    title: "Become a Distributor of Beverage Ingredients | The Base",
+    description: "Distribute The Base beverage ingredients in your market. 5,000+ points of sale in 26 countries, factory prices, marketing support and free samples from Dubai.",
+  },
+  "/frappe": {
+    title: "Frappe Powder Wholesale UAE | Frappe Base for Cafés | The Base",
+    description: "Frappe powder base for cafés and chains in the UAE: blend with milk and ice for a stable, creamy frappe. Many flavours, wholesale prices, free samples.",
+  },
+  "/matcha": {
+    title: "Matcha Powder Wholesale Dubai | Matcha Latte Base | The Base",
+    description: "Matcha powder and matcha latte bases for cafés in Dubai and the UAE. Consistent colour and taste, wholesale and retail packs, free samples for HoReCa.",
+  },
+  "/chocolate": {
+    title: "Hot Chocolate Powder Wholesale UAE | Chocolate Base | The Base",
+    description: "Hot chocolate bases for cafés, hotels and vending in the UAE, including No Added Sugar. Rich cup with milk or plant milk. Wholesale prices, free samples.",
+  },
+  "/milkshake": {
+    title: "Milkshake Powder Wholesale UAE | Milkshake Base | The Base",
+    description: "Milkshake powder base for cafés and restaurants in the UAE. Blend with milk and ice, many flavours, wholesale and retail packs, free samples for HoReCa.",
+  },
+  "/iced-tea": {
+    title: "Iced Tea Powder Wholesale UAE | Iced Tea Base | The Base",
+    description: "Iced tea powder for cafés, restaurants and vending in the UAE. Mix with cold water for a consistent drink in seconds. Wholesale prices, free samples.",
+  },
+  "/chai-latte": {
+    title: "Chai Latte & Karak Powder Wholesale UAE | The Base",
+    description: "Chai latte and karak powder bases for cafés in the UAE: warm spices, consistent cup, works hot or iced. Wholesale and retail packs, free samples for HoReCa.",
+  },
+};
+
 type NativeRoute = { route: string; title: string; description: string };
 
 const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/electrolyte", title: "Electrolyte Drink Mix for HoReCa & Retail | The Base", description: "Electrolyte drink mixes for hydration menus, hospitality and retail. Explore the range and request specifications or samples from THE BASE in UAE." },
   { route: "/find-your-distributor", title: "Find Your Distributor | The Base", description: "Find THE BASE beverage supply contacts across 17 markets. Contact our UAE team, request samples or enquire about distribution in your country." },
+  { route: "/showroom", title: "Showroom & Tasting in Al Quoz, Dubai | The Base", description: "Book a free tasting at THE BASE showroom in Al Quoz Industrial Area 2, Dubai. Try our beverage ingredients on a working bar, Monday to Saturday 9:00 to 18:00." },
   { route: "/careers", title: "Careers at THE BASE | UAE Beverage Manufacturing", description: "Join THE BASE in UAE. Tell us about your experience in production, quality, logistics, sales, marketing or beverage development." },
   { route: "/request-samples", title: "Request Beverage Samples | The Base UAE", description: "Request THE BASE beverage samples for your café, bar or hospitality business. Share your menu requirements with our UAE team." },
   { route: "/certificates", title: "Quality & Certificates | The Base", description: "Learn about THE BASE quality standards, HACCP and Halal documentation. Request product-specific certificates and specifications from our team." },
@@ -632,10 +682,11 @@ export function getSitePage(route: string): SitePage | undefined {
     (value) => removeDeadLegacyRuntime(value, bodyHtml),
   ]);
 
+  const seo = SEO_OVERRIDES[route];
   const result: SitePage = {
     ...definition,
-    title: matchFirst(source, /<title[^>]*>([\s\S]*?)<\/title>/i),
-    description: meta(source, "description"),
+    title: seo?.title ?? matchFirst(source, /<title[^>]*>([\s\S]*?)<\/title>/i),
+    description: seo?.description ?? meta(source, "description"),
     canonical: publicUrl(
       matchFirst(source, /<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)/i) ||
         `${SITE_ORIGIN}${definition.route === "/" ? "" : definition.route}`,
@@ -643,8 +694,8 @@ export function getSitePage(route: string): SitePage | undefined {
     robots: meta(source, "robots"),
     openGraph: {
       url: publicUrl(meta(source, "og:url")),
-      title: meta(source, "og:title"),
-      description: meta(source, "og:description"),
+      title: seo?.title ?? meta(source, "og:title"),
+      description: seo?.description ?? meta(source, "og:description"),
       type: meta(source, "og:type") || "website",
       image: toAbsoluteUrl(meta(source, "og:image")),
     },
