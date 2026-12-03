@@ -13,6 +13,7 @@ const IMAGE_DIR =path.join(ROOT, "public", "images", "blog");
 const ORIGIN = "https://thebasebev.com";
 const WORDS_PER_MINUTE = 200;
 const CHECK_ONLY = process.argv.includes("--check");
+const EDITORIAL_PUSH = process.argv.includes("--editorial");
 
 const TOPICS = {
   supply: "Supply & logistics",
@@ -91,6 +92,9 @@ function blockText(block) {
 }
 
 async function storeImage(source, name, file) {
+  if (EDITORIAL_PUSH && !/^(?:\/images\/|images\/)(?:[\w-]+\/)*[\w.-]+\.(?:png|jpe?g|webp|avif)$/i.test(source)) {
+    throw new Error(`${file}: use a picture in /images/ or content/blog/images/`);
+  }
   if (source.startsWith("/images/")) {
     if (!existsSync(path.join(ROOT, "public", source))) throw new Error(`${file}: ${source} not found in public/`);
     return source;
@@ -107,13 +111,19 @@ async function storeImage(source, name, file) {
 }
 
 const data = JSON.parse(await readFile(DATA_PATH, "utf8"));
-const files = (await readdir(SOURCE_DIR).catch(() => [])).filter((name) => name.endsWith(".md")).sort();
+const files = (await readdir(SOURCE_DIR)).filter((name) => name.endsWith(".md")).sort();
 const report = [];
+const sourceUids = new Set();
 
 for (const file of files) {
   const { meta, body } = parseFile(await readFile(path.join(SOURCE_DIR, file), "utf8"), file);
   const uid = meta.uid || uidFor(meta.slug);
   const postPath = `/tpost/${uid}-${meta.slug}`;
+  if (!/^[a-zA-Z0-9-]+$/.test(uid) || sourceUids.has(uid) ||
+      data.posts.some((post) => post.uid === uid && post.path !== postPath)) {
+    throw new Error(`${file}: duplicate or conflicting article identifier`);
+  }
+  sourceUids.add(uid);
   const canonical = `${ORIGIN}${postPath}`;
   const blocks = await blocksFrom(body, meta.slug, file);
   const bodyText = blocks.map(blockText).filter(Boolean).join("\n\n").replace(/[ \t]+/g, " ").trim();

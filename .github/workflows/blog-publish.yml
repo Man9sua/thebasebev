@@ -1,0 +1,108 @@
+name: Publish CEO blog
+
+on:
+  workflow_run:
+    workflows: ['Submit blog articles']
+    types: [completed]
+    branches: ['content/blog-*']
+
+permissions: {}
+
+concurrency:
+  group: publish-ceo-blog
+  queue: max
+
+jobs:
+  prepare:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.actor.login == 'thebasebev-creator' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.push.outputs.sha }}
+      branch: ${{ steps.push.outputs.branch }}
+    env:
+      SOURCE_BRANCH: ${{ github.event.workflow_run.head_branch }}
+      SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - id: prepare
+        run: bash scripts/prepare-blog-push.sh
+      - if: steps.prepare.outputs.ready == 'true'
+        id: push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="automation/blog-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: prepare
+    if: needs.prepare.outputs.sha != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      checkout_ref: ${{ needs.prepare.outputs.sha }}
+
+  merge:
+    needs: [prepare, verify]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BRANCH: ${{ needs.prepare.outputs.branch }}
+      VERIFIED_SHA: ${{ needs.prepare.outputs.sha }}
+      SOURCE_BRANCH: ${{ github.event.workflow_run.head_branch }}
+    steps:
+      - name: Merge the verified commit through a pull request
+        run: |
+          number=$(gh pr list --state all --head "$BRANCH" --base main --json number --jq '.[0].number')
+          if [[ -z "$number" ]]; then
+            url=$(gh pr create --head "$BRANCH" --base main --title "Publish ${SOURCE_BRANCH#content/}" \
+              --body "Editorial push from thebasebev-creator. Verified commit: $VERIFIED_SHA. [Publishing run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID).")
+            number=${url##*/}
+          fi
+          head=$(gh api "repos/$GH_REPO/pulls/$number" --jq '.head.sha')
+          [[ "$head" == "$VERIFIED_SHA" ]]
+          pr="repos/$GH_REPO/pulls/$number"
+          for delay in 1 2 4; do
+            [[ "$(gh api "$pr" --jq '.merged')" == true ]] && break
+            gh api --method PUT "$pr/merge" -f sha="$VERIFIED_SHA" -f merge_method=merge --silent && break
+            sleep "$delay"
+          done
+          [[ "$(gh api "$pr" --jq '.merged')" == true ]]
+          echo "Merged PR #$number" >> "$GITHUB_STEP_SUMMARY"
+          if gh api "repos/$GH_REPO/git/ref/heads/$BRANCH" --silent 2>/dev/null; then
+            gh api --method DELETE "repos/$GH_REPO/git/refs/heads/$BRANCH" --silent || echo "::warning::Temporary branch cleanup failed"
+          fi
+
+  release:
+    needs: merge
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Start the production Deploy workflow on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run deploy.yml --ref main

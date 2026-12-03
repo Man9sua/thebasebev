@@ -2,6 +2,14 @@
 
 ## Как это устроено
 
+### Публикация блога одним push
+
+Редактор `thebasebev-creator` создаёт ветку `content/blog-<тема>` от актуального `main`, добавляет или редактирует Markdown в `content/blog/` и делает `git push -u origin HEAD`. Новые изображения можно положить в `content/blog/images/`. Push в такую ветку означает, что материал готов к публикации. Для черновиков используйте другую ветку.
+
+GitHub собирает обе таблицы данных существующим издателем, запускает CI на точном коммите, создаёт PR, сливает его в `main` и запускает обычный production Deploy. Результат публикации виден в Actions → Publish CEO blog и Deploy. При ошибке проверок её можно исправить следующим push. При сбое запуска Deploy после слияния используйте Re-run failed jobs. Изменения приложения проходят обычный процесс ревью.
+
+У задачи редактора в Claude должен быть подключён `Man9sua/thebasebev` с правом push в рабочую ветку. В Settings → Actions → General включено создание PR для Actions. Значение разрешений токена по умолчанию — read. Правило защиты `main` продолжает действовать.
+
 1. `main` — боевая ветка. Каждый push в `main` запускает CI (`.github/workflows/ci.yml`). Если все проверки зелёные, `.github/workflows/deploy.yml` выполняет `npm run deploy:production` и выкатывает воркер `the-base-production`, который обслуживает https://thebasebev.com.
 2. `develop` — тестовая ветка. Push в `develop` проходит тот же CI и выкатывает только `the-base-staging` (https://the-base-staging.mansua.workers.dev, всегда noindex).
 3. После деплоя workflow прогоняет `smoke:http` и `audit:crawlers` по адресу, на который выкатил.

@@ -4,12 +4,17 @@ on:
   pull_request:
     branches: [main, develop]
   workflow_call:
+    inputs:
+      checkout_ref:
+        description: Exact commit to verify for a prepared blog release
+        type: string
+        required: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ inputs.checkout_ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -19,6 +24,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.checkout_ref || github.sha }}
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
