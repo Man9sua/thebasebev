@@ -1,14 +1,82 @@
-import { publicUrl } from "@/lib/site-paths";
+import { publicPath, publicUrl, SITE_ORIGIN } from "@/lib/site-paths";
 import fs from "node:fs";
 import path from "node:path";
+import { PRODUCTS } from "@/data/products";
+import { ORGANIZATION_ID } from "@/lib/structured-data";
 
 const exportRoot = path.join(process.cwd(), "tilda_export", "project12027355");
 
+// Current company facts. The Tilda export keeps older figures (16 product lines,
+// a mobile number as the main phone), so the published Organization node is
+// corrected here without touching the export itself.
+const ORGANIZATION_PROFILE = {
+  description:
+    "UAE manufacturer of dry beverage bases (premix powders) and drink ingredients for cafes, coffee chains, " +
+    "hotels, restaurants, vending operators, distributors and private label brands. Own factory in the UAE and " +
+    "R&D lab in Dubai, team of beverage technologists with 20 years of experience. Works with large chains in " +
+    "the GCC and worldwide; exclusive UAE distribution partner Bidfood (Bidcorp). 600+ flavours across 24 product lines, 5,000+ points of sale in 26 countries. " +
+    "Halal, HACCP and ISO 22000 certified. No minimum order, lead time from 15 days, free samples.",
+  telephone: "+971-4-280-0375",
+  email: "sales@thebasebev.com",
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: "+971-4-280-0375",
+      email: "sales@thebasebev.com",
+      availableLanguage: ["en", "ar", "ru"],
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: "+971-50-989-0429",
+      email: "info@thebasebev.com",
+      availableLanguage: ["en", "ar", "ru"],
+    },
+  ],
+  sameAs: [
+    "https://www.linkedin.com/company/the-base-beverage-llc/",
+    "https://www.instagram.com/thebasebev/",
+    "https://www.facebook.com/p/The-Base-Beverage-61572299409113/",
+    "https://www.youtube.com/@thebasebev",
+    "https://www.pinterest.com/thebasebev/",
+  ],
+};
+
+function isFaqPage(item: Record<string, unknown>) {
+  return item["@type"] === "FAQPage";
+}
+
+function withoutFaq(block: Record<string, unknown>) {
+  if (isFaqPage(block)) return null;
+  if (Array.isArray(block["@graph"])) {
+    return { ...block, "@graph": block["@graph"].filter((item: Record<string, unknown>) => !isFaqPage(item)) };
+  }
+  return block;
+}
+
 function publicize(value: unknown): unknown {
-  if (typeof value === "string") return publicUrl(value);
+  if (typeof value === "string") {
+    if (/^\/?images\//.test(value)) return `${SITE_ORIGIN}/${value.replace(/^\//, "")}`;
+    if (value.startsWith(`${SITE_ORIGIN}/#`)) return value;
+    return publicUrl(value);
+  }
   if (Array.isArray(value)) return value.map(publicize);
   if (value && typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, publicize(item)]));
+    const node: object = "@id" in value && value["@id"] === ORGANIZATION_ID && "@type" in value
+      ? { ...value, ...ORGANIZATION_PROFILE }
+      : value;
+    if ("@type" in node && node["@type"] === "OfferCatalog") {
+      return {
+        ...value,
+        numberOfItems: PRODUCTS.length,
+        itemListElement: PRODUCTS.map((product, index) => ({
+          "@type": "ListItem", position: index + 1, name: product.name,
+          url: `${SITE_ORIGIN}${publicPath(product.route)}`,
+        })),
+      };
+    }
+    return Object.fromEntries(Object.entries(node).map(([key, item]) => [key, publicize(item)]));
   }
   return value;
 }
@@ -16,7 +84,20 @@ function publicize(value: unknown): unknown {
 const LD_JSON =
   /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
 
-export function getLegacyStructuredData(file: string): string[] {
+export function rewriteLegacyStructuredData(source: string, omitFaq: boolean) {
+  return source.replace(LD_JSON, (tag, raw: string) => {
+    try {
+      const block = omitFaq ? withoutFaq(JSON.parse(raw)) : JSON.parse(raw);
+      if (!block) return "";
+      const normalized = JSON.stringify(publicize(block)).replace(/</g, "\\u003c");
+      return `<script type="application/ld+json">${normalized}</script>`;
+    } catch {
+      return tag;
+    }
+  });
+}
+
+export function getLegacyStructuredData(file: string, { omitFaq = false } = {}): string[] {
   const bodyFile = path.join(
     exportRoot,
     "files",
@@ -32,14 +113,26 @@ export function getLegacyStructuredData(file: string): string[] {
     const raw = match[1].trim();
     if (!raw) continue;
 
-    // Only pass through what actually parses — a malformed block is worse for
-    // crawlers than none, and it would fail silently in production.
     try {
-      blocks.push(JSON.stringify(publicize(JSON.parse(raw))));
+      const block = omitFaq ? withoutFaq(JSON.parse(raw)) : JSON.parse(raw);
+      if (block) blocks.push(JSON.stringify(publicize(block)).replace(/</g, "\\u003c"));
     } catch {
       continue;
     }
   }
 
   return blocks;
+}
+
+let organizationGraph: string | undefined;
+
+export function getOrganizationStructuredData() {
+  if (organizationGraph) return organizationGraph;
+  const blocks = getLegacyStructuredData("page62588185.html").map((block) => JSON.parse(block));
+  const graph = blocks.flatMap((block) => block["@graph"] ?? [block]).filter((item) => {
+    const types = Array.isArray(item["@type"]) ? item["@type"] : [item["@type"]];
+    return types.includes("Organization") || types.includes("WebSite");
+  });
+  organizationGraph = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+  return organizationGraph;
 }

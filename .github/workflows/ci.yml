@@ -3,14 +3,18 @@ name: CI
 on:
   pull_request:
     branches: [main, develop]
-  push:
-    branches: [main, develop]
+  workflow_call:
+    inputs:
+      checkout_ref:
+        description: Exact commit to verify for a prepared blog release
+        type: string
+        required: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ inputs.checkout_ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -20,6 +24,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.checkout_ref || github.sha }}
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -27,10 +34,13 @@ jobs:
           cache: npm
 
       - run: npm ci
+      - run: npm run check:eslint-glob
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run audit:leads
       - run: npm run test:stripe
+      - run: npm run test:shop
+      - run: npm run test:country-routing
       - run: npm run build
       - run: npm run check:assets
       - run: npm audit --audit-level=high
@@ -51,6 +61,3 @@ jobs:
           npm run smoke:http -- http://127.0.0.1:3000
           npm run audit:routes -- http://127.0.0.1:3000 /tmp/route-indexability-audit.md
           npm run audit:analytics -- http://127.0.0.1:3000 /tmp/analytics-audit.md
-
-# Deliberately no deployment job. Staging and production-preview deployment are
-# human-controlled until the migration and custom-domain cutover are approved.
