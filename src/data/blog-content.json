@@ -8,6 +8,1360 @@
   },
   "posts": [
     {
+      "uid": "tb33276f2d",
+      "path": "/tpost/tb33276f2d-drink-premix-rfq-what-to-include",
+      "sourceUrl": "https://thebasebev.com/tpost/tb33276f2d-drink-premix-rfq-what-to-include",
+      "title": "Drink Premix RFQ: What to Include When Suppliers Quote",
+      "excerpt": "What to include in a drink premix RFQ: drink specs, doses, volumes, documents, packaging, lead time and sample terms, so café chains and hotels get quotes they can compare.",
+      "published": "2026-12-03",
+      "topic": {
+        "id": "supply",
+        "label": "Supply & logistics"
+      },
+      "cover": {
+        "src": "/images/hero-chai-latte.webp",
+        "alt": "A chai latte in a glass cup on a café counter, made from a dry beverage base"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A drink premix RFQ (request for quotation) should describe the finished drink, the dose per cup, the monthly volume, the documents you need and the commercial terms you expect. If those five things are in writing, every supplier quotes on the same basis and you can compare offers line by line instead of comparing price per kilogram alone."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why do premix quotes come back impossible to compare?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Most quotes fail because the request only says \"chai powder, 1 kg bags, best price\". One supplier then quotes a base dosed at 25 g per cup, another at 40 g, and the cheaper kilogram turns out to be the more expensive cup."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The fix is to ask for "
+            },
+            {
+              "type": "text",
+              "text": "cost per finished drink",
+              "strong": true
+            },
+            {
+              "type": "text",
+              "text": " at a stated dose, cup size and liquid."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What should the drink specification say?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Write one line per drink, in the same format a barista would use. For example, using THE BASE barista standard:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Chai latte",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": 25 g base, 150 ml milk or water, 8 oz cup, steam or stir"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Hot chocolate",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": 35 g base, 200 ml milk, 8 oz cup, steam"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Frappe",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": 35 g base, 200 ml milk, 150 g ice, 14 oz cup, blend 30 sec"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Iced tea",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": 20 g base, 150 ml water, 150 g ice, 12 oz cup, shake"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cordial",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": 15 g base, 150 ml sparkling water, 150 g ice, 12 oz cup, build in glass"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Then add what matters to your menu:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Sweetness level",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " you expect, or whether the drink is sweetened separately"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Milk type",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ", including plant milk if you offer it"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Hot, iced or both",
+                "strong": true
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Coffee or no coffee",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " in the base (THE BASE raf and cream latte bases contain none, so the barista adds fresh espresso)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "If a supplier recommends a different dose, ask for cost per cup at both."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "How do you state volume?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Suppliers plan production from volume, so give a realistic monthly estimate per SKU, not one total figure. Work it out from cups:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "5 outlets × 40 chai lattes a day = 200 cups a day"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "200 × 25 g = "
+              },
+              {
+                "type": "text",
+                "text": "5 kg of base a day",
+                "strong": true
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "About "
+              },
+              {
+                "type": "text",
+                "text": "150 kg a month",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " over 30 days"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Repeat for each drink, and state your delivery points and delivery frequency."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Which documents should the RFQ request?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "List them so they arrive with the quote, not after the contract:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Specification sheet",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " per SKU: ingredients, allergens, shelf life, storage conditions"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Certificates",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " with expiry dates: Halal, HACCP, ISO 22000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Certificate of analysis",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " sample, and confirmation that one ships per batch"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Label",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " with Arabic text for UAE and GCC outlets"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Preparation card",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " for your bar team"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Set one deadline for documents and samples together, so you can trial and score in a single round."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What commercial terms belong in the RFQ?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Ask every supplier to answer the same questions:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Minimum order",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " per SKU and per delivery"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Lead time",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " from order to delivery, for standard and custom bases"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pack sizes",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " and how many units per carton"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Price validity",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " period and how price changes are notified"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Sample policy",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": how many samples, free or charged, delivery time"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Support",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": menu development, staff training, recipe cards"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Keep prices in a separate column from these answers. A low price with a high minimum order or a long lead time can cost more in tied up cash and stockouts."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "How should you score the replies?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Use a simple weighted sheet so the decision is not made on price alone. Agree the weights with operations and finance before the quotes arrive, then score each supplier on:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Taste trial results",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " at your dose and cup size"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cost per finished drink",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ", not per kilogram"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Documents and certifications",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ", complete and in date"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Lead time and minimum order",
+                "strong": true
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Support and training",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " for your bar team"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Run the taste trial blind, with the staff who will make the drinks, and check hot and iced versions."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Where THE BASE fits"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "THE BASE is a Dubai based maker of dry beverage bases and pure powders, with its own factory in the UAE and Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including "
+            },
+            {
+              "type": "link",
+              "text": "chai latte",
+              "href": "/chai-latte"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "link",
+              "text": "chocolate",
+              "href": "/chocolate"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "link",
+              "text": "frappe",
+              "href": "/frappe"
+            },
+            {
+              "type": "text",
+              "text": ", and is used in 5,000+ outlets in 26 countries. There is no minimum order, lead time starts from 15 days and samples are free, which makes it simple to include in a trial round. For chains, the team develops custom bases and signature drinks, helps with menu development and runs masterclasses for groups of 20+."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "What is the difference between an RFQ and an RFP for drink supplies?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "An RFQ asks for prices on a defined specification. An RFP asks suppliers to propose a solution, such as a new menu, and is better when you have not fixed the drinks yet."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "How many suppliers should a café chain invite?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Invite enough suppliers to compare real options, but only as many as your team can trial properly side by side. Every extra supplier adds a full round of tastings."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Should the RFQ include a dose per cup?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Without a dose, price per kilogram tells you nothing about cost per drink. State your dose and ask suppliers to quote at theirs as well."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples for your next quote round at "
+            },
+            {
+              "type": "link",
+              "text": "/contacts",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "bodyText": "A drink premix RFQ (request for quotation) should describe the finished drink, the dose per cup, the monthly volume, the documents you need and the commercial terms you expect. If those five things are in writing, every supplier quotes on the same basis and you can compare offers line by line instead of comparing price per kilogram alone.\n\nWhy do premix quotes come back impossible to compare?\n\nMost quotes fail because the request only says \"chai powder, 1 kg bags, best price\". One supplier then quotes a base dosed at 25 g per cup, another at 40 g, and the cheaper kilogram turns out to be the more expensive cup.\n\nThe fix is to ask for cost per finished drink at a stated dose, cup size and liquid.\n\nWhat should the drink specification say?\n\nWrite one line per drink, in the same format a barista would use. For example, using THE BASE barista standard:\n\nChai latte: 25 g base, 150 ml milk or water, 8 oz cup, steam or stir\nHot chocolate: 35 g base, 200 ml milk, 8 oz cup, steam\nFrappe: 35 g base, 200 ml milk, 150 g ice, 14 oz cup, blend 30 sec\nIced tea: 20 g base, 150 ml water, 150 g ice, 12 oz cup, shake\nCordial: 15 g base, 150 ml sparkling water, 150 g ice, 12 oz cup, build in glass\n\nThen add what matters to your menu:\n\nSweetness level you expect, or whether the drink is sweetened separately\nMilk type, including plant milk if you offer it\nHot, iced or both\nCoffee or no coffee in the base (THE BASE raf and cream latte bases contain none, so the barista adds fresh espresso)\n\nIf a supplier recommends a different dose, ask for cost per cup at both.\n\nHow do you state volume?\n\nSuppliers plan production from volume, so give a realistic monthly estimate per SKU, not one total figure. Work it out from cups:\n\n5 outlets × 40 chai lattes a day = 200 cups a day\n200 × 25 g = 5 kg of base a day\nAbout 150 kg a month over 30 days\n\nRepeat for each drink, and state your delivery points and delivery frequency.\n\nWhich documents should the RFQ request?\n\nList them so they arrive with the quote, not after the contract:\n\nSpecification sheet per SKU: ingredients, allergens, shelf life, storage conditions\nCertificates with expiry dates: Halal, HACCP, ISO 22000\nCertificate of analysis sample, and confirmation that one ships per batch\nLabel with Arabic text for UAE and GCC outlets\nPreparation card for your bar team\n\nSet one deadline for documents and samples together, so you can trial and score in a single round.\n\nWhat commercial terms belong in the RFQ?\n\nAsk every supplier to answer the same questions:\n\nMinimum order per SKU and per delivery\nLead time from order to delivery, for standard and custom bases\nPack sizes and how many units per carton\nPrice validity period and how price changes are notified\nSample policy: how many samples, free or charged, delivery time\nSupport: menu development, staff training, recipe cards\n\nKeep prices in a separate column from these answers. A low price with a high minimum order or a long lead time can cost more in tied up cash and stockouts.\n\nHow should you score the replies?\n\nUse a simple weighted sheet so the decision is not made on price alone. Agree the weights with operations and finance before the quotes arrive, then score each supplier on:\n\nTaste trial results at your dose and cup size\nCost per finished drink, not per kilogram\nDocuments and certifications, complete and in date\nLead time and minimum order\nSupport and training for your bar team\n\nRun the taste trial blind, with the staff who will make the drinks, and check hot and iced versions.\n\nWhere THE BASE fits\n\nTHE BASE is a Dubai based maker of dry beverage bases and pure powders, with its own factory in the UAE and Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including chai latte, chocolate and frappe, and is used in 5,000+ outlets in 26 countries. There is no minimum order, lead time starts from 15 days and samples are free, which makes it simple to include in a trial round. For chains, the team develops custom bases and signature drinks, helps with menu development and runs masterclasses for groups of 20+.\n\nFAQ\n\nWhat is the difference between an RFQ and an RFP for drink supplies?\n\nAn RFQ asks for prices on a defined specification. An RFP asks suppliers to propose a solution, such as a new menu, and is better when you have not fixed the drinks yet.\n\nHow many suppliers should a café chain invite?\n\nInvite enough suppliers to compare real options, but only as many as your team can trial properly side by side. Every extra supplier adds a full round of tastings.\n\nShould the RFQ include a dose per cup?\n\nYes. Without a dose, price per kilogram tells you nothing about cost per drink. State your dose and ask suppliers to quote at theirs as well.\n\nRequest free samples for your next quote round at /contacts, or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.",
+      "readingMinutes": 4,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "34798374c4a937ddd49e4fe14084877ed9317907d71557f1776a8199e16334a0",
+      "seo": {
+        "title": "Drink Premix RFQ: What to Include When Suppliers Quote",
+        "description": "What to include in a drink premix RFQ: drink specs, doses, volumes, documents, packaging, lead time and sample terms, so café chains and hotels get quotes they can compare.",
+        "canonical": "https://thebasebev.com/tpost/tb33276f2d-drink-premix-rfq-what-to-include",
+        "openGraphTitle": "Drink Premix RFQ: What to Include When Suppliers Quote",
+        "openGraphDescription": "What to include in a drink premix RFQ: drink specs, doses, volumes, documents, packaging, lead time and sample terms, so café chains and hotels get quotes they can compare.",
+        "openGraphImage": "https://thebasebev.com/images/hero-chai-latte.webp"
+      }
+    },
+    {
+      "uid": "tb8870ce2e",
+      "path": "/tpost/tb8870ce2e-sell-drink-premix-saudi-arabia-sfda",
+      "sourceUrl": "https://thebasebev.com/tpost/tb8870ce2e-sell-drink-premix-saudi-arabia-sfda",
+      "title": "Selling Drink Premix in Saudi Arabia: SFDA Steps for Distributors",
+      "excerpt": "How to sell drink premix in Saudi Arabia: SFDA importer and product registration, Arabic labels, shipment documents and what a distributor should ask the manufacturer.",
+      "published": "2026-12-03",
+      "topic": {
+        "id": "supply",
+        "label": "Supply & logistics"
+      },
+      "cover": {
+        "src": "/images/hero-cream-latte.webp",
+        "alt": "A cream latte in a glass on a café counter, made from a dry beverage premix"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "To sell drink premix in Saudi Arabia, the importer registers its establishment with the Saudi Food and Drug Authority (SFDA), registers every product it plans to bring in, and ships each consignment with a label and document set that matches the registration. Most delays come from the manufacturer's paperwork, not the border, so a distributor should collect specifications, certificates and label artwork before the first order."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why are distributors adding drink premix in Saudi Arabia?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The café channel is large and still growing. Saudi Arabia had about "
+            },
+            {
+              "type": "link",
+              "text": "5,130 branded coffee shop outlets in 2025",
+              "href": "https://www.kenresearch.com/industry-reports/ksa-coffee-market.md"
+            },
+            {
+              "type": "text",
+              "text": ", 46% of the branded estate in the Middle East, and the country drinks an estimated "
+            },
+            {
+              "type": "link",
+              "text": "36 million cups of coffee a day",
+              "href": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-drinks-36-million-cups-of-coffee-daily-320-million-push-to-boost-production-1.500237136"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Every one of those menus also carries non coffee drinks: chai, hot chocolate, frappe, iced tea, matcha. Dry bases cover these with one weighed dose per cup, which is what a distributor's café customers ask for."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What does SFDA require before the first shipment?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "SFDA's "
+            },
+            {
+              "type": "link",
+              "text": "conditions for food clearance",
+              "href": "https://sfda.gov.sa/sites/default/files/2025-04/ConditionsRequirementsFoodClearanceE.pdf"
+            },
+            {
+              "type": "text",
+              "text": " set two registrations on the importer's side:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Establishment registration.",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " The importer registers its company on SFDA's Ghad platform."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Product registration.",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " The importer registers each food item it intends to import, before it arrives."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "In practice this means one registration per SKU. A distributor taking a chai, a frappe and an iced tea line in four flavours each is registering twelve products, so start with a short list and add flavours once they sell."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Which label rules apply to drink powders?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "SFDA lists three technical regulations for "
+            },
+            {
+              "type": "link",
+              "text": "food labelling",
+              "href": "https://www.sfda.gov.sa/en/faq?page=34&tags=1"
+            },
+            {
+              "type": "text",
+              "text": ":"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "SFDA.FD/GSO 9",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": labelling of prepackaged foods"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "SFDA.FD/GSO 2233",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": nutrition labelling"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "SFDA.FD 2333",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": health and nutrition claims"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Two points catch premix importers most often:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Logos need proof.",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " Under GSO 9, any logo on the label, such as a Halal mark, has to be backed by a certificate."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Claims need support.",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " Words like \"sugar free\" or \"high protein\" fall under the claims regulation, so check them before artwork is printed."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What documents travel with each consignment?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Food shipments to Saudi Arabia also pass a certificate of conformity programme. "
+            },
+            {
+              "type": "link",
+              "text": "SGS's guide to the SFDA scheme",
+              "href": "https://www.sgs.com/-/media/sgscorp/documents/corporate/brochures/sg-gis-pca-saudi-arabia-datasheet-sfda-en.cdn.en.pdf"
+            },
+            {
+              "type": "text",
+              "text": " lists the documents usually requested:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Commercial invoice"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ingredient list with concentrations"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Certificate of analysis or test report for each batch"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Product labels or artwork"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Hygiene or health certificate"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "SFDA registration number for each product"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The certificate of analysis is batch specific. Agree with the manufacturer that it ships with every order, not only the first one."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What should a distributor ask the premix manufacturer?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Before signing, request a full pack per SKU:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Specification sheet",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": ingredients, allergens, shelf life, storage conditions"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Certificates",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": Halal, HACCP, ISO 22000, with expiry dates"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Label files",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " that can be adapted to GSO 9, including Arabic text"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Dosing card",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": " for café customers"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Commercial terms",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": minimum order, lead time, sample policy"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "How should a distributor plan stock and yield?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Café buyers think in cups, so translate kilograms into drinks. Using THE BASE barista standard doses:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Chai latte",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": 25 g base with 150 ml milk in an 8 oz cup, about "
+              },
+              {
+                "type": "text",
+                "text": "40 cups per kg",
+                "strong": true
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Frappe",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": 35 g base, 200 ml milk, 150 g ice in a 14 oz cup, about "
+              },
+              {
+                "type": "text",
+                "text": "28 cups per kg",
+                "strong": true
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Iced tea",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": 20 g base, 150 ml water, 150 g ice in a 12 oz cup, about "
+              },
+              {
+                "type": "text",
+                "text": "50 cups per kg",
+                "strong": true
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cordial",
+                "strong": true
+              },
+              {
+                "type": "text",
+                "text": ": 15 g base, 150 ml sparkling water, 150 g ice in a 12 oz cup, about "
+              },
+              {
+                "type": "text",
+                "text": "66 cups per kg",
+                "strong": true
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A café selling 30 chai lattes a day uses about 0.75 kg of base a day, around 22 kg a month. Build first orders on numbers like these, then adjust after the first month of sell through."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Where THE BASE fits"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, from "
+            },
+            {
+              "type": "link",
+              "text": "chai latte",
+              "href": "/chai-latte"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "link",
+              "text": "frappe",
+              "href": "/frappe"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "link",
+              "text": "iced tea",
+              "href": "/iced-tea"
+            },
+            {
+              "type": "text",
+              "text": ", and is used in 5,000+ outlets in 26 countries. There is no minimum order, lead time starts from 15 days and samples are free, so a distributor can register and test a short range before scaling. The team also develops custom bases and signature drinks for chains and runs masterclasses for groups of 20+, which helps distributors launch with their café customers."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does every flavour need its own SFDA registration?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The importer registers each food item it plans to import, so plan on one registration per SKU and keep the first range short."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Who registers the product in Saudi Arabia, the manufacturer or the importer?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The SFDA clearance conditions place establishment and product registration on the importer. The manufacturer supplies the documents and label files the importer needs."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can a Halal logo go on the Saudi label?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, if it is backed by a certificate. GSO 9 requires proof of authenticity for any logo on a food label."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does the certificate of analysis need to be repeated?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. It covers one batch, so request a new one with each consignment."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "To build a Saudi range, request free samples and the document pack at "
+            },
+            {
+              "type": "link",
+              "text": "/contacts",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "bodyText": "To sell drink premix in Saudi Arabia, the importer registers its establishment with the Saudi Food and Drug Authority (SFDA), registers every product it plans to bring in, and ships each consignment with a label and document set that matches the registration. Most delays come from the manufacturer's paperwork, not the border, so a distributor should collect specifications, certificates and label artwork before the first order.\n\nWhy are distributors adding drink premix in Saudi Arabia?\n\nThe café channel is large and still growing. Saudi Arabia had about 5,130 branded coffee shop outlets in 2025, 46% of the branded estate in the Middle East, and the country drinks an estimated 36 million cups of coffee a day.\n\nEvery one of those menus also carries non coffee drinks: chai, hot chocolate, frappe, iced tea, matcha. Dry bases cover these with one weighed dose per cup, which is what a distributor's café customers ask for.\n\nWhat does SFDA require before the first shipment?\n\nSFDA's conditions for food clearance set two registrations on the importer's side:\n\nEstablishment registration. The importer registers its company on SFDA's Ghad platform.\nProduct registration. The importer registers each food item it intends to import, before it arrives.\n\nIn practice this means one registration per SKU. A distributor taking a chai, a frappe and an iced tea line in four flavours each is registering twelve products, so start with a short list and add flavours once they sell.\n\nWhich label rules apply to drink powders?\n\nSFDA lists three technical regulations for food labelling:\n\nSFDA.FD/GSO 9: labelling of prepackaged foods\nSFDA.FD/GSO 2233: nutrition labelling\nSFDA.FD 2333: health and nutrition claims\n\nTwo points catch premix importers most often:\n\nLogos need proof. Under GSO 9, any logo on the label, such as a Halal mark, has to be backed by a certificate.\nClaims need support. Words like \"sugar free\" or \"high protein\" fall under the claims regulation, so check them before artwork is printed.\n\nWhat documents travel with each consignment?\n\nFood shipments to Saudi Arabia also pass a certificate of conformity programme. SGS's guide to the SFDA scheme lists the documents usually requested:\n\nCommercial invoice\nIngredient list with concentrations\nCertificate of analysis or test report for each batch\nProduct labels or artwork\nHygiene or health certificate\nSFDA registration number for each product\n\nThe certificate of analysis is batch specific. Agree with the manufacturer that it ships with every order, not only the first one.\n\nWhat should a distributor ask the premix manufacturer?\n\nBefore signing, request a full pack per SKU:\n\nSpecification sheet: ingredients, allergens, shelf life, storage conditions\nCertificates: Halal, HACCP, ISO 22000, with expiry dates\nLabel files that can be adapted to GSO 9, including Arabic text\nDosing card for café customers\nCommercial terms: minimum order, lead time, sample policy\n\nHow should a distributor plan stock and yield?\n\nCafé buyers think in cups, so translate kilograms into drinks. Using THE BASE barista standard doses:\n\nChai latte: 25 g base with 150 ml milk in an 8 oz cup, about 40 cups per kg\nFrappe: 35 g base, 200 ml milk, 150 g ice in a 14 oz cup, about 28 cups per kg\nIced tea: 20 g base, 150 ml water, 150 g ice in a 12 oz cup, about 50 cups per kg\nCordial: 15 g base, 150 ml sparkling water, 150 g ice in a 12 oz cup, about 66 cups per kg\n\nA café selling 30 chai lattes a day uses about 0.75 kg of base a day, around 22 kg a month. Build first orders on numbers like these, then adjust after the first month of sell through.\n\nWhere THE BASE fits\n\nTHE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, from chai latte and frappe to iced tea, and is used in 5,000+ outlets in 26 countries. There is no minimum order, lead time starts from 15 days and samples are free, so a distributor can register and test a short range before scaling. The team also develops custom bases and signature drinks for chains and runs masterclasses for groups of 20+, which helps distributors launch with their café customers.\n\nFAQ\n\nDoes every flavour need its own SFDA registration?\n\nThe importer registers each food item it plans to import, so plan on one registration per SKU and keep the first range short.\n\nWho registers the product in Saudi Arabia, the manufacturer or the importer?\n\nThe SFDA clearance conditions place establishment and product registration on the importer. The manufacturer supplies the documents and label files the importer needs.\n\nCan a Halal logo go on the Saudi label?\n\nYes, if it is backed by a certificate. GSO 9 requires proof of authenticity for any logo on a food label.\n\nDoes the certificate of analysis need to be repeated?\n\nYes. It covers one batch, so request a new one with each consignment.\n\nTo build a Saudi range, request free samples and the document pack at /contacts, or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.",
+      "readingMinutes": 4,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "3dd7ad3fa95808eb320e449798bcf2d8c775b6ef9da7671da403a84049748e98",
+      "seo": {
+        "title": "Selling Drink Premix in Saudi Arabia: SFDA Steps for Distributors",
+        "description": "How to sell drink premix in Saudi Arabia: SFDA importer and product registration, Arabic labels, shipment documents and what a distributor should ask the manufacturer.",
+        "canonical": "https://thebasebev.com/tpost/tb8870ce2e-sell-drink-premix-saudi-arabia-sfda",
+        "openGraphTitle": "Selling Drink Premix in Saudi Arabia: SFDA Steps for Distributors",
+        "openGraphDescription": "How to sell drink premix in Saudi Arabia: SFDA importer and product registration, Arabic labels, shipment documents and what a distributor should ask the manufacturer.",
+        "openGraphImage": "https://thebasebev.com/images/hero-cream-latte.webp"
+      }
+    },
+    {
       "uid": "tbb87c7722",
       "path": "/tpost/tbb87c7722-event-drink-catering-price-per-guest",
       "sourceUrl": "https://thebasebev.com/tpost/tbb87c7722-event-drink-catering-price-per-guest",
