@@ -10,7 +10,7 @@ export const COUNTRY_ALIAS_PREFIXES = COUNTRY_CODES
 const countryCodes = new Set(COUNTRY_CODES);
 const countryPrefix = /^\/([a-z]{2})(?=\/|$)/i;
 const reservedSegments = "api|_next|__static_pages|images|css|js|video|files|fonts|checkout";
-const reservedFiles = "robots\\.txt|sitemap\\.xml|rss\\.xml|favicon\\.ico";
+const reservedFiles = "robots\\.txt|sitemap\\.xml|rss\\.xml|llms\\.txt|favicon\\.ico";
 const reservedPath = new RegExp(`^/(?:${reservedSegments})(?:/|$)|^/(?:${reservedFiles})$`, "i");
 
 export const COUNTRY_DOCUMENT_PATH_PATTERN = `(?!(?:${reservedSegments})(?:/|$)|(?:${reservedFiles})$).+`;

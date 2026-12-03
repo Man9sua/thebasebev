@@ -2,8 +2,57 @@ import { publicPath, publicUrl, SITE_ORIGIN } from "@/lib/site-paths";
 import fs from "node:fs";
 import path from "node:path";
 import { PRODUCTS } from "@/data/products";
+import { ORGANIZATION_ID } from "@/lib/structured-data";
 
 const exportRoot = path.join(process.cwd(), "tilda_export", "project12027355");
+
+// Current company facts. The Tilda export keeps older figures (16 product lines,
+// a mobile number as the main phone), so the published Organization node is
+// corrected here without touching the export itself.
+const ORGANIZATION_PROFILE = {
+  description:
+    "UAE manufacturer of dry beverage bases (premix powders) and drink ingredients for cafes, coffee chains, " +
+    "hotels, restaurants, vending operators, distributors and private label brands. Own factory in the UAE and " +
+    "R&D lab in Dubai. 600+ flavours across 24 product lines, 5,000+ points of sale in 26 countries. " +
+    "Halal, HACCP and ISO 22000 certified. No minimum order, lead time from 15 days, free samples.",
+  telephone: "+971-4-280-0375",
+  email: "sales@thebasebev.com",
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: "+971-4-280-0375",
+      email: "sales@thebasebev.com",
+      availableLanguage: ["en", "ar", "ru"],
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: "+971-50-989-0429",
+      email: "info@thebasebev.com",
+      availableLanguage: ["en", "ar", "ru"],
+    },
+  ],
+  sameAs: [
+    "https://www.linkedin.com/company/the-base-beverage-llc/",
+    "https://www.instagram.com/thebasebev/",
+    "https://www.facebook.com/p/The-Base-Beverage-61572299409113/",
+    "https://www.youtube.com/@thebasebev",
+    "https://www.pinterest.com/thebasebev/",
+  ],
+};
+
+function isFaqPage(item: Record<string, unknown>) {
+  return item["@type"] === "FAQPage";
+}
+
+function withoutFaq(block: Record<string, unknown>) {
+  if (isFaqPage(block)) return null;
+  if (Array.isArray(block["@graph"])) {
+    return { ...block, "@graph": block["@graph"].filter((item: Record<string, unknown>) => !isFaqPage(item)) };
+  }
+  return block;
+}
 
 function publicize(value: unknown): unknown {
   if (typeof value === "string") {
@@ -13,7 +62,10 @@ function publicize(value: unknown): unknown {
   }
   if (Array.isArray(value)) return value.map(publicize);
   if (value && typeof value === "object") {
-    if ("@type" in value && value["@type"] === "OfferCatalog") {
+    const node: object = "@id" in value && value["@id"] === ORGANIZATION_ID && "@type" in value
+      ? { ...value, ...ORGANIZATION_PROFILE }
+      : value;
+    if ("@type" in node && node["@type"] === "OfferCatalog") {
       return {
         ...value,
         numberOfItems: PRODUCTS.length,
@@ -23,7 +75,7 @@ function publicize(value: unknown): unknown {
         })),
       };
     }
-    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, publicize(item)]));
+    return Object.fromEntries(Object.entries(node).map(([key, item]) => [key, publicize(item)]));
   }
   return value;
 }
@@ -34,11 +86,8 @@ const LD_JSON =
 export function rewriteLegacyStructuredData(source: string, omitFaq: boolean) {
   return source.replace(LD_JSON, (tag, raw: string) => {
     try {
-      const block = JSON.parse(raw);
-      if (omitFaq && block["@type"] === "FAQPage") return "";
-      if (omitFaq && Array.isArray(block["@graph"])) {
-        block["@graph"] = block["@graph"].filter((item: Record<string, unknown>) => item["@type"] !== "FAQPage");
-      }
+      const block = omitFaq ? withoutFaq(JSON.parse(raw)) : JSON.parse(raw);
+      if (!block) return "";
       const normalized = JSON.stringify(publicize(block)).replace(/</g, "\\u003c");
       return `<script type="application/ld+json">${normalized}</script>`;
     } catch {
@@ -47,7 +96,7 @@ export function rewriteLegacyStructuredData(source: string, omitFaq: boolean) {
   });
 }
 
-export function getLegacyStructuredData(file: string): string[] {
+export function getLegacyStructuredData(file: string, { omitFaq = false } = {}): string[] {
   const bodyFile = path.join(
     exportRoot,
     "files",
@@ -64,7 +113,8 @@ export function getLegacyStructuredData(file: string): string[] {
     if (!raw) continue;
 
     try {
-      blocks.push(JSON.stringify(publicize(JSON.parse(raw))).replace(/</g, "\\u003c"));
+      const block = omitFaq ? withoutFaq(JSON.parse(raw)) : JSON.parse(raw);
+      if (block) blocks.push(JSON.stringify(publicize(block)).replace(/</g, "\\u003c"));
     } catch {
       continue;
     }

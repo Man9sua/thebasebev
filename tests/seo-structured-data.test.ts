@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { productSchema } from "../src/lib/structured-data";
-import { rewriteLegacyStructuredData } from "../src/lib/legacy-structured-data";
+import { getLegacyStructuredData, rewriteLegacyStructuredData } from "../src/lib/legacy-structured-data";
+import { ABOUT_FAQS } from "../src/components/about/about-faqs";
 
 test("quotation products do not publish fabricated images, prices or stock", () => {
   const schema = JSON.parse(productSchema({ name: "Electrolyte", description: "Drink mix", path: "/electrolyte", price: null }));
@@ -31,4 +32,17 @@ test("legacy schema resolves company identity and assets without retaining repla
   assert.ok(graph[1].numberOfItems > 16);
   assert.equal(graph[1].itemListElement.length, graph[1].numberOfItems);
   assert.ok(graph[1].itemListElement.every((item: { url: string }) => item.url.startsWith("https://thebasebev.com/ae/")));
+});
+
+test("the company node publishes current figures and contacts, and About drops the Tilda FAQ", () => {
+  const graph = getLegacyStructuredData("page62588185.html", { omitFaq: true })
+    .map((block) => JSON.parse(block))
+    .flatMap((block) => block["@graph"] ?? [block]);
+  const organization = graph.find((item) => item["@id"] === "https://thebasebev.com/#organization");
+  assert.match(organization.description, /600\+ flavours across 24 product lines/);
+  assert.match(organization.description, /26 countries/);
+  assert.equal(organization.telephone, "+971-4-280-0375");
+  assert.ok(organization.sameAs.includes("https://www.pinterest.com/thebasebev/"));
+  assert.equal(graph.some((item) => item["@type"] === "FAQPage"), false);
+  assert.ok(ABOUT_FAQS.every(({ answer }) => !/790|24\+ markets/.test(answer)));
 });

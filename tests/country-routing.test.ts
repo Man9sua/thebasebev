@@ -11,7 +11,7 @@ import retiredRedirects from "../src/data/legacy-route-redirects.json";
 import publicRoutes from "../src/data/public-route-paths.json";
 
 const expectedCodes = ["AE", "SA", "QA", "KW", "OM", "BH", "EG", "IQ", "JO", "PS", "LB", "TR", "KZ", "UZ", "KG", "TM", "AZ"];
-const blockedPaths = ["/api/leads", "/api/health", "/_next/static/app.js", "/__static_pages/ae.html", "/images/logo.webp", "/css/custom.css", "/js/app.js", "/video/film.mp4", "/files/spec.pdf", "/fonts/exo.woff2", "/robots.txt", "/sitemap.xml", "/rss.xml", "/favicon.ico"];
+const blockedPaths = ["/api/leads", "/api/health", "/_next/static/app.js", "/__static_pages/ae.html", "/images/logo.webp", "/css/custom.css", "/js/app.js", "/video/film.mp4", "/files/spec.pdf", "/fonts/exo.woff2", "/robots.txt", "/sitemap.xml", "/rss.xml", "/llms.txt", "/favicon.ico"];
 
 test("the country allowlist is exactly the 17 approved markets", () => {
   assert.deepEqual(countryPaths.COUNTRY_CODES, expectedCodes);

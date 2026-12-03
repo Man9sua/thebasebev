@@ -245,6 +245,8 @@ function breadcrumbsFor(route: string): Crumb[] | null {
   return [HOME, ...parent, { name: crumbName(route), path: route }];
 }
 
+const ABOUT_FAQ_SCHEMA = faqPage(ABOUT_FAQS.map(({ question, answer }) => ({ q: question, a: answer })));
+
 function productStructuredData(route: string) {
   const product = getProduct(route.slice(1));
   if (!product || !PRODUCT_PAGES[product.slug]) return null;
@@ -327,12 +329,13 @@ async function RouteBody({ params }: RouteProps) {
     : route === "/faq" ? <main><AboutFaq standalone /></main>
     : route === "/cookie-policy" ? <CookiePolicyPage /> : null;
   if (supportPage) return <div className="tbb">
-    {route === "/faq" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqPage(ABOUT_FAQS.map(({ question, answer }) => ({ q: question, a: answer }))) }} />}
+    {route === "/faq" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ABOUT_FAQ_SCHEMA }} />}
     <SiteHeader />{supportPage}<SiteFooter />
   </div>;
 
   if (route === "/about-us") {
-    const structuredData = getLegacyStructuredData(page.file);
+    // The visible FAQ replaced the Tilda one, so its markup comes from ABOUT_FAQS too.
+    const structuredData = [...getLegacyStructuredData(page.file, { omitFaq: true }), ABOUT_FAQ_SCHEMA];
     return (
       <div className="tbb">
         {structuredData.map((block, index) => (
