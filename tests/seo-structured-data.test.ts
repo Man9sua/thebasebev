@@ -41,6 +41,7 @@ test("the company node publishes current figures and contacts, and About drops t
   const organization = graph.find((item) => item["@id"] === "https://thebasebev.com/#organization");
   assert.match(organization.description, /600\+ flavours across 24 product lines/);
   assert.match(organization.description, /26 countries/);
+  assert.match(organization.description, /20 years of experience/);
   assert.equal(organization.telephone, "+971-4-280-0375");
   assert.ok(organization.sameAs.includes("https://www.pinterest.com/thebasebev/"));
   assert.equal(graph.some((item) => item["@type"] === "FAQPage"), false);

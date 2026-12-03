@@ -13,7 +13,8 @@ const ORGANIZATION_PROFILE = {
   description:
     "UAE manufacturer of dry beverage bases (premix powders) and drink ingredients for cafes, coffee chains, " +
     "hotels, restaurants, vending operators, distributors and private label brands. Own factory in the UAE and " +
-    "R&D lab in Dubai. 600+ flavours across 24 product lines, 5,000+ points of sale in 26 countries. " +
+    "R&D lab in Dubai, team of beverage technologists with 20 years of experience. Works with large chains in " +
+    "the GCC and worldwide; exclusive UAE distribution partner Bidfood (Bidcorp). 600+ flavours across 24 product lines, 5,000+ points of sale in 26 countries. " +
     "Halal, HACCP and ISO 22000 certified. No minimum order, lead time from 15 days, free samples.",
   telephone: "+971-4-280-0375",
   email: "sales@thebasebev.com",
