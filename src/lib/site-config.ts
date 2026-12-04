@@ -67,9 +67,9 @@ export const COMPANY = {
   legalName: "The Base Beverage LLC",
   city: "Dubai",
   country: "United Arab Emirates",
-  phone: "+971 50 989 0429",
-  phoneHref: "tel:+971509890429",
-  whatsappHref: "https://wa.me/971509890429",
+  phone: "+971 52 966 0133",
+  phoneHref: "tel:+971529660133",
+  whatsappHref: "https://wa.me/971529660133",
   email: "info@thebasebev.com",
   emailHref: "mailto:info@thebasebev.com",
 } as const;

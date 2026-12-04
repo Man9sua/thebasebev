@@ -632,6 +632,14 @@ function nativePage({ route, title, description }: NativeRoute): SitePage {
   };
 }
 
+// The Tilda export still carries the retired sales number; point every link,
+// label and contact-data entry at the current UAE sales manager line.
+function useCurrentSalesPhone(source: string) {
+  return source
+    .replaceAll("971509890429", "971529660133")
+    .replaceAll("+971 50 989 0429", "+971 52 966 0133");
+}
+
 export function getSitePage(route: string): SitePage | undefined {
   const native = nativeByPath.get(route);
   if (native) return nativePage(native);
@@ -668,9 +676,11 @@ export function getSitePage(route: string): SitePage | undefined {
     localizePageLinks,
     (value) => rewriteLegacyStructuredData(value, Boolean(getProduct(route.slice(1)))),
     brandCaseHtml,
+    useCurrentSalesPhone,
   ]);
 
   const headAssetsHtml = applyAll(assetsMatch?.[1] ?? "", [
+    useCurrentSalesPhone,
     (value) => removeInlineScriptContaining(value, "__tbCanonInit"),
     (value) => removeInlineScriptContaining(value, "/api/tildafeed"),
     removeLegacyAnalyticsRuntime,

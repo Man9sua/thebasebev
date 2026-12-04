@@ -193,7 +193,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
       "geo.placename": "Dubai, United Arab Emirates",
       "business:contact_data:locality": "Dubai",
       "business:contact_data:country_name": "United Arab Emirates",
-      "business:contact_data:phone_number": "+971509890429",
+      "business:contact_data:phone_number": "+971529660133",
     },
   };
 }

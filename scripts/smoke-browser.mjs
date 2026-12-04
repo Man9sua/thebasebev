@@ -107,7 +107,7 @@ async function checkDistributorFinder(page, label, countryName, countryCode) {
   check((await countries.count()) === 17, `${label}: finder does not list all 17 markets`);
   const details = page.locator("#distributor-details");
   check(
-    (await details.locator('a[href="tel:+971509890429"]').count()) === 1,
+    (await details.locator('a[href="tel:+971529660133"]').count()) === 1,
     `${label}: UAE contact phone missing`,
   );
   await page.goto(`${baseUrl}/ae/find-your-distributor?market=${countryCode}`, { waitUntil: "domcontentloaded" });
@@ -129,7 +129,7 @@ async function checkDistributorFinder(page, label, countryName, countryCode) {
   );
   check(
     ((await details.getByRole("link", { name: "WhatsApp UAE team" }).getAttribute("href")) ?? "")
-      .startsWith("https://wa.me/971509890429?text="),
+      .startsWith("https://wa.me/971529660133?text="),
     `${label}: pending market does not offer the confirmed UAE contact fallback`,
   );
   await search.fill("No such country");
