@@ -1,18 +1,9 @@
 import { publicPath, SITE_ORIGIN } from "@/lib/site-paths";
 
-/**
- * Schema.org blocks the React pages add on top of the export's own graph.
- *
- * The export already carries the site-wide `Organization` (its `@id` is
- * `ORGANIZATION_ID`), so these only point at it rather than repeat it — one
- * name, address and phone for the whole site.
- */
-
 export const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
 
 const absolute = (path: string) => `${SITE_ORIGIN}${publicPath(path)}`;
 
-/** Safe inside a `<script>`: `</script>` cannot close the block early. */
 export function jsonLd(value: object) {
   return JSON.stringify({ "@context": "https://schema.org", ...value }).replace(/</g, "\\u003c");
 }
@@ -31,39 +22,47 @@ export function breadcrumbList(crumbs: readonly Crumb[]) {
   });
 }
 
+export type PriceRange = { min: number; max: number };
+
+const aed = (minor: number) => (minor / 100).toFixed(2);
+
+// `price` is the approved shop price range in AED fils, the same source the
+// home page and the product page read, so search engines see the visible price.
 export function productSchema({
   name,
   description,
   path,
   image,
+  sku,
   price,
 }: {
   name: string;
   description: string;
   path: string;
-  /** Site-relative, e.g. `/images/tile-matcha.webp`. */
-  image: string;
-  /** "70.42 AED", or null when sold on quotation (no offer is published). */
-  price: string | null;
+  image?: string;
+  sku?: string;
+  price: PriceRange | null;
 }) {
-  const amount = price ? Number.parseFloat(price) : Number.NaN;
+  const offer = {
+    priceCurrency: "AED",
+    url: absolute(path),
+    availability: "https://schema.org/InStock",
+    itemCondition: "https://schema.org/NewCondition",
+    seller: { "@id": ORGANIZATION_ID },
+  };
   return jsonLd({
     "@type": "Product",
     name,
     description,
     url: absolute(path),
-    image: `${SITE_ORIGIN}${image}`,
+    ...(sku && { sku }),
+    ...(image && { image: `${SITE_ORIGIN}${image}` }),
     brand: { "@type": "Brand", name: "THE BASE" },
     manufacturer: { "@id": ORGANIZATION_ID },
-    ...(Number.isFinite(amount) && {
-      offers: {
-        "@type": "Offer",
-        price: amount.toFixed(2),
-        priceCurrency: "AED",
-        availability: "https://schema.org/InStock",
-        url: absolute(path),
-        seller: { "@id": ORGANIZATION_ID },
-      },
+    ...(price && {
+      offers: price.min === price.max
+        ? { "@type": "Offer", price: aed(price.min), ...offer }
+        : { "@type": "AggregateOffer", lowPrice: aed(price.min), highPrice: aed(price.max), ...offer },
     }),
   });
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { consentSnapshot, serverConsentSnapshot, subscribeConsent } from "@/lib/consent";
+import { trackContactClick } from "@/lib/tracking";
 
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
@@ -9,6 +10,11 @@ type AnalyticsWindow = Window & {
 };
 
 const PRODUCTION_HOSTS = new Set(["thebasebev.com", "www.thebasebev.com"]);
+
+// The owned GTM container (it carries the GA4 tag). Build-time env overrides it;
+// the literal fallback keeps tracking alive when CI does not provide the variable.
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-WPRV8CZ2";
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim() || "";
 
 function appendScript(src: string, id: string) {
   if (document.getElementById(id)) return;
@@ -19,12 +25,6 @@ function appendScript(src: string, id: string) {
   document.head.append(script);
 }
 
-/**
- * Google's own `gtag` shim: a function that pushes its `arguments` object — not
- * an array of them — onto the data layer. The distinction matters to the tag
- * platform, which reads `consent` commands out of the layer by shape, so this is
- * written the documented way rather than a convenient way.
- */
 function gtagFor(window: AnalyticsWindow) {
   const layer = (window.dataLayer = window.dataLayer ?? []);
   if (!window.gtag) {
@@ -36,84 +36,63 @@ function gtagFor(window: AnalyticsWindow) {
   return window.gtag;
 }
 
-/** Whether the denied-by-default state has been stated on this document yet. */
-let defaultsDeclared = false;
+let bootstrapped = false;
 
-/**
- * Analytics, and nothing before consent.
- *
- * Three gates, in this order:
- *
- * 1. the production hostname, so staging and every `workers.dev` preview stay
- *    out of the numbers;
- * 2. Consent Mode v2, declared denied before a tag can read it — the container
- *    is authoritative and a container holds advertising tags as readily as
- *    measurement ones, so telling it what it may do is not optional once the
- *    site asks the question at all;
- * 3. the visitor's answer. Until analytics is granted, no container, no GA4 and
- *    no Meta or Google pixel is fetched — which is what `CookieConsent`
- *    promises on the visitor's behalf, and what the exported T972 widget it
- *    replaces never actually did.
- *
- * GTM is authoritative when configured; direct GA is only a fallback, because
- * the container may already own the GA4 page_view event. (`audit:analytics`
- * reads that sentence out of this file, so it stays worded as it is.)
- */
+// Consent Mode v2, advanced: the container always loads with everything denied,
+// so Google gets cookieless pings until the visitor chooses.
+function bootstrap(window: AnalyticsWindow) {
+  if (bootstrapped) return;
+  bootstrapped = true;
+
+  const gtag = gtagFor(window);
+  gtag("consent", "default", {
+    analytics_storage: "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    wait_for_update: 500,
+  });
+  gtag("set", "ads_data_redaction", true);
+  gtag("set", "url_passthrough", true);
+
+  const gtmId = GTM_ID;
+  const gaId = GA_ID;
+
+  if (gtmId && /^GTM-[A-Z0-9]+$/i.test(gtmId)) {
+    window.dataLayer?.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    appendScript(
+      `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`,
+      "thebase-gtm",
+    );
+    return;
+  }
+
+  if (gaId && /^G-[A-Z0-9]+$/i.test(gaId)) {
+    gtag("js", new Date());
+    gtag("config", gaId);
+    appendScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`, "thebase-ga4");
+  }
+}
+
 export function Analytics() {
-  const consent = useSyncExternalStore(
-    subscribeConsent,
-    consentSnapshot,
-    serverConsentSnapshot,
-  );
+  const consent = useSyncExternalStore(subscribeConsent, consentSnapshot, serverConsentSnapshot);
 
   useEffect(() => {
-    if (!consent) return;
     if (!PRODUCTION_HOSTS.has(window.location.hostname.toLowerCase())) return;
+    bootstrap(window as AnalyticsWindow);
+    document.addEventListener("click", trackContactClick, { capture: true });
+    return () => document.removeEventListener("click", trackContactClick, { capture: true });
+  }, []);
 
-    const analyticsWindow = window as AnalyticsWindow;
-    const gtag = gtagFor(analyticsWindow);
-
-    if (!defaultsDeclared) {
-      defaultsDeclared = true;
-      gtag("consent", "default", {
-        analytics_storage: "denied",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-      });
-    }
-
-    // An already-loaded container is told about a changed answer rather than
-    // loaded a second time — this effect reruns on every consent change.
+  useEffect(() => {
+    if (!consent || !PRODUCTION_HOSTS.has(window.location.hostname.toLowerCase())) return;
+    const gtag = gtagFor(window as AnalyticsWindow);
     gtag("consent", "update", {
       analytics_storage: consent.analytics ? "granted" : "denied",
       ad_storage: consent.marketing ? "granted" : "denied",
       ad_user_data: consent.marketing ? "granted" : "denied",
       ad_personalization: consent.marketing ? "granted" : "denied",
     });
-
-    if (!consent.analytics) return;
-
-    const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim();
-    const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
-
-    if (gtmId && /^GTM-[A-Z0-9]+$/i.test(gtmId)) {
-      analyticsWindow.dataLayer?.push({ "gtm.start": Date.now(), event: "gtm.js" });
-      appendScript(
-        `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`,
-        "thebase-gtm",
-      );
-      return;
-    }
-
-    if (gaId && /^G-[A-Z0-9]+$/i.test(gaId)) {
-      gtag("js", new Date());
-      gtag("config", gaId);
-      appendScript(
-        `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`,
-        "thebase-ga4",
-      );
-    }
   }, [consent]);
 
   return null;
