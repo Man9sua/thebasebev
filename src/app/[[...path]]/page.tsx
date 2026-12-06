@@ -201,7 +201,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
 const ZOOM_CALL_RECORD = "rec2503542591";
 
 const CRUMB_NAMES: Record<string, string> = {
-  "/catalog": "Shop",
+  "/shop": "Shop",
   "/about-us": "About Us",
   "/contacts": "Contacts",
   "/showroom": "Showroom",
@@ -240,7 +240,7 @@ function breadcrumbsFor(route: string): Crumb[] | null {
 
   const product = getProduct(route.slice(1));
   if (product) {
-    return [HOME, { name: crumbName("/catalog"), path: "/catalog" }, { name: product.name, path: route }];
+    return [HOME, { name: crumbName("/shop"), path: "/shop" }, { name: product.name, path: route }];
   }
 
   if (!getSitePage(route)) return null;
@@ -360,7 +360,7 @@ async function RouteBody({ params }: RouteProps) {
   if (!page.usesSharedShell) return <LegacyDocument page={page} />;
 
   if (
-    route === "/catalog" ||
+    route === "/shop" ||
     route === "/contacts" ||
     route === "/rnd" ||
     route === "/distributors"
@@ -381,7 +381,7 @@ async function RouteBody({ params }: RouteProps) {
           noHeroScrim={overHero}
           darkHero={route === "/rnd" || route === "/distributors"}
         />
-        {route === "/catalog" ? (
+        {route === "/shop" ? (
           <ShopPage />
         ) : route === "/rnd" ? (
           <RndPage />

@@ -27,7 +27,7 @@ const routes = [
   "/resources/glossary", "/resources/tools", "/rnd", "/raf-coffee", "/cream-latte",
   "/chai-latte", "/milkshake", "/frappe", "/iced-tea", "/cordial", "/topping",
   "/matcha", "/chocolate", "/sugar-syrup", "/vending", "/jam", "/garnish",
-  "/sugar-free", "/tea", "/catalog", "/thank-you-order", "/terms", "/privacy",
+  "/sugar-free", "/tea", "/shop", "/thank-you-order", "/terms", "/privacy",
   "/thank-you-form", "/retail", "/knowledge-recipes", "/not-found",
 ];
 
@@ -36,7 +36,7 @@ const redirects = new Map([
   ["/page65953593.html", "/"],
   ["/raf-cofeee", "/raf-coffee"],
   ["/raf-cofee", "/raf-coffee"],
-  ["/functional-wellness", "/catalog"],
+  ["/functional-wellness", "/shop"],
 ]);
 
 const retiredLegacyRedirects = JSON.parse(fs.readFileSync("src/data/legacy-route-redirects.json", "utf8"));
@@ -45,7 +45,7 @@ const targetOnlyRedirects = new Map([...retiredLegacyRedirects.map(({ source, de
 const intentionalContentMigrations = new Set([
   "/",
   "/about-us",
-  "/catalog",
+  "/shop",
   "/contacts",
   "/distributors",
   "/private-labeling",

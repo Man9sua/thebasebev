@@ -42,7 +42,7 @@ const nextConfig: NextConfig = {
       { source: "/page65953593.html", destination: publicPath("/"), statusCode: 301 },
       { source: "/raf-cofeee", destination: publicPath("/raf-coffee"), statusCode: 301 },
       { source: "/raf-cofee", destination: publicPath("/raf-coffee"), statusCode: 301 },
-      { source: "/functional-wellness", destination: publicPath("/catalog"), statusCode: 301 },
+      { source: "/functional-wellness", destination: publicPath("/shop"), statusCode: 301 },
       { source: "/cabinet", destination: publicPath("/"), statusCode: 301 },
 
       {

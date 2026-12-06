@@ -74,10 +74,10 @@ function observe(page, label) {
 
 async function checkCountrySelector(page, label) {
   for (const country of ["qa", "kw"]) {
-    await page.goto(`${baseUrl}/${country}/catalog?utm_source=chatgpt.com`, { waitUntil: "domcontentloaded" });
+    await page.goto(`${baseUrl}/${country}/shop?utm_source=chatgpt.com`, { waitUntil: "domcontentloaded" });
     await page.locator("[data-shop-product]").first().waitFor();
     check((await page.locator("header button[aria-label^='Country:']").count()) === 0, `${label}: country dropdown should be removed`);
-    check(new URL(page.url()).pathname === `/${country}/catalog`, `${label}: country subfolder was lost`);
+    check(new URL(page.url()).pathname === `/${country}/shop`, `${label}: country subfolder was lost`);
     check(new URL(page.url()).searchParams.get("utm_source") === "chatgpt.com", `${label}: country route lost attribution`);
   }
   await page.goto(`${baseUrl}/ae/`, { waitUntil: "domcontentloaded" });
@@ -196,13 +196,13 @@ try {
   const history = await readOnlyContext({ viewport: { width: 390, height: 844 } });
   const historyPage = await history.newPage();
   observe(historyPage, "history");
-  await historyPage.goto(`${baseUrl}/ae/catalog`, { waitUntil: "domcontentloaded" });
+  await historyPage.goto(`${baseUrl}/ae/shop`, { waitUntil: "domcontentloaded" });
   await historyPage.goto(`${baseUrl}/ae/matcha`, { waitUntil: "domcontentloaded" });
   await Promise.all([
-    historyPage.waitForURL(`${baseUrl}/ae/catalog`, { waitUntil: "domcontentloaded" }),
+    historyPage.waitForURL(`${baseUrl}/ae/shop`, { waitUntil: "domcontentloaded" }),
     historyPage.evaluate(() => window.history.back()),
   ]);
-  check(historyPage.url().endsWith("/catalog"), "navigation: browser Back did not restore catalog");
+  check(historyPage.url().endsWith("/shop"), "navigation: browser Back did not restore catalog");
   await Promise.all([
     historyPage.waitForURL(`${baseUrl}/ae/matcha`, { waitUntil: "domcontentloaded" }),
     historyPage.evaluate(() => window.history.forward()),
@@ -246,7 +246,7 @@ try {
     "home: expected six bestseller cards",
   );
   check(
-    (await page.locator(`${BESTSELLERS} a`).filter({ hasText: /^All \d+ categories$/ }).getAttribute("href")) === "/ae/catalog",
+    (await page.locator(`${BESTSELLERS} a`).filter({ hasText: /^All \d+ categories$/ }).getAttribute("href")) === "/ae/shop",
     "home: the bestsellers must link to the whole catalogue",
   );
   check(
@@ -415,7 +415,7 @@ try {
     `header: scrolled state was not applied (${JSON.stringify(headerState)})`,
   );
 
-  await page.goto(`${baseUrl}/ae/catalog`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${baseUrl}/ae/shop`, { waitUntil: "domcontentloaded" });
   await page.locator("[data-shop-product]").first().waitFor();
   await page.waitForTimeout(1_200);
   check((await page.locator("[data-shop-product]").count()) === 22, "Shop: expected 22 product cards");

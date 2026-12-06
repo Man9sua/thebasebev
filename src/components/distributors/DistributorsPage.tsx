@@ -165,7 +165,7 @@ export function DistributorsPage() {
               >
                 Apply for distribution
               </PageAnchor>
-              <SiteLink href="/catalog" className={styles.ghost}>
+              <SiteLink href="/shop" className={styles.ghost}>
                 View catalogue
               </SiteLink>
             </div>
@@ -293,7 +293,7 @@ export function DistributorsPage() {
               <br />
               you will carry
             </h2>
-            <SiteLink href="/catalog" className={styles.rangeLink}>
+            <SiteLink href="/shop" className={styles.rangeLink}>
               See all {CATALOG_PRODUCTS.length} categories <span aria-hidden="true">→</span>
             </SiteLink>
           </div>
@@ -316,7 +316,7 @@ export function DistributorsPage() {
             ))}
           </div>
 
-          <SiteLink href="/catalog" className={styles.rangeButton}>
+          <SiteLink href="/shop" className={styles.rangeButton}>
             See all {CATALOG_PRODUCTS.length} categories
           </SiteLink>
         </div>

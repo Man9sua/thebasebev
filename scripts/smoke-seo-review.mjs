@@ -115,7 +115,7 @@ async function runViewport(label, viewport) {
   }
 
   async function checkNativeShop() {
-    await visit("/catalog");
+    await visit("/shop");
     const cards = page.locator("[data-shop-product]");
     check(await cards.count() === 22, `${label} Shop: all 22 ranges are available`);
     await checkFont(page.getByRole("heading", { name: "Shop", exact: true }), 900, "Shop heading");

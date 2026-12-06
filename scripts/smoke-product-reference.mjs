@@ -89,7 +89,7 @@ async function typography(page, slug, label) {
   if (slug === "at-home") check(await shopActions.count() > 0, `${label} At Home: Shop At Home action exists`);
   for (const link of await shopActions.all()) {
     const destination = new URL(await link.getAttribute("href"), baseUrl);
-    check(destination.origin === new URL(baseUrl).origin && destination.pathname === "/ae/catalog",
+    check(destination.origin === new URL(baseUrl).origin && destination.pathname === "/ae/shop",
       `${label} ${slug}: shopping action reaches the native Shop`);
     if (slug === "at-home") check(destination.searchParams.get("search") === "at home",
       `${label} At Home: Shop action keeps the At Home search`);

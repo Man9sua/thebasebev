@@ -32,7 +32,7 @@ const PERMANENT_REDIRECTS = new Map<string, string>([
   ["/page65953593.html", publicPath("/")],
   ["/raf-cofeee", publicPath("/raf-coffee")],
   ["/raf-cofee", publicPath("/raf-coffee")],
-  ["/functional-wellness", publicPath("/catalog")],
+  ["/functional-wellness", publicPath("/shop")],
   ["/cabinet", publicPath("/")],
   [
     "/tpost/vb9gvbp5m1-the-unmanned-cafe-is-already-here-its-we",
@@ -124,9 +124,10 @@ async function staticFastPath(
 
   const redirect = PERMANENT_REDIRECTS.get(pathname) ?? retiredRouteRedirect(pathname);
   if (redirect) {
+    url.pathname = redirect;
     return new Response(null, {
       status: 301,
-      headers: { Location: new URL(redirect, request.url).toString() },
+      headers: { Location: url.toString() },
     });
   }
 

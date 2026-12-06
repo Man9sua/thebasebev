@@ -39,7 +39,7 @@ export function HomeBestsellers() {
           <h2 id="bestsellers-title" className={styles.title}>
             Bestsellers
           </h2>
-          <SiteLink href="/catalog" className={styles.all}>
+          <SiteLink href="/shop" className={styles.all}>
             All {SHOP_PRODUCTS.length} categories
           </SiteLink>
         </div>

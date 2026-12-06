@@ -44,7 +44,7 @@ const publicRoutes = [
   "/garnish",
   "/sugar-free",
   "/tea",
-  "/catalog",
+  "/shop",
   "/thank-you-order",
   "/terms",
   "/privacy",
@@ -62,7 +62,10 @@ const redirects = new Map([
   ["/page65953593.html", publicPath("/")],
   ["/raf-cofeee", publicPath("/raf-coffee")],
   ["/raf-cofee", publicPath("/raf-coffee")],
-  ["/functional-wellness", publicPath("/catalog")],
+  ["/functional-wellness", publicPath("/shop")],
+  ["/catalog", "/ae/shop"],
+  ["/ae/catalog", "/ae/shop"],
+  ["/sa/catalog", "/sa/shop"],
   ["/cabinet", publicPath("/")],
   ["/wholesale-strategy", "/ae/distributors"],
   ["/ae/wholesale-strategy", "/ae/distributors"],
@@ -134,6 +137,9 @@ if (robots.status !== 200 || !robotsText.includes("Allow: /") || !robotsText.inc
 const sitemap = await fetch(`${baseUrl}/sitemap.xml`);
 const sitemapText = await sitemap.text();
 const sitemapUrls = sitemapText.match(/<loc>/g)?.length ?? 0;
+if (!sitemapText.includes("<loc>https://thebasebev.com/ae/shop</loc>") || sitemapText.includes("/catalog</loc>")) {
+  failures.push("/sitemap.xml: expected the canonical shop URL and no retired catalogue URL");
+}
 if (sitemap.status !== 200 || sitemapUrls !== expectedSitemapUrls) {
   failures.push(`/sitemap.xml: expected ${expectedSitemapUrls} URLs, received ${sitemapUrls}`);
 }

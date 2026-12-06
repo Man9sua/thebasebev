@@ -54,7 +54,7 @@ export function ProductShopHero({ slug, title, lead, specification }: {
   return (
     <section className={styles.hero} aria-labelledby="product-title" data-product-shop-hero={slug}>
       <nav className={styles.breadcrumbs} aria-label="Product breadcrumb">
-        <SiteLink href="/catalog">Shop</SiteLink><span aria-hidden="true">/</span>
+        <SiteLink href="/shop">Shop</SiteLink><span aria-hidden="true">/</span>
         <span>{product.categoryLabel}</span><span aria-hidden="true">/</span><span>{product.name}</span>
       </nav>
       <div className={styles.mainPhoto}>

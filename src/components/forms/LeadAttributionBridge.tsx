@@ -343,7 +343,7 @@ export function LeadAttributionBridge() {
       })
         .then(async (response) => {
           const body = await response.json().catch(() => null);
-          if (!response.ok) {
+          if (!response.ok || body?.ok !== true) {
             throw new Error(getApiErrorMessage(body));
           }
 

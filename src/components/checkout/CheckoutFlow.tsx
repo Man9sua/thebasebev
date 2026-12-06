@@ -73,7 +73,7 @@ function PaymentReturn({ sessionId, requestedCountry }: { sessionId: string; req
   }, [confirmed, payment, sessionId, cart, sampleCart]);
 
   return <div className={`tbb ${styles.page}`}>
-    <header className={styles.header}><SiteLink href={`/${country.toLowerCase()}/catalog`} aria-label="The Base shop"><BrandLogo /></SiteLink></header>
+    <header className={styles.header}><SiteLink href={`/${country.toLowerCase()}/shop`} aria-label="The Base shop"><BrandLogo /></SiteLink></header>
     <main className={styles.content} aria-live="polite">
       <p className={styles.label}>Secure checkout{payment?.testMode === true ? " · Test mode" : ""}</p>
       <h1>{!checked ? "Checking payment" : confirmed ? "Payment received" : "Payment not confirmed"}</h1>
@@ -83,7 +83,7 @@ function PaymentReturn({ sessionId, requestedCountry }: { sessionId: string; req
         : error || "Your payment has not completed. The items remain in your basket."}</p>
       {confirmed && typeof payment?.total === "number" && <strong className={styles.amount}>{formatShopMoney(payment.total)}</strong>}
       <div className={styles.actions}>
-        <SiteLink href={`/${country.toLowerCase()}/catalog`}>Back to shop</SiteLink>
+        <SiteLink href={`/${country.toLowerCase()}/shop`}>Back to shop</SiteLink>
         <SiteLink href={`/${country.toLowerCase()}/contacts`}>Contact the team</SiteLink>
       </div>
     </main>
