@@ -18,6 +18,8 @@ type AnalyticsWindow = Window & {
   gtag?: (...args: unknown[]) => void;
 };
 
+const GA4_DESTINATION = process.env.NEXT_PUBLIC_GA_ID?.trim() || "G-VKXMKBRV73";
+
 export function trackEvent(event: string, parameters: Record<string, unknown>, userData?: Record<string, unknown>) {
   const analytics = window as AnalyticsWindow;
   const layer = (analytics.dataLayer ??= []);
@@ -27,7 +29,7 @@ export function trackEvent(event: string, parameters: Record<string, unknown>, u
   }
   // Keep consented enhanced-conversion data separate from GA4 event parameters.
   if (userData) layer.push({ user_data: userData });
-  analytics.gtag("event", event, parameters);
+  analytics.gtag("event", event, { ...parameters, send_to: GA4_DESTINATION });
   if (userData) layer.push({ user_data: null });
 }
 
