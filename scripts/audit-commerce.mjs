@@ -37,9 +37,11 @@ async function closePicker(page, picker) {
 }
 
 async function openBasket(page, kind) {
+  const shopUrl = page.url();
   await page.locator("header [data-cart-control]").click();
   const basket = page.locator(`[data-shop-drawer="${kind}"]`);
   await basket.getByRole("dialog").waitFor();
+  check(page.url() === shopUrl, "Shop: the header opens the basket without navigating");
   return basket;
 }
 
