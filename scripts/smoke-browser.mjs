@@ -74,10 +74,10 @@ function observe(page, label) {
 
 async function checkCountrySelector(page, label) {
   for (const country of ["qa", "kw"]) {
-    await page.goto(`${baseUrl}/${country}/catalog?utm_source=chatgpt.com`, { waitUntil: "domcontentloaded" });
+    await page.goto(`${baseUrl}/${country}/shop?utm_source=chatgpt.com`, { waitUntil: "domcontentloaded" });
     await page.locator("[data-shop-product]").first().waitFor();
     check((await page.locator("header button[aria-label^='Country:']").count()) === 0, `${label}: country dropdown should be removed`);
-    check(new URL(page.url()).pathname === `/${country}/catalog`, `${label}: country subfolder was lost`);
+    check(new URL(page.url()).pathname === `/${country}/shop`, `${label}: country subfolder was lost`);
     check(new URL(page.url()).searchParams.get("utm_source") === "chatgpt.com", `${label}: country route lost attribution`);
   }
   await page.goto(`${baseUrl}/ae/`, { waitUntil: "domcontentloaded" });
@@ -107,7 +107,7 @@ async function checkDistributorFinder(page, label, countryName, countryCode) {
   check((await countries.count()) === 17, `${label}: finder does not list all 17 markets`);
   const details = page.locator("#distributor-details");
   check(
-    (await details.locator('a[href="tel:+971509890429"]').count()) === 1,
+    (await details.locator('a[href="tel:+971529660133"]').count()) === 1,
     `${label}: UAE contact phone missing`,
   );
   await page.goto(`${baseUrl}/ae/find-your-distributor?market=${countryCode}`, { waitUntil: "domcontentloaded" });
@@ -129,7 +129,7 @@ async function checkDistributorFinder(page, label, countryName, countryCode) {
   );
   check(
     ((await details.getByRole("link", { name: "WhatsApp UAE team" }).getAttribute("href")) ?? "")
-      .startsWith("https://wa.me/971509890429?text="),
+      .startsWith("https://wa.me/971529660133?text="),
     `${label}: pending market does not offer the confirmed UAE contact fallback`,
   );
   await search.fill("No such country");
@@ -196,13 +196,13 @@ try {
   const history = await readOnlyContext({ viewport: { width: 390, height: 844 } });
   const historyPage = await history.newPage();
   observe(historyPage, "history");
-  await historyPage.goto(`${baseUrl}/ae/catalog`, { waitUntil: "domcontentloaded" });
+  await historyPage.goto(`${baseUrl}/ae/shop`, { waitUntil: "domcontentloaded" });
   await historyPage.goto(`${baseUrl}/ae/matcha`, { waitUntil: "domcontentloaded" });
   await Promise.all([
-    historyPage.waitForURL(`${baseUrl}/ae/catalog`, { waitUntil: "domcontentloaded" }),
+    historyPage.waitForURL(`${baseUrl}/ae/shop`, { waitUntil: "domcontentloaded" }),
     historyPage.evaluate(() => window.history.back()),
   ]);
-  check(historyPage.url().endsWith("/catalog"), "navigation: browser Back did not restore catalog");
+  check(historyPage.url().endsWith("/shop"), "navigation: browser Back did not restore catalog");
   await Promise.all([
     historyPage.waitForURL(`${baseUrl}/ae/matcha`, { waitUntil: "domcontentloaded" }),
     historyPage.evaluate(() => window.history.forward()),
@@ -219,7 +219,7 @@ try {
   await page.locator(BESTSELLERS).waitFor();
 
   const slider = page.locator("[data-home-slider]");
-  check(((await slider.locator("h1").textContent()) ?? "").trim() === "Premium Beverage Bases", "home: the slider lost the page's h1");
+  check(((await slider.locator("h1").textContent()) ?? "").trim() === "Beverage Ingredients Manufacturer in the UAE", "home: the slider must contain the UAE manufacturer heading");
   const slides = slider.locator("[aria-roledescription='slide']");
   check((await slides.count()) === 15, "home: the slider does not carry its fifteen slides");
   check((await slides.first().getAttribute("href")) === "/ae/raf-coffee", "home: the first slide must open Raf Coffee in the market");
@@ -246,16 +246,12 @@ try {
     "home: expected six bestseller cards",
   );
   check(
-    (await page.locator(`${BESTSELLERS} a`).filter({ hasText: /^All \d+ categories$/ }).getAttribute("href")) === "/ae/catalog",
+    (await page.locator(`${BESTSELLERS} a`).filter({ hasText: /^All \d+ categories$/ }).getAttribute("href")) === "/ae/shop",
     "home: the bestsellers must link to the whole catalogue",
   );
   check(
     (await page.locator("h1").count()) === 1,
     "home: expected exactly one h1",
-  );
-  check(
-    /^Premium\s+.+\s+Bases\b/.test(((await page.locator("h1").textContent()) ?? "").trim()),
-    "home: h1 must keep the production wording (Premium … Bases)",
   );
 
   const initialScrollY = await page.evaluate(() => window.scrollY);
@@ -415,7 +411,7 @@ try {
     `header: scrolled state was not applied (${JSON.stringify(headerState)})`,
   );
 
-  await page.goto(`${baseUrl}/ae/catalog`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${baseUrl}/ae/shop`, { waitUntil: "domcontentloaded" });
   await page.locator("[data-shop-product]").first().waitFor();
   await page.waitForTimeout(1_200);
   check((await page.locator("[data-shop-product]").count()) === 22, "Shop: expected 22 product cards");

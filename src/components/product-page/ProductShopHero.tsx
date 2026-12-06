@@ -13,6 +13,21 @@ import { addCartItem } from "@/lib/cart-store";
 import { formatShopMoney, getShopPackLabel, getShopUnitAmount } from "@/lib/shop-payment";
 import styles from "./ProductShopHero.module.css";
 
+// Open on the lowest-priced flavour, so the first price a visitor sees matches
+// the "From" price on the home page and the AggregateOffer.lowPrice in JSON-LD.
+function cheapestFlavor(slug: string, flavors: readonly string[]) {
+  let best = flavors[0] ?? "";
+  let bestAmount = Number.POSITIVE_INFINITY;
+  for (const flavor of flavors) {
+    const amount = getShopUnitAmount(slug, undefined, flavor);
+    if (amount !== null && amount < bestAmount) {
+      best = flavor;
+      bestAmount = amount;
+    }
+  }
+  return best;
+}
+
 export function ProductShopHero({ slug, title, lead, specification }: {
   slug: string;
   title: ReactNode;
@@ -22,7 +37,7 @@ export function ProductShopHero({ slug, title, lead, specification }: {
   const product = getShopProduct(slug);
   const country = useCountryCode();
   const cart = useCart();
-  const [flavor, setFlavor] = useState(product?.flavors[0] ?? "");
+  const [flavor, setFlavor] = useState(() => (product ? cheapestFlavor(slug, product.flavors) : ""));
   const [quantity, setQuantity] = useState(1);
   const [message, setMessage] = useState("");
   if (!product) return null;
@@ -39,7 +54,7 @@ export function ProductShopHero({ slug, title, lead, specification }: {
   return (
     <section className={styles.hero} aria-labelledby="product-title" data-product-shop-hero={slug}>
       <nav className={styles.breadcrumbs} aria-label="Product breadcrumb">
-        <SiteLink href="/catalog">Shop</SiteLink><span aria-hidden="true">/</span>
+        <SiteLink href="/shop">Shop</SiteLink><span aria-hidden="true">/</span>
         <span>{product.categoryLabel}</span><span aria-hidden="true">/</span><span>{product.name}</span>
       </nav>
       <div className={styles.mainPhoto}>
@@ -66,6 +81,7 @@ export function ProductShopHero({ slug, title, lead, specification }: {
         <div className={styles.secondary}>
           <SampleRequestModal productName={getProduct(slug)?.name} className={styles.outline} label="Request a free sample" />
           <SiteLink href="/contacts" className={styles.outline}>Get wholesale quote</SiteLink>
+          {country === "AE" && <SiteLink href="/showroom" className={styles.outline}>Book a tasting</SiteLink>}
         </div>
         {specification && <a className={styles.specification} href={specification} download>Download spec sheet (PDF)</a>}
         <ul className={styles.benefits}>

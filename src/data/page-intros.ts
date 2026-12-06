@@ -42,7 +42,7 @@ export const PAGE_OFFERS: Record<string, PageOffer[]> = {
       title: "Private Label Premixes",
       from: "From 2,000 units per SKU",
       description:
-        "Beverage premixes under your brand. 16 core product lines in powder format. " +
+        "Beverage premixes under your brand. 24 core product lines in powder format. " +
         "Fast launch and scalable production, made in the UAE.",
       image: "/images/tild6538-3838-4138-b331-356333373234__rectangle_1131_1.jpg",
     },

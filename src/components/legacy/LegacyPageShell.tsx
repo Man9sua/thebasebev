@@ -17,7 +17,7 @@ export function LegacyPageShell({
 }) {
   const pageKind = PRODUCT_ROUTES.has(page.route)
     ? "product"
-    : page.route === "/catalog"
+    : page.route === "/shop"
       ? "catalog"
       : "content";
 

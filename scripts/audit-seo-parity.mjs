@@ -207,7 +207,7 @@ async function worker() {
 await Promise.all(Array.from({ length: 1 }, () => worker()));
 
 const H1_NOT_PRESERVED = new Map([
-  ["/catalog", {
+  ["/shop", {
     h1: "Catalogue",
     target: "Shop",
     reason: "The supplied shop HTML replaces the catalogue heading; its established URL, title, description and canonical are preserved",

@@ -102,7 +102,7 @@ export function SitemapPage() {
           <section className={styles.products}>
             <header className={styles.sectionHeading}>
               <h2>Products <span aria-hidden="true">&#183;</span> {CATALOG_PRODUCTS.length} <span className={styles.desktopOnly}>categories</span></h2>
-              <Link className={styles.catalogLink} href="/catalog" prefetch={false}>Catalogue <span aria-hidden="true">&#8594;</span></Link>
+              <Link className={styles.catalogLink} href="/shop" prefetch={false}>Catalogue <span aria-hidden="true">&#8594;</span></Link>
             </header>
             <div className={styles.productGrid}>
               {PRODUCT_SECTIONS.map((section) => (

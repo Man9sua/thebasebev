@@ -132,7 +132,7 @@ async function run(label, viewport) {
     await page.waitForLoadState("load");
     await country("KW");
     await menuTo("garnish");
-    await visit("/kw/catalog");
+    await visit("/kw/shop");
     await country("KW");
     const catalogue = page.locator("main").filter({ has: page.locator("#catalog-title") });
     check(await catalogue.locator("[data-catalog-card]").count() === 22, `${label} KW catalogue: 22 product categories`);

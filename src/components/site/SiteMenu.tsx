@@ -104,7 +104,7 @@ export function SiteMenu({
                 inert={!wide && !productsOpen}
               >
                 <div className={styles.productsContentInner}>
-                  <SiteLink href="/catalog" className={styles.productsAll} onClick={onClose}>
+                  <SiteLink href="/shop" className={styles.productsAll} onClick={onClose}>
                     All
                   </SiteLink>
 

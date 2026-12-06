@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { formatShopMoney, getShopPriceRange } from "@/lib/shop-payment";
 import { productDesktop } from "@/data/product-desktop";
 import { productMargins } from "@/data/product-margins";
 import { productMobile } from "@/data/product-mobile";
@@ -71,6 +72,11 @@ export function ProductDetails({ product }: { product: Product }) {
       )
     : -1;
 
+  const range = getShopPriceRange(product.slug);
+  const priceLabel = range
+    ? `${range.min === range.max ? "" : "From "}${formatShopMoney(range.min)}`
+    : "-";
+
   return (
     <div className={styles.root} style={vars}>
       {specs.length > 0 && (
@@ -81,9 +87,7 @@ export function ProductDetails({ product }: { product: Product }) {
           <div className={styles.metrics}>
             {specs.map((spec) => {
               const label = spec.label === "Prep Time" ? "Preparation Time" : spec.label;
-              const price = /packaging/i.test(spec.label)
-                ? (product.price ?? "-")
-                : null;
+              const price = /packaging/i.test(spec.label) ? priceLabel : null;
 
               return (
                 <div key={spec.label} className={styles.metric}>

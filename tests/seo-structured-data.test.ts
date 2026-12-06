@@ -1,17 +1,24 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { productSchema } from "../src/lib/structured-data";
-import { rewriteLegacyStructuredData } from "../src/lib/legacy-structured-data";
+import { getLegacyStructuredData, rewriteLegacyStructuredData } from "../src/lib/legacy-structured-data";
+import { ABOUT_FAQS } from "../src/components/about/about-faqs";
 
-test("quotation products do not publish fabricated images, prices or stock", () => {
+test("quotation products do not publish fabricated images or prices", () => {
   const schema = JSON.parse(productSchema({ name: "Electrolyte", description: "Drink mix", path: "/electrolyte", price: null }));
   assert.equal(schema.url, "https://thebasebev.com/ae/electrolyte");
   assert.equal(schema.manufacturer["@id"], "https://thebasebev.com/#organization");
   assert.equal(schema.offers, undefined);
   assert.equal(schema.image, undefined);
-  const priced = JSON.parse(productSchema({ name: "Milkshake", description: "Drink mix", path: "/milkshake", image: "/images/pack-milkshake.webp", price: "45.38 AED" }));
-  assert.equal(priced.offers.price, "45.38");
-  assert.equal(priced.offers.availability, undefined);
+  const single = JSON.parse(productSchema({ name: "Milkshake", description: "Drink mix", path: "/milkshake", price: { min: 4538, max: 4538 } }));
+  assert.equal(single.offers["@type"], "Offer");
+  assert.equal(single.offers.price, "45.38");
+  const range = JSON.parse(productSchema({ name: "Matcha", description: "Drink mix", path: "/matcha", sku: "matcha", price: { min: 3081, max: 7042 } }));
+  assert.equal(range.offers["@type"], "AggregateOffer");
+  assert.equal(range.offers.lowPrice, "30.81");
+  assert.equal(range.offers.highPrice, "70.42");
+  assert.equal(range.offers.availability, "https://schema.org/InStock");
+  assert.equal(range.sku, "matcha");
 });
 
 test("legacy schema resolves company identity and assets without retaining replaced FAQs", () => {
@@ -31,4 +38,18 @@ test("legacy schema resolves company identity and assets without retaining repla
   assert.ok(graph[1].numberOfItems > 16);
   assert.equal(graph[1].itemListElement.length, graph[1].numberOfItems);
   assert.ok(graph[1].itemListElement.every((item: { url: string }) => item.url.startsWith("https://thebasebev.com/ae/")));
+});
+
+test("the company node publishes current figures and contacts, and About drops the Tilda FAQ", () => {
+  const graph = getLegacyStructuredData("page62588185.html", { omitFaq: true })
+    .map((block) => JSON.parse(block))
+    .flatMap((block) => block["@graph"] ?? [block]);
+  const organization = graph.find((item) => item["@id"] === "https://thebasebev.com/#organization");
+  assert.match(organization.description, /600\+ flavours across 24 product lines/);
+  assert.match(organization.description, /26 countries/);
+  assert.match(organization.description, /20 years of experience/);
+  assert.equal(organization.telephone, "+971-4-280-0375");
+  assert.ok(organization.sameAs.includes("https://www.pinterest.com/thebasebev/"));
+  assert.equal(graph.some((item) => item["@type"] === "FAQPage"), false);
+  assert.ok(ABOUT_FAQS.every(({ answer }) => !/790|24\+ markets/.test(answer)));
 });

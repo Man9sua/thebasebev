@@ -9,6 +9,7 @@ import { PrivateLabelPage } from "@/components/private-label/PrivateLabelPage";
 import { ResourcesPage } from "@/components/resources/ResourcesPage";
 import { CertificatesPage, CookiePolicyPage, RequestSamplesPage } from "@/components/site/SupportPages";
 import { ShopPage } from "@/components/shop/ShopPage";
+import { ShowroomPage } from "@/components/showroom/ShowroomPage";
 import { DistributorsPage } from "@/components/distributors/DistributorsPage";
 import { RndPage } from "@/components/rnd/RndPage";
 import { ContactPage } from "@/components/contact/ContactPage";
@@ -52,6 +53,7 @@ import { breadcrumbList, faqPage, productSchema, type Crumb } from "@/lib/struct
 import fs from "node:fs";
 import path from "node:path";
 import { publicPath, publicUrl } from "@/lib/site-paths";
+import { getShopPriceRange } from "@/lib/shop-payment";
 import {
   getSitePage,
   getStaticSiteParams,
@@ -191,7 +193,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
       "geo.placename": "Dubai, United Arab Emirates",
       "business:contact_data:locality": "Dubai",
       "business:contact_data:country_name": "United Arab Emirates",
-      "business:contact_data:phone_number": "+971509890429",
+      "business:contact_data:phone_number": "+971529660133",
     },
   };
 }
@@ -199,9 +201,10 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
 const ZOOM_CALL_RECORD = "rec2503542591";
 
 const CRUMB_NAMES: Record<string, string> = {
-  "/catalog": "Shop",
+  "/shop": "Shop",
   "/about-us": "About Us",
   "/contacts": "Contacts",
+  "/showroom": "Showroom",
   "/distributors": "Distributors",
   "/rnd": "R&D",
   "/private-labeling": "Private Labeling",
@@ -237,13 +240,15 @@ function breadcrumbsFor(route: string): Crumb[] | null {
 
   const product = getProduct(route.slice(1));
   if (product) {
-    return [HOME, { name: crumbName("/catalog"), path: "/catalog" }, { name: product.name, path: route }];
+    return [HOME, { name: crumbName("/shop"), path: "/shop" }, { name: product.name, path: route }];
   }
 
   if (!getSitePage(route)) return null;
   const parent = route.startsWith("/resources/") ? [{ name: crumbName("/resources"), path: "/resources" }] : [];
   return [HOME, ...parent, { name: crumbName(route), path: route }];
 }
+
+const ABOUT_FAQ_SCHEMA = faqPage(ABOUT_FAQS.map(({ question, answer }) => ({ q: question, a: answer })));
 
 function productStructuredData(route: string) {
   const product = getProduct(route.slice(1));
@@ -255,7 +260,8 @@ function productStructuredData(route: string) {
     description: getSitePage(route)?.description || product.description,
     path: product.route,
     image: image && fs.existsSync(path.join(process.cwd(), "public", image)) ? image : undefined,
-    price: product.price,
+    sku: product.slug,
+    price: getShopPriceRange(product.slug),
   });
 }
 
@@ -322,17 +328,19 @@ async function RouteBody({ params }: RouteProps) {
 
   const supportPage = route === "/find-your-distributor" ? <DistributorFinderPage />
     : route === "/careers" ? <main><CareersSection standalone /></main>
+    : route === "/showroom" ? <main><ShowroomPage /></main>
     : route === "/request-samples" ? <RequestSamplesPage />
     : route === "/certificates" ? <CertificatesPage />
     : route === "/faq" ? <main><AboutFaq standalone /></main>
     : route === "/cookie-policy" ? <CookiePolicyPage /> : null;
   if (supportPage) return <div className="tbb">
-    {route === "/faq" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqPage(ABOUT_FAQS.map(({ question, answer }) => ({ q: question, a: answer }))) }} />}
+    {route === "/faq" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ABOUT_FAQ_SCHEMA }} />}
     <SiteHeader />{supportPage}<SiteFooter />
   </div>;
 
   if (route === "/about-us") {
-    const structuredData = getLegacyStructuredData(page.file);
+    // The visible FAQ replaced the Tilda one, so its markup comes from ABOUT_FAQS too.
+    const structuredData = [...getLegacyStructuredData(page.file, { omitFaq: true }), ABOUT_FAQ_SCHEMA];
     return (
       <div className="tbb">
         {structuredData.map((block, index) => (
@@ -352,7 +360,7 @@ async function RouteBody({ params }: RouteProps) {
   if (!page.usesSharedShell) return <LegacyDocument page={page} />;
 
   if (
-    route === "/catalog" ||
+    route === "/shop" ||
     route === "/contacts" ||
     route === "/rnd" ||
     route === "/distributors"
@@ -373,7 +381,7 @@ async function RouteBody({ params }: RouteProps) {
           noHeroScrim={overHero}
           darkHero={route === "/rnd" || route === "/distributors"}
         />
-        {route === "/catalog" ? (
+        {route === "/shop" ? (
           <ShopPage />
         ) : route === "/rnd" ? (
           <RndPage />

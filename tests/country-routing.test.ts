@@ -11,7 +11,7 @@ import retiredRedirects from "../src/data/legacy-route-redirects.json";
 import publicRoutes from "../src/data/public-route-paths.json";
 
 const expectedCodes = ["AE", "SA", "QA", "KW", "OM", "BH", "EG", "IQ", "JO", "PS", "LB", "TR", "KZ", "UZ", "KG", "TM", "AZ"];
-const blockedPaths = ["/api/leads", "/api/health", "/_next/static/app.js", "/__static_pages/ae.html", "/images/logo.webp", "/css/custom.css", "/js/app.js", "/video/film.mp4", "/files/spec.pdf", "/fonts/exo.woff2", "/robots.txt", "/sitemap.xml", "/rss.xml", "/favicon.ico"];
+const blockedPaths = ["/api/leads", "/api/health", "/_next/static/app.js", "/__static_pages/ae.html", "/images/logo.webp", "/css/custom.css", "/js/app.js", "/video/film.mp4", "/files/spec.pdf", "/fonts/exo.woff2", "/robots.txt", "/sitemap.xml", "/rss.xml", "/llms.txt", "/favicon.ico"];
 
 test("the country allowlist is exactly the 17 approved markets", () => {
   assert.deepEqual(countryPaths.COUNTRY_CODES, expectedCodes);
@@ -25,7 +25,7 @@ for (const code of expectedCodes) {
     assert.equal(countryPaths.switchCountryPath("/qa/milkshake?utm_source=chatgpt.com&utm_content=a%2Bb#questions", code), `${prefix}/milkshake?utm_source=chatgpt.com&utm_content=a%2Bb#questions`);
     assert.equal(countryPaths.countryPath("/ae/rnd#rnd-form", code), `${prefix}/rnd#rnd-form`);
     assert.equal(countryPaths.countryPath("/", code), prefix);
-    assert.equal(countryPaths.countryCodeFromPath(`${prefix}/catalog`), code);
+    assert.equal(countryPaths.countryCodeFromPath(`${prefix}/shop`), code);
     assert.equal(countryPaths.toDefaultCountryPath(`${prefix}/milkshake`), "/ae/milkshake");
     assert.equal(countryPaths.toDefaultCountryPath(prefix), "/ae");
   });
@@ -34,7 +34,7 @@ for (const code of expectedCodes) {
 test("ordinary links retain deliberate cross-country destinations", () => {
   assert.equal(countryPaths.countryPath("/kw/find-your-distributor?market=KW#contact", "QA"), "/kw/find-your-distributor?market=KW#contact");
   assert.equal(countryPaths.countryPath("/resources/blog", "QA"), "/qa/resources/blog");
-  assert.equal(countryPaths.countryPath("/ae/catalog", "unsupported"), "/ae/catalog");
+  assert.equal(countryPaths.countryPath("/ae/shop", "unsupported"), "/ae/shop");
 });
 
 test("the standalone checkout keeps its technical URL for every country", () => {
@@ -46,7 +46,7 @@ test("the standalone checkout keeps its technical URL for every country", () => 
 });
 
 test("external URLs, assets and public APIs are not country-prefixed or aliased", () => {
-  for (const href of ["https://example.com/ae/about", "//example.com/image.webp", "mailto:info@thebasebev.com", "tel:+971509890429", "#questions", ...blockedPaths]) {
+  for (const href of ["https://example.com/ae/about", "//example.com/image.webp", "mailto:info@thebasebev.com", "tel:+971529660133", "#questions", ...blockedPaths]) {
     assert.equal(countryPaths.countryPath(href, "QA"), href);
     assert.equal(countryPaths.switchCountryPath(href, "QA"), href);
   }
@@ -103,6 +103,19 @@ function workerForTest(): TestWorker {
   }, { timeout: 1000 });
   return moduleBox.exports.default;
 }
+
+test("old catalogue links redirect directly to the shop with attribution and cart state", async () => {
+  const worker = workerForTest();
+  const query = "?utm_source=chatgpt.com&cart=open";
+  for (const prefix of ["", ...expectedCodes.map(code => `/${code.toLowerCase()}`)]) {
+    const response = await worker.fetch(new Request(`https://preview.workers.dev${prefix}/catalog${query}`), {
+      APP_ENV: "staging", ASSETS: { async fetch() { throw new Error("Expected a redirect before the asset lookup"); } },
+    }, {});
+    assert.equal(response.status, 301);
+    assert.equal(response.headers.get("location"), `https://preview.workers.dev${prefix || "/ae"}/shop${query}`);
+  }
+  assert.equal(publicPath("/ae/catalog#products"), "/ae/shop#products");
+});
 
 test("all country documents reuse one existing HTML asset and retain preview headers", async () => {
   const worker = workerForTest();

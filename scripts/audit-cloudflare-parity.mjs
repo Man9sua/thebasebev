@@ -13,11 +13,18 @@ for (const [label, value] of [["source", sourceOrigin], ["target", targetOrigin]
 
 const publicRoute = (route) => route === "/" ? "/ae" : `/ae${route}`;
 
+const productionSource = sourceOrigin === "https://thebasebev.com";
+
+function sourcePath(route) {
+  if (productionSource) return publicRoute(route);
+  return route === "/shop" ? "/catalog" : route;
+}
+
 const publicCanonical = (canonical) => {
   if (!canonical) return canonical;
   const url = new URL(canonical);
   if (url.origin !== "https://thebasebev.com") return canonical;
-  url.pathname = publicRoute(url.pathname);
+  url.pathname = publicRoute(url.pathname === "/catalog" ? "/shop" : url.pathname);
   return url.toString();
 };
 
@@ -27,7 +34,7 @@ const routes = [
   "/resources/glossary", "/resources/tools", "/rnd", "/raf-coffee", "/cream-latte",
   "/chai-latte", "/milkshake", "/frappe", "/iced-tea", "/cordial", "/topping",
   "/matcha", "/chocolate", "/sugar-syrup", "/vending", "/jam", "/garnish",
-  "/sugar-free", "/tea", "/catalog", "/thank-you-order", "/terms", "/privacy",
+  "/sugar-free", "/tea", "/shop", "/thank-you-order", "/terms", "/privacy",
   "/thank-you-form", "/retail", "/knowledge-recipes", "/not-found",
 ];
 
@@ -36,7 +43,7 @@ const redirects = new Map([
   ["/page65953593.html", "/"],
   ["/raf-cofeee", "/raf-coffee"],
   ["/raf-cofee", "/raf-coffee"],
-  ["/functional-wellness", "/catalog"],
+  ["/functional-wellness", "/shop"],
 ]);
 
 const retiredLegacyRedirects = JSON.parse(fs.readFileSync("src/data/legacy-route-redirects.json", "utf8"));
@@ -45,7 +52,7 @@ const targetOnlyRedirects = new Map([...retiredLegacyRedirects.map(({ source, de
 const intentionalContentMigrations = new Set([
   "/",
   "/about-us",
-  "/catalog",
+  "/shop",
   "/contacts",
   "/distributors",
   "/private-labeling",
@@ -230,8 +237,11 @@ async function worker() {
   while (cursor < routes.length) {
     const index = cursor++;
     const route = routes[index];
-    const [source, target] = await Promise.all([inspect(sourceOrigin, route), inspect(targetOrigin, publicRoute(route))]);
-    const expectedCanonical = publicCanonical(source.canonical);
+    const [source, target] = await Promise.all([inspect(sourceOrigin, sourcePath(route)), inspect(targetOrigin, publicRoute(route))]);
+    const expectedCanonical = productionSource ? source.canonical : publicCanonical(source.canonical);
+    if (productionSource && (/noindex|nofollow/i.test(source.xRobots) || !/noindex/i.test(target.xRobots) || !/nofollow/i.test(target.xRobots))) {
+      failures.push(`${route}: expected indexable production and noindex, nofollow staging`);
+    }
     const intentionalShellFields = new Set([
       "cabinetLinks",
       "h2",
@@ -244,6 +254,7 @@ async function worker() {
       (key) =>
         JSON.stringify(source[key]) !== JSON.stringify(target[key]) &&
         !intentionalShellFields.has(key) &&
+        !(productionSource && key === "xRobots") &&
         !(key === "h1" && preservesIntentionalH1(route, source, target)) &&
         !(key === "canonical" && target.canonical === expectedCanonical),
     );
@@ -283,7 +294,7 @@ for (const [route, expected] of redirects) {
   );
   if (
     signatures[0].status !== 301 ||
-    signatures[0].destination !== expected ||
+    signatures[0].destination !== sourcePath(expected) ||
     signatures[1].status !== 301 ||
     signatures[1].destination !== publicRoute(expected)
   ) {

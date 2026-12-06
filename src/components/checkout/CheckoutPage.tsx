@@ -208,7 +208,7 @@ export function CheckoutPage() {
     [kind, country, shippingMethod, cart.items]);
   const quoteNeeded = !SHOP_ORDER_PAYMENTS_READY || !quote.ready || !hasPayableVariants(kind, items)
     || items.length + (quote.shipping ? 1 : 0) > 100 || (quote.total ?? 0) > 99_999_999 || (isSample && deliveryPayment === "dhl-account");
-  const shopHref = `/${country.toLowerCase()}/catalog`;
+  const shopHref = `/${country.toLowerCase()}/shop`;
   const contactFields = isSample ? BUSINESS_FIELDS : CONTACT_FIELDS;
   const addressFields = isSample ? SAMPLE_ADDRESS_FIELDS : ADDRESS_FIELDS;
   const empty = cart.ready && lines.length === 0;
