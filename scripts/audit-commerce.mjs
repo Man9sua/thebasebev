@@ -84,8 +84,8 @@ async function shopBaskets(page) {
   const checkout = basket.getByRole("link", { name: "Checkout", exact: true });
   const destination = new URL(await checkout.getAttribute("href"), baseUrl);
   check(destination.origin === new URL(baseUrl).origin && destination.pathname === "/checkout"
-    && destination.searchParams.get("country") === "AE" && destination.searchParams.get("kind") === "products",
-  "Shop: paid checkout stays on this site with country and kind");
+    && destination.searchParams.get("country") === "AE" && !destination.searchParams.has("kind"),
+  "Shop: paid checkout stays on this site with the selected country");
   const configResponse = page.waitForResponse(response => new URL(response.url()).pathname === "/api/checkout/stripe/config" && response.request().method() === "GET");
   await checkout.click();
   const paymentConfig = (await (await configResponse).json()).payment;
