@@ -19,7 +19,7 @@ export const MARKETS: readonly Market[] = DISTRIBUTOR_MARKETS.map((market) => ({
 
 export const CURRENT_MARKET = MARKETS.find((market) => market.code === "AE")!;
 
-export const SHOP_URL = "/catalog";
+export const SHOP_URL = "/shop";
 
 export const ODOO_ACCOUNT_URL = "https://odoo.thebasebev.com/my";
 

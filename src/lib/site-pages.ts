@@ -47,7 +47,7 @@ const friendlyRoutes: RouteDefinition[] = [
   { route: "/garnish", file: "page62576005.html", indexable: true },
   { route: "/sugar-free", file: "page62578053.html", indexable: true },
   { route: "/tea", file: "page62581091.html", indexable: true },
-  { route: "/catalog", file: "page114743626.html", indexable: true },
+  { route: "/shop", file: "page114743626.html", indexable: true },
   { route: "/thank-you-order", file: "page77299576.html", indexable: false },
   { route: "/terms", file: "page68443067.html", indexable: false },
   { route: "/privacy", file: "page68443503.html", indexable: false },
@@ -526,7 +526,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     title: "Beverage Ingredients Manufacturer in UAE | The Base",
     description: "UAE manufacturer of beverage ingredients for cafés and distributors: 600+ flavours, purées and sauces. HACCP, ISO 22000, Halal. No minimum order, free samples.",
   },
-  "/catalog": {
+  "/shop": {
     title: "Beverage Ingredients Catalog: Frappe, Matcha, Purées | The Base",
     description: "24 lines of beverage ingredients for HoReCa: frappe, matcha, chocolate, chai, milkshake, iced tea, purées and sauces. UAE prices and next-day delivery.",
   },

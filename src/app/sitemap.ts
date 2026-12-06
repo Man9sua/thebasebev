@@ -33,11 +33,11 @@ const auditedLastModified = {
   "/garnish": "2026-08-20T14:19:23+00:00",
   "/sugar-free": "2026-08-20T14:19:25+00:00",
   "/tea": "2026-08-20T14:19:26+00:00",
-  "/catalog": "2026-08-20T14:19:28+00:00",
+  "/shop": "2026-12-07",
 } as const;
 
 const UPDATED_LAST_MODIFIED = "2026-10-07T00:00:00+00:00";
-const updatedRoutes = new Set(["/about-us", "/private-labeling", "/resources", "/sitemap", "/catalog", "/distributors", ...PRODUCTS.map((product) => product.route)]);
+const updatedRoutes = new Set(["/about-us", "/private-labeling", "/resources", "/sitemap", "/distributors", ...PRODUCTS.map((product) => product.route)]);
 
 function languages(url: string) {
   return { languages: { en: url, "x-default": url } };

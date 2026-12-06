@@ -10,7 +10,7 @@ export function RequestSamplesPage() {
     <p className={styles.intro}>Tell us what you serve and which the Base products you would like to test. Our team will confirm suitable samples and delivery arrangements.</p>
     <div className={styles.links}>
       <SampleRequestModal className={styles.button} label="Request samples" />
-      <SiteLink href="/catalog">Explore the range →</SiteLink>
+      <SiteLink href="/shop">Explore the range →</SiteLink>
     </div>
   </main>;
 }

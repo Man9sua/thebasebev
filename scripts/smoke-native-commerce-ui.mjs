@@ -17,7 +17,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
 
-  await page.goto(`${baseUrl}/catalog`, { waitUntil: "networkidle" });
+  await page.goto(`${baseUrl}/shop`, { waitUntil: "networkidle" });
   check((await page.locator("[data-catalog-card]").count()) === 16, "catalog did not render 16 cards immediately");
   check((await page.locator("[data-catalog-filters] button").count()) === 5, "catalog filter count changed");
   check((await page.locator(".t706__cartwin-content").count()) === 0, "legacy Tilda cart remained in DOM");
@@ -60,7 +60,7 @@ try {
 
   await page.evaluate(() => localStorage.removeItem("thebase:cart:v2"));
   await page.goto(`${baseUrl}/checkout`, { waitUntil: "domcontentloaded" });
-  await page.waitForURL(`${baseUrl}/catalog`);
+  await page.waitForURL(`${baseUrl}/shop`);
 
   await page.route("**/api/leads", (route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true }) }),
@@ -101,8 +101,8 @@ try {
   await page.waitForURL(`${baseUrl}/thank-you-form`);
 
   await page.goto(`${baseUrl}/matcha`, { waitUntil: "networkidle" });
-  await page.locator('section[aria-labelledby="product-title"] a[href="/catalog"]').click();
-  await page.waitForURL(`${baseUrl}/catalog`);
+  await page.locator('section[aria-labelledby="product-title"] a[href="/shop"]').click();
+  await page.waitForURL(`${baseUrl}/shop`);
   await page.waitForTimeout(1_200);
   check(
     (await page.locator("[data-catalog-card]").count()) === 16,
@@ -120,7 +120,7 @@ try {
 
   const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const mobilePage = await mobileContext.newPage();
-  await mobilePage.goto(`${baseUrl}/catalog`, { waitUntil: "networkidle" });
+  await mobilePage.goto(`${baseUrl}/shop`, { waitUntil: "networkidle" });
   check((await mobilePage.locator("[data-catalog-card]").count()) === 16, "mobile catalog lost products");
   const mobileOverflow = await mobilePage.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

@@ -26,7 +26,7 @@ export function ThankYouPage() {
             >
               Book a Zoom call
             </a>
-            <SiteLink href="/catalog" className={`${styles.button} ${styles.buttonOutline}`}>
+            <SiteLink href="/shop" className={`${styles.button} ${styles.buttonOutline}`}>
               Browse the catalogue
             </SiteLink>
           </div>

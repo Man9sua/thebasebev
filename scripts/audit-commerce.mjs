@@ -17,7 +17,7 @@ function check(condition, message) {
 }
 
 async function openShop(page, country = "AE") {
-  await page.goto(`${baseUrl}/${country.toLowerCase()}/catalog`, { waitUntil: "load" });
+  await page.goto(`${baseUrl}/${country.toLowerCase()}/shop`, { waitUntil: "load" });
   await page.locator("[data-shop-product]").first().waitFor();
   const cookies = page.getByRole("region", { name: "Cookies", exact: true });
   if (await cookies.isVisible()) await cookies.getByRole("button", { name: "Reject", exact: true }).click();
@@ -197,7 +197,7 @@ try {
   });
   const page = await context.newPage();
 
-  for (const route of ["/catalog", "/matcha", "/electrolyte", "/find-your-distributor", "/catalog/tproduct/975474893862-matcha"]) {
+  for (const route of ["/shop", "/matcha", "/electrolyte", "/find-your-distributor", "/catalog/tproduct/975474893862-matcha"]) {
     await page.goto(`${baseUrl}${route.includes("/tproduct/") ? route : `/ae${route}`}`, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(3_500);
 
@@ -258,15 +258,15 @@ try {
     }
     if (!audit.nativeCartControl) failures.push(`${route}: native header basket is missing`);
     if (audit.legacyCartNodes > 0) failures.push(`${route}: legacy Tilda cart is still mounted`);
-    if (route === "/catalog" && audit.catalogCards.length !== 22) {
-      failures.push(`/catalog: expected 22 visible catalogue cards, received ${audit.catalogCards.length}`);
+    if (route === "/shop" && audit.catalogCards.length !== 22) {
+      failures.push(`/shop: expected 22 visible catalogue cards, received ${audit.catalogCards.length}`);
     }
 
-    if (route === "/catalog") {
-      check(await page.locator("[data-shop-choose]").count() === 22, "/catalog: every range opens a native flavour picker");
-      check(audit.catalogCards.filter(card => card.price === "approved").length === 17, "/catalog: 17 ranges display approved prices");
-      check(audit.catalogCards.filter(card => card.price === "pending").length === 5, "/catalog: five ranges without matching source prices remain on request");
-      check(!/\bVAT\b/i.test(await page.locator("main").innerText()), "/catalog: VAT details are reserved for checkout");
+    if (route === "/shop") {
+      check(await page.locator("[data-shop-choose]").count() === 22, "/shop: every range opens a native flavour picker");
+      check(audit.catalogCards.filter(card => card.price === "approved").length === 17, "/shop: 17 ranges display approved prices");
+      check(audit.catalogCards.filter(card => card.price === "pending").length === 5, "/shop: five ranges without matching source prices remain on request");
+      check(!/\bVAT\b/i.test(await page.locator("main").innerText()), "/shop: VAT details are reserved for checkout");
     }
 
     if (route === "/matcha") {

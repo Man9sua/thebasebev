@@ -8,6 +8,7 @@ export function publicPath(href: string) {
   const suffixAt = href.search(/[?#]/);
   const pathname = suffixAt < 0 ? href : href.slice(0, suffixAt);
   const suffix = suffixAt < 0 ? "" : href.slice(suffixAt);
+  if (/^\/(?:ae\/)?catalog\/?$/.test(pathname)) return `${PUBLIC_PREFIX}/shop${suffix}`;
   if (pathname === PUBLIC_PREFIX || pathname.startsWith(`${PUBLIC_PREFIX}/`) || unprefixed.test(pathname)) {
     return href;
   }

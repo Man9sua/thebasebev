@@ -13,11 +13,24 @@ export type AnalyticsFormType =
   | "distributor"
   | "order";
 
-type DataLayerWindow = Window & { dataLayer?: Array<Record<string, unknown>> };
+type AnalyticsWindow = Window & {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+};
 
-export function pushDataLayer(entry: Record<string, unknown>) {
-  const layer = ((window as DataLayerWindow).dataLayer ??= []);
-  layer.push(entry);
+const GA4_DESTINATION = process.env.NEXT_PUBLIC_GA_ID?.trim() || "G-VKXMKBRV73";
+
+export function trackEvent(event: string, parameters: Record<string, unknown>, userData?: Record<string, unknown>) {
+  const analytics = window as AnalyticsWindow;
+  const layer = (analytics.dataLayer ??= []);
+  if (!analytics.gtag) {
+    layer.push({ event, ...parameters });
+    return;
+  }
+  // Keep consented enhanced-conversion data separate from GA4 event parameters.
+  if (userData) layer.push({ user_data: userData });
+  analytics.gtag("event", event, { ...parameters, send_to: GA4_DESTINATION });
+  if (userData) layer.push({ user_data: null });
 }
 
 function analyticsFormType(form: HTMLFormElement, type: LeadFormType): AnalyticsFormType | null {
@@ -51,29 +64,27 @@ export function trackLeadSuccess(form: HTMLFormElement, lead: LeadDetails) {
   const context = { page_path: window.location.pathname, ...pageMarket(window.location.pathname) };
 
   if (lead.formType === "careers") {
-    pushDataLayer({ event: "careers_apply", ...context });
+    trackEvent("careers_apply", context);
     return;
   }
 
   // "Existing order" on the contact form is support traffic, not a new lead.
   if (lead.formType === "contact" && lead.product?.toLowerCase() === "existing order") {
-    pushDataLayer({ event: "existing_order", ...context });
+    trackEvent("existing_order", context);
     return;
   }
 
   const userData = consentSnapshot()?.marketing && (lead.email || lead.phone)
-    ? { user_data: { email: lead.email, phone_number: lead.phone } }
-    : {};
+    ? { email: lead.email, phone_number: lead.phone }
+    : undefined;
 
-  pushDataLayer({
-    event: "generate_lead",
+  trackEvent("generate_lead", {
     form_type: analyticsFormType(form, lead.formType),
     inquiry_type: lead.product,
     product: form.dataset.analyticsProduct,
     country: lead.country,
     ...context,
-    ...userData,
-  });
+  }, userData);
 }
 
 type ContactMethod = "whatsapp" | "phone" | "email";
@@ -94,8 +105,7 @@ export function trackContactClick(event: MouseEvent) {
   if (!link) return;
   const method = contactMethod(link);
   if (!method) return;
-  pushDataLayer({
-    event: "contact_click",
+  trackEvent("contact_click", {
     method,
     page_path: window.location.pathname,
     ...pageMarket(window.location.pathname),
