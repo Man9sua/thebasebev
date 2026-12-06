@@ -1,12 +1,10 @@
 import { Faq, Hero } from "../blocks";
 import {
-  FamilyFlavours,
   FamilyInside,
   FamilyPage,
   FamilySection,
   FamilyStats,
   FamilySteps,
-  RndBand,
   familyFaqClass,
 } from "../familyB";
 import type { ProductPageProps } from "../types";
@@ -70,28 +68,6 @@ export function VendingPage({ product }: ProductPageProps) {
         />
       </FamilySection>
 
-      <FamilySection title="Five flavours" label="Flavours">
-        <FamilyFlavours
-          columns={5}
-          ratio="4 / 3"
-          nameLeading="1.25"
-          items={[
-            { name: "Chocolate", color: "#5A3527" },
-            { name: "Chocolate No Added Sugar", color: "#3E2A22" },
-            { name: "Karak", color: "#C08A55" },
-            { name: "Matcha", color: "#7DAA5A" },
-            { name: "Banana Ice Cream Salted Caramel", color: "#E8C77A" },
-          ]}
-        />
-        <RndBand
-          title="Your own flavour"
-          text={{
-            desktop: "Custom flavours and dosing for your machine model.",
-            mobile: "Custom flavours and dosing for your machine.",
-          }}
-        />
-      </FamilySection>
-
       <FamilyInside
         caption={{ desktop: "Per serving 20 g", mobile: "Per 20 g" }}
         rows={[
@@ -116,7 +92,7 @@ export function VendingPage({ product }: ProductPageProps) {
         }
       />
 
-      <Faq productName={product.name} items={faq} line={null} distributor={false} className={familyFaqClass} />
+      <Faq items={faq} line={null} distributor={false} className={familyFaqClass} />
     </FamilyPage>
   );
 }

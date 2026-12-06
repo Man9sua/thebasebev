@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import {
   Faq,
-  Flavours,
   Hero,
   Info,
   Inside,
@@ -16,7 +15,6 @@ import {
   type NutritionSet,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
-import local from "./RafCoffee.module.css";
 
 const SLUG = "raf-coffee";
 
@@ -139,21 +137,6 @@ export function RafCoffeePage({ product, assets }: ProductPageProps) {
         </p>
       </Section>
 
-      <Section title="Seven flavours" label="Flavours">
-        <Flavours
-          className={local.flavours}
-          items={[
-            { name: "Vanilla", color: "#F1E3C2" },
-            { name: "Salted Caramel", color: "#D9A86A" },
-            { name: "Banana Ice Cream", color: "#F2DA7A" },
-            { name: "Pineapple Caramel", color: "#E9B95A" },
-            { name: "Ptichye Moloko", color: "#EDE4D6" },
-            { name: "Raspberry Coconut", color: "#EBA2B2" },
-            { name: "Spanish Peach", color: "#F2B48A" },
-          ]}
-        />
-      </Section>
-
       <Inside
         sets={nutrition}
         side={
@@ -181,7 +164,7 @@ export function RafCoffeePage({ product, assets }: ProductPageProps) {
         }
       />
 
-      <Faq productName={product.name} items={faq} />
+      <Faq items={faq} />
     </main>
   );
 }

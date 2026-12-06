@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import {
   Faq,
-  Flavours,
   Hero,
   Info,
   Inside,
@@ -141,19 +140,6 @@ export function ToppingPage({ product, assets }: ProductPageProps) {
         </p>
       </Section>
 
-      <Section title="Four flavours" label="Flavours">
-        <Flavours
-          className={local.flavours}
-          columns={5}
-          items={[
-            { name: "Classic Cheese Cream", color: "#F3EBD8", ink: "#0E0E0E" },
-            { name: "Coffee Crème", color: "#C9A98A", ink: "#0E0E0E" },
-            { name: "Cherry", color: "#C9364A", ink: "#FBEFF1" },
-            { name: "Hibiscus", color: "#B8325E", ink: "#FBEFF1" },
-          ]}
-        />
-      </Section>
-
       <Inside
         className={local.inside}
         sets={nutrition}
@@ -191,7 +177,7 @@ export function ToppingPage({ product, assets }: ProductPageProps) {
         }
       />
 
-      <Faq productName={product.name} items={faq} />
+      <Faq items={faq} />
     </main>
   );
 }

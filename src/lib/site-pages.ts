@@ -575,7 +575,7 @@ const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/find-your-distributor", title: "Find Your Distributor | The Base", description: "Find THE BASE beverage supply contacts across 17 markets. Contact our UAE team, request samples or enquire about distribution in your country." },
   { route: "/showroom", title: "Showroom & Tasting in Al Quoz, Dubai | The Base", description: "Book a free tasting at THE BASE showroom in Al Quoz Industrial Area 2, Dubai. Try our beverage ingredients on a working bar, Monday to Saturday 9:00 to 18:00." },
   { route: "/careers", title: "Careers at THE BASE | UAE Beverage Manufacturing", description: "Join THE BASE in UAE. Tell us about your experience in production, quality, logistics, sales, marketing or beverage development." },
-  { route: "/request-samples", title: "Request Beverage Samples | The Base UAE", description: "Request THE BASE beverage samples for your café, bar or hospitality business. Share your menu requirements with our UAE team." },
+  { route: "/request-samples", title: "Develop Your Own Flavour | The Base UAE", description: "Develop a custom beverage flavour for your café, bar or hospitality business with our R&D team in Dubai." },
   { route: "/certificates", title: "Quality & Certificates | The Base", description: "Learn about THE BASE quality standards, HACCP and Halal documentation. Request product-specific certificates and specifications from our team." },
   { route: "/faq", title: "Frequently Asked Questions | The Base", description: "Answers about THE BASE beverage production, private label, custom R&D, samples, storage and distribution." },
   { route: "/cookie-policy", title: "Cookie Policy | The Base", description: "How THE BASE uses necessary storage, analytics and marketing consent. Manage your cookie preferences at any time." },
@@ -665,6 +665,9 @@ export function getSitePage(route: string): SitePage | undefined {
     removeLegacyAnalyticsRuntime,
     (value) => dropReplacedRecords(value, definition.file),
     (value) => dropTemplateDebris(value, definition.file),
+    (value) => value.replace(/<a\b[^>]*\bhref=(["'])(?:(?:https?:\/\/(?:www\.)?thebasebev\.com)?\/?)#sample\1[^>]*>[\s\S]*?<\/a>/gi,
+      (anchor) => anchor.replace(/\bhref=(["'])[^"']*#sample\1/i, 'href="/rnd#rnd-form"')
+        .replace(/(?:request|get|order)(?: a)?(?: free)? samples?/gi, "My own Flavour")),
     relinkBlogPosts,
     (value) => normalizeContentLandmarks(value, definition.file),
     (value) => stabilizeCatalogRuntime(value, definition.file),

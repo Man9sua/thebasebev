@@ -543,18 +543,17 @@ test("approved VAT cannot be silently omitted from a Stripe charge", async () =>
   assert.equal(calls, 0);
 });
 
-test("approved UAE checkout taxes goods and delivery while samples remain free", async () => {
+test("approved UAE checkout taxes goods and delivery", async () => {
   let params: Stripe.Checkout.SessionCreateParams | undefined;
   const response = await handleStripeCheckout(checkoutRequest({ ...validPayload(), items: [
     { productId: "milkshake", flavor: "Vanilla", quantity: 2, kind: "products" },
-    { productId: "milkshake", flavor: "Vanilla", quantity: 1, kind: "samples" },
   ] }), { secretKey: TEST_SECRET_KEY, orders: testOrderStore(), orderReceiverReady: true, taxRateId: "txr_fixture",
     createClient: () => ({ retrieveTaxRate: async () => ({ id: "txr_fixture", active: true, livemode: false, percentage: 5, inclusive: false, country: "AE" }) as Stripe.TaxRate,
       createSession: async captured => { params = captured; return { id: "cs_test_taxed", url: "https://checkout.stripe.com/c/pay/cs_test_taxed", livemode: false }; } }),
   });
   assert.equal(response.status, 201);
-  assert.deepEqual(params?.line_items?.map(line => line.price_data?.unit_amount), [2800, 0, 3000]);
-  assert.deepEqual(params?.line_items?.map(line => line.tax_rates), [["txr_fixture"], undefined, ["txr_fixture"]]);
+  assert.deepEqual(params?.line_items?.map(line => line.price_data?.unit_amount), [2800, 3000]);
+  assert.deepEqual(params?.line_items?.map(line => line.tax_rates), [["txr_fixture"], ["txr_fixture"]]);
   assert.equal(params?.metadata?.tb_vat, "430");
   assert.equal(params?.metadata?.tb_total, "9030");
   assert.equal(params?.shipping_options, undefined);
@@ -604,41 +603,25 @@ test("a provider parameter conflict requires a fresh client checkout key", async
   assert.equal((await response.json()).error.code, "CHECKOUT_KEY_REUSED");
 });
 
-test("a mixed Stripe fixture retains free sample lines and charges one delivery", async () => {
-  let captured: Stripe.Checkout.SessionCreateParams | undefined;
-  const response = await handleStripeCheckout(checkoutRequest({ ...validPayload(),
-    items: [{ productId: "389328196132", flavor: "Strawberry", quantity: 2, kind: "products" }, { productId: "389328196132", flavor: "Strawberry", quantity: 3, kind: "samples" }],
-  }), checkoutDependencies(async params => { captured = params; return { id: "cs_test_mixed", url: "https://checkout.stripe.com/c/pay/cs_test_mixed", livemode: false }; }));
-  assert.equal(response.status, 201);
-  assert.equal(captured?.line_items?.length, 3);
-  assert.equal(captured?.line_items?.[0].price_data?.unit_amount, 4538);
-  assert.equal(captured?.line_items?.[1].price_data?.unit_amount, 0);
-  assert.equal(captured?.line_items?.[2].price_data?.unit_amount, 1234);
-  assert.equal(captured?.shipping_options, undefined);
+test("a mixed order or a sample checkout is rejected before calling Stripe", async () => {
+  const item = validPayload().items[0];
+  for (const [patch, code] of [
+    [{ items: [item, { ...item, kind: "samples" }] }, "INVALID_ITEM_KIND"],
+    [{ kind: "samples", items: [item] }, "INVALID_CHECKOUT_KIND"],
+  ] as const) {
+    let calls = 0;
+    const response = await handleStripeCheckout(checkoutRequest({ ...validPayload(), ...patch }),
+      checkoutDependencies(async () => { calls++; throw new Error("Unexpected Stripe call"); }));
+    assert.equal(response.status, 422);
+    assert.equal((await response.json()).error.code, code);
+    assert.equal(calls, 0);
+  }
 });
 
 test("product quote sums several products and shipping as separate integer amounts", () => {
   const quote = getShopQuote({ kind: "products", country: "AE", shippingMethod: "standard",
     items: [{ slug: "milkshake", flavor: "Vanilla", quantity: 2 }, { slug: "chocolate", flavor: "Hot Chocolate", quantity: 1 }] }, PRICING);
   assert.deepEqual(quote, { ready: true, subtotal: 15864, shipping: 1234, vat: 0, total: 17098, reason: null, currency: "aed" });
-});
-
-test("sample Stripe session charges only its separately configured shipping fee", async () => {
-  let captured: Stripe.Checkout.SessionCreateParams | undefined;
-  const response = await handleStripeCheckout(checkoutRequest({ ...validPayload(), kind: "samples", country: "KW",
-    items: [{ productId: "389328196132", flavor: "Vanilla", quantity: 1 }, { productId: "tea", flavor: "Black", quantity: 1 }] }),
-  checkoutDependencies(async params => {
-    captured = params;
-    return { id: "cs_test_sample", url: "https://checkout.stripe.com/c/pay/cs_test_sample", livemode: false };
-  }));
-  assert.equal(response.status, 201);
-  assert.equal(captured?.line_items?.length, 3);
-  for (const line of captured?.line_items?.slice(0, 2) ?? []) { assert.equal(line.price_data?.unit_amount, 0); assert.equal(line.quantity, 1); }
-  assert.equal(captured?.line_items?.[2].price_data?.unit_amount, 3456);
-  assert.deepEqual(captured?.shipping_address_collection?.allowed_countries, ["KW"]);
-  assert.equal(captured?.payment_intent_data?.shipping, undefined);
-  assert.equal(captured?.metadata?.kind, "samples");
-  assert.equal(captured?.automatic_tax, undefined);
 });
 
 test("several products accept current slug aliases including new ranges", async () => {
@@ -661,33 +644,15 @@ test("legacy ID and slug cannot duplicate the same product flavour", async () =>
   assert.equal((await response.json()).error.code, "DUPLICATE_LINE");
 });
 
-test("sample checkout preserves more than six flavours and multiple free packs", async () => {
-  const items = SAMPLE_PRODUCTS.slice(0, 8).map((product, index) => ({ productId: product.slug, flavor: product.flavours[0], quantity: index === 0 ? 12 : index + 2 }));
-  let captured: Stripe.Checkout.SessionCreateParams | undefined;
-  const response = await handleStripeCheckout(checkoutRequest({ ...validPayload(), kind: "samples", items }),
-    checkoutDependencies(async params => {
-      captured = params;
-      return { id: "cs_test_multiple_samples", url: "https://checkout.stripe.com/c/pay/cs_test_multiple_samples", livemode: false };
-    }));
-  assert.equal(response.status, 201);
-  assert.deepEqual(captured?.line_items?.slice(0, items.length).map(item => item.quantity), items.map(item => item.quantity));
-  assert.ok(captured?.line_items?.slice(0, items.length).every(item => item.price_data?.unit_amount === 0));
-  assert.equal(captured?.line_items?.at(-1)?.price_data?.unit_amount, 1234);
-  assert.equal(captured?.metadata?.tb_subtotal, "0");
-  assert.equal(captured?.metadata?.tb_total, "1234");
-});
-
-test("both checkout kinds reject malformed quantities and oversized transport payloads", async () => {
+test("product checkout rejects malformed quantities and oversized transport payloads", async () => {
   const choices = SAMPLE_PRODUCTS.flatMap(product => product.flavours.map(flavor => ({ productId: product.slug, flavor, quantity: 1 })));
   assert.ok(choices.length > SHOP_MAX_LINES);
-  for (const kind of ["samples", "products"]) {
-    for (const quantity of [0, -1, 1.5, SHOP_MAX_QUANTITY + 1, Number.MAX_SAFE_INTEGER + 1]) {
-      const response = await handleStripeCheckout(checkoutRequest({ ...validPayload(), kind, items: [{ ...choices[0], quantity }] }), checkoutDependencies());
-      assert.equal((await response.json()).error.code, "INVALID_QUANTITY");
-    }
-    const response = await handleStripeCheckout(checkoutRequest({ ...validPayload(), kind, items: choices.slice(0, SHOP_MAX_LINES + 1) }), checkoutDependencies());
-    assert.equal((await response.json()).error.code, "INVALID_ITEMS");
+  for (const quantity of [0, -1, 1.5, SHOP_MAX_QUANTITY + 1, Number.MAX_SAFE_INTEGER + 1]) {
+    const response = await handleStripeCheckout(checkoutRequest({ ...validPayload(), items: [{ ...choices[0], quantity }] }), checkoutDependencies());
+    assert.equal((await response.json()).error.code, "INVALID_QUANTITY");
   }
+  const response = await handleStripeCheckout(checkoutRequest({ ...validPayload(), items: choices.slice(0, SHOP_MAX_LINES + 1) }), checkoutDependencies());
+  assert.equal((await response.json()).error.code, "INVALID_ITEMS");
 });
 
 test("shipping and tax tampering is rejected before any Stripe call", async () => {

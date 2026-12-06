@@ -79,7 +79,7 @@ function validateCheckoutPayload(input: unknown): { ok: true; data: ValidatedChe
   if (!isRecord(input)) return { ok: false, code: "INVALID_CHECKOUT_PAYLOAD" };
   if (Object.keys(input).some(key => FORBIDDEN_PRICE_FIELDS.has(key))) return { ok: false, code: "CLIENT_PRICE_FORBIDDEN" };
   if (input.consent !== true) return { ok: false, code: "INVALID_CONSENT" };
-  if (input.kind !== "products" && input.kind !== "samples") return { ok: false, code: "INVALID_CHECKOUT_KIND" };
+  if (input.kind !== "products") return { ok: false, code: "INVALID_CHECKOUT_KIND" };
   if (typeof input.currency !== "string" || input.currency.toLowerCase() !== "aed") return { ok: false, code: "UNSUPPORTED_CURRENCY" };
   if (typeof input.country !== "string" || !isShopCountry(input.country)) return { ok: false, code: "INVALID_COUNTRY" };
   if (input.shippingMethod !== "standard" && input.shippingMethod !== "express") return { ok: false, code: "INVALID_SHIPPING_METHOD" };
@@ -99,7 +99,7 @@ function validateCheckoutPayload(input: unknown): { ok: true; data: ValidatedChe
     if (!product) return { ok: false, code: "INVALID_PRODUCT" };
     if (typeof item.flavor !== "string" || !product.flavours.includes(item.flavor)) return { ok: false, code: "INVALID_FLAVOR" };
     const kind = item.kind ?? input.kind;
-    if ((kind !== "products" && kind !== "samples") || (input.kind === "samples" && kind !== "samples")) return { ok: false, code: "INVALID_ITEM_KIND" };
+    if (kind !== "products") return { ok: false, code: "INVALID_ITEM_KIND" };
     const key = JSON.stringify([kind, product.slug, item.flavor]);
     if (seen.has(key)) return { ok: false, code: "DUPLICATE_LINE" };
     if (!isShopQuantity(item.quantity)) return { ok: false, code: "INVALID_QUANTITY" };

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useReducer, useRef, type CSSProperties, type TouchEvent } from "react";
+import Image from "next/image";
 import { ProductPackshot } from "@/components/product/ProductPackshot";
 import { SiteLink } from "@/components/site/SiteLink";
 import { HOME_SLIDES } from "@/data/home-slides";
@@ -108,15 +109,23 @@ export function HomeSlider() {
                   aria-hidden={!active}
                   tabIndex={active ? undefined : -1}
                 >
-                  <span className={styles.pictures}>
-                    {loaded.has(slideIndex) && (
-                      <ProductPackshot slug={slide.slug} className={styles.picture} sizes="(max-width: 759px) 52vw, 30vw" eager={slideIndex === 0} />
-                    )}
+                  <span className={styles.pictures} data-product={slide.slug}>
+                    {loaded.has(slideIndex) && <>
+                      <span className={styles.pouch}>
+                        <ProductPackshot slug={slide.slug} className={styles.picture} sizes="(max-width: 759px) 48vw, 20vw" eager={slideIndex === 0} />
+                      </span>
+                      {slide.cup && <span className={styles.cup}>
+                        <Image src={'/images/home-slider/' + slide.cup.file} alt="" width={slide.cup.width} height={slide.cup.height}
+                          className={styles.picture} unoptimized loading={slideIndex === 0 ? "eager" : "lazy"} draggable={false} />
+                      </span>}
+                    </>}
                   </span>
                   <span className={styles.copy}>
-                    <span className={styles.tag}>{slide.tag}</span>
-                    <h3 className={styles.title}>{slide.title}</h3>
-                    <span className={styles.text}>{slide.text}</span>
+                    <span className={styles.caption}>
+                      <span className={styles.tag}>{slide.tag}</span>
+                      <h3 className={styles.title}>{slide.title}</h3>
+                      <span className={styles.text}>{slide.text}</span>
+                    </span>
                     <span className={styles.cta}>
                       View {slide.product}
                       <svg viewBox="0 0 24 24" aria-hidden="true">

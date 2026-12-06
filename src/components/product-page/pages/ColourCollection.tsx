@@ -1,19 +1,8 @@
 import type { CSSProperties } from "react";
-import { SiteLink } from "@/components/site/SiteLink";
-import { Faq, Hero, Section, Stats, cx, productImage, productPageStyles as styles } from "../blocks";
+import { Faq, Hero, Section, Stats, cx, productPageStyles as styles } from "../blocks";
 import type { ProductPageProps } from "../types";
-import { Band, NoteCards, rangeStyles } from "./Range";
+import { NoteCards, rangeStyles } from "./Range";
 import local from "./ColourCollection.module.css";
-
-const SLUG = "colour-collection";
-
-const colours = [
-  { name: "Matcha", tin: "matcha", text: "Stone-ground Japanese green tea.", taste: "Grassy, umami, gentle bitterness.", best: "Lattes, iced matcha, lemonade." },
-  { name: "Hojicha", tin: "hojicha", text: "Roasted Japanese green tea.", taste: "Roasted, caramel, nutty, low bitterness.", best: "Hot lattes, affogato, the evening menu." },
-  { name: "Butterfly Pea", tin: "butterfly-pea", text: "Blue flower extract. Turns violet with citrus.", taste: "Neutral, lightly floral.", best: "Lemonades, mocktails, blue lattes." },
-  { name: "Dragon Fruit", tin: "dragon-fruit", text: "Natural pitaya extract.", taste: "Mild, fresh, lightly sweet.", best: "Pink lattes, smoothies, iced tea." },
-  { name: "Ube", tin: "ube", text: "Purple yam from the Philippines.", taste: "Vanilla-like, nutty, sweet and earthy.", best: "Lattes, frappes, desserts." },
-];
 
 const steps = [
   { n: "1", value: "2 g", text: "One measure of powder" },
@@ -73,44 +62,6 @@ export function ColourCollectionPage({ product }: ProductPageProps) {
         />
       </Section>
 
-      <Section title="Five colours" label="Five colours">
-        <div className={local.colours}>
-          {colours.map((colour) => (
-            <div key={colour.name} className={local.colour}>
-              <div className={local.plate}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  {...productImage(SLUG, `tin-${colour.tin}`, [360, 560])}
-                  sizes="(max-width: 1023px) 45vw, 220px"
-                  alt={`${colour.name} powder tin`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className={local.copy}>
-                <span className={local.name}>{colour.name}</span>
-                <span>{colour.text}</span>
-                <span>
-                  <b>Taste.</b> {colour.taste}
-                </span>
-                <span>
-                  <b>Best in.</b> {colour.best}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-        <Band
-          title="Your own colour menu"
-          text="Signature drinks with the collection, developed by our lab in Dubai."
-          action={
-            <SiteLink href="/rnd#rnd-form" className={cx(styles.button, styles.red)}>
-              Talk to R&amp;D
-            </SiteLink>
-          }
-        />
-      </Section>
-
       <Section title="How to prepare" label="How to prepare">
         <div className={local.steps}>
           {steps.map((step, i) => (
@@ -145,7 +96,7 @@ export function ColourCollectionPage({ product }: ProductPageProps) {
         />
       </Section>
 
-      <Faq className={local.faq} productName={product.name} items={faq} line={null} distributor={false} />
+      <Faq className={local.faq} items={faq} line={null} distributor={false} />
     </main>
   );
 }

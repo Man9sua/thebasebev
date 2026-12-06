@@ -5,30 +5,12 @@ import {
   Stats,
   Steps,
   cx,
-  productImage,
   productPageStyles as styles,
   type Question,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
-import { PlainFaq, RndBand, ShelfCard, SimpleInside, TryBand, jamStyles as j, type Fact } from "./Jam";
+import { PlainFaq, ShelfCard, SimpleInside, TryBand, jamStyles as j, type Fact } from "./Jam";
 import s from "./SugarFree.module.css";
-
-const SLUG = "sugar-free";
-
-const flavours = [
-  { name: "Amaretto", image: "amaretto" },
-  { name: "Cherry", image: "cherry" },
-  { name: "Mango", image: "mango" },
-  { name: "Mint", image: "mint" },
-  { name: "Black Currant", image: "black-currant" },
-  { name: "Coconut", image: "coconut" },
-  { name: "Melon", image: "melon" },
-  { name: "Peach", image: "peach" },
-  { name: "Raspberry", image: "raspberry" },
-  { name: "Hazelnut", image: "hazelnut" },
-];
-
-const sachet = (name: string) => productImage(SLUG, name, [400, 715]);
 
 const facts: Fact[] = [
   { label: "Calories", value: "1 kcal" },
@@ -123,25 +105,6 @@ export function SugarFreePage({ product }: ProductPageProps) {
         <span className={cx(s.prepNote, styles.mobileOnly)}>Also works in espresso drinks, tea and cold drinks.</span>
       </Section>
 
-      <Section className={j.gap40} title="Ten flavours" label="Flavours">
-        <div className={s.flavours}>
-          {flavours.map((flavour) => (
-            <div key={flavour.name} className={s.flavour}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                {...sachet(flavour.image)}
-                sizes="(max-width: 1023px) 160px, 220px"
-                alt={`${flavour.name} sugar-free flavour sachet`}
-                loading="lazy"
-                decoding="async"
-              />
-              <span className={s.flavourName}>{flavour.name}</span>
-            </div>
-          ))}
-        </div>
-        <RndBand name="Your own flavour" text="Our lab develops a sugar-free flavour for your menu or your label." />
-      </Section>
-
       <SimpleInside
         caption="Per 1 g sachet"
         mobileCaption="Per 1 g sachet"
@@ -167,8 +130,7 @@ export function SugarFreePage({ product }: ProductPageProps) {
       <PlainFaq items={faq} />
 
       <TryBand
-        productName={product.name}
-        text="Samples of all ten flavours for cafés and distributors."
+        text="Talk to our R&D team about a custom sugar-free flavour."
         style={{ "--try-bg": "#0E0E0E", "--try-sub": "#C9C6C0" } as CSSProperties}
       />
     </main>

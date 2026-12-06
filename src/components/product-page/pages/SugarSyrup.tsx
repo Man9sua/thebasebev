@@ -1,13 +1,11 @@
 import { Hero, Faq, productImage, productPageStyles as styles } from "../blocks";
 import {
-  FamilyFlavours,
   FamilyInside,
   FamilyMenu,
   FamilyPage,
   FamilySection,
   FamilyStats,
   FamilySteps,
-  RndBand,
   familyFaqClass,
 } from "../familyB";
 import type { ProductPageProps } from "../types";
@@ -89,29 +87,6 @@ export function SugarSyrupPage({ product }: ProductPageProps) {
         />
       </FamilySection>
 
-      <FamilySection title="Six flavours" label="Flavours">
-        <FamilyFlavours
-          columns={3}
-          ratio="4 / 3"
-          nameSize={20}
-          items={[
-            { name: "Vanilla", color: "#F1E2BE" },
-            { name: "Salted Caramel", color: "#C98A4B" },
-            { name: "Hazelnut", color: "#8A5A3B" },
-            { name: "Raspberry", color: "#D2395E" },
-            { name: "Mango", color: "#F2A33A" },
-            { name: "Blueberry", color: "#4F5AA8" },
-          ]}
-        />
-        <RndBand
-          title="Your own flavour"
-          text={{
-            desktop: "Custom flavours and sweetness levels from our lab in Dubai.",
-            mobile: "Custom flavours and sweetness levels.",
-          }}
-        />
-      </FamilySection>
-
       <FamilyInside
         caption={{ desktop: "Per serving, 5 g" }}
         rows={[
@@ -140,7 +115,7 @@ export function SugarSyrupPage({ product }: ProductPageProps) {
         }
       />
 
-      <Faq productName={product.name} items={faq} line={null} distributor={false} className={familyFaqClass} />
+      <Faq items={faq} line={null} distributor={false} className={familyFaqClass} />
     </FamilyPage>
   );
 }

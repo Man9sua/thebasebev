@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import {
   Faq,
-  Flavours,
   Hero,
   Info,
   Inside,
@@ -132,24 +131,6 @@ export function MatchaPage({ product, assets }: ProductPageProps) {
         <p className={`${styles.side} ${styles.mobileOnly}`}>Iced: 20 g + 150 ml cold milk, shake, pour over 100 g ice.</p>
       </Section>
 
-      <Section title="Eleven flavours" label="Flavours">
-        <Flavours
-          items={[
-            { name: "Classic", color: "#8CC08A" },
-            { name: "Pure", color: "#A9CF8E" },
-            { name: "Mango Coconut", color: "#F2C46A" },
-            { name: "Anchan Blueberry", color: "#8FA6E0" },
-            { name: "Pink", color: "#F1A9C1" },
-            { name: "Raspberry", color: "#E77C93" },
-            { name: "Strawberry", color: "#F09A9A" },
-            { name: "Purple Yum Ube", color: "#B39AD6" },
-            { name: "Hojicha", color: "#B98B66" },
-            { name: "Pecan Kumquat", color: "#E3A869" },
-            { name: "No Added Sugar", color: "#DDE8D5" },
-          ]}
-        />
-      </Section>
-
       <Inside
         sets={nutrition}
         side={
@@ -189,7 +170,7 @@ export function MatchaPage({ product, assets }: ProductPageProps) {
         }
       />
 
-      <Faq productName={product.name} items={faq} />
+      <Faq items={faq} />
     </main>
   );
 }

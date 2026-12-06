@@ -77,9 +77,10 @@
 }
 
 .copy {
+  text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 5px;
 }
 
 .section .name {
@@ -103,59 +104,14 @@
   opacity: 0.6;
 }
 
-.meta {
-  color: var(--tbb-rd-muted, #6b6b6b);
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-.foot {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
 .price {
   min-width: 0;
   font-size: clamp(14px, 1.1vw, 16px);
   font-weight: var(--tbb-font-weight-subheading);
 }
 
-.add,
-.addOn {
-  flex: none;
-  min-height: 36px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--tbb-rd-ink, #0e0e0e);
-  color: #fff;
-  font-family: var(--tbb-font-button);
-  font-size: 13px;
-  font-weight: var(--tbb-font-weight-button);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color var(--tbb-dur-fast) var(--tbb-ease);
-}
-
-.add:hover {
-  background: var(--tbb-rd-red, #e3141b);
-}
-
-.addOn {
-  background: var(--tbb-rd-red, #e3141b);
-}
-
-.addOn:hover {
-  background: var(--tbb-rd-red-dark, #b81016);
-}
-
 .all:focus-visible,
-.name a:focus-visible,
-.add:focus-visible,
-.addOn:focus-visible {
+.name a:focus-visible {
   outline: 2px solid var(--tbb-rd-ink, #0e0e0e);
   outline-offset: 3px;
 }
@@ -169,10 +125,6 @@
 @media (max-width: 719px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .foot {
-    flex-wrap: wrap;
   }
 
   .all {

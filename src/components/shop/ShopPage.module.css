@@ -19,7 +19,7 @@
 .search svg { flex: none; width: 18px; height: 18px; }
 .search input { flex: 1; min-width: 0; width: 100%; border: 0; padding: 0; outline: none; background: transparent; color: var(--shop-ink); font: inherit; font-size: 16px; }
 .search input::placeholder { color: var(--tbb-rd-placeholder); opacity: 1; }
-.sampleNotice { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; padding: 28px 32px; border-radius: 24px; background: #fff; }
+
 .noticeCopy { display: flex; flex: 1; flex-direction: column; gap: 6px; min-width: min(260px, 100%); }
 .page .noticeTitle, .page .quoteTitle { margin: 0 !important; font-size: 22px; font-weight: var(--tbb-font-weight-subheading) !important; line-height: 1.2 !important; text-transform: uppercase; }
 .page .noticeText { margin: 0 !important; font-size: 16px; color: var(--tbb-rd-body); line-height: 1.5 !important; }
@@ -30,7 +30,7 @@
 .card > .cardAction:hover { background: #333; }
 .compactCard { --shop-ink: var(--tbb-rd-ink); gap: 7px; scroll-snap-align: start; }
 .compactCard .tile { width: 100%; padding: 0; border: 0; border-radius: 15px; cursor: pointer; }
-.compactCard .info { gap: 5px; }
+.compactCard .info { grid-template-columns: minmax(0, 1fr) auto; justify-items: start; align-items: baseline; text-align: left; gap: 5px; }
 .compactCard .name { font-size: 15px !important; }
 .compactCard .price { font-size: 11px; }
 .compactCard .cardAction { min-height: 44px; padding: 8px; font-size: 10px; }
@@ -41,7 +41,7 @@
 .tile { display: block; position: relative; overflow: hidden; aspect-ratio: 672 / 780; border-radius: 24px; background: var(--shop-field); }
 .tile img { transition: transform var(--tbb-dur) var(--tbb-ease); }
 .tile:hover img { transform: scale(1.03); }
-.info { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px; }
+.info { display: grid; justify-items: center; text-align: center; gap: 5px; }
 .info .name { min-width: 0; overflow-wrap: anywhere; margin: 0 !important; font-size: 22px; font-weight: var(--tbb-font-weight-subheading) !important; line-height: 1.1 !important; text-transform: none; }
 .name a { color: var(--shop-ink); text-decoration: none; }
 .name a:hover { color: var(--tbb-rd-red); }
@@ -119,8 +119,7 @@
   .search { flex-basis: 100%; min-height: 48px; border-color: #e2ddd8; background: #fff; }
   .page .lede { font-size: 15px; line-height: 1.4 !important; }
   .content > .noticeText { display: none; }
-  .sampleNotice { gap: 20px; padding: 24px 20px; border-radius: 22px; }
-  .sampleNotice .control { width: 100%; }
+
   .page .noticeTitle { font-size: 20px; }
   .categories { margin-inline: -16px; padding-inline: 16px; }
   .categories button { font-size: 11px; padding-inline: 12px; }

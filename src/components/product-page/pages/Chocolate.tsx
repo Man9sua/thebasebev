@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import {
   Faq,
-  FlavourEnquiryLink,
   Hero,
   Info,
   Inside,
@@ -38,12 +37,6 @@ const nutrition: NutritionSet[] = [
     ],
     note: "Base powder only. Daily value based on a 2,000-calorie diet.",
   },
-];
-
-const chocolates = [
-  { name: "Hot Chocolate", text: "Classic rich cocoa, smooth and sweet", color: "#8A5A44" },
-  { name: "Hot Chocolate Pudding", text: "Thick, spoonable, dessert-style", color: "#5E3A2C" },
-  { name: "Hot Chocolate No Sugar", text: "The same cocoa taste, no added sugar", color: "#B89282" },
 ];
 
 const faq = [
@@ -155,25 +148,6 @@ export function ChocolatePage({ product, assets }: ProductPageProps) {
         </p>
       </Section>
 
-      <Section className={local.flavoursSection} title="Three chocolates" label="Flavours">
-        <div className={local.flavours}>
-          {chocolates.map((item) => (
-            <div key={item.name} className={local.flavour} style={{ background: item.color }}>
-              <span className={local.flavourName}>{item.name}</span>
-              <span className={local.flavourText}>{item.text}</span>
-            </div>
-          ))}
-          <div className={cx(local.own, styles.desktopOnly)}>
-            <span className={local.ownTitle}>Your own flavour</span>
-            <span className={local.ownText}>Orange, mint, salted caramel: our lab develops it for your menu.</span>
-            <FlavourEnquiryLink />
-          </div>
-        </div>
-        <FlavourEnquiryLink className={cx(styles.textLink, styles.mobileOnly, local.ownLink)}>
-          Your own flavour: talk to R&amp;D →
-        </FlavourEnquiryLink>
-      </Section>
-
       <Inside
         sets={nutrition}
         side={
@@ -201,7 +175,7 @@ export function ChocolatePage({ product, assets }: ProductPageProps) {
         }
       />
 
-      <Faq productName={product.name} items={faq} />
+      <Faq items={faq} />
     </main>
   );
 }
