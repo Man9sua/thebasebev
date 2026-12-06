@@ -219,7 +219,7 @@ try {
   await page.locator(BESTSELLERS).waitFor();
 
   const slider = page.locator("[data-home-slider]");
-  check(((await slider.locator("h1").textContent()) ?? "").trim() === "Premium Beverage Bases", "home: the slider lost the page's h1");
+  check(((await slider.locator("h1").textContent()) ?? "").trim() === "Beverage Ingredients Manufacturer in the UAE", "home: the slider must contain the UAE manufacturer heading");
   const slides = slider.locator("[aria-roledescription='slide']");
   check((await slides.count()) === 15, "home: the slider does not carry its fifteen slides");
   check((await slides.first().getAttribute("href")) === "/ae/raf-coffee", "home: the first slide must open Raf Coffee in the market");
@@ -252,10 +252,6 @@ try {
   check(
     (await page.locator("h1").count()) === 1,
     "home: expected exactly one h1",
-  );
-  check(
-    /^Premium\s+.+\s+Bases\b/.test(((await page.locator("h1").textContent()) ?? "").trim()),
-    "home: h1 must keep the production wording (Premium … Bases)",
   );
 
   const initialScrollY = await page.evaluate(() => window.scrollY);
