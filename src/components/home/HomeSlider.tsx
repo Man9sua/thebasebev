@@ -80,7 +80,7 @@ export function HomeSlider() {
       data-home-slider
     >
       <h1 id="home-title" className={styles.hidden}>
-        Premium Beverage Bases
+        Beverage Ingredients Manufacturer in the UAE
       </h1>
       <div className={styles.stage}>
         <div

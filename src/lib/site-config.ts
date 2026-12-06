@@ -33,6 +33,7 @@ export const SITE_NAV = [
 export const SITE_NAV_SECONDARY = [
   { label: "Private label", href: "/private-labeling" },
   { label: "Resources", href: "/resources" },
+  { label: "Showroom", href: "/showroom" },
   { label: "Contacts", href: "/contacts" },
 ] as const;
 
@@ -47,6 +48,7 @@ export const FOOTER_LINKS = {
     { label: "About Us", href: "/about-us" },
     { label: "Distributors", href: "/distributors" },
     { label: "R&D", href: "/rnd" },
+    { label: "Showroom & tasting", href: "/showroom" },
     { label: "Contacts", href: "/contacts" },
   ],
   resources: [
@@ -65,9 +67,9 @@ export const COMPANY = {
   legalName: "The Base Beverage LLC",
   city: "Dubai",
   country: "United Arab Emirates",
-  phone: "+971 50 989 0429",
-  phoneHref: "tel:+971509890429",
-  whatsappHref: "https://wa.me/971509890429",
+  phone: "+971 52 966 0133",
+  phoneHref: "tel:+971529660133",
+  whatsappHref: "https://wa.me/971529660133",
   email: "info@thebasebev.com",
   emailHref: "mailto:info@thebasebev.com",
 } as const;

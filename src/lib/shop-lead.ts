@@ -4,6 +4,7 @@ import { isShopQuantity, SHOP_MAX_LINES } from "./shop-limits";
 import type { CartItem } from "./cart-store";
 import { defaultFormName } from "./lead-forms";
 import { MAX_MESSAGE_LENGTH, MAX_SHORT_TEXT_LENGTH, validateLeadPayload } from "./leads";
+import { pushDataLayer } from "./tracking";
 import { formatShopMoney, getShopQuote, getShopUnitAmount, shopItemKind } from "./shop-payment";
 
 export type ShopCustomer = {
@@ -75,8 +76,11 @@ export async function submitShopQuoteRequest(input: ShopQuoteRequest): Promise<{
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(validation.data),
     });
     const result = await response.json().catch(() => null) as { ok?: boolean } | null;
-    return response.ok && result?.ok === true ? { ok: true }
-      : { ok: false, message: "Your request could not be delivered. Please try again or contact info@thebasebev.com." };
+    if (response.ok && result?.ok === true) {
+      pushDataLayer({ event: "generate_lead", form_type: formType, product: payload.product, country: input.country, page_path: window.location.pathname });
+      return { ok: true };
+    }
+    return { ok: false, message: "Your request could not be delivered. Please try again or contact info@thebasebev.com." };
   } catch {
     return { ok: false, message: "Your request could not be delivered. Please check your connection and try again." };
   }

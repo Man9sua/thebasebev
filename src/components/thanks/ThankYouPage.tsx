@@ -37,8 +37,8 @@ export function ThankYouPage() {
           <a className={styles.footLink} href="mailto:info@thebasebev.com">
             info@thebasebev.com
           </a>
-          <a className={styles.footLink} href="tel:+971509890429">
-            +971 50 989 0429
+          <a className={styles.footLink} href="tel:+971529660133">
+            +971 52 966 0133
           </a>
           <SiteLink href="/" className={`${styles.footLink} ${styles.home}`}>
             Back to home

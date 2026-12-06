@@ -9,6 +9,7 @@ import { PrivateLabelPage } from "@/components/private-label/PrivateLabelPage";
 import { ResourcesPage } from "@/components/resources/ResourcesPage";
 import { CertificatesPage, CookiePolicyPage, RequestSamplesPage } from "@/components/site/SupportPages";
 import { ShopPage } from "@/components/shop/ShopPage";
+import { ShowroomPage } from "@/components/showroom/ShowroomPage";
 import { DistributorsPage } from "@/components/distributors/DistributorsPage";
 import { RndPage } from "@/components/rnd/RndPage";
 import { ContactPage } from "@/components/contact/ContactPage";
@@ -52,6 +53,7 @@ import { breadcrumbList, faqPage, productSchema, type Crumb } from "@/lib/struct
 import fs from "node:fs";
 import path from "node:path";
 import { publicPath, publicUrl } from "@/lib/site-paths";
+import { getShopPriceRange } from "@/lib/shop-payment";
 import {
   getSitePage,
   getStaticSiteParams,
@@ -191,7 +193,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
       "geo.placename": "Dubai, United Arab Emirates",
       "business:contact_data:locality": "Dubai",
       "business:contact_data:country_name": "United Arab Emirates",
-      "business:contact_data:phone_number": "+971509890429",
+      "business:contact_data:phone_number": "+971529660133",
     },
   };
 }
@@ -202,6 +204,7 @@ const CRUMB_NAMES: Record<string, string> = {
   "/catalog": "Shop",
   "/about-us": "About Us",
   "/contacts": "Contacts",
+  "/showroom": "Showroom",
   "/distributors": "Distributors",
   "/rnd": "R&D",
   "/private-labeling": "Private Labeling",
@@ -257,7 +260,8 @@ function productStructuredData(route: string) {
     description: getSitePage(route)?.description || product.description,
     path: product.route,
     image: image && fs.existsSync(path.join(process.cwd(), "public", image)) ? image : undefined,
-    price: product.price,
+    sku: product.slug,
+    price: getShopPriceRange(product.slug),
   });
 }
 
@@ -324,6 +328,7 @@ async function RouteBody({ params }: RouteProps) {
 
   const supportPage = route === "/find-your-distributor" ? <DistributorFinderPage />
     : route === "/careers" ? <main><CareersSection standalone /></main>
+    : route === "/showroom" ? <main><ShowroomPage /></main>
     : route === "/request-samples" ? <RequestSamplesPage />
     : route === "/certificates" ? <CertificatesPage />
     : route === "/faq" ? <main><AboutFaq standalone /></main>

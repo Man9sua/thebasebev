@@ -46,7 +46,7 @@ test("the standalone checkout keeps its technical URL for every country", () => 
 });
 
 test("external URLs, assets and public APIs are not country-prefixed or aliased", () => {
-  for (const href of ["https://example.com/ae/about", "//example.com/image.webp", "mailto:info@thebasebev.com", "tel:+971509890429", "#questions", ...blockedPaths]) {
+  for (const href of ["https://example.com/ae/about", "//example.com/image.webp", "mailto:info@thebasebev.com", "tel:+971529660133", "#questions", ...blockedPaths]) {
     assert.equal(countryPaths.countryPath(href, "QA"), href);
     assert.equal(countryPaths.switchCountryPath(href, "QA"), href);
   }

@@ -22,36 +22,47 @@ export function breadcrumbList(crumbs: readonly Crumb[]) {
   });
 }
 
+export type PriceRange = { min: number; max: number };
+
+const aed = (minor: number) => (minor / 100).toFixed(2);
+
+// `price` is the approved shop price range in AED fils, the same source the
+// home page and the product page read, so search engines see the visible price.
 export function productSchema({
   name,
   description,
   path,
   image,
+  sku,
   price,
 }: {
   name: string;
   description: string;
   path: string;
   image?: string;
-  price: string | null;
+  sku?: string;
+  price: PriceRange | null;
 }) {
-  const amount = price ? Number.parseFloat(price) : Number.NaN;
+  const offer = {
+    priceCurrency: "AED",
+    url: absolute(path),
+    availability: "https://schema.org/InStock",
+    itemCondition: "https://schema.org/NewCondition",
+    seller: { "@id": ORGANIZATION_ID },
+  };
   return jsonLd({
     "@type": "Product",
     name,
     description,
     url: absolute(path),
+    ...(sku && { sku }),
     ...(image && { image: `${SITE_ORIGIN}${image}` }),
     brand: { "@type": "Brand", name: "THE BASE" },
     manufacturer: { "@id": ORGANIZATION_ID },
-    ...(Number.isFinite(amount) && {
-      offers: {
-        "@type": "Offer",
-        price: amount.toFixed(2),
-        priceCurrency: "AED",
-        url: absolute(path),
-        seller: { "@id": ORGANIZATION_ID },
-      },
+    ...(price && {
+      offers: price.min === price.max
+        ? { "@type": "Offer", price: aed(price.min), ...offer }
+        : { "@type": "AggregateOffer", lowPrice: aed(price.min), highPrice: aed(price.max), ...offer },
     }),
   });
 }
