@@ -53,7 +53,7 @@ export function SiteHeader({
   const basket = samples ? sampleCart : cart;
   const basketCount = basket.items.reduce((sum, item) => sum + item.quantity, 0)
     + (samples ? 0 : sampleCart.items.reduce((sum, item) => sum + item.quantity, 0));
-  const onShop = /\/(?:[a-z]{2}\/)?catalog\/?$/i.test(pathname);
+  const onShop = pathname.replace(/^\/[a-z]{2}(?=\/)/i, "").replace(/\/$/, "") === SHOP_URL;
   const [pastHero, setPastHero] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuClosing, setMenuClosing] = useState(false);
