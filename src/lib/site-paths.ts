@@ -1,7 +1,7 @@
 export const PUBLIC_PREFIX = "/ae";
 export const SITE_ORIGIN = "https://thebasebev.com";
 
-const unprefixed = /^\/(?:api|_next|__static_pages|images|css|js|video|files|fonts)(?:\/|$)|^\/(?:robots\.txt|sitemap\.xml|rss\.xml|favicon\.ico)$/;
+const unprefixed = /^\/(?:api|_next|__static_pages|images|css|js|video|files|fonts)(?:\/|$)|^\/(?:robots\.txt|sitemap\.xml|rss\.xml|llms\.txt|favicon\.ico)$/;
 
 export function publicPath(href: string) {
   if (!href.startsWith("/") || href.startsWith("//")) return href;
