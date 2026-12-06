@@ -6,9 +6,8 @@ import { BrandMarkVertical } from "@/components/site/BrandMarkVertical";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SiteMenu } from "@/components/site/SiteMenu";
 import { SiteSearch } from "@/components/site/SiteSearch";
-import { useCart, useSampleCart } from "@/components/cart/useCart";
+import { useCart } from "@/components/cart/useCart";
 import { useCountryCode } from "./useCountryCode";
-import { shopKindForCountry } from "@/data/shop";
 import { ODOO_ACCOUNT_URL, SHOP_URL } from "@/lib/site-config";
 import styles from "./SiteHeader.module.css";
 
@@ -48,11 +47,7 @@ export function SiteHeader({
   const pathname = usePathname();
   const country = useCountryCode();
   const cart = useCart();
-  const sampleCart = useSampleCart();
-  const samples = shopKindForCountry(country) === "samples";
-  const basket = samples ? sampleCart : cart;
-  const basketCount = basket.items.reduce((sum, item) => sum + item.quantity, 0)
-    + (samples ? 0 : sampleCart.items.reduce((sum, item) => sum + item.quantity, 0));
+  const basketCount = country === "AE" ? cart.items.reduce((sum, item) => sum + item.quantity, 0) : 0;
   const onShop = pathname.replace(/^\/[a-z]{2}(?=\/)/i, "").replace(/\/$/, "") === SHOP_URL;
   const [pastHero, setPastHero] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -124,7 +119,7 @@ export function SiteHeader({
             href={`${SHOP_URL}?cart=open`}
             className={styles.action}
             data-cart-control
-            aria-label={`${samples ? "Sample box" : "Cart"}, ${basketCount} ${basketCount === 1 ? "item" : "items"}`}
+            aria-label={`Cart, ${basketCount} ${basketCount === 1 ? "item" : "items"}`}
             aria-haspopup={onShop ? "dialog" : undefined}
             onClick={(event) => {
               if (onShop && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {

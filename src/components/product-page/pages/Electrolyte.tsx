@@ -6,14 +6,6 @@ import type { ProductPageProps } from "../types";
 import { UseCards, rangeStyles } from "./Range";
 import local from "./Electrolyte.module.css";
 
-const flavours = [
-  { name: "Orange", color: "#F28C28", code: "EPD-001-st5" },
-  { name: "Pomegranate", color: "#B3263E", code: "EPD-002-st5" },
-  { name: "Lemon mint", color: "#B8D86B", code: "EPD-003-st5" },
-  { name: "Lemon", color: "#F2D64B", code: "EPD-004-st5" },
-  { name: "Mango", color: "#F5A623", code: "EPD-005-st5" },
-] as const;
-
 const formats = [
   { label: "Single serve", name: "5 g stick", text: "For cafés, gyms and retail. One stick per drink." },
   { label: "Bar format", name: "500 g pack", text: "For drink stations and juice bars. Dose with a scoop." },
@@ -41,7 +33,7 @@ const faq = [
   { q: "Can we add it to hot or milk drinks?", a: "No. Electrolytes work in cold, non-dairy drinks: water, juice, lemonades, smoothies and iced coffee." },
   { q: "What is the minimum order?", a: "Sticks, 500 g and 1 kg packs through your distributor. Bulk 25 kg bags from 500 kg per order." },
   { q: "Can you produce it under our brand?", a: "Yes. Private label is available for sticks, packs and bulk, from 500 kg." },
-  { q: "Where can I buy it?", a: "Through your local the Base distributor. Request a sample and we will connect you." },
+  { q: "Where can I buy it?", a: "Through your local the Base distributor. Contact our team and we will connect you." },
 ];
 
 export function ElectrolytePage({ product }: ProductPageProps) {
@@ -51,19 +43,6 @@ export function ElectrolytePage({ product }: ProductPageProps) {
         lead="Electrolyte powder drink in five flavours. In single-serve sticks, bar packs and 25 kg bulk." />
       <Section title="In every stick" label="In every stick">
         <Stats className={cx(rangeStyles.stats6, local.stickStats)} columns={6} items={stickStats} />
-      </Section>
-      <Section title="Five flavours" label="Flavours">
-        <div className={local.flavours}>
-          {flavours.map((item) => (
-            <div key={item.code} className={local.flavour}>
-              <div className={local.photo} style={{ background: item.color }} aria-hidden="true" />
-              <div className={local.copy}>
-                <span className={local.name}>{item.name}</span>
-                <span className={cx(local.code, styles.desktopOnly)}>5 g stick · {item.code}</span>
-              </div>
-            </div>
-          ))}
-        </div>
       </Section>
       <Section title="Four formats" label="Formats">
         <div className={local.formats}>
@@ -86,7 +65,7 @@ export function ElectrolytePage({ product }: ProductPageProps) {
       <Section title="How to prepare" label="How to prepare">
         <UseCards items={preparation} />
       </Section>
-      <Faq productName={product.name} items={faq} line={null} mobileDistributor mobileLimit={99} />
+      <Faq items={faq} line={null} mobileDistributor mobileLimit={99} />
     </main>
   );
 }

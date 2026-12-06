@@ -12,7 +12,7 @@ const STAGING_ORIGIN = "https://the-base-staging.mansua.workers.dev";
 const policy = { mode: "live" as const, liveOrigin: LIVE_ORIGIN };
 const payload = { kind: "products", country: "AE", shippingMethod: "standard", currency: "AED", consent: true,
   customer: { name: "Live fixture", email: "fixture@example.com", phone: "+971500000000", city: "Dubai", street: "Fixture" },
-  items: [{ productId: "milkshake", flavor: "Vanilla", quantity: 2, kind: "products" }, { productId: "milkshake", flavor: "Vanilla", quantity: 1, kind: "samples" }] };
+  items: [{ productId: "milkshake", flavor: "Vanilla", quantity: 2, kind: "products" }] };
 
 function request(origin = LIVE_ORIGIN) {
   return new Request(origin + "/api/checkout/stripe", { method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": "live-unit-checkout" }, body: JSON.stringify(payload) });
@@ -27,7 +27,7 @@ function liveDependencies() {
   };
 }
 
-test("Live checkout uses approved AED goods, free samples, one taxed delivery and its own return origin", async () => {
+test("Live checkout uses approved AED goods, one taxed delivery and its own return origin", async () => {
   const dependencies = liveDependencies();
   const client = dependencies.createClient();
   let captured: Stripe.Checkout.SessionCreateParams | undefined;
@@ -40,7 +40,7 @@ test("Live checkout uses approved AED goods, free samples, one taxed delivery an
   assert.equal((await response.json()).checkout.testMode, false);
   assert.equal(captured?.metadata?.integration, "the_base_shop_live");
   assert.equal(captured?.metadata?.tb_total, "9030");
-  assert.deepEqual(captured?.line_items?.map(line => line.price_data?.unit_amount), [2800, 0, 3000]);
+  assert.deepEqual(captured?.line_items?.map(line => line.price_data?.unit_amount), [2800, 3000]);
   assert.equal(captured?.success_url, LIVE_ORIGIN + "/checkout?session_id={CHECKOUT_SESSION_ID}&country=AE&kind=products");
   assert.equal(captured?.adaptive_pricing?.enabled, false);
   assert.equal(captured?.invoice_creation?.enabled, false);

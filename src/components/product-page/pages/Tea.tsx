@@ -16,7 +16,6 @@ import {
   type NutritionSet,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
-import { RndBand } from "./Jam";
 import s from "./Tea.module.css";
 
 const SLUG = "tea";
@@ -36,16 +35,6 @@ const nutrition: NutritionSet[] = [
       { label: "Calcium", value: "0.2 mg", dv: "<0.1%" },
     ],
     note: "Daily value based on a 2,000-calorie diet.",
-  },
-];
-
-const teas = [
-  { name: "Black", image: "black", text: "Classic, strong, clean" },
-  { name: "Green", image: "green", text: "Light, fresh, grassy" },
-  {
-    name: "Jasmine",
-    image: "jasmine",
-    text: "Green tea with jasmine, floral and soft",
   },
 ];
 
@@ -174,37 +163,6 @@ export function TeaPage({ product, assets }: ProductPageProps) {
         </p>
       </Section>
 
-      <Section className={s.gap16} title="Three teas" label="Three teas">
-        <div className={s.teaList}>
-          <div className={s.teas}>
-            {teas.map((tea) => (
-              <div key={tea.name} className={s.tea}>
-                <div className={s.teaImage}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    {...productImage(SLUG, tea.image, [500, 1000])}
-                    width={1000}
-                    height={813}
-                    sizes="(max-width: 1023px) 150px, 480px"
-                    alt={`${tea.name} instant tea pack`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className={s.teaCopy}>
-                  <span className={s.teaName}>{tea.name}</span>
-                  <span className={s.teaText}>{tea.text}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-          <RndBand
-            name="Your own blend"
-            text="Our lab develops a tea for your menu or your label."
-          />
-        </div>
-      </Section>
-
       <Inside
         sets={nutrition}
         side={
@@ -233,7 +191,7 @@ export function TeaPage({ product, assets }: ProductPageProps) {
         }
       />
 
-      <Faq productName={product.name} items={faq} />
+      <Faq items={faq} />
     </main>
   );
 }

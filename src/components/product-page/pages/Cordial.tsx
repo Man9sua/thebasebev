@@ -39,12 +39,6 @@ const nutrition: NutritionSet[] = [
   },
 ];
 
-const flavours = [
-  { name: "Classic Mojito", text: "Lime and fresh mint", color: "#B9D88C" },
-  { name: "Red Rose Lemon", text: "Rose petals and bright lemon", color: "#E89AA6" },
-  { name: "Sweet and Sour Mix", text: "Neutral base for your own purée or syrup", color: "#EBD86A" },
-];
-
 const mix = [
   { label: <Responsive desktop="Sweet and sour mix" mobile="Base" />, value: "15 g", base: true },
   { label: "Purée or syrup", value: "20–25 ml" },
@@ -167,22 +161,6 @@ export function CordialPage({ product, assets }: ProductPageProps) {
         </p>
       </Section>
 
-      <Section className={local.flavoursSection} title="Flavours" label="Flavours">
-        <div className={local.flavours}>
-          {flavours.map((item) => (
-            <div key={item.name} className={local.flavour} style={{ background: item.color }}>
-              <span className={local.flavourName}>{item.name}</span>
-              <span className={local.flavourText}>{item.text}</span>
-            </div>
-          ))}
-          <div className={cx(local.own, styles.desktopOnly)}>
-            <span className={local.ownTitle}>Your own flavour</span>
-            <span className={local.ownText}>Our lab develops a cordial for your menu.</span>
-            <FlavourEnquiryLink />
-          </div>
-        </div>
-      </Section>
-
       <section className={local.mix} aria-labelledby="cordial-mix-title">
         <div className={local.mixBand}>
           <div className={local.mixHead}>
@@ -230,7 +208,7 @@ export function CordialPage({ product, assets }: ProductPageProps) {
         }
       />
 
-      <Faq productName={product.name} items={faq} line="Ready to try it at your bar?" />
+      <Faq items={faq} line="Ready to try it at your bar?" />
     </main>
   );
 }

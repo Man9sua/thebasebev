@@ -22,7 +22,7 @@ async function openShop(page, country = "AE") {
   await page.locator("[data-shop-product]").first().waitFor();
   const cookies = page.getByRole("region", { name: "Cookies", exact: true });
   if (await cookies.isVisible()) await cookies.getByRole("button", { name: "Reject", exact: true }).click();
-  await page.locator(`header [data-cart-control][aria-label^="${country === "AE" ? "Cart" : "Sample box"}"]`).waitFor();
+  await page.locator(`header [data-cart-control][aria-label^="Cart"]`).waitFor();
 }
 
 async function openPicker(page, slug) {
@@ -48,16 +48,21 @@ async function openBasket(page, kind) {
 
 async function shopBaskets(page) {
   await openShop(page);
-  let picker = await openPicker(page, "milkshake");
-  check(await picker.locator("[data-shop-flavor]").count() === 9, "Shop: Milkshake offers the nine approved flavours");
-  const vanilla = picker.getByRole("group", { name: "Vanilla Milkshake quantity", exact: true });
-  await vanilla.getByRole("spinbutton").fill("100");
-  await vanilla.getByRole("spinbutton").press("Enter");
-  await picker.getByRole("button", { name: "Add one Banana Milkshake", exact: true }).click();
-  await closePicker(page, picker);
-  picker = await openPicker(page, "matcha");
-  await picker.getByRole("button", { name: "Add one Classic Matcha", exact: true }).click();
-  await closePicker(page, picker);
+  for (const [slug, selections] of [
+    ["milkshake", [["Vanilla", 100], ["Banana", 1]]],
+    ["matcha", [["Classic", 1]]],
+  ]) {
+    await page.locator(`[data-shop-product="${slug}"] h2 a`).click();
+    const hero = page.locator("[data-product-shop-hero]");
+    for (const [flavour, quantity] of selections) {
+      await hero.getByRole("button", { name: flavour, exact: true }).click();
+      await hero.getByRole("spinbutton").fill(String(quantity));
+      await hero.getByRole("spinbutton").press("Enter");
+      await hero.locator("[data-cart-add]").click();
+      await hero.getByText("Doypack added to cart successfully").waitFor();
+    }
+    await openShop(page);
+  }
 
   let basket = await openBasket(page, "products");
   check(await basket.locator("[data-shop-cart-line]").count() === 3, "Shop: two Milkshake flavours and Matcha remain separate lines");
@@ -101,39 +106,8 @@ async function shopBaskets(page) {
   const paidBasket = await page.evaluate(() => localStorage.getItem("thebase:cart:v2"));
 
   await openShop(page, "SA");
-  check(await page.getByRole("heading", { name: "Free samples for businesses in Saudi Arabia", exact: true }).isVisible(), "Shop: foreign market switches to samples");
-  picker = await openPicker(page, "milkshake");
-  const choices = picker.locator("[data-shop-flavor]");
-  for (let index = 0; index < 8; index++) await choices.nth(index).getByRole("button", { name: /^Add one / }).click();
-  await choices.first().getByRole("button", { name: /^Add one / }).click();
-  await choices.first().getByRole("button", { name: /^Add one / }).click();
-  check(await choices.nth(8).getByRole("button", { name: /^Add one / }).isEnabled(), "Samples: choices remain available beyond six flavours");
-  await closePicker(page, picker);
-  basket = await openBasket(page, "samples");
-  check(await basket.locator("[data-shop-cart-line]").count() === 8, "Samples: eight flavours remain in the separate basket");
-  await page.reload({ waitUntil: "load" });
-  basket = await openBasket(page, "samples");
-  const firstSample = basket.locator('[data-shop-cart-line="milkshake::Banana"]');
-  check(await basket.getByText("To be confirmed", { exact: true }).count() === 2, "Samples: international delivery and total remain unquoted rather than showing a guessed amount");
-  check(await firstSample.getByRole("spinbutton").inputValue() === "3", "Samples: several packs survive reload");
-  check(await page.evaluate(() => localStorage.getItem("thebase:cart:v2")) === paidBasket, "Samples: country switch preserves the paid basket");
-  const request = basket.getByRole("link", { name: "Request samples", exact: true });
-  const sampleDestination = new URL(await request.getAttribute("href"), baseUrl);
-  check(sampleDestination.pathname === "/checkout" && sampleDestination.searchParams.get("country") === "SA"
-    && sampleDestination.searchParams.get("kind") === "samples", "Samples: checkout retains country and sample kind");
-  await request.click();
-  await page.getByRole("heading", { name: "Request samples", exact: true }).waitFor();
-  const sampleSummary = page.getByRole("complementary", { name: "Sample box", exact: true });
-  check(await sampleSummary.getByText("10 samples", { exact: true }).isVisible(), "Samples: all eight flavours and ten packs reach checkout");
-  const sampleLines = page.getByRole("region", { name: "Items in your order", exact: true });
-  await sampleLines.getByRole("button", { name: "Increase Milkshake Banana quantity", exact: true }).click();
-  check(await sampleSummary.getByText("11 samples", { exact: true }).isVisible(), "Samples: quantities can be edited at checkout");
-  await sampleLines.getByRole("button", { name: "Decrease Milkshake Banana quantity", exact: true }).click();
-  check(await page.getByRole("button", { name: "Send request", exact: true }).isVisible(), "Samples: unknown shipping is requested before payment");
-  check(await page.getByRole("button", { name: "Pay delivery securely", exact: true }).count() === 0, "Samples: unknown shipping cannot create a Stripe session");
-  check(await page.getByRole("radio", { name: /Use my DHL account/ }).isVisible(), "Samples: own DHL account remains available");
-  check(checkoutAttempts === 0 && leadAttempts === 0, "Shop: basket inspection made no payment or lead request");
-
+  check(await page.locator("[data-shop-choose]").count() === 0, "Outside UAE the store has no sample order buttons");
+  check(await page.evaluate(() => localStorage.getItem("thebase:cart:v2")) === paidBasket, "Changing market preserves the paid basket");
   await openShop(page);
   await page.evaluate(() => {
     localStorage.setItem("thebase:cart:v2", JSON.stringify([{ slug: "milkshake", flavor: "Vanilla", quantity: 17 }]));
@@ -150,9 +124,9 @@ async function shopBaskets(page) {
   await basket.getByRole("link", { name: "Checkout", exact: true }).click();
   const mixedSummary = page.getByRole("complementary", { name: "Your order", exact: true });
   const mixedLines = page.getByRole("region", { name: "Items in your order", exact: true });
-  await mixedLines.locator('[data-checkout-line-kind="samples"]').waitFor();
+  await mixedLines.locator('[data-checkout-line-kind="products"]').waitFor();
   check(await mixedLines.locator('[data-checkout-line-kind="products"]').count() === 1, "Mixed checkout retains the paid pack");
-  check(await mixedLines.locator('[data-checkout-line-kind="samples"]').count() === 1, "Mixed checkout retains the same flavour as a separate free sample");
+  check(await mixedLines.locator('[data-checkout-line-kind="samples"]').count() === 0, "Stale samples are excluded from checkout");
   check(await mixedSummary.getByText(/^AED\s*531\.30$/, { exact: true }).isVisible(), "Mixed checkout: 476 net goods + 30 delivery + 25.30 VAT = 531.30 AED");
   await mixedLines.locator('[data-checkout-line-kind="products"]').getByRole("button", { name: "Increase Milkshake Vanilla quantity", exact: true }).click();
   check(await mixedSummary.getByText(/^AED\s*529\.20$/, { exact: true }).isVisible(), "Mixed checkout: 504 net goods qualify for free delivery; total is 529.20 AED");
@@ -162,16 +136,12 @@ async function shopBaskets(page) {
   check(suggestedPrices.length > 0 && suggestedPrices.every(price => price.includes("AED")), "Checkout suggests only ranges with an approved price");
   check(await emirate.inputValue() === "" && await emirate.locator('option:not([disabled])').count() === 7, "Checkout offers all seven emirates with no assumed address");
   await emirate.selectOption("Fujairah");
-  picker = await openPicker(page, "matcha");
+  const picker = await openPicker(page, "matcha");
   await picker.getByRole("button", { name: "Add one Classic Matcha", exact: true }).click();
-  await picker.getByRole("button", { name: "Free samples", exact: true }).click();
-  await picker.getByRole("button", { name: "Add one Classic Matcha", exact: true }).click();
+  check(await picker.getByRole("button", { name: "Free samples" }).count() === 0, "Checkout suggestions offer paid packs only");
   await closePicker(page, picker);
-  for (const kind of ["products", "samples"]) {
-    const matcha = mixedLines.locator(`[data-checkout-line-kind="${kind}"]`).filter({has: page.getByRole("heading", {name: "Matcha", exact: true})});
-    check(await matcha.count() === 1, `Checkout suggestions add ${kind} to the matching basket`);
-  }
-  check(await emirate.inputValue() === "Fujairah", "Adding suggested packs and samples preserves the selected delivery emirate");
+  check(await mixedLines.locator('[data-checkout-line-kind="products"]').getByRole("heading", {name: "Matcha", exact: true}).isVisible(), "A paid suggestion is added to checkout");
+  check(await emirate.inputValue() === "Fujairah", "Adding suggested packs preserves the selected delivery emirate");
   check(checkoutAttempts === 0 && leadAttempts === 0, "Mixed basket editing makes no real request or payment");
 }
 
@@ -267,7 +237,7 @@ try {
     }
 
     if (route === "/shop") {
-      check(await page.locator("[data-shop-choose]").count() === 22, "/shop: every range opens a native flavour picker");
+      check(await page.locator("[data-shop-choose]").count() === 0, "/shop: cards have no flavour picker button");
       check(audit.catalogCards.filter(card => card.price === "approved").length === 17, "/shop: 17 ranges display approved prices");
       check(audit.catalogCards.filter(card => card.price === "pending").length === 5, "/shop: five ranges without matching source prices remain on request");
       check(!/\bVAT\b/i.test(await page.locator("main").innerText()), "/shop: VAT details are reserved for checkout");
@@ -277,20 +247,9 @@ try {
       check(await page.locator("[data-cart-add]").count() === 1,
         "/matcha: product purchase panel must keep its native add-to-cart control");
 
-      for (const action of [
-        { label: "Request a free sample", form: "#sample-request-modal-form", formName: "Free Sample" },
-      ]) {
-        await page.getByRole("button", { name: action.label }).first().click();
-        const form = page.locator(action.form);
-        await form.waitFor({ state: "visible" });
-        const formName = await form.locator('input[name="tildaspec-formname"]').inputValue();
-        const productName = await form.locator('input[name="product"]').inputValue();
-        if (formName !== action.formName || productName !== "Matcha") {
-          failures.push("/matcha: " + action.label + " lost its lead form identity or product context");
-        }
-        await page.keyboard.press("Escape");
-        await form.waitFor({ state: "detached" });
-      }
+      const ownFlavour = page.getByRole("link", { name: "My own Flavour" }).first();
+      check(await ownFlavour.getAttribute("href") === "/ae/rnd#rnd-form", "/matcha: custom flavour form link is missing");
+      check(await page.getByRole("button", { name: "Request a free sample" }).count() === 0, "/matcha: sample ordering must be closed");
 
       const distributorHref = await page.getByRole("link", { name: "Find your distributor" }).first().getAttribute("href");
       if (distributorHref !== "/ae/find-your-distributor") {

@@ -5,7 +5,6 @@ import { productMargins } from "@/data/product-margins";
 import { productMobile } from "@/data/product-mobile";
 import type { Product } from "@/data/products";
 import { isDark } from "@/lib/contrast";
-import { popupAnchorProps } from "@/lib/legacy-popups";
 import { productDetails } from "@/lib/site-pages";
 import { ProductFaq } from "./ProductFaq";
 import styles from "./ProductDetails.module.css";
@@ -46,15 +45,11 @@ function Cell({ value }: { value: string | boolean | null }) {
   return <>{value ?? ""}</>;
 }
 
-function Arrow() {
-  return <span aria-hidden="true">{"\u2192"}</span>;
-}
-
 export function ProductDetails({ product }: { product: Product }) {
   const detail = productDetails[product.slug];
   if (!detail) return null;
 
-  const { specs, calculation, flavors, usage, faq } = detail;
+  const { specs, calculation, usage, faq } = detail;
   const margin = productMargins[product.slug];
   const desktopTheme = productDesktop[product.slug]?.panel ?? product.backgroundColor;
   const mobileTheme = productMobile[product.slug]?.panel ?? desktopTheme;
@@ -162,32 +157,6 @@ export function ProductDetails({ product }: { product: Product }) {
                   <dd>{margin.base}</dd>
                 </div>
               </dl>
-            )}
-          </div>
-        </section>
-      )}
-
-      {flavors && (
-        <section className={`${styles.section} ${styles.flavorSection}`} aria-labelledby="product-flavors-title">
-          <div className={styles.flavorCard}>
-            <h2 className={styles.title} id="product-flavors-title">
-              Flavors
-            </h2>
-            <ul className={styles.flavors}>
-              {flavors.items.map((flavor) => (
-                <li key={flavor}>{flavor}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div className={styles.customCard}>
-            <h2 className={styles.customTitle}>Custom Flavors</h2>
-            {flavors.note && <p className={styles.customNote}>{flavors.note}</p>}
-            {flavors.cta && (
-              <a className={styles.customCta} href={flavors.cta.href} {...popupAnchorProps(flavors.cta.href)}>
-                <span>Get Started Today</span>
-                <Arrow />
-              </a>
             )}
           </div>
         </section>

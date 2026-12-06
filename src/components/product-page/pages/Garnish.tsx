@@ -1,16 +1,12 @@
-import { Hero, Faq, productImage } from "../blocks";
+import { Hero, Faq } from "../blocks";
 import {
-  FamilyFlavours,
   FamilyPage,
   FamilySection,
   FamilyStats,
   FamilySteps,
-  RndBand,
   familyFaqClass,
 } from "../familyB";
 import type { ProductPageProps } from "../types";
-
-const SLUG = "garnish";
 
 const faq = [
   {
@@ -33,7 +29,6 @@ const faq = [
 ];
 
 export function GarnishPage({ product }: ProductPageProps) {
-  const cubes = productImage(SLUG, "hero", [320, 491]);
 
   return (
     <FamilyPage tint="#EFE6DA">
@@ -75,38 +70,7 @@ export function GarnishPage({ product }: ProductPageProps) {
         />
       </FamilySection>
 
-      <FamilySection title="Eight flavours" label="Flavours">
-        <FamilyFlavours
-          columns={4}
-          ratio="1"
-          items={[
-            {
-              name: "Strawberry Cubes",
-              color: "#EFE6DA",
-              image: (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img {...cubes} sizes="(max-width: 1023px) 130px, 220px" alt="Strawberry Cubes" loading="lazy" decoding="async" />
-              ),
-            },
-            { name: "Banana Cubes", color: "#EFD46A" },
-            { name: "Dragon Fruit Cubes", color: "#D9418C" },
-            { name: "Kiwi Cubes", color: "#7DB648" },
-            { name: "Mango Cubes", color: "#F2A33A" },
-            { name: "Blueberry Cubes", color: "#4F5AA8" },
-            { name: "Cherry Cubes", color: "#9E1B2E" },
-            { name: "Raspberry Cubes", color: "#D2395E" },
-          ]}
-        />
-        <RndBand
-          title="Your own fruit mix"
-          text={{
-            desktop: "Custom flavours, blends and cube sizes from our lab in Dubai.",
-            mobile: "Custom flavours, blends and cube sizes.",
-          }}
-        />
-      </FamilySection>
-
-      <Faq productName={product.name} items={faq} line={null} distributor={false} className={familyFaqClass} />
+      <Faq items={faq} line={null} distributor={false} className={familyFaqClass} />
     </FamilyPage>
   );
 }

@@ -1,14 +1,12 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useCart } from "@/components/cart/useCart";
-import { SampleRequestModal } from "@/components/forms/SampleRequestModal";
 import { ProductPackshot } from "@/components/product/ProductPackshot";
 import { QuantityInput } from "@/components/shop/QuantityInput";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import { getShopProduct, SHOP_MAX_QUANTITY } from "@/data/shop";
-import { getProduct } from "@/data/products";
 import { addCartItem } from "@/lib/cart-store";
 import { formatShopMoney, getShopPackLabel, getShopUnitAmount } from "@/lib/shop-payment";
 import styles from "./ProductShopHero.module.css";
@@ -39,7 +37,13 @@ export function ProductShopHero({ slug, title, lead, specification }: {
   const cart = useCart();
   const [flavor, setFlavor] = useState(() => (product ? cheapestFlavor(slug, product.flavors) : ""));
   const [quantity, setQuantity] = useState(1);
-  const [message, setMessage] = useState("");
+  const [feedback, setFeedback] = useState<{ added: boolean } | null>(null);
+  const [feedbackVisible, setFeedbackVisible] = useState(false);
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = window.setTimeout(() => setFeedbackVisible(false), 3500);
+    return () => window.clearTimeout(timer);
+  }, [feedback]);
   if (!product) return null;
   const amount = getShopUnitAmount(slug, undefined, flavor);
   const purchasable = country === "AE" && amount !== null;
@@ -47,8 +51,8 @@ export function ProductShopHero({ slug, title, lead, specification }: {
 
   function add() {
     if (!cart.ready || !product) return;
-    const result = addCartItem(slug, flavor, quantity);
-    setMessage(result ? `${product.name} · ${flavor} added to cart` : "Your cart is full. Review it before adding another flavour.");
+    setFeedback({ added: addCartItem(slug, flavor, quantity) });
+    setFeedbackVisible(true);
   }
 
   return (
@@ -64,30 +68,38 @@ export function ProductShopHero({ slug, title, lead, specification }: {
         <h1 className={styles.name} id="product-title">{title}</h1>
         <p className={styles.lead}>{lead}</p>
         {product.flavors.length > 0 && <fieldset className={styles.flavors}>
-          <legend>Flavour <span>{flavor}</span></legend>
-          <div className={styles.chips}>{product.flavors.map(name => <button type="button" key={name} aria-pressed={flavor === name} onClick={() => { setFlavor(name); setMessage(""); }}>{name}</button>)}</div>
+          <legend>Flavour</legend>
+          <div className={styles.chips}>{product.flavors.map(name => <button type="button" key={name} aria-pressed={flavor === name} onClick={() => { setFlavor(name); setFeedbackVisible(false); }}>{name}</button>)}</div>
         </fieldset>}
         <div className={styles.pack}><span>Pack</span><strong>{pack}</strong></div>
-        <div className={styles.price}>{purchasable ? formatShopMoney(amount) : country === "AE" ? "-" : "Free samples available"}</div>
-        {purchasable && <div className={styles.purchase}>
-          <div className={styles.quantity} role="group" aria-label={`${product.name} quantity`}>
-            <button type="button" aria-label="Decrease quantity" disabled={quantity <= 1} onClick={() => setQuantity(quantity - 1)}>−</button>
-            <QuantityInput label={`${product.name} quantity`} value={quantity} min={1} onChange={setQuantity} />
-            <button type="button" aria-label="Increase quantity" disabled={quantity >= SHOP_MAX_QUANTITY} onClick={() => setQuantity(quantity + 1)}>+</button>
+        <div className={styles.price}>{purchasable ? formatShopMoney(amount) : "-"}</div>
+        <div className={styles.actions}>
+          {purchasable && <div className={styles.purchase}>
+            <div className={styles.quantity} role="group" aria-label={`${product.name} quantity`}>
+              <button type="button" aria-label="Decrease quantity" disabled={quantity <= 1} onClick={() => setQuantity(quantity - 1)}>−</button>
+              <QuantityInput label={`${product.name} quantity`} value={quantity} min={1} onChange={setQuantity} />
+              <button type="button" aria-label="Increase quantity" disabled={quantity >= SHOP_MAX_QUANTITY} onClick={() => setQuantity(quantity + 1)}>+</button>
+            </div>
+            <button className={styles.add} type="button" data-cart-add disabled={!cart.ready} onClick={add}>Add to cart</button>
+          </div>}
+          <div className={styles.status} data-visible={feedbackVisible} role="status" aria-live="polite" aria-atomic="true">
+            <div className={styles.statusClip} aria-hidden={!feedbackVisible}>
+              <div className={`${styles.notice} ${feedback?.added ? styles.success : styles.error}`}>
+                {feedback?.added && <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 6" /></svg>}
+                {feedback && (feedback.added ? "Doypack added to cart successfully" : "Your cart is full. Review it before adding another flavour.")}
+              </div>
+            </div>
           </div>
-          <button className={styles.add} type="button" data-cart-add disabled={!cart.ready} onClick={add}>Add to cart</button>
-        </div>}
-        <p className={styles.status} role="status">{message}</p>
-        <div className={styles.secondary}>
-          <SampleRequestModal productName={getProduct(slug)?.name} className={styles.outline} label="Request a free sample" />
-          <SiteLink href="/contacts" className={styles.outline}>Get wholesale quote</SiteLink>
-          {country === "AE" && <SiteLink href="/showroom" className={styles.outline}>Book a tasting</SiteLink>}
+          <div className={styles.secondary}>
+            <SiteLink href="/rnd#rnd-form" className={styles.outline}>My own Flavour</SiteLink>
+            <SiteLink href="/contacts" className={styles.outline}>Get wholesale quote</SiteLink>
+            {country === "AE" && <SiteLink href="/showroom" className={styles.outline}>Book a tasting</SiteLink>}
+          </div>
         </div>
         {specification && <a className={styles.specification} href={specification} download>Download spec sheet (PDF)</a>}
-        <ul className={styles.benefits}>
-          {country === "AE" ? <><li>Weekday orders delivered the next day</li><li>Free delivery on product orders from AED 500</li></> : <li>Samples shipped from Dubai</li>}
-          <li>Free samples can travel with your order</li>
-        </ul>
+        {country === "AE" && <ul className={styles.benefits}>
+          <li>Weekday orders delivered the next day</li><li>Free delivery on product orders from AED 500</li>
+        </ul>}
       </div>
     </section>
   );

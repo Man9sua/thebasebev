@@ -1,4 +1,3 @@
-import { SampleRequestModal } from "@/components/forms/SampleRequestModal";
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import { SiteLink } from "@/components/site/SiteLink";
 import { COMPANY } from "@/lib/site-config";
@@ -6,10 +5,10 @@ import styles from "./SupportPages.module.css";
 
 export function RequestSamplesPage() {
   return <main className={styles.page}>
-    <h1>Try it on your menu.</h1>
-    <p className={styles.intro}>Tell us what you serve and which the Base products you would like to test. Our team will confirm suitable samples and delivery arrangements.</p>
+    <h1>Develop your own flavour</h1>
+    <p className={styles.intro}>Tell our R&D team about the flavour you would like to develop for your menu.</p>
     <div className={styles.links}>
-      <SampleRequestModal className={styles.button} label="Request samples" />
+      <SiteLink href="/rnd#rnd-form" className={styles.button}>My own Flavour</SiteLink>
       <SiteLink href="/shop">Explore the range →</SiteLink>
     </div>
   </main>;

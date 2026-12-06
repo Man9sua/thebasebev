@@ -65,6 +65,10 @@ function PaymentReturn({ sessionId, requestedCountry }: { sessionId: string; req
 
   useEffect(() => {
     if (!confirmed || !payment || !cart.ready || !sampleCart.ready) return;
+    if (payment.kind === "products" && consumePendingCheckout(sessionId, "products", combineShopBaskets(payment.country, cart.items, []))) {
+      clearCart();
+      return;
+    }
     const items = combineShopBaskets(payment.kind === "samples" ? "international" : payment.country, cart.items, sampleCart.items);
     if (consumePendingCheckout(sessionId, payment.kind, items)) {
       if (payment.kind === "products") clearCart();

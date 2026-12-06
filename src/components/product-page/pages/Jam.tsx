@@ -5,7 +5,7 @@ import {
   FaqSchema,
   FlavourEnquiryLink,
   Hero,
-  SampleButton,
+  OwnFlavourButton,
   Section,
   Stats,
   Steps,
@@ -103,33 +103,24 @@ export function PlainFaq({ items }: { items: Question[] }) {
   );
 }
 
-export function TryBand({ productName, text, style }: { productName: string; text: ReactNode; style?: CSSProperties }) {
+export function TryBand({ text, style }: { text: ReactNode; style?: CSSProperties }) {
   return (
     <section className={s.try} style={style} aria-labelledby="product-try-title">
       <div className={s.tryCard}>
         <div className={s.tryCopy}>
           <h2 id="product-try-title" className={cx(styles.title, s.tryHead)}>
-            Try it on your menu
+            Create your own flavour
           </h2>
           <span className={cx(s.trySub, styles.desktopOnly)}>{text}</span>
         </div>
         <div className={cx(s.tryActions, s.darkActions)}>
-          <SampleButton productName={productName} />
+          <OwnFlavourButton />
           <DistributorLink className={styles.desktopOnly} />
         </div>
       </div>
     </section>
   );
 }
-
-const flavours = [
-  { name: "Strawberry Watermelon", color: "#E8B4B0" },
-  { name: "Lemon Ginger Honey", color: "#F1DE9A", isNew: true },
-  { name: "Pomegranate Rose", color: "#E7A6B0", isNew: true },
-  { name: "Mango Passion Fruit", color: "#F6C98A", isNew: true },
-  { name: "Sea Buckthorn Orange", color: "#F3B680", isNew: true },
-  { name: "Apple Cinnamon Cardamom", color: "#D9DCA2", isNew: true },
-];
 
 const facts: Fact[] = [
   { label: "Calories", value: "49.5 kcal" },
@@ -218,18 +209,6 @@ export function JamPage({ product }: ProductPageProps) {
         />
       </Section>
 
-      <Section className={s.gap40} title="Six flavours" label="Flavours">
-        <div className={s.flavours}>
-          {flavours.map((flavour) => (
-            <div key={flavour.name} className={s.flavour} style={{ background: flavour.color }}>
-              {flavour.isNew && <span className={s.badge}>New</span>}
-              <span className={s.flavourName}>{flavour.name}</span>
-            </div>
-          ))}
-        </div>
-        <RndBand name="Your own flavour" text="Our lab develops a fruit tea for your menu or your label." />
-      </Section>
-
       <SimpleInside
         caption="Per 15 g serve"
         mobileCaption="Per 15 g serve"
@@ -244,7 +223,7 @@ export function JamPage({ product }: ProductPageProps) {
 
       <PlainFaq items={faq} />
 
-      <TryBand productName={product.name} text="Samples for cafés, hotels and distributors." />
+      <TryBand text="Develop a custom jam for your menu with our R&D team." />
     </main>
   );
 }

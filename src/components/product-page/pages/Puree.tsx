@@ -1,22 +1,13 @@
 import type { CSSProperties } from "react";
 import { Faq, Hero, Section, Stats, productPageStyles as styles } from "../blocks";
 import type { ProductPageProps } from "../types";
-import { BottleCards, UseCards, rangeStyles } from "./Range";
-
-const flavours = [
-  { name: "Raspberry", text: "Bright and tart. Lemonades, mojitos, smoothies.", code: "950 ml · PR-001-C950", color: "#C2304A" },
-  { name: "Peach", text: "Soft and juicy. Iced teas, bellinis, smoothies.", code: "950 ml · PR-002-C950", color: "#F2A65A" },
-  { name: "Strawberry", text: "Sweet and ripe. Milkshakes, smoothies, lemonades.", code: "950 ml · PR-003-C950", color: "#D9384A" },
-  { name: "Blueberry", text: "Deep and rounded. Smoothies, iced teas, yogurt bowls.", code: "950 ml · PR-004-C950", color: "#4B4A8C" },
-  { name: "Passion fruit", text: "Tropical and sharp. Cocktails, iced teas, lemonades.", code: "950 ml · PR-005-C950", color: "#E8B33A" },
-  { name: "Mango", text: "Rich and sweet. Smoothies, lassi, frappés.", code: "950 ml · PR-006-C950", color: "#F3A221" },
-] as const;
+import { UseCards, rangeStyles } from "./Range";
 
 const faq = [
   { q: "Where can I find ingredients?", a: "Request your flavour’s product specification for the full ingredients and allergens." },
   { q: "How do I store an opened bottle?", a: "Follow the storage instructions on your bottle. Request your flavour’s product specification for storage before and after opening." },
   { q: "Can you make a purée under our brand?", a: "Yes. Private label and custom flavours are available through our R&D team." },
-  { q: "Where can I buy it?", a: "Through your local the Base distributor. Request a sample and we will connect you." },
+  { q: "Where can I buy it?", a: "Through your local the Base distributor. Contact our team and we will connect you." },
 ];
 
 export function PureePage({ product }: ProductPageProps) {
@@ -46,10 +37,6 @@ export function PureePage({ product }: ProductPageProps) {
         />
       </Section>
 
-      <Section title="Six flavours" label="Flavours">
-        <BottleCards items={flavours} />
-      </Section>
-
       <Section title="Three ways to use it" label="Three ways to use it">
         <UseCards
           items={[
@@ -60,7 +47,7 @@ export function PureePage({ product }: ProductPageProps) {
         />
       </Section>
 
-      <Faq productName={product.name} items={faq} line={null} distributor={false} mobileLimit={99} />
+      <Faq items={faq} line={null} distributor={false} mobileLimit={99} />
     </main>
   );
 }

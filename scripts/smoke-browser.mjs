@@ -86,20 +86,6 @@ async function checkCountrySelector(page, label) {
 }
 
 async function checkDistributorFinder(page, label, countryName, countryCode) {
-  let capturedLead;
-  await page.route("**/api/leads", async (route) => {
-    capturedLead = route.request().postDataJSON();
-    await route.fulfill({
-      status: 503,
-      contentType: "application/json",
-      body: JSON.stringify({
-        ok: false,
-        error: "lead_backend_unavailable",
-        message: "Lead delivery is temporarily unavailable. Please contact us directly.",
-        requestId: "finder-smoke-mocked",
-      }),
-    });
-  });
   await page.goto(`${baseUrl}/ae/find-your-distributor?market=AE`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(
     (storageKey) => sessionStorage.getItem(storageKey) !== null,
@@ -138,51 +124,8 @@ async function checkDistributorFinder(page, label, countryName, countryCode) {
   check(await page.getByRole("status").isVisible(), `${label}: no-result search has no feedback`);
   await search.fill("");
   check((await countries.count()) === 17, `${label}: clearing country search did not restore the list`);
-  const sampleButton = details.getByRole("button", { name: "Request samples", exact: true });
-  check(await sampleButton.evaluate((button) => {
-    const styles = getComputedStyle(button);
-    return styles.backgroundColor === "rgba(0, 0, 0, 0)" && styles.color !== getComputedStyle(button.closest("section")).backgroundColor;
-  }), `${label}: Request samples text is unreadable against its background`);
-  await sampleButton.click();
-  const form = page.locator("#sample-request-modal-form");
-  await form.waitFor({ state: "visible" });
-  check(
-    (await form.locator('input[name="country"]').inputValue()) === countryCode,
-    `${label}: sample form lost the selected market`,
-  );
-  await form.getByRole("combobox", { name: "Product" }).selectOption("matcha");
-  await form.getByText("Hojicha", { exact: true }).click();
-  await form.getByText("Purple Yum Ube", { exact: true }).click();
-  await form.getByRole("button", { name: "+ Add another product" }).click();
-  await form.getByRole("combobox", { name: "Another product" }).selectOption("milkshake");
-  await form.getByText("Banana", { exact: true }).click();
-  check(
-    (await form.locator('input[name="product"]').inputValue()) === "Matcha, Milkshake",
-    `${label}: sample form did not carry both products`,
-  );
-  await form.locator('input[name="name"]').fill("Browser Smoke");
-  await form.locator('input[name="email"]').fill("smoke@example.com");
-  await form.locator('input[name="Phone"]').fill("+971500000000");
-  await form.locator('input[name="company"]').fill("Browser Smoke LLC");
-  await form.locator('input[name="city"]').fill("Dubai");
-  const request = page.waitForRequest((candidate) => new URL(candidate.url()).pathname === "/api/leads");
-  await form.evaluate((element) => element.requestSubmit());
-  await request;
-  await form.locator(".js-rule-error-all").filter({ hasText: /temporarily unavailable/i }).waitFor();
-  check(
-    capturedLead?.country === countryCode && capturedLead?.formType === "sample",
-    `${label}: submitted sample lead lost its market or form type`,
-  );
-  check(
-    /- Matcha: Hojicha, Purple Yum Ube\n- Milkshake: Banana/.test(capturedLead?.message ?? ""),
-    `${label}: submitted sample lead lost its samples: ${capturedLead?.message}`,
-  );
-  check(
-    await form.locator(".js-successbox").isHidden(),
-    `${label}: failed delivery displayed a false success`,
-  );
-  await page.keyboard.press("Escape");
-  check((await page.locator("#sample-request-modal-form").count()) === 0, `${label}: finder sample form did not close`);
+  const flavourLink = details.getByRole("link", {name: "My own Flavour"});
+  check((await flavourLink.getAttribute("href")).endsWith("/rnd#rnd-form"), `${label}: custom flavour must open R&D`);
   check(
     await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1),
     `${label}: finder has horizontal overflow`,
@@ -261,15 +204,9 @@ try {
   await page.waitForFunction((start) => window.scrollY > start + 4, initialScrollY);
   await page.locator(BESTSELLERS).scrollIntoViewIfNeeded();
   await page.waitForTimeout(300);
-  await page.locator(`${BESTSELLERS} [data-bestseller='matcha'] button`).click();
-  const bestsellerPicker = page.locator("[data-shop-picker='matcha']");
-  await bestsellerPicker.waitFor();
-  check(
-    (await bestsellerPicker.locator("[data-shop-flavor]").count()) > 0,
-    "home: Add did not open the Matcha flavour picker",
-  );
-  await page.keyboard.press("Escape");
-  await bestsellerPicker.waitFor({ state: "detached" });
+  const bestseller = page.locator(`${BESTSELLERS} [data-bestseller="matcha"]`);
+  check(await bestseller.locator('a[href="/ae/matcha"]').count() > 0 && await bestseller.locator("button").count() === 0,
+    "Bestsellers must lead directly to a product without a flavour button");
 
   const rail = page.locator("section[aria-labelledby='reading-title'] [data-native-scroll]");
   await rail.scrollIntoViewIfNeeded();
@@ -452,7 +389,7 @@ try {
   await catalogSearch.fill("");
   check((await page.locator("[data-shop-product]").count()) === 22, "catalog: clearing search did not restore all ranges");
 
-  check((await page.locator('[data-shop-choose][aria-haspopup="dialog"]').count()) === 22, "Shop: each range opens its native flavour picker");
+  check((await page.locator('[data-shop-choose][aria-haspopup="dialog"]').count()) === 0, "Shop: flavour-picker buttons must not appear on product cards");
   check((await page.locator("header [data-cart-control]").count()) === 1, "Shop: native basket control is missing");
 
   await page.goto(`${baseUrl}/ae/matcha`, { waitUntil: "domcontentloaded" });
@@ -483,24 +420,10 @@ try {
     /Matcha/i.test((await page.locator("h1").first().textContent()) ?? ""),
     "matcha: product content failed after a hard refresh",
   );
-  await page.getByRole("button", { name: "Request a free sample", exact: true }).click();
-  await page.locator("#sample-request-modal-form").waitFor({ state: "visible" });
-  check(
-    (await page
-      .locator('#sample-request-modal-form input[name="tildaspec-formname"]')
-      .inputValue()) === "Free Sample",
-    "matcha: the sample modal carries a form name the lead bridge does not own",
-  );
-  await page.keyboard.press("Escape");
-  await page.waitForTimeout(400);
-  check(
-    (await page.locator("#sample-request-modal-form").count()) === 0,
-    "matcha: the sample modal did not close on Escape",
-  );
-  check(
-    (await page.evaluate(() => document.documentElement.style.overflow)) !== "hidden",
-    "matcha: the sample modal left the page scroll locked",
-  );
+  check(await page.getByRole("button", { name: /request a free sample/i }).count() === 0,
+    "Product detail must not offer sample ordering");
+  check((await page.getByRole("link", { name: "My own Flavour" }).first().getAttribute("href")).endsWith("/rnd#rnd-form"),
+    "Product detail must link to the custom flavour form");
 
   check(
     (await page.locator("[data-cart-add]").count()) === 1,

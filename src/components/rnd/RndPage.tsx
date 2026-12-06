@@ -282,11 +282,6 @@ export function RndPage() {
                 </li>
               ))}
             </ol>
-
-            <SiteLink href="/request-samples" className={styles.briefAside}>
-              Only need samples of our existing range? Request a sample box{" "}
-              <span aria-hidden="true">→</span>
-            </SiteLink>
           </div>
 
           <form
