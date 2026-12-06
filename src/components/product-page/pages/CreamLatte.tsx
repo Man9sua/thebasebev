@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import {
   Faq,
-  Flavours,
   Hero,
   Info,
   Section,
@@ -12,19 +11,6 @@ import {
 } from "../blocks";
 import type { ProductPageProps } from "../types";
 import { MADE_IN, PackFacts } from "./Milkshake";
-
-const FLAVOUR_TONE = "#EFE4D3";
-const flavours = [
-  "Birds Dream",
-  "Blueberry",
-  "Cheesy Cream",
-  "Citrus Sundae",
-  "Tropical Berry",
-  "Salty Caramel Sunset",
-  "Golden Caramel Banana",
-  "Vanilla Sky",
-  "Nutty Pistachio",
-].map((name) => ({ name, color: FLAVOUR_TONE }));
 
 const faq = [
   {
@@ -97,10 +83,6 @@ export function CreamLattePage({ product, assets }: ProductPageProps) {
         <p className={`${styles.side} ${styles.mobileOnly}`}>Mix with milk, froth until creamy, add espresso.</p>
       </Section>
 
-      <Section title="Nine flavours" label="Flavours">
-        <Flavours items={flavours} />
-      </Section>
-
       <PackFacts>
         <Info
           title="No fresh cream"
@@ -135,7 +117,7 @@ export function CreamLattePage({ product, assets }: ProductPageProps) {
         />
       </PackFacts>
 
-      <Faq productName={product.name} items={faq} />
+      <Faq items={faq} />
     </main>
   );
 }

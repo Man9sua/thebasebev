@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { SampleRequestModal } from "@/components/forms/SampleRequestModal";
 import { SiteLink } from "@/components/site/SiteLink";
 import { DISTRIBUTOR_GROUPS, DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
 import { COMPANY, SHOP_URL } from "@/lib/site-config";
@@ -108,12 +107,7 @@ export function DistributorFinderPage() {
               >
                 {uae ? "WhatsApp" : "WhatsApp UAE team"}
               </a>
-              <SampleRequestModal
-                key={selected.code}
-                className={`${styles.button} ${styles.outline}`}
-                country={selected.code}
-                label="Request samples"
-              />
+              <SiteLink href="/rnd#rnd-form" className={`${styles.button} ${styles.outline}`}>My own Flavour</SiteLink>
               {uae && <a className={`${styles.button} ${styles.shop}`} href={countryPath(SHOP_URL, selected.code)}>Shop online</a>}
             </div>
             <div className={styles.partnerFoot}>

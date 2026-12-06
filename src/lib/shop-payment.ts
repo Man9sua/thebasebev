@@ -83,6 +83,11 @@ export function getShopUnitAmount(slug: string, pricing: ShopPaymentPricing = SH
   return validAmount(value) && value > 0 ? value : null;
 }
 
+export function getShopStartingPriceLabel(slug: string): string {
+  const range = getShopPriceRange(slug);
+  return range ? `From ${formatShopMoney(range.min)}` : "-";
+}
+
 export function getShopPriceRange(slug: string) {
   return rangesBySlug.get(slug) ?? null;
 }

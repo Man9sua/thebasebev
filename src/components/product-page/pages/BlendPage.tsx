@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { ProductShopHero } from "../ProductShopHero";
 import { SiteLink } from "@/components/site/SiteLink";
 import {
-  Faq, FlavourEnquiryLink, Inside, Kit, MarketingKitAction,
+  Faq, Inside, Kit, MarketingKitAction,
   Section, Stats, cx, productImage, productPageStyles as styles,
   type NutritionSet,
 } from "../blocks";
@@ -74,11 +74,6 @@ const nutrition: Record<Blend, NutritionSet[]> = {
     ],
     note: "Base powder only. Daily value based on a 2,000-calorie diet.",
   }],
-};
-
-const flavours: Record<Blend, string[]> = {
-  milkshake: ["Banana", "Mango", "Date", "Honey Dew", "Strawberry", "Vanilla", "Yogurt", "Cookies & Cream", "Rainbow Unicorn"],
-  frappe: ["Coffee", "Salted Caramel", "Vanilla"],
 };
 
 const menuPhotos: Record<Blend, ReturnType<typeof productImage>[]> = {
@@ -160,19 +155,6 @@ function PrepareFrappe() {
   );
 }
 
-function FlavourRange({ kind }: { kind: Blend }) {
-  const milkshake = kind === "milkshake";
-  return (
-    <Section className={cx(local.band, local.flavourBand, milkshake && local.milkshakeFlavours)} title={`${flavours[kind].length} flavours`} label="Flavours">
-      {milkshake && <p className={local.flavourIntro}>Each one built on the same base, so texture and foam stay the same.</p>}
-      <div className={cx(local.flavourLayout, !milkshake && local.frappeFlavours)}>
-        <div className={local.flavours}>{flavours[kind].map(name => <div className={local.flavour} key={name}>{name}</div>)}</div>
-        <div className={local.own}><div><strong>Your own flavour</strong>{milkshake && <p>Our lab develops a flavour for your menu or your brand.</p>}</div><FlavourEnquiryLink className={cx(styles.button, styles.red)}>Develop a flavour</FlavourEnquiryLink></div>
-      </div>
-    </Section>
-  );
-}
-
 function MenuGallery({ kind, assets }: { kind: Blend; assets: ProductPageProps["assets"] }) {
   const milkshake = kind === "milkshake";
   return (
@@ -210,7 +192,6 @@ export function BlendPage(props: ProductPageProps & { kind: Blend }) {
         ]} />
       </Section>
       {milkshake ? <><MilkshakeRecipe /><MenuGallery kind={kind} assets={assets} /></> : <PrepareFrappe />}
-      <FlavourRange kind={kind} />
       {!milkshake && <MenuGallery kind={kind} assets={assets} />}
       <Inside className={cx(local.band, local.pack)} sets={nutrition[kind]} tableTitle="Nutrition facts" fullMobile side={<>
         {!milkshake && <div className={local.allergens}><strong>Allergens</strong><p>Contains milk protein (sodium caseinate).</p></div>}
@@ -227,7 +208,7 @@ export function BlendPage(props: ProductPageProps & { kind: Blend }) {
           <SiteLink href="/find-your-distributor" className={styles.textLink}>Request your flavour’s spec sheet →</SiteLink>
         </div>
       </>} />
-      <Faq className={local.faq} productName={product.name} items={milkshake ? milkshakeFaq : frappeFaq} line={`What baristas and buyers ask most about ${product.name}.`} mobileLimit={99} initiallyOpen={false} mobileDistributor />
+      <Faq className={local.faq} items={milkshake ? milkshakeFaq : frappeFaq} line={`What baristas and buyers ask most about ${product.name}.`} mobileLimit={99} initiallyOpen={false} mobileDistributor />
     </main>
   );
 }

@@ -23,7 +23,7 @@ const SECTIONS: readonly SitemapSection[] = [
       { href: "/distributors", label: "Distributors" },
       { href: "/private-labeling", label: "Private label" },
       { href: "/rnd", label: "R&D" },
-      { href: "/request-samples", label: "Request samples" },
+      { href: "/rnd#rnd-form", label: "My own Flavour" },
       { href: "/contacts", label: "Get a quote" },
       { href: "/find-your-distributor", label: "Find your distributor" },
     ],

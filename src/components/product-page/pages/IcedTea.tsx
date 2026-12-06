@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import {
   Faq,
-  FlavourEnquiryLink,
   Hero,
   Inside,
   Kit,
@@ -39,13 +38,6 @@ const nutrition: NutritionSet[] = [
     ],
     note: "Base powder only. Daily value based on a 2,000-calorie diet.",
   },
-];
-
-const flavours = [
-  { name: "Lemon", text: "Classic black tea with lemon", color: "#F2D64B" },
-  { name: "Peach", text: "Soft, ripe and fragrant", color: "#F2A65A" },
-  { name: "Mango", text: "Tropical and bright", color: "#F5B731" },
-  { name: "Green", text: "Light green tea, clean finish", color: "#A9C46C" },
 ];
 
 const faq = [
@@ -156,25 +148,6 @@ export function IcedTeaPage({ product, assets }: ProductPageProps) {
         </p>
       </Section>
 
-      <Section title="Four flavours" label="Flavours">
-        <div className={local.flavours}>
-          {flavours.map((flavour) => (
-            <div key={flavour.name} className={local.flavour} style={{ background: flavour.color }}>
-              <span className={local.flavourName}>{flavour.name}</span>
-              <span className={local.flavourText}>{flavour.text}</span>
-            </div>
-          ))}
-          <div className={cx(local.own, styles.desktopOnly)}>
-            <span className={local.ownTitle}>Your own flavour</span>
-            <span className={local.ownText}>Our lab develops a flavour for your menu.</span>
-            <FlavourEnquiryLink />
-          </div>
-        </div>
-        <FlavourEnquiryLink className={cx(styles.textLink, styles.mobileOnly)}>
-          Your own flavour: talk to R&amp;D →
-        </FlavourEnquiryLink>
-      </Section>
-
       <Inside
         sets={nutrition}
         side={
@@ -188,7 +161,7 @@ export function IcedTeaPage({ product, assets }: ProductPageProps) {
         }
       />
 
-      <Faq productName={product.name} items={faq} />
+      <Faq items={faq} />
     </main>
   );
 }

@@ -84,38 +84,6 @@ export function FamilySteps({ items, nameSize, mobileNameWidth }: { items: Famil
   );
 }
 
-export type FamilyFlavour = { name: ReactNode; color: string; image?: ReactNode };
-
-export function FamilyFlavours({
-  items,
-  columns,
-  ratio,
-  nameSize = 18,
-  nameLeading = "normal",
-}: {
-  items: FamilyFlavour[];
-  columns: number;
-  ratio: string;
-  nameSize?: number;
-  nameLeading?: string;
-}) {
-  return (
-    <div
-      className={fb.flavours}
-      style={{ "--cols": columns, "--fb-ratio": ratio, "--fb-name": nameSize, "--fb-name-lh": nameLeading } as Vars}
-    >
-      {items.map((flavour, i) => (
-        <div key={i} className={fb.flavour}>
-          <div className={fb.swatch} style={{ background: flavour.color }}>
-            {flavour.image}
-          </div>
-          <span className={fb.flavourName}>{flavour.name}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export function RndBand({ title, text }: { title: ReactNode; text: { desktop: ReactNode; mobile?: ReactNode } }) {
   return (
     <div className={fb.band}>

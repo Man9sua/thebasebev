@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import {
   Faq,
-  FlavourEnquiryLink,
   Hero,
   Info,
   Inside,
@@ -43,11 +42,6 @@ const nutrition: NutritionSet[] = [
   },
 ];
 
-const flavours = [
-  { name: "Karak", text: "Strong black tea, milk and cardamom", color: "#C9A07A" },
-  { name: "Masala", text: "Warm spice blend, rich and bold", color: "#A9785A" },
-];
-
 const faq = [
   {
     q: "What equipment do I need?",
@@ -59,7 +53,7 @@ const faq = [
   },
   {
     q: "Is the spice taste strong enough for specialty cafés?",
-    a: "Karak is built on black tea and cardamom. Taste it against your current chai with a free sample.",
+    a: "Karak is built on black tea and cardamom.",
   },
   { q: "How many cups from one pouch?", a: "20 cups of 8 oz from a 500 g pouch." },
   { q: "Can I make it with water only?", a: "Yes. Mix 25 g with 150 ml of hot water and stir. Milk already is in the base." },
@@ -157,25 +151,6 @@ export function ChaiLattePage({ product, assets }: ProductPageProps) {
         </p>
       </Section>
 
-      <Section title="Two flavours" label="Flavours">
-        <div className={local.flavours}>
-          {flavours.map((flavour) => (
-            <div key={flavour.name} className={local.flavour} style={{ background: flavour.color }}>
-              <span className={local.flavourName}>{flavour.name}</span>
-              <span className={local.flavourText}>{flavour.text}</span>
-            </div>
-          ))}
-          <div className={cx(local.own, styles.desktopOnly)}>
-            <span className={local.ownTitle}>Your own flavour</span>
-            <span className={local.ownText}>Our lab develops a chai for your menu.</span>
-            <FlavourEnquiryLink />
-          </div>
-        </div>
-        <FlavourEnquiryLink className={cx(styles.textLink, styles.mobileOnly)}>
-          Your own flavour: talk to R&amp;D →
-        </FlavourEnquiryLink>
-      </Section>
-
       <Inside
         sets={nutrition}
         side={
@@ -203,7 +178,7 @@ export function ChaiLattePage({ product, assets }: ProductPageProps) {
         }
       />
 
-      <Faq productName={product.name} items={faq} />
+      <Faq items={faq} />
     </main>
   );
 }

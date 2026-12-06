@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { PartnerRequestModal } from "@/components/forms/PartnerRequestModal";
-import { SampleRequestModal } from "@/components/forms/SampleRequestModal";
+import { SiteLink } from "@/components/site/SiteLink";
 import { Reveal } from "@/components/motion/Reveal";
 import type { Product } from "@/data/products";
 import { productGlass } from "@/data/product-glass";
@@ -351,7 +351,7 @@ export function ProductHero({ product }: { product: Product }) {
           )}
 
           <Reveal className={styles.actions} delay={250} distance={16}>
-            <SampleRequestModal className={styles.primary} productName={product.name} />
+            <SiteLink href="/rnd#rnd-form" className={styles.primary}>My own Flavour</SiteLink>
             <PartnerRequestModal className={styles.secondary} productName={product.name} />
           </Reveal>
         </div>

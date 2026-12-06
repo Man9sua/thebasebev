@@ -343,6 +343,10 @@ export function validateLeadPayload(input: unknown): LeadValidationResult {
     issues.push({ field: "formType", message: "formType is not allowed" });
   }
 
+  if (formType === "sample") {
+    issues.push({ field: "formType", message: "Sample ordering is closed." });
+  }
+
   const formName = requestedName ?? (formType ? defaultFormName(formType) : "");
   const landingPage = readRequiredString(
     input,

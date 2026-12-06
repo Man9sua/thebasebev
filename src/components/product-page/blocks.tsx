@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from "react";
-import { SampleRequestModal } from "@/components/forms/SampleRequestModal";
 import { SiteLink } from "@/components/site/SiteLink";
 import { faqPage } from "@/lib/structured-data";
 import { NutritionTabs, type NutritionSet } from "./NutritionTabs";
@@ -30,8 +29,8 @@ export function Responsive({ desktop, mobile }: { desktop: ReactNode; mobile?: R
   );
 }
 
-export function SampleButton({ productName, className }: { productName: string; className?: string }) {
-  return <SampleRequestModal className={cx(styles.button, styles.red, className)} productName={productName} />;
+export function OwnFlavourButton({ className }: { className?: string }) {
+  return <FlavourEnquiryLink className={cx(styles.button, styles.red, className)}>My own Flavour</FlavourEnquiryLink>;
 }
 
 export function DistributorLink({ className, children = "Find your distributor" }: { className?: string; children?: ReactNode }) {
@@ -156,43 +155,6 @@ export function Steps({ items, columns, className }: { items: Step[]; columns?: 
   );
 }
 
-export type Flavour = { name: ReactNode; color: string; ink?: string };
-
-export function Flavours({
-  items,
-  columns = 4,
-  own = true,
-  className,
-}: {
-  items: Flavour[];
-  columns?: number;
-  own?: boolean;
-  className?: string;
-}) {
-  return (
-    <>
-      <div className={cx(styles.flavours, className)} style={{ "--cols": columns } as CSSProperties}>
-        {items.map((flavour, i) => (
-          <div key={i} className={styles.flavour} style={{ background: flavour.color, color: flavour.ink }}>
-            <span className={styles.flavourName}>{flavour.name}</span>
-          </div>
-        ))}
-        {own && (
-          <div className={cx(styles.ownFlavour, styles.desktopOnly)}>
-            <span className={styles.ownFlavourTitle}>Your own flavour</span>
-            <FlavourEnquiryLink />
-          </div>
-        )}
-      </div>
-      {own && (
-        <FlavourEnquiryLink className={cx(styles.textLink, styles.mobileOnly)}>
-          Your own flavour: talk to R&amp;D →
-        </FlavourEnquiryLink>
-      )}
-    </>
-  );
-}
-
 export type { NutritionSet };
 
 export function Info({
@@ -286,23 +248,21 @@ export function FaqSchema({ items }: { items: Question[] }) {
 }
 
 export function Faq({
-  productName,
   items,
   line = "Ready to try it in your café?",
   mobileLimit = 5,
   distributor = true,
-  sample = true,
+  ownFlavour = true,
   className,
   title = "Questions",
   initiallyOpen = true,
   mobileDistributor = false,
 }: {
-  productName: string;
   items: Question[];
   line?: ReactNode;
   mobileLimit?: number;
   distributor?: boolean;
-  sample?: boolean;
+  ownFlavour?: boolean;
   className?: string;
   title?: ReactNode;
   initiallyOpen?: boolean;
@@ -316,9 +276,9 @@ export function Faq({
           {title}
         </h2>
         {line && <p className={cx(styles.side, styles.desktopOnly)}>{line}</p>}
-        {(sample || distributor) && (
+        {(ownFlavour || distributor) && (
           <div className={cx(styles.faqActions, styles.desktopOnly)}>
-            {sample && <SampleButton productName={productName} />}
+            {ownFlavour && <OwnFlavourButton />}
             {distributor && <DistributorLink />}
           </div>
         )}
@@ -336,7 +296,7 @@ export function Faq({
           </AnimatedDetails>
         ))}
       </div>
-      {sample && <SampleButton productName={productName} className={cx(styles.mobileOnly, styles.faqMobileCta)} />}
+      {ownFlavour && <OwnFlavourButton className={cx(styles.mobileOnly, styles.faqMobileCta)} />}
       {distributor && mobileDistributor && <DistributorLink className={cx(styles.mobileOnly, styles.faqMobileCta)} />}
     </section>
   );

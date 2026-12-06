@@ -42,8 +42,8 @@ const FACTS = [
     text: "Our showroom is in Al Quoz Industrial Area 2, Dubai. Come in to taste the bases, see the full range of packs and work through a drinks menu with our team. Open Monday to Saturday, 9:00 to 18:00 Dubai time, closed on Sunday.",
   },
   {
-    title: "Orders and free samples",
-    text: "Write to sales@thebasebev.com with the products, your market and the volume you expect. Free samples are available for cafés, chains and distributors, there is no minimum order, and production lead time starts from 15 days.",
+    title: "Product orders",
+    text: "Write to sales@thebasebev.com with the products, your market and the volume you expect. There is no minimum order, and production lead time starts from 15 days.",
   },
   {
     title: "Certified production",

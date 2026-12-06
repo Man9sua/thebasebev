@@ -1,19 +1,8 @@
 import type { CSSProperties } from "react";
-import { SiteLink } from "@/components/site/SiteLink";
-import { Faq, Hero, Section, Stats, cx, productPageStyles as styles } from "../blocks";
+import { Faq, Hero, Section, Stats, productPageStyles as styles } from "../blocks";
 import type { ProductPageProps } from "../types";
 import { UseCards, rangeStyles } from "./Range";
 import local from "./AddOns.module.css";
-
-const addOns = [
-  { name: "Electrolyte", color: "#E9A1A8", stick: "5 g", dose: "Sodium 1000 mg, potassium 200 mg, magnesium 60 mg", taste: "Moderate, raspberry salt", best: "Smoothies, iced espresso, cold brew" },
-  { name: "Prebiotic fiber", color: "#D9CBA8", stick: "5 g", dose: "4000 mg fiber", taste: "Neutral", best: "Smoothies, blended drinks" },
-  { name: "Immunity", color: "#F2C14E", stick: "1 g", dose: "500 mg", taste: "Light sourness", best: "Fruit smoothies, protein shakes" },
-  { name: "Glycine", color: "#B9B3D6", stick: "5 g", dose: "3000 mg", taste: "Slightly sweet", best: "Chamomile tea, hot chocolate, coffee-free coolers" },
-  { name: "Magnesium", color: "#A9C7D9", stick: "1 g", dose: "300 mg", taste: "Low", best: "Hot chocolate, matcha latte, mocha" },
-  { name: "Collagen", color: "#EBC9B8", stick: "5 g", dose: "4000 mg", taste: "Very low", best: "Latte, cappuccino, flat white, matcha latte" },
-  { name: "Creatine", color: "#BFD6B4", stick: "5 g", dose: "4000 mg", taste: "Almost none", best: "Protein shakes, espresso shakers, coffee coolers" },
-];
 
 const menuMap = [
   { drink: "Espresso and milk", serves: "Latte, cappuccino, flat white", add: "Collagen · Magnesium" },
@@ -69,44 +58,6 @@ export function AddOnsPage({ product }: ProductPageProps) {
         />
       </Section>
 
-      <Section title="Seven add-ons" label="Add-ons">
-        <div className={local.cards}>
-          {addOns.map((item) => (
-            <div key={item.name} className={local.card}>
-              <div className={local.cardHead}>
-                <span className={local.swatch} style={{ background: item.color }} aria-hidden="true" />
-                <span className={cx(local.stick, styles.desktopOnly)}>{item.stick} stick</span>
-              </div>
-              <div className={local.cardName}>
-                <span className={local.name}>{item.name}</span>
-              </div>
-              <div className={cx(local.facts, styles.desktopOnly)}>
-                <span>
-                  <b>Dose</b> · {item.dose}
-                </span>
-                <span>
-                  <b>Taste</b> · {item.taste}
-                </span>
-                <span>
-                  <b>Best in</b> · {item.best}
-                </span>
-              </div>
-              <span className={cx(local.factsLine, styles.mobileOnly)}>
-                {item.stick} · {item.taste} · {item.best}
-              </span>
-            </div>
-          ))}
-          <div className={cx(local.own, styles.desktopOnly)}>
-            <span className={local.ownTitle}>Your own functional line</span>
-            <span className={local.ownText}>We develop a custom blend and pack it under your brand.</span>
-            <SiteLink href="/rnd#rnd-form" className={local.ownLink}>
-              Talk to R&amp;D →
-            </SiteLink>
-          </div>
-        </div>
-        <SiteLink href="/contacts" className={styles.textLink}>Request ingredients, allergens and product specifications →</SiteLink>
-      </Section>
-
       <Section
         title="Menu map"
         side="Which add-on goes into which drink. Every launch comes with this map, a barista manual and a script for the till."
@@ -134,7 +85,7 @@ export function AddOnsPage({ product }: ProductPageProps) {
         />
       </Section>
 
-      <Faq productName={product.name} items={faq} line={null} distributor={false} mobileLimit={99} />
+      <Faq items={faq} line={null} distributor={false} mobileLimit={99} />
     </main>
   );
 }
