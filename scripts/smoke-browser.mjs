@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "@playwright/test";
+import { mockAnalyticsCollection } from "./mock-analytics-collection.mjs";
 
 const baseUrl = (process.argv[2] ?? "http://127.0.0.1:3000").replace(/\/$/, "");
 const baseOrigin = new URL(baseUrl).origin;
@@ -33,6 +34,7 @@ async function readOnlyContext(options) {
     }
     return route.fallback();
   });
+  await mockAnalyticsCollection(context);
   await context.route("**/api/leads", (route) => {
     failures.push("An unmocked lead attempt was blocked");
     return route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ ok: false }) });

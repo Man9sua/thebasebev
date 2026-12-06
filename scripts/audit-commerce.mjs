@@ -1,4 +1,5 @@
 import { chromium } from "@playwright/test";
+import { mockAnalyticsCollection } from "./mock-analytics-collection.mjs";
 
 const ODOO_ORIGIN = "https://odoo.";
 
@@ -188,6 +189,7 @@ try {
     }
     return route.fallback();
   });
+  await mockAnalyticsCollection(context);
   await context.route("**/api/leads", (route) => {
     leadAttempts++;
     return route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ ok: false }) });
