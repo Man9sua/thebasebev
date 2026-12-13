@@ -18,7 +18,7 @@ export function CareersSection({ standalone = false }: { standalone?: boolean })
       <div className={styles.inner}>
         <div className={styles.copy}>
           <Heading id="careers-title">Build the Base with us</Heading>
-          <p>We are growing across 17 markets and looking for technologists, production specialists, sales and supply chain people who want to build a global ingredient brand from Dubai.</p>
+          <p>We are growing across 26 countries and looking for technologists, production specialists, sales and supply chain people who want to build a global ingredient brand from Dubai.</p>
           <a href={`${COMPANY.emailHref}?subject=Careers`}>{COMPANY.email}</a>
         </div>
         <form id="form909008440" className={`t-form js-form-proccess ${styles.form}`} data-success-url={publicPath("/thank-you-form")}>
