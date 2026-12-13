@@ -19,7 +19,7 @@ import {
 } from "@/lib/cart-store";
 import { rememberPendingCheckout } from "@/lib/checkout-session";
 import { submitShopQuoteRequest } from "@/lib/shop-lead";
-import { formatShopMoney, getShopQuote, getShopUnitAmount, getShopPriceRange, getShopPackLabel, hasPayableVariants, SHOP_ORDER_PAYMENTS_READY, UAE_DELIVERY_TIMING } from "@/lib/shop-payment";
+import { formatShopMoney, withVat, getShopQuote, getShopUnitAmount, getShopPriceRange, getShopPackLabel, hasPayableVariants, SHOP_ORDER_PAYMENTS_READY, UAE_DELIVERY_TIMING } from "@/lib/shop-payment";
 import { combineShopBaskets, shopBasketKey } from "@/lib/shop-basket";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
 import { stripeSessionMode } from "@/lib/stripe-mode";
@@ -298,7 +298,7 @@ export function CheckoutPage() {
                       </div>
                       <button type="button" className={styles.remove} disabled={pending} aria-label={`Remove ${label}`} onClick={() => removeCartItem(line.slug, line.flavor)}>Remove</button>
                     </div>
-                    <strong className={styles.linePrice}>{line.unitAmount === null ? "Price to confirm" : formatShopMoney(line.unitAmount * line.quantity)}</strong>
+                    <strong className={styles.linePrice}>{line.unitAmount === null ? "Price to confirm" : <>{formatShopMoney(withVat(line.unitAmount) * line.quantity)} incl. VAT<small style={{ display: "block", fontWeight: 400, fontSize: "0.8125rem", opacity: 0.7 }}>{formatShopMoney(line.unitAmount * line.quantity)} excl. VAT</small></>}</strong>
                   </article>
                 ); })}</div>
                 <section className={styles.suggestions} aria-labelledby="checkout-suggestions-title">
