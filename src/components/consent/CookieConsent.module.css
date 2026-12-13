@@ -328,3 +328,26 @@
     transform: none;
   }
 }
+
+/* Design system: compact banner, standard buttons, settings as a text link. */
+.primaryAction,
+.secondaryAction { color: var(--tbb-rd-ink); }
+.primaryAction { color: #fff; }
+.settingsLink { display: inline; font-size: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.policy { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .banner {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    max-height: 120px;
+    gap: 8px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-radius: 16px 16px 0 0;
+  }
+  .banner .title { display: none; }
+  .banner .text { font-size: 14px; line-height: 1.35 !important; }
+}

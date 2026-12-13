@@ -92,21 +92,21 @@ export function CookieConsent() {
               <SiteLink href="/cookie-policy" className={styles.policy}>
                 Cookie policy
               </SiteLink>
+              {" · "}
+              <button type="button" className={styles.settingsLink} onClick={openSettings}>
+                Settings
+              </button>
             </p>
           </div>
 
           <div className={styles.buttons}>
-            <button type="button" className={styles.primaryAction} onClick={() => store(CONSENT_GRANTED)}>
-              Accept all
+            <button type="button" className={`${styles.primaryAction} ds-btn-primary`} onClick={() => store(CONSENT_GRANTED)}>
+              Accept
             </button>
-            <button type="button" className={styles.secondaryAction} onClick={() => store(CONSENT_DENIED)}>
+            <button type="button" className={`${styles.secondaryAction} ds-btn-secondary`} onClick={() => store(CONSENT_DENIED)}>
               Reject
             </button>
           </div>
-
-          <button type="button" className={styles.settingsLink} onClick={openSettings}>
-            Settings
-          </button>
         </section>
       )}
 
