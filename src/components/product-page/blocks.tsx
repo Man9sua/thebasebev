@@ -31,7 +31,7 @@ export function Responsive({ desktop, mobile }: { desktop: ReactNode; mobile?: R
 }
 
 export function OwnFlavourButton({ className }: { className?: string }) {
-  return <FlavourEnquiryLink className={cx(styles.button, styles.red, className)}>My own Flavour</FlavourEnquiryLink>;
+  return <FlavourEnquiryLink className={cx("ds-btn-secondary", className)}>My own flavour</FlavourEnquiryLink>;
 }
 
 export function DistributorLink({ className, children = "Find your distributor" }: { className?: string; children?: ReactNode }) {
