@@ -11,15 +11,6 @@ export const cx = (...names: Array<string | false | null | undefined>) => names.
 
 type WithClass = { className?: string; style?: CSSProperties };
 
-export function productImage(slug: string, name: string, widths: number[]) {
-  const base = `/images/products/${slug}/${name}`;
-  const sorted = [...widths].sort((a, b) => a - b);
-  return {
-    src: `${base}-${sorted[sorted.length - 1]}.webp`,
-    srcSet: sorted.map((w) => `${base}-${w}.webp ${w}w`).join(", "),
-  };
-}
-
 export function Responsive({ desktop, mobile }: { desktop: ReactNode; mobile?: ReactNode }) {
   if (mobile === undefined) return <>{desktop}</>;
   return (
@@ -97,48 +88,6 @@ export function Stats({ items, columns = 3, className }: { items: Stat[]; column
 }
 
 export type Tile = { src: string; srcSet?: string; alt: string; name?: string; href?: string };
-
-export function Tiles({ items, columns = 5, sizes, className }: { items: Tile[]; columns?: number; sizes?: string; className?: string }) {
-  return (
-    <div className={cx(styles.tiles, className)} style={{ "--cols": columns } as CSSProperties}>
-      {items.map((tile, i) => (
-        <figure key={i} className={styles.tile}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={tile.src}
-            srcSet={tile.srcSet}
-            sizes={sizes ?? `(max-width: 1023px) 150px, calc((min(100vw, 1440px) - 192px) / ${columns})`}
-            alt={tile.alt}
-            loading={i < 4 ? "eager" : "lazy"}
-            decoding="async"
-          />
-          {tile.name && (
-            <figcaption className={styles.tileName}>
-              {tile.href ? <SiteLink href={tile.href}>{tile.name}</SiteLink> : tile.name}
-            </figcaption>
-          )}
-        </figure>
-      ))}
-    </div>
-  );
-}
-
-export function MarketingKitAction({ href, className }: { href?: string; className?: string }) {
-  const actionClass = cx(styles.button, styles.red, className);
-  return href ? (
-    <a href={href} className={actionClass} download>
-      <Responsive desktop="Download kit" mobile="Download marketing kit" />
-    </a>
-  ) : (
-    <SiteLink href="/contacts" className={actionClass}>Request</SiteLink>
-  );
-}
-
-// The marketing kit block moved off line pages (docs/design-system.md); it is linked from the footer.
-export function Kit(props: { href?: string; title?: ReactNode; text: ReactNode; className?: string }) {
-  void props;
-  return null;
-}
 
 export type Step = { label: ReactNode; value: ReactNode; dark?: boolean };
 

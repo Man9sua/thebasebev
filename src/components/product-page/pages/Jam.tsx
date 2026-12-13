@@ -3,7 +3,6 @@ import { AnimatedDetails } from "../AnimatedDetails";
 import {
   DistributorLink,
   FaqSchema,
-  FlavourEnquiryLink,
   Hero,
   OwnFlavourButton,
   Section,
@@ -18,18 +17,6 @@ import s from "./Jam.module.css";
 
 
 export { s as jamStyles };
-
-export function RndBand({ name, text }: { name: ReactNode; text: ReactNode }) {
-  return (
-    <div className={s.band}>
-      <div className={s.bandCopy}>
-        <span className={s.bandName}>{name}</span>
-        <span className={s.bandText}>{text}</span>
-      </div>
-      <FlavourEnquiryLink className={s.bandLink} />
-    </div>
-  );
-}
 
 export type Fact = { label: string; value: string };
 

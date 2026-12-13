@@ -3,6 +3,7 @@ import openNextWorker from "./.open-next/worker.js";
 import legacyRouteRedirects from "./src/data/legacy-route-redirects.json";
 import publicRoutePaths from "./src/data/public-route-paths.json";
 import legacyPostRedirects from "./src/data/legacy-post-redirects.json";
+import blogRecipeRedirects from "./src/data/blog-recipe-redirects.json";
 import { publicPath } from "./src/lib/site-paths";
 import { retiredRouteRedirect, toDefaultCountryPath } from "./src/lib/country-paths";
 
@@ -29,6 +30,10 @@ const RETIRED_LEGACY_REDIRECTS = legacyRouteRedirects as ReadonlyArray<{
 const PERMANENT_REDIRECTS = new Map<string, string>([
   ...publicRoutePaths.map((route) => [route, publicPath(route)] as const),
   ...RETIRED_LEGACY_REDIRECTS.map(({ source, destination }) => [source, publicPath(destination)] as const),
+  ...blogRecipeRedirects.flatMap(({ source, destination }) => [
+    [source, publicPath(destination)] as const,
+    [`/ae${source}`, publicPath(destination)] as const,
+  ]),
   ...legacyPostRedirects.flatMap(({ source, destination }) => [
     [source, publicPath(destination)] as const,
     [`/ae${source}`, publicPath(destination)] as const,

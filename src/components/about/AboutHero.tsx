@@ -1,24 +1,4 @@
 import styles from "./AboutHero.module.css";
-import { SITE_FACTS } from "@/content/site-facts";
-
-const FEATURES = [
-  {
-    title: "Own lab and factory",
-    text: "Recipes, testing and production under one roof.",
-  },
-  {
-    title: "Your volumes, your timing",
-    text: "Order size and delivery schedule agreed with each client.",
-  },
-  {
-    title: SITE_FACTS.launchTime,
-    text: "From approved sample to first production run.",
-  },
-  {
-    title: "HACCP and Halal",
-    text: "Certified production for every product line.",
-  },
-] as const;
 
 export function AboutHero() {
   return (
@@ -52,14 +32,6 @@ export function AboutHero() {
           />
         </div>
 
-        <ul className={styles.features}>
-          {FEATURES.map((feature) => (
-            <li key={feature.title} className={styles.feature}>
-              <span className={styles.featureTitle}>{feature.title}</span>
-              <span className={styles.featureText}>{feature.text}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

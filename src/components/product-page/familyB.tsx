@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { FlavourEnquiryLink, Responsive, cx, productPageStyles as styles } from "./blocks";
+import { Responsive, cx, productPageStyles as styles } from "./blocks";
 import fb from "./familyB.module.css";
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
@@ -84,49 +84,7 @@ export function FamilySteps({ items, nameSize, mobileNameWidth }: { items: Famil
   );
 }
 
-export function RndBand({ title, text }: { title: ReactNode; text: { desktop: ReactNode; mobile?: ReactNode } }) {
-  return (
-    <div className={fb.band}>
-      <div className={fb.bandCopy}>
-        <span className={fb.bandHead}>{title}</span>
-        <span className={fb.bandText}>
-          <Responsive {...text} />
-        </span>
-      </div>
-      <FlavourEnquiryLink className={cx(styles.button, styles.red, fb.cta)}>Talk to R&amp;D</FlavourEnquiryLink>
-    </div>
-  );
-}
-
 export type FamilyPhoto = { src: string; srcSet?: string; alt: string; name?: string };
-
-export function FamilyMenu({ title, items }: { title: ReactNode; items: FamilyPhoto[] }) {
-  return (
-    <section className={cx(fb.section, fb.menu)} aria-label="Ready for your menu">
-      <h2 className={cx(styles.title, fb.h2)}>{title}</h2>
-      <div className={fb.menuScroll}>
-        <div className={fb.menuTrack} style={{ "--cols": items.length } as Vars}>
-          {items.map((photo, i) => (
-            <div key={i}>
-              <div className={fb.menuPic}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={photo.src}
-                  srcSet={photo.srcSet}
-                  sizes={`(max-width: 1023px) 240px, calc((min(100vw, 1440px) - 192px) / ${items.length})`}
-                  alt={photo.alt}
-                  loading={i < 4 ? "eager" : "lazy"}
-                  decoding="async"
-                />
-              </div>
-              {photo.name && <span className={styles.tileName}>{photo.name}</span>}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export type FamilyRow = { label: ReactNode; value: ReactNode };
 

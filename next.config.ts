@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import legacyRouteRedirects from "./src/data/legacy-route-redirects.json";
 import publicRoutePaths from "./src/data/public-route-paths.json";
 import legacyPostRedirects from "./src/data/legacy-post-redirects.json";
+import blogRecipeRedirects from "./src/data/blog-recipe-redirects.json";
 import { publicPath } from "./src/lib/site-paths";
 import { COUNTRY_ALIAS_PREFIXES, COUNTRY_DOCUMENT_PATH_PATTERN, RETIRED_ROUTE_REDIRECTS } from "./src/lib/country-paths";
 
@@ -39,6 +40,11 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       })),
       // Blog posts and glossary terms left /tpost/<uid>-<slug> for /blog/<slug> and /glossary/<slug>.
+      // Recipe articles moved from the blog to /recipes.
+      ...blogRecipeRedirects.flatMap(({ source, destination }) => [
+        { source, destination: publicPath(destination), statusCode: 301 as const },
+        { source: `/ae${source}`, destination: publicPath(destination), statusCode: 301 as const },
+      ]),
       ...legacyPostRedirects.flatMap(({ source, destination }) => [
         { source, destination: publicPath(destination), statusCode: 301 as const },
         { source: `/ae${source}`, destination: publicPath(destination), statusCode: 301 as const },
