@@ -1,0 +1,81 @@
+{
+  "slug": "iced-hojicha-cheese-cream",
+  "title": "Iced Hojicha Cheese Cream",
+  "intro": "Roasted hojicha with cold milk over ice, finished with a thick cheese cream foam. One batch of foam covers about eight glasses.",
+  "image": "/images/blog/iced-hojicha-cheese-cream-recipe.webp",
+  "image_alt": "Iced hojicha cheese cream in a thin glass with a dome of cheese foam and roasted hojicha leaves",
+  "line": "colour-collection",
+  "drink_type": "latte",
+  "temperature": "cold",
+  "season": [
+    "all_year"
+  ],
+  "dairy_free": false,
+  "sugar_free": false,
+  "cup_ml": null,
+  "prep_time_min": 3,
+  "ingredients": [
+    {
+      "name": "Hojicha powder",
+      "amount": 3,
+      "unit": "g",
+      "product_slug": "colour-collection-hojicha-100g"
+    },
+    {
+      "name": "Milk",
+      "amount": 180,
+      "unit": "ml"
+    },
+    {
+      "name": "Ice",
+      "amount": "to the top",
+      "unit": ""
+    },
+    {
+      "name": "Cheese cream foam",
+      "amount": 70,
+      "unit": "ml"
+    },
+    {
+      "name": "Roasted hojicha leaves",
+      "amount": "to garnish",
+      "unit": ""
+    }
+  ],
+  "sub_recipe": {
+    "title": "Cheese cream foam",
+    "ingredients": [
+      {
+        "name": "Topping Classic Cheese Cream",
+        "amount": 50,
+        "unit": "g",
+        "product_slug": "topping-classic-cheese-cream-500g"
+      },
+      {
+        "name": "Very chilled milk",
+        "amount": 250,
+        "unit": "ml"
+      },
+      {
+        "name": "Yield",
+        "amount": 600,
+        "unit": "ml foam"
+      }
+    ]
+  },
+  "steps": [
+    "Whip 50 g Topping Classic Cheese Cream with 250 ml very chilled milk until thick. You get about 600 ml of foam.",
+    "Whisk 3 g hojicha powder into 180 ml milk until no lumps are left.",
+    "Fill the glass with ice to the top and pour in the hojicha milk.",
+    "Spoon 70 ml cheese cream foam on top and garnish with roasted hojicha leaves."
+  ],
+  "products": [
+    "colour-collection-hojicha-100g",
+    "topping-classic-cheese-cream-500g"
+  ],
+  "tags": [
+    "trending"
+  ],
+  "published_at": "2026-12-13",
+  "updated_at": "2026-12-13"
+}
