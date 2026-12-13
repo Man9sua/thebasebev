@@ -1,0 +1,121 @@
+// Design-system check (docs/design-system.md): 13 key pages x 390 and 1440 px.
+// Fails on non-standard buttons, decorative arrows or em dashes, browser-blue links,
+// fonts other than Exo 2, horizontal scroll, or first-screen CLS above 0.05.
+// Usage: node scripts/audit-design.mjs http://127.0.0.1:3000 [--verbose]
+import { chromium } from "@playwright/test";
+
+const base = (process.argv[2] || "http://127.0.0.1:3000").replace(/\/$/, "");
+const verbose = process.argv.includes("--verbose");
+export const DESIGN_PAGES = [
+  "/ae", "/ae/shop", "/ae/matcha", "/ae/chocolate", "/ae/matcha/matcha-classic-500g",
+  "/ae/recipes", "/ae/recipes/iced-hojicha-cheese-cream", "/ae/contacts", "/ae/showroom",
+  "/ae/distributors", "/ae/rnd", "/ae/about-us", "/ae/private-labeling",
+];
+const WIDTHS = [390, 1440];
+
+function inPage() {
+  const problems = [];
+  const px = (v) => parseFloat(v) || 0;
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    const s = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none" && Number(s.opacity) > 0 && !el.closest("[aria-hidden='true'],[inert],[hidden]");
+  };
+  const label = (el) => `${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} "${(el.innerText || el.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 40)}"`;
+  const transparent = (c) => c === "transparent" || /rgba\(\d+, \d+, \d+, 0\)/.test(c);
+  const RED = "rgb(227, 20, 27)";
+  const WHITE = "rgb(255, 255, 255)";
+
+  for (const el of document.querySelectorAll("a, button, [role='button'], input[type='submit']")) {
+    if (!visible(el) || el.closest("#site-menu:not([aria-hidden='false'])")) continue;
+    const s = getComputedStyle(el);
+    const text = (el.innerText || el.value || "").trim();
+    if (!text) continue; // icon buttons, dots
+    if (el.matches("[aria-pressed], [role='radio'], [role='tab'], [data-chip]")) continue; // chips have their own rule
+    const hasFill = !transparent(s.backgroundColor);
+    const hasBorder = px(s.borderTopWidth) >= 1 && s.borderTopStyle !== "none";
+    const h = el.getBoundingClientRect().height;
+    const w = el.getBoundingClientRect().width;
+    // Cards (tall) and round icon links (square) are not buttons.
+    const looksLikeButton = (hasFill || hasBorder) && h >= 30 && h <= 70 && w > h * 1.3 && px(s.borderTopLeftRadius) >= 12;
+    if (!looksLikeButton) {
+      if (s.color === "rgb(0, 0, 238)") problems.push(`browser-blue link ${label(el)}`);
+      continue;
+    }
+    const issues = [];
+    if (px(s.borderTopLeftRadius) < 100) issues.push(`radius ${s.borderTopLeftRadius}`);
+    if (s.fontSize !== "15px") issues.push(`font ${s.fontSize}`);
+    if (s.fontWeight !== "600") issues.push(`weight ${s.fontWeight}`);
+    if (s.textTransform !== "none") issues.push(s.textTransform);
+    if (![40, 48, 52].includes(Math.round(h))) issues.push(`height ${Math.round(h)}`);
+    const primary = s.backgroundColor === RED && s.color === WHITE;
+    // 1.5 px borders compute as 1 px at device pixel ratio 1; text and border are Ink, or white on dark.
+    const rgb = (s.color.match(/\d+(\.\d+)?/g) || []).slice(0, 3).map(Number);
+    const lum = rgb.length === 3 ? (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 : 0.5;
+    const secondary = !hasFill && hasBorder && px(s.borderTopWidth) >= 1 && px(s.borderTopWidth) <= 2 && (lum < 0.12 || lum > 0.9);
+    if (!primary && !secondary) issues.push(`variant bg ${s.backgroundColor} color ${s.color} border ${s.borderTopWidth}`);
+    if (issues.length) problems.push(`button ${label(el)}: ${issues.join(", ")}`);
+  }
+
+  for (const el of document.querySelectorAll("[aria-pressed], [data-chip]")) {
+    if (!visible(el) || !(el.textContent || "").trim()) continue;
+    const s = getComputedStyle(el);
+    const h = Math.round(el.getBoundingClientRect().height);
+    const issues = [];
+    if (h !== 36) issues.push(`height ${h}`);
+    if (s.fontSize !== "14px") issues.push(`font ${s.fontSize}`);
+    if (s.textTransform !== "none") issues.push(s.textTransform);
+    if (px(s.borderTopLeftRadius) < 100) issues.push(`radius ${s.borderTopLeftRadius}`);
+    if (issues.length) problems.push(`chip ${label(el)}: ${issues.join(", ")}`);
+  }
+
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const fonts = new Set();
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const value = node.nodeValue || "";
+    const el = node.parentElement;
+    if (!el || !value.trim() || el.closest("script, style, noscript") || !visible(el)) continue;
+    if (/[→←↗]|—/.test(value)) problems.push(`decorative arrow or em dash in ${label(el)}: "${value.trim().slice(0, 50)}"`);
+    const family = getComputedStyle(el).fontFamily.split(",")[0].replace(/["']/g, "").trim();
+    if (!/exo/i.test(family)) fonts.add(family);
+  }
+  for (const family of fonts) problems.push(`font family ${family}`);
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+    problems.push(`horizontal scroll ${document.documentElement.scrollWidth} > ${document.documentElement.clientWidth}`);
+  }
+  return problems;
+}
+
+const browser = await chromium.launch();
+let failures = 0;
+for (const width of WIDTHS) {
+  const context = await browser.newContext({ viewport: { width, height: width < 800 ? 844 : 900 }, deviceScaleFactor: 1, isMobile: width < 800, hasTouch: width < 800 });
+  await context.addInitScript(() => {
+    window.__cls = 0;
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__cls += entry.value;
+    }).observe({ type: "layout-shift", buffered: true });
+  });
+  for (const path of DESIGN_PAGES) {
+    const page = await context.newPage();
+    await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(2500);
+    const cls = await page.evaluate(() => window.__cls);
+    const problems = await page.evaluate(inPage);
+    if (cls > 0.05) problems.push(`CLS ${cls.toFixed(3)}`);
+    const unique = [...new Set(problems)];
+    if (unique.length) {
+      failures += unique.length;
+      console.log(`\n${path} @ ${width}px: ${unique.length} problem(s)`);
+      for (const problem of unique.slice(0, verbose ? 500 : 12)) console.log(`  ${problem}`);
+    }
+    await page.close();
+  }
+  await context.close();
+}
+await browser.close();
+if (failures) {
+  console.error(`\nDesign audit failed: ${failures} problem(s).`);
+  process.exit(1);
+}
+console.log(`Design audit passed: ${DESIGN_PAGES.length} pages x ${WIDTHS.length} widths.`);
