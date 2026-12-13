@@ -20,8 +20,8 @@ export type NutritionSet = {
 
 function servingCaption(caption: string, flavour: string) {
   const sourceName = flavour.toLowerCase();
-  return caption.split("·").map((part) => part.trim())
-    .filter((part) => part && part.toLowerCase() !== sourceName).join(" · ");
+  return caption.split(/\s*,\s*/).map((part) => part.trim())
+    .filter((part) => part && part.toLowerCase() !== sourceName).join(", ");
 }
 
 export function NutritionTabs({
