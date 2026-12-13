@@ -1,0 +1,53 @@
+{
+  "id": "CRL-008-f500",
+  "sku": "CRL-008-f500",
+  "slug": "cream-latte-nutty-pistachio-500g",
+  "line": "cream-latte",
+  "lineName": "Cream Latte",
+  "lineRoute": "/cream-latte",
+  "flavour": "Nutty Pistachio",
+  "name": "Cream Latte Nutty Pistachio 500 g",
+  "pack": "500 g pouch",
+  "packGrams": 500,
+  "gtin": null,
+  "description": [
+    "Cream Latte is a popular drink loved for its rich, creamy texture and smooth coffee flavor.",
+    "Our premix powder makes it easy to prepare without the need for fresh cream, working perfectly with dairy or plant-based milk."
+  ],
+  "numbers": {
+    "dose": "15 g cream latte base + 20 g coffee + 200 ml milk",
+    "cupsPerPack": "25 cups",
+    "prepTime": "1 min",
+    "shelfLife": "18 months"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": [
+    {
+      "q": "Can the Cream Latte base replace high - fat fresh dairy?",
+      "a": "Absolutely. This dry base delivers a heavy, velvety mouthfeel identical to liquid cream, but completely removes the massive spoilage risks, daily waste logs, and strict cold chain logistics associated with fresh dairy management."
+    },
+    {
+      "q": "How does this formulation perform in drive - thru operations?",
+      "a": "Drive - thru profitability relies on extreme speed of service. The Cream Latte base instantizes immediately under standard steam pressure, cutting multiple assembly steps and maximizing hourly vehicle throughput during morning rushes."
+    },
+    {
+      "q": "Does the cream base mask the underlying coffee flavor?",
+      "a": "No. The lipid structure is precisely balanced to enhance, rather than overpower, the espresso profile. It provides a rich dairy foundation while allowing specialty coffee notes to cut through perfectly."
+    }
+  ]
+}

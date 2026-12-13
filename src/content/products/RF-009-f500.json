@@ -1,0 +1,53 @@
+{
+  "id": "RF-009-f500",
+  "sku": "RF-009-f500",
+  "slug": "raf-coffee-pineapple-caramel-500g",
+  "line": "raf-coffee",
+  "lineName": "Raf Coffee",
+  "lineRoute": "/raf-coffee",
+  "flavour": "Pineapple Caramel",
+  "name": "Raf Coffee Pineapple Caramel 500 g",
+  "pack": "500 g pouch",
+  "packGrams": 500,
+  "gtin": null,
+  "description": [
+    "Raf Coffee is a globally loved signature drink, known for its delicate, ice-cream-like taste.",
+    "Our premix powder replaces cream while preserving the same flavor and texture, working perfectly with plant-based and lactose-free milk."
+  ],
+  "numbers": {
+    "dose": "20 g raf base + 20 g coffee + 30 ml milk",
+    "cupsPerPack": "25 cups",
+    "prepTime": "1 min",
+    "shelfLife": "18 months"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": [
+    {
+      "q": "Does the Raf base require fresh dairy cream for preparation?",
+      "a": "No. We pre - blend premium dairy components into the dry matrix. Your baristas simply add standard milk and steam the mixture to achieve the signature thick, velvety texture, completely removing the need to manage highly perishable fresh cream inventory."
+    },
+    {
+      "q": "How does this product impact service speed during morning rushes?",
+      "a": "Preparing a traditional Raf involves measuring liquid cream, vanilla sugar, and espresso under tight time constraints. Our all - in - one base eliminates multiple preparation steps, cutting ticket times in half and maximizing your peak hour throughput."
+    },
+    {
+      "q": "Will the foam hold its structure for delivery orders?",
+      "a": "Yes. The proprietary stabilizers in our Raf Coffee base maintain micro - foam density much longer than standard milk. This ensures the beverage looks and tastes perfect when it reaches the customer, making it ideal for the booming food delivery sector."
+    }
+  ]
+}
