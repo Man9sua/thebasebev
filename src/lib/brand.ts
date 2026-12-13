@@ -15,3 +15,12 @@ export function brandCaseHtml(html: string) {
     return skip ? whole : brandCase(text ?? "");
   });
 }
+
+// The blog always writes the brand as "The Base" (owner's rule, Dec 2026).
+// Only the brand forms are touched: "THE BASE", "the Base", "The Base". A plain
+// "the base" (a drink base) stays as it is.
+const BLOG_BRAND = /\b(?:THE BASE|[Tt]he Base)\b/g;
+
+export function blogBrandCase(text: string) {
+  return text.replace(BLOG_BRAND, "The Base");
+}
