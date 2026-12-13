@@ -4,6 +4,7 @@ import { SiteLink } from "@/components/site/SiteLink";
 import catalogTiles from "@/data/catalog-tiles.json";
 import { CATALOG_PRODUCTS } from "@/data/catalog";
 import styles from "./DistributorsPage.module.css";
+import { ChevronRight } from "@/components/site/Icons";
 
 const tiles = catalogTiles as Record<string, { image: string; source: string }>;
 
@@ -294,7 +295,7 @@ export function DistributorsPage() {
               you will carry
             </h2>
             <SiteLink href="/shop" className={styles.rangeLink}>
-              See all {CATALOG_PRODUCTS.length} categories <span aria-hidden="true">→</span>
+              See all {CATALOG_PRODUCTS.length} categories <ChevronRight className="ds-chevron" />
             </SiteLink>
           </div>
 
@@ -333,7 +334,7 @@ export function DistributorsPage() {
               write to us and we will answer directly.
             </p>
             <a className={styles.faqLink} href="mailto:sales@thebasebev.com">
-              Write to us <span aria-hidden="true">→</span>
+              Write to us <ChevronRight className="ds-chevron" />
             </a>
           </div>
 
