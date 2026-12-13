@@ -23,8 +23,8 @@ const SLUG = "tea";
 const nutrition: NutritionSet[] = [
   {
     name: "Black",
-    caption: "Per 1 g sachet · 20 sachets per pack",
-    mobileCaption: "Black · per 1 g sachet",
+    caption: "Per 1 g sachet, 20 sachets per pack",
+    mobileCaption: "Black, per 1 g sachet",
     rows: [
       { label: "Calories", value: "3 kcal" },
       { label: "Total fat", value: "0 g", dv: "0%" },
@@ -185,7 +185,7 @@ export function TeaPage({ product, assets }: ProductPageProps) {
               value="18 months"
               text="Store in a cool, dry place below 25 °C, away from direct sunlight."
               mobileText="Below 25 °C, dry place, no direct sun."
-              certifications="HACCP · ISO 22000:2018 · Halal · Made in the UAE"
+              certifications="HACCP, ISO 22000:2018, Halal, Made in the UAE"
               specHref={assets.specification}
             />
           </>

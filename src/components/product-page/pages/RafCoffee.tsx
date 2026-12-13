@@ -23,8 +23,8 @@ const SERVE_MAX: Record<number, number> = { 2: 975, 3: 982 };
 const nutrition: NutritionSet[] = [
   {
     name: "Raspberry Coconut",
-    caption: "Per serving 20 g · 25 servings per pack",
-    mobileCaption: "Raspberry Coconut · per serving 20 g",
+    caption: "Per serving 20 g, 25 servings per pack",
+    mobileCaption: "Raspberry Coconut, per serving 20 g",
     rows: [
       { label: "Calories", value: "89 kcal" },
       { label: "Total fat", value: "3.1 g", dv: "5%" },
@@ -170,7 +170,7 @@ export function RafCoffeePage({ product, assets }: ProductPageProps) {
               value="18 months"
               text="Store in a cool, dry place below 25 °C, away from direct sunlight."
               mobileText="Below 25 °C, dry place, no direct sun."
-              certifications="HACCP · ISO 22000:2018 · Halal · EAC · Made in the UAE"
+              certifications="HACCP, ISO 22000:2018, Halal, EAC, Made in the UAE"
               specHref={assets.specification}
             />
           </>

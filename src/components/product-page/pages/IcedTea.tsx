@@ -23,8 +23,8 @@ const KIT_TEXT = "Menu photos, delivery-app formats, descriptions in English and
 const nutrition: NutritionSet[] = [
   {
     name: "Peach",
-    caption: "Per serving 20 g · 25 servings per pack",
-    mobileCaption: "Peach · per serving 20 g",
+    caption: "Per serving 20 g, 25 servings per pack",
+    mobileCaption: "Peach, per serving 20 g",
     rows: [
       { label: "Calories", value: "70.9 kcal" },
       { label: "Total fat", value: "0 g", dv: "0%" },
@@ -155,7 +155,7 @@ export function IcedTeaPage({ product, assets }: ProductPageProps) {
             value="18 months"
             text="Store in a cool, dry place below 25 °C, away from direct sunlight."
             mobileText="Below 25 °C, dry place, no direct sun."
-            certifications="HACCP · ISO 22000:2018 · Halal · Made in the UAE"
+            certifications="HACCP, ISO 22000:2018, Halal, Made in the UAE"
             specHref={assets.specification}
           />
         }

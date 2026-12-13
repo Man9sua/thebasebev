@@ -25,7 +25,7 @@ const nutrition: NutritionSet[] = [
   {
     name: "Classic Mojito",
     caption: "Per serving 15 g",
-    mobileCaption: "Classic Mojito · per serving 15 g",
+    mobileCaption: "Classic Mojito, per serving 15 g",
     rows: [
       { label: "Calories", value: "49.5 kcal" },
       { label: "Total fat", value: "0 g", dv: "0%" },
@@ -203,7 +203,7 @@ export function CordialPage({ product, assets }: ProductPageProps) {
             value="18 months"
             text="Store in a cool, dry place below 25 °C, away from direct sunlight."
             mobileText="Below 25 °C, dry place, no direct sun."
-            certifications="HACCP · ISO 22000:2018 · Halal · Made in the UAE"
+            certifications="HACCP, ISO 22000:2018, Halal, Made in the UAE"
             specHref={assets.specification}
           />
         }

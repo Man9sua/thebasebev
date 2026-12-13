@@ -22,8 +22,8 @@ const SLUG = "chocolate";
 const nutrition: NutritionSet[] = [
   {
     name: "Hot Chocolate",
-    caption: "Per serving 35 g · 14 servings per pack",
-    mobileCaption: "Hot Chocolate · per serving 35 g",
+    caption: "Per serving 35 g, 14 servings per pack",
+    mobileCaption: "Hot Chocolate, per serving 35 g",
     rows: [
       { label: "Calories", value: "129 kcal" },
       { label: "Total fat", value: "1.2 g", dv: "1.7%" },
@@ -168,7 +168,7 @@ export function ChocolatePage({ product, assets }: ProductPageProps) {
               value="18 months"
               text="Store in a cool, dry place below 25 °C, away from direct sunlight."
               mobileText="Below 25 °C, dry place, no direct sun."
-              certifications="HACCP · ISO 22000:2018 · Halal · EAC · Made in the UAE"
+              certifications="HACCP, ISO 22000:2018, Halal, EAC, Made in the UAE"
               specHref={assets.specification}
             />
           </>
