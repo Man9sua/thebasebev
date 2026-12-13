@@ -246,3 +246,9 @@
     order: -1;
   }
 }
+
+/* Design system pass */
+.wordmark { width: 96px !important; }
+.column { gap: 12px; }
+.link,
+.contactLink { font-size: 15px !important; }
