@@ -2,144 +2,74 @@
 
 import { useSearchParams } from "next/navigation";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { StripeEmbeddedCheckoutAnalyticsEventUnion } from "@stripe/stripe-js";
 import { useCart } from "@/components/cart/useCart";
 import { ShopPackImage } from "@/components/shop/ShopPackImage";
-import { DeliveryProgress } from "@/components/shop/DeliveryProgress";
-import { FlavourPicker, ProductCard } from "@/components/shop/ShopPage";
 import { QuantityInput } from "@/components/shop/QuantityInput";
-import { BrandLogo } from "@/components/site/BrandLogo";
+import { BrandMarkVertical } from "@/components/site/BrandMarkVertical";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
+import { ChevronLeft, Lock, Plus, Trash } from "@/components/site/Icons";
 import { getCheckoutProductId } from "@/data/catalog";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
-import { getShopProduct, SHOP_MAX_QUANTITY, SHOP_PRODUCTS, type ShopProduct } from "@/data/shop";
-import {
-  removeCartItem,
-  setCartItemQuantity,
-} from "@/lib/cart-store";
+import { getShopProduct, SHOP_MAX_QUANTITY } from "@/data/shop";
+import { addCartItem, removeCartItem, setCartItemQuantity } from "@/lib/cart-store";
 import { rememberPendingCheckout } from "@/lib/checkout-session";
 import { submitShopQuoteRequest } from "@/lib/shop-lead";
-import { formatShopMoney, withVat, getShopQuote, getShopUnitAmount, getShopPriceRange, getShopPackLabel, hasPayableVariants, SHOP_ORDER_PAYMENTS_READY, UAE_DELIVERY_TIMING } from "@/lib/shop-payment";
+import { formatShopMoney, withVat, getShopQuote, getShopUnitAmount, getShopPackLabel, hasPayableVariants, SHOP_ORDER_PAYMENTS_READY, SHOP_PAYMENT_PRICING } from "@/lib/shop-payment";
 import { combineShopBaskets, shopBasketKey } from "@/lib/shop-basket";
+import {
+  BUSINESS_TYPES, EMIRATES, deliveryEstimate, lineTitle, formatUaeMobile, isEmail, isTrn, isUaeMobile, loadRememberedDetails, normaliseTrn,
+  saveRememberedDetails, suggestAddOns, uaeMobileE164, type RememberedDetails,
+} from "@/lib/checkout-form";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
 import { stripeSessionMode } from "@/lib/stripe-mode";
-import { useShopPaymentConfig } from "./useShopPaymentConfig";
-import styles from "./CheckoutPage.module.css";
 import { trackEvent } from "@/lib/tracking";
-import { ChevronLeft } from "@/components/site/Icons";
+import { useShopPaymentConfig } from "./useShopPaymentConfig";
+import { DeliveryPin, type Pin, type PinAddress } from "./DeliveryPin";
+import { EmbeddedPayment } from "./EmbeddedPayment";
+import styles from "./CheckoutPage.module.css";
 
 type Fields = {
-  name: string;
-  phone: string;
-  email: string;
-  company: string;
-  emirate: string;
-  city: string;
-  street: string;
-  unit: string;
+  phone: string; name: string; email: string; businessType: string;
+  invoice: boolean; company: string; trn: string;
+  emirate: string; city: string; street: string; unit: string; notes: string;
 };
-type FieldDefinition = {
-  key: keyof Fields;
-  label: string;
-  required?: boolean;
-  type?: "email" | "tel";
-  autoComplete?: string;
-  placeholder?: string;
-  options?: readonly string[];
-  maxLength?: number;
-};
-type FieldErrors = Partial<Record<keyof Fields | "consent", string>>;
+type FieldKey = Exclude<keyof Fields, "invoice">;
+type Errors = Partial<Record<FieldKey, string>>;
+type PayWith = "card" | "invoice";
+type EmbeddedSession = { sessionId: string; clientSecret: string; signature: string };
 
-const INITIAL_FIELDS: Fields = {
-  name: "", phone: "", email: "", company: "", emirate: "", city: "",
-  street: "", unit: "",
-};
-const CONTACT_FIELDS: readonly FieldDefinition[] = [
-  { key: "name", label: "Full name", required: true, autoComplete: "name", maxLength: 120 },
-  { key: "phone", label: "Mobile", type: "tel", required: true, autoComplete: "tel", placeholder: "+971", maxLength: 40 },
-  { key: "email", label: "Email", type: "email", required: true, autoComplete: "email", placeholder: "name@cafe.com", maxLength: 254 },
-  { key: "company", label: "Company and TRN (optional)", autoComplete: "organization", placeholder: "For tax invoice" },
-];
-const ADDRESS_FIELDS: readonly FieldDefinition[] = [
-  { key: "emirate", label: "Emirate", required: true, autoComplete: "address-level1", placeholder: "Select an Emirate",
-    options: ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain"] },
-  { key: "city", label: "Area", required: true, placeholder: "Al Quoz", autoComplete: "address-level2" },
-  { key: "street", label: "Street, building", required: true, autoComplete: "address-line1", maxLength: 240 },
-  { key: "unit", label: "Unit or shop no. (optional)", autoComplete: "address-line2", maxLength: 120 },
-];
+const INITIAL: Fields = { phone: "", name: "", email: "", businessType: "", invoice: false, company: "", trn: "", emirate: "", city: "", street: "", unit: "", notes: "" };
 const COUNTRY_NAMES = new Map(DISTRIBUTOR_MARKETS.map(({ code, name }) => [code, name]));
-const SUGGESTED_PRODUCTS = SHOP_PRODUCTS.filter(product =>
-  product.image && product.flavors.length > 0 && getShopPriceRange(product.slug) !== null
-);
-
-function shuffleSuggestions() {
-  const products = [...SUGGESTED_PRODUCTS];
-  for (let index = products.length - 1; index > 0; index--) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [products[index], products[other]] = [products[other], products[index]];
-  }
-  return products;
-}
-const SHIPPING_METHODS = [
-  { id: "standard", name: "Standard", description: "Delivery time and cost confirmed before payment" },
-  { id: "express", name: "Express", description: "Availability and cost confirmed for your address" },
-] as const;
-function validateFields(values: Fields, definitions: readonly FieldDefinition[]): FieldErrors {
-  const errors: FieldErrors = {};
-  for (const field of definitions) {
-    if (field.required && !values[field.key].trim()) errors[field.key] = "This field is required.";
-  }
-  if (values.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-    errors.email = "Enter a valid email address.";
-  }
-  const phoneDigits = values.phone.replace(/\D/g, "");
-  if (values.phone.trim() && (!/^\+?[\d\s().-]+$/.test(values.phone.trim()) ||
-    phoneDigits.length < 7 || phoneDigits.length > 15)) {
-    errors.phone = "Enter a valid phone number, including the country code.";
-  }
-  return errors;
-}
+const FREE_FROM = SHOP_PAYMENT_PRICING.uaeDelivery?.freeFromSubtotal ?? 0;
+const KEY_STORE = "thebase:checkout-key:v2";
 
 function stripeCheckoutUrl(value: unknown): string | null {
   if (typeof value !== "string") return null;
   try {
     const url = new URL(value);
-    return url.protocol === "https:" && url.hostname === "checkout.stripe.com" &&
-      !url.username && !url.password && !url.port ? url.href : null;
-  } catch {
-    return null;
-  }
+    return url.protocol === "https:" && url.hostname === "checkout.stripe.com" && !url.username && !url.password && !url.port ? url.href : null;
+  } catch { return null; }
 }
 
-function CheckoutField({ field, value, error, disabled, onChange }: {
-  field: FieldDefinition;
-  value: string;
-  error?: string;
-  disabled: boolean;
-  onChange: (key: keyof Fields, value: string) => void;
-}) {
-  const id = `checkout-${field.key}`;
-  const controlProps = {
-    id, name: field.key, value, required: field.required, autoComplete: field.autoComplete, disabled,
-    "aria-invalid": Boolean(error),
-    "aria-describedby": error ? `${id}-error` : undefined,
-  };
-  return (
-    <label className={styles.field} htmlFor={id}>
-      <span>{field.label}</span>
-      {field.options ? <select {...controlProps} onChange={event => onChange(field.key, event.target.value)}>
-        <option value="" disabled>{field.placeholder}</option>
-        {field.options.map(option => <option key={option}>{option}</option>)}
-      </select> : <input
-        {...controlProps}
-        type={field.type ?? "text"}
-        placeholder={field.placeholder}
-        maxLength={field.maxLength ?? 160}
-        onChange={(event) => onChange(field.key, event.target.value)}
-      />}
-      {error && <span id={`${id}-error`} className={styles.fieldError}>{error}</span>}
-    </label>
-  );
+// One idempotency key per basket, kept for the tab, so a reload resumes the same Stripe session.
+function basketKey(signature: string, fresh = false) {
+  try {
+    const stored = JSON.parse(window.sessionStorage.getItem(KEY_STORE) ?? "null") as { signature?: string; key?: string } | null;
+    if (!fresh && stored?.signature === signature && stored.key) return stored.key;
+    const key = crypto.randomUUID();
+    window.sessionStorage.setItem(KEY_STORE, JSON.stringify({ signature, key }));
+    return key;
+  } catch { return crypto.randomUUID(); }
+}
+
+function pinNote(pin: Pin | null) {
+  return pin ? `Pin: https://maps.google.com/?q=${pin.lat.toFixed(6)},${pin.lng.toFixed(6)}` : "";
+}
+
+function driverNotes(notes: string, pin: Pin | null) {
+  return [notes.trim() ? `Driver: ${notes.trim()}` : "", pinNote(pin)].filter(Boolean).join("\n").slice(0, 500);
 }
 
 export function CheckoutPage() {
@@ -147,230 +77,492 @@ export function CheckoutPage() {
   const routeCountry = useCountryCode();
   const requestedCountry = searchParams.get("country")?.toUpperCase();
   const country = requestedCountry && COUNTRY_NAMES.has(requestedCountry) ? requestedCountry : routeCountry;
+  const uae = country === "AE";
   const paidCart = useCart();
   const paymentConfig = useShopPaymentConfig();
   const kind = "products";
   const items = useMemo(() => combineShopBaskets(country, paidCart.items, []), [country, paidCart.items]);
-  const cart = { ready: paidCart.ready, items };
-  const [fields, setFields] = useState(INITIAL_FIELDS);
-  const [shippingMethod, setShippingMethod] = useState<"standard" | "express">("standard");
-  const [consent, setConsent] = useState(false);
-  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const ready = paidCart.ready;
+
+  const [fields, setFields] = useState<Fields>(INITIAL);
+  const [pin, setPin] = useState<Pin | null>(null);
+  const [errors, setErrors] = useState<Errors>({});
+  const [remember, setRemember] = useState(true);
+  const [payWith, setPayWith] = useState<PayWith>("card");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
-  const [completed, setCompleted] = useState(false);
-  const [suggestedProducts] = useState(shuffleSuggestions);
-  const [suggestion, setSuggestion] = useState<ShopProduct | null>(null);
-  const closeSuggestion = useCallback(() => setSuggestion(null), []);
-  const quantities = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const item of items) counts.set(item.slug, (counts.get(item.slug) ?? 0) + item.quantity);
-    return counts;
-  }, [items]);
-  const checkoutAttempt = useRef<{ payload: string; key: string } | null>(null);
+  const [completed, setCompleted] = useState<"quote" | "invoice" | null>(null);
+  const [embedded, setEmbedded] = useState<EmbeddedSession | null>(null);
+  const [embeddedError, setEmbeddedError] = useState("");
+  const hostedAttempt = useRef<{ payload: string; key: string } | null>(null);
 
-  const lines = useMemo(() => cart.items.flatMap((item) => {
+  // A returning customer's details, with their consent from last time.
+  // Read after hydration: the page is prerendered without browser storage.
+  useEffect(() => {
+    queueMicrotask(() => {
+      const saved = loadRememberedDetails();
+      if (!saved) return;
+      setFields(current => ({ ...current, ...Object.fromEntries(Object.entries(saved).filter(([key]) => key in INITIAL)) }));
+      const lat = Number(saved.lat), lng = Number(saved.lng);
+      if (saved.lat && saved.lng && Number.isFinite(lat) && Number.isFinite(lng)) setPin({ lat, lng });
+    });
+  }, []);
+
+  const lines = useMemo(() => items.flatMap(item => {
     const product = getShopProduct(item.slug);
     return product ? [{ ...item, product, unitAmount: getShopUnitAmount(item.slug, undefined, item.flavor) }] : [];
-  }), [cart.items]);
-  const quote = useMemo(() => getShopQuote({ kind, country, shippingMethod, items: cart.items }),
-    [kind, country, shippingMethod, cart.items]);
+  }), [items]);
+  const quote = useMemo(() => getShopQuote({ kind, country, shippingMethod: "standard", items }), [country, items]);
   const quoteNeeded = !SHOP_ORDER_PAYMENTS_READY || !quote.ready || !hasPayableVariants(kind, items)
     || items.length + (quote.shipping ? 1 : 0) > 100 || (quote.total ?? 0) > 99_999_999;
+  const empty = ready && lines.length === 0;
+  const invoiceMode = fields.invoice && payWith === "invoice" && !quoteNeeded;
+  // Embedded Checkout once its publishable key is configured; otherwise our form plus Stripe's hosted page.
+  const embeddedMode = !quoteNeeded && !invoiceMode && paymentConfig.ready && Boolean(paymentConfig.publishableKey) && uae;
+  const hostedMode = !quoteNeeded && !invoiceMode && !embeddedMode;
+  const needsContact = !embeddedMode;
   const shopHref = `/${country.toLowerCase()}/shop`;
-  const empty = cart.ready && lines.length === 0;
-  const cancelled = searchParams.get("canceled") === "1" || searchParams.get("stripe_checkout") === "cancelled";
-  const subtotalLabel = quote.subtotal === null ? "To be confirmed" : formatShopMoney(quote.subtotal);
-  const shippingLabel = quote.shipping === null ? "To be confirmed" : quote.shipping === 0 ? "Free" : formatShopMoney(quote.shipping);
+  const cancelled = searchParams.get("stripe_checkout") === "cancelled";
+  const estimate = useMemo(() => deliveryEstimate(), []);
+  const suggestions = useMemo(() => suggestAddOns(items), [items]);
+  const signature = useMemo(() => JSON.stringify(items.map(item => [item.slug, item.flavor, item.quantity])), [items]);
   const totalLabel = quote.total === null ? "Awaiting quote" : formatShopMoney(quote.total);
-  const submitLabel = pending ? "Please wait…" : quoteNeeded ? "Request order quote" : "Continue to secure payment";
-  const caption = quoteNeeded ? "Our team confirms your order before payment." : "You will continue to secure payment on Stripe.";
+  const cta = quoteNeeded ? "Request order quote" : invoiceMode ? `Place order, ${totalLabel}` : `Pay ${totalLabel}`;
 
-  // GA4 begin_checkout, once per visit to the checkout with a filled basket.
-  const checkoutTracked = useRef(false);
+  // GA4 begin_checkout, once per visit with a filled basket.
+  const ga = useRef({ begin: false, shipping: false, payment: false });
+  const gaItems = useCallback(() => lines.map(line => ({ item_id: line.product.slug, item_name: line.product.name, item_variant: line.flavor,
+    price: line.unitAmount === null ? undefined : withVat(line.unitAmount) / 100, quantity: line.quantity })), [lines]);
   useEffect(() => {
-    if (checkoutTracked.current || !cart.ready || lines.length === 0) return;
-    checkoutTracked.current = true;
-    trackEvent("begin_checkout", {
-      currency: "AED",
-      value: quote.total === null ? undefined : quote.total / 100,
-      items: lines.map((line) => ({ item_id: line.product.slug, item_name: line.product.name, item_variant: line.flavor, quantity: line.quantity })),
-    });
-  }, [cart.ready, lines, quote.total]);
+    if (ga.current.begin || !ready || lines.length === 0) return;
+    ga.current.begin = true;
+    trackEvent("begin_checkout", { currency: "AED", value: quote.total === null ? undefined : quote.total / 100, items: gaItems() });
+  }, [ready, lines.length, quote.total, gaItems]);
+  const trackShipping = useCallback(() => {
+    if (ga.current.shipping || quote.total === null) return;
+    ga.current.shipping = true;
+    trackEvent("add_shipping_info", { currency: "AED", value: quote.total / 100, shipping_tier: quote.shipping ? "Standard" : "Standard, free", items: gaItems() });
+  }, [quote.total, quote.shipping, gaItems]);
+  const trackPayment = useCallback((type: string) => {
+    if (ga.current.payment || quote.total === null) return;
+    ga.current.payment = true;
+    trackEvent("add_payment_info", { currency: "AED", value: quote.total / 100, payment_type: type, items: gaItems() });
+  }, [quote.total, gaItems]);
 
-  function updateField(key: keyof Fields, value: string) {
-    setFields((current) => ({ ...current, [key]: value }));
-    setFieldErrors((current) => ({ ...current, [key]: undefined }));
+  // ---- Embedded Checkout session: one per basket ----
+  useEffect(() => {
+    if (!embeddedMode || !ready || empty || embedded?.signature === signature) return;
+    const controller = new AbortController();
+    (async () => {
+      for (const fresh of [false, true]) {
+        const response = await fetch("/api/checkout/stripe", {
+          method: "POST", signal: controller.signal,
+          headers: { "Content-Type": "application/json", "Idempotency-Key": basketKey(signature, fresh) },
+          body: JSON.stringify({ kind, country, currency: "aed", shippingMethod: "standard", consent: true, uiMode: "embedded",
+            attribution: { ...getFirstTouchAttribution(), currentPage: window.location.href },
+            items: items.map(item => ({ productId: getCheckoutProductId(item.slug) ?? item.slug, flavor: item.flavor, quantity: item.quantity, kind: item.kind })) }),
+        });
+        const body = await response.json().catch(() => null);
+        if (!fresh && ["CHECKOUT_EXPIRED", "CHECKOUT_KEY_REUSED", "CHECKOUT_REVIEW_REQUIRED"].includes(body?.error?.code)) continue;
+        const sessionId = body?.checkout?.sessionId;
+        if (!response.ok || body?.ok !== true || typeof body.checkout?.clientSecret !== "string" || typeof sessionId !== "string"
+          || stripeSessionMode(sessionId) !== paymentConfig.mode) throw new Error(body?.error?.message || "Secure payment is temporarily unavailable.");
+        rememberPendingCheckout(sessionId, kind, items);
+        setEmbeddedError("");
+        setEmbedded({ sessionId, clientSecret: body.checkout.clientSecret, signature });
+        return;
+      }
+    })().catch(reason => {
+      if (!controller.signal.aborted) setEmbeddedError(reason instanceof Error ? reason.message : "Secure payment is temporarily unavailable.");
+    });
+    return () => controller.abort();
+  }, [embeddedMode, ready, empty, signature, items, country, embedded?.signature, paymentConfig.mode]);
+
+  // Our order details ride on the Stripe session, so they reach Odoo with the paid order.
+  const details = useMemo(() => ({ business_type: fields.businessType, company: fields.invoice ? fields.company.trim() : "",
+    trn: fields.invoice ? normaliseTrn(fields.trn) : "", notes: driverNotes(fields.notes, pin) }), [fields, pin]);
+  useEffect(() => {
+    if (!embeddedMode || !embedded) return;
+    const timer = setTimeout(() => {
+      void fetch("/api/checkout/stripe/details", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId: embedded.sessionId, details }) }).catch(() => {});
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [embeddedMode, embedded, details]);
+
+  function onEmbeddedEvent(event: StripeEmbeddedCheckoutAnalyticsEventUnion) {
+    if (event.eventType !== "checkoutSubmitted") return;
+    const method = event.details.paymentMethodType;
+    if (["apple_pay", "google_pay", "link"].includes(method)) trackEvent("express_checkout_click", { payment_type: method, currency: "AED", value: (quote.total ?? 0) / 100 });
+    trackShipping();
+    trackPayment(method);
+    persistDetails();
+  }
+
+  // ---- Fields and validation (errors appear when a field is left) ----
+  function validate(key: FieldKey, values: Fields = fields): string | undefined {
+    const value = values[key].trim();
+    switch (key) {
+      case "phone": if (!needsContact) return; if (!value) return "Enter your mobile number.";
+        return uae ? (isUaeMobile(value) ? undefined : "Enter a UAE mobile number: 5X XXX XXXX.")
+          : (/^\+?[\d\s().-]{7,20}$/.test(value) ? undefined : "Enter a phone number with the country code.");
+      case "name": return needsContact && !value ? "Enter your full name." : undefined;
+      case "email": if (!needsContact) return; return !value ? "Enter your email." : isEmail(value) ? undefined : "Enter a valid email address.";
+      case "company": return values.invoice && invoiceMode && !value ? "Enter the company name for the invoice." : undefined;
+      case "trn": return values.invoice && value && !isTrn(value) ? "A TRN has 15 digits and starts with 100." : undefined;
+      case "emirate": return needsContact && !value ? "Choose the emirate." : undefined;
+      case "city": return needsContact && !value ? "Enter the area." : undefined;
+      case "street": return needsContact && !value ? "Enter the street and building." : undefined;
+      default: return undefined;
+    }
+  }
+  function update<K extends keyof Fields>(key: K, value: Fields[K]) {
+    setFields(current => ({ ...current, [key]: value }));
+    if (key !== "invoice") setErrors(current => (current[key as FieldKey] ? { ...current, [key]: validate(key as FieldKey, { ...fields, [key]: value }) } : current));
     setError("");
+  }
+  function blur(key: FieldKey) {
+    setErrors(current => ({ ...current, [key]: validate(key) }));
+    if (["street", "city", "emirate"].includes(key) && fields.street && fields.city && fields.emirate) trackShipping();
+  }
+  const fillFromPin = useCallback((address: PinAddress) => {
+    setFields(current => ({ ...current,
+      emirate: current.emirate || address.emirate || "", city: current.city || address.area || "", street: current.street || address.street || "" }));
+  }, []);
+  const onPin = useCallback((next: Pin | null) => { setPin(next); if (next) trackShipping(); }, [trackShipping]);
+
+  function persistDetails() {
+    if (!remember) { saveRememberedDetails(null); return; }
+    const saved: RememberedDetails = { businessType: fields.businessType, invoice: fields.invoice, company: fields.company, trn: fields.trn, notes: fields.notes,
+      ...(pin ? { lat: String(pin.lat), lng: String(pin.lng) } : {}),
+      ...(needsContact ? { phone: fields.phone, name: fields.name, email: fields.email, emirate: fields.emirate, city: fields.city, street: fields.street, unit: fields.unit } : {}) };
+    saveRememberedDetails(saved);
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (pending || !cart.ready) return;
-    const form = event.currentTarget;
-    const errors = validateFields(fields, [...CONTACT_FIELDS, ...ADDRESS_FIELDS]);
-    if (!consent) errors.consent = "Please agree to the Privacy Policy.";
-    setFieldErrors(errors);
-    setError("");
-    const firstInvalid = Object.keys(errors)[0];
-    if (firstInvalid) {
-      const control = form.elements.namedItem(firstInvalid);
-      if (control instanceof HTMLElement) control.focus();
-      setError("Please check the highlighted fields.");
-      return;
-    }
-    if (empty || lines.length !== cart.items.length) {
-      setError(empty ? "Add products before continuing." : "Please review the products in your basket.");
-      return;
-    }
+    if (pending || !ready) return;
+    if (embeddedMode) { document.getElementById("checkout-payment")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    const keys: FieldKey[] = ["phone", "name", "email", "company", "trn", "emirate", "city", "street"];
+    const next: Errors = {};
+    for (const key of keys) { const message = validate(key); if (message) next[key] = message; }
+    setErrors(next);
+    const first = keys.find(key => next[key]);
+    if (first) { document.getElementById(`checkout-${first}`)?.focus(); setError("Please check the highlighted fields."); return; }
+    if (empty) { setError("Add products before continuing."); return; }
 
-    const customer = {
-      name: fields.name.trim(), phone: fields.phone.trim(), email: fields.email.trim(),
-      company: fields.company.trim(), emirate: fields.emirate, city: fields.city.trim(), street: fields.street.trim(),
-      unit: fields.unit.trim(),
-    };
+    const phone = uae ? uaeMobileE164(fields.phone) : fields.phone.trim();
+    const customer = { name: fields.name.trim(), phone, email: fields.email.trim(), businessType: fields.businessType || undefined,
+      company: fields.invoice ? fields.company.trim() || undefined : undefined, trn: fields.invoice && fields.trn ? normaliseTrn(fields.trn) : undefined,
+      emirate: fields.emirate, city: fields.city.trim(), street: fields.street.trim(), unit: fields.unit.trim() || undefined,
+      notes: driverNotes(fields.notes, pin) || undefined };
     setPending(true);
+    persistDetails();
     try {
-      if (quoteNeeded) {
-        const result = await submitShopQuoteRequest({ country, items, customer, consent, shippingMethod, kind });
-        if (!result.ok) throw new Error(result.message || "Your request could not be sent. Please try again.");
-        setCompleted(true);
-      } else {
-        if (!paymentConfig.ready) throw new Error("Card payment is temporarily unavailable. Your basket has been kept.");
-        const payload = JSON.stringify({
-          kind, country, currency: "aed", shippingMethod, email: customer.email, customer, consent,
-          attribution: { ...getFirstTouchAttribution(), currentPage: window.location.href },
-          items: cart.items.map((item) => ({ productId: getCheckoutProductId(item.slug) ?? item.slug,
-            flavor: item.flavor, quantity: item.quantity, kind: item.kind })),
-        });
-        if (checkoutAttempt.current?.payload !== payload) checkoutAttempt.current = { payload, key: crypto.randomUUID() };
-        const response = await fetch("/api/checkout/stripe", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Idempotency-Key": checkoutAttempt.current.key },
-          body: payload,
-        });
-        const body = await response.json().catch(() => null);
-        const url = stripeCheckoutUrl(body?.checkout?.url);
-        const sessionId = body?.checkout?.sessionId;
-        if (["CHECKOUT_KEY_REUSED", "CHECKOUT_EXPIRED"].includes(body?.error?.code)) checkoutAttempt.current = null;
-        if (!response.ok || body?.ok !== true || typeof body.checkout?.testMode !== "boolean" || !url || typeof sessionId !== "string" ||
-          stripeSessionMode(sessionId) !== paymentConfig.mode || body.checkout.testMode !== (paymentConfig.mode === "test")) {
-          throw new Error(body?.error?.message || "Secure checkout is temporarily unavailable. Your cart has been kept.");
-        }
-        rememberPendingCheckout(sessionId, kind, cart.items);
-        window.location.assign(url);
+      if (quoteNeeded || invoiceMode) {
+        trackShipping();
+        if (invoiceMode) trackPayment("bank_transfer");
+        const result = await submitShopQuoteRequest({ country, items, customer, consent: true, shippingMethod: "standard", kind,
+          ...(invoiceMode ? { paymentMethod: "bank_transfer" as const } : {}) });
+        if (!result.ok) throw new Error(result.message || "Your order could not be sent. Please try again.");
+        setCompleted(invoiceMode ? "invoice" : "quote");
+        window.scrollTo({ top: 0 });
+        return;
       }
+      if (!paymentConfig.ready) throw new Error("Card payment is temporarily unavailable. Your basket has been kept.");
+      trackShipping();
+      trackPayment("card");
+      const payload = JSON.stringify({ kind, country, currency: "aed", shippingMethod: "standard", uiMode: "hosted", email: customer.email, customer, consent: true,
+        attribution: { ...getFirstTouchAttribution(), currentPage: window.location.href },
+        items: items.map(item => ({ productId: getCheckoutProductId(item.slug) ?? item.slug, flavor: item.flavor, quantity: item.quantity, kind: item.kind })) });
+      if (hostedAttempt.current?.payload !== payload) hostedAttempt.current = { payload, key: crypto.randomUUID() };
+      const response = await fetch("/api/checkout/stripe", { method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": hostedAttempt.current.key }, body: payload });
+      const body = await response.json().catch(() => null);
+      const url = stripeCheckoutUrl(body?.checkout?.url);
+      const sessionId = body?.checkout?.sessionId;
+      if (["CHECKOUT_KEY_REUSED", "CHECKOUT_EXPIRED"].includes(body?.error?.code)) hostedAttempt.current = null;
+      if (!response.ok || body?.ok !== true || !url || typeof sessionId !== "string" || stripeSessionMode(sessionId) !== paymentConfig.mode)
+        throw new Error(body?.error?.message || "Secure checkout is temporarily unavailable. Your basket has been kept.");
+      rememberPendingCheckout(sessionId, kind, items);
+      window.location.assign(url);
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "Your request could not be sent. Please try again.");
+      setError(reason instanceof Error ? reason.message : "Your order could not be sent. Please try again.");
     } finally {
       setPending(false);
     }
   }
 
-  return (
-    <div className={`tbb ${styles.page}`}>
-      <header className={styles.header}>
-        <SiteLink href={shopHref} className={styles.logo} aria-label="The Base, shop"><BrandLogo /></SiteLink>
-        <SiteLink href={shopHref} className={styles.back}><ChevronLeft className="ds-chevron" /> Back to shop</SiteLink>
-      </header>
-      {completed ? (
+  // Mobile pay bar: hidden while the real pay button or the Stripe form is on screen.
+  const payTarget = useRef<HTMLDivElement>(null);
+  const [payVisible, setPayVisible] = useState(false);
+  useEffect(() => {
+    const node = embeddedMode ? document.getElementById("checkout-payment") : payTarget.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => setPayVisible(entry.isIntersecting), { threshold: 0.15 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [embeddedMode, ready, empty, completed]);
+
+  // A summary taller than the window sticks by its bottom edge, so the pay button and add-ons stay reachable.
+  const summaryRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const node = summaryRef.current;
+    if (!node) return;
+    const place = () => node.style.setProperty("--summary-top", `${Math.min(88, window.innerHeight - node.offsetHeight - 16)}px`);
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(node);
+    window.addEventListener("resize", place);
+    return () => { observer.disconnect(); window.removeEventListener("resize", place); };
+  }, [ready, empty, completed]);
+
+  const field = (key: FieldKey, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+    <label className={styles.field} htmlFor={`checkout-${key}`}>
+      <span>{label}</span>
+      <input id={`checkout-${key}`} name={key} value={fields[key]} disabled={pending} aria-invalid={Boolean(errors[key])}
+        aria-describedby={errors[key] ? `checkout-${key}-error` : undefined} onChange={event => update(key, event.target.value)} onBlur={() => blur(key)}
+        maxLength={160} {...props} />
+      {errors[key] && <span id={`checkout-${key}-error`} className={styles.fieldError}>{errors[key]}</span>}
+    </label>
+  );
+
+  if (completed) {
+    return (
+      <div className={`tbb ${styles.page}`}>
+        <Header shopHref={shopHref} />
         <main className={styles.success} aria-live="polite">
           <span className={styles.successMark} aria-hidden="true">✓</span>
-          <h1 className={styles.title}>Request received</h1>
-          <p>A manager will confirm product prices and delivery for your address before payment. Your products remain in your cart.</p>
-          <SiteLink href={shopHref} className={styles.backButton}>Back to shop</SiteLink>
+          <h1 className={styles.title}>{completed === "invoice" ? "Order received" : "Request received"}</h1>
+          <p>{completed === "invoice"
+            ? `Your order is registered as awaiting payment. We will email the tax invoice with our bank details to ${fields.email.trim()}. We deliver the next working day after the payment arrives.`
+            : "A manager will confirm product prices and delivery for your address before payment. Your products remain in your basket."}</p>
+          <SiteLink href={shopHref} className="ds-btn-secondary">Back to shop</SiteLink>
         </main>
-      ) : (
-        <main className={styles.main}>
-          <div className={styles.heading}>
-            <h1 className={styles.title}>Checkout</h1>
-          </div>
-          {cancelled && <p className={styles.quoteNote} role="status">Checkout was cancelled. Your basket has been kept.</p>}
-          {!cart.ready ? <p role="status">Preparing your cart…</p> : empty ? (
-            <section className={styles.empty}>
-              <h2>Your cart is empty</h2>
-              <p>Choose products, flavours and quantities in the shop.</p>
-              <SiteLink href={shopHref} className={styles.backButton}>Go to shop</SiteLink>
-            </section>
-          ) : (
-            <form className={styles.grid} onSubmit={submit} noValidate aria-busy={pending}>
-              <section className={styles.basket} aria-label="Items in your order">
-                {country === "AE" && quote.subtotal !== null && <DeliveryProgress subtotal={quote.subtotal} />}
-                <div className={styles.lines}>{lines.map((line) => {
-                  const label = `${line.product.name} ${line.flavor}`;
-                  return (
-                  <article key={shopBasketKey(line)} className={styles.line} data-checkout-line-kind={line.kind}>
-                    <div className={styles.thumb}>
-                      <ShopPackImage product={line.product} sizes="(max-width: 559px) 72px, 104px" />
-                    </div>
-                    <div className={styles.lineCopy}>
-                      <h3>{line.product.name}</h3><p><span>{line.flavor}</span><span>{` · ${getShopPackLabel(line.slug, line.flavor) ?? line.product.format}`}</span></p>
-                      <div className={styles.quantity} role="group" aria-label={`${label} quantity`}>
-                        <button type="button" disabled={pending} aria-label={`Decrease ${label} quantity`} onClick={() => setCartItemQuantity(line.slug, line.flavor, line.quantity - 1)}>−</button>
-                        <QuantityInput label={`${label} quantity`} value={line.quantity} disabled={pending} onChange={(next) => setCartItemQuantity(line.slug, line.flavor, next)} />
-                        <button type="button" disabled={pending || line.quantity >= SHOP_MAX_QUANTITY} aria-label={`Increase ${label} quantity`} onClick={() => setCartItemQuantity(line.slug, line.flavor, line.quantity + 1)}>+</button>
-                      </div>
-                      <button type="button" className={styles.remove} disabled={pending} aria-label={`Remove ${label}`} onClick={() => removeCartItem(line.slug, line.flavor)}>Remove</button>
-                    </div>
-                    <strong className={styles.linePrice}>{line.unitAmount === null ? "Price to confirm" : <>{formatShopMoney(withVat(line.unitAmount) * line.quantity)} incl. VAT<small style={{ display: "block", fontWeight: 400, fontSize: "0.8125rem", opacity: 0.7 }}>{formatShopMoney(line.unitAmount * line.quantity)} excl. VAT</small></>}</strong>
-                  </article>
-                ); })}</div>
-                <section className={styles.suggestions} aria-labelledby="checkout-suggestions-title">
-                  <h2 id="checkout-suggestions-title">You can also add:</h2>
-                  <div className={styles.productRail} tabIndex={0} role="region" aria-label="Suggested products">
-                    {suggestedProducts.map(product => <ProductCard key={product.slug} product={product}
-                      count={quantities.get(product.slug) ?? 0} disabled={pending} onChoose={() => setSuggestion(product)} />)}
+      </div>
+    );
+  }
+
+  return (
+    <div className={`tbb ${styles.page}`}>
+      <Header shopHref={shopHref} />
+      <main className={styles.main}>
+        <h1 className={styles.title}>Checkout</h1>
+        {cancelled && <p className={styles.note} role="status">Payment was cancelled. Your basket has been kept.</p>}
+        {!ready ? <p role="status">Preparing your basket…</p> : empty ? (
+          <section className={styles.empty}>
+            <h2>Your basket is empty</h2>
+            <p>Choose products, flavours and quantities in the shop.</p>
+            <SiteLink href={shopHref} className="ds-btn-primary">Go to shop</SiteLink>
+          </section>
+        ) : (
+          <form id="checkout-form" className={styles.grid} onSubmit={submit} noValidate aria-busy={pending}>
+            <div className={styles.flow}>
+              {needsContact && (
+                <section className={styles.block} aria-labelledby="checkout-contact-title">
+                  <h2 id="checkout-contact-title">Contact</h2>
+                  <div className={styles.fields}>
+                    <label className={`${styles.field} ${styles.wide}`} htmlFor="checkout-phone">
+                      <span>Mobile</span>
+                      <span className={uae ? styles.phone : undefined}>
+                        {uae && <span className={styles.prefix} aria-hidden="true">+971</span>}
+                        <input id="checkout-phone" name="phone" type="tel" inputMode="tel" autoComplete={uae ? "tel-national" : "tel"}
+                          placeholder={uae ? "5X XXX XXXX" : "+"} value={fields.phone} disabled={pending} aria-invalid={Boolean(errors.phone)}
+                          aria-describedby={errors.phone ? "checkout-phone-error" : "checkout-phone-hint"} maxLength={uae ? undefined : 20}
+                          onChange={event => update("phone", uae ? formatUaeMobile(event.target.value) : event.target.value)} onBlur={() => blur("phone")} />
+                      </span>
+                      {errors.phone ? <span id="checkout-phone-error" className={styles.fieldError}>{errors.phone}</span>
+                        : <span id="checkout-phone-hint" className={styles.hint}>We confirm delivery on this number.</span>}
+                    </label>
+                    {field("name", "Full name", { autoComplete: "name", maxLength: 120 })}
+                    {field("email", "Email", { type: "email", autoComplete: "email", inputMode: "email", maxLength: 254, placeholder: "name@cafe.com" })}
                   </div>
                 </section>
+              )}
+
+              <section className={styles.block} aria-labelledby="checkout-details-title">
+                <h2 id="checkout-details-title">{needsContact ? "Business" : "Order details"}</h2>
+                <fieldset className={styles.chips}>
+                  <legend>Business type <span className={styles.optional}>optional</span></legend>
+                  <div className="ds-chip-row">
+                    {BUSINESS_TYPES.map(type => (
+                      <button key={type} type="button" aria-pressed={fields.businessType === type} disabled={pending}
+                        onClick={() => update("businessType", fields.businessType === type ? "" : type)}>{type}</button>
+                    ))}
+                  </div>
+                </fieldset>
+                <label className={styles.toggle}>
+                  <input type="checkbox" role="switch" checked={fields.invoice} disabled={pending}
+                    onChange={event => { update("invoice", event.target.checked); if (!event.target.checked) setPayWith("card"); }} />
+                  <span>I need a tax invoice</span>
+                </label>
+                {fields.invoice && (
+                  <div className={styles.fields}>
+                    {field("company", "Company name", { autoComplete: "organization", maxLength: 160 })}
+                    {field("trn", "TRN", { inputMode: "numeric", autoComplete: "off", placeholder: "100XXXXXXXXXXXX", maxLength: 18 })}
+                    {!quoteNeeded && (
+                      <fieldset className={`${styles.payWith} ${styles.wide}`}>
+                        <legend>Payment</legend>
+                        <label><input type="radio" name="payWith" checked={payWith === "card"} disabled={pending} onChange={() => setPayWith("card")} />
+                          <span><strong>Card, Apple Pay or Google Pay</strong><span>Pay now. The tax invoice comes by email.</span></span></label>
+                        <label><input type="radio" name="payWith" checked={payWith === "invoice"} disabled={pending} onChange={() => setPayWith("invoice")} />
+                          <span><strong>Bank transfer on invoice</strong><span>We email the invoice. Delivery after payment.</span></span></label>
+                      </fieldset>
+                    )}
+                  </div>
+                )}
               </section>
-              <div className={styles.sections}>
-                <section className={styles.section} aria-labelledby="checkout-contact-title">
-                  <h2 id="checkout-contact-title">Contact</h2>
-                  <div className={styles.fields}>{CONTACT_FIELDS.map((field) => <CheckoutField key={field.key} field={field} value={fields[field.key]} error={fieldErrors[field.key]} disabled={pending} onChange={updateField} />)}</div>
-                </section>
-                <section className={styles.section} aria-labelledby="checkout-address-title">
-                  <h2 id="checkout-address-title">Delivery address</h2>
-                  <div className={styles.fields}>{ADDRESS_FIELDS.map((field) => <CheckoutField key={field.key} field={field} value={fields[field.key]} error={fieldErrors[field.key]} disabled={pending} onChange={updateField} />)}</div>
-                </section>
-              </div>
-              <section className={styles.section} aria-labelledby="checkout-delivery-title">
-                <h2 id="checkout-delivery-title">Delivery</h2>
-                <div className={styles.choices}>
-                  {SHIPPING_METHODS.map((option) => (
-                    <label className={styles.choice} key={option.id}>
-                      <input type="radio" name="shippingMethod" value={option.id} checked={shippingMethod === option.id} disabled={pending} onChange={() => setShippingMethod(option.id)} />
-                      <span><strong>{option.name}</strong><span>{option.description}</span></span>
+
+              <section className={styles.block} aria-labelledby="checkout-address-title">
+                <h2 id="checkout-address-title">{needsContact ? "Delivery address" : "Delivery pin"}</h2>
+                {needsContact && (
+                  <div className={styles.fields}>
+                    <label className={styles.field} htmlFor="checkout-emirate">
+                      <span>Emirate</span>
+                      <select id="checkout-emirate" name="emirate" autoComplete="address-level1" value={fields.emirate} disabled={pending}
+                        aria-invalid={Boolean(errors.emirate)} aria-describedby={errors.emirate ? "checkout-emirate-error" : undefined}
+                        onChange={event => update("emirate", event.target.value)} onBlur={() => blur("emirate")}>
+                        <option value="" disabled>Choose</option>
+                        {EMIRATES.map(name => <option key={name}>{name}</option>)}
+                      </select>
+                      {errors.emirate && <span id="checkout-emirate-error" className={styles.fieldError}>{errors.emirate}</span>}
                     </label>
-                  ))}
-                </div>
+                    {field("city", "Area", { autoComplete: "address-level2", placeholder: "Al Quoz", maxLength: 120 })}
+                    {field("street", "Street and building", { autoComplete: "address-line1", maxLength: 240 })}
+                    {field("unit", "Unit or shop no.", { autoComplete: "address-line2", maxLength: 120, placeholder: "Optional" })}
+                  </div>
+                )}
+                <DeliveryPin value={pin} onChange={onPin} onAddress={needsContact ? fillFromPin : undefined} disabled={pending} />
+                <label className={styles.field} htmlFor="checkout-notes">
+                  <span>Notes for the driver <span className={styles.optional}>optional</span></span>
+                  <textarea id="checkout-notes" name="notes" rows={2} maxLength={300} value={fields.notes} disabled={pending}
+                    placeholder="Gate, floor, opening hours" onChange={event => update("notes", event.target.value)} />
+                </label>
+                <label className={styles.remember}>
+                  <input type="checkbox" checked={remember} disabled={pending} onChange={event => setRemember(event.target.checked)} />
+                  <span>Remember my details on this device</span>
+                </label>
               </section>
-              <aside className={styles.summary} aria-labelledby="order-summary-title">
-                <div className={styles.summaryHead}><h2 id="order-summary-title">Your order</h2></div>
+
+              {embeddedMode && (
+                <section id="checkout-payment" className={styles.block} aria-labelledby="checkout-payment-title">
+                  <h2 id="checkout-payment-title"><Lock size={18} /> Payment and delivery</h2>
+                  {embeddedError ? <p className={styles.error} role="alert">{embeddedError}</p>
+                    : embedded ? <EmbeddedPayment key={embedded.clientSecret} publishableKey={paymentConfig.publishableKey!} clientSecret={embedded.clientSecret}
+                      onEvent={onEmbeddedEvent} onError={setEmbeddedError} />
+                      : <p className={styles.embeddedLoading} role="status">Loading secure payment…</p>}
+                  <p className={styles.terms}>By placing the order you agree to the <SiteLink href={`/${country.toLowerCase()}/terms`}>Terms</SiteLink> and <SiteLink href={`/${country.toLowerCase()}/privacy`}>Privacy Policy</SiteLink>.</p>
+                </section>
+              )}
+            </div>
+
+            <aside ref={summaryRef} className={styles.summary} aria-labelledby="order-summary-title">
+              <section className={styles.items} aria-labelledby="order-summary-title">
+                <h2 id="order-summary-title">Your order</h2>
+                <ul className={styles.lines}>
+                  {lines.map(line => {
+                    const label = `${line.product.name} ${line.flavor}`;
+                    return (
+                      <li key={shopBasketKey(line)} className={styles.line}>
+                        <div className={styles.thumb}><ShopPackImage product={line.product} sizes="64px" /></div>
+                        <div className={styles.lineCopy}>
+                          <h3 className={styles.lineName}>{lineTitle(line.product.name, line.flavor)}</h3>
+                          <p className={styles.lineMeta}>{getShopPackLabel(line.slug, line.flavor) ?? line.product.format}</p>
+                          <div className={styles.lineControls}>
+                            <div className={styles.quantity} role="group" aria-label={`${label} quantity`}>
+                              <button type="button" disabled={pending} aria-label={`Decrease ${label} quantity`} onClick={() => setCartItemQuantity(line.slug, line.flavor, line.quantity - 1)}>−</button>
+                              <QuantityInput label={`${label} quantity`} value={line.quantity} disabled={pending} onChange={next => setCartItemQuantity(line.slug, line.flavor, next)} />
+                              <button type="button" disabled={pending || line.quantity >= SHOP_MAX_QUANTITY} aria-label={`Increase ${label} quantity`} onClick={() => setCartItemQuantity(line.slug, line.flavor, line.quantity + 1)}>+</button>
+                            </div>
+                            <button type="button" className={styles.remove} disabled={pending} aria-label={`Remove ${label}`} onClick={() => removeCartItem(line.slug, line.flavor)}>
+                              <Trash size={16} /> Remove
+                            </button>
+                          </div>
+                        </div>
+                        <strong className={styles.linePrice}>{line.unitAmount === null ? "Price to confirm" : formatShopMoney(withVat(line.unitAmount) * line.quantity)}</strong>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+
+              <section className={styles.totalsBlock} aria-label="Order total">
+                {uae && quote.subtotal !== null && FREE_FROM > 0 && (
+                  <div className={styles.freeBar}>
+                    <p>{quote.subtotal >= FREE_FROM ? "Free delivery on this order" : `${formatShopMoney(FREE_FROM - quote.subtotal)} more for free delivery`}
+                      <span> (products excl. VAT)</span></p>
+                    <div className={styles.track} role="progressbar" aria-label="Products towards free delivery" aria-valuemin={0} aria-valuemax={FREE_FROM / 100}
+                      aria-valuenow={Math.min(quote.subtotal, FREE_FROM) / 100}><span style={{ width: `${Math.min(100, (quote.subtotal / FREE_FROM) * 100)}%` }} /></div>
+                  </div>
+                )}
+                {uae && (
+                  <div className={styles.delivery}>
+                    <strong>Standard, next working day</strong>
+                    <span>{quote.shipping === null ? "To confirm" : quote.shipping === 0 ? "Free" : `${formatShopMoney(quote.shipping)} excl. VAT`}</span>
+                    <small>Arrives {estimate.label}. Free from AED 500.</small>
+                  </div>
+                )}
                 <dl className={styles.totals}>
-                  <div><dt>Subtotal, excl. VAT</dt><dd>{subtotalLabel}</dd></div>
-                  <div><dt>Delivery, excl. VAT</dt><dd>{shippingLabel}</dd></div>
-                  <div><dt>VAT (5%)</dt><dd>{quote.vat === null ? "To be confirmed" : formatShopMoney(quote.vat)}</dd></div>
+                  <div><dt>Products, excl. VAT</dt><dd>{quote.subtotal === null ? "To confirm" : formatShopMoney(quote.subtotal)}</dd></div>
+                  <div><dt>Delivery, excl. VAT</dt><dd>{quote.shipping === null ? "To confirm" : quote.shipping === 0 ? "Free" : formatShopMoney(quote.shipping)}</dd></div>
+                  <div><dt>VAT 5%</dt><dd>{quote.vat === null ? "To confirm" : formatShopMoney(quote.vat)}</dd></div>
                   <div className={styles.totalLine}><dt>Total</dt><dd>{totalLabel}</dd></div>
                 </dl>
-                <div className={styles.orderActions}>
-                  {country === "AE" && <p className={styles.quoteNote}>{UAE_DELIVERY_TIMING}</p>}
-                  {!quote.ready && <p className={styles.quoteNote}>{quote.reason || "Product prices and delivery must be confirmed before payment. Request an exact quote below."}</p>}
-                  {!quoteNeeded && paymentConfig.loaded && !paymentConfig.ready && <p className={styles.quoteNote} role="status">Card payment is temporarily unavailable. Your basket has been kept.</p>}
-                  <label className={styles.consent}>
-                    <input type="checkbox" name="consent" checked={consent} disabled={pending} required aria-invalid={fieldErrors.consent ? true : undefined} aria-describedby={fieldErrors.consent ? "checkout-consent-error" : undefined} onChange={(event) => { setConsent(event.target.checked); setFieldErrors((current) => ({ ...current, consent: undefined })); }} />
-                    <span>I agree to the <SiteLink href={`/${country.toLowerCase()}/privacy`}>Privacy Policy</SiteLink>.</span>
-                  </label>
-                  {fieldErrors.consent && <p id="checkout-consent-error" className={styles.fieldError}>{fieldErrors.consent}</p>}
-                  {error && <p className={styles.error} role="alert">{error}</p>}
-                  <button className={styles.submit} type="submit" disabled={pending || (!quoteNeeded && !paymentConfig.ready)}>{submitLabel}</button>
-                  <p className={styles.caption}>{caption}</p>
-                </div>
-              </aside>
-            </form>
-          )}
-        </main>
-      )}
-      {suggestion && <FlavourPicker product={suggestion} items={paidCart.items} totalLines={items.length} onClose={closeSuggestion} />}
+                {!embeddedMode && (
+                  <div ref={payTarget} className={styles.payAction}>
+                    {!quote.ready && <p className={styles.note}>{quote.reason || "Prices and delivery are confirmed before payment."}</p>}
+                    {hostedMode && paymentConfig.loaded && !paymentConfig.ready && <p className={styles.note} role="status">Card payment is temporarily unavailable. Your basket has been kept.</p>}
+                    {error && <p className={styles.error} role="alert">{error}</p>}
+                    <button className="ds-btn-primary" type="submit" disabled={pending || (hostedMode && !paymentConfig.ready)}>{pending ? "Please wait…" : cta}</button>
+                    <p className={styles.terms}>By placing the order you agree to the <SiteLink href={`/${country.toLowerCase()}/terms`}>Terms</SiteLink> and <SiteLink href={`/${country.toLowerCase()}/privacy`}>Privacy Policy</SiteLink>.</p>
+                  </div>
+                )}
+              </section>
+
+              {suggestions.length > 0 && (
+                <section className={styles.upsell} aria-labelledby="checkout-upsell-title">
+                  <h2 id="checkout-upsell-title">You can also add</h2>
+                  <ul>
+                    {suggestions.map(item => (
+                      <li key={`${item.product.slug}-${item.flavor}`}>
+                        <div className={styles.thumb}><ShopPackImage product={item.product} sizes="56px" /></div>
+                        <div className={styles.upsellCopy}>
+                          <span className={styles.lineName}>{lineTitle(item.product.name, item.flavor)}</span>
+                          <span className={styles.lineMeta}>{formatShopMoney(withVat(item.unitAmount))}{item.pack ? `, ${item.pack.replace(/\s+pouch$/, "")}` : ""}</span>
+                        </div>
+                        <button type="button" className="ds-btn-secondary ds-btn-sm" disabled={pending}
+                          aria-label={`Add ${item.product.name} ${item.flavor}`}
+                          onClick={() => { if (addCartItem(item.product.slug, item.flavor, 1)) trackEvent("add_to_cart", { currency: "AED", value: withVat(item.unitAmount) / 100, source: "checkout_upsell",
+                            items: [{ item_id: item.product.slug, item_name: item.product.name, item_variant: item.flavor, price: withVat(item.unitAmount) / 100, quantity: 1 }] }); }}>
+                          <Plus /> Add
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </aside>
+
+            {!payVisible && (
+              <div className={styles.payBar} role="region" aria-label="Order total">
+                <span><small>Total</small><strong>{totalLabel}</strong></span>
+                <button type="submit" className="ds-btn-primary" disabled={pending || (hostedMode && !paymentConfig.ready)}>
+                  {embeddedMode ? "Pay" : quoteNeeded ? "Request quote" : invoiceMode ? "Place order" : "Pay"}
+                </button>
+              </div>
+            )}
+          </form>
+        )}
+      </main>
     </div>
+  );
+}
+
+function Header({ shopHref }: { shopHref: string }) {
+  return (
+    <header className={styles.header}>
+      <SiteLink href={shopHref} className={styles.logo} aria-label="The Base, shop"><BrandMarkVertical /></SiteLink>
+      <span className={styles.secure}><Lock size={16} /> Secure checkout</span>
+      <SiteLink href={shopHref} className={styles.back}><ChevronLeft className="ds-chevron" /> Back to shop</SiteLink>
+    </header>
   );
 }
