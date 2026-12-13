@@ -34,6 +34,7 @@ export function productSchema({
   path,
   image,
   sku,
+  gtin,
   price,
 }: {
   name: string;
@@ -41,6 +42,7 @@ export function productSchema({
   path: string;
   image?: string;
   sku?: string;
+  gtin?: string;
   price: PriceRange | null;
 }) {
   const offer = {
@@ -56,8 +58,9 @@ export function productSchema({
     description,
     url: absolute(path),
     ...(sku && { sku }),
+    ...(gtin && { gtin }),
     ...(image && { image: `${SITE_ORIGIN}${image}` }),
-    brand: { "@type": "Brand", name: "THE BASE" },
+    brand: { "@type": "Brand", name: "The Base" },
     manufacturer: { "@id": ORGANIZATION_ID },
     ...(price && {
       offers: price.min === price.max
