@@ -1,6 +1,9 @@
 import { HomeAddToCart } from "@/components/home/HomeAddToCart";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { HomeHero, type HeroSlide } from "@/components/home/HomeHero";
+import { HomeDrinkRow } from "./HomeDrinkRow";
+import { PRODUCTS } from "@/data/products";
+import { LINE_ORDER, NO_PHOTO_LINES } from "@/lib/line-order";
 import { RecipeCard } from "@/components/recipes/RecipeCard";
 import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -60,16 +63,7 @@ const SLIDES: readonly HeroSlide[] = [
 
 const TRUST = [...SITE_FACTS.certificates.slice().sort((a, b) => (a === "Halal" ? -1 : b === "Halal" ? 1 : 0)), SITE_FACTS.pointsOfSaleLabel, SITE_FACTS.countriesLabel];
 
-const DRINKS = [
-  { line: "matcha", name: "Matcha", bg: "#4E9A5F", w: 655, h: 1069 },
-  { line: "chocolate", name: "Chocolate", bg: "#5A3A30", w: 658, h: 1074 },
-  { line: "chai-latte", name: "Chai Latte", bg: "#B5652F", w: 578, h: 944 },
-  { line: "raf-coffee", name: "Raf Coffee", bg: "#8A5A3C", w: 628, h: 960 },
-  { line: "frappe", name: "Frappe", bg: "#2F5277", w: 609, h: 994 },
-  { line: "milkshake", name: "Milkshake", bg: "#D9668A", w: 602, h: 983 },
-  { line: "iced-tea", name: "Iced Tea", bg: "#E8A928", w: 642, h: 1048 },
-  { line: "cordial", name: "Cordial", bg: "#D9472F", w: 638, h: 1041 },
-] as const;
+const DRINKS = LINE_ORDER.flatMap((slug) => PRODUCTS.filter((product) => product.slug === slug));
 
 const WHY = [
   { title: "Own factory", text: `${SITE_FACTS.factory}. Every base is made and packed by us, not resold.` },
@@ -154,17 +148,23 @@ export function HomePage() {
             <h2 id="drinks-title" className={styles.title}>Shop by drink</h2>
             <SiteLink href="/shop" className={styles.more}>All {SITE_FACTS.productLines} lines</SiteLink>
           </div>
-          <ul className={styles.drinkRow}>
+          <HomeDrinkRow>
             {DRINKS.map((drink) => (
-              <li key={drink.line}>
-                <SiteLink href={`/${drink.line}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- 128 px thumbnails ship pre-sized */}
-                  <img src={`/images/menu-${drink.line}.webp`} alt="" width={96} height={96} loading="lazy" decoding="async" />
+              <li key={drink.slug}>
+                <SiteLink href={drink.route}>
+                  <span className={styles.drinkThumb} aria-hidden="true">
+                    {NO_PHOTO_LINES.has(drink.slug) ? (
+                      drink.name.slice(0, 1)
+                    ) : (
+                      // eslint-disable-next-line @next/next/no-img-element -- 128 px thumbnails ship pre-sized
+                      <img src={`/images/menu-${drink.slug}.webp`} alt="" width={96} height={96} loading="lazy" decoding="async" />
+                    )}
+                  </span>
                   <span>{drink.name}</span>
                 </SiteLink>
               </li>
             ))}
-          </ul>
+          </HomeDrinkRow>
         </section>
 
         <section id="bestsellers" className={styles.section} aria-labelledby="bestsellers-title">
@@ -223,7 +223,7 @@ export function HomePage() {
           </ol>
         </section>
 
-        {recipes.length > 0 && (
+        {recipes.length >= 3 && (
           <section className={`${styles.section} ${styles.recipes}`} aria-labelledby="recipes-title">
             <div className={styles.head}>
               <h2 id="recipes-title" className={styles.title}>Recipes</h2>
