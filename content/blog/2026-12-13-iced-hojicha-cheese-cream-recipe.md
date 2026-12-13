@@ -1,62 +1,61 @@
 ---
-title: Iced Hojicha Cheese Cream: Recipe for Café Menus
+title: Iced Hojicha Cheese Cream Recipe
+seoTitle: Iced Hojicha Cheese Cream Recipe for Cafés | The Base
 slug: iced-hojicha-cheese-cream-recipe
-excerpt: Iced hojicha cheese cream recipe for cafés: 3 g hojicha powder, 180 ml milk, ice and 70 ml cheese cream foam made from 50 g topping and 250 ml chilled milk.
+excerpt: Iced hojicha with a thick cheese cream crown: 3 g hojicha powder, 180 ml milk, ice and 70 ml foam. One foam batch tops about eight drinks.
+description: Iced hojicha cheese cream recipe for cafés: 3 g hojicha, 180 ml milk, 70 ml cheese cream foam. One 600 ml foam batch tops about 8 drinks.
 topic: product
+tags: recipe, iced, matcha, tea, toppings
 published: 2026-12-13
+modified: 2026-12-13
+recipeYield: 1 drink
+prepTime: PT3M
+products: colour-collection/Hojicha, topping/Classic Cheese Cream
 cover: images/iced-hojicha-cheese-cream.jpg
-coverAlt: Iced hojicha latte in a thin glass with a dome of cheese cream foam and roasted hojicha leaves on top
+coverAlt: Iced hojicha cheese cream in a thin glass, a dome of cheese foam on top with roasted hojicha leaves
 ---
 
-Iced Hojicha Cheese Cream is roasted Japanese green tea with milk over ice, crowned with a thick cheese cream foam. It needs only 3 g of hojicha powder per glass, and one batch of foam covers about eight drinks, so it is a simple non-coffee signature for a café cold menu.
+Roasted hojicha with cold milk over ice, finished with a thick cheese cream foam. The drink takes 3 g of hojicha powder, and one batch of foam covers about eight glasses.
 
-## Iced Hojicha Cheese Cream recipe
-
-- Hojicha powder 3 g
-- Milk 180 ml
-- Ice to the top
-- Cheese cream foam 70 ml
-- Garnish: roasted hojicha leaves
-
+:::recipe Iced Hojicha Cheese Cream
+Hojicha powder | 3 g
+Milk | 180 ml
+Ice | to the top
+Cheese cream foam | 70 ml
+Garnish | roasted hojicha leaves
 ### Cheese cream foam
+Topping Cheese Cream | 50 g
+Very chilled milk | 250 ml
+Yield | 600 ml foam
+:::
 
-- Topping Cheese Cream 50 g
-- Very chilled milk 250 ml
-- Yield 600 ml foam
+## Method
 
-![Iced Hojicha Cheese Cream recipe card](images/iced-hojicha-cheese-cream-recipe-card.jpg)
-
-## How do you make it?
-
-1. Whip 50 g Topping Cheese Cream with 250 ml very chilled milk using a hand frother, electric hand mixer or aerating blender until thick. This gives about 600 ml of foam.
-2. Whisk 3 g hojicha powder into 180 ml milk until fully dissolved.
+1. Whip 50 g Topping Cheese Cream with 250 ml very chilled milk in an aerating blender, with an electric hand mixer or a hand frother until thick. You get about 600 ml of foam.
+2. Whisk 3 g hojicha powder into 180 ml milk until no lumps are left.
 3. Fill the glass with ice to the top and pour in the hojicha milk.
-4. Spoon 70 ml cheese cream foam on top.
-5. Garnish with roasted hojicha leaves.
+4. Spoon 70 ml cheese cream foam on top and garnish with roasted hojicha leaves.
 
-## Why hojicha works on a café menu
+## Yield and prep for service
 
-- **Low bitterness.** Hojicha is roasted, so it tastes toasty and nutty rather than grassy, and pairs naturally with milk and a creamy top.
-- **No espresso needed.** The drink suits evening guests and non-coffee drinkers.
-- **Small dose.** 3 g per glass means a 100 g tin makes over 30 drinks.
-- **One foam, many drinks.** The same cheese cream foam tops iced teas, matcha and chocolate, so it earns its place on the bar.
+One foam batch of 600 ml covers 8 drinks at 70 ml, so a bar selling 30 of these a day whips four batches. Whip the foam with milk straight from the fridge: warm milk gives a thin foam that sinks into the drink.
 
-## Where THE BASE fits
+For a rush, mix the hojicha milk in a jug at the same ratio: 15 g powder in 900 ml milk gives five drinks, and each order is then pour, ice and foam. Stir the jug before every pour, because the powder settles.
 
-THE BASE makes hojicha and other [pure tea powders](/matcha), and [toppings](/topping) including Cheese Cream, at its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Our range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. There is no minimum order, lead time starts from 15 days, and the team helps cafés build signature drinks and full menus.
+A 100 g tin of hojicha powder makes 33 drinks at 3 g. The same foam also crowns iced matcha, iced tea and iced chocolate, so one topping covers a whole cold menu. For more hojicha builds, see the [hojicha latte doses for hot and iced service](/tpost/tb113c6394-hojicha-latte-guide-for-cafes) and our [cold foam drinks without coffee](/tpost/tb316c9428-cold-foam-drinks-without-coffee).
 
 ## FAQ
 
-### Does Iced Hojicha Cheese Cream contain coffee?
+### Does iced hojicha cheese cream contain coffee?
 
-No. Hojicha is a roasted green tea, so the drink has no coffee. It does contain some caffeine from the tea.
+No. Hojicha is roasted green tea, so there is no coffee in the drink. It does contain some caffeine from the tea.
 
-### How many drinks does one batch of cheese cream foam make?
+### Can the hojicha milk be made with oat milk?
 
-One batch of 50 g topping and 250 ml milk yields about 600 ml of foam, enough for about eight drinks at 70 ml each.
+Yes. Use the same 180 ml. Whip the foam with dairy milk or test your plant milk first, because it whips differently.
 
-### Can it be made with plant milk?
+### How many drinks does one batch of foam make?
 
-Yes, the hojicha milk can be made with oat or almond milk. Test the foam with your plant milk first, as it whips differently from dairy.
+50 g topping with 250 ml milk gives about 600 ml of foam, enough for 8 drinks at 70 ml each.
 
-Request free samples of hojicha and Cheese Cream topping at [/contacts](/contacts), or taste this drink at our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Try both ingredients with your team: [request free samples](/contacts) or taste this drink at our Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.
