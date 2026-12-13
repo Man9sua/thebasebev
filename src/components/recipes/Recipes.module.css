@@ -464,3 +464,12 @@
     font-size: 1rem;
   }
 }
+
+/* Design system pass: quick chips row with a filter button at the end. */
+.quick { align-items: center; margin: 12px 0 24px; }
+.filterButton { position: relative; display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 1px solid var(--ds-line); border-radius: 50%; background: var(--ds-white); color: var(--ds-ink); cursor: pointer; }
+.filterCount { position: absolute; top: -4px; right: -4px; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--ds-red); color: #fff; font-size: 11px; font-weight: 700; line-height: 1; }
+.layout { grid-template-columns: 1fr !important; }
+.filters:not(.filtersOpen) { display: none !important; }
+.filtersOpen { position: fixed !important; inset: auto 0 0 0 !important; z-index: 100; display: grid !important; max-height: 80vh; overflow-y: auto; padding: 16px 16px 24px; border-radius: 16px 16px 0 0; background: var(--ds-white); box-shadow: 0 -12px 40px rgb(0 0 0 / 0.2); }
+@media (min-width: 768px) { .filtersOpen { left: auto !important; right: 24px !important; bottom: 24px !important; width: 420px; border-radius: 16px; } }

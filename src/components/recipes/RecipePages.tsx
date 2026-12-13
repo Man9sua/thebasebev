@@ -77,11 +77,8 @@ export function RecipesIndexPage() {
       <header className={styles.head}>
         <h1>Drink Recipes</h1>
         <p>Café drink recipes with exact doses, built on The Base ingredients.</p>
-        <nav className={styles.lineLinks} aria-label="Recipes by product line">
-          {RECIPE_LINES.map((line) => <SiteLink key={line.slug} href={line.path}>{line.name} recipes</SiteLink>)}
-        </nav>
       </header>
-      <RecipeBrowser cards={recipeCards()} groups={groups} />
+      <RecipeBrowser cards={recipeCards().filter((card) => card.image)} groups={groups} />
     </main>
   );
 }
@@ -132,7 +129,7 @@ export function RecipePage({ recipe }: { recipe: Recipe }) {
 
         <section className={styles.recipeCard} aria-label="Recipe card">
           <dl className={styles.facts}>
-            <div><dt>Cup</dt><dd>{recipe.cup_ml ? `${recipe.cup_ml} ml` : "—"}</dd></div>
+            <div><dt>Cup</dt><dd>{recipe.cup_ml ? `${recipe.cup_ml} ml` : "On request"}</dd></div>
             <div><dt>Time</dt><dd>{recipe.prep_time_min} min</dd></div>
             <div><dt>Temperature</dt><dd>{LABELS.temperature[recipe.temperature]}</dd></div>
           </dl>
