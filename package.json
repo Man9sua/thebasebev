@@ -11,7 +11,7 @@
     "test:stripe": "tsx --test tests/stripe-checkout.test.ts tests/paid-order.test.ts tests/stripe-mode.test.ts tests/cloudflare-env.test.ts",
     "test:shop": "tsx --test tests/shop-cart.test.ts tests/checkout-pending.test.ts tests/shop-lead.test.ts tests/shop-pricing.test.ts",
     "test:country-routing": "tsx --test tests/country-routing.test.ts",
-    "test:seo-structured-data": "tsx --test tests/seo-structured-data.test.ts",
+    "test:seo-structured-data": "tsx --test tests/seo-structured-data.test.ts tests/merchant-feed.test.ts",
     "test:consent-settings": "tsx --test tests/consent-settings.test.ts",
     "verify:stripe-auth": "node scripts/verify-stripe-test-auth.mjs",
     "prepare:stripe-live": "node scripts/prepare-stripe-live.mjs",
