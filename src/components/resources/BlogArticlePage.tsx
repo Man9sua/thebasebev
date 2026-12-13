@@ -1,4 +1,5 @@
 import { blogBrandCase as brandCase } from "@/lib/brand";
+import { RECIPE_LINES } from "@/lib/recipes";
 import { publicUrl, SITE_ORIGIN } from "@/lib/site-paths";
 import { jsonLd, ORGANIZATION_ID, faqPage } from "@/lib/structured-data";
 import Image from "next/image";
@@ -240,6 +241,8 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
   const products = (post.products ?? []).map(blogProductCard).filter((card) => card !== null);
   const body = isClosingCta(post.body.at(-1)) ? post.body.slice(0, -1) : post.body;
   const recipes = body.flatMap((block, index) => (block.type === "recipe" ? [{ block, index }] : []));
+  // Recipe posts stay in the blog; they link to the matching line in the Recipes section.
+  const recipeLines = RECIPE_LINES.filter((line) => (post.products ?? []).some((ref) => ref.slug === line.slug));
 
   // Mobile: cards sit after the recipe that uses them (after its method steps when they follow).
   const inlineAfter = new Map<number, BlogProductCardData[]>();
@@ -308,6 +311,11 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
                 </Fragment>
               ))}
             </div>
+            {recipeLines.length > 0 && (
+              <p className={styles.recipeLinks}>
+                {recipeLines.map((line) => <Link key={line.slug} href={line.path} prefetch={false}>More {line.name} drink recipes</Link>)}
+              </p>
+            )}
             <HelpBlock title={post.title} />
           </div>
 
