@@ -39,6 +39,31 @@ export const SITE_NAV_SECONDARY = [
   { label: "Contacts", href: "/contacts" },
 ] as const;
 
+// Mega menu (relaunch spec, point 4). Thumbnails live in public/images/menu-<key>.webp;
+// lines without a drink or pack photo (sauces, purées, add-ons) show a letter until one exists.
+export type MenuItem = { label: string; href: string; thumb?: string };
+export type MenuGroup = { label: string; items: readonly MenuItem[] };
+
+const line = (label: string, slug: string): MenuItem => ({ label, href: `/${slug}`, thumb: `/images/menu-${slug}.webp` });
+
+export const MEGA_MENU: readonly MenuGroup[] = [
+  { label: "Hot drinks", items: [line("Matcha", "matcha"), line("Chocolate", "chocolate"), line("Chai Latte", "chai-latte"), line("Raf Coffee", "raf-coffee"), line("Cream Latte", "cream-latte"), line("Tea", "tea")] },
+  { label: "Cold drinks", items: [line("Frappe", "frappe"), line("Milkshake", "milkshake"), line("Iced Tea", "iced-tea"), line("Cordial", "cordial"), line("Electrolyte", "electrolyte")] },
+  { label: "Syrups, sauces & toppings", items: [line("Sugar Syrup", "sugar-syrup"), { label: "Sauces", href: "/sauce" }, line("Toppings", "topping"), line("Garnish", "garnish"), { label: "Purées", href: "/puree" }, line("Jam & Fillings", "jam"), line("Colour Collection", "colour-collection")] },
+  { label: "Special", items: [line("Sugar Free", "sugar-free"), { label: "Functional Add-ons", href: "/add-ons" }, line("Vending", "vending"), line("At Home", "at-home")] },
+  {
+    label: "For your business",
+    items: [
+      { label: "Coffee shops", href: "/contacts?type=samples" },
+      { label: "Chains", href: "/rnd" },
+      { label: "Hotels", href: "/contacts?type=order" },
+      { label: "Distributors", href: "/distributors" },
+      { label: "Private label", href: "/private-labeling" },
+      { label: "R&D", href: "/rnd" },
+    ],
+  },
+];
+
 export const FOOTER_LINKS = {
   products: [
     { label: "Shop", href: SHOP_URL },
