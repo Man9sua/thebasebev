@@ -77,10 +77,11 @@ const faq = [
 export function TeaPage({ product, assets }: ProductPageProps) {
   const hero = productImage(SLUG, "hero", [600, 1000]);
   const serves = [
-    { ...hero, alt: "Tea serve" },
-    ...[2, 3, 4, 5].map((n) => ({
-      ...productImage(SLUG, `serve-${n}`, [400, 800]),
-      alt: "Tea serve",
+    { ...hero, alt: "Tea", name: "Tea" },
+    ...["Green tea with citrus", "Fruit tea with orange", "Berry tea", "Fruit tea with apple and orange"].map((name, i) => ({
+      ...productImage(SLUG, `serve-${i + 2}`, [400, 800]),
+      alt: name,
+      name,
     })),
   ];
 

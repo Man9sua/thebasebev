@@ -59,10 +59,24 @@ const faq = [
   },
 ];
 
+const SERVE_NAMES = [
+  "Matcha latte with orange crisp",
+  "Matcha latte with orange zest",
+  "Matcha latte with toasted marshmallow",
+  "Matcha latte with white chocolate",
+  "Matcha latte with cream and wafer",
+  "Matcha latte with chocolate shavings",
+  "Classic matcha latte",
+  "Matcha latte with matcha foam",
+  "Matcha latte with mango cream",
+  "Matcha latte with almond and mint",
+];
+
 export function MatchaPage({ product, assets }: ProductPageProps) {
-  const serves = Array.from({ length: 10 }, (_, i) => ({
+  const serves = SERVE_NAMES.map((name, i) => ({
     ...productImage(SLUG, `serve-${i + 1}`, [640, 1000]),
-    alt: "Matcha serve",
+    alt: name,
+    name,
   }));
 
   return (

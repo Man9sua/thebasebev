@@ -35,9 +35,9 @@ const faq = [
 export function SugarSyrupPage({ product }: ProductPageProps) {
   const hero = productImage(SLUG, "hero", [600, 900]);
   const serves = [
-    { ...hero, alt: "Drink with Sugar Syrup" },
-    { ...productImage(SLUG, "serve-2", [640, 900]), alt: "Drink with Sugar Syrup" },
-    { ...productImage(SLUG, "serve-3", [640, 900]), alt: "Drink with Sugar Syrup" },
+    { ...hero, alt: "Drink sweetened with Sugar Syrup", name: "Drink sweetened with Sugar Syrup" },
+    { ...productImage(SLUG, "serve-2", [640, 900]), alt: "Berry drink with cream and apple chip", name: "Berry drink with cream and apple chip" },
+    { ...productImage(SLUG, "serve-3", [640, 900]), alt: "Pink lemonade with mint", name: "Pink lemonade with mint" },
   ];
 
   return (

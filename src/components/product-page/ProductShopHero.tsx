@@ -8,7 +8,9 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import { getShopProduct, SHOP_MAX_QUANTITY } from "@/data/shop";
 import { addCartItem } from "@/lib/cart-store";
-import { formatShopMoney, getShopPackLabel, getShopUnitAmount, withVat } from "@/lib/shop-payment";
+import { formatShopMoney, getShopPackLabel, getShopStartingPriceLabel, getShopUnitAmount, withVat } from "@/lib/shop-payment";
+import { SITE_FACTS } from "@/content/site-facts";
+import { LINE_HERO } from "@/data/line-hero";
 import styles from "./ProductShopHero.module.css";
 
 // Open on the lowest-priced flavour, so the first price a visitor sees matches
@@ -45,6 +47,10 @@ export function ProductShopHero({ slug, title, lead, specification }: {
     return () => window.clearTimeout(timer);
   }, [feedback]);
   if (!product) return null;
+  const hero = LINE_HERO[slug];
+  const startingPrice = getShopStartingPriceLabel(slug);
+  const fromPrice = startingPrice === "-" ? null : startingPrice;
+  const whatsapp = `${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I have a question about ${product.name}.\nhttps://thebasebev.com/ae${product.route}?utm_source=whatsapp&utm_medium=line_hero`)}`;
   const amount = getShopUnitAmount(slug, undefined, flavor);
   const purchasable = country === "AE" && amount !== null;
   const pack = getShopPackLabel(slug, flavor) ?? product.format;
@@ -57,16 +63,26 @@ export function ProductShopHero({ slug, title, lead, specification }: {
 
   return (
     <section className={styles.hero} aria-labelledby="product-title" data-product-shop-hero={slug}>
-      <nav className={styles.breadcrumbs} aria-label="Product breadcrumb">
-        <SiteLink href="/shop">Shop</SiteLink><span aria-hidden="true">/</span>
-        <span>{product.categoryLabel}</span><span aria-hidden="true">/</span><span>{product.name}</span>
+      <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
+        <SiteLink href="/">Home</SiteLink><span aria-hidden="true">/</span>
+        <SiteLink href="/shop">Products</SiteLink><span aria-hidden="true">/</span>
+        <SiteLink href={product.route} aria-current="page">{product.name}</SiteLink>
       </nav>
-      <div className={styles.mainPhoto}>
-        <ProductPackshot slug={slug} sizes="(max-width: 767px) min(76vw, 350px), (max-width: 1440px) 32vw, 500px" eager />
+      <div className={`${styles.mainPhoto} ${hero?.photo ? styles.drinkPhoto : ""}`}>
+        {hero?.photo
+          // eslint-disable-next-line @next/next/no-img-element -- pre-sized drink cutout (unoptimized export)
+          ? <img src={hero.photo} alt={`${product.name} drink`} fetchPriority="high" decoding="async" />
+          : <ProductPackshot slug={slug} sizes="(max-width: 767px) min(76vw, 350px), (max-width: 1440px) 32vw, 500px" eager />}
       </div>
       <div className={styles.copy}>
-        <h1 className={styles.name} id="product-title">{title}</h1>
+        <h1 className={`${styles.name} ${hero ? styles.keywordName : ""}`} id="product-title">{hero?.h1 ?? title}</h1>
         <p className={styles.lead}>{lead}</p>
+        {hero && <ul className={styles.heroBenefits}>{hero.benefits.map((item) => <li key={item}>{item}</li>)}</ul>}
+        {fromPrice && <p className={styles.fromPrice}>{fromPrice}</p>}
+        <div className={styles.heroCtas}>
+          <a href="#flavours" className={styles.add}>Shop flavours</a>
+          <a href={whatsapp} className={styles.whatsapp} target="_blank" rel="noopener noreferrer" data-location="line_hero">Ask on WhatsApp</a>
+        </div>
         {product.flavors.length > 0 && <fieldset className={styles.flavors}>
           <legend>Flavour</legend>
           <div className={styles.chips}>{product.flavors.map(name => <button type="button" key={name} aria-pressed={flavor === name} onClick={() => { setFlavor(name); setFeedbackVisible(false); }}>{name}</button>)}</div>

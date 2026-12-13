@@ -1,0 +1,30 @@
+// Line page hero (relaunch spec, point 5): keyword H1, three benefits taken from
+// each line's own "Made for service" figures, and the drink photo for the 3:4 frame.
+export type LineHero = { h1: string; benefits: readonly [string, string, string]; photo?: string };
+
+const glass = (slug: string) => `/images/glass-${slug}.webp`;
+
+export const LINE_HERO: Readonly<Record<string, LineHero>> = {
+  matcha: { h1: "Matcha Latte Base & Pure Matcha Powder for Cafés", benefits: ["Ready in 30 seconds, no whisk", "25 cups from one 500 g pouch", "Hot or iced, 18 months shelf life"], photo: glass("matcha") },
+  chocolate: { h1: "Hot Chocolate Powder Base for Cafés and Hotels", benefits: ["Ready in 40 seconds, hot or iced", "14 cups from one 500 g pouch", "No sweeteners, no artificial colours"], photo: glass("chocolate") },
+  "chai-latte": { h1: "Chai Latte Powder Base for Cafés", benefits: ["Ready in 30 seconds, no brewing", "20 cups from one 500 g pouch", "Black tea, milk and cardamom inside"], photo: glass("chai-latte") },
+  "raf-coffee": { h1: "Raf Coffee Base for Cafés, No Fresh Cream", benefits: ["Replaces fresh cream", "25 cups from one 500 g pouch", "Works with dairy, plant or lactose-free milk"], photo: glass("raf-coffee") },
+  "cream-latte": { h1: "Cream Latte Base for Cafés, No Fresh Cream", benefits: ["No fresh cream needed", "25 cups from one 500 g pouch", "Works with dairy or plant milk"], photo: glass("cream-latte") },
+  tea: { h1: "Tea Sachets for Cafés and Hotels", benefits: ["One 1 g sachet, one cup", "Ready in 30 seconds", "3 kcal per cup, no sugar"] },
+  frappe: { h1: "Frappe Powder Base for Blended Drinks", benefits: ["Ready in 30 seconds in any blender", "18 months shelf life", "Stored at room temperature"], photo: glass("frappe") },
+  milkshake: { h1: "Milkshake Powder Base, No Ice Cream", benefits: ["Ready in 30 seconds in any blender", "18 months shelf life", "Stored at room temperature"], photo: glass("milkshake") },
+  "iced-tea": { h1: "Iced Tea Powder Base, No Brewing", benefits: ["Ready in 30 seconds", "25 cups from one 500 g pouch", "No tea leaves, no batch waste"], photo: glass("iced-tea") },
+  cordial: { h1: "Cordial Powder Base for Lemonades and Mocktails", benefits: ["Ready in 30 seconds", "33 cups from one 500 g pouch", "No juicing, no syrup cooking"], photo: glass("cordial") },
+  electrolyte: { h1: "Electrolyte Sticks for Drinks and Retail", benefits: ["1000 mg sodium per stick", "0 g added sugar", "Mixes into water, juice or iced coffee"] },
+  "sugar-syrup": { h1: "Powder Sugar Syrup Sachets for Drinks", benefits: ["5 g sachet per serving", "100 sachets per pack", "No glass, no spills"], photo: glass("sugar-syrup") },
+  sauce: { h1: "Chocolate and Caramel Sauces for Drinks and Desserts", benefits: ["1.89 L squeeze bottle", "Dissolves in hot and cold drinks", "Private label available"] },
+  topping: { h1: "Whipped Topping Powder for Hot and Iced Drinks", benefits: ["No fresh cream, no chargers", "Holds its shape on hot and iced drinks", "18 months shelf life"], photo: glass("topping") },
+  garnish: { h1: "Dried Fruit and Flower Garnish for Drinks", benefits: ["0.2 g per serving", "500 serves per 100 g pack", "No preservatives"] },
+  puree: { h1: "Fruit Purées for Smoothies, Lemonades and Cocktails", benefits: ["950 ml bottle", "Real fruit pulp and natural colour", "Private label available"] },
+  jam: { h1: "Fruit Jam Base for Fruit Teas and Desserts", benefits: ["15 g per 200 ml cup", "33 cups per 500 g pack", "Real fruit juice powder and tea"], photo: glass("jam") },
+  "colour-collection": { h1: "Pure Matcha, Hojicha, Ube and Colour Powders", benefits: ["100% natural, 0 g added sugar", "2 g per serving", "50 servings per 100 g tin"] },
+  "sugar-free": { h1: "Sugar Free Flavour Sachets for Coffee and Tea", benefits: ["1 g sachet per drink", "1 kcal per serve, 0 g sugar", "100 sachets per pack"], photo: "/images/home-slider/sugar-free-cup.webp" },
+  "add-ons": { h1: "Functional Add-ons for Coffee and Drinks", benefits: ["One pre-dosed stick per drink", "Goes into drinks you already serve", "Private label available"] },
+  vending: { h1: "Vending Machine Powder Bases", benefits: ["20 g per cup, 1:10 powder to water", "25 cups per 500 g", "18 months shelf life"], photo: glass("vending") },
+  "at-home": { h1: "The Base Drinks for Home", benefits: ["Café drinks made at home", "Same bases our cafés use", "Made in our factory in the UAE"] },
+};

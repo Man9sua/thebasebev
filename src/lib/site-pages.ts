@@ -637,6 +637,12 @@ function useCurrentSalesPhone(source: string) {
   return applyCurrentFacts(source);
 }
 
+// Each product line has its own 1200x630 drink photo for social cards.
+function lineOgImage(route: string) {
+  const file = `/images/og-${route.slice(1)}.jpg`;
+  return /^\/[a-z-]+$/.test(route) && fs.existsSync(path.join(process.cwd(), "public", file)) ? `${SITE_ORIGIN}${file}` : null;
+}
+
 export function getSitePage(route: string): SitePage | undefined {
   const native = nativeByPath.get(route);
   if (native) return nativePage(native);
@@ -707,7 +713,7 @@ export function getSitePage(route: string): SitePage | undefined {
       title: seo?.title ?? meta(source, "og:title"),
       description: seo?.description ?? meta(source, "og:description"),
       type: meta(source, "og:type") || "website",
-      image: toAbsoluteUrl(meta(source, "og:image")),
+      image: lineOgImage(route) ?? toAbsoluteUrl(meta(source, "og:image")),
     },
     usesSharedShell,
     bodyHtml,
