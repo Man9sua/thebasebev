@@ -519,6 +519,8 @@
 /* Visual audit: one 1200 px container for every home section, hero included. */
 .home .heroFrame { max-width: var(--ds-container); }
 .home .section > * { max-width: var(--ds-container); margin-inline: auto; }
+/* The global h2 scale resets margins with !important; keep bare section titles on the container edge. */
+.home .section > h2.title { margin-inline: auto !important; }
 .home .trust { padding: 8px var(--ds-gutter) 0; }
 .home .trustList { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: var(--ds-container); gap: 12px; padding: 20px 0; font-size: 15px; }
 .home .trustList li { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }

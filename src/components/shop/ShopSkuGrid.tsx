@@ -127,9 +127,9 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
                 <span className={styles.pack}>{skus.length} {skus.length === 1 ? "flavour" : "flavours"}{from !== null ? `, from ${formatInclVat(from)}` : ", wholesale price on request"}</span>
                 <ul className={styles.flavourChips} aria-label={`${product.name} flavours`}>
                   {skus.slice(0, CHIP_LIMIT).map((sku) => (
-                    <li key={sku.key}><SiteLink href={sku.href ?? product.route}>{sku.flavor || product.name}</SiteLink></li>
+                    <li key={sku.key}><SiteLink data-chip href={sku.href ?? product.route}>{sku.flavor || product.name}</SiteLink></li>
                   ))}
-                  {skus.length > CHIP_LIMIT && <li><SiteLink href={product.route}>+{skus.length - CHIP_LIMIT} more</SiteLink></li>}
+                  {skus.length > CHIP_LIMIT && <li><SiteLink data-chip href={product.route}>+{skus.length - CHIP_LIMIT} more</SiteLink></li>}
                 </ul>
                 <SiteLink href={product.route} className={styles.lineLink}>See the line <ChevronRight className="ds-chevron" /></SiteLink>
               </div>

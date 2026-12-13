@@ -4,7 +4,7 @@ import { AboutQuality } from "@/components/about/AboutQuality";
 import { CareersSection } from "@/components/about/CareersSection";
 import { AboutFaq } from "@/components/about/AboutFaq";
 import { SiteLink } from "@/components/site/SiteLink";
-import { CATALOG_PRODUCTS } from "@/data/catalog";
+import { SITE_FACTS } from "@/content/site-facts";
 import styles from "./AboutPage.module.css";
 import { ChevronRight } from "@/components/site/Icons";
 
@@ -41,7 +41,7 @@ function Manufacturing() {
     <section id="manufacturing" className={`${styles.section} ${styles.manufacturing}`} aria-labelledby="about-manufacturing-title">
       <div className={styles.inner}>
         <h2 id="about-manufacturing-title">Every pouch.<br />One standard.</h2>
-        <p className={styles.manufacturingLead}>{CATALOG_PRODUCTS.length} categories, one factory, one quality bar. Every product leaves the line made, checked and packed the same way.</p>
+        <p className={styles.manufacturingLead}>{SITE_FACTS.productLinesLabel}, one factory, one quality bar. Every product leaves the line made, checked and packed the same way.</p>
         <div className={styles.packs} aria-label="The Base beverage base range">
           {PACK_SLUGS.map((slug) => <Image key={slug} src={`/images/pack-${slug}.webp`} alt={`The Base ${slug.replaceAll("-", " ")} pouch`} width={400} height={540} sizes="(max-width: 767px) 26vw, 13vw" />)}
         </div>

@@ -510,7 +510,7 @@
 .recipeLine a { text-decoration: underline; text-underline-offset: 3px; }
 .lineNote { margin: 0 0 0.75rem !important; color: var(--sku-muted); font-size: 0.9375rem; }
 .pairedCard { grid-template-columns: 72px minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; column-gap: 0.875rem; }
-.pairedThumb { grid-row: 1 / span 2; width: 72px; aspect-ratio: 1; border-radius: 0.625rem; background: var(--tbb-rd-paper, #f6f6f4); overflow: hidden; }
+.pairedThumb { position: relative; display: block; grid-row: 1 / span 2; width: 72px; aspect-ratio: 1; border-radius: 0.625rem; background: var(--tbb-rd-paper, #f6f6f4); overflow: hidden; }
 .pairedThumb img { width: 100%; height: 100%; object-fit: contain; }
 .pairedName { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; color: inherit; text-decoration: none; }
 .pairedCard > button { grid-column: 3; grid-row: 1 / span 2; }
