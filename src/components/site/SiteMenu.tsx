@@ -1,58 +1,51 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
-import { PRODUCTS } from "@/data/products";
-import { publicPath } from "@/lib/site-paths";
+import { SITE_FACTS } from "@/content/site-facts";
 import { toDefaultCountryPath } from "@/lib/country-paths";
-import {
-  FOOTER_LINKS,
-  SHOP_URL,
-  SITE_NAV,
-  SITE_NAV_SECONDARY,
-} from "@/lib/site-config";
+import { MEGA_MENU, SHOP_URL } from "@/lib/site-config";
+import { publicPath } from "@/lib/site-paths";
 import { useOverlay } from "./useOverlay";
 import overlay from "./Overlay.module.css";
 import styles from "./SiteMenu.module.css";
 
-const WIDE = "(min-width: 64rem)";
+const SECONDARY = [
+  { label: "Shop all", href: SHOP_URL },
+  { label: "Recipes", href: "/recipes" },
+  { label: "Showroom", href: "/showroom" },
+  { label: "About", href: "/about-us" },
+  { label: "Resources", href: "/resources" },
+  { label: "Contacts", href: "/contacts" },
+] as const;
 
+const WHATSAPP = `${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent("Hello The Base, I have a question.\nhttps://thebasebev.com/ae?utm_source=whatsapp&utm_medium=menu")}`;
+
+// Light mega menu grouped by drink. Desktop shows all groups; on mobile each
+// group is an accordion, so any line is three taps away: menu, group, line.
 export function SiteMenu({
   open,
   closing,
   onClose,
+  onSearch,
 }: {
   open: boolean;
   closing: boolean;
   onClose: () => void;
+  onSearch?: () => void;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const pathname = toDefaultCountryPath(usePathname()).replace(/\/+$/, "");
+  const [expanded, setExpanded] = useState<string | null>(null);
   useOverlay(open, onClose, panelRef);
 
-  const [productsOpen, setProductsOpen] = useState(true);
-  const [wide, setWide] = useState(true);
-
-  useEffect(() => {
-    const query = window.matchMedia(WIDE);
-    const apply = () => {
-      setWide(query.matches);
-      setProductsOpen(query.matches);
-    };
-
-    apply();
-    query.addEventListener("change", apply);
-    return () => query.removeEventListener("change", apply);
-  }, []);
-
-  const navLink = (href: string) =>
-    `${styles.navLink} ${pathname === publicPath(href) ? styles.current : ""}`;
+  const current = (href: string) => pathname === publicPath(href);
 
   return (
     <div
       ref={panelRef}
-      className={`${overlay.root} ${overlay.ink} ${open ? overlay.open : ""} ${closing ? overlay.closing : ""}`}
+      className={`${overlay.root} ${styles.light} ${open ? overlay.open : ""} ${closing ? overlay.closing : ""}`}
       id="site-menu"
       role="dialog"
       aria-modal="true"
@@ -61,124 +54,68 @@ export function SiteMenu({
       tabIndex={-1}
       inert={!open}
     >
-      <div className={overlay.body}>
-        <div className={styles.layout}>
-          <div className={styles.main}>
-            <nav className={`${styles.nav} ${overlay.item}`} aria-label="Main">
-              {SITE_NAV.map((item) => (
-                <SiteLink
-                  key={item.href}
-                  href={item.href}
-                  className={navLink(item.href)}
-                  aria-current={pathname === publicPath(item.href) ? "page" : undefined}
-                  onClick={onClose}
-                >
-                  {item.label}
-                </SiteLink>
-              ))}
-            </nav>
+      <div className={`${overlay.body} ${styles.body}`}>
+        <button type="button" className={styles.search} onClick={onSearch}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <span>Search products</span>
+        </button>
 
-            <div
-              className={`${styles.products} ${overlay.item} ${productsOpen ? styles.productsOpen : ""}`}
-              style={{ transitionDelay: open ? `${160 + SITE_NAV.length * 55}ms` : "0ms" }}
-            >
-              <button
-                type="button"
-                className={styles.productsHead}
-                aria-expanded={wide || productsOpen}
-                aria-controls="site-menu-products"
-                tabIndex={wide ? -1 : 0}
-                onClick={() => {
-                  if (!wide) setProductsOpen((current) => !current);
-                }}
-              >
-                <span className={styles.productsLabel}>Products</span>
-                <span className={styles.productsMark} aria-hidden="true">
-                  +
-                </span>
-              </button>
+        <nav className={styles.groups} aria-label="Products">
+          {MEGA_MENU.map((group) => {
+            const isOpen = expanded === group.label;
+            const id = `menu-${group.label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+            return (
+              <section key={group.label} className={styles.group} data-open={isOpen || undefined}>
+                <h2 className={styles.groupTitle}>
+                  <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setExpanded(isOpen ? null : group.label)}>
+                    {group.label}
+                    <span aria-hidden="true" className={styles.mark}>+</span>
+                  </button>
+                </h2>
+                <ul id={id} className={styles.items}>
+                  {group.items.map((item) => (
+                    <li key={item.label}>
+                      <SiteLink
+                        href={item.href}
+                        className={`${styles.item} ${current(item.href) ? styles.current : ""}`}
+                        aria-current={current(item.href) ? "page" : undefined}
+                        onClick={onClose}
+                      >
+                        {item.thumb ? (
+                          // eslint-disable-next-line @next/next/no-img-element -- 128 px thumbnails ship pre-sized
+                          <img src={item.thumb} alt="" width={64} height={64} loading="lazy" decoding="async" className={styles.thumb} />
+                        ) : (
+                          <span className={styles.thumbText} aria-hidden="true">{item.label.slice(0, 1)}</span>
+                        )}
+                        <span>{item.label}</span>
+                      </SiteLink>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </nav>
 
-              <div
-                id="site-menu-products"
-                className={styles.productsContent}
-                inert={!wide && !productsOpen}
-              >
-                <div className={styles.productsContentInner}>
-                  <SiteLink href="/shop" className={styles.productsAll} onClick={onClose}>
-                    All
-                  </SiteLink>
-
-                  <ul className={styles.productList}>
-                    {PRODUCTS.map((product) => (
-                      <li key={product.slug}>
-                        <SiteLink
-                          href={product.route}
-                          className={styles.productLink}
-                          onClick={onClose}
-                        >
-                          {product.name}
-                        </SiteLink>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            className={`${styles.foot} ${overlay.item}`}
-            style={{ transitionDelay: open ? `${200 + SITE_NAV.length * 55}ms` : "0ms" }}
-          >
-
-            <SiteLink href="/contacts" className={styles.footCta} onClick={onClose}>
-              Get a quote
-            </SiteLink>
-
+        <div className={styles.secondary}>
+          {SECONDARY.map((item) => (
             <SiteLink
-              className={styles.footShop}
-              href={SHOP_URL}
+              key={item.href}
+              href={item.href}
+              className={`${styles.secondaryLink} ${current(item.href) ? styles.current : ""}`}
+              aria-current={current(item.href) ? "page" : undefined}
               onClick={onClose}
             >
-              Shop
+              {item.label}
             </SiteLink>
-            <div className={styles.footLinks}>
-              {SITE_NAV_SECONDARY.map((item) => (
-                <SiteLink
-                  key={item.href}
-                  href={item.href}
-                  className={`${styles.secondaryLink} ${
-                    pathname === publicPath(item.href) ? styles.current : ""
-                  }`}
-                  aria-current={pathname === publicPath(item.href) ? "page" : undefined}
-                  onClick={onClose}
-                >
-                  {item.label}
-                </SiteLink>
-              ))}
-            </div>
+          ))}
+        </div>
 
-            <div className={styles.footMeta}>
-              <SiteLink
-                href="/find-your-distributor"
-                className={styles.footFinder}
-                onClick={onClose}
-              >
-                Find your distributor
-              </SiteLink>
-
-              {FOOTER_LINKS.legal.map((item) => (
-                <SiteLink
-                  key={item.href}
-                  href={item.href}
-                  className={styles.footLegal}
-                  onClick={onClose}
-                >
-                  {item.label}
-                </SiteLink>
-              ))}
-            </div>
-          </div>
+        <div className={styles.footer}>
+          <a href={WHATSAPP} className={styles.whatsapp} target="_blank" rel="noopener noreferrer" data-location="menu">
+            Ask on WhatsApp
+          </a>
+          <SiteLink href="/contacts" className={styles.quote} onClick={onClose}>Get a quote</SiteLink>
         </div>
       </div>
     </div>
