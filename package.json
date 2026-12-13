@@ -32,6 +32,7 @@
     "audit:crawlers": "node scripts/audit-crawlers.mjs",
     "audit:seo-parity": "node scripts/audit-seo-parity.mjs",
     "audit:routes": "node scripts/audit-route-indexability.mjs",
+    "audit:design": "node scripts/audit-design.mjs",
     "audit:analytics": "node scripts/audit-analytics.mjs",
     "audit:cloudflare-parity": "node scripts/audit-cloudflare-parity.mjs",
     "audit:deploy-weight": "node scripts/audit-deploy-weight.mjs",
