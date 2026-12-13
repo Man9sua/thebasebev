@@ -180,7 +180,7 @@ function CartDrawer({ country, countryName, items, onClose }: { country: string;
                 <div className={styles.lineArt} style={{ backgroundColor: product.backgroundColor }}><ShopPackImage product={product} sizes="64px" /></div>
                 <div className={styles.lineCopy}>
                   <span className={styles.lineName}>{product.name}</span>
-                  <span className={styles.lineFlavour}>{item.flavor} · {getShopPackLabel(item.slug, item.flavor) ?? product.format}</span>
+                  <span className={styles.lineFlavour}>{item.flavor}, {getShopPackLabel(item.slug, item.flavor) ?? product.format}</span>
                   <Quantity name={`${item.flavor} ${product.name}`} quantity={item.quantity} onChange={(next) => changeQuantity(item.slug, item.flavor, next, item.quantity)} />
                   <button className={styles.remove} type="button" aria-label={`Remove ${item.flavor} ${product.name}`} onClick={() => removeCartItem(item.slug, item.flavor)}>Remove</button>
                 </div>
