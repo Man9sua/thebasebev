@@ -9,6 +9,7 @@ import {
   type GlossaryCategory,
 } from "@/data/glossary";
 import styles from "./GlossaryPage.module.css";
+import { ArrowUpRight } from "@/components/site/Icons";
 
 type CategoryFilter = "all" | GlossaryCategory;
 
@@ -159,7 +160,7 @@ export function GlossaryPage() {
                 <div className={styles.termHeading}>
                   <h2>{term.title}</h2>
                   <span className={styles.termArrow} aria-hidden="true">
-                    ↗
+                    <ArrowUpRight className="ds-chevron" />
                   </span>
                 </div>
                 {term.excerpt && <p>{brandCase(term.excerpt)}</p>}

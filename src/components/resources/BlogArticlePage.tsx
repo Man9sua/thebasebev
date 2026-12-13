@@ -12,6 +12,7 @@ import { BlogShare, BlogStickySamples } from "./BlogArticleClient";
 import { whatsAppHref } from "./blog-contact";
 import type { BlogProductCardData } from "./BlogProductCard";
 import styles from "./BlogArticlePage.module.css";
+import { ChevronLeft } from "@/components/site/Icons";
 
 export const BLOG_AUTHOR = {
   name: "The Base R&D Lab",
@@ -356,7 +357,7 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
           )}
 
           <Link className={styles.bottomBackLink} href="/resources/blog">
-            <span aria-hidden="true">←</span>
+            <ChevronLeft className="ds-chevron" />
             All articles
           </Link>
         </footer>
