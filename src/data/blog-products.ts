@@ -54,7 +54,7 @@ const PRODUCTS: Readonly<Record<string, ProductInfo>> = {
     name: "Green Tea",
     pack: "100 × 1 g sachets",
     line: "Green tea powder in single sachets for hot tea service. 1 sachet per 250 to 300 ml water.",
-    image: { src: "/images/packshots/tea-640.png", srcSet: "/images/packshots/tea-320.png 320w, /images/packshots/tea-640.png 640w" },
+    image: { src: "/images/packshots/tea-640.webp", srcSet: "/images/packshots/tea-320.webp 320w, /images/packshots/tea-640.webp 640w" },
   },
 };
 

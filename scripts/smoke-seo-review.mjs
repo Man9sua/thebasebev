@@ -125,7 +125,7 @@ async function runViewport(label, viewport) {
     check(await cards.locator("[data-shop-price]").filter({ hasText: /AED/ }).count() === 17, label + " Shop: approved range prices are visible");
     check(await page.locator("header [data-cart-control]").count() === 1, `${label} Shop: native header basket`);
     const atHome = page.locator('[data-shop-product="at-home"] img');
-    check(await atHome.count() === 1 && (await atHome.getAttribute("src")) === "/images/packshots/at-home-640.png",
+    check(await atHome.count() === 1 && (await atHome.getAttribute("src")) === "/images/packshots/at-home-640.webp",
       `${label} Shop: At Home uses the transparent Blue Matcha packshot`);
     await page.locator('[data-shop-choose="milkshake"]').click();
     const picker = page.locator('[data-shop-picker="milkshake"]');

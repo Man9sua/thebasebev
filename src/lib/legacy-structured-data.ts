@@ -128,6 +128,32 @@ export function getLegacyStructuredData(file: string, { omitFaq = false } = {}):
 
 let organizationGraph: string | undefined;
 
+// Showroom as a LocalBusiness (relaunch spec, point 10), same phone as the Organization.
+const SHOWROOM_LOCAL_BUSINESS = {
+  "@type": "LocalBusiness",
+  "@id": "https://thebasebev.com/#showroom",
+  name: "The Base Showroom",
+  url: "https://thebasebev.com/ae/showroom",
+  image: "https://thebasebev.com/images/tild3435-6364-4232-a539-303363373037__frame_1413375666_1.jpg",
+  telephone: SITE_FACTS.phones.sales.e164,
+  email: SITE_FACTS.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: SITE_FACTS.showroom.area,
+    addressLocality: SITE_FACTS.showroom.city,
+    addressRegion: "Dubai",
+    addressCountry: "AE",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: 25.1244211, longitude: 55.2445616 },
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "09:00",
+    closes: "18:00",
+  }],
+  parentOrganization: { "@id": "https://thebasebev.com/#organization" },
+};
+
 export function getOrganizationStructuredData() {
   if (organizationGraph) return organizationGraph;
   const blocks = getLegacyStructuredData("page62588185.html").map((block) => JSON.parse(block));
@@ -135,6 +161,7 @@ export function getOrganizationStructuredData() {
     const types = Array.isArray(item["@type"]) ? item["@type"] : [item["@type"]];
     return types.includes("Organization") || types.includes("WebSite");
   });
+  graph.push(SHOWROOM_LOCAL_BUSINESS);
   organizationGraph = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
   return organizationGraph;
 }

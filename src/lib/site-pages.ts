@@ -2,6 +2,7 @@ import { applyCurrentFacts } from "@/lib/current-facts";
 import shopPrices from "@/data/shop-prices.json";
 import { brandCaseHtml } from "@/lib/brand";
 import { publicPath, publicUrl, SITE_ORIGIN } from "@/lib/site-paths";
+import { seoDescription, seoTitle } from "@/lib/seo-text";
 import fs from "node:fs";
 import { rewriteLegacyStructuredData } from "@/lib/legacy-structured-data";
 import path from "node:path";
@@ -646,8 +647,8 @@ function nativePage({ route, title, description }: NativeRoute): SitePage {
     route,
     file: "",
     indexable: true,
-    title,
-    description,
+    title: seoTitle(title),
+    description: seoDescription(description),
     canonical,
     robots: "",
     openGraph: { url: canonical, title, description, type: "website", image: `${SITE_ORIGIN}${image}` },
@@ -727,8 +728,8 @@ export function getSitePage(route: string): SitePage | undefined {
   const seo = SEO_OVERRIDES[route];
   const result: SitePage = {
     ...definition,
-    title: seo?.title ?? matchFirst(source, /<title[^>]*>([\s\S]*?)<\/title>/i),
-    description: seo?.description ?? meta(source, "description"),
+    title: seoTitle(seo?.title ?? matchFirst(source, /<title[^>]*>([\s\S]*?)<\/title>/i)),
+    description: seoDescription(seo?.description ?? meta(source, "description")),
     canonical: publicUrl(
       matchFirst(source, /<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)/i) ||
         `${SITE_ORIGIN}${definition.route === "/" ? "" : definition.route}`,
