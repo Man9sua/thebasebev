@@ -1,14 +1,16 @@
 import { SiteLink } from "@/components/site/SiteLink";
 import { formatInclVat } from "@/lib/shop-payment";
 import { skuPagesForLine } from "@/lib/sku-pages";
+import { LineExtras } from "./LineExtras";
 import styles from "./SkuList.module.css";
 
 // Every flavour of a line, linking to its SKU page. Shown on the line page.
 export function SkuList({ line, name }: { line: string; name: string }) {
   const pages = skuPagesForLine(line);
-  if (!pages.length) return null;
+  if (!pages.length) return <LineExtras line={line} name={name} />;
   return (
-    <section className={styles.section} aria-labelledby={`sku-list-${line}`}>
+    <>
+    <section id="flavours" className={styles.section} aria-labelledby={`sku-list-${line}`}>
       <h2 id={`sku-list-${line}`} className={styles.title}>{name}: all flavours</h2>
       <ul className={styles.grid}>
         {pages.map((page) => (
@@ -22,5 +24,7 @@ export function SkuList({ line, name }: { line: string; name: string }) {
         ))}
       </ul>
     </section>
+    <LineExtras line={line} name={name} />
+    </>
   );
 }
