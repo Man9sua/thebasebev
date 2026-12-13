@@ -332,7 +332,7 @@ export function DistributorsPage() {
               Supply terms, minimums, certification and delivery. If your question is not here,
               write to us and we will answer directly.
             </p>
-            <a className={styles.faqLink} href="mailto:info@thebasebev.com">
+            <a className={styles.faqLink} href="mailto:sales@thebasebev.com">
               Write to us <span aria-hidden="true">→</span>
             </a>
           </div>
