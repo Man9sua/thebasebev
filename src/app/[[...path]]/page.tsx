@@ -42,7 +42,10 @@ import {
   type GlossaryEntry,
 } from "@/data/glossary";
 import {
+  BLOG_PAGE_COUNT,
   BLOG_POSTS,
+  blogPageFromPath,
+  blogPagePath,
   findBlogPostByPath,
   getRelatedBlogPosts,
   type BlogPost,
@@ -73,7 +76,11 @@ export function generateStaticParams() {
     path: ["ae", ...path.replace(/^\//, "").split("/")],
   }));
 
-  return [...getStaticSiteParams(), ...articleParams];
+  const blogPages = Array.from({ length: BLOG_PAGE_COUNT - 1 }, (_, index) => ({
+    path: ["ae", ...blogPagePath(index + 2).slice(1).split("/")],
+  }));
+
+  return [...getStaticSiteParams(), ...articleParams, ...blogPages];
 }
 
 function glossaryMetadata(entry: GlossaryEntry): Metadata {
@@ -143,6 +150,20 @@ function blogMetadata(post: BlogPost): Metadata {
   };
 }
 
+function blogIndexMetadata(pageNumber: number): Metadata {
+  const index = getSitePage("/resources/blog");
+  const canonical = `${SITE_ORIGIN}${publicPath(blogPagePath(pageNumber))}`;
+  const title = `Blog, page ${pageNumber} | The Base`;
+  const description = index?.description || "Recipes, menu economics and supply notes for cafés from The Base R&D lab.";
+  return {
+    title,
+    description,
+    alternates: { canonical, languages: { en: canonical, "x-default": canonical } },
+    robots: { index: true, follow: true },
+    openGraph: { type: "website", url: canonical, title, description },
+  };
+}
+
 export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {
   const route = normalizeSitePath((await params).path);
   const glossaryEntry = findGlossaryEntryByPath(route);
@@ -150,6 +171,9 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
 
   const blogPost = findBlogPostByPath(route);
   if (blogPost) return blogMetadata(blogPost);
+
+  const blogPage = blogPageFromPath(route);
+  if (blogPage && blogPage > 1) return blogIndexMetadata(blogPage);
 
   const page = getSitePage(route);
   if (!page) return {};
@@ -227,7 +251,14 @@ function crumbName(route: string) {
 function breadcrumbsFor(route: string): Crumb[] | null {
   if (route === "/") return null;
 
-  const entry = findGlossaryEntryByPath(route) ?? findBlogPostByPath(route);
+  const post = findBlogPostByPath(route);
+  if (post) return [HOME, { name: crumbName("/resources/blog"), path: "/resources/blog" }, { name: post.title, path: route }];
+  const blogPage = blogPageFromPath(route);
+  if (blogPage && blogPage > 1) {
+    return [HOME, { name: crumbName("/resources/blog"), path: "/resources/blog" }, { name: `Page ${blogPage}`, path: route }];
+  }
+
+  const entry = findGlossaryEntryByPath(route);
   if (entry) {
     const index = findGlossaryEntryByPath(route) ? "/resources/glossary" : "/resources/blog";
     return [
@@ -269,7 +300,7 @@ export default async function SiteRoute({ params }: RouteProps) {
   const route = normalizeSitePath((await params).path);
   const crumbs = breadcrumbsFor(route);
   const product = productStructuredData(route);
-  const needsOrganization = getSitePage(route)?.native || findBlogPostByPath(route) || findGlossaryEntryByPath(route);
+  const needsOrganization = getSitePage(route)?.native || findBlogPostByPath(route) || findGlossaryEntryByPath(route) || blogPageFromPath(route);
 
   return (
     <>
@@ -306,6 +337,17 @@ async function RouteBody({ params }: RouteProps) {
       <div className="tbb">
         <SiteHeader />
         <BlogArticlePage post={blogPost} relatedPosts={getRelatedBlogPosts(blogPost)} />
+        <SiteFooter />
+      </div>
+    );
+  }
+
+  const blogPage = blogPageFromPath(route);
+  if (blogPage && blogPage > 1) {
+    return (
+      <div className="tbb">
+        <SiteHeader />
+        <BlogPage page={blogPage} />
         <SiteFooter />
       </div>
     );
