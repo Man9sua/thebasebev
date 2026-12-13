@@ -5,6 +5,7 @@ import { PRODUCTS } from "@/data/products";
 import { nativeSitemapRoutes, SITE_ORIGIN, sitemapRoutes } from "@/lib/site-pages";
 import { publicPath } from "@/lib/site-paths";
 import { SKU_PAGES } from "@/lib/sku-pages";
+import { RECIPE_LINES, RECIPES } from "@/lib/recipes";
 
 const auditedLastModified = {
   "/": "2026-08-20T20:38:39+00:00",
@@ -93,5 +94,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: languages(`${SITE_ORIGIN}${publicPath(page.path)}`),
   }));
 
-  return [...publicPages, ...nativePages, ...skuPages, ...glossaryArticles, ...blogArticles, ...blogPages];
+  const recipePages = [
+    { route: "/recipes", lastModified: RECIPES[0]?.updated_at ?? "2026-12-13" },
+    ...RECIPE_LINES.map((line) => ({ route: line.path, lastModified: RECIPES.find((recipe) => recipe.line === line.slug)?.updated_at ?? "2026-12-13" })),
+    ...RECIPES.map((recipe) => ({ route: recipe.path, lastModified: recipe.updated_at })),
+  ].map(({ route, lastModified }) => ({
+    url: `${SITE_ORIGIN}${publicPath(route)}`,
+    lastModified: `${lastModified}T00:00:00.000Z`,
+    alternates: languages(`${SITE_ORIGIN}${publicPath(route)}`),
+  }));
+
+  return [...publicPages, ...nativePages, ...skuPages, ...recipePages, ...glossaryArticles, ...blogArticles, ...blogPages];
 }
