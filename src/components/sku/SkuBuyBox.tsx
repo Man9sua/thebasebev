@@ -63,7 +63,7 @@ export function SkuBuyBox(props: Props) {
         <strong>{props.price ?? "Price coming soon"}</strong>
         {props.priceExcl && <span className={styles.priceExcl}>{props.priceExcl}</span>}
       </p>
-      <p className={styles.stock}>{props.sellable ? "Available to order in the UAE" : "Availability: —"}</p>
+      <p className={styles.stock}>{props.sellable ? "Available to order in the UAE" : "Availability: on request"}</p>
 
       <div className={styles.field}>
         <span className={styles.fieldLabel}>Pack</span>

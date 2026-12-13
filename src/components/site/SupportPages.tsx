@@ -2,6 +2,7 @@ import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton"
 import { SiteLink } from "@/components/site/SiteLink";
 import { COMPANY } from "@/lib/site-config";
 import styles from "./SupportPages.module.css";
+import { ChevronRight } from "@/components/site/Icons";
 
 export function RequestSamplesPage() {
   return <main className={styles.page}>
@@ -9,7 +10,7 @@ export function RequestSamplesPage() {
     <p className={styles.intro}>Tell our R&D team about the flavour you would like to develop for your menu.</p>
     <div className={styles.links}>
       <SiteLink href="/rnd#rnd-form" className={styles.button}>My own Flavour</SiteLink>
-      <SiteLink href="/shop">Explore the range →</SiteLink>
+      <SiteLink href="/shop">Explore the range <ChevronRight className="ds-chevron" /></SiteLink>
     </div>
   </main>;
 }
@@ -51,7 +52,7 @@ export function CookiePolicyPage() {
       <p>The website remembers your initial referral and campaign information so that a request retains its source. This information accompanies a form submission, including the landing page, current page and referrer.</p>
       <h2>Change your choice</h2>
       <p>You can reopen settings using the button below or the footer. Clearing browser data also removes stored preferences.</p>
-      <div className={styles.links}><CookieSettingsButton className={styles.button} /><SiteLink href="/privacy">Privacy policy →</SiteLink></div>
+      <div className={styles.links}><CookieSettingsButton className={styles.button} /><SiteLink href="/privacy">Privacy policy <ChevronRight className="ds-chevron" /></SiteLink></div>
       <h2>Contact</h2><p>Questions about website data: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p>
     </div>
   </main>;

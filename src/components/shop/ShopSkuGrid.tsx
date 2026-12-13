@@ -8,7 +8,11 @@ import { SHOP_PRODUCTS, type ShopProduct } from "@/data/shop";
 import { addCartItem, type CartItem } from "@/lib/cart-store";
 import { formatExclVat, formatInclVat, getShopPackLabel, getShopUnitAmount } from "@/lib/shop-payment";
 import { ShopPackImage } from "./ShopPackImage";
+import { Plus, WhatsAppIcon } from "@/components/site/Icons";
 import styles from "./ShopSkuGrid.module.css";
+
+// Lines with a 128 px drink thumbnail (public/images/menu-<slug>.webp).
+const THUMBS = new Set(["matcha", "chocolate", "chai-latte", "raf-coffee", "cream-latte", "tea", "frappe", "milkshake", "iced-tea", "cordial", "electrolyte", "sugar-syrup", "topping", "garnish", "jam", "colour-collection", "sugar-free", "vending", "at-home"]);
 
 // Shop grid of individual SKUs (relaunch spec, point 7): one card per line and flavour.
 const TYPES = [
@@ -66,24 +70,18 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
   return (
     <section aria-label="Shop products">
       <div className={styles.filters}>
-        <div className={styles.types} role="group" aria-label="Drink type">
+        <div className={`${styles.types} ds-chip-row`} role="group" aria-label="Drink type">
           <button type="button" aria-pressed={type === "all"} onClick={() => setType("all")}>All</button>
           {TYPES.map((entry) => <button key={entry.id} type="button" aria-pressed={type === entry.id} onClick={() => setType(entry.id)}>{entry.label}</button>)}
         </div>
-        <label className={styles.select}>
-          <span>Line</span>
-          <select value={line} onChange={(event) => setLine(event.target.value)}>
-            <option value="all">All lines</option>
-            {SHOP_PRODUCTS.map((product) => <option key={product.slug} value={product.slug}>{product.name}</option>)}
-          </select>
-        </label>
-        <label className={styles.select}>
-          <span>Pack</span>
-          <select value={pack} onChange={(event) => setPack(event.target.value)}>
-            <option value="all">All packs</option>
-            {PACKS.map((value) => <option key={value} value={value}>{value}</option>)}
-          </select>
-        </label>
+        <div className={`${styles.types} ds-chip-row`} role="group" aria-label="Line">
+          <button type="button" aria-pressed={line === "all"} onClick={() => setLine("all")}>All lines</button>
+          {SHOP_PRODUCTS.map((product) => <button key={product.slug} type="button" aria-pressed={line === product.slug} onClick={() => setLine(product.slug)}>{product.name}</button>)}
+        </div>
+        <div className={`${styles.types} ds-chip-row`} role="group" aria-label="Pack">
+          <button type="button" aria-pressed={pack === "all"} onClick={() => setPack("all")}>All packs</button>
+          {PACKS.map((value) => <button key={value} type="button" aria-pressed={pack === value} onClick={() => setPack(value)}>{value}</button>)}
+        </div>
       </div>
 
       <p className={styles.count} role="status">{visible.length} {visible.length === 1 ? "product" : "products"}</p>
@@ -97,8 +95,11 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
             const priced = sku.amount !== null;
             return (
               <li key={sku.key} className={styles.card}>
-                <SiteLink href={sku.href ?? sku.product.route} className={styles.image} style={{ backgroundColor: sku.product.backgroundColor }} tabIndex={-1} aria-hidden="true">
-                  <ShopPackImage product={sku.product} sizes="(max-width: 719px) 46vw, 240px" eager={index < 4} />
+                <SiteLink href={sku.href ?? sku.product.route} className={styles.image} tabIndex={-1} aria-hidden="true">
+                  {THUMBS.has(sku.product.slug)
+                    // eslint-disable-next-line @next/next/no-img-element -- 128 px drink thumbnail as the placeholder until SKU photos exist
+                    ? <img src={`/images/menu-${sku.product.slug}.webp`} alt="" width={128} height={128} loading={index < 8 ? "eager" : "lazy"} decoding="async" className={styles.thumb} />
+                    : <ShopPackImage product={sku.product} sizes="(max-width: 719px) 46vw, 240px" eager={index < 4} />}
                 </SiteLink>
                 <SiteLink href={sku.href ?? sku.product.route} className={styles.name}>{sku.name}</SiteLink>
                 <span className={styles.pack}>{sku.pack}</span>
@@ -109,7 +110,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
                     {purchasable && (
                       <button
                         type="button"
-                        className={styles.add}
+                        className="ds-btn-secondary ds-btn-sm"
                         onClick={() => {
                           if (!addCartItem(sku.product.slug, sku.flavor, 1)) return;
                           setAdded(sku.key);
@@ -117,14 +118,14 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
                           layer.push({ event: "add_to_cart", currency: "AED", items: [{ item_id: sku.key, item_name: sku.name, quantity: 1 }], source: "shop_grid" });
                         }}
                       >
-                        {added === sku.key || count > 0 ? `In cart (${count || 1}) · Add` : "Add to cart"}
+                        <Plus /> {added === sku.key || count > 0 ? `Add (${count || 1} in cart)` : "Add"}
                       </button>
                     )}
                   </>
                 ) : (
                   <>
                     <span className={styles.wholesale}>Wholesale only</span>
-                    <a href={whatsappHref(sku.name)} className={styles.getPrice} target="_blank" rel="noopener noreferrer" data-location="shop_get_price" data-sku={sku.key}>Get price on WhatsApp</a>
+                    <a href={whatsappHref(sku.name)} className="ds-btn-secondary ds-btn-sm" target="_blank" rel="noopener noreferrer" data-location="shop_get_price" data-sku={sku.key}><WhatsAppIcon size={16} /> Get price</a>
                   </>
                 )}
               </li>

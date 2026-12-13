@@ -8,6 +8,7 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { resizedImage } from "@/lib/images";
 import { CATALOG_PRODUCTS } from "@/data/catalog";
 import styles from "./AboutPage.module.css";
+import { ChevronRight } from "@/components/site/Icons";
 
 const LAB_CHECKS = [
   { title: "Develop", body: "New recipes and custom formulas built around your menu, your equipment and your price per cup." },
@@ -40,7 +41,7 @@ function Lab() {
         </div>
         <div className={styles.actions}>
           <SiteLink className={styles.primaryButton} href="/rnd#rnd-form">Start a project with our lab</SiteLink>
-          <SiteLink className={styles.textLink} href="/rnd">How R&amp;D works <span aria-hidden="true">→</span></SiteLink>
+          <SiteLink className={styles.textLink} href="/rnd">How R&amp;D works <ChevronRight className="ds-chevron" /></SiteLink>
         </div>
       </div>
     </section>

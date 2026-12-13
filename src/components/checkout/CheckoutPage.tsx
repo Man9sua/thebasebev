@@ -26,6 +26,7 @@ import { stripeSessionMode } from "@/lib/stripe-mode";
 import { useShopPaymentConfig } from "./useShopPaymentConfig";
 import styles from "./CheckoutPage.module.css";
 import { trackEvent } from "@/lib/tracking";
+import { ChevronLeft } from "@/components/site/Icons";
 
 type Fields = {
   name: string;
@@ -269,8 +270,8 @@ export function CheckoutPage() {
   return (
     <div className={`tbb ${styles.page}`}>
       <header className={styles.header}>
-        <SiteLink href={shopHref} className={styles.logo} aria-label="the Base — shop"><BrandLogo /></SiteLink>
-        <SiteLink href={shopHref} className={styles.back}><span aria-hidden="true">←</span> Back to shop</SiteLink>
+        <SiteLink href={shopHref} className={styles.logo} aria-label="The Base, shop"><BrandLogo /></SiteLink>
+        <SiteLink href={shopHref} className={styles.back}><ChevronLeft className="ds-chevron" /> Back to shop</SiteLink>
       </header>
       {completed ? (
         <main className={styles.success} aria-live="polite">

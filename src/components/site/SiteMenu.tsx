@@ -10,6 +10,7 @@ import { publicPath } from "@/lib/site-paths";
 import { useOverlay } from "./useOverlay";
 import overlay from "./Overlay.module.css";
 import styles from "./SiteMenu.module.css";
+import { WhatsAppIcon } from "./Icons";
 
 const SECONDARY = [
   { label: "Shop all", href: SHOP_URL },
@@ -66,12 +67,12 @@ export function SiteMenu({
             const id = `menu-${group.label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
             return (
               <section key={group.label} className={styles.group} data-open={isOpen || undefined}>
-                <h2 className={styles.groupTitle}>
+                <div className={styles.groupTitle} role="heading" aria-level={2}>
                   <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setExpanded(isOpen ? null : group.label)}>
                     {group.label}
                     <span aria-hidden="true" className={styles.mark}>+</span>
                   </button>
-                </h2>
+                </div>
                 <ul id={id} className={styles.items}>
                   {group.items.map((item) => (
                     <li key={item.label}>
@@ -112,10 +113,10 @@ export function SiteMenu({
         </div>
 
         <div className={styles.footer}>
-          <a href={WHATSAPP} className={styles.whatsapp} target="_blank" rel="noopener noreferrer" data-location="menu">
-            Ask on WhatsApp
+          <a href={WHATSAPP} className={`${styles.whatsapp} ds-btn-secondary`} target="_blank" rel="noopener noreferrer" data-location="menu">
+            <WhatsAppIcon /> WhatsApp
           </a>
-          <SiteLink href="/contacts" className={styles.quote} onClick={onClose}>Get a quote</SiteLink>
+          <SiteLink href="/contacts" className={`${styles.quote} ds-btn-primary`} onClick={onClose}>Get a quote</SiteLink>
         </div>
       </div>
     </div>

@@ -181,3 +181,16 @@
   .thumb,
   .thumbText { width: 48px; height: 48px; }
 }
+
+/* Design system pass */
+.whatsapp,
+.quote { color: var(--ds-ink); }
+.quote { color: #fff; }
+@media (max-width: 63.99rem) {
+  .groupTitle button { min-height: 56px; padding: 0 !important; align-items: center; }
+  .mark { line-height: 1; display: inline-flex; align-items: center; }
+  .secondary { display: grid; gap: 0; padding-top: 0; border-top: 0; }
+  .secondaryLink { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--ds-line); font-size: 16px; }
+  .footer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .footer > * { width: 100%; padding: 0 12px !important; }
+}

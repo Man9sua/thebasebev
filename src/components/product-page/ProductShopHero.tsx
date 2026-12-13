@@ -11,6 +11,7 @@ import { addCartItem } from "@/lib/cart-store";
 import { formatShopMoney, getShopPackLabel, getShopStartingPriceLabel, getShopUnitAmount, withVat } from "@/lib/shop-payment";
 import { SITE_FACTS } from "@/content/site-facts";
 import { LINE_HERO } from "@/data/line-hero";
+import { WhatsAppIcon } from "@/components/site/Icons";
 import styles from "./ProductShopHero.module.css";
 
 // Open on the lowest-priced flavour, so the first price a visitor sees matches
@@ -79,14 +80,12 @@ export function ProductShopHero({ slug, title, lead, specification }: {
         <p className={styles.lead}>{lead}</p>
         {hero && <ul className={styles.heroBenefits}>{hero.benefits.map((item) => <li key={item}>{item}</li>)}</ul>}
         {fromPrice && <p className={styles.fromPrice}>{fromPrice}</p>}
-        <div className={styles.heroCtas}>
-          <a href="#flavours" className={styles.add}>Shop flavours</a>
-          <a href={whatsapp} className={styles.whatsapp} target="_blank" rel="noopener noreferrer" data-location="line_hero">Ask on WhatsApp</a>
-        </div>
-        {product.flavors.length > 0 && <fieldset className={styles.flavors}>
-          <legend>Flavour</legend>
-          <div className={styles.chips}>{product.flavors.map(name => <button type="button" key={name} aria-pressed={flavor === name} onClick={() => { setFlavor(name); setFeedbackVisible(false); }}>{name}</button>)}</div>
-        </fieldset>}
+        {product.flavors.length > 0 && <label className={styles.flavorSelect}>
+          <span>Flavour</span>
+          <select value={flavor} onChange={(event) => { setFlavor(event.target.value); setFeedbackVisible(false); }}>
+            {product.flavors.map((name) => <option key={name} value={name}>{name}</option>)}
+          </select>
+        </label>}
         <div className={styles.pack}><span>Pack</span><strong>{pack}</strong></div>
         <div className={styles.price}>{purchasable ? <>{formatShopMoney(withVat(amount))} incl. VAT<small style={{ display: "block", fontWeight: 400, fontSize: "0.875rem", opacity: 0.7 }}>{formatShopMoney(amount)} excl. VAT</small></> : "-"}</div>
         <div className={styles.actions}>
@@ -96,7 +95,7 @@ export function ProductShopHero({ slug, title, lead, specification }: {
               <QuantityInput label={`${product.name} quantity`} value={quantity} min={1} onChange={setQuantity} />
               <button type="button" aria-label="Increase quantity" disabled={quantity >= SHOP_MAX_QUANTITY} onClick={() => setQuantity(quantity + 1)}>+</button>
             </div>
-            <button className={styles.add} type="button" data-cart-add disabled={!cart.ready} onClick={add}>Add to cart</button>
+            <button className={`${styles.add} ds-btn-primary`} type="button" data-cart-add disabled={!cart.ready} onClick={add}>Add to cart</button>
           </div>}
           <div className={styles.status} data-visible={feedbackVisible} role="status" aria-live="polite" aria-atomic="true">
             <div className={styles.statusClip} aria-hidden={!feedbackVisible}>
@@ -106,11 +105,13 @@ export function ProductShopHero({ slug, title, lead, specification }: {
               </div>
             </div>
           </div>
-          <div className={styles.secondary}>
-            <SiteLink href="/rnd#rnd-form" className={styles.outline}>My own Flavour</SiteLink>
-            <SiteLink href="/contacts" className={styles.outline}>Get wholesale quote</SiteLink>
-            {country === "AE" && <SiteLink href="/showroom" className={styles.outline}>Book a tasting</SiteLink>}
-          </div>
+          <a href={whatsapp} className={`${styles.whatsappButton} ds-btn-secondary`} target="_blank" rel="noopener noreferrer" data-location="line_hero"><WhatsAppIcon /> Ask on WhatsApp</a>
+          <nav className={styles.textLinks} aria-label="More options">
+            <a href="#flavours" className="ds-link">All flavours</a>
+            <SiteLink href="/rnd#rnd-form" className="ds-link">My own flavour</SiteLink>
+            <SiteLink href="/contacts?type=order" className="ds-link">Get wholesale quote</SiteLink>
+            {country === "AE" && <SiteLink href="/showroom" className="ds-link">Book a tasting</SiteLink>}
+          </nav>
         </div>
         {specification && <a className={styles.specification} href={specification} download>Download spec sheet (PDF)</a>}
         {country === "AE" && <ul className={styles.benefits}>

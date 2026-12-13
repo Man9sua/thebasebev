@@ -2,6 +2,7 @@ import Image from "next/image";
 import { SiteLink } from "@/components/site/SiteLink";
 import { BLOG_POSTS, type BlogPost } from "@/data/blog";
 import styles from "./ResourcesPage.module.css";
+import { ChevronRight } from "@/components/site/Icons";
 
 const FEATURED = [
   { uid: "vb9gvbp5m1", title: "The Unmanned Cafe Is Already Here. Its Weakness Is the Ingredient", topic: "Vending", excerpt: "Unattended coffee points fail on ingredient logistics, not on hardware. Why vending-grade bases decide the unit economics of every cup." },
@@ -25,7 +26,7 @@ function ArticleCard({ post, featured = false }: { post: Omit<BlogPost, "topic">
         <div className={styles.meta}><span>{post.topic}</span><time dateTime={post.published}>{displayDate(post.published)}</time></div>
         <h2>{post.title}</h2>
         <p>{post.excerpt}</p>
-        {featured && <span className={styles.readMore}>Read the article <span aria-hidden="true">→</span></span>}
+        {featured && <span className={styles.readMore}>Read the article <ChevronRight className="ds-chevron" /></span>}
       </div>
     </SiteLink>
   );
@@ -50,7 +51,7 @@ export function ResourcesPage() {
         <section aria-label="Featured articles">
           {lead && <ArticleCard post={lead} featured />}
           <div className={styles.grid}>{rest.map((post) => <ArticleCard post={post} key={post.uid} />)}</div>
-          <SiteLink className={styles.allArticles} href="/resources/blog">All articles <span aria-hidden="true">→</span></SiteLink>
+          <SiteLink className={styles.allArticles} href="/resources/blog">All articles <ChevronRight className="ds-chevron" /></SiteLink>
         </section>
         <nav className={styles.resources} aria-label="More resources">
           <SiteLink href="/recipes"><h2>Drink recipes</h2><span>Café recipes with exact doses, filtered by line and temperature</span></SiteLink>

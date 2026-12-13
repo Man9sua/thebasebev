@@ -5,6 +5,7 @@ import { NutritionTabs, type NutritionSet } from "./NutritionTabs";
 import { AnimatedDetails } from "./AnimatedDetails";
 import { ProductShopHero } from "./ProductShopHero";
 import styles from "./ProductPage.module.css";
+import { ChevronRight } from "@/components/site/Icons";
 
 export const cx = (...names: Array<string | false | null | undefined>) => names.filter(Boolean).join(" ");
 
@@ -41,7 +42,7 @@ export function DistributorLink({ className, children = "Find your distributor" 
   );
 }
 
-export function FlavourEnquiryLink({ className, children = "Talk to R&D →" }: { className?: string; children?: ReactNode }) {
+export function FlavourEnquiryLink({ className, children = <>Talk to R&amp;D <ChevronRight className="ds-chevron" /></> }: { className?: string; children?: ReactNode }) {
   return (
     <SiteLink href="/rnd#rnd-form" className={className ?? styles.textLink}>
       {children}
@@ -133,16 +134,10 @@ export function MarketingKitAction({ href, className }: { href?: string; classNa
   );
 }
 
-export function Kit({ href, title = "Marketing kit", text, className }: { href?: string; title?: ReactNode; text: ReactNode; className?: string }) {
-  return (
-    <div className={cx(styles.kit, className)}>
-      <div className={styles.kitCopy}>
-        <span className={styles.kitTitle}>{title}</span>
-        <span className={styles.kitText}>{text}</span>
-      </div>
-      <MarketingKitAction href={href} />
-    </div>
-  );
+// The marketing kit block moved off line pages (docs/design-system.md); it is linked from the footer.
+export function Kit(props: { href?: string; title?: ReactNode; text: ReactNode; className?: string }) {
+  void props;
+  return null;
 }
 
 export type Step = { label: ReactNode; value: ReactNode; dark?: boolean };
@@ -218,7 +213,7 @@ export function Shelf({
       {certifications && <span className={cx(styles.shelfCerts, styles.desktopOnly)}>{certifications}</span>}
       {specHref && (
         <a href={specHref} className={cx(styles.textLink, styles.desktopOnly)}>
-          Download specification (PDF) →
+          Download specification (PDF) <ChevronRight className="ds-chevron" />
         </a>
       )}
     </div>

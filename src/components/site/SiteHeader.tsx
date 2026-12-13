@@ -106,13 +106,13 @@ export function SiteHeader({
           .join(" ")}
         data-header-theme={menuSurface || solid ? "light" : "hero"}
       >
-        <SiteLink href="/" className={styles.logo} aria-label="the Base — home">
+        <SiteLink href="/" className={styles.logo} aria-label="The Base, home">
           <BrandMarkVertical />
         </SiteLink>
 
         <div className={styles.actions}>
-          <SiteLink href="/contacts" className={styles.cta}>
-            Get your best deal now
+          <SiteLink href="/contacts" className={`${styles.cta} ds-btn-sm`}>
+            Get a quote
           </SiteLink>
           <SiteLink
             href={`${SHOP_URL}?cart=open`}

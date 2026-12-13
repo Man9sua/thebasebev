@@ -1,4 +1,5 @@
 import { HomeAddToCart } from "@/components/home/HomeAddToCart";
+import { LeadForm } from "@/components/forms/LeadForm";
 import { HomeHero, type HeroSlide } from "@/components/home/HomeHero";
 import { RecipeCard } from "@/components/recipes/RecipeCard";
 import { ShopPackImage } from "@/components/shop/ShopPackImage";
@@ -13,6 +14,7 @@ import { recipeCards } from "@/lib/recipes";
 import { formatShopMoney, SHOP_PAYMENT_PRICING, UAE_DELIVERY_TIMING } from "@/lib/shop-payment";
 import { SKU_PAGES, type SkuPage } from "@/lib/sku-pages";
 import styles from "./HomeRelaunch.module.css";
+import { ChevronRight } from "@/components/site/Icons";
 
 const glass = (line: string, alt: string, width: number, height: number) => ({ src: `/images/glass-${line}.webp`, alt, width, height });
 
@@ -100,7 +102,6 @@ const FAQ = [
   { q: "Where do you supply?", a: `The Base supplies cafés, chains, hotels, retail and distributors in ${SITE_FACTS.countriesLabel} through ${SITE_FACTS.pointsOfSaleLabel}.` },
 ] as const;
 
-const REQUEST_TYPES = ["Order", "Samples", "R&D", "Private label", "Distribution", "Showroom"] as const;
 
 const VAT_BPS = SHOP_PAYMENT_PRICING.vatRateBps ?? 0;
 const inclVat = (minor: number) => minor + Math.floor((minor * VAT_BPS + 5000) / 10000);
@@ -128,7 +129,7 @@ const faqLd = {
 export function HomePage() {
   const structuredData = getLegacyStructuredData("page62361237.html");
   const products = bestsellers();
-  const recipes = recipeCards().slice(0, 6);
+  const recipes = recipeCards().filter((card) => card.image).slice(0, 6);
 
   return (
     <div className="tbb">
@@ -153,12 +154,12 @@ export function HomePage() {
             <h2 id="drinks-title" className={styles.title}>Shop by drink</h2>
             <SiteLink href="/shop" className={styles.more}>All {SITE_FACTS.productLines} lines</SiteLink>
           </div>
-          <ul className={styles.drinkGrid}>
+          <ul className={styles.drinkRow}>
             {DRINKS.map((drink) => (
               <li key={drink.line}>
-                <SiteLink href={`/${drink.line}`} className={styles.drinkTile} style={{ background: drink.bg }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- images ship pre-sized (unoptimized export) */}
-                  <img src={`/images/glass-${drink.line}.webp`} alt="" width={drink.w} height={drink.h} loading="lazy" decoding="async" />
+                <SiteLink href={`/${drink.line}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- 128 px thumbnails ship pre-sized */}
+                  <img src={`/images/menu-${drink.line}.webp`} alt="" width={96} height={96} loading="lazy" decoding="async" />
                   <span>{drink.name}</span>
                 </SiteLink>
               </li>
@@ -177,7 +178,7 @@ export function HomePage() {
               const amount = page.unitAmount as number;
               return (
                 <li key={page.content.id} className={styles.product}>
-                  <SiteLink href={page.path} className={styles.productImage} style={{ background: shop?.backgroundColor }} tabIndex={-1} aria-hidden="true">
+                  <SiteLink href={page.path} className={styles.productImage} tabIndex={-1} aria-hidden="true">
                     {shop && <ShopPackImage product={shop} sizes="(max-width: 719px) 46vw, 280px" />}
                   </SiteLink>
                   <SiteLink href={page.path} className={styles.productName}>{page.content.name}</SiteLink>
@@ -204,7 +205,7 @@ export function HomePage() {
               <li key={item.title}>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
-                <SiteLink href={item.href} className={styles.cardLink}>{item.cta} →</SiteLink>
+                <SiteLink href={item.href} className={styles.cardLink}>{item.cta} <ChevronRight className="ds-chevron" /></SiteLink>
               </li>
             ))}
           </ul>
@@ -213,7 +214,7 @@ export function HomePage() {
         <section className={`${styles.section} ${styles.dark}`} aria-labelledby="rnd-title">
           <div className={styles.head}>
             <h2 id="rnd-title" className={styles.title}>R&amp;D and private label</h2>
-            <SiteLink href="/rnd#rnd-form" className={styles.btnPrimaryLight}>Brief our lab</SiteLink>
+            <SiteLink href="/rnd#rnd-form" className="ds-btn-primary">Brief our lab</SiteLink>
           </div>
           <ol className={styles.steps}>
             {STEPS.map((step, stepIndex) => (
@@ -240,7 +241,7 @@ export function HomePage() {
               <h2 id="showroom-title" className={styles.title}>Book a tasting in Al Quoz</h2>
               <p>Taste the bases on a working bar and leave with recipes for your menu. {SITE_FACTS.showroom.address}. Monday to Saturday, 9:00 to 18:00.</p>
             </div>
-            <SiteLink href="/showroom" className={styles.btnPrimary}>Book a tasting</SiteLink>
+            <SiteLink href="/showroom" className="ds-btn-primary">Book a tasting</SiteLink>
           </div>
         </section>
 
@@ -258,31 +259,13 @@ export function HomePage() {
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.dark}`} aria-labelledby="lead-title">
+        <section className={`${styles.section} ${styles.paper}`} aria-labelledby="lead-title">
           <div className={styles.lead}>
             <div>
               <h2 id="lead-title" className={styles.title}>Tell us what you need</h2>
               <p>Products, market and volume. A commercial or production specialist answers, not an autoresponder.</p>
             </div>
-            <form id="form-home-lead" className={`t-form js-form-proccess ${styles.leadForm}`} data-success-url="/thank-you-form">
-              <input type="hidden" name="tildaspec-formname" value="Contact Us" />
-              <div className="t-form__inputsbox">
-                <label><span>Request type</span>
-                  <select name="product" defaultValue="Order">
-                    {REQUEST_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
-                  </select>
-                </label>
-                <label><span>Full name</span><input name="name" type="text" autoComplete="name" required /></label>
-                <label><span>Email</span><input name="email" type="email" autoComplete="email" required /></label>
-                <label><span>Phone / WhatsApp</span><input name="Phone" type="tel" autoComplete="tel" placeholder="+971" required /></label>
-                <label><span>Country</span><input name="country" type="text" autoComplete="country-name" required /></label>
-                <label className={styles.full}><span>Your request</span><textarea name="text" rows={3} required placeholder="Product, monthly volume, market and timing." /></label>
-                <label className={styles.consent}><input name="privacy-consent" type="checkbox" required /><span>I agree to the <SiteLink href="/privacy">Privacy Policy</SiteLink>.</span></label>
-                <div className="js-errorbox-all t-form__errorbox-wrapper" style={{ display: "none" }}><span className="js-rule-error js-rule-error-all" /></div>
-                <button type="submit" className={styles.btnPrimaryLight}>Send enquiry</button>
-              </div>
-              <div className="js-successbox t-form__successbox" style={{ display: "none" }}>Thank you. Your enquiry has been sent to The Base team.</div>
-            </form>
+            <LeadForm id="form-home-lead" title="Send an enquiry" />
           </div>
         </section>
       </main>

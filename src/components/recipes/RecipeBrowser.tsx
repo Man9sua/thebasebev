@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { RecipeCardData } from "@/lib/recipes";
 import { RecipeCard } from "./RecipeCard";
+import { SlidersHorizontal } from "@/components/site/Icons";
 import styles from "./Recipes.module.css";
 
 type Option = { value: string; label: string };
@@ -53,6 +54,24 @@ function setNoindex(active: boolean) {
     meta.dataset.recipeFilter = "1";
     document.head.appendChild(meta);
   } else if (!active && existing) existing.remove();
+}
+
+// Quick chips under the search (like the blog). Each maps onto the full filters.
+type Quick = { label: string; on: (state: State) => boolean; toggle: (state: State) => State };
+const listToggle = (list: string[], values: string[]) => values.every((value) => list.includes(value)) ? list.filter((item) => !values.includes(item)) : [...new Set([...list, ...values])];
+const QUICK: Quick[] = [
+  { label: "Hot", on: (s) => s.temp.includes("hot"), toggle: (s) => ({ ...s, temp: listToggle(s.temp, ["hot"]) }) },
+  { label: "Iced", on: (s) => s.temp.includes("cold"), toggle: (s) => ({ ...s, temp: listToggle(s.temp, ["cold"]) }) },
+  { label: "Matcha", on: (s) => s.type.includes("matcha"), toggle: (s) => ({ ...s, type: listToggle(s.type, ["matcha"]) }) },
+  { label: "Chocolate", on: (s) => s.type.includes("hot_chocolate"), toggle: (s) => ({ ...s, type: listToggle(s.type, ["hot_chocolate"]) }) },
+  { label: "Tea", on: (s) => s.type.includes("iced_tea") && s.type.includes("chai"), toggle: (s) => ({ ...s, type: listToggle(s.type, ["iced_tea", "chai"]) }) },
+  { label: "Toppings", on: (s) => s.line.includes("topping"), toggle: (s) => ({ ...s, line: listToggle(s.line, ["topping"]) }) },
+  { label: "Dairy free", on: (s) => s.dairy, toggle: (s) => ({ ...s, dairy: !s.dairy }) },
+  { label: "Sugar free", on: (s) => s.sugar, toggle: (s) => ({ ...s, sugar: !s.sugar }) },
+];
+
+function selectedCount(state: State) {
+  return LIST_KEYS.reduce((sum, key) => sum + state[key].length, 0) + Number(state.dairy) + Number(state.sugar);
 }
 
 export function RecipeBrowser({ cards, groups }: { cards: RecipeCardData[]; groups: Groups }) {
@@ -127,8 +146,15 @@ export function RecipeBrowser({ cards, groups }: { cards: RecipeCardData[]; grou
             onChange={(event) => update({ ...state, q: event.target.value })}
           />
         </label>
-        <button type="button" className={styles.sheetButton} onClick={() => setSheet(true)} aria-expanded={sheet} aria-controls="recipe-filters">
-          Filters{active ? " ·" : ""}
+      </div>
+      <div className={`${styles.quick} ds-chip-row`} role="group" aria-label="Quick filters">
+        <button type="button" aria-pressed={selectedCount(state) === 0} onClick={() => update({ ...EMPTY, q: state.q }, { name: "quick", value: "all" })}>All</button>
+        {QUICK.map((chip) => (
+          <button key={chip.label} type="button" aria-pressed={chip.on(state)} onClick={() => update(chip.toggle(state), { name: "quick", value: chip.label })}>{chip.label}</button>
+        ))}
+        <button type="button" className={styles.filterButton} onClick={() => setSheet(true)} aria-expanded={sheet} aria-controls="recipe-filters" aria-label={`All filters${selectedCount(state) ? `, ${selectedCount(state)} selected` : ""}`}>
+          <SlidersHorizontal size={18} />
+          {selectedCount(state) > 0 && <span className={styles.filterCount}>{selectedCount(state)}</span>}
         </button>
       </div>
 

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type TouchEvent } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
+import { WhatsAppIcon } from "@/components/site/Icons";
 import styles from "./HomeRelaunch.module.css";
 
 type Glass = { src: string; width: number; height: number; alt: string };
@@ -81,9 +82,9 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
                   <p className={styles.heroText}>{slide.text}</p>
                   <p className={styles.heroFacts}>{FACTS_LINE}</p>
                   <div className={styles.heroActions}>
-                    <SiteLink href={slide.shopHref} className={styles.btnPrimary}>Shop ingredients</SiteLink>
-                    <a href={whatsappHref(slide.eyebrow)} className={styles.btnGhost} target="_blank" rel="noopener noreferrer" data-location="home_hero">
-                      Ask on WhatsApp
+                    <SiteLink href={slide.shopHref} className="ds-btn-primary">Shop ingredients</SiteLink>
+                    <a href={whatsappHref(slide.eyebrow)} className="ds-btn-secondary" target="_blank" rel="noopener noreferrer" data-location="home_hero">
+                      <WhatsAppIcon /> <span className={styles.longLabel}>Ask on</span> WhatsApp
                     </a>
                   </div>
                 </div>

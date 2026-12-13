@@ -17,6 +17,7 @@ import {
 } from "../blocks";
 import type { ProductPageProps } from "../types";
 import local from "./Cordial.module.css";
+import { ChevronRight } from "@/components/site/Icons";
 
 const SLUG = "cordial";
 
@@ -191,7 +192,7 @@ export function CordialPage({ product, assets }: ProductPageProps) {
           </div>
         </div>
         <FlavourEnquiryLink className={cx(styles.textLink, styles.mobileOnly)}>
-          Your own flavour: talk to R&amp;D →
+          Your own flavour: talk to R&amp;D <ChevronRight className="ds-chevron" />
         </FlavourEnquiryLink>
       </section>
 

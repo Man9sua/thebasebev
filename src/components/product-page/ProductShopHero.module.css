@@ -78,3 +78,11 @@
 }
 .copy .keywordName { font-size: clamp(32px, 3.4vw, 54px); line-height: 1; }
 @media (max-width: 767px) { .copy .keywordName { font-size: clamp(28px, 8vw, 38px); } }
+/* Design system pass */
+.flavorSelect { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: #6b6760; }
+.flavorSelect select { height: 48px; padding: 0 14px; border: 1px solid #e2ded6; border-radius: 12px; background: #fff; color: #0e0e0e; font: inherit; font-size: 16px; font-weight: 500; }
+.purchase { display: flex; gap: 10px; }
+.purchase .add { flex: 1; }
+.whatsappButton { width: 100%; margin-top: 10px; color: #0e0e0e; }
+.textLinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; font-size: 15px; font-weight: 600; }
+.copy .price { font-size: 24px; }

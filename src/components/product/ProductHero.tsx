@@ -19,7 +19,7 @@ const heroes = productHeroes as Record<string, { image: string; band: string; ba
 
 const SEALS = {
   halal: { src: "/images/seal-halal.webp", alt: "Halal certified" },
-  haccp: { src: "/images/seal-haccp.webp", alt: "HACCP certified — food safety" },
+  haccp: { src: "/images/seal-haccp.webp", alt: "HACCP certified food safety" },
 } as const;
 
 function Seal({ box, mark }: { box: "small" | "wide"; mark: keyof typeof SEALS }) {
