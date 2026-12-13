@@ -1,0 +1,220 @@
+/* The Base design system (docs/design-system.md). Loaded last; the !important rules
+   enforce the standard over older component styles. Change values here, not in components. */
+:root {
+  --ds-red: #e3141b;
+  --ds-ink: #0e0e0e;
+  --ds-paper: #f6f6f4;
+  --ds-white: #ffffff;
+  --ds-line: #e2ded6;
+  --ds-muted: #6b6760;
+  --ds-whatsapp: #25d366;
+  --ds-font: var(--tbb-font-exo, "Exo 2"), "Helvetica Neue", Arial, sans-serif;
+  --ds-section: 64px;
+  --ds-container: 1200px;
+  --ds-gutter: 16px;
+  --ds-gap: 12px;
+  --ds-radius: 16px;
+  --ds-btn-h: 48px;
+
+  /* Older tokens point at the standard so components follow it. */
+  --tbb-font-slogan: var(--ds-font);
+  --tbb-rd-red: var(--ds-red);
+  --tbb-rd-ink: var(--ds-ink);
+  --tbb-rd-paper: var(--ds-paper);
+  --tbb-rd-field-line: var(--ds-line);
+  --tbb-rd-muted: var(--ds-muted);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --ds-section: 112px;
+    --ds-gutter: 32px;
+    --ds-gap: 24px;
+    --ds-btn-h: 52px;
+  }
+}
+
+/* Type */
+.tbb {
+  font-family: var(--ds-font);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ds-ink);
+}
+
+@media (min-width: 768px) {
+  .tbb { font-size: 17px; }
+}
+
+html .tbb :is(h1, h2, h3) {
+  font-family: var(--ds-font) !important;
+  letter-spacing: 0 !important;
+}
+
+html .tbb h1 {
+  font-size: 36px !important;
+  font-weight: 900 !important;
+  line-height: 1.05 !important;
+  text-transform: uppercase !important;
+}
+
+html .tbb h2 {
+  font-size: 28px !important;
+  font-weight: 900 !important;
+  line-height: 1.1 !important;
+  text-transform: uppercase !important;
+}
+
+html .tbb h3 {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  text-transform: none !important;
+}
+
+@media (min-width: 768px) {
+  html .tbb h1 { font-size: 64px !important; }
+  html .tbb h2 { font-size: 40px !important; }
+  html .tbb h3 { font-size: 22px !important; }
+}
+
+.ds-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ds-muted);
+}
+
+/* Links: never browser blue; plain content links are Ink and underlined. */
+:where(.tbb) a { color: inherit; }
+html .tbb main :is(p, li, dd, td) > a:not([class]),
+.ds-link {
+  color: var(--ds-ink) !important;
+  text-decoration-line: underline !important;
+  text-underline-offset: 3px;
+}
+
+.ds-chevron {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  vertical-align: -3px;
+  flex: none;
+}
+
+/* Buttons: three kinds only. Component button classes are mapped here by name. */
+html .tbb :is(a, button):is(
+  [class*="_primary"], [class*="_submit"], [class*="_cta"], [class*="_add"], [class*="_btnPrimary"],
+  [class*="_productPrimary"], [class*="_helpPrimary"], [class*="_tierCtaFeatured"], [class*="_footCta"], [class*="_quote"]
+):not([class*="_secondary"]):not([class*="_ctas"]):not([class*="_address"]):not([class*="Link"]),
+html .ds-btn-primary,
+html :is(a, button):is(.ds-btn-primary) {
+  background: var(--ds-red) !important;
+  border: 1.5px solid var(--ds-red) !important;
+  color: var(--ds-white) !important;
+}
+
+html .tbb :is(a, button):is(
+  [class*="_secondary"], [class*="_ghost"], [class*="_outline"], [class*="_control"], [class*="_button"],
+  [class*="_tierCta"], [class*="_btnGhost"], [class*="_productSecondary"], [class*="_helpSecondary"],
+  [class*="_uploadButton"], [class*="_getPrice"], [class*="_whatsapp"], [class*="_rangeButton"], [class*="_sheetButton"]
+):not([class*="_tierCtaFeatured"]):not([data-location="floating"]):not([class*="Link"]),
+html .ds-btn-secondary {
+  background: transparent !important;
+  border: 1.5px solid currentColor !important;
+}
+
+html .tbb :is(a, button):is(
+  [class*="_primary"], [class*="_submit"], [class*="_cta"], [class*="_add"], [class*="_btnPrimary"],
+  [class*="_productPrimary"], [class*="_helpPrimary"], [class*="_tierCta"], [class*="_footCta"], [class*="_quote"],
+  [class*="_secondary"], [class*="_ghost"], [class*="_outline"], [class*="_control"], [class*="_button"],
+  [class*="_btnGhost"], [class*="_productSecondary"], [class*="_helpSecondary"], [class*="_uploadButton"],
+  [class*="_getPrice"], [class*="_whatsapp"], [class*="_rangeButton"], [class*="_sheetButton"]
+):not([class*="_ctas"]):not([class*="_address"]):not([data-location="floating"]):not([class*="Link"]),
+html .ds-btn-primary,
+html .ds-btn-secondary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px;
+  box-sizing: border-box !important;
+  height: var(--ds-btn-h) !important;
+  min-height: var(--ds-btn-h) !important;
+  padding: 0 24px !important;
+  border-radius: 999px !important;
+  font-family: var(--ds-font) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+html .tbb :is(a, button).ds-btn-sm.ds-btn-sm.ds-btn-sm.ds-btn-sm,
+html :is(a, button).ds-btn-sm.ds-btn-sm.ds-btn-sm.ds-btn-sm {
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 16px !important;
+}
+
+html .tbb :is(a, button):is([class*="_add"], [class*="_cta"], [class*="_primary"]):hover { filter: brightness(0.92); }
+
+/* Chips: one style, active chip is Ink. */
+html .tbb button[aria-pressed],
+html .tbb [data-chip] {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: none;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 14px !important;
+  border: 1px solid var(--ds-line) !important;
+  border-radius: 999px !important;
+  background: var(--ds-white) !important;
+  color: var(--ds-ink) !important;
+  font-family: var(--ds-font) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  white-space: nowrap;
+}
+
+html .tbb button[aria-pressed="true"],
+html .tbb [data-chip][data-active] {
+  border-color: var(--ds-ink) !important;
+  background: var(--ds-ink) !important;
+  color: var(--ds-white) !important;
+}
+
+.ds-chip-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ds-chip-row::-webkit-scrollbar { display: none; }
+
+@media (max-width: 767px) {
+  .ds-chip-row { flex-wrap: nowrap !important; margin-inline: calc(var(--ds-gutter) * -1); padding-inline: var(--ds-gutter); }
+}
+
+/* Room for the floating WhatsApp button on mobile. */
+@media (max-width: 900px) {
+  .tbb > footer,
+  .tbb footer:last-of-type { padding-bottom: 88px; }
+}
+
+/* Header "Get a quote" is hidden on mobile, where the floating WhatsApp button is shown. */
+@media (max-width: 767px) {
+  html .tbb header :is(a, button)[class*="_cta"][class*="_cta"]:not([class*="_ctas"]):not([class*="_address"]):not([data-location]) {
+    display: none !important;
+  }
+}
