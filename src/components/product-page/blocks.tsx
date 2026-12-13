@@ -95,13 +95,13 @@ export function Stats({ items, columns = 3, className }: { items: Stat[]; column
   );
 }
 
-export type Tile = { src: string; srcSet?: string; alt: string };
+export type Tile = { src: string; srcSet?: string; alt: string; name?: string; href?: string };
 
 export function Tiles({ items, columns = 5, sizes, className }: { items: Tile[]; columns?: number; sizes?: string; className?: string }) {
   return (
     <div className={cx(styles.tiles, className)} style={{ "--cols": columns } as CSSProperties}>
       {items.map((tile, i) => (
-        <div key={i} className={styles.tile}>
+        <figure key={i} className={styles.tile}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={tile.src}
@@ -111,7 +111,12 @@ export function Tiles({ items, columns = 5, sizes, className }: { items: Tile[];
             loading="lazy"
             decoding="async"
           />
-        </div>
+          {tile.name && (
+            <figcaption className={styles.tileName}>
+              {tile.href ? <SiteLink href={tile.href}>{tile.name}</SiteLink> : tile.name}
+            </figcaption>
+          )}
+        </figure>
       ))}
     </div>
   );

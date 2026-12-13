@@ -98,7 +98,7 @@ export function RndBand({ title, text }: { title: ReactNode; text: { desktop: Re
   );
 }
 
-export type FamilyPhoto = { src: string; srcSet?: string; alt: string };
+export type FamilyPhoto = { src: string; srcSet?: string; alt: string; name?: string };
 
 export function FamilyMenu({ title, items }: { title: ReactNode; items: FamilyPhoto[] }) {
   return (
@@ -107,16 +107,19 @@ export function FamilyMenu({ title, items }: { title: ReactNode; items: FamilyPh
       <div className={fb.menuScroll}>
         <div className={fb.menuTrack} style={{ "--cols": items.length } as Vars}>
           {items.map((photo, i) => (
-            <div key={i} className={fb.menuPic}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={photo.src}
-                srcSet={photo.srcSet}
-                sizes={`(max-width: 1023px) 240px, calc((min(100vw, 1440px) - 192px) / ${items.length})`}
-                alt={photo.alt}
-                loading="lazy"
-                decoding="async"
-              />
+            <div key={i}>
+              <div className={fb.menuPic}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={photo.src}
+                  srcSet={photo.srcSet}
+                  sizes={`(max-width: 1023px) 240px, calc((min(100vw, 1440px) - 192px) / ${items.length})`}
+                  alt={photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              {photo.name && <span className={styles.tileName}>{photo.name}</span>}
             </div>
           ))}
         </div>
