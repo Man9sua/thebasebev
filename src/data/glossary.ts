@@ -1,6 +1,7 @@
 import glossaryContent from "./glossary-content.json";
 import { glossaryPublicPath, withPublicCanonical } from "@/lib/post-paths";
 import { resolveBlogPath } from "@/data/blog";
+import { seoDescription, seoTitle } from "@/lib/seo-text";
 
 export type GlossaryCategory = "ingredients" | "tech" | "business";
 
@@ -46,7 +47,12 @@ const entries = (glossaryContent.entries as GlossaryEntry[]).map((entry) => {
     ...entry,
     legacyPath: entry.path,
     path,
-    seo: { ...entry.seo, canonical: withPublicCanonical(entry.seo?.canonical, path, "https://thebasebev.com") },
+    seo: {
+      ...entry.seo,
+      title: seoTitle(entry.seo?.title || entry.title),
+      description: seoDescription(entry.seo?.description || entry.excerpt || ""),
+      canonical: withPublicCanonical(entry.seo?.canonical, path, "https://thebasebev.com"),
+    },
   };
 });
 const ENTRY_BY_UID = new Map(entries.map((entry) => [/^\/tpost\/([a-z0-9]+)-/i.exec(entry.legacyPath)?.[1], entry]));

@@ -1,5 +1,6 @@
 import blogContent from "./blog-content.json";
 import { blogPublicPath, withPublicCanonical } from "@/lib/post-paths";
+import { seoDescription, seoTitle } from "@/lib/seo-text";
 
 export type BlogInline =
   | { type: "text"; text: string; strong?: boolean; em?: boolean }
@@ -56,7 +57,12 @@ const posts = (blogContent.posts as BlogPost[]).map((post) => {
     ...post,
     legacyPath: post.path,
     path,
-    seo: { ...post.seo, canonical: withPublicCanonical(post.seo?.canonical, path, "https://thebasebev.com") },
+    seo: {
+      ...post.seo,
+      title: seoTitle(post.seo?.title || post.title),
+      description: seoDescription(post.seo?.description || post.excerpt || ""),
+      canonical: withPublicCanonical(post.seo?.canonical, path, "https://thebasebev.com"),
+    },
   };
 });
 

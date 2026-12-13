@@ -3,8 +3,8 @@ type Packshot = Readonly<{ src: string; srcSet?: string; alt: string }>;
 function pouch(slug: string, alt: string): Packshot {
   const base = `/images/packshots/${slug}`;
   return {
-    src: `${base}-640.png`,
-    srcSet: [120, 320, 640, 1000].map(width => `${base}-${width}.png ${width}w`).join(", "),
+    src: `${base}-640.webp`,
+    srcSet: [120, 320, 640, 1000].map(width => `${base}-${width}.webp ${width}w`).join(", "),
     alt,
   };
 }
