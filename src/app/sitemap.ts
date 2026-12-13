@@ -4,6 +4,7 @@ import { GLOSSARY_ENTRIES } from "@/data/glossary";
 import { PRODUCTS } from "@/data/products";
 import { nativeSitemapRoutes, SITE_ORIGIN, sitemapRoutes } from "@/lib/site-pages";
 import { publicPath } from "@/lib/site-paths";
+import { SKU_PAGES } from "@/lib/sku-pages";
 
 const auditedLastModified = {
   "/": "2026-08-20T20:38:39+00:00",
@@ -85,5 +86,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return { url, lastModified: `${BLOG_POSTS[0]?.published ?? "2026-12-13"}T00:00:00.000Z`, alternates: languages(url) };
   });
 
-  return [...publicPages, ...nativePages, ...glossaryArticles, ...blogArticles, ...blogPages];
+  const SKU_LAST_MODIFIED = "2026-12-13T00:00:00.000Z";
+  const skuPages = SKU_PAGES.map((page) => ({
+    url: `${SITE_ORIGIN}${publicPath(page.path)}`,
+    lastModified: SKU_LAST_MODIFIED,
+    alternates: languages(`${SITE_ORIGIN}${publicPath(page.path)}`),
+  }));
+
+  return [...publicPages, ...nativePages, ...skuPages, ...glossaryArticles, ...blogArticles, ...blogPages];
 }
