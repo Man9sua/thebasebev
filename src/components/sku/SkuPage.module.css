@@ -318,6 +318,19 @@
   margin: 0;
 }
 
+.recipeNote {
+  margin-top: 0.5rem !important;
+  color: var(--sku-muted);
+  font-size: 0.875rem;
+}
+
+.priceExcl {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--sku-muted);
+  font-size: 0.875rem;
+}
+
 .table {
   width: 100%;
   max-width: 40rem;

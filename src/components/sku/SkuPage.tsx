@@ -1,7 +1,8 @@
 import { SiteLink } from "@/components/site/SiteLink";
 import { BLOG_POSTS } from "@/data/blog";
 import { SITE_FACTS } from "@/content/site-facts";
-import { formatShopMoney } from "@/lib/shop-payment";
+import { formatExclVat, formatInclVat } from "@/lib/shop-payment";
+import { LINE_RECIPES } from "@/data/line-recipes";
 import { pairedSkuPages, type SkuPage as SkuPageData } from "@/lib/sku-pages";
 import { SkuBuyBox } from "./SkuBuyBox";
 import { ProductRecipes } from "@/components/recipes/RecipePages";
@@ -23,12 +24,18 @@ function Value({ children }: { children: string | number | null | undefined }) {
   return children === null || children === undefined || children === "" ? <span className={styles.soon}>{DASH}</span> : <>{children}</>;
 }
 
-function RecipeCard({ title, recipe }: { title: string; recipe: { steps: string[]; yield?: string } | null }) {
+// Until the SKU has its own recipe, the card shows the line recipe from the line page.
+function RecipeCard({ title, recipe, fromLine, line }: { title: string; recipe: { steps: string[]; yield?: string } | null; fromLine: boolean; line: string }) {
   return (
     <div className={styles.recipe}>
       <h3>{title}</h3>
       {recipe ? (
-        <ol>{recipe.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+        <>
+          <ol>{recipe.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+          {(recipe.yield || fromLine) && (
+            <p className={styles.recipeNote}>{[recipe.yield, fromLine ? `${line} line recipe` : null].filter(Boolean).join(" · ")}</p>
+          )}
+        </>
       ) : (
         <p className={styles.soon}>{SOON}</p>
       )}
@@ -38,7 +45,9 @@ function RecipeCard({ title, recipe }: { title: string; recipe: { steps: string[
 
 export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: string; href: string; current: boolean }[] }) {
   const { content } = page;
-  const price = page.unitAmount === null ? null : formatShopMoney(page.unitAmount);
+  const price = page.unitAmount === null ? null : formatInclVat(page.unitAmount);
+  const priceExcl = page.unitAmount === null ? null : formatExclVat(page.unitAmount);
+  const lineRecipes = LINE_RECIPES[content.line] ?? {};
   const recipes = BLOG_POSTS.filter((post) =>
     post.products?.some((ref) => ref.slug === content.line && ref.flavor.toLowerCase() === content.flavour.toLowerCase()),
   ).slice(0, 3);
@@ -84,6 +93,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
             name={content.name}
             sku={content.sku}
             price={price}
+            priceExcl={priceExcl}
             sellable={page.sellable}
             packs={packs}
             path={page.path}
@@ -112,9 +122,9 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
       <section className={styles.block}>
         <h2>Recipe</h2>
         <div className={styles.recipes}>
-          <RecipeCard title="Hot" recipe={content.recipes.hot} />
-          <RecipeCard title="Iced" recipe={content.recipes.iced} />
-          <RecipeCard title="Frappe" recipe={content.recipes.frappe} />
+          <RecipeCard title="Hot" recipe={content.recipes.hot ?? lineRecipes.hot ?? null} fromLine={!content.recipes.hot && Boolean(lineRecipes.hot)} line={content.lineName} />
+          <RecipeCard title="Iced" recipe={content.recipes.iced ?? lineRecipes.iced ?? null} fromLine={!content.recipes.iced && Boolean(lineRecipes.iced)} line={content.lineName} />
+          <RecipeCard title="Frappe" recipe={content.recipes.frappe ?? lineRecipes.frappe ?? null} fromLine={!content.recipes.frappe && Boolean(lineRecipes.frappe)} line={content.lineName} />
         </div>
       </section>
 
@@ -194,7 +204,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
                 <SiteLink href={item.path} className={styles.pairedCard}>
                   <span className={styles.pairedName}>{item.content.name}</span>
                   <span className={styles.pairedMeta}>{item.content.lineName}</span>
-                  <span>{item.unitAmount === null ? "Get price" : `${formatShopMoney(item.unitAmount)} excl. VAT`}</span>
+                  <span>{item.unitAmount === null ? "Get price" : formatInclVat(item.unitAmount)}</span>
                 </SiteLink>
               </li>
             ))}

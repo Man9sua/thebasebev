@@ -1,5 +1,5 @@
 import { SiteLink } from "@/components/site/SiteLink";
-import { formatShopMoney } from "@/lib/shop-payment";
+import { formatInclVat } from "@/lib/shop-payment";
 import { skuPagesForLine } from "@/lib/sku-pages";
 import styles from "./SkuList.module.css";
 
@@ -16,7 +16,7 @@ export function SkuList({ line, name }: { line: string; name: string }) {
             <SiteLink href={page.path} className={styles.card}>
               <span className={styles.name}>{page.content.flavour}</span>
               <span className={styles.meta}>{page.content.pack}</span>
-              <span className={styles.price}>{page.unitAmount === null ? "Get price" : `${formatShopMoney(page.unitAmount)} excl. VAT`}</span>
+              <span className={styles.price}>{page.unitAmount === null ? "Get price" : formatInclVat(page.unitAmount)}</span>
             </SiteLink>
           </li>
         ))}

@@ -8,7 +8,7 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import { getShopProduct, SHOP_MAX_QUANTITY } from "@/data/shop";
 import { addCartItem } from "@/lib/cart-store";
-import { formatShopMoney, getShopPackLabel, getShopUnitAmount } from "@/lib/shop-payment";
+import { formatShopMoney, getShopPackLabel, getShopUnitAmount, withVat } from "@/lib/shop-payment";
 import styles from "./ProductShopHero.module.css";
 
 // Open on the lowest-priced flavour, so the first price a visitor sees matches
@@ -72,7 +72,7 @@ export function ProductShopHero({ slug, title, lead, specification }: {
           <div className={styles.chips}>{product.flavors.map(name => <button type="button" key={name} aria-pressed={flavor === name} onClick={() => { setFlavor(name); setFeedbackVisible(false); }}>{name}</button>)}</div>
         </fieldset>}
         <div className={styles.pack}><span>Pack</span><strong>{pack}</strong></div>
-        <div className={styles.price}>{purchasable ? formatShopMoney(amount) : "-"}</div>
+        <div className={styles.price}>{purchasable ? <>{formatShopMoney(withVat(amount))} incl. VAT<small style={{ display: "block", fontWeight: 400, fontSize: "0.875rem", opacity: 0.7 }}>{formatShopMoney(amount)} excl. VAT</small></> : "-"}</div>
         <div className={styles.actions}>
           {purchasable && <div className={styles.purchase}>
             <div className={styles.quantity} role="group" aria-label={`${product.name} quantity`}>

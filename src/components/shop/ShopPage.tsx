@@ -22,7 +22,7 @@ import {
   setCartItemQuantity,
   type CartItem,
 } from "@/lib/cart-store";
-import { formatShopMoney, getShopUnitAmount, getShopStartingPriceLabel, getShopQuote, getShopPackLabel, UAE_DELIVERY_TIMING } from "@/lib/shop-payment";
+import { formatShopMoney, withVat, getShopUnitAmount, getShopStartingPriceLabel, getShopQuote, getShopPackLabel, UAE_DELIVERY_TIMING } from "@/lib/shop-payment";
 import { combineShopBaskets, shopBasketKey, type ShopBasketItem } from "@/lib/shop-basket";
 import { ShopPackImage } from "./ShopPackImage";
 import { QuantityInput } from "./QuantityInput";
@@ -149,7 +149,7 @@ export function FlavourPicker({ product, items, totalLines, onClose }: { product
                 const unit = getShopUnitAmount(product.slug, undefined, flavor);
                 return (
                   <li className={styles.flavourRow} key={flavor} data-shop-flavor={flavor}>
-                    <span className={styles.flavourName}>{skuPaths[`${product.slug}|${flavor}`] ? <SiteLink href={skuPaths[`${product.slug}|${flavor}`]}>{flavor}</SiteLink> : flavor}<small className={styles.flavourPrice}>{unit === null ? "-" : formatShopMoney(unit)}</small></span>
+                    <span className={styles.flavourName}>{skuPaths[`${product.slug}|${flavor}`] ? <SiteLink href={skuPaths[`${product.slug}|${flavor}`]}>{flavor}</SiteLink> : flavor}<small className={styles.flavourPrice}>{unit === null ? "-" : `${formatShopMoney(withVat(unit))} incl. VAT`}</small></span>
                     <Quantity name={`${flavor} ${product.name}`} quantity={quantity} canAdd={!full || quantity > 0} onChange={(next) => changeQuantity(product.slug, flavor, next, quantity)} />
                   </li>
                 );
@@ -199,7 +199,7 @@ function CartDrawer({ country, countryName, items, onClose }: { country: string;
                   <Quantity name={`${item.flavor} ${product.name}`} quantity={item.quantity} onChange={(next) => changeQuantity(item.slug, item.flavor, next, item.quantity)} />
                   <button className={styles.remove} type="button" aria-label={`Remove ${item.flavor} ${product.name}`} onClick={() => removeCartItem(item.slug, item.flavor)}>Remove</button>
                 </div>
-                <span className={styles.linePrice}>{unit === null ? "-" : formatShopMoney(unit * item.quantity)}</span>
+                <span className={styles.linePrice}>{unit === null ? "-" : `${formatShopMoney(withVat(unit) * item.quantity)} incl. VAT`}</span>
               </li>
             );
           })}
@@ -208,9 +208,10 @@ function CartDrawer({ country, countryName, items, onClose }: { country: string;
         {total > 0 && (
           <div className={styles.drawerFoot}>
             <dl className={styles.summary}>
-              <div><dt>Subtotal</dt><dd>{quote.subtotal === null ? "-" : formatShopMoney(quote.subtotal)}</dd></div>
+              <div><dt>Subtotal, excl. VAT</dt><dd>{quote.subtotal === null ? "-" : formatShopMoney(quote.subtotal)}</dd></div>
               <div><dt>Delivery to {countryName}</dt><dd>{quote.shipping === null ? "To be confirmed" : quote.shipping === 0 ? "Free" : formatShopMoney(quote.shipping)}</dd></div>
-              <div className={styles.total}><dt>Total</dt><dd>{quote.total === null ? "To be confirmed" : formatShopMoney(quote.total)}</dd></div>
+              <div><dt>VAT (5%)</dt><dd>{quote.vat === null ? "To be confirmed" : formatShopMoney(quote.vat)}</dd></div>
+              <div className={styles.total}><dt>Total incl. VAT</dt><dd>{quote.total === null ? "To be confirmed" : formatShopMoney(quote.total)}</dd></div>
             </dl>
             <SiteLink className={styles.control} href={checkoutHref}>Checkout</SiteLink>
           </div>

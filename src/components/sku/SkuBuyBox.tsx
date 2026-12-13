@@ -17,6 +17,7 @@ type Props = {
   name: string;
   sku: string | null;
   price: string | null;
+  priceExcl: string | null;
   sellable: boolean;
   packs: Pack[];
   path: string;
@@ -60,7 +61,7 @@ export function SkuBuyBox(props: Props) {
     <div className={styles.buy}>
       <p className={styles.price}>
         <strong>{props.price ?? "Price coming soon"}</strong>
-        {props.price && <span> excl. VAT</span>}
+        {props.priceExcl && <span className={styles.priceExcl}>{props.priceExcl}</span>}
       </p>
       <p className={styles.stock}>{props.sellable ? "Available to order in the UAE" : "Availability: —"}</p>
 

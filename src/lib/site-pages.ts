@@ -1,4 +1,5 @@
 import { applyCurrentFacts } from "@/lib/current-facts";
+import shopPrices from "@/data/shop-prices.json";
 import { brandCaseHtml } from "@/lib/brand";
 import { publicPath, publicUrl, SITE_ORIGIN } from "@/lib/site-paths";
 import fs from "node:fs";
@@ -244,21 +245,17 @@ function scopeLegacyImagePasses(source: string) {
     );
 }
 
-const catalogPriceFallback = {
-  milkshake: { price: "45.38", cur: "AED" },
-  frappe: { price: "49.40", cur: "AED" },
-  "iced tea": { price: "42.81", cur: "AED" },
-  cordial: { price: "50.15", cur: "AED" },
-  raf: { price: "38.74", cur: "AED" },
-  "chai latte": { price: "52.05", cur: "AED" },
-  matcha: { price: "30.81", cur: "AED" },
-  chocolate: { price: "67.88", cur: "AED" },
-  "cream latte": { price: "38.76", cur: "AED" },
-  jam: { price: "64.94", cur: "AED" },
-  garnish: { price: "4.91", cur: "AED" },
-  "sugar syrop": { price: "48.82", cur: "AED" },
-  "sugar free": { price: "14.22", cur: "AED" },
+// Legacy catalogue runtime on /shop: "from" prices come from the price list,
+// the same source as the cart, so they cannot drift.
+const CATALOG_NAME_TO_SLUG: Record<string, string> = {
+  milkshake: "milkshake", frappe: "frappe", "iced tea": "iced-tea", cordial: "cordial", raf: "raf-coffee",
+  "chai latte": "chai-latte", matcha: "matcha", chocolate: "chocolate", "cream latte": "cream-latte",
+  jam: "jam", garnish: "garnish", "sugar syrop": "sugar-syrup", "sugar free": "sugar-free",
 };
+const catalogPriceFallback = Object.fromEntries(Object.entries(CATALOG_NAME_TO_SLUG).flatMap(([name, slug]) => {
+  const amounts = shopPrices.records.filter((row) => row.slug === slug && row.unitAmount > 0).map((row) => row.unitAmount);
+  return amounts.length ? [[name, { price: (Math.min(...amounts) / 100).toFixed(2), cur: "AED" }]] : [];
+}));
 
 function preserveCatalogPrices(source: string, file: string) {
   if (file !== "page114743626.html") return source;

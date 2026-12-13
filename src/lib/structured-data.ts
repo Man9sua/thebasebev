@@ -45,6 +45,8 @@ export function productSchema({
   gtin?: string;
   price: PriceRange | null;
 }) {
+  // UAE prices are published incl. 5% VAT, as on the page and in the Merchant Center feed.
+  const vat = (minor: number) => minor + Math.round(minor * 0.05);
   const offer = {
     priceCurrency: "AED",
     url: absolute(path),
@@ -64,8 +66,8 @@ export function productSchema({
     manufacturer: { "@id": ORGANIZATION_ID },
     ...(price && {
       offers: price.min === price.max
-        ? { "@type": "Offer", price: aed(price.min), ...offer }
-        : { "@type": "AggregateOffer", lowPrice: aed(price.min), highPrice: aed(price.max), ...offer },
+        ? { "@type": "Offer", price: aed(vat(price.min)), ...offer, priceSpecification: { "@type": "UnitPriceSpecification", price: aed(vat(price.min)), priceCurrency: "AED", valueAddedTaxIncluded: true } }
+        : { "@type": "AggregateOffer", lowPrice: aed(vat(price.min)), highPrice: aed(vat(price.max)), ...offer },
     }),
   });
 }
