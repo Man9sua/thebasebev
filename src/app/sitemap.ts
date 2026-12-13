@@ -40,7 +40,7 @@ const UPDATED_LAST_MODIFIED = "2026-10-07T00:00:00+00:00";
 const updatedRoutes = new Set(["/about-us", "/private-labeling", "/resources", "/sitemap", "/distributors", ...PRODUCTS.map((product) => product.route)]);
 
 function languages(url: string) {
-  return { languages: { en: url, "x-default": url } };
+  return { languages: { "en-AE": url, "x-default": url } };
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
