@@ -15,7 +15,9 @@ const publicRoutePaths = JSON.parse(fs.readFileSync("src/data/public-route-paths
 const nativeRoutes = readNativeRoutes();
 // The Blog index is paged by 12: /resources/blog/page/2 and on are in the sitemap too.
 const blogIndexPages = Math.max(0, Math.ceil(blogContent.posts.length / 12) - 1);
-const expectedSitemapUrls = 28  + nativeRoutes.length + glossaryContent.entries.length + blogContent.posts.length + blogIndexPages;
+const skuPageCount = fs.readdirSync("src/content/products").filter((file) => file.endsWith(".json"))
+  .reduce((sum, file) => sum + JSON.parse(fs.readFileSync(`src/content/products/${file}`, "utf8")).skus.length, 0);
+const expectedSitemapUrls = 28  + nativeRoutes.length + glossaryContent.entries.length + blogContent.posts.length + blogIndexPages + skuPageCount;
 
 const publicRoutes = [
   "/",

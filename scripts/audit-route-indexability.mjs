@@ -14,6 +14,12 @@ const glossaryRoutes = glossaryContent.entries.map((entry) => `/glossary/${publi
 const blogContent = JSON.parse(fs.readFileSync("src/data/blog-content.json", "utf8"));
 const blogPageRoutes = Array.from({ length: Math.max(0, Math.ceil(blogContent.posts.length / 12) - 1) }, (_, index) => `/resources/blog/page/${index + 2}`);
 const blogRoutes = [...blogContent.posts.map((post) => `/blog/${publicSlug(post.path)}`), ...blogPageRoutes];
+// SKU pages: <line route>/<sku slug> from src/content/products/*.json.
+const skuRoutes = fs.readdirSync("src/content/products").filter((file) => file.endsWith(".json"))
+  .flatMap((file) => {
+    const line = JSON.parse(fs.readFileSync(path.join("src/content/products", file), "utf8"));
+    return line.skus.map((sku) => `${line.route}/${sku.slug}`);
+  });
 const publicRoutePaths = JSON.parse(fs.readFileSync("src/data/public-route-paths.json", "utf8"));
 const publicPath = (route) => route === "/" ? "/ae" : `/ae${route}`;
 
@@ -28,7 +34,7 @@ const friendlyBlock = block(siteSource, "const friendlyRoutes: RouteDefinition[]
 const friendlyRoutes = [...friendlyBlock.matchAll(/\{ route: "([^"]+)", file: "([^"]+)", indexable: (true|false) \}/g)].map(
   (match) => ({ route: match[1], file: match[2], indexable: match[3] === "true" }),
 );
-const expectedPublicPaths = new Set([...friendlyRoutes.map(({ route }) => route), ...nativeRoutes, ...glossaryRoutes, ...blogRoutes]);
+const expectedPublicPaths = new Set([...friendlyRoutes.map(({ route }) => route), ...nativeRoutes, ...glossaryRoutes, ...blogRoutes, ...skuRoutes]);
 if (expectedPublicPaths.size !== publicRoutePaths.length || publicRoutePaths.some((route) => !expectedPublicPaths.has(route))) {
   throw new Error("Public redirect manifest differs from generated site routes.");
 }
@@ -83,6 +89,15 @@ const controlledRoutes = [
     canonical: true,
     sitemap: true,
     reason: "Published production Blog article preserved at its canonical path",
+  })),
+  ...skuRoutes.map((route) => ({
+    route: publicPath(route),
+    type: "SKU page",
+    expectedStatus: 200,
+    indexable: true,
+    canonical: true,
+    sitemap: true,
+    reason: "Product SKU page for Google Ads and Shopping",
   })),
   {
     route: "/checkout",
@@ -172,7 +187,7 @@ if (friendlyRoutes.length !== 36 || legacyPageRedirects.length !== 41 || product
     `Unexpected route source counts: friendly=${friendlyRoutes.length}, legacyPages=${legacyPageRedirects.length}, productAliases=${productAliasRedirects.length}.`,
   );
 }
-const expectedControlledRoutes = 45 + nativeRoutes.length + glossaryRoutes.length + blogRoutes.length;
+const expectedControlledRoutes = 45 + nativeRoutes.length + glossaryRoutes.length + blogRoutes.length + skuRoutes.length;
 if (controlledRoutes.length !== expectedControlledRoutes) {
   throw new Error(
     `Expected ${expectedControlledRoutes} controlled routes, received ${controlledRoutes.length}.`,
@@ -227,7 +242,7 @@ const sitemapXml = await sitemapResponse.text();
 const sitemapPaths = new Set(
   [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((match) => new URL(match[1]).pathname.replace(/\/$/, "") || "/"),
 );
-const expectedSitemapRoutes = 28  + nativeRoutes.length + glossaryRoutes.length + blogRoutes.length;
+const expectedSitemapRoutes = 28  + nativeRoutes.length + glossaryRoutes.length + blogRoutes.length + skuRoutes.length;
 if (sitemapResponse.status !== 200 || sitemapPaths.size !== expectedSitemapRoutes) {
   throw new Error(
     `Expected HTTP 200 with ${expectedSitemapRoutes} target sitemap URLs; received HTTP ${sitemapResponse.status} with ${sitemapPaths.size}.`,
