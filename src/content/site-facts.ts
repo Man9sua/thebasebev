@@ -32,6 +32,12 @@ export const SITE_FACTS = {
   exportWhatsapp: { digits: "971586071080", href: "https://wa.me/971586071080" },
   email: "sales@thebasebev.com",
 
+  // One delivery text for the whole site (shop, product pages, FAQ).
+  delivery: {
+    timing: "Orders placed on weekdays are delivered the next day. Weekend orders are delivered in 1–2 days.",
+    uae: "UAE delivery AED 30, free on product orders from AED 500. Orders placed on weekdays are delivered the next day, weekend orders in 1–2 days.",
+  },
+
   showroom: {
     address: "Al Quoz Industrial Area 2, Dubai, UAE",
     area: "Al Quoz Industrial Area 2",

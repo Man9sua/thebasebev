@@ -1,4 +1,5 @@
 import { SAMPLE_PRODUCTS } from "@/data/sample-flavours";
+import { SITE_FACTS } from "@/content/site-facts";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
 import { isShopQuantity, SHOP_MAX_LINES } from "./shop-limits";
 import priceList from "@/data/shop-prices.json";
@@ -45,7 +46,7 @@ export const SHOP_PAYMENT_PRICING: ShopPaymentPricing = Object.freeze({
 });
 
 export const SHOP_ORDER_PAYMENTS_READY = true;
-export const UAE_DELIVERY_TIMING = "Orders placed on weekdays are delivered the next day. Weekend orders are delivered in 1–2 days.";
+export const UAE_DELIVERY_TIMING = SITE_FACTS.delivery.timing;
 
 const variantsByKey = new Map(priceList.records.map(item => [`${item.slug}::${item.flavor}`, item]));
 const rangesBySlug = new Map<string, { min: number; max: number }>();

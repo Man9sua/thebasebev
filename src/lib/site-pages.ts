@@ -529,7 +529,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
   },
   "/shop": {
     title: "Beverage Ingredients Catalog: Frappe, Matcha, Purées | The Base",
-    description: "24 lines of beverage ingredients for HoReCa: frappe, matcha, chocolate, chai, milkshake, iced tea, purées and sauces. UAE prices and next-day delivery.",
+    description: "Shop 24 lines of The Base drink ingredients for cafés: matcha, chocolate, frappe, chai, iced tea, sauces. Prices incl. VAT, delivery AED 30.",
   },
   "/private-labeling": {
     title: "Private Label Beverage Ingredients, Made in UAE | The Base",
