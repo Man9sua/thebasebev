@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { buildGoogleFeed, priceInclVat } from "../src/lib/merchant-feed";
+import { SKU_PAGES, type SkuPage } from "../src/lib/sku-pages";
+
+const base = SKU_PAGES.find((page) => page.content.id === "MT-002-f500") as SkuPage;
+
+function complete(overrides: Partial<SkuPage> = {}): SkuPage {
+  return {
+    ...base,
+    unitAmount: 4445,
+    sellable: true,
+    complete: true,
+    missing: [],
+    gallery: base.gallery.map((frame, index) => ({ ...frame, src: `/images/products/${base.content.id}/0${index + 1}.webp` })),
+    ...overrides,
+  };
+}
+
+test("VAT is added with half-up rounding, same as checkout", () => {
+  assert.equal(priceInclVat(4445), 4667);
+  assert.equal(priceInclVat(3081), 3235);
+});
+
+test("only complete, sellable, priced SKUs go into the feed", () => {
+  const feed = buildGoogleFeed([complete(), complete({ complete: false }), complete({ sellable: false }), complete({ unitAmount: null })]);
+  assert.equal((feed.match(/<item>/g) ?? []).length, 1);
+  assert.match(feed, /<g:price>46\.67 AED<\/g:price>/);
+  assert.match(feed, /<g:brand>The Base<\/g:brand>/);
+  assert.match(feed, /<g:link>https:\/\/thebasebev\.com\/ae\/matcha\/matcha-classic-500g<\/g:link>/);
+  assert.match(feed, /<g:identifier_exists>no<\/g:identifier_exists>/);
+  assert.equal((feed.match(/<g:additional_image_link>/g) ?? []).length, 6);
+});
+
+test("today's catalogue produces a valid empty feed while pages have placeholders", () => {
+  const feed = buildGoogleFeed(SKU_PAGES);
+  const expected = SKU_PAGES.filter((page) => page.complete && page.sellable && page.unitAmount !== null).length;
+  assert.equal((feed.match(/<item>/g) ?? []).length, expected);
+  assert.match(feed, /^<\?xml version="1.0" encoding="UTF-8"\?>/);
+});
