@@ -343,11 +343,16 @@
     bottom: 0;
     width: 100%;
     max-width: none;
-    max-height: 120px;
+    max-height: calc(96px + env(safe-area-inset-bottom, 0px));
     gap: 8px;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
     border-radius: 16px 16px 0 0;
   }
   .banner .title { display: none; }
-  .banner .text { font-size: 14px; line-height: 1.35 !important; }
+  /* One line of text, then the two buttons in a row: 10 + 20 + 8 + 40 + 10 = 88 px. */
+  .banner .text { overflow: hidden; font-size: 14px; line-height: 20px !important; white-space: nowrap; text-overflow: ellipsis; }
+  .longText { display: none; }
+}
+@media (min-width: 768px) {
+  .shortText { display: none; }
 }
