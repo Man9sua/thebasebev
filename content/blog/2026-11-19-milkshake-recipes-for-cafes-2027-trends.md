@@ -74,7 +74,7 @@ Blend until smooth and pour into a 12 oz glass. Garnish with a fresh lychee and 
 
 ## Where THE BASE fits
 
-THE BASE makes dry [milkshake bases](/milkshake) in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Our bases are medium sweet, work with plant milk, and suit blended and iced serves. Cafés can finish shakes with our [garnishes](/garnish) and [toppings](/topping). There is no minimum order, lead time starts from 15 days, and we send free samples. Our team also helps with menu development and can build a custom base for chains.
+THE BASE makes dry [milkshake bases](/milkshake) in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Our bases are medium sweet, work with plant milk, and suit blended and iced serves. Cafés can finish shakes with our [garnishes](/garnish) and [toppings](/topping). You can order from one pack, lead time starts from 15 days, and we send free samples. Our team also helps with menu development and can build a custom base for chains.
 
 ## FAQ
 

@@ -69,7 +69,7 @@ const WHY = [
   { title: "Own factory", text: `${SITE_FACTS.factory}. Every base is made and packed by us, not resold.` },
   { title: "Our own lab", text: "Beverage technologists build and test every recipe on a working bar before it goes to production." },
   { title: "From 15 days", text: "Production lead time starts from 15 days, including private label runs." },
-  { title: "No minimum order", text: "Order one pack or a full pallet. The price list is the same for everyone." },
+  { title: "Order from one pack", text: "One pack or a full pallet from the catalogue, at the same price list for everyone." },
 ] as const;
 
 const BUSINESS = [
@@ -88,7 +88,7 @@ const STEPS = [
 
 const delivery = SHOP_PAYMENT_PRICING.uaeDelivery!;
 const FAQ = [
-  { q: "Is there a minimum order?", a: `No. ${SITE_FACTS.minimumOrder}, and production lead time starts from 15 days.` },
+  { q: "Is there a minimum order?", a: `Catalogue products ship from one pack. ${SITE_FACTS.newProductMinimum} that our lab develops for you. Production lead time starts from 15 days.` },
   { q: "Are your products certified?", a: `Everything is made in our own factory in the UAE under ${SITE_FACTS.certificates.join(", ")} certification.` },
   { q: "Can I try the products before ordering?", a: "Yes. Request free samples through the contact form, or book a tasting at our showroom in Al Quoz, Monday to Saturday, 9:00 to 18:00." },
   { q: "Do you make private label and custom drinks?", a: "Yes. Our R&D lab develops signature drinks for chains and private label products for brands, and our factory produces them." },

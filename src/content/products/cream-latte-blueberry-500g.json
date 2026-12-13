@@ -11,8 +11,8 @@
   "packGrams": null,
   "gtin": null,
   "description": [
-    "Cream Latte is a popular drink loved for its rich, creamy texture and smooth coffee flavor.",
-    "Our premix powder makes it easy to prepare without the need for fresh cream, working perfectly with dairy or plant-based milk."
+    "Cream Latte Blueberry: 15 g cream latte base + 20 g coffee + 200 ml milk, 25 cups from one 500 g pouch.",
+    "The base contains no coffee: the barista adds a fresh espresso. Works with plant milk and over ice. Shelf life 18 months."
   ],
   "numbers": {
     "dose": "15 g cream latte base + 20 g coffee + 200 ml milk",
@@ -46,7 +46,7 @@
       "a": "Drive - thru profitability relies on extreme speed of service. The Cream Latte base instantizes immediately under standard steam pressure, cutting multiple assembly steps and maximizing hourly vehicle throughput during morning rushes."
     },
     {
-      "q": "Does the cream base mask the underlying coffee flavor?",
+      "q": "Does the cream base mask the underlying coffee flavour?",
       "a": "No. The lipid structure is precisely balanced to enhance, rather than overpower, the espresso profile. It provides a rich dairy foundation while allowing specialty coffee notes to cut through perfectly."
     }
   ]

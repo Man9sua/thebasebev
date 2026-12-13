@@ -68,7 +68,7 @@ A correct matrix fails if the bar mixes allergens by accident:
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. Product specifications are available for the bases you shortlist, so your allergen matrix can be filled before the first order. There is no minimum order, lead time starts from 15 days and samples are free.
+THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. Product specifications are available for the bases you shortlist, so your allergen matrix can be filled before the first order. You can order from one pack, lead time starts from 15 days and samples are free.
 
 ## FAQ
 

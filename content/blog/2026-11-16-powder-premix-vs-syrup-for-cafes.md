@@ -64,7 +64,7 @@ Compare **cost per cup**, not price per kilogram or per litre.
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, from chai, chocolate and frappe to iced tea, cordial and sugar syrup, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. There is no minimum order, lead time starts from 15 days, and samples are free, so a café can run the side by side test above before committing to stock.
+THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, from chai, chocolate and frappe to iced tea, cordial and sugar syrup, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days, and samples are free, so a café can run the side by side test above before committing to stock.
 
 ## FAQ
 

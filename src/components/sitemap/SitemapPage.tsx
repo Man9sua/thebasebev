@@ -88,7 +88,7 @@ export function SitemapPage() {
       <div className={styles.container}>
         <header className={styles.intro}>
           <h1>Sitemap</h1>
-          <p>Every page of the Base: company, services, {CATALOG_PRODUCTS.length} product categories, quality, resources and our {DISTRIBUTOR_MARKETS.length} markets.</p>
+          <p>Every page of The Base: company, services, {CATALOG_PRODUCTS.length} product categories, quality, resources and our {DISTRIBUTOR_MARKETS.length} markets.</p>
         </header>
         <nav className={styles.sitemap} aria-label="Website sitemap">
           <div className={styles.primaryGrid}>

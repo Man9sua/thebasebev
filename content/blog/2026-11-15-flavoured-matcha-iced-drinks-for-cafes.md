@@ -98,7 +98,7 @@ Yes, and many cafés keep both. Pure powder is for guests who order a plain matc
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including flavoured matcha bases, pure matcha, butterfly pea and hojicha powders, [chai latte](/chai-latte) and frappe. Bases are medium sweet, work with plant milk and can be served iced. There is no minimum order, lead time starts from 15 days, and the team helps cafés and chains build signature drinks and full menus.
+THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including flavoured matcha bases, pure matcha, butterfly pea and hojicha powders, [chai latte](/chai-latte) and frappe. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days, and the team helps cafés and chains build signature drinks and full menus.
 
 ## FAQ
 

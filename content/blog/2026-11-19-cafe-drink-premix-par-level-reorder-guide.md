@@ -86,7 +86,7 @@ Store bases sealed and dry, and rotate stock first in, first out.
 
 ## Where THE BASE fits
 
-THE BASE is a Dubai based manufacturer of dry beverage bases and pure powders with its own factory in the UAE, certified Halal, HACCP and ISO 22000. There is **no minimum order** and lead time starts **from 15 days**, so a café can order to its real par instead of a supplier's case quantity. The range covers 600+ flavours across 24 product lines, including [Chai Latte](/chai-latte), [Iced Tea](/iced-tea) and [Chocolate](/chocolate). Every base has a standard dose, so usage is predictable.
+THE BASE is a Dubai based manufacturer of dry beverage bases and pure powders with its own factory in the UAE, certified Halal, HACCP and ISO 22000. You can order **from one pack** and lead time starts **from 15 days**, so a café can order to its real par instead of a supplier's case quantity. The range covers 600+ flavours across 24 product lines, including [Chai Latte](/chai-latte), [Iced Tea](/iced-tea) and [Chocolate](/chocolate). Every base has a standard dose, so usage is predictable.
 
 ## FAQ
 
@@ -104,6 +104,6 @@ Shelf life depends on the product, so follow the best before date on each pack a
 
 ### Is there a minimum order with THE BASE?
 
-No. There is no minimum order, lead time starts from 15 days and free samples are available.
+No. You can order from one pack, lead time starts from 15 days and free samples are available.
 
 Request free samples at [/contacts](/contacts) or visit the THE BASE showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.

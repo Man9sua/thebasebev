@@ -84,7 +84,7 @@ Run the taste trial blind, with the staff who will make the drinks, and check ho
 
 ## Where THE BASE fits
 
-THE BASE is a Dubai based maker of dry beverage bases and pure powders, with its own factory in the UAE and Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including [chai latte](/chai-latte), [chocolate](/chocolate) and [frappe](/frappe), and is used in 5,000+ outlets in 26 countries. There is no minimum order, lead time starts from 15 days and samples are free, which makes it simple to include in a trial round. For chains, the team develops custom bases and signature drinks, helps with menu development and runs masterclasses for groups of 20+.
+THE BASE is a Dubai based maker of dry beverage bases and pure powders, with its own factory in the UAE and Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including [chai latte](/chai-latte), [chocolate](/chocolate) and [frappe](/frappe), and is used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days and samples are free, which makes it simple to include in a trial round. For chains, the team develops custom bases and signature drinks, helps with menu development and runs masterclasses for groups of 20+.
 
 ## FAQ
 

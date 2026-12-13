@@ -55,11 +55,11 @@ export function ShowroomPage() {
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h1 id="showroom-title">Taste the range in Al Quoz</h1>
-          <p>Book a free tasting at the Base showroom in Dubai. Try our beverage ingredients on a working bar and leave with recipes for your menu.</p>
+          <p>Book a free tasting at The Base showroom in Dubai. Try our beverage ingredients on a working bar and leave with recipes for your menu.</p>
           <ul className={styles.facts}>
             {VISIT.map((item) => <li key={item.title}><strong>{item.title}</strong><span>{item.text}</span></li>)}
           </ul>
-          <iframe className={styles.map} src={MAP_EMBED} title="Map: the Base showroom, Al Quoz Industrial Area 2, Dubai" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          <iframe className={styles.map} src={MAP_EMBED} title="Map: The Base showroom, Al Quoz Industrial Area 2, Dubai" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
           <a href={DIRECTIONS_HREF} target="_blank" rel="noopener">Get directions</a>
         </div>
 

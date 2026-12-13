@@ -1,7 +1,7 @@
 const BRAND = /\b(?:THE BASE|The Base)\b(?! (?:BEVERAGE|Beverage))/g;
 
 export function brandCase(text: string) {
-  return text.replace(BRAND, "the Base");
+  return text.replace(BRAND, "The Base");
 }
 
 export function brandCaseHtml(html: string) {
@@ -17,7 +17,7 @@ export function brandCaseHtml(html: string) {
 }
 
 // The blog always writes the brand as "The Base" (owner's rule, Dec 2026).
-// Only the brand forms are touched: "THE BASE", "the Base", "The Base". A plain
+// Only the brand forms are touched: "THE BASE", "The Base", "The Base". A plain
 // "the base" (a drink base) stays as it is.
 const BLOG_BRAND = /\b(?:THE BASE|[Tt]he Base)\b/g;
 

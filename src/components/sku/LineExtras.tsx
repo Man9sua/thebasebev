@@ -61,7 +61,7 @@ export function LineExtras({ line, name }: { line: string; name: string }) {
       <section className={`${styles.section} ${styles.custom}`} aria-labelledby={`custom-${line}`}>
         <div>
           <h2 id={`custom-${line}`} className={styles.title}>Need your own {name.toLowerCase()} flavour?</h2>
-          <p>Our lab develops a custom flavour for your menu or your brand, then our factory makes it. Lead time from 15 days, no minimum order.</p>
+          <p>Our lab develops a custom flavour for your menu or your brand, then our factory makes it. Launch from 15 days, minimum order 500 kg per new product.</p>
         </div>
         <SiteLink href="/rnd#rnd-form" className="ds-btn-primary">Brief our lab</SiteLink>
       </section>

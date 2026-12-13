@@ -84,7 +84,7 @@ From the powder supplier, ask for:
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases and pure powders in its own UAE factory, with Halal, HACCP and ISO 22000 certification. Its vending line is formulated for machines at 20 g per 8 oz cup, and the Dubai lab adapts flavours and dosing to a specific machine model. The wider range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries. There is no minimum order, lead time starts from 15 days, and samples are free.
+THE BASE makes dry beverage bases and pure powders in its own UAE factory, with Halal, HACCP and ISO 22000 certification. Its vending line is formulated for machines at 20 g per 8 oz cup, and the Dubai lab adapts flavours and dosing to a specific machine model. The wider range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days, and samples are free.
 
 ## FAQ
 

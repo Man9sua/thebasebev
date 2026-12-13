@@ -19,9 +19,9 @@ const milkshakeFaq = [
   { q: "How many cups does one pack make?", a: "One 500 g doypack makes 17 cups of 12 oz, at 30 g of base per cup." },
   { q: "Can I make it without ice?", a: "Yes. Blend with cold milk for a lighter shake. Ice gives the classic thick texture." },
   { q: "Will it hold up for delivery?", a: "The foam holds and does not separate, so the shake arrives looking the way it left the bar." },
-  { q: "Is it Halal certified?", a: "Yes. All the Base products are made in HACCP-audited, Halal-certified production in the UAE." },
+  { q: "Is it Halal certified?", a: "Yes. All The Base products are made in HACCP-audited, Halal-certified production in the UAE." },
   { q: "Where can I find ingredients and allergens?", a: "Each flavour has its own spec sheet with ingredients, allergens, nutrition and storage. Ask your distributor for the sheet for your flavour." },
-  { q: "Where can I buy it in my country?", a: "Through your local the Base distributor. Use Find your distributor to see contacts for your country." },
+  { q: "Where can I buy it in my country?", a: "Through your local The Base distributor. Use Find your distributor to see contacts for your country." },
 ];
 
 const frappeFaq = [
@@ -33,7 +33,7 @@ const frappeFaq = [
   { q: "How do I finish it like a café?", a: "Add 20–25 ml of purée or syrup, coat the inside of the cup with caramel or chocolate topping and top with a topping, cheese foam or cold foam." },
   { q: "Will it hold up for delivery?", a: "The texture holds and does not separate, so the frappe arrives looking the way it left the bar." },
   { q: "Is it Halal certified?", a: "Yes. Made in a HACCP and ISO 22000:2018 certified facility in the UAE, Halal certified." },
-  { q: "Where can I buy it in my country?", a: "Through your local the Base distributor. Use Find your distributor to see contacts for your country." },
+  { q: "Where can I buy it in my country?", a: "Through your local The Base distributor. Use Find your distributor to see contacts for your country." },
 ];
 
 const nutrition: Record<Blend, NutritionSet[]> = {
@@ -91,7 +91,7 @@ function BlendHero({ kind, product, assets }: ProductPageProps & { kind: Blend }
 }
 
 const milkshakeRecipe = [
-  { ingredient: "the Base Milkshake", amount: "30 g" },
+  { ingredient: "The Base Milkshake", amount: "30 g" },
   { ingredient: "Dairy or plant-based milk", amount: "200 ml" },
   { ingredient: "Ice cubes", amount: "100 ml" },
   { ingredient: "Your syrup or topping", amount: "To taste" },
@@ -105,7 +105,7 @@ const milkshakeMethod = [
 
 const frappeMethod = [
   { label: "Milk", value: "200 ml", note: "Any fat content or plant-based" },
-  { label: "the Base", value: "35 g", note: "One scoop" },
+  { label: "The Base", value: "35 g", note: "One scoop" },
   { label: "Espresso", value: "30 ml", note: "One shot" },
   { label: "Ice", value: "150 g", note: "Cubes" },
   { label: "Blend 30 seconds", value: "16 oz cup", note: "Smooth and well combined" },
@@ -164,7 +164,7 @@ function MenuGallery({ kind, assets }: { kind: Blend; assets: ProductPageProps["
         {menuPhotos[kind].map((photo) => (
           <div key={photo.src} className={local.menuPhoto}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img {...photo} sizes={`(max-width: 1023px) 46vw, calc((min(100vw, 1920px) - 192px) / ${milkshake ? 4 : 5})`} alt={`${milkshake ? "Milkshake" : "Frappe"} made with the Base`} loading="lazy" decoding="async" />
+            <img {...photo} sizes={`(max-width: 1023px) 46vw, calc((min(100vw, 1920px) - 192px) / ${milkshake ? 4 : 5})`} alt={`${milkshake ? "Milkshake" : "Frappe"} made with The Base`} loading="lazy" decoding="async" />
           </div>
         ))}
       </div>

@@ -72,7 +72,7 @@ It gives non chocolate drinkers a seasonal option and uses the same steaming rou
 
 THE BASE makes dry beverage bases in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The flavoured lines used above sit in the [chocolate range](/chocolate) and the [Raf range](/raf-coffee); hojicha and other pure tea powders sit with [matcha](/matcha). There are 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries.
 
-For cafés, the practical terms are: no minimum order, lead time from 15 days and free samples. Bases are medium sweet, work with plant milk and can also be served iced. For chains, the team develops signature drinks and custom bases, helps with menu development and runs masterclasses for groups of 20+.
+For cafés, the practical terms are: orders from one pack, lead time from 15 days and free samples. Bases are medium sweet, work with plant milk and can also be served iced. For chains, the team develops signature drinks and custom bases, helps with menu development and runs masterclasses for groups of 20+.
 
 ## FAQ
 

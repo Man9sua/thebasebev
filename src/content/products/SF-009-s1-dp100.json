@@ -11,7 +11,8 @@
   "packGrams": 100,
   "gtin": null,
   "description": [
-    "Sugar Free is a convenient premix powder to enhance any drink with a bold, recognizable flavor without the added sweetness."
+    "Sugar Free Mango 100 × 1 g: 1 g sugar free base + 200 ml milk, 100 cups from one 100 × 1 g sachets.",
+    "No added sugar. Shelf life 18 months."
   ],
   "numbers": {
     "dose": "1 g sugar free base + 200 ml milk",
@@ -46,7 +47,7 @@
     },
     {
       "q": "Do your sugar - free products have a bitter chemical aftertaste?",
-      "a": "We utilize advanced multi - sweetener blending technology to mimic the exact flavor curve of sucrose. This guarantees a clean, natural finish without the astringent aftertaste commonly associated with basic zero - calorie syrups."
+      "a": "We utilize advanced multi - sweetener blending technology to mimic the exact flavour curve of sucrose. This guarantees a clean, natural finish without the astringent aftertaste commonly associated with basic zero - calorie syrups."
     }
   ]
 }

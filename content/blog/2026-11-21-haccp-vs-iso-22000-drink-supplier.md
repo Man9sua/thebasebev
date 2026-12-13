@@ -70,7 +70,7 @@ THE BASE makes dry beverage bases and pure powders in its own factory in the UAE
 For buyers this means:
 
 - Certificates and product specifications for lines such as [Chai Latte](/chai-latte), [Frappe](/frappe) and [Matcha](/matcha) are available on request.
-- No minimum order, lead time from 15 days, free samples for trials.
+- Order from one pack, lead time from 15 days, free samples for trials.
 - Custom bases and signature drinks for chains, plus help with menu development.
 
 Requests for documents go to sales@thebasebev.com or through the [contacts page](/contacts).

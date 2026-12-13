@@ -10,8 +10,8 @@ const faq = [
     q: "How do I make it at home?",
     a: "Each pouch has the recipe on the back and a QR code with video instructions. Most drinks need only milk or water.",
   },
-  { q: "Can my café sell these?", a: "Yes. Order through your local the Base distributor and ask about shelf displays and price cards." },
-  { q: "Where can I buy online?", a: "In the the Base online shop." },
+  { q: "Can my café sell these?", a: "Yes. Order through your local The Base distributor and ask about shelf displays and price cards." },
+  { q: "Where can I buy online?", a: "In the The Base online shop." },
 ];
 
 export function AtHomePage({ product }: ProductPageProps) {

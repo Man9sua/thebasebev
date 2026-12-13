@@ -23,7 +23,7 @@ Use the same checklist for every supplier before a trial:
 1. **Certificates on file**: Halal, HACCP and ISO 22000 at minimum for most GCC hotel groups. Ask for current copies, not a logo on a brochure.
 2. **One dose per drink**: a fixed gram dose per cup, so a banquet attendant and a trained barista get the same result.
 3. **Cross outlet use**: bases that work hot, iced and with plant milk, so one SKU covers several menus.
-4. **Order flexibility**: low or no minimum order, so a single property can trial without a chain wide commitment.
+4. **Order flexibility**: a low minimum order, so a single property can trial without a chain wide commitment.
 5. **Lead time you can plan around**: a stated lead time lets you set par levels before peak season.
 6. **Custom development**: the option to build a signature drink for the property or brand.
 
@@ -52,7 +52,7 @@ For iced tea that also means 15 litres of water and 15 kg of ice per 100 cups. P
 
 THE BASE is a Dubai manufacturer of dry beverage bases and pure powders with its own factory in the UAE. Products are **Halal, HACCP and ISO 22000 certified**, with 600+ flavours across 24 product lines, supplied to 5,000+ outlets in 26 countries.
 
-For hotels this means no minimum order, lead time from 15 days and free samples for a trial. Bases are medium sweet, work with plant milk and can be served iced. The team develops signature drinks and custom bases, helps with menu development, and runs masterclasses for groups of 20 or more, which suits training banquet and outlet staff together.
+For hotels this means orders from one pack, lead time from 15 days and free samples for a trial. Bases are medium sweet, work with plant milk and can be served iced. The team develops signature drinks and custom bases, helps with menu development, and runs masterclasses for groups of 20 or more, which suits training banquet and outlet staff together.
 
 ## FAQ
 

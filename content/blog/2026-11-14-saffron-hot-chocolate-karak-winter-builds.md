@@ -83,7 +83,7 @@ Our bases work with plant milk, so oat or almond milk can replace dairy at the s
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases and pure powders in its own UAE factory, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including chocolate, chai latte, Raf and cream latte bases, and is used in 5,000+ outlets in 26 countries. There is no minimum order, lead time starts from 15 days, and the team helps cafés and chains build seasonal menus and signature drinks. For training, we run masterclasses for groups of 20+.
+THE BASE makes dry beverage bases and pure powders in its own UAE factory, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including chocolate, chai latte, Raf and cream latte bases, and is used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days, and the team helps cafés and chains build seasonal menus and signature drinks. For training, we run masterclasses for groups of 20+.
 
 ## FAQ
 

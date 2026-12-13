@@ -1,4 +1,5 @@
 import styles from "./AboutHero.module.css";
+import { SITE_FACTS } from "@/content/site-facts";
 
 const FEATURES = [
   {
@@ -10,7 +11,7 @@ const FEATURES = [
     text: "Order size and delivery schedule agreed with each client.",
   },
   {
-    title: "Launch in 14 days",
+    title: SITE_FACTS.launchTime,
     text: "From approved sample to first production run.",
   },
   {
@@ -45,7 +46,7 @@ export function AboutHero() {
             sizes="(max-width: 1023px) calc(100vw - 24px), min(1312px, calc(100vw - 8.888vw))"
             width={1312}
             height={984}
-            alt="the Base showroom in Dubai"
+            alt="The Base showroom in Dubai"
             fetchPriority="high"
             decoding="async"
           />

@@ -13,25 +13,25 @@ type PresetRow = [name: string, price: number, pack: number, unit: Unit, use: nu
 
 export const PRESETS = {
   "Iced Raf": [
-    ["the Base Raf base", 90, 1000, "g", 30],
+    ["The Base Raf base", 90, 1000, "g", 30],
     ["Milk", 7, 1000, "ml", 180],
     ["Espresso beans", 120, 1000, "g", 18],
     ["Cup and lid", 40, 50, "pc", 1],
   ],
   "Matcha latte": [
-    ["the Base Matcha", 160, 1000, "g", 20],
+    ["The Base Matcha", 160, 1000, "g", 20],
     ["Milk", 7, 1000, "ml", 220],
     ["Cup and lid", 40, 50, "pc", 1],
   ],
   "Frappé": [
-    ["the Base Frappé base", 85, 1000, "g", 40],
+    ["The Base Frappé base", 85, 1000, "g", 40],
     ["Milk", 7, 1000, "ml", 150],
     ["Espresso beans", 120, 1000, "g", 18],
     ["Whipped cream", 30, 1000, "g", 15],
     ["Cup, lid and straw", 50, 50, "pc", 1],
   ],
   "Hot chocolate": [
-    ["the Base Hot chocolate", 80, 1000, "g", 30],
+    ["The Base Hot chocolate", 80, 1000, "g", 30],
     ["Milk", 7, 1000, "ml", 220],
     ["Cup and lid", 40, 50, "pc", 1],
   ],
@@ -90,9 +90,9 @@ export const T = {
   perDay: "Drinks sold a day",
   monthly: "Profit a month",
   dl: "Download PDF",
-  cmpTitle: "the Base or from scratch",
+  cmpTitle: "The Base or from scratch",
   cmpLead: "The same drink made with our base, and with syrups, sauces and powders mixed at the bar.",
-  withBase: "With the Base",
+  withBase: "With The Base",
   withBaseNote: "One scoop. Same taste every cup.",
   altName: "Syrup and sauce",
   altNote: "Enter your current cost and time for this drink.",
@@ -101,7 +101,7 @@ export const T = {
   moneyMonth: "Money a month",
   timeMonth: "Barista time a month",
   hours: "h",
-  foot: "Most cafés keep drink cost at 20 to 30% of the price without VAT. Prices for the Base products come from your distributor.",
+  foot: "Most cafés keep drink cost at 20 to 30% of the price without VAT. Prices for The Base products come from your distributor.",
   drink: "Your drink",
   remove: "Remove",
 } as const;

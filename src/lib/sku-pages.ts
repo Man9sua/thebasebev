@@ -80,7 +80,7 @@ function build(content: SkuContent): SkuPage {
     // A page goes into search, the sitemap and the Merchant Center feed only when nothing is a placeholder.
     complete: missing.length === 0,
     title: clip(`${content.name} | The Base`, 60),
-    description: clip(`${content.name}, ${content.pack}, made in the UAE by The Base.${dose} No minimum order, lead time from 15 days.`, 155),
+    description: clip(`${content.name}, ${content.pack}, made in the UAE by The Base.${dose} Order from one pack, lead time from 15 days.`, 155),
   };
 }
 

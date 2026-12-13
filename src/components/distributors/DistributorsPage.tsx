@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SITE_FACTS } from "@/content/site-facts";
 import { PageAnchor } from "@/components/site/PageAnchor";
 import { SiteLink } from "@/components/site/SiteLink";
 import catalogTiles from "@/data/catalog-tiles.json";
@@ -57,8 +58,8 @@ const STEPS = [
 const TIERS = [
   {
     name: "Starter",
-    entryLabel: "Minimum order",
-    entryValue: "MOQ 500 kg",
+    entryLabel: "Catalogue",
+    entryValue: "Order from one pack",
     featured: false,
     cta: "Apply",
     items: ["Wholesale pricing", "Digital brochures", "Sample kit", "Email support"],
@@ -108,7 +109,7 @@ const DEFAULT_TIER = "Regional";
 const FAQ = [
   {
     q: "What is the minimum first order?",
-    a: "MOQ is 500 kg, and you can mix it across product lines.",
+    a: "Catalogue products have no minimum: you order from one pack and mix any product lines. A minimum of 500 kg applies only to a new product we develop under your brand.",
   },
   {
     q: "Do you offer exclusive territory rights?",
@@ -155,7 +156,7 @@ export function DistributorsPage() {
 
           <div className={styles.heroFoot}>
             <p className={styles.heroLede}>
-              {CATALOG_PRODUCTS.length} categories from our own plant in the UAE, 18 months shelf life, no
+              {SITE_FACTS.productLinesLabel} from our own plant in the UAE, 18 months shelf life, no
               refrigeration. Built to move across 26 markets.
             </p>
             <div className={styles.heroActions}>
@@ -295,7 +296,7 @@ export function DistributorsPage() {
               you will carry
             </h2>
             <SiteLink href="/shop" className={styles.rangeLink}>
-              See all {CATALOG_PRODUCTS.length} categories <ChevronRight className="ds-chevron" />
+              See all {SITE_FACTS.productLines} product lines <ChevronRight className="ds-chevron" />
             </SiteLink>
           </div>
 
@@ -305,7 +306,7 @@ export function DistributorsPage() {
                 <span className={styles.rangeMedia}>
                   {product.rangeImage && <Image
                     src={product.rangeImage}
-                    alt={`${product.name} beverage base by the Base`}
+                    alt={`${product.name} beverage base by The Base`}
                     fill
                     sizes="(max-width: 47.9375rem) 46vw, (max-width: 63.9375rem) 31vw, 25vw"
                     loading="lazy"
@@ -318,7 +319,7 @@ export function DistributorsPage() {
           </div>
 
           <SiteLink href="/shop" className={styles.rangeButton}>
-            See all {CATALOG_PRODUCTS.length} categories
+            See all {SITE_FACTS.productLines} product lines
           </SiteLink>
         </div>
       </section>

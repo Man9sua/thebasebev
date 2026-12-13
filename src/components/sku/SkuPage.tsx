@@ -14,7 +14,7 @@ const DASH = "On request";
 
 // Company facts that hold for every SKU; they fill the FAQ up to four questions.
 const FACT_FAQ = [
-  { q: "Is there a minimum order?", a: `No. ${SITE_FACTS.minimumOrder}, ${SITE_FACTS.leadTime.toLowerCase()}.` },
+  { q: "Is there a minimum order?", a: `This product ships from one pack, ${SITE_FACTS.leadTime.toLowerCase()}. ${SITE_FACTS.newProductMinimum} developed for your brand.` },
   { q: "How much is delivery in the UAE?", a: "AED 30 per order, free from AED 500." },
   { q: "Which certificates do you have?", a: `${SITE_FACTS.certificates.join(", ")}. Made in our own factory in the UAE.` },
   { q: "Can I get a sample first?", a: "Yes. Samples for cafés are free. Ask on WhatsApp or visit the showroom in Al Quoz, Mon to Sat 9:00 to 18:00." },
