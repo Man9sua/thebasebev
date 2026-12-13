@@ -67,10 +67,11 @@ const faq = [
 export function ToppingPage({ product, assets }: ProductPageProps) {
   const hero = productImage(SLUG, "hero", [600, 1000]);
   const serves = [
-    { ...hero, alt: "Topping serve" },
-    ...Array.from({ length: 5 }, (_, i) => ({
+    { ...hero, alt: "Drink with whipped topping", name: "Drink with whipped topping" },
+    ...["Iced mocha with whipped topping", "Iced coffee with chocolate and cream", "Caramel frappe with whipped topping", "Matcha latte with topping and wafer", "Iced latte with topping and cone"].map((name, i) => ({
       ...productImage(SLUG, `serve-${i + 2}`, [640, 1000]),
-      alt: "Topping serve",
+      alt: name,
+      name,
     })),
   ];
 

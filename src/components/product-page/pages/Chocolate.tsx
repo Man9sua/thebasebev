@@ -63,9 +63,9 @@ const faq = [
 export function ChocolatePage({ product, assets }: ProductPageProps) {
   const hero = productImage(SLUG, "hero", [600, 1000]);
   const serves = [
-    { ...hero, alt: "Hot chocolate serve" },
-    { ...productImage(SLUG, "serve-2", [640, 997]), alt: "Hot chocolate serve" },
-    { ...productImage(SLUG, "serve-3", [640, 982]), alt: "Hot chocolate serve" },
+    { ...hero, alt: "Hot chocolate", name: "Hot chocolate" },
+    { ...productImage(SLUG, "serve-2", [640, 997]), alt: "Hot chocolate with cookie and cream", name: "Hot chocolate with cookie and cream" },
+    { ...productImage(SLUG, "serve-3", [640, 982]), alt: "Hot chocolate with cream and orange zest", name: "Hot chocolate with cream and orange zest" },
   ];
 
   return (

@@ -63,13 +63,26 @@ const faq = [
   },
 ];
 
+const SERVE_NAMES = [
+  "Raf with caramel crumble",
+  "Raf with cream and orange zest",
+  "Raf with wafer and cream",
+  "Raf with cookie and cream",
+  "Raf with chocolate cream",
+  "Raf with orange and chocolate drizzle",
+  "Raf with chocolate drizzle",
+  "Iced raf with waffle",
+  "Iced raf with berry layer",
+];
+
 export function RafCoffeePage({ product, assets }: ProductPageProps) {
   const hero = productImage(SLUG, "hero", [600, 1000]);
   const serves = [
-    { ...hero, alt: "Raf coffee serve" },
-    ...Array.from({ length: 9 }, (_, i) => ({
+    { ...hero, alt: "Raf coffee", name: "Raf coffee" },
+    ...SERVE_NAMES.map((name, i) => ({
       ...productImage(SLUG, `serve-${i + 2}`, [640, SERVE_MAX[i + 2] ?? 1000]),
-      alt: "Raf coffee serve",
+      alt: name,
+      name,
     })),
   ];
 
