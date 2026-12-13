@@ -91,8 +91,7 @@ export function FlavorPicker({
             </h2>
             <p className={styles.meta}>
               {price ?? "-"}
-              {weight ? <span className={styles.metaDot}>·</span> : null}
-              {weight ? `${weight} pouch` : null}
+              {weight ? `, ${weight} pouch` : null}
             </p>
           </div>
           <button
@@ -116,7 +115,7 @@ export function FlavorPicker({
         <div className={styles.body}>
           <p className={styles.count} id={`flavor-count-${slug}`}>
             {flavors.length} flavours
-            {total > 0 ? ` · ${total} in cart` : ""}
+            {total > 0 ? `, ${total} in cart` : ""}
           </p>
 
           <div
