@@ -66,7 +66,7 @@ const faq = [
   },
   {
     q: "Where can I buy it in my country?",
-    a: "Through our distributors in 26 countries. Find yours on the Distributors page.",
+    a: "Through our distributors in 17 countries. Find yours on the Distributors page.",
   },
 ];
 
