@@ -265,6 +265,13 @@ data.posts = data.posts
 const paths = new Set(data.posts.map((post) => post.path));
 if (paths.size !== data.posts.length) throw new Error("Two posts share a path");
 
+// Posts are stored under /tpost/<uid>-<slug> and served at /blog/<slug>
+// (src/lib/post-paths.ts). The route list holds the public path.
+const publicPaths = new Set(data.posts.map((post) => `/blog/${post.path.replace(/^\/tpost\/[a-z0-9]+-/i, "").toLowerCase()}`));
+if (publicPaths.size !== data.posts.length) throw new Error("Two posts share a slug");
+paths.clear();
+for (const publicRoute of publicPaths) paths.add(publicRoute);
+
 const routes = JSON.parse(await readFile(ROUTES_PATH, "utf8"));
 // The Blog index is split into crawlable pages of 12: /resources/blog/page/2 and on.
 const PAGE_SIZE = 12;

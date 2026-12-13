@@ -8,10 +8,12 @@ const siteSource = fs.readFileSync("src/lib/site-pages.ts", "utf8");
 const nativeRoutes = readNativeRoutes(siteSource);
 const nextConfig = fs.readFileSync("next.config.ts", "utf8");
 const glossaryContent = JSON.parse(fs.readFileSync("src/data/glossary-content.json", "utf8"));
-const glossaryRoutes = glossaryContent.entries.map((entry) => entry.path);
+// Stored under /tpost/<uid>-<slug>, served at /glossary/<slug> and /blog/<slug> (src/lib/post-paths.ts).
+const publicSlug = (value) => value.replace(/^\/tpost\/[a-z0-9]+-/i, "").toLowerCase();
+const glossaryRoutes = glossaryContent.entries.map((entry) => `/glossary/${publicSlug(entry.path)}`);
 const blogContent = JSON.parse(fs.readFileSync("src/data/blog-content.json", "utf8"));
 const blogPageRoutes = Array.from({ length: Math.max(0, Math.ceil(blogContent.posts.length / 12) - 1) }, (_, index) => `/resources/blog/page/${index + 2}`);
-const blogRoutes = [...blogContent.posts.map((post) => post.path), ...blogPageRoutes];
+const blogRoutes = [...blogContent.posts.map((post) => `/blog/${publicSlug(post.path)}`), ...blogPageRoutes];
 const publicRoutePaths = JSON.parse(fs.readFileSync("src/data/public-route-paths.json", "utf8"));
 const publicPath = (route) => route === "/" ? "/ae" : `/ae${route}`;
 

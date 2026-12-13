@@ -74,18 +74,18 @@ const redirects = new Map([
   ["/sa/wholesale-strategy", "/sa/distributors"],
   [
     "/tpost/vb9gvbp5m1-the-unmanned-cafe-is-already-here-its-we",
-    publicPath("/tpost/vb9gvbp5m1-unmanned-cafs-have-one-weak-link-ingredi"),
+    publicPath("/blog/unmanned-cafs-have-one-weak-link-ingredi"),
   ],
   [
     "/tpost/gflfp1fx41-why-matcha-belongs-on-your-menu-the-numb",
-    publicPath("/tpost/gflfp1fx41-the-numbers-behind-matchas-green-rush"),
+    publicPath("/blog/the-numbers-behind-matchas-green-rush"),
   ],
   [
     "/tpost/eljzud0n91-karak-and-masala-are-different-builds-on",
-    publicPath("/tpost/eljzud0n91-one-sku-two-builds-30-seconds"),
+    publicPath("/blog/one-sku-two-builds-30-seconds"),
   ],
-  ["/tpost/je9sca5h71-brix", publicPath("/tpost/j6bavd35i1-brix")],
-  ["/ae/tpost/je9sca5h71-brix", publicPath("/tpost/j6bavd35i1-brix")],
+  ["/tpost/je9sca5h71-brix", publicPath("/glossary/brix")],
+  ["/ae/tpost/je9sca5h71-brix", publicPath("/glossary/brix")],
 ]);
 
 const failures = [];
