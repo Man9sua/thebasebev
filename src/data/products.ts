@@ -51,7 +51,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Matcha beverage base with a clean, balanced profile that holds its colour hot or iced, built for repeatable service.",
     image: "/images/tild3865-3461-4539-a437-323236316538__group_907_2.png",
-    price: "70.42 AED",
+    price: "30.81 AED",
     backgroundColor: "#53a967",
   },
   {
