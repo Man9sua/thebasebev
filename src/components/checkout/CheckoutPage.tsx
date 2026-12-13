@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { FormEvent, useCallback, useMemo, useRef, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCart } from "@/components/cart/useCart";
 import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { DeliveryProgress } from "@/components/shop/DeliveryProgress";
@@ -25,6 +25,7 @@ import { getFirstTouchAttribution } from "@/components/forms/first-touch";
 import { stripeSessionMode } from "@/lib/stripe-mode";
 import { useShopPaymentConfig } from "./useShopPaymentConfig";
 import styles from "./CheckoutPage.module.css";
+import { trackEvent } from "@/lib/tracking";
 
 type Fields = {
   name: string;
@@ -183,6 +184,18 @@ export function CheckoutPage() {
   const totalLabel = quote.total === null ? "Awaiting quote" : formatShopMoney(quote.total);
   const submitLabel = pending ? "Please wait…" : quoteNeeded ? "Request order quote" : "Continue to secure payment";
   const caption = quoteNeeded ? "Our team confirms your order before payment." : "You will continue to secure payment on Stripe.";
+
+  // GA4 begin_checkout, once per visit to the checkout with a filled basket.
+  const checkoutTracked = useRef(false);
+  useEffect(() => {
+    if (checkoutTracked.current || !cart.ready || lines.length === 0) return;
+    checkoutTracked.current = true;
+    trackEvent("begin_checkout", {
+      currency: "AED",
+      value: quote.total === null ? undefined : quote.total / 100,
+      items: lines.map((line) => ({ item_id: line.product.slug, item_name: line.product.name, item_variant: line.flavor, quantity: line.quantity })),
+    });
+  }, [cart.ready, lines, quote.total]);
 
   function updateField(key: keyof Fields, value: string) {
     setFields((current) => ({ ...current, [key]: value }));

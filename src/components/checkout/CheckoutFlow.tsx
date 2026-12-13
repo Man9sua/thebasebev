@@ -13,6 +13,7 @@ import type { ShopKind } from "@/data/shop";
 import { combineShopBaskets } from "@/lib/shop-basket";
 import styles from "./CheckoutReturn.module.css";
 import { stripeSessionMode } from "@/lib/stripe-mode";
+import { trackEvent } from "@/lib/tracking";
 
 type VerifiedPayment = {
   sessionId: string;
@@ -62,6 +63,19 @@ function PaymentReturn({ sessionId, requestedCountry }: { sessionId: string; req
     void verify();
     return () => { controller.abort(); if (timer) clearTimeout(timer); };
   }, [sessionId]);
+
+  // GA4 purchase, once per Stripe session (reloads of the return page do not count twice).
+  useEffect(() => {
+    if (!confirmed || !payment || payment.testMode || typeof payment.total !== "number") return;
+    const key = `tb_purchase_${sessionId}`;
+    try {
+      if (window.localStorage.getItem(key)) return;
+      window.localStorage.setItem(key, "1");
+    } catch {
+      // Storage blocked: still report once for this render.
+    }
+    trackEvent("purchase", { transaction_id: sessionId, value: payment.total / 100, currency: "AED", order_kind: payment.kind });
+  }, [confirmed, payment, sessionId]);
 
   useEffect(() => {
     if (!confirmed || !payment || !cart.ready || !sampleCart.ready) return;
