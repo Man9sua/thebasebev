@@ -339,6 +339,31 @@ const REMOVED_BODY_RECORDS: Record<string, readonly string[]> = {
   "page62576005.html": ["rec2489072221"],
 };
 
+// Tilda popup forms (#form, #flavor, #brand-flavor) are replaced by the single
+// /contacts form: the popup wrappers and their form records are removed and the
+// triggers link to /contacts with the matching request type.
+const POPUP_TARGETS: Readonly<Record<string, string>> = {
+  "#form": "/contacts?type=order",
+  "#flavor": "/contacts?type=private-label",
+  "#brand-flavor": "/contacts?type=private-label",
+};
+
+function retireLegacyPopups(source: string) {
+  const records = [...source.matchAll(/<div id="(rec\d+)"[^>]*data-record-type="1093"[\s\S]*?data-popup-rec-ids="([^"]*)"/g)];
+  let result = source;
+  for (const [, wrapper, contents] of records) {
+    result = dropRecord(result, wrapper);
+    for (const id of contents.split(",").map((value) => value.trim()).filter(Boolean)) result = dropRecord(result, `rec${id}`);
+  }
+  // The legacy CTA script also pushed whatsapp_click / phone_click; the site-wide
+  // tracker sends those now, so the legacy copies are renamed to avoid double counting.
+  result = result.replace(/name: "(whatsapp_click|phone_click)"/g, 'name: "legacy_$1"');
+  return result.replace(
+    /\bhref=(["'])(?:(?:https?:\/\/(?:www\.)?thebasebev\.com)?\/?)(#form|#flavor|#brand-flavor)\1/gi,
+    (_whole, quote: string, hook: string) => `href=${quote}${POPUP_TARGETS[hook.toLowerCase()]}${quote}`,
+  );
+}
+
 function dropTemplateDebris(source: string, file: string) {
   return (REMOVED_BODY_RECORDS[file] ?? []).reduce(dropRecord, source);
 }
@@ -668,6 +693,7 @@ export function getSitePage(route: string): SitePage | undefined {
     (value) => value.replace(/<a\b[^>]*\bhref=(["'])(?:(?:https?:\/\/(?:www\.)?thebasebev\.com)?\/?)#sample\1[^>]*>[\s\S]*?<\/a>/gi,
       (anchor) => anchor.replace(/\bhref=(["'])[^"']*#sample\1/i, 'href="/rnd#rnd-form"')
         .replace(/(?:request|get|order)(?: a)?(?: free)? samples?/gi, "My own Flavour")),
+    retireLegacyPopups,
     relinkBlogPosts,
     (value) => normalizeContentLandmarks(value, definition.file),
     (value) => stabilizeCatalogRuntime(value, definition.file),
