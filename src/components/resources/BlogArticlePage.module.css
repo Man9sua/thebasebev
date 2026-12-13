@@ -7,7 +7,7 @@
   --blog-chip: var(--tbb-rd-card);
   --blog-line: var(--tbb-rd-field-line);
   --blog-red: var(--tbb-rd-red);
-  --blog-gutter: clamp(1rem, 6.6667vw, 6rem);
+  --blog-gutter: var(--ds-gutter, 16px);
   min-height: 100vh;
   padding: calc(var(--tbb-header-h) + clamp(1rem, 2.5vw, 2.25rem)) var(--blog-gutter)
     clamp(4.5rem, 9vw, 8rem);
@@ -797,3 +797,10 @@
   margin: 2rem 0 0;
   font-size: 1rem;
 }
+
+/* Visual audit: the article column is centred, never pressed left with an empty right half. */
+.article { max-width: 65rem; }
+.article:has(.layout:not([data-has-products="true"])) { max-width: 46rem; }
+.layout:not([data-has-products="true"]) { grid-template-columns: minmax(0, 1fr); }
+.faqBlock { margin-top: clamp(2rem, 4vw, 3rem); padding: 0 !important; background: none !important; }
+.faqBlock > div { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }

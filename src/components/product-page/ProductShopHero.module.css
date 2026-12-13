@@ -84,5 +84,6 @@
 .purchase { display: flex; gap: 10px; }
 .purchase .add { flex: 1; }
 .whatsappButton { width: 100%; margin-top: 10px; color: #0e0e0e; }
-.textLinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; font-size: 15px; font-weight: 600; }
+.textLinks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; font-size: 15px; font-weight: 600; }
+.textLinks a { display: inline-flex; align-items: center; gap: 6px; }
 .copy .price { font-size: 24px; }

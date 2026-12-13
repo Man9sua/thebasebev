@@ -1,6 +1,6 @@
 .page {
   --pad-y: clamp(4rem, 10vw, 9rem);
-  --gutter: clamp(1.25rem, 6.6667vw, 6rem);
+  --gutter: var(--ds-page-pad);
   --radius: clamp(1.25rem, 1.9444vw, 1.75rem);
 
   background: var(--tbb-rd-paper);

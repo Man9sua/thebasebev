@@ -1,6 +1,6 @@
 .page { background: #f6f6f4; color: #0e0e0e; }
-.inner { width: min(1248px,100%); margin-inline: auto; }
-.hero { padding: calc(var(--tbb-header-h) + 64px) clamp(20px,6.667vw,96px) 96px; }
+.inner { width: min(var(--ds-container), 100%); margin-inline: auto; }
+.hero { padding: calc(var(--tbb-header-h) + 64px) var(--ds-page-pad) 96px; }
 .hero h1 { margin: 0; font-family: var(--tbb-font-heading); font-size: clamp(64px,10vw,144px); font-weight: var(--tbb-font-weight-heading); line-height: .86; letter-spacing: -.035em; text-transform: uppercase; }
 .hero h1 span { color: #e3141b; }
 .lead { max-width: 650px; margin-top: 32px; font-size: 20px; line-height: 1.55; color: #3a3835; }
@@ -15,7 +15,7 @@
 .facts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 40px; margin-top: 88px; }
 .facts h2 { margin: 0; font-size: 25px; font-weight: var(--tbb-font-weight-subheading); line-height: 1.2; }
 .facts p { margin-top: 12px; color: #55524c; font-size: 17px; line-height: 1.55; }
-.formats { padding: 144px clamp(20px,6.667vw,96px); }
+.formats { padding: 144px var(--ds-page-pad); }
 .formatsIntro { display: flex; justify-content: space-between; gap: 48px; align-items: flex-end; margin-bottom: 64px; }
 .formats h2,.brief h2 { margin: 0; font-family: var(--tbb-font-heading); font-size: clamp(48px,6.15vw,88px); font-weight: var(--tbb-font-weight-heading); line-height: .88; letter-spacing: -.03em; text-transform: uppercase; }
 .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
@@ -25,8 +25,8 @@
 .card p { margin: 0; color: #55524c; font-size: 17px; line-height: 1.55; }
 .card .condition { color: #0e0e0e; font-size: 20px; font-weight: 500; font-style: italic; }
 .mobileQuote { display: none; }
-.brief { padding: 112px clamp(20px,6.667vw,96px); background: #0e0e0e; color: #f6f6f4; }
-.briefInner { display: grid; max-width: 1248px; grid-template-columns: .8fr 1.2fr; gap: 80px; margin-inline: auto; }
+.brief { padding: 112px var(--ds-page-pad); background: #0e0e0e; color: #f6f6f4; }
+.briefInner { display: grid; max-width: var(--ds-container); grid-template-columns: .8fr 1.2fr; gap: 80px; margin-inline: auto; }
 .form { padding: 40px; border-radius: 28px; background: #f6f6f4; color: #0e0e0e; }
 .fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
 .fields label { display: grid; gap: 8px; font-size: 15px; }

@@ -6,7 +6,7 @@
   --shelf-field: var(--tbb-rd-field);
   --shelf-line: var(--tbb-rd-field-line);
   --shelf-red: var(--tbb-rd-red);
-  --shelf-gutter: clamp(1rem, 6.6667vw, 6rem);
+  --shelf-gutter: var(--ds-page-pad);
   min-height: 100vh;
   padding-top: var(--tbb-header-h);
   overflow-x: clip;

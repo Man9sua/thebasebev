@@ -1,9 +1,14 @@
+import { LINE_NUTRITION } from "@/data/line-nutrition";
 import type { CSSProperties } from "react";
 import { ProductShopHero } from "../ProductShopHero";
 import { SiteLink } from "@/components/site/SiteLink";
 import {
-  Faq, Inside, Kit, MarketingKitAction,
-  Section, Stats, cx, productImage, productPageStyles as styles,
+  Faq,
+  Inside,
+  Section,
+  Stats,
+  cx,
+  productPageStyles as styles,
   type NutritionSet,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
@@ -36,51 +41,8 @@ const frappeFaq = [
   { q: "Where can I buy it in my country?", a: "Through your local The Base distributor. Use Find your distributor to see contacts for your country." },
 ];
 
-const nutrition: Record<Blend, NutritionSet[]> = {
-  milkshake: [{
-    name: "Vanilla", caption: "per 30 g serving, 17 per pack",
-    mobileCaption: "per 30 g, 17 per pack",
-    rows: [
-      { label: "Calories", value: "123" },
-      { label: "Total fat", value: "3.5 g", dv: "4.5%" },
-      { label: "Saturated fat", value: "2.6 g", dv: "11.2%" },
-      { label: "Trans fat", value: "0 g" },
-      { label: "Cholesterol", value: "<1 mg", dv: "<0.5%" },
-      { label: "Sodium", value: "27 mg", dv: "1.1%" },
-      { label: "Total carbohydrates", value: "22.4 g", dv: "7.2%" },
-      { label: "Dietary fibre", value: "0.7 g", dv: "0%" },
-      { label: "Total sugar", value: "19 g", dv: "21.2%" },
-      { label: "Added sugar", value: "13 g" },
-      { label: "Protein", value: "0.9 g", dv: "<2%" },
-      { label: "Calcium", value: "31.4 mg", dv: "2.4%" },
-    ],
-    note: "Base powder only, without milk. Daily value based on a 2,000-calorie diet.",
-  }],
-  frappe: [{
-    name: "Salted Caramel", caption: "Salted Caramel, per 35 g, 14 per pack",
-    mobileCaption: "Salted Caramel, per 35 g, 14 per pack",
-    rows: [
-      { label: "Calories", value: "143" },
-      { label: "Total fat", value: "4.4 g", dv: "6%" },
-      { label: "Saturated fat", value: "3.7 g", dv: "15%" },
-      { label: "Trans fat", value: "0 g" },
-      { label: "Cholesterol", value: "0 mg" },
-      { label: "Sodium", value: "162.8 mg", dv: "7%" },
-      { label: "Total carbohydrates", value: "25.6 g", dv: "8%" },
-      { label: "Dietary fibre", value: "<0.5 g", dv: "1%" },
-      { label: "Total sugar", value: "20.5 g", dv: "23%" },
-      { label: "Added sugar", value: "18 g" },
-      { label: "Protein", value: "<0.5 g", dv: "1%" },
-      { label: "Calcium", value: "2.0 mg", dv: "0%" },
-    ],
-    note: "Base powder only. Daily value based on a 2,000-calorie diet.",
-  }],
-};
+const nutrition: Record<Blend, NutritionSet[]> = { milkshake: LINE_NUTRITION.milkshake, frappe: LINE_NUTRITION.frappe };
 
-const menuPhotos: Record<Blend, ReturnType<typeof productImage>[]> = {
-  milkshake: Array.from({ length: 8 }, (_, i) => productImage("milkshake", `menu-${i + 1}`, [320, 640])),
-  frappe: Array.from({ length: 5 }, (_, i) => productImage("frappe", `menu-${i + 1}`, [320, 480])),
-};
 
 function BlendHero({ kind, product, assets }: ProductPageProps & { kind: Blend }) {
   const milkshake = kind === "milkshake";
@@ -115,7 +77,7 @@ function MilkshakeRecipe() {
   return (
     <section className={cx(styles.section, local.band, local.recipe)} aria-labelledby="milkshake-recipe-title">
       <div className={local.recipeIntro}>
-        <h2 id="milkshake-recipe-title" className={styles.title}>One cup,<br className={styles.desktopOnly} /> one recipe</h2>
+        <h2 id="milkshake-recipe-title" className={styles.title}>How to prepare</h2>
         <p>The same milkshake from every barista, in every outlet.</p>
       </div>
       <div className={local.recipeCard}>
@@ -156,27 +118,9 @@ function PrepareFrappe() {
   );
 }
 
-function MenuGallery({ kind, assets }: { kind: Blend; assets: ProductPageProps["assets"] }) {
-  const milkshake = kind === "milkshake";
-  return (
-    <Section className={cx(local.band, local.menu)} title={<>Ready for<br />your menu</>} label="Ready for your menu" side={milkshake ? "Eight serves from our lab, all made with the same base. Use the photos in your menu and delivery apps." : undefined}>
-      <div className={cx(local.gallery, milkshake && local.galleryMilkshake)}>
-        {menuPhotos[kind].map((photo) => (
-          <div key={photo.src} className={local.menuPhoto}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img {...photo} sizes={`(max-width: 1023px) 46vw, calc((min(100vw, 1920px) - 192px) / ${milkshake ? 4 : 5})`} alt={`${milkshake ? "Milkshake" : "Frappe"} made with The Base`} loading="lazy" decoding="async" />
-          </div>
-        ))}
-      </div>
-      {milkshake ? (
-        <Kit className={local.menuKit} href={assets.marketingKit} text={<>Drink photos on white, for menus.<br />Square and vertical formats for Talabat, Deliveroo and Instagram.<br />Short descriptions in English and Arabic.</>} />
-      ) : <MarketingKitAction href={assets.marketingKit} className={local.menuAction} />}
-    </Section>
-  );
-}
 
 export function BlendPage(props: ProductPageProps & { kind: Blend }) {
-  const { kind, product, assets } = props;
+  const { kind, product } = props;
   const milkshake = kind === "milkshake";
   return (
     <main className={cx(styles.page, local.page, !milkshake && local.frappe)} style={{ "--pp-bg": "#F6F6F4", "--blend-tint": milkshake ? "#F3E4E7" : "#EBDCCB" } as CSSProperties}>
@@ -192,8 +136,7 @@ export function BlendPage(props: ProductPageProps & { kind: Blend }) {
           { value: "Room temp", label: "Compact, easy to store" },
         ]} />
       </Section>
-      {milkshake ? <><MilkshakeRecipe /><MenuGallery kind={kind} assets={assets} /></> : <PrepareFrappe />}
-      {!milkshake && <MenuGallery kind={kind} assets={assets} />}
+      {milkshake ? <MilkshakeRecipe /> : <PrepareFrappe />}
       <Inside className={cx(local.band, local.pack)} sets={nutrition[kind]} tableTitle="Nutrition facts" fullMobile side={<>
         {!milkshake && <div className={local.allergens}><strong>Allergens</strong><p>Contains milk protein (sodium caseinate).</p></div>}
         <div className={local.storage}>

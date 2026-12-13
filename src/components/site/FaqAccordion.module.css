@@ -1,0 +1,28 @@
+.faq { padding: var(--ds-section, 64px) var(--ds-page-pad); background: var(--ds-paper, #f6f6f4); color: var(--ds-ink, #0e0e0e); }
+.white { background: var(--ds-white, #fff); }
+.inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; max-width: var(--ds-container); margin-inline: auto; }
+.aside { display: grid; gap: 16px; position: sticky; top: calc(var(--tbb-header-h, 72px) + 24px); }
+.title { margin: 0 !important; }
+.intro { margin: 0 !important; color: var(--ds-muted, #6b6760); font-size: 17px; line-height: 1.5 !important; }
+.link { margin: 0 !important; font-size: 16px; font-weight: 600; }
+.link a { color: var(--ds-ink); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 4px; }
+.list { display: grid; gap: 8px; min-width: 0; }
+.item { border: 1px solid var(--ds-line, #e2ded6); border-radius: 16px; background: var(--ds-white, #fff); padding: 0 24px; }
+.white .item { background: var(--ds-paper, #f6f6f4); border-color: transparent; }
+.question { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; list-style: none; cursor: pointer; font-size: 18px; font-weight: 600; line-height: 1.35; -webkit-tap-highlight-color: transparent; }
+.question::-webkit-details-marker, .question::marker { display: none; content: ""; }
+.question:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 4px; border-radius: 8px; }
+.plus { position: relative; flex: none; width: 32px; height: 32px; border: 1px solid var(--ds-line, #e2ded6); border-radius: 50%; transition: transform .25s ease; }
+.plus::before, .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); }
+.plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+.item[data-expanded="true"] .plus { transform: rotate(45deg); }
+.answer { padding: 0 48px 20px 0; color: var(--ds-muted, #6b6760); font-size: 16px; line-height: 1.55; }
+.answer p { margin: 0 0 8px !important; }
+@media (max-width: 767px) {
+  .inner { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .aside { position: static; }
+  .item { padding: 0 16px; border-radius: 14px; }
+  .question { padding: 16px 0; font-size: 16px; align-items: flex-start; }
+  .plus { width: 28px; height: 28px; }
+  .answer { padding: 0 0 16px; font-size: 15px; }
+}

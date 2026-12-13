@@ -1,3 +1,4 @@
+import { FaqAccordion } from "@/components/site/FaqAccordion";
 import Image from "next/image";
 import { SITE_FACTS } from "@/content/site-facts";
 import { PageAnchor } from "@/components/site/PageAnchor";
@@ -324,34 +325,9 @@ export function DistributorsPage() {
         </div>
       </section>
 
-      <section className={styles.faq} aria-labelledby="dist-faq">
-        <div className={styles.faqInner}>
-          <div className={styles.faqCopy}>
-            <h2 id="dist-faq" className={styles.sectionTitle}>
-              Questions
-            </h2>
-            <p className={styles.sectionLede}>
-              Supply terms, minimums, certification and delivery. If your question is not here,
-              write to us and we will answer directly.
-            </p>
-            <a className={styles.faqLink} href="mailto:sales@thebasebev.com">
-              Write to us <ChevronRight className="ds-chevron" />
-            </a>
-          </div>
-
-          <div className={styles.faqList}>
-            {FAQ.map((item, index) => (
-              <details key={item.q} className={styles.faqItem} open={index === 0}>
-                <summary className={styles.faqQuestion}>
-                  {item.q}
-                  <span className={styles.faqMark} aria-hidden="true" />
-                </summary>
-                <p className={styles.faqAnswer}>{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqAccordion id="dist-faq" items={FAQ} title="Questions"
+        intro="Supply terms, minimums, certification and delivery. If your question is not here, write to us and we will answer directly."
+        link={<a href="mailto:sales@thebasebev.com">Write to us <ChevronRight className="ds-chevron" /></a>} />
 
       <section className={styles.form} id="distributor-form" aria-labelledby="dist-form-title">
         <div className={styles.formInner}>
@@ -364,6 +340,10 @@ export function DistributorsPage() {
                 Territory, the lines you want to carry and the volume you expect.{" "}
               </span>
               We come back within one business day with wholesale terms, documentation and a sample kit.
+            </p>
+            {/* The one place the marketing kit is offered: partners only. */}
+            <p className={styles.sectionLede}>
+              <a className="ds-link" href="mailto:sales@thebasebev.com?subject=Marketing%20kit">Marketing kit for partners</a>: menu photos, delivery-app formats and descriptions in English and Arabic.
             </p>
 
             <div className={styles.formDirect}>

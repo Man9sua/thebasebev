@@ -1,6 +1,6 @@
-.section { padding: clamp(72px,10vw,144px) clamp(20px,6.667vw,96px); background: #0e0e0e; color: #f6f6f4; }
+.section { padding: clamp(72px,10vw,144px) var(--ds-page-pad); background: #0e0e0e; color: #f6f6f4; }
 .standalone { padding-top: calc(var(--tbb-header-h) + 72px); }
-.inner { display: grid; max-width: 1248px; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; margin-inline: auto; }
+.inner { display: grid; max-width: var(--ds-container); grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; margin-inline: auto; }
 .copy h1,.copy h2 { margin: 0; font-family: var(--tbb-font-heading); font-size: clamp(54px,7.4vw,106px); line-height: .88; font-weight: var(--tbb-font-weight-heading); letter-spacing: -.035em; text-transform: uppercase; }
 .copy p { margin-top: 36px; color: #aaa8a2; font-size: 19px; line-height: 1.6; }
 .copy a { display: inline-block; margin-top: 40px; color: #f6f6f4; font-weight: 600; text-decoration: none; }
@@ -51,3 +51,17 @@
 .map { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 36px; border: 0; border-radius: 24px; }
 .fields select { width: 100%; min-height: 54px; padding: 16px 18px; border: 1px solid #dedbd4; border-radius: 16px; background: #f0eee8; color: #0e0e0e; font: inherit; }
 .hint { color: #55524c; font-size: 12px; }
+
+/* Visual audit: light page like the rest of the site, visible map, room for showroom photos. */
+.section { background: var(--ds-paper, #f6f6f4); color: var(--ds-ink, #0e0e0e); }
+.inner { align-items: start; }
+.copy p { color: var(--ds-muted, #6b6760); }
+.copy a { color: var(--ds-ink); margin-top: 16px; }
+.facts strong { color: var(--ds-ink); }
+.facts span { color: var(--ds-muted, #6b6760); }
+.map { min-height: 280px; background: #e9e6df; border: 1px solid var(--ds-line, #e2ded6); }
+.form { background: var(--ds-white, #fff); border: 1px solid var(--ds-line, #e2ded6); }
+.fields select { width: 100%; min-height: 54px; padding: 0 18px; border: 1px solid #dedbd4; border-radius: 16px; background: #f0eee8; color: #0e0e0e; font: inherit; }
+.hint { color: var(--ds-muted, #6b6760); font-size: 13px; }
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+.photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }

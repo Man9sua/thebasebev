@@ -32,3 +32,24 @@
 .excl { font-size: 13px; color: var(--ds-muted); }
 .card :is(a, button)[class~="ds-btn-sm"] { align-self: flex-start; margin-top: 8px; color: var(--ds-ink); }
 @media (max-width: 719px) { .card { padding: 8px; } }
+/* Visual audit: two filter rows, pack size as a select, lines grouped by default. */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 4px 0 16px; }
+.bar .count { margin: 0; }
+.packSelect { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ds-muted); }
+.packSelect select { min-height: 40px; padding: 0 36px 0 14px; border: 1px solid var(--ds-line); border-radius: 999px; background: var(--ds-white); color: var(--ds-ink); font: inherit; font-size: 14px; }
+.lineGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-gap, 16px); margin: 0; padding: 0; list-style: none; }
+.lineCard { display: grid; grid-template-rows: auto 1fr; padding: 12px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius, 16px); background: var(--ds-white); }
+.lineImage { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: var(--ds-paper); }
+.lineImage img { max-height: 100%; }
+.lineGlass { width: auto; height: 92%; object-fit: contain; }
+.lineCopy { display: flex; flex-direction: column; gap: 6px; padding: 12px 4px 4px; }
+.lineName { color: var(--ds-ink); font-size: 20px; font-weight: 700; text-decoration: none; }
+.flavourChips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; padding: 0; list-style: none; }
+.flavourChips a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 1px solid var(--ds-line); border-radius: 999px; color: var(--ds-ink); font-size: 13px; font-weight: 600; text-decoration: none; }
+.flavourChips a:hover { border-color: var(--ds-ink); }
+.lineLink { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 6px; color: var(--ds-ink); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1100px) { .lineGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 719px) {
+  .lineGrid { grid-template-columns: minmax(0, 1fr); }
+  .bar { flex-wrap: wrap; }
+}

@@ -1,12 +1,12 @@
 .section {
-  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 6.6667vw, 6rem);
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--ds-page-pad);
   background: var(--tbb-rd-paper, #f7f4ee);
   color: var(--tbb-rd-ink, #161616);
   font-family: var(--tbb-font-body);
 }
 
 .title {
-  max-width: 70rem;
+  max-width: var(--ds-container);
   margin: 0 auto 1.25rem;
   font-family: var(--tbb-font-heading);
   font-size: clamp(1.5rem, 3vw, 2rem);
@@ -16,7 +16,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
   gap: 0.75rem;
-  max-width: 70rem;
+  max-width: var(--ds-container);
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -53,3 +53,6 @@
     border-color: var(--tbb-rd-ink, #161616);
   }
 }
+
+.note { margin: -8px auto 20px !important; max-width: var(--ds-container); color: var(--ds-muted, #6b6760); font-size: 15px; line-height: 1.6 !important; }
+.note a { color: var(--ds-ink); text-decoration: underline; text-underline-offset: 3px; }

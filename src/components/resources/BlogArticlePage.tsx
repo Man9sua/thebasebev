@@ -13,6 +13,7 @@ import { whatsAppHref } from "./blog-contact";
 import type { BlogProductCardData } from "./BlogProductCard";
 import styles from "./BlogArticlePage.module.css";
 import { ChevronLeft } from "@/components/site/Icons";
+import { FaqAccordion } from "@/components/site/FaqAccordion";
 
 export const BLOG_AUTHOR = {
   name: "The Base R&D Lab",
@@ -240,7 +241,12 @@ function HelpBlock({ title }: { title: string }) {
 export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relatedPosts: BlogPost[] }) {
   const url = publicUrl(post.seo.canonical || `${SITE_ORIGIN}${post.path}`);
   const products = (post.products ?? []).map(blogProductCard).filter((card) => card !== null);
-  const body = isClosingCta(post.body.at(-1)) ? post.body.slice(0, -1) : post.body;
+  const fullBody = isClosingCta(post.body.at(-1)) ? post.body.slice(0, -1) : post.body;
+  // The FAQ part of the body is shown as the site-wide accordion instead of plain headings.
+  const faqAt = post.faq?.length ? fullBody.findIndex(block => block.type === "heading" && block.level === 2
+    && /^(faq|frequently asked questions)$/i.test(block.content.map(part => part.text).join("").trim())) : -1;
+  const faqEnd = faqAt < 0 ? -1 : fullBody.findIndex((block, index) => index > faqAt && block.type === "heading" && block.level <= 2);
+  const body = faqAt < 0 ? fullBody : [...fullBody.slice(0, faqAt), ...(faqEnd < 0 ? [] : fullBody.slice(faqEnd))];
   const recipes = body.flatMap((block, index) => (block.type === "recipe" ? [{ block, index }] : []));
   // Recipe posts stay in the blog; they link to the matching line in the Recipes section.
   const recipeLines = RECIPE_LINES.filter((line) => (post.products ?? []).some((ref) => ref.slug === line.slug));
@@ -317,6 +323,7 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
                 {recipeLines.map((line) => <Link key={line.slug} href={line.path} prefetch={false}>More {line.name} drink recipes</Link>)}
               </p>
             )}
+            {faqAt >= 0 && <FaqAccordion id="article-faq" title="FAQ" items={post.faq!} schema={false} className={styles.faqBlock} />}
             <HelpBlock title={post.title} />
           </div>
 

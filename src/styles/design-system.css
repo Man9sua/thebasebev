@@ -11,6 +11,8 @@
   --ds-font: var(--tbb-font-exo, "Exo 2"), "Helvetica Neue", Arial, sans-serif;
   --ds-section: 64px;
   --ds-container: 1200px;
+  /* Horizontal padding that keeps every section's content in one centred 1200 px column. */
+  --ds-page-pad: max(var(--ds-gutter), calc((100% - var(--ds-container)) / 2));
   --ds-gutter: 16px;
   --ds-gap: 12px;
   --ds-radius: 16px;

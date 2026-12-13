@@ -2,9 +2,9 @@
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
-  max-width: 1248px;
+  max-width: var(--ds-container);
   margin: 0 auto;
-  padding: calc(var(--tbb-header-h) + clamp(2.5rem, 5vw, 4.5rem)) clamp(1.25rem, 6.6667vw, 6rem) clamp(4rem, 8vw, 7rem);
+  padding: calc(var(--tbb-header-h) + clamp(2.5rem, 5vw, 4.5rem)) var(--ds-page-pad) clamp(4rem, 8vw, 7rem);
   color: var(--tbb-rd-ink);
 }
 

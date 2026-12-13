@@ -46,7 +46,8 @@ function frameFile(id: string, index: number) {
 function priceFor(content: SkuContent) {
   const record = prices.records.find((row) => row.slug === content.line && row.flavor === content.flavour);
   const sellable = availability.some((row) => row.slug === content.line && row.flavor === content.flavour && row.products);
-  return { unitAmount: record && record.unitAmount > 0 ? record.unitAmount : null, sellable: Boolean(record && sellable) };
+  const unitAmount = record && record.unitAmount > 0 ? record.unitAmount : null;
+  return { unitAmount, sellable: Boolean(unitAmount !== null && sellable) };
 }
 
 function clip(value: string, max: number) {

@@ -1,6 +1,6 @@
 .page {
   --u: min(1px, 0.069444vw);
-  --pp-inline: max(calc(96 * var(--u)), calc((100% - 1248px) / 2));
+  --pp-inline: var(--ds-page-pad);
   --pp-ink: var(--tbb-rd-ink);
   --pp-muted: #55524c;
   --pp-red: var(--tbb-rd-red);

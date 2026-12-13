@@ -1,8 +1,8 @@
+import { FaqAccordion } from "@/components/site/FaqAccordion";
 import type { CSSProperties, ReactNode } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { faqPage } from "@/lib/structured-data";
 import { NutritionTabs, type NutritionSet } from "./NutritionTabs";
-import { AnimatedDetails } from "./AnimatedDetails";
 import { ProductShopHero } from "./ProductShopHero";
 import styles from "./ProductPage.module.css";
 import { ChevronRight } from "@/components/site/Icons";
@@ -59,7 +59,7 @@ export function Section({
   label,
 }: WithClass & { title: ReactNode; side?: ReactNode; children?: ReactNode; label: string }) {
   return (
-    <section className={cx(styles.section, className)} style={style} aria-label={label}>
+    <section id={label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")} className={cx(styles.section, className)} style={style} aria-label={label}>
       {side ? (
         <div className={styles.sectionHead}>
           <h2 className={styles.title}>{title}</h2>
@@ -247,16 +247,13 @@ export function FaqSchema({ items }: { items: Question[] }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqPage(items as { q: string; a: string }[]) }} />;
 }
 
+// Line pages use the site-wide questions block; the left column carries one text link.
 export function Faq({
   items,
   line = "Ready to try it in your café?",
-  mobileLimit = 5,
-  distributor = true,
   ownFlavour = true,
   className,
   title = "Questions",
-  initiallyOpen = true,
-  mobileDistributor = false,
 }: {
   items: Question[];
   line?: ReactNode;
@@ -269,36 +266,8 @@ export function Faq({
   mobileDistributor?: boolean;
 }) {
   return (
-    <section className={cx(styles.faq, className)} aria-labelledby="product-faq-title">
-      <FaqSchema items={items} />
-      <div className={styles.faqAside}>
-        <h2 id="product-faq-title" className={styles.title}>
-          {title}
-        </h2>
-        {line && <p className={cx(styles.side, styles.desktopOnly)}>{line}</p>}
-        {(ownFlavour || distributor) && (
-          <div className={cx(styles.faqActions, styles.desktopOnly)}>
-            {ownFlavour && <OwnFlavourButton />}
-            {distributor && <DistributorLink />}
-          </div>
-        )}
-      </div>
-      <div className={styles.faqList}>
-        {items.map((item, i) => (
-          <AnimatedDetails
-            key={i}
-            className={cx(styles.faqItem, i >= mobileLimit && styles.faqMore)}
-            summaryClassName={styles.faqQuestion}
-            initiallyOpen={initiallyOpen && i === 0}
-            summary={<>{item.q}<span className={styles.faqPlus} aria-hidden="true">+</span></>}
-          >
-            <p className={styles.faqAnswer}>{item.a}</p>
-          </AnimatedDetails>
-        ))}
-      </div>
-      {ownFlavour && <OwnFlavourButton className={cx(styles.mobileOnly, styles.faqMobileCta)} />}
-      {distributor && mobileDistributor && <DistributorLink className={cx(styles.mobileOnly, styles.faqMobileCta)} />}
-    </section>
+    <FaqAccordion id="product-faq" items={items} title={title} intro={line} className={className}
+      link={ownFlavour ? <FlavourEnquiryLink className="ds-link">Need your own flavour? Talk to R&amp;D <ChevronRight className="ds-chevron" /></FlavourEnquiryLink> : undefined} />
   );
 }
 

@@ -1,7 +1,6 @@
-import { Hero, Faq, productImage, productPageStyles as styles } from "../blocks";
+import { Hero, Faq, productPageStyles as styles } from "../blocks";
 import {
   FamilyInside,
-  FamilyMenu,
   FamilyPage,
   FamilySection,
   FamilyStats,
@@ -10,7 +9,6 @@ import {
 } from "../familyB";
 import type { ProductPageProps } from "../types";
 
-const SLUG = "sugar-syrup";
 
 const faq = [
   {
@@ -33,12 +31,6 @@ const faq = [
 ];
 
 export function SugarSyrupPage({ product }: ProductPageProps) {
-  const hero = productImage(SLUG, "hero", [600, 900]);
-  const serves = [
-    { ...hero, alt: "Drink sweetened with Sugar Syrup", name: "Drink sweetened with Sugar Syrup" },
-    { ...productImage(SLUG, "serve-2", [640, 900]), alt: "Berry drink with cream and apple chip", name: "Berry drink with cream and apple chip" },
-    { ...productImage(SLUG, "serve-3", [640, 900]), alt: "Pink lemonade with mint", name: "Pink lemonade with mint" },
-  ];
 
   return (
     <FamilyPage tint="#F0D9CF">
@@ -72,7 +64,6 @@ export function SugarSyrupPage({ product }: ProductPageProps) {
         />
       </FamilySection>
 
-      <FamilyMenu title="Ready for your menu" items={serves} />
 
       <FamilySection title="How to prepare" label="How to prepare">
         <FamilySteps

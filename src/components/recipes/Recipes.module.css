@@ -5,7 +5,7 @@
   --rc-line: var(--tbb-rd-field-line, #e3ded5);
   --rc-paper: var(--tbb-rd-paper, #f7f4ee);
   --rc-red: var(--tbb-rd-red, #e3242b);
-  --rc-gutter: clamp(1rem, 6.6667vw, 6rem);
+  --rc-gutter: var(--ds-page-pad);
   /* The product cards and the help block reuse the blog styles, which read these. */
   --blog-paper: var(--tbb-rd-paper);
   --blog-ink: var(--tbb-rd-ink);
@@ -24,7 +24,7 @@
 }
 
 .page > * {
-  max-width: 72rem;
+  max-width: var(--ds-container);
   margin-inline: auto;
 }
 
@@ -473,3 +473,14 @@
 .filters:not(.filtersOpen) { display: none !important; }
 .filtersOpen { position: fixed !important; inset: auto 0 0 0 !important; z-index: 100; display: grid !important; max-height: 80vh; overflow-y: auto; padding: 16px 16px 24px; border-radius: 16px 16px 0 0; background: var(--ds-white); box-shadow: 0 -12px 40px rgb(0 0 0 / 0.2); }
 @media (min-width: 768px) { .filtersOpen { left: auto !important; right: 24px !important; bottom: 24px !important; width: 420px; border-radius: 16px; } }
+
+/* Visual audit: the recipe page uses the full container, photo and card side by side on desktop. */
+.article { max-width: var(--ds-container); margin-inline: auto; }
+.recipeTop { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; margin-top: 1.5rem; }
+.recipeTop .hero, .recipeTop .recipeCard { margin-top: 0; }
+.recipeTop .recipeCard { position: sticky; top: calc(var(--tbb-header-h, 72px) + 16px); }
+.article > .title, .article > .intro { max-width: 46rem; }
+@media (max-width: 899px) {
+  .recipeTop { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .recipeTop .recipeCard { position: static; margin-top: 1.5rem; }
+}

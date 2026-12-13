@@ -1,46 +1,21 @@
+import { LINE_NUTRITION } from "@/data/line-nutrition";
 import type { CSSProperties } from "react";
 import {
   Faq,
   Hero,
   Info,
   Inside,
-  Kit,
-  MarketingKitAction,
   Section,
   Shelf,
   Stats,
   Steps,
-  cx,
-  productImage,
   productPageStyles as styles,
-  type NutritionSet,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
 import local from "./ChaiLatte.module.css";
 
-const SLUG = "chai-latte";
-const KIT_TEXT = "Menu photos, delivery-app formats, descriptions in English and Arabic.";
 
-const nutrition: NutritionSet[] = [
-  {
-    name: "Karak",
-    caption: "Per serving 25 g, 20 servings per pack",
-    mobileCaption: "Karak, per serving 25 g",
-    rows: [
-      { label: "Calories", value: "109 kcal" },
-      { label: "Total fat", value: "4 g", dv: "6%" },
-      { label: "Saturated fat", value: "2.9 g", dv: "14%" },
-      { label: "Cholesterol", value: "8 mg", dv: "3%" },
-      { label: "Sodium", value: "33.7 mg", dv: "1%" },
-      { label: "Total carbohydrates", value: "16.1 g", dv: "5%" },
-      { label: "Total sugar", value: "13.1 g" },
-      { label: "Added sugar", value: "9 g", dv: "18%" },
-      { label: "Protein", value: "2.63 g", dv: "5%", desktopOnly: true },
-      { label: "Calcium", value: "81.1 mg", dv: "6.2%", desktopOnly: true },
-    ],
-    note: "Base powder only. Daily value based on a 2,000-calorie diet.",
-  },
-];
+const nutrition = LINE_NUTRITION["chai-latte"];
 
 const faq = [
   {
@@ -70,8 +45,6 @@ const faq = [
 ];
 
 export function ChaiLattePage({ product, assets }: ProductPageProps) {
-  const hero = productImage(SLUG, "hero", [600, 1000]);
-  const serves = [hero, productImage(SLUG, "serve-2", [640, 1000])];
 
   return (
     <main
@@ -107,32 +80,6 @@ export function ChaiLattePage({ product, assets }: ProductPageProps) {
         />
       </Section>
 
-      <section className={cx(styles.section, local.menu)} aria-label="Ready for your menu">
-        <div className={local.menuLead}>
-          <h2 className={styles.title}>
-            Ready for
-            <br /> your menu
-          </h2>
-          <div className={cx(local.kitCard, styles.desktopOnly)}>
-            <span className={local.kitCardTitle}>Marketing kit</span>
-            <span className={local.kitCardText}>{KIT_TEXT}</span>
-            <MarketingKitAction href={assets.marketingKit} className={local.kitCardButton} />
-          </div>
-        </div>
-        {serves.map((tile, i) => (
-          <div key={i} className={local.tile}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              {...tile}
-              sizes="(max-width: 1023px) 171px, calc(340 * min(1px, 0.069444vw))"
-              alt="Chai latte serve"
-              loading={i < 4 ? "eager" : "lazy"}
-              decoding="async"
-            />
-          </div>
-        ))}
-        <Kit href={assets.marketingKit} className={cx(styles.mobileOnly, local.menuKit)} text={KIT_TEXT} />
-      </section>
 
       <Section title="How to prepare" label="How to prepare">
         <Steps

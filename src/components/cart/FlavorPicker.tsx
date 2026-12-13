@@ -1,5 +1,6 @@
 "use client";
 
+import { getShopUnitAmount } from "@/lib/shop-payment";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { ProductTileArt } from "@/components/product/ProductTileArt";
 import { useOverlay } from "@/components/site/useOverlay";
@@ -134,9 +135,10 @@ export function FlavorPicker({
                   name={`flavor-${slug}`}
                   value={flavor}
                   checked={chosen === flavor}
+                  disabled={getShopUnitAmount(slug, undefined, flavor) === null}
                   onChange={() => setChosen(flavor)}
                 />
-                <span className={styles.chipName}>{flavor}</span>
+                <span className={styles.chipName}>{flavor}{getShopUnitAmount(slug, undefined, flavor) === null ? ", price on request" : ""}</span>
                 {inCart.has(flavor) && (
                   <span className={styles.chipCount} aria-label={`${inCart.get(flavor)} in cart`}>
                     {inCart.get(flavor)}

@@ -1,7 +1,7 @@
 
 
 .section {
-  --gutter: clamp(1.25rem, 6.6667vw, 6rem);
+  --gutter: var(--ds-page-pad);
 
   background: var(--tbb-rd-paper);
 

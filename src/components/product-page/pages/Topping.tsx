@@ -1,44 +1,22 @@
+import { LINE_NUTRITION } from "@/data/line-nutrition";
 import type { CSSProperties } from "react";
 import {
   Faq,
   Hero,
   Info,
   Inside,
-  Kit,
   Section,
   Shelf,
   Stats,
   Steps,
-  Tiles,
   cx,
-  productImage,
   productPageStyles as styles,
-  type NutritionSet,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
 import local from "./Topping.module.css";
 
-const SLUG = "topping";
 
-const nutrition: NutritionSet[] = [
-  {
-    name: "Classic Cheese Cream",
-    caption: "Per 100 g of dry base",
-    mobileCaption: "Per 100 g of dry base",
-    rows: [
-      { label: "Calories", value: "525 kcal" },
-      { label: "Total fat", value: "34.7 g", dv: "49.6%" },
-      { label: "Saturated fat", value: "31.6 g", dv: "131.6%" },
-      { label: "Sodium", value: "450 mg", dv: "19.6%" },
-      { label: "Total carbohydrates", value: "53.2 g", dv: "17.2%" },
-      { label: "Dietary fibre", value: "4.9 g", dv: "1.6%" },
-      { label: "Total sugar", value: "27.2 g", dv: "30.2%" },
-      { label: "Added sugar", value: "14.6 g", dv: "29.2%" },
-      { label: "Protein", value: "3 g", dv: "6%", desktopOnly: true },
-    ],
-    note: "Dry powder, before whipping. 100 g of base makes 450 g of topping.",
-  },
-];
+const nutrition = LINE_NUTRITION["topping"];
 
 const faq = [
   {
@@ -65,15 +43,6 @@ const faq = [
 ];
 
 export function ToppingPage({ product, assets }: ProductPageProps) {
-  const hero = productImage(SLUG, "hero", [600, 1000]);
-  const serves = [
-    { ...hero, alt: "Drink with whipped topping", name: "Drink with whipped topping" },
-    ...["Iced mocha with whipped topping", "Iced coffee with chocolate and cream", "Caramel frappe with whipped topping", "Matcha latte with topping and wafer", "Iced latte with topping and cone"].map((name, i) => ({
-      ...productImage(SLUG, `serve-${i + 2}`, [640, 1000]),
-      alt: name,
-      name,
-    })),
-  ];
 
   return (
     <main
@@ -110,20 +79,6 @@ export function ToppingPage({ product, assets }: ProductPageProps) {
         />
       </Section>
 
-      <Section
-        className={styles.menu}
-        title={
-          <>
-            Ready for
-            <br /> your menu
-          </>
-        }
-        side="One topping, every drink: lattes, iced coffee, chocolate, matcha and milkshakes."
-        label="Ready for your menu"
-      >
-        <Tiles items={serves} columns={6} />
-        <Kit href={assets.marketingKit} text="Menu photos, delivery-app formats, descriptions in English and Arabic." />
-      </Section>
 
       <Section title="How to prepare" label="How to prepare">
         <Steps

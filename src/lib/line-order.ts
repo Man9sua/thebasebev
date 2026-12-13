@@ -9,5 +9,11 @@ export const LINE_GROUPS: readonly (readonly string[])[] = [
 
 export const LINE_ORDER: readonly string[] = LINE_GROUPS.flat();
 
-// Lines without a drink photo yet: thumbnails show the first letter instead.
-export const NO_PHOTO_LINES: ReadonlySet<string> = new Set(["sauce", "puree", "add-ons"]);
+// Lines without a drink photo yet (no photo, or only a pack shot): thumbnails show the first letter.
+export const NO_PHOTO_LINES: ReadonlySet<string> = new Set(["sauce", "puree", "add-ons", "tea", "colour-collection", "electrolyte", "garnish", "at-home"]);
+
+// One-line labels for line thumbnails.
+export const SHORT_LINE_NAMES: Readonly<Record<string, string>> = {
+  "colour-collection": "Colour", "add-ons": "Add-ons", jam: "Jam", "sugar-syrup": "Syrup", "sugar-free": "Sugar free",
+  puree: "Purées", sauce: "Sauces", topping: "Toppings",
+};

@@ -12,6 +12,12 @@ export function SkuList({ line, name }: { line: string; name: string }) {
     <>
     <section id="flavours" className={styles.section} aria-labelledby={`sku-list-${line}`}>
       <h2 id={`sku-list-${line}`} className={styles.title}>{name}: all flavours</h2>
+      {line === "matcha" && (
+        <p className={styles.note}>
+          Matcha latte base: a premix with milk protein, 20 g with 200 ml milk, 25 cups from a 500 g pouch.<br />
+          Pure matcha, dosed by the barista: <SiteLink href="/matcha/matcha-pure-500g">Matcha Pure 500 g</SiteLink> and the <SiteLink href="/colour-collection">Colour Collection tin</SiteLink>.
+        </p>
+      )}
       <ul className={styles.grid}>
         {pages.map((page) => (
           <li key={page.path}>

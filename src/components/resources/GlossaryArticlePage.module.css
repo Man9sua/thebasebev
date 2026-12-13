@@ -6,7 +6,7 @@
   --term-chip: var(--tbb-rd-card);
   --term-field: var(--tbb-rd-field);
   --term-red: var(--tbb-rd-red);
-  --term-gutter: clamp(1.25rem, 6.6667vw, 6rem);
+  --term-gutter: var(--ds-page-pad);
   min-height: 100vh;
   padding: calc(var(--tbb-header-h) + clamp(2rem, 5vw, 4.5rem)) var(--term-gutter)
     clamp(4.5rem, 9vw, 8rem);

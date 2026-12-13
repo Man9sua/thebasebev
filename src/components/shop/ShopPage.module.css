@@ -9,7 +9,7 @@
   font-family: var(--tbb-font-body);
   font-weight: var(--tbb-font-weight-body);
 }
-.content { display: flex; flex-direction: column; gap: 48px; max-width: 1440px; margin-inline: auto; padding: calc(var(--tbb-header-h) + 72px) clamp(16px, 6vw, 96px) 120px; }
+.content { display: flex; flex-direction: column; gap: 48px; max-width: none; margin-inline: auto; padding: calc(var(--tbb-header-h) + 72px) var(--ds-page-pad) 120px; }
 .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
 .introCopy { display: flex; flex-direction: column; gap: 20px; }
 .intro .title { margin: 0 !important; color: var(--shop-ink); font-size: clamp(56px, 8vw, 112px); font-weight: var(--tbb-font-weight-heading) !important; line-height: .86 !important; letter-spacing: -.02em !important; text-transform: uppercase; }

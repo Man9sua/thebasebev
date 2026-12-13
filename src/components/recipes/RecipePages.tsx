@@ -120,16 +120,16 @@ export function RecipePage({ recipe }: { recipe: Recipe }) {
         <h1 className={styles.title}>{recipe.title} Recipe</h1>
         <p className={styles.intro}>{recipe.intro}</p>
 
-        {recipe.hasImage ? (
+        {/* Desktop: photo left, recipe card right; the method runs full width below. */}
+        <div className={recipe.hasImage ? styles.recipeTop : undefined}>
+        {recipe.hasImage && (
           // eslint-disable-next-line @next/next/no-img-element -- static export, images ship pre-sized
           <img className={styles.hero} src={recipe.image} alt={recipe.image_alt} width={1200} height={1500} fetchPriority="high" />
-        ) : (
-          <div className={styles.heroPlaceholder} role="img" aria-label={`${recipe.title}, photo coming soon`}>Drink photo coming soon</div>
         )}
 
         <section className={styles.recipeCard} aria-label="Recipe card">
           <dl className={styles.facts}>
-            <div><dt>Cup</dt><dd>{recipe.cup_ml ? `${recipe.cup_ml} ml` : "On request"}</dd></div>
+            {recipe.cup_ml ? <div><dt>Cup</dt><dd>{recipe.cup_ml} ml</dd></div> : null}
             <div><dt>Time</dt><dd>{recipe.prep_time_min} min</dd></div>
             <div><dt>Temperature</dt><dd>{LABELS.temperature[recipe.temperature]}</dd></div>
           </dl>
@@ -144,6 +144,7 @@ export function RecipePage({ recipe }: { recipe: Recipe }) {
             </table>
           )}
         </section>
+        </div>
 
         <section className={styles.block}>
           <h2>Method</h2>
@@ -161,11 +162,11 @@ export function RecipePage({ recipe }: { recipe: Recipe }) {
           </section>
         )}
 
-        {related.length > 0 && (
+        {recipeCards(related).some((card) => card.image) && (
           <section className={styles.block}>
             <h2>More recipes</h2>
             <ul className={styles.grid}>
-              {recipeCards(related).map((card) => <li key={card.slug}><RecipeCard card={card} /></li>)}
+              {recipeCards(related).filter((card) => card.image).map((card) => <li key={card.slug}><RecipeCard card={card} /></li>)}
             </ul>
           </section>
         )}
@@ -182,7 +183,7 @@ export function ProductRecipes({ recipes, line, lineName }: { recipes: readonly 
   return (
     <>
       <ul className={styles.grid}>
-        {recipeCards(recipes.slice(0, 4)).map((card) => <li key={card.slug}><RecipeCard card={card} /></li>)}
+        {recipeCards(recipes).filter((card) => card.image).slice(0, 4).map((card) => <li key={card.slug}><RecipeCard card={card} /></li>)}
       </ul>
       <p className={styles.allLink}><SiteLink href={`/recipes?line=${line}`}>All {lineName} recipes</SiteLink></p>
     </>

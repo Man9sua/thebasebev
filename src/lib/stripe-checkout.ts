@@ -10,7 +10,7 @@ import { prepareOrderSnapshot, type OrderSnapshot, type OrderStore } from "./sho
 import { parseFirstTouchAttribution, type FirstTouchAttribution } from "./leads";
 import { isAllowedStripeHost, isStripeKey, isStripeSessionId, stripeIntegration, type StripePolicy } from "./stripe-mode";
 import { getShopProduct } from "@/data/shop";
-import { getShopPackLabel } from "./shop-payment";
+import { getShopPackLabel, getShopUnitAmount } from "./shop-payment";
 import { CHECKOUT_PROTOCOL, CHECKOUT_SUBMIT_TEXT, SESSION_LIFETIME_SECONDS, shippingVat, stripeLineName } from "./checkout-stripe-shape";
 
 const MAX_CHECKOUT_BODY_BYTES = 16 * 1024;
@@ -34,6 +34,8 @@ export type ValidatedCheckout = Readonly<{
   customer: ShopCustomer;
   attribution?: FirstTouchAttribution & { currentPage: string };
   items: readonly Readonly<{ slug: string; name: string; flavor: string; quantity: number; kind: ShopCheckoutKind }>[];
+  // Products without a price in the basket: quoted on WhatsApp, sent with the order as a lead.
+  priceRequests?: readonly Readonly<{ slug: string; name: string; flavor: string; quantity: number }>[];
 }>;
 export type StripeCheckoutSessionResult = Readonly<{ id: string; url: string | null; livemode: boolean; client_secret?: string | null; ui_mode?: string | null }>;
 export type StripeCheckoutClient = Readonly<{
@@ -131,6 +133,17 @@ function validateCheckoutPayload(input: unknown): { ok: true; data: ValidatedChe
     seen.add(key);
     items.push({ slug: product.slug, name: product.name, flavor: item.flavor, quantity: item.quantity, kind });
   }
+  const priceRequests: NonNullable<ValidatedCheckout["priceRequests"]>[number][] = [];
+  if (input.priceRequests !== undefined) {
+    if (!Array.isArray(input.priceRequests) || input.priceRequests.length > 20) return { ok: false, code: "INVALID_PRICE_REQUESTS" };
+    for (const item of input.priceRequests) {
+      if (!isRecord(item) || typeof item.productId !== "string" || typeof item.flavor !== "string" || !isShopQuantity(item.quantity)) return { ok: false, code: "INVALID_PRICE_REQUESTS" };
+      const slug = Object.hasOwn(STRIPE_CATALOG, item.productId) ? STRIPE_CATALOG[item.productId].slug : item.productId;
+      const product = SAMPLE_PRODUCTS.find(entry => entry.slug === slug);
+      if (!product || !product.flavours.includes(item.flavor) || getShopUnitAmount(slug, undefined, item.flavor) !== null) return { ok: false, code: "INVALID_PRICE_REQUESTS" };
+      priceRequests.push({ slug, name: product.name, flavor: item.flavor, quantity: item.quantity });
+    }
+  }
   let attribution: ValidatedCheckout["attribution"];
   if (input.attribution !== undefined) {
     const parsed = parseFirstTouchAttribution(input.attribution);
@@ -138,7 +151,8 @@ function validateCheckoutPayload(input: unknown): { ok: true; data: ValidatedChe
     if (!parsed || typeof currentPage !== "string" || currentPage.length > 2048 || !/^https?:\/\//.test(currentPage)) return { ok: false, code: "INVALID_ATTRIBUTION" };
     attribution = { ...parsed, currentPage };
   }
-  return { ok: true, data: { kind: input.kind, country: input.country, shippingMethod: input.shippingMethod, uiMode, customer, items, ...(attribution ? { attribution } : {}) } };
+  return { ok: true, data: { kind: input.kind, country: input.country, shippingMethod: input.shippingMethod, uiMode, customer, items,
+    ...(priceRequests.length ? { priceRequests } : {}), ...(attribution ? { attribution } : {}) } };
 }
 
 export function stripeApiError(status: number, code: string, message: string) {
@@ -255,6 +269,7 @@ export async function handleStripeCheckout(request: Request, dependencies: Strip
           cancel_url: `${url.origin}/checkout?stripe_checkout=cancelled&country=${data.country}&kind=${data.kind}` }),
       metadata: { ...metadata, company: customer.company ?? "", trn: customer.trn ?? "", notes: customer.notes ?? "",
         business_type: customer.businessType ?? "", website: customer.website ?? "",
+        price_requests: (data.priceRequests ?? []).map(item => `${item.name} ${item.flavor} x ${item.quantity}`).join("; ").slice(0, 500),
         ...(embedded ? {} : { delivery_address: [customer.street, customer.unit, customer.city, customer.emirate].filter(Boolean).join(", ").slice(0, 500) }) },
       payment_intent_data: { metadata },
     };

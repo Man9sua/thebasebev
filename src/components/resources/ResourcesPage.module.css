@@ -1,5 +1,5 @@
-.page { padding: calc(var(--tbb-header-h) + 72px) clamp(20px,6.667vw,96px) 112px; background: #f6f6f4; color: #0e0e0e; }
-.inner { max-width: 1248px; margin-inline: auto; }
+.page { padding: calc(var(--tbb-header-h) + 72px) var(--ds-page-pad) 112px; background: #f6f6f4; color: #0e0e0e; }
+.inner { max-width: var(--ds-container); margin-inline: auto; }
 .header { display: grid; grid-template-columns: 1fr auto; gap: 32px 48px; align-items: end; margin-bottom: 64px; }
 .header h1 { grid-column: 1 / -1; margin: 0; font-family: var(--tbb-font-heading); font-size: clamp(64px,9vw,128px); font-weight: var(--tbb-font-weight-heading); line-height: .86; letter-spacing: -.035em; text-transform: uppercase; }
 .header p { max-width: 560px; color: #3a3835; font-size: 19px; line-height: 1.55; }

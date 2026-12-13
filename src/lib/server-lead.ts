@@ -73,6 +73,7 @@ export async function deliverAbandonedCheckout(order: StoredOrder, session: Stri
       shipping ? `Address: ${[shipping.line1, shipping.line2, shipping.city, shipping.state].filter(Boolean).join(", ")}` : "",
       buyer.businessType ? `Business: ${buyer.businessType}` : "",
       buyer.notes ? `Notes: ${buyer.notes}` : "",
+      session.metadata?.price_requests ? `Price on request: ${session.metadata.price_requests}` : "",
       `Stripe session: ${session.id}`,
     ]) }, upstream);
   return true;
@@ -93,5 +94,18 @@ export async function deliverManualPaidOrder(order: StoredOrder, session: Stripe
       buyer.businessType ? `Business: ${buyer.businessType}` : "",
       buyer.notes ? `Notes: ${buyer.notes}` : "",
       `Stripe session: ${session.id}, payment: ${paymentId}`,
+    ]) }, upstream);
+}
+
+// Basket lines without a price: the paid part went through Stripe, these need a quote on WhatsApp.
+export async function deliverPriceRequests(order: StoredOrder, session: Stripe.Checkout.Session, upstream: LeadUpstream) {
+  const { buyer, payload } = base(order, session);
+  if (!buyer.email || !session.metadata?.price_requests) return;
+  await deliver({ ...payload, product: "Price on request with a paid order",
+    message: message([
+      "PRICE ON REQUEST. Send a quote on WhatsApp for these products. The rest of the order is paid.",
+      session.metadata.price_requests,
+      buyer.phone ? `WhatsApp: ${buyer.phone}` : "",
+      `Stripe session: ${session.id}`,
     ]) }, upstream);
 }

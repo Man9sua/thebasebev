@@ -28,10 +28,11 @@ export function whatsappTarget(pathname: string) {
 // open cart drawer do not show the floating button at all.
 const OWN_BUTTON = "[data-product-shop-hero], main[data-sku], [data-cart-drawer]";
 // Buttons the floating button must not cover; it slides away while one is under it.
-const AVOID = "[data-cart-add], [data-fab-avoid]";
+// Anything the visitor taps or types into: the button steps aside while one is under it.
+const AVOID = "[data-cart-add], [data-fab-avoid], main button, main input, main select, main textarea, main a.ds-btn-primary, main a.ds-btn-secondary, main summary, footer a";
 // The button is 56 px, 16 px from the right and bottom edges; the zone adds 8 px around it.
-const ZONE_WIDTH = 80;
-const ZONE = 88;
+const ZONE_WIDTH = 76;
+const ZONE = 76;
 
 function useFloatingState(pathname: string, raised: boolean) {
   const [suppressed, setSuppressed] = useState(false);
