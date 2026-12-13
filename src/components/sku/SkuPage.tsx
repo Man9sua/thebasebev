@@ -4,6 +4,8 @@ import { SITE_FACTS } from "@/content/site-facts";
 import { formatShopMoney } from "@/lib/shop-payment";
 import { pairedSkuPages, type SkuPage as SkuPageData } from "@/lib/sku-pages";
 import { SkuBuyBox } from "./SkuBuyBox";
+import { ProductRecipes } from "@/components/recipes/RecipePages";
+import { recipesForProduct } from "@/lib/recipes";
 import styles from "./SkuPage.module.css";
 
 const SOON = "Coming soon";
@@ -41,6 +43,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
     post.products?.some((ref) => ref.slug === content.line && ref.flavor.toLowerCase() === content.flavour.toLowerCase()),
   ).slice(0, 3);
   const faq = [...content.faq, ...FACT_FAQ].slice(0, 4);
+  const productRecipes = recipesForProduct(page);
   const paired = pairedSkuPages(page);
 
   return (
@@ -160,16 +163,17 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
         </div>
       </section>
 
-      <section className={styles.block}>
-        <h2>Recipes with {content.name}</h2>
-        {recipes.length ? (
-          <ul className={styles.links}>
-            {recipes.map((post) => <li key={post.path}><SiteLink href={post.path}>{post.title}</SiteLink></li>)}
-          </ul>
-        ) : (
-          <p className={styles.soon}>{SOON}</p>
-        )}
-      </section>
+      {(productRecipes.length > 0 || recipes.length > 0) && (
+        <section className={styles.block}>
+          <h2>Recipes with this product</h2>
+          <ProductRecipes recipes={productRecipes} line={content.line} lineName={content.lineName} />
+          {recipes.length > 0 && (
+            <ul className={styles.links}>
+              {recipes.map((post) => <li key={post.path}><SiteLink href={post.path}>{post.title}</SiteLink></li>)}
+            </ul>
+          )}
+        </section>
+      )}
 
       <section className={styles.block}>
         <h2>FAQ</h2>
