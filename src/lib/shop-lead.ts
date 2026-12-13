@@ -72,7 +72,7 @@ export async function submitShopQuoteRequest(input: ShopQuoteRequest): Promise<{
       trackEvent("generate_lead", { form_type: formType, product: payload.product, country: input.country, page_path: window.location.pathname });
       return { ok: true };
     }
-    return { ok: false, message: "Your request could not be delivered. Please try again or contact info@thebasebev.com." };
+    return { ok: false, message: "Your request could not be delivered. Please try again or contact sales@thebasebev.com." };
   } catch {
     return { ok: false, message: "Your request could not be delivered. Please check your connection and try again." };
   }

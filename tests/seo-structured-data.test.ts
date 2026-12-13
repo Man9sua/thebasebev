@@ -13,10 +13,10 @@ test("quotation products do not publish fabricated images or prices", () => {
   const single = JSON.parse(productSchema({ name: "Milkshake", description: "Drink mix", path: "/milkshake", price: { min: 4538, max: 4538 } }));
   assert.equal(single.offers["@type"], "Offer");
   assert.equal(single.offers.price, "45.38");
-  const range = JSON.parse(productSchema({ name: "Matcha", description: "Drink mix", path: "/matcha", sku: "matcha", price: { min: 3081, max: 7042 } }));
+  const range = JSON.parse(productSchema({ name: "Matcha", description: "Drink mix", path: "/matcha", sku: "matcha", price: { min: 3081, max: 4538 } }));
   assert.equal(range.offers["@type"], "AggregateOffer");
   assert.equal(range.offers.lowPrice, "30.81");
-  assert.equal(range.offers.highPrice, "70.42");
+  assert.equal(range.offers.highPrice, "45.38");
   assert.equal(range.offers.availability, "https://schema.org/InStock");
   assert.equal(range.sku, "matcha");
 });
@@ -48,7 +48,8 @@ test("the company node publishes current figures and contacts, and About drops t
   assert.match(organization.description, /600\+ flavours across 24 product lines/);
   assert.match(organization.description, /26 countries/);
   assert.match(organization.description, /20 years of experience/);
-  assert.equal(organization.telephone, "+971-4-280-0375");
+  assert.equal(organization.telephone, "+971529660133");
+  assert.ok(!JSON.stringify(graph).includes("989-0429"));
   assert.ok(organization.sameAs.includes("https://www.pinterest.com/thebasebev/"));
   assert.equal(graph.some((item) => item["@type"] === "FAQPage"), false);
   assert.ok(ABOUT_FAQS.every(({ answer }) => !/790|24\+ markets/.test(answer)));
