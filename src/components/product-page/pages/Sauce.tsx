@@ -3,6 +3,7 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { Faq, Hero, Section, Stats, productPageStyles as styles } from "../blocks";
 import type { ProductPageProps } from "../types";
 import { UseCards, rangeStyles } from "./Range";
+import { ChevronRight } from "@/components/site/Icons";
 
 const faq = [
   { q: "Can I use it in cold drinks?", a: "Yes. The sauce mixes into cold milk and blends evenly in frappes and milkshakes." },
@@ -47,7 +48,7 @@ export function SaucePage({ product }: ProductPageProps) {
             { label: "Dessert", value: "Topping", text: "Over ice cream, waffles and cakes" },
           ]}
         />
-        <SiteLink href="/contacts" className={styles.textLink}>Request ingredients, storage and dosage specifications →</SiteLink>
+        <SiteLink href="/contacts" className={styles.textLink}>Request ingredients, storage and dosage specifications <ChevronRight className="ds-chevron" /></SiteLink>
       </Section>
 
       <Faq items={faq} line={null} distributor={false} mobileLimit={99} />

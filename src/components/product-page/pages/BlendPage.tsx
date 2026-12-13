@@ -8,6 +8,7 @@ import {
 } from "../blocks";
 import type { ProductPageProps } from "../types";
 import local from "./BlendPage.module.css";
+import { ChevronRight } from "@/components/site/Icons";
 
 type Blend = "milkshake" | "frappe";
 
@@ -125,7 +126,7 @@ function MilkshakeRecipe() {
           </div>)}</dl>
         </div>
         <SiteLink href="/knowledge-recipes" className={local.recipeLink}>
-          More recipes →
+          More recipes <ChevronRight className="ds-chevron" />
         </SiteLink>
       </div>
       <ol className={local.recipeMethod}>{milkshakeMethod.map(({ label, text }) => <li key={label}>
@@ -205,7 +206,7 @@ export function BlendPage(props: ProductPageProps & { kind: Blend }) {
             <p>18 months unopened. Cool, dry and clean place below 25 °C, away from direct sunlight.</p>
             <p>HACCP and ISO 22000:2018 certified facility · Halal</p>
           </>}
-          <SiteLink href="/find-your-distributor" className={styles.textLink}>Request your flavour’s spec sheet →</SiteLink>
+          <SiteLink href="/find-your-distributor" className={styles.textLink}>Request your flavour’s spec sheet <ChevronRight className="ds-chevron" /></SiteLink>
         </div>
       </>} />
       <Faq className={local.faq} items={milkshake ? milkshakeFaq : frappeFaq} line={`What baristas and buyers ask most about ${product.name}.`} mobileLimit={99} initiallyOpen={false} mobileDistributor />
