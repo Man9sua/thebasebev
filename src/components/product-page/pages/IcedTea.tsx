@@ -118,7 +118,7 @@ export function IcedTeaPage({ product, assets }: ProductPageProps) {
                 {...tile}
                 sizes="(max-width: 1023px) 150px, calc((min(100vw, 1440px) - 192px) / 5)"
                 alt="Iced tea serve"
-                loading="lazy"
+                loading={i < 4 ? "eager" : "lazy"}
                 decoding="async"
               />
             </div>

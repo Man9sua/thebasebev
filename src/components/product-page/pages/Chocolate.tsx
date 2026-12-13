@@ -125,7 +125,7 @@ export function ChocolatePage({ product, assets }: ProductPageProps) {
                 srcSet={tile.srcSet}
                 sizes="(max-width: 1023px) 110px, 260px"
                 alt={tile.alt}
-                loading="lazy"
+                loading={i < 4 ? "eager" : "lazy"}
                 decoding="async"
               />
             </div>
