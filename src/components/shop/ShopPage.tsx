@@ -164,7 +164,7 @@ function CartDrawer({ country, countryName, items, onClose }: { country: string;
   return (
     <div className={styles.overlay} data-shop-drawer="products">
       <button className={styles.scrim} type="button" tabIndex={-1} aria-label="Close cart" onClick={onClose} />
-      <aside className={styles.drawer} role="dialog" aria-modal="true" aria-labelledby={id} ref={panel} tabIndex={-1}>
+      <aside className={styles.drawer} data-cart-drawer role="dialog" aria-modal="true" aria-labelledby={id} ref={panel} tabIndex={-1}>
         <div className={styles.drawerHead}>
           <h2 className={styles.drawerTitle} id={id}>Cart</h2>
           <button className={styles.dismiss} ref={dismiss} type="button" aria-label="Close cart" onClick={onClose}><CloseIcon /></button>

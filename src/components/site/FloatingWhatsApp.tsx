@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { SITE_FACTS } from "@/content/site-facts";
 import { SITE_ORIGIN } from "@/lib/site-paths";
 import styles from "./FloatingWhatsApp.module.css";
@@ -22,9 +23,72 @@ export function whatsappTarget(pathname: string) {
   return EXPORT_ROUTES.test(rest) || country !== "ae" ? SITE_FACTS.exportWhatsapp : SITE_FACTS.whatsapp;
 }
 
+// Pages with their own WhatsApp button in the buy box (line and SKU pages) and the
+// open cart drawer do not show the floating button at all.
+const OWN_BUTTON = "[data-product-shop-hero], main[data-sku], [data-cart-drawer]";
+// Buttons the floating button must not cover; it slides away while one is under it.
+const AVOID = "[data-cart-add], [data-fab-avoid]";
+// The button is 56 px, 16 px from the right and bottom edges; the zone adds 8 px around it.
+const ZONE_WIDTH = 80;
+const ZONE = 88;
+
+function useFloatingState(pathname: string, raised: boolean) {
+  const [suppressed, setSuppressed] = useState(false);
+  const [covering, setCovering] = useState(false);
+
+  useEffect(() => {
+    // On the shop the button sits above the cart bar, so its zone is taller.
+    const zoneHeight = raised ? ZONE + 80 : ZONE;
+    const visible = new Set<Element>();
+    let observer: IntersectionObserver | null = null;
+    const observed = new WeakSet<Element>();
+
+    const watch = () => {
+      if (!observer) return;
+      for (const el of document.querySelectorAll(AVOID)) {
+        if (observed.has(el)) continue;
+        observed.add(el);
+        observer.observe(el);
+      }
+    };
+    const build = () => {
+      observer?.disconnect();
+      visible.clear();
+      const { innerWidth: w, innerHeight: h } = window;
+      observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        setCovering(visible.size > 0);
+      }, { rootMargin: `-${Math.max(0, h - zoneHeight)}px 0px 0px -${Math.max(0, w - ZONE_WIDTH)}px` });
+      for (const el of document.querySelectorAll(AVOID)) observer.observe(el);
+    };
+    const sync = () => {
+      setSuppressed(Boolean(document.querySelector(OWN_BUTTON)));
+      watch();
+    };
+
+    build();
+    sync();
+    const mutations = new MutationObserver(sync);
+    mutations.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("resize", build);
+    return () => {
+      observer?.disconnect();
+      mutations.disconnect();
+      window.removeEventListener("resize", build);
+    };
+  }, [pathname, raised]);
+
+  return { suppressed, covering };
+}
+
 export function FloatingWhatsApp() {
   const pathname = usePathname() || "/";
-  if (HIDDEN_ROUTES.test(route(pathname).rest)) return null;
+  const raised = /^\/shop(?:\/|$)/.test(route(pathname).rest);
+  const { suppressed, covering } = useFloatingState(pathname, raised);
+  if (HIDDEN_ROUTES.test(route(pathname).rest) || suppressed) return null;
   const target = whatsappTarget(pathname);
 
   // The message is built at click time so it carries the current title and SKU.
@@ -42,12 +106,15 @@ export function FloatingWhatsApp() {
 
   return (
     <a
-      className={/^\/shop(?:\/|$)/.test(route(pathname).rest) ? `${styles.button} ${styles.raised}` : styles.button}
+      className={raised ? `${styles.button} ${styles.raised}` : styles.button}
       href={target.href}
       target="_blank"
       rel="noopener noreferrer"
       onClick={open}
       data-location="floating"
+      data-hidden={covering || undefined}
+      aria-hidden={covering || undefined}
+      tabIndex={covering ? -1 : undefined}
       aria-label="Ask on WhatsApp"
     >
       <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">

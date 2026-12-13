@@ -9,6 +9,7 @@ export function HomeAddToCart({ line, flavour, name, sku }: { line: string; flav
   return (
     <button
       type="button"
+      data-cart-add
       className="ds-btn-secondary ds-btn-sm"
       onClick={() => {
         if (!addCartItem(line, flavour, 1)) return;
