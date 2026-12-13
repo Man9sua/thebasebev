@@ -1,0 +1,39 @@
+{
+  "id": "functional-add-ons-prebiotic-fiber",
+  "sku": null,
+  "slug": "functional-add-ons-prebiotic-fiber",
+  "line": "add-ons",
+  "lineName": "Functional Add-ons",
+  "lineRoute": "/add-ons",
+  "flavour": "Prebiotic fiber",
+  "name": "Functional Add-ons Prebiotic fiber",
+  "pack": "1–5 g sticks",
+  "packGrams": null,
+  "gtin": null,
+  "description": [
+    "Seven pre-dosed sticks that turn drinks already on your menu into functional ones."
+  ],
+  "numbers": {
+    "dose": null,
+    "cupsPerPack": null,
+    "prepTime": null,
+    "shelfLife": null
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": []
+}

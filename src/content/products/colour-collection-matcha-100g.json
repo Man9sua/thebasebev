@@ -1,0 +1,39 @@
+{
+  "id": "colour-collection-matcha-100g",
+  "sku": null,
+  "slug": "colour-collection-matcha-100g",
+  "line": "colour-collection",
+  "lineName": "Colour Collection",
+  "lineRoute": "/colour-collection",
+  "flavour": "Matcha",
+  "name": "Colour Collection Matcha 100 g",
+  "pack": "100 g tin",
+  "packGrams": null,
+  "gtin": null,
+  "description": [
+    "Five natural powders for beverage menus. One ingredient in every tin, nothing added."
+  ],
+  "numbers": {
+    "dose": null,
+    "cupsPerPack": null,
+    "prepTime": null,
+    "shelfLife": null
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": []
+}

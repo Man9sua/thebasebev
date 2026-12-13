@@ -1,0 +1,39 @@
+{
+  "id": "electrolyte-lemon-mint",
+  "sku": null,
+  "slug": "electrolyte-lemon-mint",
+  "line": "electrolyte",
+  "lineName": "Electrolyte",
+  "lineRoute": "/electrolyte",
+  "flavour": "Lemon mint",
+  "name": "Electrolyte Lemon mint",
+  "pack": "Sticks, packs and bulk",
+  "packGrams": null,
+  "gtin": null,
+  "description": [
+    "Electrolyte powder drink in five flavours, no added sugar. Sticks, bar packs and 25 kg bulk."
+  ],
+  "numbers": {
+    "dose": null,
+    "cupsPerPack": null,
+    "prepTime": null,
+    "shelfLife": null
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "purees-strawberry-950ml",
+  "sku": null,
+  "slug": "purees-strawberry-950ml",
+  "line": "puree",
+  "lineName": "Purées",
+  "lineRoute": "/puree",
+  "flavour": "Strawberry",
+  "name": "Purées Strawberry 950 ml",
+  "pack": "950 ml bottle",
+  "packGrams": null,
+  "gtin": null,
+  "description": [
+    "Six fruit purées for smoothies, lemonades, iced teas, cocktails and desserts. Real fruit texture, ready to pour."
+  ],
+  "numbers": {
+    "dose": null,
+    "cupsPerPack": null,
+    "prepTime": null,
+    "shelfLife": null
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": []
+}
