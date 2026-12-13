@@ -115,7 +115,7 @@ export function FamilyMenu({ title, items }: { title: ReactNode; items: FamilyPh
                   srcSet={photo.srcSet}
                   sizes={`(max-width: 1023px) 240px, calc((min(100vw, 1440px) - 192px) / ${items.length})`}
                   alt={photo.alt}
-                  loading="lazy"
+                  loading={i < 4 ? "eager" : "lazy"}
                   decoding="async"
                 />
               </div>

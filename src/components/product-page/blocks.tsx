@@ -109,7 +109,7 @@ export function Tiles({ items, columns = 5, sizes, className }: { items: Tile[];
             srcSet={tile.srcSet}
             sizes={sizes ?? `(max-width: 1023px) 150px, calc((min(100vw, 1440px) - 192px) / ${columns})`}
             alt={tile.alt}
-            loading="lazy"
+            loading={i < 4 ? "eager" : "lazy"}
             decoding="async"
           />
           {tile.name && (

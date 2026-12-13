@@ -126,7 +126,7 @@ export function ChaiLattePage({ product, assets }: ProductPageProps) {
               {...tile}
               sizes="(max-width: 1023px) 171px, calc(340 * min(1px, 0.069444vw))"
               alt="Chai latte serve"
-              loading="lazy"
+              loading={i < 4 ? "eager" : "lazy"}
               decoding="async"
             />
           </div>
