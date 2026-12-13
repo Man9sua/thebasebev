@@ -468,10 +468,24 @@
 .heroText { font-size: 17px; line-height: 1.6; }
 
 /* Shop by drink: round thumbnails in one scrolling row. */
-.drinkRow { display: flex; gap: 24px; margin: 0; padding: 0 0 8px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+/* Shop by drink: all lines in one row, aligned to the container, arrows at the edges. */
+.drinkScroller { position: relative; }
+.drinkRow { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
 .drinkRow::-webkit-scrollbar { display: none; }
+.drinkRow li { flex: none; scroll-snap-align: start; }
 .drinkRow a { display: grid; justify-items: center; gap: 8px; width: 112px; color: var(--ds-ink); font-size: 15px; font-weight: 600; text-align: center; text-decoration: none; }
-.drinkRow img { width: 96px; height: 96px; padding: 8px; border: 1px solid var(--ds-line); border-radius: 50%; background: var(--ds-white); object-fit: contain; }
+/* The circle is the frame; the glass sits centred inside it with 10% margins, never cropped. */
+.drinkThumb { display: grid; place-items: center; box-sizing: border-box; width: 96px; height: 96px; padding: 9.6px; border: 1px solid var(--ds-line); border-radius: 50%; background: var(--ds-white); color: var(--ds-muted); font-size: 28px; font-weight: 600; }
+.drinkThumb img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.drinkArrow { position: absolute; top: 28px; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--ds-line); border-radius: 50%; background: var(--ds-white); color: var(--ds-ink); box-shadow: 0 2px 8px rgba(14, 14, 14, 0.12); cursor: pointer; }
+.drinkArrow[hidden] { display: none; }
+.drinkArrow:hover { border-color: var(--ds-ink); }
+.drinkArrow svg { width: 20px; height: 20px; }
+.drinkArrowPrev { left: -20px; }
+.drinkArrowNext { right: -20px; }
+
+/* Section rhythm: adjacent white sections share one gap (112 desktop, 64 mobile), not two paddings. */
+.section:not(.paper):not(.dark) + .section:not(.paper):not(.dark) { padding-top: 0; }
 
 /* Bestsellers: white cards, no colour fill. */
 .product { padding: 12px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius); background: var(--ds-white); }
@@ -492,9 +506,11 @@
   .heroActions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
   .longLabel { display: none; }
   .heroActions > * { width: 100%; padding: 0 12px !important; }
-  .drinkRow { gap: 16px; margin-inline: calc(var(--ds-gutter) * -1); padding-inline: var(--ds-gutter); }
+  .drinkScroller { margin-inline: calc(var(--ds-gutter) * -1); }
+  .drinkRow { gap: 16px; padding-inline: var(--ds-gutter); scroll-padding-inline: var(--ds-gutter); }
   .drinkRow a { width: 84px; font-size: 14px; }
-  .drinkRow img { width: 72px; height: 72px; padding: 6px; }
+  .drinkThumb { width: 72px; height: 72px; padding: 7.2px; font-size: 22px; }
+  .drinkArrow { display: none; }
   .product { padding: 8px; }
 }
 
