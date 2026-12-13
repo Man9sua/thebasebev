@@ -42,6 +42,7 @@ export function ResourcesPage() {
           <nav className={styles.tabs} aria-label="Resource sections">
             <SiteLink href="/resources" aria-current="page">All</SiteLink>
             <SiteLink href="/resources/blog">Articles</SiteLink>
+            <SiteLink href="/recipes">Recipes</SiteLink>
             <SiteLink href="/resources/glossary">Glossary</SiteLink>
             <SiteLink href="/resources/tools">Tools</SiteLink>
           </nav>
@@ -52,6 +53,7 @@ export function ResourcesPage() {
           <SiteLink className={styles.allArticles} href="/resources/blog">All articles <span aria-hidden="true">→</span></SiteLink>
         </section>
         <nav className={styles.resources} aria-label="More resources">
+          <SiteLink href="/recipes"><h2>Drink recipes</h2><span>Café recipes with exact doses, filtered by line and temperature</span></SiteLink>
           <SiteLink href="/resources/glossary"><h2>Glossary</h2><span>Beverage ingredients and operations</span></SiteLink>
           <SiteLink href="/resources/tools"><h2>Tools</h2><span>HoReCa cost calculator and menu tools</span></SiteLink>
           <SiteLink href="/knowledge-recipes"><h2>Recipe base</h2><span>Preparation and serving guidance</span></SiteLink>

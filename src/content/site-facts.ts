@@ -14,6 +14,9 @@ export const SITE_FACTS = {
   pointsOfSaleLabel: "5000+ points of sale",
   countries: 26,
   countriesLabel: "26 countries",
+  // Countries with a distributor. Use only in distributor context.
+  distributorCountries: 17,
+  distributorCountriesLabel: "distributors in 17 countries",
 
   minimumOrder: "No minimum order",
   leadTime: "Lead time from 15 days",

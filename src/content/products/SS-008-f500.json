@@ -1,0 +1,53 @@
+{
+  "id": "SS-008-f500",
+  "sku": "SS-008-f500",
+  "slug": "syrup-hazelnut-500g",
+  "line": "sugar-syrup",
+  "lineName": "Syrup",
+  "lineRoute": "/sugar-syrup",
+  "flavour": "Hazelnut",
+  "name": "Syrup Hazelnut 500 g",
+  "pack": "500 g pouch",
+  "packGrams": 500,
+  "gtin": null,
+  "description": [
+    "Sugar syrup is an analog of liquid syrup, perfect for enhancing drinks with smooth, balanced sweetness.",
+    "It blends effortlessly, simplifying preparation for busy operations."
+  ],
+  "numbers": {
+    "dose": "6 g sugar syrup base + 150 ml milk",
+    "cupsPerPack": "83 cups",
+    "prepTime": "30 sec",
+    "shelfLife": "18 months"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": [
+    {
+      "q": "Why should a high - volume bar switch to your commercial syrup solutions?",
+      "a": "Making syrups in - house requires dedicated prep hours, stove space, and leads to inconsistent brix levels. Our commercial solutions deliver absolute flavor and sweetness uniformity, allowing your mixology team to focus exclusively on rapid drink assembly during peak night shifts."
+    },
+    {
+      "q": "Do your cordials require refrigeration after opening?",
+      "a": "Our cordials are formulated with precise water activity and brix levels to ensure absolute microbial stability. They remain completely stable at room temperature on the back bar, optimizing your workspace and eliminating cold storage dependencies."
+    },
+    {
+      "q": "Can these bases be used in draft cocktail systems?",
+      "a": "Yes. The high solubility and consistent viscosity of our syrups and cordials make them perfectly compatible with modern keg and draft cocktail systems, ensuring smooth line flow and identical drink profiles for massive event operations."
+    }
+  ]
+}

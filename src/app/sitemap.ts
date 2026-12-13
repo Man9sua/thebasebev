@@ -4,6 +4,8 @@ import { GLOSSARY_ENTRIES } from "@/data/glossary";
 import { PRODUCTS } from "@/data/products";
 import { nativeSitemapRoutes, SITE_ORIGIN, sitemapRoutes } from "@/lib/site-pages";
 import { publicPath } from "@/lib/site-paths";
+import { SKU_PAGES } from "@/lib/sku-pages";
+import { RECIPE_LINES, RECIPES } from "@/lib/recipes";
 
 const auditedLastModified = {
   "/": "2026-08-20T20:38:39+00:00",
@@ -40,7 +42,7 @@ const UPDATED_LAST_MODIFIED = "2026-10-07T00:00:00+00:00";
 const updatedRoutes = new Set(["/about-us", "/private-labeling", "/resources", "/sitemap", "/distributors", ...PRODUCTS.map((product) => product.route)]);
 
 function languages(url: string) {
-  return { languages: { en: url, "x-default": url } };
+  return { languages: { "en-AE": url, "x-default": url } };
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -85,5 +87,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return { url, lastModified: `${BLOG_POSTS[0]?.published ?? "2026-12-13"}T00:00:00.000Z`, alternates: languages(url) };
   });
 
-  return [...publicPages, ...nativePages, ...glossaryArticles, ...blogArticles, ...blogPages];
+  const SKU_LAST_MODIFIED = "2026-12-13T00:00:00.000Z";
+  const skuPages = SKU_PAGES.filter((page) => page.complete).map((page) => ({
+    url: `${SITE_ORIGIN}${publicPath(page.path)}`,
+    lastModified: SKU_LAST_MODIFIED,
+    alternates: languages(`${SITE_ORIGIN}${publicPath(page.path)}`),
+  }));
+
+  const recipePages = [
+    { route: "/recipes", lastModified: RECIPES[0]?.updated_at ?? "2026-12-13" },
+    ...RECIPE_LINES.map((line) => ({ route: line.path, lastModified: RECIPES.find((recipe) => recipe.line === line.slug)?.updated_at ?? "2026-12-13" })),
+    ...RECIPES.map((recipe) => ({ route: recipe.path, lastModified: recipe.updated_at })),
+  ].map(({ route, lastModified }) => ({
+    url: `${SITE_ORIGIN}${publicPath(route)}`,
+    lastModified: `${lastModified}T00:00:00.000Z`,
+    alternates: languages(`${SITE_ORIGIN}${publicPath(route)}`),
+  }));
+
+  return [...publicPages, ...nativePages, ...skuPages, ...recipePages, ...glossaryArticles, ...blogArticles, ...blogPages];
 }

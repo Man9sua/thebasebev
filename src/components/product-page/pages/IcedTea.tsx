@@ -57,7 +57,7 @@ const faq = [
   { q: "Is there a no-sugar version?", a: "Yes, ask your distributor about the No Added Sugar base." },
   {
     q: "Where can I buy it in my country?",
-    a: "Through our distributors in 26 countries. Find yours on the Distributors page.",
+    a: "Through our distributors in 17 countries. Find yours on the Distributors page.",
   },
 ];
 

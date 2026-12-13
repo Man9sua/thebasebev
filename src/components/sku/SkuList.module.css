@@ -1,0 +1,55 @@
+.section {
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 6.6667vw, 6rem);
+  background: var(--tbb-rd-paper, #f7f4ee);
+  color: var(--tbb-rd-ink, #161616);
+  font-family: var(--tbb-font-body);
+}
+
+.title {
+  max-width: 70rem;
+  margin: 0 auto 1.25rem;
+  font-family: var(--tbb-font-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: 0.75rem;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--tbb-rd-field-line, #e3ded5);
+  border-radius: 0.875rem;
+  background: #ffffff;
+  color: inherit;
+  text-decoration: none;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.meta {
+  color: #55524c;
+  font-size: 0.875rem;
+}
+
+.price {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--tbb-rd-ink, #161616);
+  }
+}

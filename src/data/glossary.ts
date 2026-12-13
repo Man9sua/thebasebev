@@ -1,4 +1,6 @@
 import glossaryContent from "./glossary-content.json";
+import { glossaryPublicPath, withPublicCanonical } from "@/lib/post-paths";
+import { resolveBlogPath } from "@/data/blog";
 
 export type GlossaryCategory = "ingredients" | "tech" | "business";
 
@@ -14,6 +16,7 @@ export type GlossaryParagraph = {
 export type GlossaryContentStatus = "published" | "empty-production-source";
 
 export type GlossaryEntry = {
+  legacyPath?: string;
   uid: string;
   path: string;
   sourceUrl: string;
@@ -37,7 +40,16 @@ export type GlossaryEntry = {
   };
 };
 
-const entries = glossaryContent.entries as GlossaryEntry[];
+const entries = (glossaryContent.entries as GlossaryEntry[]).map((entry) => {
+  const path = glossaryPublicPath(entry.path);
+  return {
+    ...entry,
+    legacyPath: entry.path,
+    path,
+    seo: { ...entry.seo, canonical: withPublicCanonical(entry.seo?.canonical, path, "https://thebasebev.com") },
+  };
+});
+const ENTRY_BY_UID = new Map(entries.map((entry) => [/^\/tpost\/([a-z0-9]+)-/i.exec(entry.legacyPath)?.[1], entry]));
 
 export const GLOSSARY_ENTRIES: readonly GlossaryEntry[] = entries;
 
@@ -48,7 +60,6 @@ const CATEGORY_LABELS: Record<GlossaryCategory, string> = {
 };
 
 const ENTRY_BY_PATH = new Map(entries.map((entry) => [entry.path, entry]));
-const PRODUCTION_ORIGIN = "https://thebasebev.com";
 
 function normalizePath(value: string) {
   try {
@@ -69,9 +80,14 @@ export function findGlossaryEntryByPath(value: string) {
   return ENTRY_BY_PATH.get(normalizePath(value));
 }
 
-export function resolveGlossaryHref(href: string) {
-  if (!href.startsWith("/tpost/") || ENTRY_BY_PATH.has(normalizePath(href))) return href;
-  return `${PRODUCTION_ORIGIN}${href}`;
+export function resolveGlossaryHref(link: string) {
+  const href = link.replace(/^https?:\/\/(?:www\.)?thebasebev\.com(?=\/)/i, "");
+  if (!/^\/(?:ae\/)?tpost\//.test(href) || ENTRY_BY_PATH.has(normalizePath(href))) return link;
+  const uid = /^\/(?:ae\/)?tpost\/([a-z0-9]+)-/i.exec(href)?.[1];
+  const entry = uid ? ENTRY_BY_UID.get(uid) : undefined;
+  if (entry) return entry.path;
+  // A link to a blog post (or to one that no longer exists) goes to the post or the Blog index.
+  return resolveBlogPath(href) ?? "/resources/blog";
 }
 
 export function getRelatedGlossaryEntries(entry: GlossaryEntry, limit = 3) {

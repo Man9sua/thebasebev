@@ -217,7 +217,7 @@ try {
   );
   check(
     (await rail.locator("a[href='/ae/rnd']").count()) === 1 &&
-      (await rail.locator("a[href^='/ae/tpost/']").count()) === 1,
+      (await rail.locator("a[href^='/ae/blog/']").count()) === 1,
     "reading: the rail lost either its guides or its article",
   );
   check(

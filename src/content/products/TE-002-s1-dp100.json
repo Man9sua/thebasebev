@@ -1,0 +1,52 @@
+{
+  "id": "TE-002-s1-dp100",
+  "sku": "TE-002-s1-dp100",
+  "slug": "tea-black-100x1g",
+  "line": "tea",
+  "lineName": "Tea",
+  "lineRoute": "/tea",
+  "flavour": "Black",
+  "name": "Tea Black 100 × 1 g",
+  "pack": "100 × 1 g sachets",
+  "packGrams": 100,
+  "gtin": null,
+  "description": [
+    "Smooth on your palate with gentle comforting taste, calming nature and its complex depth, hinting at hidden strength or richness."
+  ],
+  "numbers": {
+    "dose": "1 g tea base",
+    "cupsPerPack": "100 cups",
+    "prepTime": "30 sec",
+    "shelfLife": "18 months"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": [
+    {
+      "q": "What is the primary operational advantage of liquid tea extracts over loose leaf?",
+      "a": "Tea extracts eliminate the entire brewing, steeping, and straining cycle. Kitchen staff can instantly scale up production from a single glass to a 50 - liter catering dispenser with zero flavor deviation or steep time delays."
+    },
+    {
+      "q": "Does the extract maintain stability in RTD bottling applications?",
+      "a": "Yes. The extract is micro - filtered to prevent sediment dropping or clouding over time, ensuring flawless visual clarity for prolonged shelf life in retail refrigerators and grab - and - go stations."
+    },
+    {
+      "q": "Can we use this extract for hot beverage service?",
+      "a": "Completely. The extract is thermally stable, meaning it delivers an identical authentic tannin structure and aroma profile whether diluted with iced water for summer menus or hot water for winter services."
+    }
+  ]
+}

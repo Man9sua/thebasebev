@@ -1,0 +1,53 @@
+{
+  "id": "VD-000-f500",
+  "sku": "VD-000-f500",
+  "slug": "vending-chocolate-no-added-sugar-500g",
+  "line": "vending",
+  "lineName": "Vending",
+  "lineRoute": "/vending",
+  "flavour": "Chocolate No Added Sugar",
+  "name": "Vending Chocolate No Added Sugar 500 g",
+  "pack": "500 g pouch",
+  "packGrams": 500,
+  "gtin": null,
+  "description": [
+    "Vending is a reliable premix powder designed for high-volume beverage service in self-serve machines.",
+    "It ensures quick preparation with consistent quality, making it ideal for busy settings."
+  ],
+  "numbers": {
+    "dose": "20 g vending base + 15 ml water",
+    "cupsPerPack": "25 cups",
+    "prepTime": "30 sec",
+    "shelfLife": "18 months, preservative-free"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": [
+    {
+      "q": "Is the vending base compatible with fully automated dispensing machines?",
+      "a": "Yes. The powder is engineered with high flowability and anti-caking properties, allowing it to feed smoothly through automated hoppers without bridging or clogging, even during continuous high-volume vending operation."
+    },
+    {
+      "q": "How does the vending base reduce operating costs compared to fresh ingredients?",
+      "a": "A single 500g doypack yields up to 25 cups, eliminating the need for fresh dairy, syrups, or multiple SKUs. Combined with an 18-month preservative-free shelf life, this drastically cuts waste, storage, and restocking frequency across unattended machines."
+    },
+    {
+      "q": "Can operators maintain consistent quality across multiple vending units without on-site staff?",
+      "a": "Absolutely. Since the base only requires mixing with water in precise, pre-calculated proportions, every cup delivered is identical regardless of location or machine, removing human error from the equation and ensuring uniform taste across an entire vending fleet."
+    }
+  ]
+}

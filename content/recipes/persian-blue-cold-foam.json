@@ -1,0 +1,53 @@
+{
+  "slug": "persian-blue-cold-foam",
+  "title": "Persian Blue Cold Foam",
+  "intro": "A blue butterfly pea base over ice with a saffron cold foam crown, in a 12 oz cup.",
+  "image": "/images/recipes/persian-blue-cold-foam.webp",
+  "image_alt": "Blue butterfly pea drink over ice with a saffron cold foam top",
+  "line": "colour-collection",
+  "drink_type": "mocktail",
+  "temperature": "cold",
+  "season": [
+    "all_year",
+    "summer"
+  ],
+  "dairy_free": false,
+  "sugar_free": false,
+  "cup_ml": 355,
+  "prep_time_min": 4,
+  "ingredients": [
+    {
+      "name": "Butterfly pea powder",
+      "amount": 4,
+      "unit": "g",
+      "product_slug": "colour-collection-butterfly-pea-100g"
+    },
+    {
+      "name": "Water",
+      "amount": 170,
+      "unit": "ml"
+    },
+    {
+      "name": "Ice",
+      "amount": 80,
+      "unit": "g"
+    },
+    {
+      "name": "Saffron cold foam",
+      "amount": 50,
+      "unit": "g"
+    }
+  ],
+  "sub_recipe": null,
+  "steps": [
+    "Dissolve the butterfly pea powder in the water until smooth.",
+    "Fill the cup with ice and pour in the blue base.",
+    "Top with saffron cold foam, leaving about 10 ml headroom."
+  ],
+  "products": [
+    "colour-collection-butterfly-pea-100g"
+  ],
+  "tags": [],
+  "published_at": "2026-12-13",
+  "updated_at": "2026-12-13"
+}

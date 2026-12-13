@@ -21,12 +21,13 @@ const RETIRED_CLAIMS: [RegExp, string][] = [
   [/\b16 product lines\b/g, SITE_FACTS.productLinesLabel],
   [/\b16 Product Lines\b/g, "24 Product Lines"],
   [/Sixteen lines/g, "24 lines"],
-  [/\b17 markets\b/g, SITE_FACTS.countriesLabel],
   [/\bsixty markets\b/gi, SITE_FACTS.countriesLabel],
   [/<strong>beverage costs by up to 50%<\/strong>/g, "<strong>beverage costs</strong>"],
   [/beverage costs by up to 50%/g, "beverage costs"],
   [/costs drop by up to 50%/g, "costs drop"],
   [/\b2025 ©/g, `© ${new Date().getFullYear()}`],
+  // Lead-form popups carry an image whose alt text says "Careers form".
+  [/alt=(['"])Careers form[^'"]*\1/g, 'alt="Request samples and prices from The Base"'],
   [/©\s?2025\b/g, `© ${new Date().getFullYear()}`],
 ];
 

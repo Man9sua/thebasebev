@@ -19,22 +19,34 @@ export type BlogProductCardData = {
   image: { src: string; srcSet?: string; alt: string };
 };
 
-export function BlogProductCard({ product, article }: { product: BlogProductCardData; article: string }) {
+type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
+function track(event: string, data: Record<string, unknown>) {
+  const target = window as DataLayerWindow;
+  target.dataLayer = target.dataLayer ?? [];
+  target.dataLayer.push({ event, ...data });
+}
+
+// source "recipe" is used on recipe pages: the message names the recipe and clicks are tracked for GA4.
+export function BlogProductCard({ product, article, source = "article", recipeSlug }: { product: BlogProductCardData; article: string; source?: "article" | "recipe"; recipeSlug?: string }) {
   const country = useCountryCode();
   const cart = useCart();
   const [added, setAdded] = useState(false);
   const inShop = country === "AE" && getShopUnitAmount(product.slug, undefined, product.flavor) !== null;
-  const ask = whatsAppHref(`Hi, I'm interested in ${product.name}, ${product.pack} from your article ${article}`);
+  const ask = whatsAppHref(source === "recipe"
+    ? `Hi, I'm interested in ${product.name}, ${product.pack} for the recipe ${article}`
+    : `Hi, I'm interested in ${product.name}, ${product.pack} from your article ${article}`);
+  const onProduct = () => { if (source === "recipe") track("recipe_product_click", { recipe_slug: recipeSlug, product_slug: product.route }); };
+  const onWhatsApp = () => { if (source === "recipe") track("whatsapp_click", { source: "recipe", recipe_slug: recipeSlug, product_slug: product.route }); };
 
   return (
     <article className={styles.productCard} data-blog-product={`${product.slug}/${product.flavor}`}>
-      <SiteLink href={product.route} className={styles.productImage} aria-label={product.name}>
+      <SiteLink href={product.route} className={styles.productImage} aria-label={product.name} onClick={onProduct}>
         {/* eslint-disable-next-line @next/next/no-img-element -- pack shots ship their own srcSet */}
         <img src={product.image.src} srcSet={product.image.srcSet} sizes="7rem" alt={product.image.alt} width={560} height={560} loading="lazy" />
       </SiteLink>
       <div className={styles.productCopy}>
         <h3 className={styles.productName}>
-          <SiteLink href={product.route}>{product.name}</SiteLink>
+          <SiteLink href={product.route} onClick={onProduct}>{product.name}</SiteLink>
         </h3>
         <p className={styles.productPack}>{product.pack}</p>
         <p className={styles.productLine}>{product.line}</p>
@@ -44,16 +56,16 @@ export function BlogProductCard({ product, article }: { product: BlogProductCard
               type="button"
               className={styles.productPrimary}
               disabled={!cart.ready}
-              onClick={() => setAdded(addCartItem(product.slug, product.flavor, 1))}
+              onClick={() => { onProduct(); setAdded(addCartItem(product.slug, product.flavor, 1)); }}
             >
               {added ? "Added to cart" : "Add to cart"}
             </button>
           ) : (
-            <a className={styles.productPrimary} href={ask} target="_blank" rel="noreferrer noopener">
+            <a className={styles.productPrimary} href={ask} target="_blank" rel="noreferrer noopener" onClick={onWhatsApp}>
               Get price
             </a>
           )}
-          <a className={styles.productSecondary} href={ask} target="_blank" rel="noreferrer noopener">
+          <a className={styles.productSecondary} href={ask} target="_blank" rel="noreferrer noopener" onClick={onWhatsApp}>
             Ask on WhatsApp
           </a>
         </div>

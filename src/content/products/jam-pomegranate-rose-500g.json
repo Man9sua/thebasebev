@@ -1,0 +1,50 @@
+{
+  "id": "jam-pomegranate-rose-500g",
+  "sku": null,
+  "slug": "jam-pomegranate-rose-500g",
+  "line": "jam",
+  "lineName": "Jam",
+  "lineRoute": "/jam",
+  "flavour": "Pomegranate Rose",
+  "name": "Jam Pomegranate Rose 500 g",
+  "pack": "500 g pouch",
+  "packGrams": null,
+  "gtin": null,
+  "description": [],
+  "numbers": {
+    "dose": "15 g jam base + 200 ml water",
+    "cupsPerPack": "33 cups",
+    "prepTime": "15 sec",
+    "shelfLife": "18 months, preservative-free"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": [
+    {
+      "q": "Is your commercial jam bake - stable for industrial pastry production?",
+      "a": "Yes. Our formulations are engineered to withstand extreme commercial oven temperatures without boiling over, burning, or soaking into the dough. This drastically reduces visual defects and product waste in large scale bakery operations."
+    },
+    {
+      "q": "How does bulk packaging optimize hotel breakfast buffets?",
+      "a": "We package our jams in high - yield formats that prevent cross - contamination and minimize packaging waste. This streamlines morning buffet setups and allows hospitality staff to manage inventory with absolute precision."
+    },
+    {
+      "q": "Do you use synthetic thickeners to maintain viscosity?",
+      "a": "We rely on natural fruit pectins to achieve the perfect structural set. This ensures a clean label appeal for your corporate clients while delivering a smooth, easy - to - spread texture straight from the container."
+    }
+  ]
+}

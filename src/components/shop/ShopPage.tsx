@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import skuPathData from "@/data/sku-paths.json";
 import { createPortal } from "react-dom";
 import { useCart } from "@/components/cart/useCart";
 import { SiteLink } from "@/components/site/SiteLink";
@@ -74,6 +75,8 @@ function Quantity({ name, quantity, canAdd = true, onChange }: { name: string; q
   );
 }
 
+const skuPaths = skuPathData as Record<string, string>;
+
 function changeQuantity(slug: string, flavor: string, quantity: number, previous: number) {
   if (previous === 0 && quantity > 0) addCartItem(slug, flavor, quantity);
   else setCartItemQuantity(slug, flavor, quantity);
@@ -146,7 +149,7 @@ export function FlavourPicker({ product, items, totalLines, onClose }: { product
                 const unit = getShopUnitAmount(product.slug, undefined, flavor);
                 return (
                   <li className={styles.flavourRow} key={flavor} data-shop-flavor={flavor}>
-                    <span className={styles.flavourName}>{flavor}<small className={styles.flavourPrice}>{unit === null ? "-" : formatShopMoney(unit)}</small></span>
+                    <span className={styles.flavourName}>{skuPaths[`${product.slug}|${flavor}`] ? <SiteLink href={skuPaths[`${product.slug}|${flavor}`]}>{flavor}</SiteLink> : flavor}<small className={styles.flavourPrice}>{unit === null ? "-" : formatShopMoney(unit)}</small></span>
                     <Quantity name={`${flavor} ${product.name}`} quantity={quantity} canAdd={!full || quantity > 0} onChange={(next) => changeQuantity(product.slug, flavor, next, quantity)} />
                   </li>
                 );

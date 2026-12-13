@@ -9,6 +9,7 @@ import * as countryPaths from "../src/lib/country-paths";
 import { publicPath } from "../src/lib/site-paths";
 import retiredRedirects from "../src/data/legacy-route-redirects.json";
 import publicRoutes from "../src/data/public-route-paths.json";
+import legacyPostRedirects from "../src/data/legacy-post-redirects.json";
 
 const expectedCodes = ["AE", "SA", "QA", "KW", "OM", "BH", "EG", "IQ", "JO", "PS", "LB", "TR", "KZ", "UZ", "KG", "TM", "AZ"];
 const blockedPaths = ["/api/leads", "/api/health", "/_next/static/app.js", "/__static_pages/ae.html", "/images/logo.webp", "/css/custom.css", "/js/app.js", "/video/film.mp4", "/files/spec.pdf", "/fonts/exo.woff2", "/robots.txt", "/sitemap.xml", "/rss.xml", "/llms.txt", "/favicon.ico"];
@@ -98,6 +99,7 @@ function workerForTest(): TestWorker {
       if (id === "./src/lib/site-paths") return { publicPath };
       if (id === "./src/data/legacy-route-redirects.json") return retiredRedirects;
       if (id === "./src/data/public-route-paths.json") return publicRoutes;
+      if (id === "./src/data/legacy-post-redirects.json") return legacyPostRedirects;
       throw new Error(`Unexpected Worker dependency: ${id}`);
     },
   }, { timeout: 1000 });
@@ -115,6 +117,26 @@ test("old catalogue links redirect directly to the shop with attribution and car
     assert.equal(response.headers.get("location"), `https://preview.workers.dev${prefix || "/ae"}/shop${query}`);
   }
   assert.equal(publicPath("/ae/catalog#products"), "/ae/shop#products");
+});
+
+test("Tilda blog and glossary URLs answer with one 301 to /ae/blog and /ae/glossary", async () => {
+  const worker = workerForTest();
+  const cases = [
+    ["/tpost/tbe5c7eaa3-iced-hojicha-cheese-cream-recipe", "/ae/blog/iced-hojicha-cheese-cream-recipe"],
+    ["/ae/tpost/tbe5c7eaa3-iced-hojicha-cheese-cream-recipe", "/ae/blog/iced-hojicha-cheese-cream-recipe"],
+    ["/ae/tpost/j6bavd35i1-brix", "/ae/glossary/brix"],
+    ["/ae/tpost/je9sca5h71-brix", "/ae/glossary/brix"],
+    ["/blog/iced-hojicha-cheese-cream-recipe", "/ae/blog/iced-hojicha-cheese-cream-recipe"],
+    ["/ae/blog", "/ae/resources/blog"],
+  ];
+  for (const [from, to] of cases) {
+    const response = await worker.fetch(new Request(`https://preview.workers.dev${from}`), {
+      APP_ENV: "staging", ASSETS: { async fetch() { throw new Error(`Expected a redirect for ${from}`); } },
+    }, {});
+    assert.equal(response.status, 301, from);
+    assert.equal(response.headers.get("location"), `https://preview.workers.dev${to}`, from);
+  }
+  assert.ok(!publicRoutes.some((route: string) => route.startsWith("/tpost/")));
 });
 
 test("all country documents reuse one existing HTML asset and retain preview headers", async () => {

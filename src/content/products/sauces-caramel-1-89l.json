@@ -1,0 +1,39 @@
+{
+  "id": "sauces-caramel-1-89l",
+  "sku": null,
+  "slug": "sauces-caramel-1-89l",
+  "line": "sauce",
+  "lineName": "Sauces",
+  "lineRoute": "/sauce",
+  "flavour": "Caramel",
+  "name": "Sauces Caramel 1.89 L",
+  "pack": "1.89 L bottle",
+  "packGrams": null,
+  "gtin": null,
+  "description": [
+    "Caramel, chocolate and white chocolate sauces for coffee, cold drinks and desserts."
+  ],
+  "numbers": {
+    "dose": null,
+    "cupsPerPack": null,
+    "prepTime": null,
+    "shelfLife": null
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": []
+}

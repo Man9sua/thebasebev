@@ -1,0 +1,53 @@
+{
+  "slug": "iced-hojicha-latte",
+  "title": "Iced Hojicha Latte",
+  "intro": "Hojicha over cold milk and ice in a 12 oz cup. Pour the tea last for a two tone look.",
+  "image": "/images/recipes/iced-hojicha-latte.webp",
+  "image_alt": "Iced hojicha latte in a 12 oz glass with two tone layers",
+  "line": "colour-collection",
+  "drink_type": "latte",
+  "temperature": "cold",
+  "season": [
+    "all_year",
+    "summer"
+  ],
+  "dairy_free": false,
+  "sugar_free": false,
+  "cup_ml": 355,
+  "prep_time_min": 3,
+  "ingredients": [
+    {
+      "name": "Hojicha powder",
+      "amount": 4,
+      "unit": "g",
+      "product_slug": "colour-collection-hojicha-100g"
+    },
+    {
+      "name": "Water at 70°C",
+      "amount": 40,
+      "unit": "ml"
+    },
+    {
+      "name": "Cold milk",
+      "amount": 210,
+      "unit": "ml"
+    },
+    {
+      "name": "Ice",
+      "amount": 80,
+      "unit": "g"
+    }
+  ],
+  "sub_recipe": null,
+  "steps": [
+    "Whisk 4 g hojicha powder with 40 ml water at 70°C.",
+    "Fill the cup with 80 g ice and add 210 ml cold milk.",
+    "Pour the hojicha over the milk for a two tone look, or shake everything together."
+  ],
+  "products": [
+    "colour-collection-hojicha-100g"
+  ],
+  "tags": [],
+  "published_at": "2026-12-13",
+  "updated_at": "2026-12-13"
+}

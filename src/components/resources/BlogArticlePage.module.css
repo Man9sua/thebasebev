@@ -789,3 +789,11 @@
 .body .productCard {
   font-size: 1rem;
 }
+
+.recipeLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 2rem 0 0;
+  font-size: 1rem;
+}
