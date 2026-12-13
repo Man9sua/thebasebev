@@ -8,8 +8,12 @@ export type BlogBlock =
   | { type: "heading"; level: number; content: BlogInline[] }
   | { type: "paragraph"; content: BlogInline[] }
   | { type: "list"; ordered: boolean; items: BlogInline[][] }
-  | { type: "image"; src: string; alt: string }
-  | { type: "video"; provider: "youtube"; id: string };
+  | { type: "image"; src: string; alt: string; width?: number; height?: number }
+  | { type: "video"; provider: "youtube"; id: string }
+  | { type: "recipe"; title: string; sections: BlogRecipeSection[] };
+
+export type BlogRecipeSection = { title: string; rows: { name: string; amount: string }[] };
+export type BlogProductRef = { slug: string; flavor: string };
 
 export type BlogTopic = { id: string; label: string };
 
@@ -20,9 +24,15 @@ export type BlogPost = {
   title: string;
   excerpt: string;
   published: string;
+  modified?: string;
   topic: BlogTopic;
-  cover: { src: string; alt: string } | null;
+  cover: { src: string; alt: string; width?: number; height?: number } | null;
+  card?: { src: string; width: number; height: number };
+  tags?: string[];
   body: BlogBlock[];
+  products?: BlogProductRef[];
+  recipe?: { yield: string; prepTime: string; steps: string[] };
+  faq?: { q: string; a: string }[];
   bodyText: string;
   readingMinutes: number;
   sourceStatus: number;
@@ -77,13 +87,50 @@ export function resolveBlogHref(href: string) {
   return resolveBlogPath(href) ?? `${PRODUCTION_ORIGIN}${href}`;
 }
 
+// Related posts: the same cluster first (shared recipe kinds such as matcha or
+// chocolate), then the same topic, then the newest.
 export function getRelatedBlogPosts(post: BlogPost, limit = 3) {
   if (limit <= 0) return [];
-  const sameTopic = posts.filter(
-    (candidate) => candidate.uid !== post.uid && candidate.topic.id === post.topic.id,
-  );
-  const rest = posts.filter(
-    (candidate) => candidate.uid !== post.uid && candidate.topic.id !== post.topic.id,
-  );
-  return [...sameTopic, ...rest].slice(0, limit);
+  const kinds = new Set(recipeKinds(post));
+  const score = (candidate: BlogPost) =>
+    recipeKinds(candidate).filter((kind) => kinds.has(kind)).length * 2 + (candidate.topic.id === post.topic.id ? 1 : 0);
+  return posts
+    .filter((candidate) => candidate.uid !== post.uid)
+    .map((candidate, order) => ({ candidate, order, value: score(candidate) }))
+    .sort((a, b) => b.value - a.value || a.order - b.order)
+    .slice(0, limit)
+    .map(({ candidate }) => candidate);
+}
+
+export const BLOG_PAGE_SIZE = 12;
+export const BLOG_PAGE_COUNT = Math.max(1, Math.ceil(posts.length / BLOG_PAGE_SIZE));
+
+export function blogPagePath(page: number) {
+  return page <= 1 ? "/resources/blog" : `/resources/blog/page/${page}`;
+}
+
+export function blogPageFromPath(route: string) {
+  if (route === "/resources/blog") return 1;
+  const page = Number(/^\/resources\/blog\/page\/(\d+)$/.exec(route)?.[1]);
+  return Number.isInteger(page) && page >= 2 && page <= BLOG_PAGE_COUNT ? page : null;
+}
+
+// A recipe post is tagged "recipe". Until older posts are re-tagged, product
+// posts without tags count as recipes, because they are built around recipes.
+export function isRecipePost(post: BlogPost) {
+  return post.tags?.length ? post.tags.includes("recipe") : post.topic.id === "product";
+}
+
+const KIND_WORDS: Readonly<Record<string, RegExp>> = {
+  hot: /\bhot\b|winter|warm|steam/i,
+  iced: /\biced?\b|cold|frappe|shake|mojito|mocktail|granita/i,
+  matcha: /matcha|hojicha|ube|butterfly pea/i,
+  chocolate: /chocolate|cocoa|mocha/i,
+  tea: /\btea\b|chai|karak|hojicha/i,
+  toppings: /topping|foam|cream|cloud/i,
+};
+
+export function recipeKinds(post: BlogPost) {
+  const text = `${post.title} ${post.excerpt}`;
+  return Object.keys(KIND_WORDS).filter((kind) => post.tags?.includes(kind) || (!post.tags?.length && KIND_WORDS[kind].test(text)));
 }
