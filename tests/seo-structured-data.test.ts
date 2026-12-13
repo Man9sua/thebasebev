@@ -12,11 +12,12 @@ test("quotation products do not publish fabricated images or prices", () => {
   assert.equal(schema.image, undefined);
   const single = JSON.parse(productSchema({ name: "Milkshake", description: "Drink mix", path: "/milkshake", price: { min: 4538, max: 4538 } }));
   assert.equal(single.offers["@type"], "Offer");
-  assert.equal(single.offers.price, "45.38");
+  assert.equal(single.offers.price, "47.65");
+  assert.equal(single.offers.priceSpecification.valueAddedTaxIncluded, true);
   const range = JSON.parse(productSchema({ name: "Matcha", description: "Drink mix", path: "/matcha", sku: "matcha", price: { min: 3081, max: 4538 } }));
   assert.equal(range.offers["@type"], "AggregateOffer");
-  assert.equal(range.offers.lowPrice, "30.81");
-  assert.equal(range.offers.highPrice, "45.38");
+  assert.equal(range.offers.lowPrice, "32.35");
+  assert.equal(range.offers.highPrice, "47.65");
   assert.equal(range.offers.availability, "https://schema.org/InStock");
   assert.equal(range.sku, "matcha");
 });
