@@ -9,7 +9,6 @@ import { useCountryCode } from "@/components/site/useCountryCode";
 import { useOverlay } from "@/components/site/useOverlay";
 import { MARKETS } from "@/lib/site-config";
 import {
-  SHOP_PRODUCTS,
   SHOP_MAX_QUANTITY,
   SHOP_MAX_LINES,
   getShopProduct,
@@ -22,12 +21,14 @@ import {
   setCartItemQuantity,
   type CartItem,
 } from "@/lib/cart-store";
-import { formatShopMoney, withVat, getShopUnitAmount, getShopStartingPriceLabel, getShopQuote, getShopPackLabel, UAE_DELIVERY_TIMING } from "@/lib/shop-payment";
+import { formatShopMoney, withVat, getShopUnitAmount, getShopStartingPriceLabel, getShopQuote, getShopPackLabel } from "@/lib/shop-payment";
 import { combineShopBaskets, shopBasketKey, type ShopBasketItem } from "@/lib/shop-basket";
 import { ShopPackImage } from "./ShopPackImage";
 import { QuantityInput } from "./QuantityInput";
 import { DeliveryProgress } from "./DeliveryProgress";
 import styles from "./ShopPage.module.css";
+import { ShopSkuGrid } from "./ShopSkuGrid";
+import { SITE_FACTS } from "@/content/site-facts";
 
 function itemCount(items: readonly CartItem[]) {
   return items.reduce((count, item) => count + item.quantity, 0);
@@ -42,24 +43,6 @@ function subtotal(items: readonly CartItem[]) {
   }
   return total;
 }
-
-function normalize(value: string) {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-}
-
-const SEARCH_PRODUCTS = SHOP_PRODUCTS.map((product) => ({
-  product,
-  text: normalize(`${product.name} ${product.flavors.join(" ")}`),
-}));
-
-const GROUPS = [
-  { id: "all", label: "All", slugs: [] },
-  { id: "hot", label: "Hot drinks", slugs: ["matcha", "raf-coffee", "chocolate", "cream-latte", "chai-latte", "tea", "vending"] },
-  { id: "cold", label: "Cold drinks", slugs: ["milkshake", "iced-tea", "frappe", "cordial"] },
-  { id: "syrup", label: "Syrups & toppings", slugs: ["sugar-syrup", "sugar-free", "jam", "topping", "garnish", "puree", "sauce"] },
-  { id: "functional", label: "Functional", slugs: ["colour-collection", "add-ons", "electrolyte"] },
-  { id: "retail", label: "150 g retail packs", slugs: ["at-home"] },
-];
 
 function CloseIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" /></svg>;
@@ -227,7 +210,6 @@ export function ShopPage() {
   const cart = useCart();
   const basket = useMemo(() => combineShopBaskets(country, cart.items, []), [country, cart.items]);
   const [query, setQuery] = useState("");
-  const [group, setGroup] = useState("all");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
   const openDrawer = useCallback(() => setDrawerOpen(true), []);
@@ -246,12 +228,6 @@ export function ShopPage() {
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
-  const search = normalize(query.trim());
-  const products = useMemo(() => {
-    const selected = GROUPS.find(entry => entry.id === group);
-    return SEARCH_PRODUCTS.filter(entry => (!search || entry.text.includes(search))
-      && (group === "all" || selected?.slugs.includes(entry.product.slug))).map(({ product }) => product);
-  }, [search, group]);
   const total = itemCount(basket);
   const amount = subtotal(country === "AE" ? cart.items : []);
 
@@ -269,22 +245,15 @@ export function ShopPage() {
             <input type="search" data-shop-search placeholder="Search products or flavours" value={query} autoComplete="off" onChange={(event) => setQuery(event.currentTarget.value)} />
           </label>
         </section>
-        {country === "AE" && <p className={styles.noticeText}>{UAE_DELIVERY_TIMING} Free delivery on product orders from AED 500.</p>}
+        {country === "AE" && <p className={styles.noticeText}>{SITE_FACTS.delivery.uae}</p>}
         {country !== "AE" && <SiteLink className={`${styles.control} ${styles.outline}`} href="/find-your-distributor">Find your distributor</SiteLink>}
-        <section aria-label="Shop products">
-          <div className={styles.categories} role="group" aria-label="Product categories">
-            {GROUPS.map(entry => <button key={entry.id} type="button" aria-pressed={group === entry.id} onClick={() => setGroup(entry.id)}>{entry.label}</button>)}
-          </div>
-          <p className={styles.resultCount}>{products.length} {products.length === 1 ? "product" : "products"}</p>
-          <p className="tbb-visually-hidden" role="status">{search ? `${products.length} product ranges found` : ""}</p>
-          {products.length > 0 ? <div className={styles.grid}>{products.map((product, index) => <ProductCard product={product} key={product.slug} eager={index < 4} />)}</div> : <p className={styles.empty}>Nothing matches “{query.trim()}”. Try a product or flavour name, or <SiteLink href="/contacts">ask our team</SiteLink>.</p>}
-        </section>
+        <ShopSkuGrid query={query} purchasable={country === "AE"} items={country === "AE" ? cart.items : []} />
         <section className={styles.quote} aria-labelledby="shop-wholesale-title">
           <div className={styles.noticeCopy}><h2 className={styles.quoteTitle} id="shop-wholesale-title">Buying wholesale?</h2><p className={styles.noticeText}>Distributor prices and private label from Dubai. We reply within one business day.</p></div>
           <SiteLink className={styles.control} href="/contacts">Get a quote</SiteLink>
         </section>
       </div>
-      {total > 0 && !drawerOpen && <button className={styles.cartBar} type="button" data-shop-cart-open aria-haspopup="dialog" onClick={openDrawer}><span>{`${total} in cart, ${amount === null ? "prices pending" : formatShopMoney(amount)}`}</span><span className={styles.cartBarAction}>View cart</span></button>}
+      {total > 0 && !drawerOpen && <button className={styles.cartBar} type="button" data-shop-cart-open aria-haspopup="dialog" onClick={openDrawer}><span>{`${total} in cart, ${amount === null ? "prices pending" : `${formatShopMoney(withVat(amount))} incl. VAT`}`}</span><span className={styles.cartBarAction}>View cart</span></button>}
       {drawerOpen && <CartDrawer country={country} countryName={countryName} items={basket} onClose={closeDrawer} />}
     </main>
   );
