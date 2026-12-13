@@ -1,4 +1,5 @@
 import blogContent from "./blog-content.json";
+import { blogPublicPath, withPublicCanonical } from "@/lib/post-paths";
 
 export type BlogInline =
   | { type: "text"; text: string; strong?: boolean; em?: boolean }
@@ -18,6 +19,7 @@ export type BlogProductRef = { slug: string; flavor: string };
 export type BlogTopic = { id: string; label: string };
 
 export type BlogPost = {
+  legacyPath?: string;
   uid: string;
   path: string;
   sourceUrl: string;
@@ -48,7 +50,15 @@ export type BlogPost = {
   };
 };
 
-const posts = blogContent.posts as BlogPost[];
+const posts = (blogContent.posts as BlogPost[]).map((post) => {
+  const path = blogPublicPath(post.path);
+  return {
+    ...post,
+    legacyPath: post.path,
+    path,
+    seo: { ...post.seo, canonical: withPublicCanonical(post.seo?.canonical, path, "https://thebasebev.com") },
+  };
+});
 
 export const BLOG_POSTS: readonly BlogPost[] = posts;
 
@@ -78,13 +88,14 @@ export function findBlogPostByPath(value: string) {
 export function resolveBlogPath(value: string) {
   const normalized = normalizePath(value);
   if (POST_BY_PATH.has(normalized)) return normalized;
-  const uid = /^\/tpost\/([a-z0-9]+)-/i.exec(normalized)?.[1];
+  const uid = /^\/(?:ae\/)?tpost\/([a-z0-9]+)-/i.exec(normalized)?.[1];
   return uid ? POST_BY_UID.get(uid)?.path : undefined;
 }
 
-export function resolveBlogHref(href: string) {
-  if (!href.startsWith("/tpost/")) return href;
-  return resolveBlogPath(href) ?? `${PRODUCTION_ORIGIN}${href}`;
+export function resolveBlogHref(link: string) {
+  const href = link.replace(/^https?:\/\/(?:www\.)?thebasebev\.com(?=\/)/i, "");
+  if (!href.startsWith("/tpost/") && !href.startsWith("/ae/tpost/")) return link;
+  return resolveBlogPath(href) ?? "/resources/blog";
 }
 
 // Related posts: the same cluster first (shared recipe kinds such as matcha or

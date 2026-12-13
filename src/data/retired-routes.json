@@ -1,4 +1,6 @@
 {
   "/catalog": "/shop",
-  "/wholesale-strategy": "/distributors"
+  "/wholesale-strategy": "/distributors",
+  "/blog": "/resources/blog",
+  "/glossary": "/resources/glossary"
 }
