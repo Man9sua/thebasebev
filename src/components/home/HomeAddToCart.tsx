@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { addCartItem } from "@/lib/cart-store";
-import styles from "./HomeRelaunch.module.css";
+import { Plus } from "@/components/site/Icons";
 
 export function HomeAddToCart({ line, flavour, name, sku }: { line: string; flavour: string; name: string; sku: string }) {
   const [added, setAdded] = useState(false);
   return (
     <button
       type="button"
-      className={styles.addButton}
+      className="ds-btn-secondary ds-btn-sm"
       onClick={() => {
         if (!addCartItem(line, flavour, 1)) return;
         setAdded(true);
@@ -18,7 +18,7 @@ export function HomeAddToCart({ line, flavour, name, sku }: { line: string; flav
         window.setTimeout(() => setAdded(false), 1800);
       }}
     >
-      {added ? "Added" : "Add to cart"}
+      {added ? "Added" : <><Plus /> Add</>}
     </button>
   );
 }

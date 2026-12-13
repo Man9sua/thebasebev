@@ -447,3 +447,55 @@
   .lead,
   .leadForm :global(.t-form__inputsbox) { grid-template-columns: 1fr; }
 }
+
+/* Design system pass (docs/design-system.md) */
+.home { --h-gutter: var(--ds-gutter); }
+.section { padding: var(--ds-section) var(--ds-gutter); }
+.section > * { max-width: var(--ds-container); }
+.head { margin-bottom: 24px; }
+.title { margin-bottom: 24px !important; }
+.more { font-size: 15px; display: inline-flex; align-items: center; }
+
+/* Hero: fixed sizes in CSS so nothing moves after load. */
+.heroSlide { min-height: 0; grid-template-rows: auto; padding: 48px 56px; }
+.heroGlasses { height: 420px; min-height: 0; }
+.heroGlass { height: 380px; max-height: none; }
+.heroGlass[data-position="0"],
+.heroGlass[data-position="2"] { height: 300px; }
+.heroActions { display: grid; grid-template-columns: repeat(2, max-content); gap: 12px; }
+.heroActions > * { color: #fff; }
+.heroEyebrow { font-size: 12px; }
+.heroText { font-size: 17px; line-height: 1.6; }
+
+/* Shop by drink: round thumbnails in one scrolling row. */
+.drinkRow { display: flex; gap: 24px; margin: 0; padding: 0 0 8px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.drinkRow::-webkit-scrollbar { display: none; }
+.drinkRow a { display: grid; justify-items: center; gap: 8px; width: 112px; color: var(--ds-ink); font-size: 15px; font-weight: 600; text-align: center; text-decoration: none; }
+.drinkRow img { width: 96px; height: 96px; padding: 8px; border: 1px solid var(--ds-line); border-radius: 50%; background: var(--ds-white); object-fit: contain; }
+
+/* Bestsellers: white cards, no colour fill. */
+.product { padding: 12px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius); background: var(--ds-white); }
+.productImage { background: var(--ds-white) !important; border-radius: 12px; }
+.productGrid { gap: var(--ds-gap); }
+.productPrice { font-size: 17px; }
+.productExcl { font-size: 13px; color: var(--ds-muted); }
+.addButton { align-self: flex-start; }
+.cardLink { display: inline-flex; align-items: center; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .hero { padding: calc(var(--tbb-header-h) + 8px) var(--ds-gutter) 8px; }
+  .heroSlide { grid-template-rows: auto 180px; padding: 24px 16px 40px; gap: 16px; }
+  .heroGlasses { height: 180px; }
+  .heroGlass { height: 170px !important; }
+  .heroGlass[data-position="0"],
+  .heroGlass[data-position="2"] { height: 140px !important; }
+  .heroActions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .longLabel { display: none; }
+  .heroActions > * { width: 100%; padding: 0 12px !important; }
+  .drinkRow { gap: 16px; margin-inline: calc(var(--ds-gutter) * -1); padding-inline: var(--ds-gutter); }
+  .drinkRow a { width: 84px; font-size: 14px; }
+  .drinkRow img { width: 72px; height: 72px; padding: 6px; }
+  .product { padding: 8px; }
+}
+
+.lead p { color: var(--ds-muted); }
