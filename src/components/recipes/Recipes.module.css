@@ -1,0 +1,466 @@
+.page {
+  --rc-ink: var(--tbb-rd-ink, #161616);
+  --rc-body: var(--tbb-rd-body, #2b2a28);
+  --rc-muted: #55524c;
+  --rc-line: var(--tbb-rd-field-line, #e3ded5);
+  --rc-paper: var(--tbb-rd-paper, #f7f4ee);
+  --rc-red: var(--tbb-rd-red, #e3242b);
+  --rc-gutter: clamp(1rem, 6.6667vw, 6rem);
+  /* The product cards and the help block reuse the blog styles, which read these. */
+  --blog-paper: var(--tbb-rd-paper);
+  --blog-ink: var(--tbb-rd-ink);
+  --blog-body: var(--tbb-rd-body);
+  --blog-muted: #55524c;
+  --blog-card: #ffffff;
+  --blog-chip: var(--tbb-rd-card);
+  --blog-line: var(--tbb-rd-field-line);
+  --blog-red: var(--tbb-rd-red);
+  min-height: 100vh;
+  padding: calc(var(--tbb-header-h) + clamp(1rem, 2.5vw, 2.25rem)) var(--rc-gutter) clamp(4rem, 8vw, 7rem);
+  overflow-x: clip;
+  background: var(--rc-paper);
+  color: var(--rc-ink);
+  font-family: var(--tbb-font-body);
+}
+
+.page > * {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.head h1,
+.title {
+  margin: 0;
+  font-family: var(--tbb-font-heading);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.head p,
+.intro {
+  margin: 0.75rem 0 0;
+  color: var(--rc-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.lineLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.lineLinks a,
+.allLink a,
+.crumbs a {
+  color: var(--rc-ink);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--rc-muted);
+  font-size: 0.875rem;
+}
+
+.crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Browser */
+.browser {
+  margin-top: 1.5rem;
+}
+
+.toolbar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.search {
+  flex: 1;
+}
+
+.search input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--rc-line);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--rc-ink);
+  font: inherit;
+}
+
+.sheetButton {
+  display: none;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--rc-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--rc-ink);
+  font: inherit;
+  font-weight: 600;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 2rem;
+  margin-top: 1.25rem;
+}
+
+.filters {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.sheetHead {
+  display: none;
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  margin-bottom: 0.5rem;
+  color: var(--rc-muted);
+  font-size: 0.8125rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.chip {
+  padding: 0.4375rem 0.75rem;
+  border: 1px solid var(--rc-line);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--rc-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--rc-ink);
+  background: var(--rc-ink);
+  color: #ffffff;
+}
+
+.switch {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2rem;
+  font-size: 0.9375rem;
+}
+
+.scrim {
+  display: none;
+}
+
+.count {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  min-height: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--rc-muted);
+  font-size: 0.9375rem;
+}
+
+.reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rc-ink);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more {
+  display: block;
+  margin: 1.5rem auto 0;
+  min-height: 3rem;
+  padding: 0 2rem;
+  border: 1px solid var(--rc-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--rc-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.empty {
+  padding: 3rem 1rem;
+  border: 1px dashed var(--rc-line);
+  border-radius: 1rem;
+  text-align: center;
+}
+
+/* Card */
+.card {
+  display: grid;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--rc-line);
+  border-radius: 1rem;
+  background: #ffffff;
+  color: var(--rc-ink);
+  text-decoration: none;
+}
+
+.cardImage,
+.cardPlaceholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.cardPlaceholder {
+  display: grid;
+  place-items: center;
+  background: #d9d6d0;
+  color: var(--rc-muted);
+  font-size: 0.875rem;
+}
+
+.cardBody {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.875rem 1rem 1rem;
+}
+
+.cardTitle {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cardMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--rc-muted);
+  font-size: 0.8125rem;
+}
+
+.temp {
+  white-space: nowrap;
+}
+
+/* Recipe page */
+.article {
+  max-width: 46rem;
+}
+
+.hero,
+.heroPlaceholder {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.5rem;
+  border-radius: 1rem;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.heroPlaceholder {
+  display: grid;
+  place-items: center;
+  background: #d9d6d0;
+  color: var(--rc-muted);
+}
+
+.recipeCard {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--rc-line);
+  border-radius: 1rem;
+  background: #ffffff;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.facts dt {
+  color: var(--rc-muted);
+  font-size: 0.8125rem;
+}
+
+.facts dd {
+  margin: 0.125rem 0 0;
+  font-weight: 600;
+}
+
+.ingredients {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.ingredients caption {
+  padding-bottom: 0.375rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.ingredients th,
+.ingredients td {
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--rc-line);
+  font-weight: 400;
+  text-align: left;
+}
+
+.ingredients td {
+  text-align: right;
+}
+
+.block {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  color: var(--rc-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.block h2 {
+  margin: 0 0 0.75rem;
+  color: var(--rc-ink);
+  font-family: var(--tbb-font-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.steps li {
+  margin-bottom: 0.5rem;
+}
+
+.products {
+  display: grid;
+  gap: 1rem;
+}
+
+.allLink {
+  margin-top: 1rem;
+}
+
+@media (hover: hover) {
+  .card:hover,
+  .chip:hover {
+    border-color: var(--rc-ink);
+  }
+}
+
+@media (max-width: 52rem) {
+  .sheetButton {
+    display: inline-block;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* Filters open as a bottom sheet on phones. */
+  .filters {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 60;
+    max-height: 80vh;
+    padding: 1rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    border-radius: 1.25rem 1.25rem 0 0;
+    background: #ffffff;
+    box-shadow: 0 -0.5rem 2rem rgb(0 0 0 / 0.15);
+    transform: translateY(100%);
+    transition: transform var(--tbb-dur, 0.3s) var(--tbb-ease, ease);
+    visibility: hidden;
+  }
+
+  .filtersOpen {
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  .sheetHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sheetHead button {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--rc-ink);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+  }
+
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    border: 0;
+    background: rgb(0 0 0 / 0.35);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .head p,
+  .intro,
+  .block {
+    font-size: 1rem;
+  }
+}
