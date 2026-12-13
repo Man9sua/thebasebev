@@ -2,26 +2,19 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
 import { PRODUCTS } from "@/data/products";
 import { skuPagesForLine } from "@/lib/sku-pages";
+import { LINE_GROUPS, NO_PHOTO_LINES } from "@/lib/line-order";
 import styles from "./LineExtras.module.css";
 import { ChevronRight } from "@/components/site/Icons";
 
 // Shared lower blocks of every line page (relaunch spec, point 5): matcha base vs
 // pure matcha, ingredients and certificates, custom flavour, related lines.
-const GROUPS: readonly (readonly string[])[] = [
-  ["matcha", "chocolate", "chai-latte", "raf-coffee", "cream-latte", "tea", "colour-collection"],
-  ["frappe", "milkshake", "iced-tea", "cordial", "electrolyte"],
-  ["sugar-syrup", "sauce", "topping", "garnish", "puree", "jam"],
-  ["sugar-free", "add-ons", "vending", "at-home"],
-];
 
 function related(line: string) {
-  const group = GROUPS.find((items) => items.includes(line)) ?? [];
-  const others = [...group.filter((slug) => slug !== line), ...GROUPS.flat().filter((slug) => !group.includes(slug))];
+  const group = LINE_GROUPS.find((items) => items.includes(line)) ?? [];
+  const others = [...group.filter((slug) => slug !== line), ...LINE_GROUPS.flat().filter((slug) => !group.includes(slug))];
   return others.slice(0, 4).flatMap((slug) => PRODUCTS.filter((product) => product.slug === slug));
 }
 
-// Lines without a drink photo yet (no og image): the related card shows the name only.
-const NO_PHOTO = new Set(["sauce", "puree", "add-ons"]);
 
 function shared(values: (string | null)[]) {
   const unique = [...new Set(values.filter((value): value is string => Boolean(value)))];
@@ -80,7 +73,7 @@ export function LineExtras({ line, name }: { line: string; name: string }) {
             <li key={product.slug}>
               <SiteLink href={product.route}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- 128 px thumbnails ship pre-sized */}
-                {!NO_PHOTO.has(product.slug) ? <img src={`/images/menu-${product.slug}.webp`} alt="" width={72} height={72} loading="lazy" decoding="async" /> : <span className={styles.letter} aria-hidden="true">{product.name.slice(0, 1)}</span>}
+                {!NO_PHOTO_LINES.has(product.slug) ? <img src={`/images/menu-${product.slug}.webp`} alt="" width={72} height={72} loading="lazy" decoding="async" /> : <span className={styles.letter} aria-hidden="true">{product.name.slice(0, 1)}</span>}
                 <span>{product.name}</span>
               </SiteLink>
             </li>
