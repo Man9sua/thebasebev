@@ -1,0 +1,104 @@
+{
+  "line": "raf-coffee",
+  "name": "Raf Coffee",
+  "route": "/raf-coffee",
+  "category": "coffee",
+  "pack": "500 g pouch",
+  "description": [
+    "Raf Coffee is a globally loved signature drink, known for its delicate, ice-cream-like taste.",
+    "Our premix powder replaces cream while preserving the same flavor and texture, working perfectly with plant-based and lactose-free milk."
+  ],
+  "dose": "20 g raf base + 20 g coffee + 30 ml milk",
+  "prep": [
+    "Simply mix with milk, add espresso, and steam at 65 °C until frothy."
+  ],
+  "servingsPerPack": "1 Doypack = 25 Cups",
+  "servingSize": "8 oz",
+  "shelfLife": "18 months",
+  "faq": [
+    {
+      "q": "Does the Raf base require fresh dairy cream for preparation?",
+      "a": "No. We pre - blend premium dairy components into the dry matrix. Your baristas simply add standard milk and steam the mixture to achieve the signature thick, velvety texture, completely removing the need to manage highly perishable fresh cream inventory."
+    },
+    {
+      "q": "How does this product impact service speed during morning rushes?",
+      "a": "Preparing a traditional Raf involves measuring liquid cream, vanilla sugar, and espresso under tight time constraints. Our all - in - one base eliminates multiple preparation steps, cutting ticket times in half and maximizing your peak hour throughput."
+    },
+    {
+      "q": "Will the foam hold its structure for delivery orders?",
+      "a": "Yes. The proprietary stabilizers in our Raf Coffee base maintain micro - foam density much longer than standard milk. This ensures the beverage looks and tastes perfect when it reaches the customer, making it ideal for the booming food delivery sector."
+    }
+  ],
+  "skus": [
+    {
+      "slug": "vanilla",
+      "flavour": "Vanilla",
+      "sku": "RF-011-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "salted-caramel",
+      "flavour": "Salted Caramel",
+      "sku": "RF-004-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "banana-ice-cream",
+      "flavour": "Banana Ice Cream",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "pineapple-caramel",
+      "flavour": "Pineapple Caramel",
+      "sku": "RF-009-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "ptichye-moloko",
+      "flavour": "Ptichye Moloko",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "raspberry-coconut",
+      "flavour": "Raspberry Coconut",
+      "sku": "RF-005-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "spanish-peach",
+      "flavour": "Spanish Peach",
+      "sku": "RF-015-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    }
+  ]
+}

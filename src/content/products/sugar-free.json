@@ -1,0 +1,153 @@
+{
+  "line": "sugar-free",
+  "name": "Sugar Free",
+  "route": "/sugar-free",
+  "category": "business",
+  "pack": "100 × 1 g sachets",
+  "description": [
+    "Sugar Free is a convenient premix powder to enhance any drink with a bold, recognizable flavor without the added sweetness."
+  ],
+  "dose": "1 g sugar free base + 200 ml milk",
+  "prep": [
+    "Simply mix with milk and froth until smooth. Add it to coffee or tea."
+  ],
+  "servingsPerPack": "1 Doypack = 100 Cups",
+  "servingSize": "6 oz",
+  "shelfLife": "18 months",
+  "faq": [
+    {
+      "q": "Does the sugar - free base alter our standard recipe dose weights?",
+      "a": "No. We engineer our sugar - free solutions to match the exact bulk density and sweetness profile of traditional bases. Your staff uses the exact same scoops and pumps, requiring zero menu recalculations or staff retraining."
+    },
+    {
+      "q": "How does this category drive revenue in institutional catering?",
+      "a": "Corporate campuses and healthcare facilities demand strict dietary compliance. Offering a premium sugar - free alternative allows operators to capture high - margin, health - conscious demographics without complicating the existing supply chain."
+    },
+    {
+      "q": "Do your sugar - free products have a bitter chemical aftertaste?",
+      "a": "We utilize advanced multi - sweetener blending technology to mimic the exact flavor curve of sucrose. This guarantees a clean, natural finish without the astringent aftertaste commonly associated with basic zero - calorie syrups."
+    }
+  ],
+  "skus": [
+    {
+      "slug": "amaretto",
+      "flavour": "Amaretto",
+      "sku": "SF-001-s1-dp100",
+      "packGrams": 100,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/sugar-free/amaretto-715.webp"
+      ]
+    },
+    {
+      "slug": "cherry",
+      "flavour": "Cherry",
+      "sku": "SF-007-s1-dp100",
+      "packGrams": 100,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/sugar-free/cherry-715.webp"
+      ]
+    },
+    {
+      "slug": "mango",
+      "flavour": "Mango",
+      "sku": "SF-009-s1-dp100",
+      "packGrams": 100,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/sugar-free/mango-715.webp"
+      ]
+    },
+    {
+      "slug": "mint",
+      "flavour": "Mint",
+      "sku": "SF-010-s1-dp100",
+      "packGrams": 100,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/sugar-free/mint-715.webp"
+      ]
+    },
+    {
+      "slug": "black-currant",
+      "flavour": "Black Currant",
+      "sku": "SF-011-s1-dp100",
+      "packGrams": 100,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/sugar-free/black-currant-715.webp"
+      ]
+    },
+    {
+      "slug": "coconut",
+      "flavour": "Coconut",
+      "sku": "SF-012-s1-dp100",
+      "packGrams": 100,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/sugar-free/coconut-715.webp"
+      ]
+    },
+    {
+      "slug": "melon",
+      "flavour": "Melon",
+      "sku": "SF-013-s1-dp100",
+      "packGrams": 100,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/sugar-free/melon-715.webp"
+      ]
+    },
+    {
+      "slug": "peach",
+      "flavour": "Peach",
+      "sku": "SF-014-s1-dp100",
+      "packGrams": 100,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/sugar-free/peach-715.webp"
+      ]
+    },
+    {
+      "slug": "raspberry",
+      "flavour": "Raspberry",
+      "sku": "SF-015-s1-dp100",
+      "packGrams": 100,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/sugar-free/raspberry-715.webp"
+      ]
+    },
+    {
+      "slug": "hazelnut",
+      "flavour": "Hazelnut",
+      "sku": "SF-004-s1-dp100",
+      "packGrams": 100,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/sugar-free/hazelnut-715.webp"
+      ]
+    }
+  ]
+}

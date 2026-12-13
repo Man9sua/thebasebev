@@ -1,0 +1,172 @@
+{
+  "line": "at-home",
+  "name": "At Home",
+  "route": "/at-home",
+  "category": "business",
+  "pack": "150 g pouch",
+  "description": [
+    "The same café recipes in 150 g pouches, for guests to make the drink at home."
+  ],
+  "dose": null,
+  "prep": [],
+  "servingsPerPack": null,
+  "servingSize": null,
+  "shelfLife": null,
+  "faq": [],
+  "skus": [
+    {
+      "slug": "matcha-mango-coconut",
+      "flavour": "Matcha Mango Coconut",
+      "sku": "MT-015-f150",
+      "packGrams": 150,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/at-home/matcha-mango-coconut-600.webp"
+      ]
+    },
+    {
+      "slug": "matcha-blue",
+      "flavour": "Matcha Blue",
+      "sku": "MT-016-f150",
+      "packGrams": 150,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/at-home/matcha-blue-600.webp"
+      ]
+    },
+    {
+      "slug": "matcha-pink",
+      "flavour": "Matcha Pink",
+      "sku": "MT-017-f150",
+      "packGrams": 150,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/at-home/matcha-pink-600.webp"
+      ]
+    },
+    {
+      "slug": "matcha-raspberry",
+      "flavour": "Matcha Raspberry",
+      "sku": "MT-008-f150",
+      "packGrams": 150,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/at-home/matcha-raspberry-600.webp"
+      ]
+    },
+    {
+      "slug": "matcha-strawberry",
+      "flavour": "Matcha Strawberry",
+      "sku": "MT-023-f150",
+      "packGrams": 150,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/at-home/matcha-strawberry-600.webp"
+      ]
+    },
+    {
+      "slug": "chocolate-strawberry",
+      "flavour": "Chocolate Strawberry",
+      "sku": "CC-011-f150",
+      "packGrams": 150,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/at-home/chocolate-strawberry-600.webp"
+      ]
+    },
+    {
+      "slug": "chocolate-orange",
+      "flavour": "Chocolate Orange",
+      "sku": "CC-012-f150",
+      "packGrams": 150,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/at-home/chocolate-orange-600.webp"
+      ]
+    },
+    {
+      "slug": "chocolate-mocha",
+      "flavour": "Chocolate Mocha",
+      "sku": "CC-010-f150",
+      "packGrams": 150,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "iced-tea-lemon",
+      "flavour": "Iced Tea Lemon",
+      "sku": "IT-021-F150",
+      "packGrams": 150,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/at-home/iced-tea-lemon-600.webp"
+      ]
+    },
+    {
+      "slug": "iced-tea-peach",
+      "flavour": "Iced Tea Peach",
+      "sku": "IT-022-f150",
+      "packGrams": 150,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/at-home/iced-tea-peach-600.webp"
+      ]
+    },
+    {
+      "slug": "chai-latte-karak",
+      "flavour": "Chai Latte Karak",
+      "sku": "CL-006-f150",
+      "packGrams": 150,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/at-home/chai-latte-karak-600.webp"
+      ]
+    },
+    {
+      "slug": "milkshake-cookies-cream",
+      "flavour": "Milkshake Cookies & Cream",
+      "sku": "MS-023-f150",
+      "packGrams": 150,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/at-home/milkshake-cookies-cream-600.webp"
+      ]
+    },
+    {
+      "slug": "cordial-dates-cola",
+      "flavour": "Cordial Dates Cola",
+      "sku": "CR-024-F150",
+      "packGrams": 150,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/at-home/cordial-dates-cola-600.webp"
+      ]
+    }
+  ]
+}

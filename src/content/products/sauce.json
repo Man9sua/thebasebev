@@ -1,0 +1,48 @@
+{
+  "line": "sauce",
+  "name": "Sauces",
+  "route": "/sauce",
+  "category": "bar",
+  "pack": "1.89 L bottle",
+  "description": [
+    "Caramel, chocolate and white chocolate sauces for coffee, cold drinks and desserts."
+  ],
+  "dose": null,
+  "prep": [],
+  "servingsPerPack": null,
+  "servingSize": null,
+  "shelfLife": null,
+  "faq": [],
+  "skus": [
+    {
+      "slug": "caramel",
+      "flavour": "Caramel",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "chocolate",
+      "flavour": "Chocolate",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "white-chocolate",
+      "flavour": "White chocolate",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    }
+  ]
+}

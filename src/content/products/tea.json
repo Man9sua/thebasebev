@@ -1,0 +1,69 @@
+{
+  "line": "tea",
+  "name": "Tea",
+  "route": "/tea",
+  "category": "business",
+  "pack": "100 × 1 g sachets",
+  "description": [
+    "Smooth on your palate with gentle comforting taste, calming nature and its complex depth, hinting at hidden strength or richness."
+  ],
+  "dose": "1 g tea base",
+  "prep": [
+    "Simply mix with milk and froth until smooth. Add it to coffee or tea."
+  ],
+  "servingsPerPack": "1 Doypack = 100 Cups",
+  "servingSize": "6 oz",
+  "shelfLife": "18 months",
+  "faq": [
+    {
+      "q": "What is the primary operational advantage of liquid tea extracts over loose leaf?",
+      "a": "Tea extracts eliminate the entire brewing, steeping, and straining cycle. Kitchen staff can instantly scale up production from a single glass to a 50 - liter catering dispenser with zero flavor deviation or steep time delays."
+    },
+    {
+      "q": "Does the extract maintain stability in RTD bottling applications?",
+      "a": "Yes. The extract is micro - filtered to prevent sediment dropping or clouding over time, ensuring flawless visual clarity for prolonged shelf life in retail refrigerators and grab - and - go stations."
+    },
+    {
+      "q": "Can we use this extract for hot beverage service?",
+      "a": "Completely. The extract is thermally stable, meaning it delivers an identical authentic tannin structure and aroma profile whether diluted with iced water for summer menus or hot water for winter services."
+    }
+  ],
+  "skus": [
+    {
+      "slug": "black",
+      "flavour": "Black",
+      "sku": "TE-002-s1-dp100",
+      "packGrams": 100,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/tea/black-1000.webp"
+      ]
+    },
+    {
+      "slug": "green",
+      "flavour": "Green",
+      "sku": "TE-003-s1-dp100",
+      "packGrams": 100,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/tea/green-1000.webp"
+      ]
+    },
+    {
+      "slug": "jasmine",
+      "flavour": "Jasmine",
+      "sku": "TE-001-s1-dp100",
+      "packGrams": 100,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/tea/jasmine-1000.webp"
+      ]
+    }
+  ]
+}

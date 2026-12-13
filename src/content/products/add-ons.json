@@ -1,0 +1,88 @@
+{
+  "line": "add-ons",
+  "name": "Functional Add-ons",
+  "route": "/add-ons",
+  "category": "business",
+  "pack": "1–5 g sticks",
+  "description": [
+    "Seven pre-dosed sticks that turn drinks already on your menu into functional ones."
+  ],
+  "dose": null,
+  "prep": [],
+  "servingsPerPack": null,
+  "servingSize": null,
+  "shelfLife": null,
+  "faq": [],
+  "skus": [
+    {
+      "slug": "electrolyte",
+      "flavour": "Electrolyte",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "prebiotic-fiber",
+      "flavour": "Prebiotic fiber",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "immunity",
+      "flavour": "Immunity",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "glycine",
+      "flavour": "Glycine",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "magnesium",
+      "flavour": "Magnesium",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "collagen",
+      "flavour": "Collagen",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "creatine",
+      "flavour": "Creatine",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    }
+  ]
+}

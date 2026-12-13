@@ -1,0 +1,55 @@
+{
+  "line": "chai-latte",
+  "name": "Chai Latte",
+  "route": "/chai-latte",
+  "category": "coffee",
+  "pack": "500 g pouch",
+  "description": [
+    "Chai latte is a warm, spiced drink loved for its bold, comforting flavor.",
+    "Our premix powder makes it easy to prepare, delivering the authentic taste of chai without the need for extra spices."
+  ],
+  "dose": "25 g chai latte base",
+  "prep": [
+    "Simply steam at 65 °C with milk and froth until creamy.",
+    "You may also mix with hot water, and stir."
+  ],
+  "servingsPerPack": "1 Doypack = 20 Cups",
+  "servingSize": "8 oz",
+  "shelfLife": "18 months",
+  "faq": [
+    {
+      "q": "What equipment is required to serve this chai at scale?",
+      "a": "Zero specialized equipment is needed. The base dissolves instantly using a standard commercial steam wand or hot water dispenser. This allows large catering halls and bakeries to serve hundreds of cups per hour with entry level staff."
+    },
+    {
+      "q": "How does your dry chai blend compare to liquid concentrates?",
+      "a": "Liquid chai concentrates are heavy to transport and prone to spoilage once opened. Our dry Chai Latte base offers a massive reduction in shipping weight and features an 18 month ambient shelf life, drastically lowering your landed cost and daily waste logs."
+    },
+    {
+      "q": "Are the spice profiles authentic enough for premium boutique cafes?",
+      "a": "We utilize micro - encapsulation technology to lock in genuine cardamom, clove, and cinnamon extracts. The result is a bold, complex sensory profile that perfectly mirrors traditional brewing methods, satisfying even the most demanding consumer demographics."
+    }
+  ],
+  "skus": [
+    {
+      "slug": "karak",
+      "flavour": "Karak",
+      "sku": "CL-001-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "masala",
+      "flavour": "Masala",
+      "sku": "CL-002-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "line": "cordial",
+  "name": "Cordial",
+  "route": "/cordial",
+  "category": "cold",
+  "pack": "500 g pouch",
+  "description": [
+    "Cordial is a sweet, flavorful premix powder that adds a burst of fruit or spice to drinks."
+  ],
+  "dose": "15 g cordial base + 150 ml soda water + 100 ml ice cubes",
+  "prep": [
+    "Simply mix with sparkling water, stir, and add ice cubes."
+  ],
+  "servingsPerPack": "1 Doypack = 33 Cups",
+  "servingSize": "12 oz",
+  "shelfLife": "18 months",
+  "faq": [
+    {
+      "q": "Why should a high - volume bar switch to your commercial syrup solutions?",
+      "a": "Making syrups in - house requires dedicated prep hours, stove space, and leads to inconsistent brix levels. Our commercial solutions deliver absolute flavor and sweetness uniformity, allowing your mixology team to focus exclusively on rapid drink assembly during peak night shifts."
+    },
+    {
+      "q": "Do your cordials require refrigeration after opening?",
+      "a": "Our cordials are formulated with precise water activity and brix levels to ensure absolute microbial stability. They remain completely stable at room temperature on the back bar, optimizing your workspace and eliminating cold storage dependencies."
+    },
+    {
+      "q": "Can these bases be used in draft cocktail systems?",
+      "a": "Yes. The high solubility and consistent viscosity of our syrups and cordials make them perfectly compatible with modern keg and draft cocktail systems, ensuring smooth line flow and identical drink profiles for massive event operations."
+    }
+  ],
+  "skus": [
+    {
+      "slug": "classic-mojito",
+      "flavour": "Classic Mojito",
+      "sku": "CR-006-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "red-rose-lemon",
+      "flavour": "Red Rose Lemon",
+      "sku": "CR-019-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "sweet-and-sour-mix",
+      "flavour": "Sweet and Sour Mix",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    }
+  ]
+}

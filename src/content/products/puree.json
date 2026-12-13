@@ -1,0 +1,78 @@
+{
+  "line": "puree",
+  "name": "Purées",
+  "route": "/puree",
+  "category": "bar",
+  "pack": "950 ml bottle",
+  "description": [
+    "Six fruit purées for smoothies, lemonades, iced teas, cocktails and desserts. Real fruit texture, ready to pour."
+  ],
+  "dose": null,
+  "prep": [],
+  "servingsPerPack": null,
+  "servingSize": null,
+  "shelfLife": null,
+  "faq": [],
+  "skus": [
+    {
+      "slug": "raspberry",
+      "flavour": "Raspberry",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "peach",
+      "flavour": "Peach",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "strawberry",
+      "flavour": "Strawberry",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "blueberry",
+      "flavour": "Blueberry",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "passion-fruit",
+      "flavour": "Passion fruit",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "mango",
+      "flavour": "Mango",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    }
+  ]
+}

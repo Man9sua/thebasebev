@@ -1,0 +1,111 @@
+{
+  "line": "garnish",
+  "name": "Garnish",
+  "route": "/garnish",
+  "category": "bar",
+  "pack": "50 g pouch",
+  "description": [],
+  "dose": "0.5 g garnish base",
+  "prep": [
+    "Simply sprinkle on top of the drink."
+  ],
+  "servingsPerPack": "1 Doypack = 100 Cups",
+  "servingSize": "0.5 g",
+  "shelfLife": "18 months, preservative-free",
+  "faq": [
+    {
+      "q": "How do garnishes impact operational speed during peak service?",
+      "a": "Pre - portioned commercial garnishes eliminate manual prep work. Baristas and bartenders bypass slicing, drying, or zesting, allowing them to finalize premium drink presentations in seconds while maintaining strict visual uniformity across all franchise locations."
+    },
+    {
+      "q": "Are these garnishes stable in high humidity environments?",
+      "a": "Yes. Our garnishes undergo precise dehydration and moisture control processing. They resist clumping and wilting, ensuring a perfect aesthetic finish even in humid coastal resorts or busy open - air catering events."
+    },
+    {
+      "q": "Can premium garnishes justify a higher menu price?",
+      "a": "Absolutely. A standardized, high - quality visual finish dramatically elevates the perceived value of the beverage. This allows operators to comfortably increase their retail price, driving higher net margins on standard drink categories."
+    }
+  ],
+  "skus": [
+    {
+      "slug": "strawberry-cubes",
+      "flavour": "Strawberry Cubes",
+      "sku": "GR-003-f50",
+      "packGrams": 50,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "banana-cubes",
+      "flavour": "Banana Cubes",
+      "sku": "GR-012-f50",
+      "packGrams": 50,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "dragon-fruit-cubes",
+      "flavour": "Dragon Fruit Cubes",
+      "sku": "GR-015-f50",
+      "packGrams": 50,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "kiwi-cubes",
+      "flavour": "Kiwi Cubes",
+      "sku": "GR-014-f50",
+      "packGrams": 50,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "mango-cubes",
+      "flavour": "Mango Cubes",
+      "sku": "GR-009-f50",
+      "packGrams": 50,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "blueberry-cubes",
+      "flavour": "Blueberry Cubes",
+      "sku": "GR-013-f50",
+      "packGrams": 50,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "cherry-cubes",
+      "flavour": "Cherry Cubes",
+      "sku": "GR-006-f50",
+      "packGrams": 50,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "raspberry-cubes",
+      "flavour": "Raspberry Cubes",
+      "sku": "GR-010-f50",
+      "packGrams": 50,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    }
+  ]
+}

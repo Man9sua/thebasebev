@@ -1,0 +1,71 @@
+{
+  "line": "topping",
+  "name": "Topping",
+  "route": "/topping",
+  "category": "bar",
+  "pack": "500 g pouch",
+  "description": [],
+  "dose": "100 g toppings base + 200 ml milk",
+  "prep": [
+    "Simply mix with milk, and whisk until smooth."
+  ],
+  "servingsPerPack": "1 Doypack = 45 Cups",
+  "servingSize": "50g",
+  "shelfLife": "18 months",
+  "faq": [
+    {
+      "q": "Will the topping sauces clog standard commercial dispensing pumps?",
+      "a": "Our toppings are formulated with highly controlled viscosity parameters. They flow smoothly through standard QSR pumping systems at room temperature, eliminating the need for heated dispensers or constant pump cleaning."
+    },
+    {
+      "q": "Do the toppings retain their structure on hot beverages?",
+      "a": "Yes. The structural integrity of our toppings ensures they rest perfectly on hot milk foam or whipped cream without immediately sinking, maintaining the premium visual appeal critical for social media marketing."
+    },
+    {
+      "q": "Are these toppings freeze - thaw stable for cold desserts?",
+      "a": "Absolutely. When applied to soft serve or frozen frappes, the toppings maintain their elasticity and flavor release, avoiding the brittle, waxy texture that inferior sauces develop under extreme cold."
+    }
+  ],
+  "skus": [
+    {
+      "slug": "classic-cheese-cream",
+      "flavour": "Classic Cheese Cream",
+      "sku": "TP-001-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "coffee-cr-me",
+      "flavour": "Coffee Crème",
+      "sku": "TP-009-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "cherry",
+      "flavour": "Cherry",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "hibiscus",
+      "flavour": "Hibiscus",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    }
+  ]
+}

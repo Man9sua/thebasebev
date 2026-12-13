@@ -1,0 +1,91 @@
+{
+  "line": "jam",
+  "name": "Jam",
+  "route": "/jam",
+  "category": "bar",
+  "pack": "500 g pouch",
+  "description": [],
+  "dose": "15 g jam base + 200 ml water",
+  "prep": [
+    "Simply mix with hot water, and stir."
+  ],
+  "servingsPerPack": "1 Doypack = 33 Cups",
+  "servingSize": "8 oz",
+  "shelfLife": "18 months, preservative-free",
+  "faq": [
+    {
+      "q": "Is your commercial jam bake - stable for industrial pastry production?",
+      "a": "Yes. Our formulations are engineered to withstand extreme commercial oven temperatures without boiling over, burning, or soaking into the dough. This drastically reduces visual defects and product waste in large scale bakery operations."
+    },
+    {
+      "q": "How does bulk packaging optimize hotel breakfast buffets?",
+      "a": "We package our jams in high - yield formats that prevent cross - contamination and minimize packaging waste. This streamlines morning buffet setups and allows hospitality staff to manage inventory with absolute precision."
+    },
+    {
+      "q": "Do you use synthetic thickeners to maintain viscosity?",
+      "a": "We rely on natural fruit pectins to achieve the perfect structural set. This ensures a clean label appeal for your corporate clients while delivering a smooth, easy - to - spread texture straight from the container."
+    }
+  ],
+  "skus": [
+    {
+      "slug": "strawberry-watermelon",
+      "flavour": "Strawberry Watermelon",
+      "sku": "JM-002-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "lemon-ginger-honey",
+      "flavour": "Lemon Ginger Honey",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "pomegranate-rose",
+      "flavour": "Pomegranate Rose",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "mango-passion-fruit",
+      "flavour": "Mango Passion Fruit",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "sea-buckthorn-orange",
+      "flavour": "Sea Buckthorn Orange",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "apple-cinnamon-cardamom",
+      "flavour": "Apple Cinnamon Cardamom",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    }
+  ]
+}

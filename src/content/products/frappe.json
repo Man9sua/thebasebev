@@ -1,0 +1,63 @@
+{
+  "line": "frappe",
+  "name": "Frappe",
+  "route": "/frappe",
+  "category": "cold",
+  "pack": "500 g pouch",
+  "description": [
+    "Frappe is a smooth, creamy blended drink, perfect for hot weather or as a dessert-style beverage."
+  ],
+  "dose": "35 g frappe base + 20 g coffee + 150 g ice cubes + 200 ml milk + 60 g topping",
+  "prep": [
+    "Simply blend with milk, espresso, and ice cubes."
+  ],
+  "servingsPerPack": "1 Doypack = 14 Cups",
+  "servingSize": "16 oz",
+  "shelfLife": "18 months",
+  "faq": [
+    {
+      "q": "Will the blended frappe separate in high temperature environments?",
+      "a": "We utilize advanced hydrocolloid stabilizers in all our frappe bases. This ensures the ice and liquid remain perfectly bound together, guaranteeing a premium texture for outdoor catering events and busy food trucks operating in extreme summer heat."
+    },
+    {
+      "q": "How does the dry frappe base impact equipment lifespan?",
+      "a": "Our powders are engineered to minimize friction and wear on commercial blender blades. The high dispersibility reduces blending times, cutting energy consumption and extending the operational life of your capital equipment."
+    },
+    {
+      "q": "Can we customize the sweetness level for regional franchise markets?",
+      "a": "Yes. Our frappe foundation provides a balanced base matrix. Franchise operators can easily adjust the final sugar ratios to meet local consumer preferences without compromising the core structural integrity of the drink."
+    }
+  ],
+  "skus": [
+    {
+      "slug": "coffee",
+      "flavour": "Coffee",
+      "sku": "FR-018-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "salted-caramel",
+      "flavour": "Salted Caramel",
+      "sku": "FR-008-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "vanilla",
+      "flavour": "Vanilla",
+      "sku": "FR-009-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    }
+  ]
+}

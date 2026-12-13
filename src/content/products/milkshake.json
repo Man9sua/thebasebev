@@ -1,0 +1,124 @@
+{
+  "line": "milkshake",
+  "name": "Milkshake",
+  "route": "/milkshake",
+  "category": "cold",
+  "pack": "500 g pouch",
+  "description": [
+    "Milkshake is a classic treat loved for its thick, creamy texture and rich flavor.",
+    "Our premix powder makes it easy to create without the need for ice cream and syrup, blending perfectly with dairy or plant-based milk."
+  ],
+  "dose": "30 g milkshake base + 200 ml milk",
+  "prep": [
+    "Simply mix with milk, add ice cubes, and blend until smooth."
+  ],
+  "servingsPerPack": "1 Doypack = 17 Cups",
+  "servingSize": "12 oz",
+  "shelfLife": "18 months",
+  "faq": [
+    {
+      "q": "Can your milkshake base replace soft serve ice cream machines?",
+      "a": "Absolutely. Heavy ice cream machines require constant cleaning cycles and expensive maintenance contracts. Our dry milkshake base delivers an identical rich, frozen dairy texture using only standard commercial blenders and ice, drastically cutting your initial CapEx."
+    },
+    {
+      "q": "How do you handle lactose or dairy variations across regions?",
+      "a": "Our versatile milkshake formulations are designed to perform exceptionally well with both standard dairy and modern plant - based milk alternatives. This allows franchise menus to easily capture the growing vegan demographic using a single core inventory item."
+    },
+    {
+      "q": "Is the powder prone to clumping in humid kitchen environments?",
+      "a": "We incorporate specialized anti - caking agents into the blend. Even in high humidity environments like busy fast food kitchens or coastal tourist resorts, the powder remains free flowing to ensure precise portion control."
+    }
+  ],
+  "skus": [
+    {
+      "slug": "banana",
+      "flavour": "Banana",
+      "sku": "MS-007-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "mango",
+      "flavour": "Mango",
+      "sku": "MS-005-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "date",
+      "flavour": "Date",
+      "sku": "MS-014-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "honey-dew",
+      "flavour": "Honey Dew",
+      "sku": "MS-006-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "strawberry",
+      "flavour": "Strawberry",
+      "sku": "MS-002-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "vanilla",
+      "flavour": "Vanilla",
+      "sku": "MS-001-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "yogurt",
+      "flavour": "Yogurt",
+      "sku": "MS-010-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "cookies-cream",
+      "flavour": "Cookies & Cream",
+      "sku": "MS-023-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "rainbow-unicorn",
+      "flavour": "Rainbow Unicorn",
+      "sku": "MS-012-f500",
+      "packGrams": 500,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    }
+  ]
+}

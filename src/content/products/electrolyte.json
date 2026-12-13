@@ -1,0 +1,68 @@
+{
+  "line": "electrolyte",
+  "name": "Electrolyte",
+  "route": "/electrolyte",
+  "category": "business",
+  "pack": "Sticks, packs and bulk",
+  "description": [
+    "Electrolyte powder drink in five flavours, no added sugar. Sticks, bar packs and 25 kg bulk."
+  ],
+  "dose": null,
+  "prep": [],
+  "servingsPerPack": null,
+  "servingSize": null,
+  "shelfLife": null,
+  "faq": [],
+  "skus": [
+    {
+      "slug": "orange",
+      "flavour": "Orange",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "pomegranate",
+      "flavour": "Pomegranate",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "lemon-mint",
+      "flavour": "Lemon mint",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "lemon",
+      "flavour": "Lemon",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    },
+    {
+      "slug": "mango",
+      "flavour": "Mango",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": []
+    }
+  ]
+}

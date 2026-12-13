@@ -1,0 +1,78 @@
+{
+  "line": "colour-collection",
+  "name": "Colour Collection",
+  "route": "/colour-collection",
+  "category": "coffee",
+  "pack": "100 g tin",
+  "description": [
+    "Five natural powders for beverage menus. One ingredient in every tin, nothing added."
+  ],
+  "dose": null,
+  "prep": [],
+  "servingsPerPack": null,
+  "servingSize": null,
+  "shelfLife": null,
+  "faq": [],
+  "skus": [
+    {
+      "slug": "matcha",
+      "flavour": "Matcha",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/colour-collection/tin-matcha-560.webp"
+      ]
+    },
+    {
+      "slug": "hojicha",
+      "flavour": "Hojicha",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/colour-collection/tin-hojicha-560.webp"
+      ]
+    },
+    {
+      "slug": "butterfly-pea",
+      "flavour": "Butterfly Pea",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/colour-collection/tin-butterfly-pea-880.webp"
+      ]
+    },
+    {
+      "slug": "dragon-fruit",
+      "flavour": "Dragon Fruit",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/colour-collection/tin-dragon-fruit-560.webp"
+      ]
+    },
+    {
+      "slug": "ube",
+      "flavour": "Ube",
+      "sku": null,
+      "packGrams": null,
+      "gtin": null,
+      "ingredients": null,
+      "allergens": null,
+      "images": [
+        "/images/products/colour-collection/tin-ube-560.webp"
+      ]
+    }
+  ]
+}
