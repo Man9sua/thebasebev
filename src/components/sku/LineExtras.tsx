@@ -3,6 +3,7 @@ import { SITE_FACTS } from "@/content/site-facts";
 import { PRODUCTS } from "@/data/products";
 import { skuPagesForLine } from "@/lib/sku-pages";
 import styles from "./LineExtras.module.css";
+import { ChevronRight } from "@/components/site/Icons";
 
 // Shared lower blocks of every line page (relaunch spec, point 5): matcha base vs
 // pure matcha, ingredients and certificates, custom flavour, related lines.
@@ -42,13 +43,13 @@ export function LineExtras({ line, name }: { line: string; name: string }) {
             <article>
               <h3>Matcha latte base</h3>
               <p>A ready premix with added vitamins; it contains milk protein. Steam 20 g with 200 ml of milk to 65 °C, or shake with 150 ml of cold milk over ice. 25 cups from a 500 g pouch.</p>
-              <a href="#flavours">See matcha base flavours →</a>
+              <a href="#flavours">See matcha base flavours <ChevronRight className="ds-chevron" /></a>
             </article>
             <article>
               <h3>Pure matcha powder</h3>
               <p>Matcha without premix ingredients, dosed by the barista: Matcha Pure 500 g in this line and the 100 g tin in the Colour Collection. Its dose is not the base dose; the Colour Collection recipe uses 2 g of matcha with 30 ml of water at 80 °C, then 200 ml of milk.</p>
-              <SiteLink href="/matcha/matcha-pure-500g">Matcha Pure 500 g →</SiteLink>{" "}
-              <SiteLink href="/colour-collection">Colour Collection tin →</SiteLink>
+              <SiteLink href="/matcha/matcha-pure-500g">Matcha Pure 500 g <ChevronRight className="ds-chevron" /></SiteLink>{" "}
+              <SiteLink href="/colour-collection">Colour Collection tin <ChevronRight className="ds-chevron" /></SiteLink>
             </article>
           </div>
         </section>
@@ -69,7 +70,7 @@ export function LineExtras({ line, name }: { line: string; name: string }) {
           <h2 id={`custom-${line}`} className={styles.title}>Need your own {name.toLowerCase()} flavour?</h2>
           <p>Our lab develops a custom flavour for your menu or your brand, then our factory makes it. Lead time from 15 days, no minimum order.</p>
         </div>
-        <SiteLink href="/rnd#rnd-form" className={styles.button}>Brief our lab</SiteLink>
+        <SiteLink href="/rnd#rnd-form" className="ds-btn-primary">Brief our lab</SiteLink>
       </section>
 
       <section className={styles.section} aria-labelledby={`related-${line}`}>
@@ -79,7 +80,7 @@ export function LineExtras({ line, name }: { line: string; name: string }) {
             <li key={product.slug}>
               <SiteLink href={product.route}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- 128 px thumbnails ship pre-sized */}
-                {!NO_PHOTO.has(product.slug) && <img src={`/images/og-${product.slug}.jpg`} alt="" width={1200} height={630} loading="lazy" decoding="async" />}
+                {!NO_PHOTO.has(product.slug) ? <img src={`/images/menu-${product.slug}.webp`} alt="" width={72} height={72} loading="lazy" decoding="async" /> : <span className={styles.letter} aria-hidden="true">{product.name.slice(0, 1)}</span>}
                 <span>{product.name}</span>
               </SiteLink>
             </li>

@@ -107,3 +107,17 @@
   .specs { grid-template-columns: 1fr; }
   .related { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Design system pass */
+.section { padding: var(--ds-section) var(--ds-gutter); }
+.section > * { max-width: var(--ds-container); }
+.title { margin-bottom: 24px !important; }
+.related { display: flex; gap: var(--ds-gap); overflow-x: auto; scrollbar-width: none; }
+.related a { justify-items: center; width: 120px; text-align: center; font-size: 15px; }
+.related img,
+.letter { width: 72px !important; height: 72px !important; aspect-ratio: 1 !important; padding: 6px; border: 1px solid var(--ds-line); border-radius: 50% !important; background: var(--ds-white); object-fit: contain !important; }
+.letter { display: grid; place-items: center; color: var(--ds-muted); font-size: 24px; }
+.compare a,
+.specs a { text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; }
+.wrap > * { min-width: 0; }
+.related { min-width: 0; max-width: 100%; }

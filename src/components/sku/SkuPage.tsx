@@ -10,7 +10,7 @@ import { recipesForProduct } from "@/lib/recipes";
 import styles from "./SkuPage.module.css";
 
 const SOON = "Coming soon";
-const DASH = "—";
+const DASH = "On request";
 
 // Company facts that hold for every SKU; they fill the FAQ up to four questions.
 const FACT_FAQ = [
@@ -76,7 +76,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
                 <img src={frame.src} alt={frame.alt} width={900} height={1200} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : undefined} />
               ) : (
                 <div className={styles.placeholder} role="img" aria-label={`${frame.label}, photo coming soon`}>
-                  <span>{frame.label} — photo coming soon</span>
+                  <span>{frame.label} · photo coming soon</span>
                 </div>
               )}
             </figure>
