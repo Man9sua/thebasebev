@@ -70,6 +70,17 @@ const QUICK: Quick[] = [
   { label: "Sugar free", on: (s) => s.sugar, toggle: (s) => ({ ...s, sugar: !s.sugar }) },
 ];
 
+function matches(card: RecipeCardData, state: State) {
+  const q = state.q.trim().toLowerCase();
+  return (!state.line.length || state.line.includes(card.line)) &&
+    (!state.temp.length || state.temp.includes(card.temperature)) &&
+    (!state.type.length || state.type.includes(card.drinkType)) &&
+    (!state.season.length || card.season.some((season) => state.season.includes(season))) &&
+    (!state.dairy || card.dairyFree) &&
+    (!state.sugar || card.sugarFree) &&
+    (!q || card.title.toLowerCase().includes(q));
+}
+
 function selectedCount(state: State) {
   return LIST_KEYS.reduce((sum, key) => sum + state[key].length, 0) + Number(state.dairy) + Number(state.sugar);
 }
@@ -100,17 +111,9 @@ export function RecipeBrowser({ cards, groups }: { cards: RecipeCardData[]; grou
     update({ ...state, [key]: list }, { name: key, value });
   };
 
-  const results = useMemo(() => {
-    const q = state.q.trim().toLowerCase();
-    return cards.filter((card) =>
-      (!state.line.length || state.line.includes(card.line)) &&
-      (!state.temp.length || state.temp.includes(card.temperature)) &&
-      (!state.type.length || state.type.includes(card.drinkType)) &&
-      (!state.season.length || card.season.some((season) => state.season.includes(season))) &&
-      (!state.dairy || card.dairyFree) &&
-      (!state.sugar || card.sugarFree) &&
-      (!q || card.title.toLowerCase().includes(q)));
-  }, [cards, state]);
+  const results = useMemo(() => cards.filter((card) => matches(card, state)), [cards, state]);
+  // Quick chips with no recipes stay hidden until such recipes exist.
+  const quick = useMemo(() => QUICK.filter((chip) => cards.some((card) => matches(card, chip.toggle(EMPTY)))), [cards]);
 
   const active = isActive(state);
   const reset = () => update(EMPTY, { name: "reset", value: "all" });
@@ -149,7 +152,7 @@ export function RecipeBrowser({ cards, groups }: { cards: RecipeCardData[]; grou
       </div>
       <div className={`${styles.quick} ds-chip-row`} role="group" aria-label="Quick filters">
         <button type="button" aria-pressed={selectedCount(state) === 0} onClick={() => update({ ...EMPTY, q: state.q }, { name: "quick", value: "all" })}>All</button>
-        {QUICK.map((chip) => (
+        {quick.map((chip) => (
           <button key={chip.label} type="button" aria-pressed={chip.on(state)} onClick={() => update(chip.toggle(state), { name: "quick", value: chip.label })}>{chip.label}</button>
         ))}
         <button type="button" className={styles.filterButton} onClick={() => setSheet(true)} aria-expanded={sheet} aria-controls="recipe-filters" aria-label={`All filters${selectedCount(state) ? `, ${selectedCount(state)} selected` : ""}`}>
