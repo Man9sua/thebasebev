@@ -5,6 +5,7 @@ import fs from "node:fs";
 import { rewriteLegacyStructuredData } from "@/lib/legacy-structured-data";
 import path from "node:path";
 import { BLOG_POSTS } from "@/data/blog";
+import { GLOSSARY_ENTRIES } from "@/data/glossary";
 import { getProduct } from "@/data/products";
 import legacyImageVariants from "@/data/legacy-image-variants.json";
 import catalogTilesJson from "@/data/catalog-tiles.json";
@@ -345,7 +346,9 @@ function dropTemplateDebris(source: string, file: string) {
 function relinkBlogPosts(source: string) {
   return source.replace(/\/tpost\/([a-z0-9]+)-[a-z0-9-]+/gi, (match, uid: string) => {
     const post = BLOG_POSTS.find((candidate) => candidate.uid === uid);
-    return post ? post.path : match;
+    if (post) return post.path;
+    const entry = GLOSSARY_ENTRIES.find((candidate) => candidate.uid === uid);
+    return entry ? entry.path : match;
   });
 }
 
