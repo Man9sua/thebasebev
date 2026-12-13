@@ -88,12 +88,11 @@ export function CookieConsent() {
           <div className={styles.copy}>
             <span className={styles.title}>Cookies</span>
             <p className={styles.text}>
-              <span className={styles.longText}>We use cookies to run the site and, with your consent, to measure traffic.</span>
-              <span className={styles.shortText}>We use cookies.</span>{" "}
+              We use cookies to run the site and, with your consent, to measure traffic.{" "}
               <SiteLink href="/cookie-policy" className={styles.policy}>
                 Cookie policy
               </SiteLink>
-              {" · "}
+              {" or "}
               <button type="button" className={styles.settingsLink} onClick={openSettings}>
                 Settings
               </button>
@@ -101,10 +100,10 @@ export function CookieConsent() {
           </div>
 
           <div className={styles.buttons}>
-            <button type="button" className={`${styles.primaryAction} ds-btn-primary ds-btn-sm`} onClick={() => store(CONSENT_GRANTED)}>
+            <button type="button" className={`${styles.primaryAction} ds-btn-primary`} onClick={() => store(CONSENT_GRANTED)}>
               Accept
             </button>
-            <button type="button" className={`${styles.secondaryAction} ds-btn-secondary ds-btn-sm`} onClick={() => store(CONSENT_DENIED)}>
+            <button type="button" className={`${styles.secondaryAction} ds-btn-secondary`} onClick={() => store(CONSENT_DENIED)}>
               Reject
             </button>
           </div>
