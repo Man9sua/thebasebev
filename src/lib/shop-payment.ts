@@ -85,7 +85,22 @@ export function getShopUnitAmount(slug: string, pricing: ShopPaymentPricing = SH
 
 export function getShopStartingPriceLabel(slug: string): string {
   const range = getShopPriceRange(slug);
-  return range ? `From ${formatShopMoney(range.min)}` : "-";
+  return range ? `From ${formatShopMoney(withVat(range.min))} incl. VAT` : "-";
+}
+
+// Prices in the price list are excl. VAT. Shown prices lead with the amount incl. 5% VAT,
+// rounded per unit the same way the checkout quote rounds VAT.
+export function withVat(minor: number, pricing: ShopPaymentPricing = SHOP_PAYMENT_PRICING): number {
+  const rate = pricing.vatRateBps ?? 0;
+  return minor + Number((BigInt(minor) * BigInt(rate) + VAT_HALF_SCALE) / VAT_SCALE);
+}
+
+export function formatInclVat(minor: number) {
+  return `${formatShopMoney(withVat(minor))} incl. VAT`;
+}
+
+export function formatExclVat(minor: number) {
+  return `${formatShopMoney(minor)} excl. VAT`;
 }
 
 export function getShopPriceRange(slug: string) {
