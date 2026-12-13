@@ -31,3 +31,12 @@
     bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* Slides down out of the way while an Add button is under it. */
+@media (max-width: 900px) {
+  .button { transition: transform 0.3s ease, opacity 0.3s ease; }
+  .button[data-hidden] { transform: translateY(calc(100% + 32px)); opacity: 0; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}
