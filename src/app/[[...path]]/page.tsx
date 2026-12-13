@@ -17,6 +17,8 @@ import { HomePage } from "@/components/home/HomePage";
 import { LegacyDocument } from "@/components/legacy/LegacyDocument";
 import { SkuPage } from "@/components/sku/SkuPage";
 import { SkuList } from "@/components/sku/SkuList";
+import { RecipeLinePage, RecipePage, RecipesIndexPage } from "@/components/recipes/RecipePages";
+import { amountText, findRecipe, findRecipeLine, LABELS, RECIPE_LINES, RECIPES, type Recipe } from "@/lib/recipes";
 import { findSkuPage, SKU_PAGES, type SkuPage as SkuPageData } from "@/lib/sku-pages";
 import { LegacyPageShell } from "@/components/legacy/LegacyPageShell";
 import { BlogArticlePage } from "@/components/resources/BlogArticlePage";
@@ -85,7 +87,10 @@ export function generateStaticParams() {
 
   const skuParams = SKU_PAGES.map(({ path }) => ({ path: ["ae", ...path.replace(/^\//, "").split("/")] }));
 
-  return [...getStaticSiteParams(), ...articleParams, ...blogPages, ...skuParams];
+  const recipeParams = ["/recipes", ...RECIPES.map((recipe) => recipe.path), ...RECIPE_LINES.map((line) => line.path)]
+    .map((route) => ({ path: ["ae", ...route.slice(1).split("/")] }));
+
+  return [...getStaticSiteParams(), ...articleParams, ...blogPages, ...skuParams, ...recipeParams];
 }
 
 function glossaryMetadata(entry: GlossaryEntry): Metadata {
@@ -169,6 +174,54 @@ function blogIndexMetadata(pageNumber: number): Metadata {
   };
 }
 
+function clipText(value: string, max: number) {
+  if (value.length <= max) return value;
+  const cut = value.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+}
+
+function simpleMetadata(route: string, title: string, description: string, image?: string): Metadata {
+  const canonical = `${SITE_ORIGIN}${publicPath(route)}`;
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical, languages: { "en-AE": canonical, "x-default": canonical } },
+    robots: { index: true, follow: true },
+    openGraph: { type: "website", url: canonical, title, description, images: image ? [{ url: image }] : undefined },
+    twitter: { card: image ? "summary_large_image" : "summary", site: "@thebasebev", title, description, images: image ? [image] : undefined },
+  };
+}
+
+function recipeMetadata(recipe: Recipe): Metadata {
+  const cup = recipe.cup_ml ? `${recipe.cup_ml} ml cup, ` : "";
+  const title = clipText(`${recipe.title} Recipe | The Base`, 60);
+  const description = clipText(`${recipe.title} recipe for cafés: ${cup}${recipe.prep_time_min} min. ${recipe.intro}`, 155);
+  return simpleMetadata(recipe.path, title, description, recipe.hasImage ? `${SITE_ORIGIN}${recipe.image}` : undefined);
+}
+
+function recipeSchema(recipe: Recipe) {
+  const ingredients = [...recipe.ingredients, ...(recipe.sub_recipe?.ingredients ?? [])]
+    .filter((item) => item.name !== "Yield")
+    .map((item) => `${amountText(item)} ${item.name}`.trim());
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Recipe",
+    name: recipe.title,
+    description: recipe.intro,
+    ...(recipe.hasImage && { image: [`${SITE_ORIGIN}${recipe.image}`] }),
+    author: { "@type": "Organization", name: "The Base", url: SITE_ORIGIN },
+    datePublished: recipe.published_at,
+    dateModified: recipe.updated_at,
+    recipeCategory: "Drink",
+    recipeCuisine: LABELS.drink_type[recipe.drink_type],
+    keywords: [recipe.lineName, LABELS.temperature[recipe.temperature], ...recipe.tags].join(", "),
+    recipeYield: "1 drink",
+    totalTime: `PT${recipe.prep_time_min}M`,
+    recipeIngredient: ingredients,
+    recipeInstructions: recipe.steps.map((text, index) => ({ "@type": "HowToStep", position: index + 1, text })),
+  }).replace(/</g, "\\u003c");
+}
+
 function skuMetadata(page: SkuPageData): Metadata {
   const canonical = `${SITE_ORIGIN}${publicPath(page.path)}`;
   const image = page.gallery[0].src ? `${SITE_ORIGIN}${page.gallery[0].src}` : undefined;
@@ -187,6 +240,14 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
   const route = normalizeSitePath((await params).path);
   const skuPage = findSkuPage(route);
   if (skuPage) return skuMetadata(skuPage);
+  if (route === "/recipes") return simpleMetadata(route, "Drink Recipes for Cafés | The Base", `${RECIPES.length} café drink recipes with exact doses: hot, iced and blended drinks built on The Base ingredients.`);
+  const recipe = findRecipe(route);
+  if (recipe) return recipeMetadata(recipe);
+  const recipeLine = findRecipeLine(route);
+  if (recipeLine) {
+    const count = RECIPES.filter((item) => item.line === recipeLine.slug).length;
+    return simpleMetadata(route, clipText(`${recipeLine.name} Drink Recipes | The Base`, 60), clipText(`${count} ${recipeLine.name} drink recipes for cafés with exact doses, cup sizes and prep times.`, 155));
+  }
   const glossaryEntry = findGlossaryEntryByPath(route);
   if (glossaryEntry) return glossaryMetadata(glossaryEntry);
 
@@ -272,6 +333,14 @@ function crumbName(route: string) {
 function breadcrumbsFor(route: string): Crumb[] | null {
   if (route === "/") return null;
 
+  if (route === "/recipes") return [HOME, { name: "Recipes", path: "/recipes" }];
+  const recipeCrumb = findRecipe(route);
+  if (recipeCrumb) {
+    return [HOME, { name: "Recipes", path: "/recipes" }, { name: recipeCrumb.lineName, path: `/recipes/line/${recipeCrumb.line}` }, { name: recipeCrumb.title, path: route }];
+  }
+  const lineCrumb = findRecipeLine(route);
+  if (lineCrumb) return [HOME, { name: "Recipes", path: "/recipes" }, { name: lineCrumb.name, path: route }];
+
   const skuPage = findSkuPage(route);
   if (skuPage) {
     return [
@@ -343,7 +412,8 @@ export default async function SiteRoute({ params }: RouteProps) {
   const route = normalizeSitePath((await params).path);
   const crumbs = breadcrumbsFor(route);
   const product = productStructuredData(route);
-  const needsOrganization = getSitePage(route)?.native || findSkuPage(route) || findBlogPostByPath(route) || findGlossaryEntryByPath(route) || blogPageFromPath(route);
+  const recipeData = findRecipe(route);
+  const needsOrganization = getSitePage(route)?.native || findSkuPage(route) || recipeData || route === "/recipes" || findRecipeLine(route) || findBlogPostByPath(route) || findGlossaryEntryByPath(route) || blogPageFromPath(route);
 
   return (
     <>
@@ -352,6 +422,7 @@ export default async function SiteRoute({ params }: RouteProps) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbList(crumbs) }} />
       )}
       {product && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: product }} />}
+      {recipeData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: recipeSchema(recipeData) }} />}
       <RouteBody params={params} />
     </>
   );
@@ -359,6 +430,12 @@ export default async function SiteRoute({ params }: RouteProps) {
 
 async function RouteBody({ params }: RouteProps) {
   const route = normalizeSitePath((await params).path);
+  if (route === "/recipes") return <div className="tbb"><SiteHeader /><RecipesIndexPage /><SiteFooter /></div>;
+  const recipePage = findRecipe(route);
+  if (recipePage) return <div className="tbb"><SiteHeader /><RecipePage recipe={recipePage} /><SiteFooter /></div>;
+  const recipeLinePage = findRecipeLine(route);
+  if (recipeLinePage) return <div className="tbb"><SiteHeader /><RecipeLinePage line={recipeLinePage} /><SiteFooter /></div>;
+
   const skuPage = findSkuPage(route);
   if (skuPage) {
     return (
