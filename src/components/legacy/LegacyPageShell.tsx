@@ -15,6 +15,10 @@ export function LegacyPageShell({
   runtimeOnly?: boolean;
   opensPage?: boolean;
 }) {
+  // Product lines are fully rendered by the redesigned product page; the leftover
+  // Tilda body there is only scripts and hidden popups, and its CSS/JS slowed LCP.
+  if (!runtimeOnly && PRODUCT_ROUTES.has(page.route)) return null;
+
   const pageKind = PRODUCT_ROUTES.has(page.route)
     ? "product"
     : page.route === "/shop"
