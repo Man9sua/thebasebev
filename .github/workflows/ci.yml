@@ -61,3 +61,5 @@ jobs:
           npm run smoke:http -- http://127.0.0.1:3000
           npm run audit:routes -- http://127.0.0.1:3000 /tmp/route-indexability-audit.md
           npm run audit:analytics -- http://127.0.0.1:3000 /tmp/analytics-audit.md
+          npx playwright install --with-deps chromium
+          npm run audit:design -- http://127.0.0.1:3000
