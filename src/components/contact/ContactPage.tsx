@@ -1,5 +1,5 @@
 import { CopyButton } from "@/components/site/CopyButton";
-import { ContactPrefill } from "./ContactPrefill";
+import { ContactRequestFields } from "./ContactRequestFields";
 import { SiteLink } from "@/components/site/SiteLink";
 import { COMPANY } from "@/lib/site-config";
 import styles from "./ContactPage.module.css";
@@ -26,16 +26,6 @@ const CHANNELS = [
     href: "mailto:supply@thebasebev.com",
   },
 ] as const;
-
-const INTERESTS = [
-  "Wholesale",
-  "Distribution",
-  "R&D",
-  "Private label",
-  "Existing order",
-] as const;
-
-const DEFAULT_INTEREST = "Wholesale";
 
 const FACTS = [
   {
@@ -100,27 +90,11 @@ export function ContactPage() {
           data-success-url="/thank-you-form"
         >
           <input type="hidden" name="tildaspec-formname" value="Contact Us" />
-          <ContactPrefill />
 
           <h2 className={styles.cardTitle}>What can we make together?</h2>
 
           <div className={`t-form__inputsbox ${styles.inputs}`}>
-            <fieldset className={styles.chips}>
-              <legend>I am interested in</legend>
-              <div className={styles.chipRow}>
-                {INTERESTS.map((interest) => (
-                  <label key={interest} className={styles.chip}>
-                    <input
-                      type="radio"
-                      name="product"
-                      value={interest}
-                      defaultChecked={interest === DEFAULT_INTEREST}
-                    />
-                    <span>{interest}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+            <ContactRequestFields />
 
             <div className={styles.twoColumns}>
               <label className={styles.field}>
@@ -147,16 +121,6 @@ export function ContactPage() {
             <label className={styles.field}>
               <span>Country</span>
               <input name="country" type="text" autoComplete="country-name" required />
-            </label>
-
-            <label className={styles.field}>
-              <span>Your request</span>
-              <textarea
-                name="text"
-                rows={4}
-                required
-                placeholder="Product, monthly volume, market and timing."
-              />
             </label>
 
             <label className={styles.consent}>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Exo_2 } from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from "@/components/analytics/Analytics";
+import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { CookieConsent } from "@/components/consent/CookieConsent";
 import { LeadAttributionBridge } from "@/components/forms/LeadAttributionBridge";
 import { MarketPrompt } from "@/components/site/MarketPrompt";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <LeadAttributionBridge />
         <MarketPrompt />
+        <FloatingWhatsApp />
         <CookieConsent />
         <Analytics />
       </body>

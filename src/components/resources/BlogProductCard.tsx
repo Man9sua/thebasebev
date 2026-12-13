@@ -61,11 +61,11 @@ export function BlogProductCard({ product, article, source = "article", recipeSl
               {added ? "Added to cart" : "Add to cart"}
             </button>
           ) : (
-            <a className={styles.productPrimary} href={ask} target="_blank" rel="noreferrer noopener" onClick={onWhatsApp}>
+            <a className={styles.productPrimary} href={ask} target="_blank" rel="noreferrer noopener" onClick={onWhatsApp} data-track-self={source === "recipe" ? "1" : undefined}>
               Get price
             </a>
           )}
-          <a className={styles.productSecondary} href={ask} target="_blank" rel="noreferrer noopener" onClick={onWhatsApp}>
+          <a className={styles.productSecondary} href={ask} target="_blank" rel="noreferrer noopener" onClick={onWhatsApp} data-track-self={source === "recipe" ? "1" : undefined}>
             Ask on WhatsApp
           </a>
         </div>
