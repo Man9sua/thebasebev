@@ -45,6 +45,12 @@ for (const metadataFile of ["robots.txt.body", "sitemap.xml.body"]) {
   copied.push(destinationName);
 }
 
+// The Merchant Center feed is a static route handler; serve it as a plain asset at /feeds/google-ae.xml.
+const feedSource = path.join(sourceRoot, "feeds/google-ae.xml.body");
+if (!fs.existsSync(feedSource)) throw new Error("Missing generated feed body: feeds/google-ae.xml.body");
+fs.mkdirSync(path.join(assetsRoot, "feeds"), { recursive: true });
+fs.copyFileSync(feedSource, path.join(assetsRoot, "feeds/google-ae.xml"));
+
 for (const required of ["ae.html", "ae.rsc", "_not-found.html", "robots.txt", "sitemap.xml"]) {
   if (!copied.includes(required)) throw new Error(`Static fast path is missing ${required}.`);
 }
