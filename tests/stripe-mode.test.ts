@@ -40,8 +40,9 @@ test("Live checkout uses approved AED goods, one taxed delivery and its own retu
   assert.equal((await response.json()).checkout.testMode, false);
   assert.equal(captured?.metadata?.integration, "the_base_shop_live");
   assert.equal(captured?.metadata?.tb_total, "9030");
-  assert.deepEqual(captured?.line_items?.map(line => line.price_data?.unit_amount), [2800, 3000]);
-  assert.equal(captured?.success_url, LIVE_ORIGIN + "/checkout?session_id={CHECKOUT_SESSION_ID}&country=AE&kind=products");
+  assert.deepEqual(captured?.line_items?.map(line => line.price_data?.unit_amount), [2800]);
+  assert.equal(captured?.shipping_options?.[0]?.shipping_rate_data?.fixed_amount?.amount, 3150, "One delivery, VAT included");
+  assert.equal(captured?.success_url, LIVE_ORIGIN + "/ae/order/thanks?session_id={CHECKOUT_SESSION_ID}");
   assert.equal(captured?.adaptive_pricing?.enabled, false);
   assert.equal(captured?.invoice_creation?.enabled, false);
   const stored = await dependencies.orders.bySession("cs_live_fixture");
@@ -97,7 +98,7 @@ test("explicitly approved Live domains retain their own checkout return URL with
       createClient: () => ({ ...client, createSession: async params => { captured = params; return client.createSession(); } }),
     });
     assert.equal(response.status, 201);
-    assert.equal(captured?.success_url, origin + "/checkout?session_id={CHECKOUT_SESSION_ID}&country=AE&kind=products");
+    assert.equal(captured?.success_url, origin + "/ae/order/thanks?session_id={CHECKOUT_SESSION_ID}");
     assert.ok(captured?.cancel_url?.startsWith(origin + "/checkout?"));
   }
   for (const origin of [STAGING_ORIGIN, "http://localhost:3000", "http://thebasebev.com", "https://thebasebev.com.evil.example", "https://unapproved.example"]) {
