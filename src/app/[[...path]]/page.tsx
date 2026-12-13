@@ -94,7 +94,7 @@ function glossaryMetadata(entry: GlossaryEntry): Metadata {
     alternates: {
       canonical,
       languages: {
-        en: canonical,
+        "en-AE": canonical,
         "x-default": canonical,
       },
     },
@@ -127,7 +127,7 @@ function blogMetadata(post: BlogPost): Metadata {
     alternates: {
       canonical,
       languages: {
-        en: canonical,
+        "en-AE": canonical,
         "x-default": canonical,
       },
     },
@@ -158,7 +158,7 @@ function blogIndexMetadata(pageNumber: number): Metadata {
   return {
     title,
     description,
-    alternates: { canonical, languages: { en: canonical, "x-default": canonical } },
+    alternates: { canonical, languages: { "en-AE": canonical, "x-default": canonical } },
     robots: { index: true, follow: true },
     openGraph: { type: "website", url: canonical, title, description },
   };
@@ -189,7 +189,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
     alternates: {
       canonical,
       languages: {
-        en: canonical,
+        "en-AE": canonical,
         "x-default": canonical,
       },
     },
