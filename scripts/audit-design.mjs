@@ -9,7 +9,7 @@ const verbose = process.argv.includes("--verbose");
 export const DESIGN_PAGES = [
   "/ae", "/ae/shop", "/ae/matcha", "/ae/chocolate", "/ae/matcha/matcha-classic-500g",
   "/ae/recipes", "/ae/recipes/iced-hojicha-cheese-cream", "/ae/contacts", "/ae/showroom",
-  "/ae/distributors", "/ae/rnd", "/ae/about-us", "/ae/private-labeling",
+  "/ae/distributors", "/ae/rnd", "/ae/about-us", "/ae/private-labeling", "/checkout",
 ];
 const WIDTHS = [390, 1440];
 
@@ -75,7 +75,7 @@ function inPage() {
     const value = node.nodeValue || "";
     const el = node.parentElement;
     if (!el || !value.trim() || el.closest("script, style, noscript") || !visible(el)) continue;
-    if (/[→←↗]|—/.test(value)) problems.push(`decorative arrow or em dash in ${label(el)}: "${value.trim().slice(0, 50)}"`);
+    if (/[→←↗·]|—/.test(value)) problems.push(`decorative arrow, middle dot or em dash in ${label(el)}: "${value.trim().slice(0, 50)}"`);
     const family = getComputedStyle(el).fontFamily.split(",")[0].replace(/["']/g, "").trim();
     if (!/exo/i.test(family)) fonts.add(family);
   }

@@ -24,8 +24,8 @@ const KIT_TEXT = "Menu photos, delivery-app formats, descriptions in English and
 const nutrition: NutritionSet[] = [
   {
     name: "Karak",
-    caption: "Per serving 25 g · 20 servings per pack",
-    mobileCaption: "Karak · per serving 25 g",
+    caption: "Per serving 25 g, 20 servings per pack",
+    mobileCaption: "Karak, per serving 25 g",
     rows: [
       { label: "Calories", value: "109 kcal" },
       { label: "Total fat", value: "4 g", dv: "6%" },
@@ -171,7 +171,7 @@ export function ChaiLattePage({ product, assets }: ProductPageProps) {
               value="18 months"
               text="Store in a cool, dry place below 25 °C, away from direct sunlight."
               mobileText="Below 25 °C, dry place, no direct sun."
-              certifications="HACCP · ISO 22000:2018 · Halal · EAC · Made in the UAE"
+              certifications="HACCP, ISO 22000:2018, Halal, EAC, Made in the UAE"
               specHref={assets.specification}
             />
           </>

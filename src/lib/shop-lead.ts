@@ -15,6 +15,8 @@ export type ShopCustomer = {
 export type ShopQuoteRequest = {
   kind: "products"; country: string; items: readonly (CartItem & { kind?: ShopKind })[]; customer: ShopCustomer; consent: boolean;
   shippingMethod?: "standard" | "express";
+  // "bank_transfer": a paid order on invoice, created as awaiting payment; the team emails the tax invoice.
+  paymentMethod?: "bank_transfer";
 };
 
 export async function submitShopQuoteRequest(input: ShopQuoteRequest): Promise<{ ok: boolean; message?: string }> {
@@ -29,16 +31,20 @@ export async function submitShopQuoteRequest(input: ShopQuoteRequest): Promise<{
   }
   const customer = input.customer;
   const formType = "order";
-  const introduction = "Shop product order request. Confirm before payment.";
+  const bankTransfer = input.paymentMethod === "bank_transfer";
+  const introduction = bankTransfer
+    ? "ORDER, AWAITING PAYMENT (bank transfer). Email the tax invoice with bank details to the customer. Dispatch after payment."
+    : "Shop product order request. Confirm before payment.";
   const quote = getShopQuote({ kind: input.kind, country: input.country, shippingMethod: input.shippingMethod ?? "standard", items: input.items });
   const details = [
     `Business: ${customer.businessType ?? ""}`, `Website / Instagram: ${customer.website ?? ""}`,
     `Delivery address: ${[customer.emirate, customer.city, customer.street, customer.unit, customer.postalCode, input.country].filter(Boolean).join(", ")}`,
-    `Delivery: ${input.shippingMethod ?? "standard"}. Confirm delivery cost before payment.`,
+    bankTransfer ? "Delivery: standard, next working day after payment." : `Delivery: ${input.shippingMethod ?? "standard"}. Confirm delivery cost before payment.`,
+    customer.company ? `Company: ${customer.company}` : "",
     quote?.ready ? `Subtotal excl. VAT: ${formatShopMoney(quote.subtotal!)}; delivery excl. VAT: ${formatShopMoney(quote.shipping!)}; VAT (5%): ${formatShopMoney(quote.vat!)}; total: ${formatShopMoney(quote.total!)}.` : "",
     customer.trn ? `TRN: ${customer.trn}` : "", customer.notes ?? "",
   ].filter(Boolean).join("\n");
-  const selection = items.map(({ item, product }) => `${product!.name} — ${item.flavor} × ${item.quantity}`).join("\n");
+  const selection = items.map(({ item, product }) => `${product!.name} ${item.flavor} x ${item.quantity}`).join("\n");
   const detailedMessage = [introduction, selection, details].join("\n");
   const message = detailedMessage.length <= MAX_MESSAGE_LENGTH ? detailedMessage : [
     introduction,
@@ -50,11 +56,11 @@ export async function submitShopQuoteRequest(input: ShopQuoteRequest): Promise<{
   const payload = {
     ...getFirstTouchAttribution(), formType, formName: defaultFormName(formType),
     name: customer.name, email: customer.email, phone: customer.phone, company: customer.company, country: input.country,
-    product: productSummary.length <= MAX_SHORT_TEXT_LENGTH ? productSummary : `${productNames.length} product ranges`, message, consent: input.consent,
+    product: bankTransfer ? "Order on invoice, awaiting payment" : productSummary.length <= MAX_SHORT_TEXT_LENGTH ? productSummary : `${productNames.length} product ranges`, message, consent: input.consent,
     order: { currency: "AED", ...(quote?.ready ? { total: quote.total! / 100 } : {}), items: items.map(({ item, product }) => {
       const amount = getShopUnitAmount(item.slug, undefined, item.flavor);
       return {
-        name: `${product!.name} — ${item.flavor}`,
+        name: `${product!.name} ${item.flavor}`,
         sku: `${item.slug}::${item.flavor}`, quantity: item.quantity,
         ...(amount === null ? {} : { unitPrice: amount / 100 }),
       };

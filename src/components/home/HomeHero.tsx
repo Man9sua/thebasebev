@@ -18,7 +18,7 @@ export type HeroSlide = {
 };
 
 const INTERVAL = 6000;
-const FACTS_LINE = `${SITE_FACTS.flavoursLabel} · ${SITE_FACTS.productLines} lines · ${SITE_FACTS.minimumOrder}`;
+const FACTS_LINE = `${SITE_FACTS.flavoursLabel}, ${SITE_FACTS.productLines} lines, ${SITE_FACTS.minimumOrder.toLowerCase()}`;
 
 function whatsappHref(topic: string) {
   const text = `Hello The Base, I would like to know more about ${topic.toLowerCase()}.\nhttps://thebasebev.com/ae?utm_source=whatsapp&utm_medium=home_hero`;

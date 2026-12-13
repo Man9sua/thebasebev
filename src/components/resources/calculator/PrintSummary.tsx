@@ -84,7 +84,7 @@ export function PrintSummary(props: PrintSummaryProps) {
         ))}
         <div className="cp-note">
           {props.wasteLine}
-          {props.delivery ? ` · ${T.delivery} ${props.delivery}` : ""}
+          {props.delivery ? `, ${T.delivery} ${props.delivery}` : ""}
         </div>
       </div>
       <div className="cp-grid">
@@ -120,7 +120,7 @@ export function PrintSummary(props: PrintSummaryProps) {
         </div>
       </div>
       <div className="cp-foot">
-        <span>the Base · {COMPANY.city}, UAE</span>
+        <span>The Base, {COMPANY.city}, UAE</span>
         <span>{COMPANY.email}</span>
         <span>{COMPANY.phone}</span>
         <span>thebasebev.com</span>

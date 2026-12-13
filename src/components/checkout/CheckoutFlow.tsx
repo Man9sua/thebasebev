@@ -93,7 +93,7 @@ function PaymentReturn({ sessionId, requestedCountry }: { sessionId: string; req
   return <div className={`tbb ${styles.page}`}>
     <header className={styles.header}><SiteLink href={`/${country.toLowerCase()}/shop`} aria-label="The Base shop"><BrandLogo /></SiteLink></header>
     <main className={styles.content} aria-live="polite">
-      <p className={styles.label}>Secure checkout{payment?.testMode === true ? " · Test mode" : ""}</p>
+      <p className={styles.label}>Secure checkout{payment?.testMode === true ? ", test mode" : ""}</p>
       <h1>{!checked ? "Checking payment" : confirmed ? "Payment received" : "Payment not confirmed"}</h1>
       <p>{!checked ? "Checking the payment status with Stripe…" : confirmed
         ? payment?.fulfilled ? `Your ${payment.testMode ? "test " : ""}payment is confirmed. Order ${payment.quotation ?? "received"} is registered. Our team will review delivery before dispatch.`

@@ -8,7 +8,8 @@ import styles from "./FloatingWhatsApp.module.css";
 
 // Export and distributor pages go to the export desk; everything else to UAE sales.
 const EXPORT_ROUTES = /^\/(?:distributors|find-your-distributor|export)(?:\/|$)/;
-const HIDDEN_ROUTES = /^\/(?:checkout)(?:\/|$)/;
+// Checkout and the order page carry their own WhatsApp button.
+const HIDDEN_ROUTES = /^\/(?:checkout|order)(?:\/|$)/;
 
 function route(pathname: string) {
   const match = /^\/([a-z]{2})(?=\/|$)/.exec(pathname);

@@ -38,8 +38,8 @@ const frappeFaq = [
 
 const nutrition: Record<Blend, NutritionSet[]> = {
   milkshake: [{
-    name: "Vanilla", caption: "per 30 g serving · 17 per pack",
-    mobileCaption: "per 30 g · 17 per pack",
+    name: "Vanilla", caption: "per 30 g serving, 17 per pack",
+    mobileCaption: "per 30 g, 17 per pack",
     rows: [
       { label: "Calories", value: "123" },
       { label: "Total fat", value: "3.5 g", dv: "4.5%" },
@@ -57,8 +57,8 @@ const nutrition: Record<Blend, NutritionSet[]> = {
     note: "Base powder only, without milk. Daily value based on a 2,000-calorie diet.",
   }],
   frappe: [{
-    name: "Salted Caramel", caption: "Salted Caramel · per 35 g · 14 per pack",
-    mobileCaption: "Salted Caramel · per 35 g · 14 per pack",
+    name: "Salted Caramel", caption: "Salted Caramel, per 35 g, 14 per pack",
+    mobileCaption: "Salted Caramel, per 35 g, 14 per pack",
     rows: [
       { label: "Calories", value: "143" },
       { label: "Total fat", value: "4.4 g", dv: "6%" },
@@ -204,7 +204,7 @@ export function BlendPage(props: ProductPageProps & { kind: Blend }) {
             <div><b>Below 25 °C</b><p>Cool, dry place, away from sunlight</p></div>
           </> : <>
             <p>18 months unopened. Cool, dry and clean place below 25 °C, away from direct sunlight.</p>
-            <p>HACCP and ISO 22000:2018 certified facility · Halal</p>
+            <p>HACCP and ISO 22000:2018 certified facility, Halal</p>
           </>}
           <SiteLink href="/find-your-distributor" className={styles.textLink}>Request your flavour’s spec sheet <ChevronRight className="ds-chevron" /></SiteLink>
         </div>

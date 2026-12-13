@@ -33,7 +33,7 @@ function RecipeCard({ title, recipe, fromLine, line }: { title: string; recipe: 
         <>
           <ol>{recipe.steps.map((step) => <li key={step}>{step}</li>)}</ol>
           {(recipe.yield || fromLine) && (
-            <p className={styles.recipeNote}>{[recipe.yield, fromLine ? `${line} line recipe` : null].filter(Boolean).join(" · ")}</p>
+            <p className={styles.recipeNote}>{[recipe.yield, fromLine ? `${line} line recipe` : null].filter(Boolean).join(", ")}</p>
           )}
         </>
       ) : (
@@ -76,7 +76,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
                 <img src={frame.src} alt={frame.alt} width={900} height={1200} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : undefined} />
               ) : (
                 <div className={styles.placeholder} role="img" aria-label={`${frame.label}, photo coming soon`}>
-                  <span>{frame.label} · photo coming soon</span>
+                  <span>{frame.label}, photo coming soon</span>
                 </div>
               )}
             </figure>
@@ -167,7 +167,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
           {page.specSheet ? (
             <a className={styles.secondaryLink} href={page.specSheet} download>Download spec sheet (PDF)</a>
           ) : (
-            <span className={`${styles.secondaryLink} ${styles.disabled}`} aria-disabled="true">Download spec sheet (PDF) · {SOON}</span>
+            <span className={`${styles.secondaryLink} ${styles.disabled}`} aria-disabled="true">Download spec sheet (PDF), {SOON}</span>
           )}
           <SiteLink className={styles.textLink} href="/certificates">See certificates</SiteLink>
         </div>

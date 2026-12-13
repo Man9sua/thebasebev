@@ -22,7 +22,7 @@ const nutrition: NutritionSet[] = [
   {
     name: "Mango Coconut",
     caption: "Per serving 20 g",
-    mobileCaption: "Mango Coconut · per serving 20 g",
+    mobileCaption: "Mango Coconut, per serving 20 g",
     rows: [
       { label: "Calories", value: "90 kcal" },
       { label: "Total fat", value: "3.7 g", dv: "5%" },
@@ -177,7 +177,7 @@ export function MatchaPage({ product, assets }: ProductPageProps) {
               value="18 months"
               text="Store in a cool, dry place below 25 °C, away from direct sunlight."
               mobileText="Below 25 °C, dry place, no direct sun."
-              certifications="HACCP · ISO 22000:2018 · Halal · EAC · Made in the UAE"
+              certifications="HACCP, ISO 22000:2018, Halal, EAC, Made in the UAE"
               specHref={assets.specification}
             />
           </>

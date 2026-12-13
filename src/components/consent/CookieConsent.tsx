@@ -93,7 +93,7 @@ export function CookieConsent() {
               <SiteLink href="/cookie-policy" className={styles.policy}>
                 Cookie policy
               </SiteLink>
-              {" · "}
+              {" or "}
               <button type="button" className={styles.settingsLink} onClick={openSettings}>
                 Settings
               </button>
