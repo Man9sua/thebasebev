@@ -19,7 +19,9 @@ export type VerifyStripeEvent = (
 export type StripeWebhookDependencies = StripePolicy & Readonly<{
   webhookSecret?: string;
   verifyEvent?: VerifyStripeEvent;
-  processSession?: (id: string) => Promise<{ processed: boolean; duplicate?: boolean; ignored?: boolean; pending?: boolean }>;
+  processSession?: (id: string) => Promise<{ processed: boolean; duplicate?: boolean; ignored?: boolean; pending?: boolean; manual?: boolean }>;
+  // checkout.session.expired: an unpaid session becomes an abandoned-cart lead.
+  processExpired?: (id: string) => Promise<{ processed: boolean; ignored?: boolean; lead?: boolean }>;
 }>;
 
 export async function verifyStripeWebhookEvent(
@@ -128,6 +130,16 @@ export async function handleStripeWebhook(
     );
   }
 
+  if (event.type === "checkout.session.expired") {
+    if (!event.sessionId || !isStripeSessionId(event.sessionId, dependencies.mode)) return apiError(422, "STRIPE_EVENT_INVALID", "A checkout session in the configured payment mode is required.");
+    if (!dependencies.processExpired) return Response.json({ ok: true, received: true, processed: false, ignored: true }, { headers: { "Cache-Control": "no-store" } });
+    try {
+      const result = await dependencies.processExpired(event.sessionId);
+      return Response.json({ ok: true, received: true, testMode: !live, ...result }, { headers: { "Cache-Control": "no-store" } });
+    } catch {
+      return apiError(503, "ABANDONED_LEAD_RETRY_REQUIRED", "The abandoned checkout lead was not delivered. Retry this event.");
+    }
+  }
   if (!["checkout.session.completed", "checkout.session.async_payment_succeeded"].includes(event.type)) {
     return Response.json({ ok: true, received: true, processed: false, ignored: true }, { headers: { "Cache-Control": "no-store" } });
   }
