@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { readSkuRoutes } from "./sku-routes.mjs";
 import { readNativeRoutes } from "./native-routes.mjs";
 
 const baseUrl = (process.argv[2] ?? "http://127.0.0.1:3000").replace(/\/$/, "");
@@ -15,7 +16,8 @@ const publicRoutePaths = JSON.parse(fs.readFileSync("src/data/public-route-paths
 const nativeRoutes = readNativeRoutes();
 // The Blog index is paged by 12: /resources/blog/page/2 and on are in the sitemap too.
 const blogIndexPages = Math.max(0, Math.ceil(blogContent.posts.length / 12) - 1);
-const expectedSitemapUrls = 28  + nativeRoutes.length + glossaryContent.entries.length + blogContent.posts.length + blogIndexPages;
+const skuPageCount = readSkuRoutes().filter(({ complete }) => complete).length;
+const expectedSitemapUrls = 28  + nativeRoutes.length + glossaryContent.entries.length + blogContent.posts.length + blogIndexPages + skuPageCount;
 
 const publicRoutes = [
   "/",
