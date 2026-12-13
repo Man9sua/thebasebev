@@ -99,13 +99,12 @@ export function SiteHeader({
           noHeroScrim ? styles.noHeroScrim : "",
           darkHero ? styles.darkHero : "",
           solid || menuSurface || searchOpen ? styles.solid : "",
-          menuSurface ? styles.inverted : "",
           menuSurface || menuClosing || menuSettling ? styles.menuSnap : "",
           menuOpen ? styles.open : "",
         ]
           .filter(Boolean)
           .join(" ")}
-        data-header-theme={menuSurface ? "dark" : solid ? "light" : "hero"}
+        data-header-theme={menuSurface || solid ? "light" : "hero"}
       >
         <SiteLink href="/" className={styles.logo} aria-label="the Base — home">
           <BrandMarkVertical />
@@ -181,7 +180,7 @@ export function SiteHeader({
         </div>
       </header>
 
-      <SiteMenu open={menuOpen} closing={menuClosing} onClose={closeMenu} />
+      <SiteMenu open={menuOpen} closing={menuClosing} onClose={closeMenu} onSearch={() => { closeMenu(); setSearchOpen(true); }} />
       <SiteSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
