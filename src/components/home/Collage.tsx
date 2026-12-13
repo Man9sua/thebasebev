@@ -38,7 +38,7 @@ export function Collage() {
         <div className={styles.head}>
           <Reveal>
             <h2 id="collage-title" className={styles.title}>
-              Manufactured in the UAE, shipped to sixty markets
+              Manufactured in the UAE, shipped to 26 countries
             </h2>
           </Reveal>
           <Reveal as="p" className={styles.lede} delay={80}>
