@@ -3,11 +3,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { PRODUCTS } from "@/data/products";
 import { ORGANIZATION_ID } from "@/lib/structured-data";
+import { applyCurrentFacts } from "@/lib/current-facts";
+import { SITE_FACTS } from "@/content/site-facts";
 
 const exportRoot = path.join(process.cwd(), "tilda_export", "project12027355");
 
-// Current company facts. The Tilda export keeps older figures (16 product lines,
-// a mobile number as the main phone), so the published Organization node is
+// Current company facts. The Tilda export keeps older figures and retired
+// phone numbers, so the published Organization node is
 // corrected here without touching the export itself.
 const ORGANIZATION_PROFILE = {
   description:
@@ -16,21 +18,21 @@ const ORGANIZATION_PROFILE = {
     "R&D lab in Dubai, team of beverage technologists with 20 years of experience. Works with large chains in " +
     "the GCC and worldwide; exclusive UAE distribution partner Bidfood (Bidcorp). 600+ flavours across 24 product lines, 5,000+ points of sale in 26 countries. " +
     "Halal, HACCP and ISO 22000 certified. No minimum order, lead time from 15 days, free samples.",
-  telephone: "+971-4-280-0375",
-  email: "sales@thebasebev.com",
+  telephone: SITE_FACTS.phones.sales.e164,
+  email: SITE_FACTS.email,
   contactPoint: [
     {
       "@type": "ContactPoint",
       contactType: "sales",
-      telephone: "+971-4-280-0375",
-      email: "sales@thebasebev.com",
+      telephone: SITE_FACTS.phones.sales.e164,
+      email: SITE_FACTS.email,
       availableLanguage: ["en", "ar", "ru"],
     },
     {
       "@type": "ContactPoint",
       contactType: "customer service",
-      telephone: "+971-50-989-0429",
-      email: "info@thebasebev.com",
+      telephone: SITE_FACTS.phones.office.e164,
+      email: SITE_FACTS.email,
       availableLanguage: ["en", "ar", "ru"],
     },
   ],
@@ -110,7 +112,7 @@ export function getLegacyStructuredData(file: string, { omitFaq = false } = {}):
 
   const blocks: string[] = [];
   for (const match of source.matchAll(LD_JSON)) {
-    const raw = match[1].trim();
+    const raw = applyCurrentFacts(match[1].trim());
     if (!raw) continue;
 
     try {

@@ -1,3 +1,4 @@
+import { SITE_FACTS } from "@/content/site-facts";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
 import { countryPath } from "@/lib/country-paths";
 
@@ -64,14 +65,19 @@ export const FOOTER_LINKS = {
 } as const;
 
 export const COMPANY = {
-  legalName: "The Base Beverage LLC",
-  city: "Dubai",
-  country: "United Arab Emirates",
-  phone: "+971 52 966 0133",
-  phoneHref: "tel:+971529660133",
-  whatsappHref: "https://wa.me/971529660133",
-  email: "info@thebasebev.com",
-  emailHref: "mailto:info@thebasebev.com",
+  legalName: SITE_FACTS.legalName,
+  city: SITE_FACTS.showroom.city,
+  country: SITE_FACTS.showroom.country,
+  phone: SITE_FACTS.phones.sales.label,
+  phoneHref: `tel:${SITE_FACTS.phones.sales.e164}`,
+  whatsappHref: SITE_FACTS.whatsapp.href,
+  exportPhone: SITE_FACTS.phones.export.label,
+  exportPhoneHref: `tel:${SITE_FACTS.phones.export.e164}`,
+  exportWhatsappHref: SITE_FACTS.exportWhatsapp.href,
+  officePhone: SITE_FACTS.phones.office.label,
+  officePhoneHref: `tel:${SITE_FACTS.phones.office.e164}`,
+  email: SITE_FACTS.email,
+  emailHref: `mailto:${SITE_FACTS.email}`,
 } as const;
 
 export const SOCIAL_LINKS = [

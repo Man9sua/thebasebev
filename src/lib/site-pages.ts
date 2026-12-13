@@ -1,3 +1,4 @@
+import { applyCurrentFacts } from "@/lib/current-facts";
 import { brandCaseHtml } from "@/lib/brand";
 import { publicPath, publicUrl, SITE_ORIGIN } from "@/lib/site-paths";
 import fs from "node:fs";
@@ -249,7 +250,7 @@ const catalogPriceFallback = {
   cordial: { price: "50.15", cur: "AED" },
   raf: { price: "38.74", cur: "AED" },
   "chai latte": { price: "52.05", cur: "AED" },
-  matcha: { price: "70.42", cur: "AED" },
+  matcha: { price: "30.81", cur: "AED" },
   chocolate: { price: "67.88", cur: "AED" },
   "cream latte": { price: "38.76", cur: "AED" },
   jam: { price: "64.94", cur: "AED" },
@@ -572,7 +573,7 @@ type NativeRoute = { route: string; title: string; description: string };
 
 const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/electrolyte", title: "Electrolyte Drink Mix for HoReCa & Retail | The Base", description: "Electrolyte drink mixes for hydration menus, hospitality and retail. Explore the range and request specifications or samples from THE BASE in UAE." },
-  { route: "/find-your-distributor", title: "Find Your Distributor | The Base", description: "Find THE BASE beverage supply contacts across 17 markets. Contact our UAE team, request samples or enquire about distribution in your country." },
+  { route: "/find-your-distributor", title: "Find Your Distributor | The Base", description: "Find THE BASE beverage supply contacts across 26 countries. Contact our UAE team, request samples or enquire about distribution in your country." },
   { route: "/showroom", title: "Showroom & Tasting in Al Quoz, Dubai | The Base", description: "Book a free tasting at THE BASE showroom in Al Quoz Industrial Area 2, Dubai. Try our beverage ingredients on a working bar, Monday to Saturday 9:00 to 18:00." },
   { route: "/careers", title: "Careers at THE BASE | UAE Beverage Manufacturing", description: "Join THE BASE in UAE. Tell us about your experience in production, quality, logistics, sales, marketing or beverage development." },
   { route: "/request-samples", title: "Develop Your Own Flavour | The Base UAE", description: "Develop a custom beverage flavour for your café, bar or hospitality business with our R&D team in Dubai." },
@@ -632,12 +633,8 @@ function nativePage({ route, title, description }: NativeRoute): SitePage {
   };
 }
 
-// The Tilda export still carries the retired sales number; point every link,
-// label and contact-data entry at the current UAE sales manager line.
 function useCurrentSalesPhone(source: string) {
-  return source
-    .replaceAll("971509890429", "971529660133")
-    .replaceAll("+971 50 989 0429", "+971 52 966 0133");
+  return applyCurrentFacts(source);
 }
 
 export function getSitePage(route: string): SitePage | undefined {
