@@ -6,6 +6,7 @@ import { DISTRIBUTOR_GROUPS, DISTRIBUTOR_MARKETS } from "@/data/distributor-mark
 import { COMPANY, SHOP_URL } from "@/lib/site-config";
 import { countryCodeFromPath, countryPath } from "@/lib/country-paths";
 import styles from "./DistributorFinderPage.module.css";
+import { ChevronRight } from "@/components/site/Icons";
 
 function subscribeMarket(change: () => void) {
   window.addEventListener("popstate", change);
@@ -114,7 +115,7 @@ export function DistributorFinderPage() {
               <p>
                 {uae ? "Enquiries from this page go to the Base UAE team." : `Local contact details for ${selected.name} are not published yet. The UAE team will help with your enquiry.`}
               </p>
-              {uae && <SiteLink href="/" className={styles.marketLink}>Open thebasebev.com/ae →</SiteLink>}
+              {uae && <SiteLink href="/" className={styles.marketLink}>Open thebasebev.com/ae <ChevronRight className="ds-chevron" /></SiteLink>}
             </div>
           </section>
         </div>
