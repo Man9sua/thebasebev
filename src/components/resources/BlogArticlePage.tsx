@@ -1,10 +1,27 @@
-import { brandCase } from "@/lib/brand";
-import { publicUrl } from "@/lib/site-paths";
+import { blogBrandCase as brandCase } from "@/lib/brand";
+import { publicUrl, SITE_ORIGIN } from "@/lib/site-paths";
+import { jsonLd, ORGANIZATION_ID, faqPage } from "@/lib/structured-data";
 import Image from "next/image";
 import { PublicLink as Link } from "@/components/site/PublicLink";
 import { Fragment } from "react";
 import { resolveBlogHref, type BlogBlock, type BlogInline, type BlogPost } from "@/data/blog";
+import { blogProductCard } from "@/data/blog-products";
+import { BlogProductCard } from "./BlogProductCard";
+import { BlogShare, BlogStickySamples } from "./BlogArticleClient";
+import { whatsAppHref } from "./blog-contact";
+import type { BlogProductCardData } from "./BlogProductCard";
 import styles from "./BlogArticlePage.module.css";
+
+export const BLOG_AUTHOR = {
+  name: "The Base R&D Lab",
+  about: "Beverage technologists and baristas with 20 years in drinks, developing recipes for cafés and chains.",
+};
+
+// Old posts sometimes link with the bare address as the text ("/contacts").
+const LINK_WORDS: Readonly<Record<string, string>> = {
+  "/contacts": "request free samples",
+  "/shop": "our shop",
+};
 
 function displayDate(value: string) {
   const [year, month, day] = value.split("-");
@@ -15,6 +32,10 @@ function displayDate(value: string) {
   });
 }
 
+function linkText(part: Extract<BlogInline, { type: "link" }>) {
+  return part.text.startsWith("/") && part.text === part.href ? LINK_WORDS[part.href] ?? part.text : part.text;
+}
+
 function Inline({ content }: { content: BlogInline[] }) {
   return content.map((part, index) => {
     const key = `${part.type}-${index}`;
@@ -22,13 +43,14 @@ function Inline({ content }: { content: BlogInline[] }) {
 
     if (part.type === "link") {
       const href = resolveBlogHref(part.href);
+      const text = brandCase(linkText(part));
       node = href.startsWith("/") ? (
         <Link href={href} prefetch={false}>
-          {brandCase(part.text)}
+          {text}
         </Link>
       ) : (
         <a href={href} rel="noreferrer noopener">
-          {brandCase(part.text)}
+          {text}
         </a>
       );
     }
@@ -40,13 +62,32 @@ function Inline({ content }: { content: BlogInline[] }) {
   });
 }
 
-function Block({ block, index }: { block: BlogBlock; index: number }) {
+function RecipeCard({ block }: { block: Extract<BlogBlock, { type: "recipe" }> }) {
+  return (
+    <section className={styles.recipe} aria-label={`${block.title} recipe`}>
+      {block.sections.map((section, sectionIndex) => (
+        <div key={sectionIndex} className={styles.recipeSection}>
+          <h2 className={sectionIndex === 0 ? styles.recipeTitle : styles.recipeSubtitle}>{brandCase(section.title)}</h2>
+          <table className={styles.recipeTable}>
+            <tbody>
+              {section.rows.map((row, rowIndex) => (
+                <tr key={rowIndex}>
+                  <th scope="row">{brandCase(row.name)}</th>
+                  <td>{row.amount}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function Block({ block }: { block: BlogBlock }) {
   switch (block.type) {
     case "heading": {
-      const Tag = (block.level === 2 ? "h2" : block.level === 3 ? "h3" : "h4") as
-        | "h2"
-        | "h3"
-        | "h4";
+      const Tag = (block.level === 2 ? "h2" : block.level === 3 ? "h3" : "h4") as "h2" | "h3" | "h4";
       return (
         <Tag className={styles.heading} data-level={block.level}>
           <Inline content={block.content} />
@@ -54,9 +95,12 @@ function Block({ block, index }: { block: BlogBlock; index: number }) {
       );
     }
 
+    case "recipe":
+      return <RecipeCard block={block} />;
+
     case "list":
       return block.ordered ? (
-        <ol className={styles.list}>
+        <ol className={styles.steps}>
           {block.items.map((item, itemIndex) => (
             <li key={itemIndex}>
               <Inline content={item} />
@@ -79,10 +123,10 @@ function Block({ block, index }: { block: BlogBlock; index: number }) {
           <Image
             src={block.src}
             alt={block.alt}
-            width={1440}
-            height={900}
+            width={block.width ?? 1200}
+            height={block.height ?? 1500}
             sizes="(max-width: 47.9375rem) 92vw, 38rem"
-            loading={index < 2 ? "eager" : "lazy"}
+            loading="lazy"
           />
         </figure>
       );
@@ -109,93 +153,196 @@ function Block({ block, index }: { block: BlogBlock; index: number }) {
   }
 }
 
-export function BlogArticlePage({
-  post,
-  relatedPosts,
-}: {
-  post: BlogPost;
-  relatedPosts: BlogPost[];
-}) {
+function articleSchemas(post: BlogPost) {
+  const url = publicUrl(post.seo.canonical || `${SITE_ORIGIN}${post.path}`);
+  const image = post.cover ? `${SITE_ORIGIN}${post.cover.src}` : undefined;
+  const author = { "@type": "Organization", name: BLOG_AUTHOR.name, description: BLOG_AUTHOR.about, parentOrganization: { "@id": ORGANIZATION_ID } };
+  const blocks = [
+    jsonLd({
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.seo.description || post.excerpt,
+      url,
+      mainEntityOfPage: url,
+      ...(image && { image }),
+      datePublished: post.published,
+      dateModified: post.modified ?? post.published,
+      author,
+      publisher: { "@id": ORGANIZATION_ID },
+    }),
+  ];
+
+  const recipes = post.body.filter((block): block is Extract<BlogBlock, { type: "recipe" }> => block.type === "recipe");
+  if (post.recipe && recipes.length) {
+    blocks.push(
+      jsonLd({
+        "@type": "Recipe",
+        name: recipes[0].title,
+        description: post.seo.description || post.excerpt,
+        ...(image && { image: [image] }),
+        author,
+        datePublished: post.published,
+        recipeCategory: "Drink",
+        recipeYield: post.recipe.yield,
+        prepTime: post.recipe.prepTime,
+        totalTime: post.recipe.prepTime,
+        recipeIngredient: recipes[0].sections.flatMap((section, index) =>
+          section.rows.map((row) => `${index ? `${section.title}: ` : ""}${row.name} ${row.amount}`),
+        ),
+        recipeInstructions: post.recipe.steps.map((text) => ({ "@type": "HowToStep", text })),
+      }),
+    );
+  }
+
+  if (post.faq?.length) blocks.push(faqPage(post.faq));
+  return blocks;
+}
+
+type RecipeBlock = Extract<BlogBlock, { type: "recipe" }>;
+
+// Each product card belongs to the first recipe that uses it (by name), or to the first recipe.
+function recipeFor(product: BlogProductCardData, recipes: { block: RecipeBlock; index: number }[]) {
+  const words = [product.flavor, product.name.replace(/ (Powder|Premix|Base|Topping)$/i, "")].map((word) => word.toLowerCase());
+  const match = recipes.find(({ block }) =>
+    block.sections.some((section) => section.rows.some((row) => words.some((word) => row.name.toLowerCase().includes(word)))),
+  );
+  return (match ?? recipes[0])?.index ?? -1;
+}
+
+// The old closing line ("Request free samples at /contacts ...") is replaced by the help block.
+function isClosingCta(block: BlogBlock | undefined) {
+  if (!block || block.type !== "paragraph") return false;
+  const text = block.content.map((part) => ("href" in part ? `${part.text} ${part.href}` : part.text)).join(" ");
+  return /\/contacts|showroom/i.test(text) && /sample|showroom|taste/i.test(text);
+}
+
+function HelpBlock({ title }: { title: string }) {
+  return (
+    <section className={styles.help} aria-labelledby="menu-help-title">
+      <div>
+        <h2 id="menu-help-title">Need help with your menu?</h2>
+        <p>We develop drinks for cafés and chains. Taste them at our Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.</p>
+      </div>
+      <div className={styles.helpActions}>
+        <a className={styles.helpPrimary} href={whatsAppHref(`Hi, I read your article ${title} and need help with our drinks menu`)} target="_blank" rel="noreferrer noopener">
+          Ask on WhatsApp
+        </a>
+        <Link className={styles.helpSecondary} href={`/contacts?topic=${encodeURIComponent(title)}`} prefetch={false}>
+          Contact us
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relatedPosts: BlogPost[] }) {
+  const url = publicUrl(post.seo.canonical || `${SITE_ORIGIN}${post.path}`);
+  const products = (post.products ?? []).map(blogProductCard).filter((card) => card !== null);
+  const body = isClosingCta(post.body.at(-1)) ? post.body.slice(0, -1) : post.body;
+  const recipes = body.flatMap((block, index) => (block.type === "recipe" ? [{ block, index }] : []));
+
+  // Mobile: cards sit after the recipe that uses them (after its method steps when they follow).
+  const inlineAfter = new Map<number, BlogProductCardData[]>();
+  for (const product of products) {
+    const at = recipeFor(product, recipes);
+    if (at < 0) continue;
+    const steps = body.findIndex((block, index) => index > at && index <= at + 2 && block.type === "list" && block.ordered);
+    const after = steps > 0 ? steps : at;
+    inlineAfter.set(after, [...(inlineAfter.get(after) ?? []), product]);
+  }
+
   return (
     <main className={styles.page} data-blog-article>
-      <article className={styles.article} itemScope itemType="https://schema.org/BlogPosting">
-        <meta itemProp="mainEntityOfPage" content={publicUrl(post.seo.canonical)} />
-        <meta itemProp="author" content="The Base Beverage LLC" />
+      {articleSchemas(post).map((block, index) => (
+        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: block }} />
+      ))}
 
-        <Link className={styles.backLink} href="/resources/blog">
-          <span aria-hidden="true">←</span>
-          Back to Blog
-        </Link>
+      <article className={styles.article}>
+        <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
+          <Link href="/" prefetch={false}>Home</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/resources/blog" prefetch={false}>Blog</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{post.title}</span>
+        </nav>
 
         <header className={styles.header}>
-          <h1 itemProp="headline">{post.title}</h1>
           <div className={styles.meta}>
             <span>{post.topic.label}</span>
-            <time itemProp="datePublished" dateTime={post.published}>
-              {displayDate(post.published)}
-            </time>
-            <span>{post.readingMinutes} min read</span>
+            <time dateTime={post.published}>{displayDate(post.published)}</time>
           </div>
-          {post.excerpt && (
-            <p className={styles.standfirst} itemProp="description">
-              {brandCase(post.excerpt)}
+          <h1>{post.title}</h1>
+          <div className={styles.byline}>
+            <p>
+              <strong>{BLOG_AUTHOR.name}</strong>
+              <span>{BLOG_AUTHOR.about}</span>
             </p>
-          )}
+            <span className={styles.readTime}>{post.readingMinutes} min read</span>
+          </div>
+          <BlogShare url={url} title={post.title} />
         </header>
 
-        {post.cover && (
-          <div className={styles.cover}>
-            <Image
-              src={post.cover.src}
-              alt={post.cover.alt}
-              width={1440}
-              height={900}
-              sizes="(max-width: 47.9375rem) 92vw, 54rem"
-              priority
-              itemProp="image"
-            />
+        <div className={styles.layout} data-has-products={products.length > 0}>
+          <div className={styles.main}>
+            {post.cover && (
+              <div className={styles.cover}>
+                <Image
+                  src={post.cover.src}
+                  alt={post.cover.alt}
+                  width={post.cover.width ?? 1200}
+                  height={post.cover.height ?? 1500}
+                  sizes="(max-width: 47.9375rem) 92vw, 40rem"
+                  priority
+                />
+              </div>
+            )}
+            <div className={styles.body} data-blog-article-body>
+              {body.map((block, index) => (
+                <Fragment key={`${post.uid}-${index}`}>
+                  <Block block={block} />
+                  {inlineAfter.get(index)?.map((product) => (
+                    <div key={`${product.slug}/${product.flavor}`} className={styles.inlineProduct}>
+                      <BlogProductCard product={product} article={post.title} />
+                    </div>
+                  ))}
+                </Fragment>
+              ))}
+            </div>
+            <HelpBlock title={post.title} />
           </div>
-        )}
 
-        <div className={styles.body} itemProp="articleBody" data-blog-article-body>
-          {post.body.map((block, index) => (
-            <Block key={`${post.uid}-${index}`} block={block} index={index} />
-          ))}
+          {products.length > 0 && (
+            <aside className={styles.aside} aria-label="Products in this article">
+              <div className={styles.asideInner}>
+                {products.map((product) => (
+                  <BlogProductCard key={`${product.slug}/${product.flavor}`} product={product} article={post.title} />
+                ))}
+              </div>
+            </aside>
+          )}
         </div>
 
         <footer className={styles.articleFooter}>
           {relatedPosts.length > 0 && (
             <section className={styles.related} aria-labelledby="related-articles-title">
-              <div className={styles.relatedHeading}>
-                <span className="tbb-label">Continue reading</span>
-                <h2 id="related-articles-title">Related articles</h2>
-              </div>
+              <h2 id="related-articles-title" className={styles.relatedHeading}>Related articles</h2>
               <div className={styles.relatedGrid}>
-                {relatedPosts.map((related) => (
-                  <Link
-                    key={related.uid}
-                    className={styles.relatedLink}
-                    href={related.path}
-                    prefetch={false}
-                  >
-                    {related.cover && (
-                      <span className={styles.relatedArt}>
-                        <Image
-                          src={related.cover.src}
-                          alt=""
-                          width={1440}
-                          height={900}
-                          sizes="(max-width: 47.9375rem) 92vw, 20rem"
-                          loading="lazy"
-                        />
+                {relatedPosts.map((related) => {
+                  const art = related.card ?? related.cover;
+                  return (
+                    <Link key={related.uid} className={styles.relatedLink} href={related.path} prefetch={false}>
+                      {art && (
+                        <span className={styles.relatedArt}>
+                          <Image src={art.src} alt="" width={art.width ?? 600} height={art.height ?? 750} sizes="(max-width: 47.9375rem) 92vw, 20rem" loading="lazy" />
+                        </span>
+                      )}
+                      <span className={styles.relatedCopy}>
+                        <span className={styles.relatedTopic}>{related.topic.label}</span>
+                        <span className={styles.relatedTitle}>{related.title}</span>
                       </span>
-                    )}
-                    <span className={styles.relatedCopy}>
-                      <span className={styles.relatedTopic}>{related.topic.label}</span>
-                      <span className={styles.relatedTitle}>{related.title}</span>
-                    </span>
-                  </Link>
-                ))}
+                    </Link>
+                  );
+                })}
               </div>
             </section>
           )}
@@ -206,6 +353,7 @@ export function BlogArticlePage({
           </Link>
         </footer>
       </article>
+      <BlogStickySamples />
     </main>
   );
 }

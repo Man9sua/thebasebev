@@ -1,4 +1,5 @@
 import { CopyButton } from "@/components/site/CopyButton";
+import { ContactPrefill } from "./ContactPrefill";
 import { SiteLink } from "@/components/site/SiteLink";
 import { COMPANY } from "@/lib/site-config";
 import styles from "./ContactPage.module.css";
@@ -99,6 +100,7 @@ export function ContactPage() {
           data-success-url="/thank-you-form"
         >
           <input type="hidden" name="tildaspec-formname" value="Contact Us" />
+          <ContactPrefill />
 
           <h2 className={styles.cardTitle}>What can we make together?</h2>
 

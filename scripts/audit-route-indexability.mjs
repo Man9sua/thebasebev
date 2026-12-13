@@ -10,7 +10,8 @@ const nextConfig = fs.readFileSync("next.config.ts", "utf8");
 const glossaryContent = JSON.parse(fs.readFileSync("src/data/glossary-content.json", "utf8"));
 const glossaryRoutes = glossaryContent.entries.map((entry) => entry.path);
 const blogContent = JSON.parse(fs.readFileSync("src/data/blog-content.json", "utf8"));
-const blogRoutes = blogContent.posts.map((post) => post.path);
+const blogPageRoutes = Array.from({ length: Math.max(0, Math.ceil(blogContent.posts.length / 12) - 1) }, (_, index) => `/resources/blog/page/${index + 2}`);
+const blogRoutes = [...blogContent.posts.map((post) => post.path), ...blogPageRoutes];
 const publicRoutePaths = JSON.parse(fs.readFileSync("src/data/public-route-paths.json", "utf8"));
 const publicPath = (route) => route === "/" ? "/ae" : `/ae${route}`;
 

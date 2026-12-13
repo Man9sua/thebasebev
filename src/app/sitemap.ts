@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { BLOG_POSTS } from "@/data/blog";
+import { BLOG_PAGE_COUNT, BLOG_POSTS, blogPagePath } from "@/data/blog";
 import { GLOSSARY_ENTRIES } from "@/data/glossary";
 import { PRODUCTS } from "@/data/products";
 import { nativeSitemapRoutes, SITE_ORIGIN, sitemapRoutes } from "@/lib/site-pages";
@@ -76,9 +76,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogArticles = BLOG_POSTS.map((post) => ({
     url: `${SITE_ORIGIN}${publicPath(post.path)}`,
-    lastModified: `${post.published}T00:00:00.000Z`,
+    lastModified: `${post.modified ?? post.published}T00:00:00.000Z`,
     alternates: languages(`${SITE_ORIGIN}${publicPath(post.path)}`),
   }));
 
-  return [...publicPages, ...nativePages, ...glossaryArticles, ...blogArticles];
+  const blogPages = Array.from({ length: BLOG_PAGE_COUNT - 1 }, (_, index) => {
+    const url = `${SITE_ORIGIN}${publicPath(blogPagePath(index + 2))}`;
+    return { url, lastModified: `${BLOG_POSTS[0]?.published ?? "2026-12-13"}T00:00:00.000Z`, alternates: languages(url) };
+  });
+
+  return [...publicPages, ...nativePages, ...glossaryArticles, ...blogArticles, ...blogPages];
 }
