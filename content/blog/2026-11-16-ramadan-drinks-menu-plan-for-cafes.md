@@ -75,11 +75,11 @@ Most orders land in a short window around sunset, so speed comes from preparatio
 
 Per drink: cups per day × base dose × days, plus a buffer.
 
-Example: 40 Nutty Masala a night is 40 × 25 g = 1 kg of base a day, about 30 kg for the month. Order half, track a week, then top up. With no minimum order and a lead time from 15 days, a reorder placed in the first week of Ramadan arrives in time.
+Example: 40 Nutty Masala a night is 40 × 25 g = 1 kg of base a day, about 30 kg for the month. Order half, track a week, then top up. With orders from one pack and a lead time from 15 days, a reorder placed in the first week of Ramadan arrives in time.
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases in its own factory in the UAE: 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Production is Halal, HACCP and ISO 22000 certified. There is no minimum order, lead time starts from 15 days and samples are free. For chains, the team develops signature drinks and custom bases, helps with menu development and runs masterclasses for groups of 20+.
+THE BASE makes dry beverage bases in its own factory in the UAE: 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Production is Halal, HACCP and ISO 22000 certified. You can order from one pack, lead time starts from 15 days and samples are free. For chains, the team develops signature drinks and custom bases, helps with menu development and runs masterclasses for groups of 20+.
 
 ## FAQ
 

@@ -17,7 +17,7 @@ export function CareersSection({ standalone = false }: { standalone?: boolean })
     <section id="careers" className={`${styles.section} ${standalone ? styles.standalone : ""}`} aria-labelledby="careers-title" data-surface="dark">
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <Heading id="careers-title">Build the Base with us</Heading>
+          <Heading id="careers-title">Build The Base with us</Heading>
           <p>We are growing across 26 countries and looking for technologists, production specialists, sales and supply chain people who want to build a global ingredient brand from Dubai.</p>
           <a href={`${COMPANY.emailHref}?subject=Careers`}>{COMPANY.email}</a>
         </div>
@@ -39,12 +39,12 @@ export function CareersSection({ standalone = false }: { standalone?: boolean })
               <a className={styles.uploadButton} href={`${COMPANY.emailHref}?subject=Careers%20application`}>Email your CV</a>
               <p className={styles.cvNote}>After sending this form, email your PDF CV to {COMPANY.email}.</p>
             </div>
-            <label className={`${styles.full} ${styles.message}`}><span>A few words about you</span><textarea rows={4} placeholder="What you do best and why the Base." value={message} onChange={(event) => setMessage(event.target.value)} /></label>
+            <label className={`${styles.full} ${styles.message}`}><span>A few words about you</span><textarea rows={4} placeholder="What you do best and why The Base." value={message} onChange={(event) => setMessage(event.target.value)} /></label>
             <div className={`js-errorbox-all t-form__errorbox-wrapper ${styles.full} ${styles.error}`} style={{ display: "none" }} role="alert"><span className="js-rule-error js-rule-error-all" /></div>
             <label className={`${styles.agreement} ${styles.full}`}><input name="privacy-consent" type="checkbox" value="yes" required /><span>I agree to the <SiteLink href="/privacy">Privacy Policy</SiteLink>.</span></label>
             <button className={`${styles.submit} ${styles.full}`} type="submit">Send application</button>
           </div>
-          <div className={`js-successbox t-form__successbox ${styles.success}`} style={{ display: "none" }} role="status">Thank you. Your application has been sent to the Base team.</div>
+          <div className={`js-successbox t-form__successbox ${styles.success}`} style={{ display: "none" }} role="status">Thank you. Your application has been sent to The Base team.</div>
         </form>
       </div>
     </section>

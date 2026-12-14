@@ -551,7 +551,7 @@ export function normalizeSitePath(parts?: string[]) {
 const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: string }>> = {
   "/": {
     title: "Beverage Ingredients Manufacturer in UAE | The Base",
-    description: "UAE manufacturer of beverage ingredients for cafés and distributors: 600+ flavours, purées and sauces. HACCP, ISO 22000, Halal. No minimum order, free samples.",
+    description: "UAE manufacturer of beverage ingredients for cafés and distributors: 600+ flavours, purées and sauces. HACCP, ISO 22000, Halal. Order from one pack, free samples.",
   },
   "/shop": {
     title: "Beverage Ingredients Catalog: Frappe, Matcha, Purées | The Base",

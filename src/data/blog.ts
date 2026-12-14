@@ -1,4 +1,5 @@
 import blogContent from "./blog-content.json";
+import blogRecipeRedirects from "./blog-recipe-redirects.json";
 import { blogPublicPath, withPublicCanonical } from "@/lib/post-paths";
 import { seoDescription, seoTitle } from "@/lib/seo-text";
 
@@ -51,7 +52,15 @@ export type BlogPost = {
   };
 };
 
-const posts = (blogContent.posts as BlogPost[]).map((post) => {
+// Recipe articles live on /recipes now: they leave the blog, its listings and
+// the sitemap, and their URLs answer with a 301 (see blog-recipe-redirects.json).
+const RECIPE_REDIRECTS = new Map(blogRecipeRedirects.map(({ source, destination }) => [source, destination]));
+
+export function blogRecipeRedirect(path: string) {
+  return RECIPE_REDIRECTS.get(path);
+}
+
+const posts = (blogContent.posts as BlogPost[]).filter((post) => !RECIPE_REDIRECTS.has(blogPublicPath(post.path))).map((post) => {
   const path = blogPublicPath(post.path);
   return {
     ...post,
@@ -95,7 +104,8 @@ export function resolveBlogPath(value: string) {
   const normalized = normalizePath(value);
   if (POST_BY_PATH.has(normalized)) return normalized;
   const uid = /^\/(?:ae\/)?tpost\/([a-z0-9]+)-/i.exec(normalized)?.[1];
-  return uid ? POST_BY_UID.get(uid)?.path : undefined;
+  const found = uid ? POST_BY_UID.get(uid)?.path : undefined;
+  return found ?? blogRecipeRedirect(blogPublicPath(normalized.replace(/^\/ae(?=\/)/, "")));
 }
 
 export function resolveBlogHref(link: string) {

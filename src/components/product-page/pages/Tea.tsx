@@ -1,42 +1,22 @@
+import { LINE_NUTRITION } from "@/data/line-nutrition";
 import type { CSSProperties } from "react";
 import {
   Faq,
   Hero,
   Info,
   Inside,
-  Kit,
   Section,
   Shelf,
   Stats,
   Steps,
-  Tiles,
   cx,
-  productImage,
   productPageStyles as styles,
-  type NutritionSet,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
 import s from "./Tea.module.css";
 
-const SLUG = "tea";
 
-const nutrition: NutritionSet[] = [
-  {
-    name: "Black",
-    caption: "Per 1 g sachet, 20 sachets per pack",
-    mobileCaption: "Black, per 1 g sachet",
-    rows: [
-      { label: "Calories", value: "3 kcal" },
-      { label: "Total fat", value: "0 g", dv: "0%" },
-      { label: "Sodium", value: "0.3 mg", dv: "<0.1%" },
-      { label: "Total carbohydrates", value: "0.6 g", dv: "0.2%" },
-      { label: "Total sugar", value: "0 g", dv: "0%" },
-      { label: "Protein", value: "0.2 g", dv: "0.4%" },
-      { label: "Calcium", value: "0.2 mg", dv: "<0.1%" },
-    ],
-    note: "Daily value based on a 2,000-calorie diet.",
-  },
-];
+const nutrition = LINE_NUTRITION["tea"];
 
 const faq = [
   {
@@ -75,15 +55,6 @@ const faq = [
 ];
 
 export function TeaPage({ product, assets }: ProductPageProps) {
-  const hero = productImage(SLUG, "hero", [600, 1000]);
-  const serves = [
-    { ...hero, alt: "Tea", name: "Tea" },
-    ...["Green tea with citrus", "Fruit tea with orange", "Berry tea", "Fruit tea with apple and orange"].map((name, i) => ({
-      ...productImage(SLUG, `serve-${i + 2}`, [400, 800]),
-      alt: name,
-      name,
-    })),
-  ];
 
   return (
     <main
@@ -125,23 +96,6 @@ export function TeaPage({ product, assets }: ProductPageProps) {
         />
       </Section>
 
-      <Section
-        className={styles.menu}
-        title={
-          <>
-            Ready for
-            <br /> your menu
-          </>
-        }
-        side="One sachet, many serves: fruit teas, jugs for the table, iced tea and hot pots."
-        label="Ready for your menu"
-      >
-        <Tiles items={serves} />
-        <Kit
-          href={assets.marketingKit}
-          text="Menu photos, delivery-app formats, descriptions in English and Arabic."
-        />
-      </Section>
 
       <Section title="How to prepare" label="How to prepare">
         <Steps

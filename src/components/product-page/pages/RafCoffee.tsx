@@ -1,43 +1,21 @@
+import { LINE_NUTRITION } from "@/data/line-nutrition";
 import type { CSSProperties } from "react";
 import {
   Faq,
   Hero,
   Info,
   Inside,
-  Kit,
   Section,
   Shelf,
   Stats,
   Steps,
-  Tiles,
-  productImage,
   productPageStyles as styles,
-  type NutritionSet,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
 
-const SLUG = "raf-coffee";
 
-const SERVE_MAX: Record<number, number> = { 2: 975, 3: 982 };
 
-const nutrition: NutritionSet[] = [
-  {
-    name: "Raspberry Coconut",
-    caption: "Per serving 20 g, 25 servings per pack",
-    mobileCaption: "Raspberry Coconut, per serving 20 g",
-    rows: [
-      { label: "Calories", value: "89 kcal" },
-      { label: "Total fat", value: "3.1 g", dv: "5%" },
-      { label: "Saturated fat", value: "0.4 g", dv: "1%" },
-      { label: "Sodium", value: "4 mg", dv: "0.2%" },
-      { label: "Total carbohydrates", value: "14.9 g", dv: "5%" },
-      { label: "Total sugar", value: "12 g", dv: "12%" },
-      { label: "Added sugar", value: "10 g" },
-      { label: "Protein", value: "<1 g", dv: "0.2%" },
-    ],
-    note: "Base powder only. Daily value based on a 2,000-calorie diet.",
-  },
-];
+const nutrition = LINE_NUTRITION["raf-coffee"];
 
 const faq = [
   {
@@ -63,28 +41,8 @@ const faq = [
   },
 ];
 
-const SERVE_NAMES = [
-  "Raf with caramel crumble",
-  "Raf with cream and orange zest",
-  "Raf with wafer and cream",
-  "Raf with cookie and cream",
-  "Raf with chocolate cream",
-  "Raf with orange and chocolate drizzle",
-  "Raf with chocolate drizzle",
-  "Iced raf with waffle",
-  "Iced raf with berry layer",
-];
 
 export function RafCoffeePage({ product, assets }: ProductPageProps) {
-  const hero = productImage(SLUG, "hero", [600, 1000]);
-  const serves = [
-    { ...hero, alt: "Raf coffee", name: "Raf coffee" },
-    ...SERVE_NAMES.map((name, i) => ({
-      ...productImage(SLUG, `serve-${i + 2}`, [640, SERVE_MAX[i + 2] ?? 1000]),
-      alt: name,
-      name,
-    })),
-  ];
 
   return (
     <main
@@ -120,20 +78,6 @@ export function RafCoffeePage({ product, assets }: ProductPageProps) {
         />
       </Section>
 
-      <Section
-        className={styles.menu}
-        title={
-          <>
-            Ready for
-            <br /> your menu
-          </>
-        }
-        side="One base, ten serves. Cream, cookies, nuts and caramel turn the same cup into a signature drink."
-        label="Ready for your menu"
-      >
-        <Tiles items={serves} />
-        <Kit href={assets.marketingKit} text="Menu photos, delivery-app formats, descriptions in English and Arabic." />
-      </Section>
 
       <Section title="How to prepare" label="How to prepare">
         <Steps

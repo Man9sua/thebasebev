@@ -2,8 +2,6 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { trackEvent } from "@/lib/tracking";
-import skuPathData from "@/data/sku-paths.json";
-import { createPortal } from "react-dom";
 import { useCart } from "@/components/cart/useCart";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
@@ -11,9 +9,7 @@ import { useOverlay } from "@/components/site/useOverlay";
 import { MARKETS } from "@/lib/site-config";
 import {
   SHOP_MAX_QUANTITY,
-  SHOP_MAX_LINES,
   getShopProduct,
-  type ShopProduct,
 } from "@/data/shop";
 import {
   addCartItem,
@@ -22,7 +18,7 @@ import {
   setCartItemQuantity,
   type CartItem,
 } from "@/lib/cart-store";
-import { formatShopMoney, withVat, getShopUnitAmount, getShopStartingPriceLabel, getShopQuote, getShopPackLabel } from "@/lib/shop-payment";
+import { formatShopMoney, withVat, getShopUnitAmount, getShopQuote, getShopPackLabel } from "@/lib/shop-payment";
 import { combineShopBaskets, shopBasketKey, type ShopBasketItem } from "@/lib/shop-basket";
 import { ShopPackImage } from "./ShopPackImage";
 import { QuantityInput } from "./QuantityInput";
@@ -59,97 +55,11 @@ function Quantity({ name, quantity, canAdd = true, onChange }: { name: string; q
   );
 }
 
-const skuPaths = skuPathData as Record<string, string>;
 
 function changeQuantity(slug: string, flavor: string, quantity: number, previous: number) {
   if (quantity > previous) trackEvent("add_to_cart", { currency: "AED", items: [{ item_id: `${slug}/${flavor}`, item_variant: flavor, quantity: quantity - previous }] });
   if (previous === 0 && quantity > 0) addCartItem(slug, flavor, quantity);
   else setCartItemQuantity(slug, flavor, quantity);
-}
-
-export function ProductCard({ product, count = 0, onChoose, eager = false, disabled = false }: {
-  product: ShopProduct; count?: number; onChoose?: () => void; eager?: boolean; disabled?: boolean;
-}) {
-  const image = <ShopPackImage product={product} sizes={onChoose ? "clamp(168px, 19vw, 200px)" : "(max-width: 719px) calc((100vw - 44px) / 2), (max-width: 1100px) 28vw, 280px"} eager={eager} />;
-  const tileStyle = { backgroundColor: product.backgroundColor };
-  return (
-    <article className={onChoose ? `${styles.card} ${styles.compactCard}` : styles.card} data-shop-product={product.slug}>
-      {onChoose ? <button type="button" className={styles.tile} style={tileStyle} aria-label={`Choose ${product.name} flavours`} tabIndex={-1} disabled={disabled} onClick={onChoose}>{image}</button>
-        : <SiteLink className={styles.tile} style={tileStyle} href={product.route} aria-label={product.name} tabIndex={-1}>{image}</SiteLink>}
-      <div className={styles.info}>
-        {onChoose ? <h3 className={styles.name}>{product.name}</h3> : <h2 className={styles.name}><SiteLink href={product.route}>{product.name}</SiteLink></h2>}
-        <span className={styles.price} data-shop-price>{getShopStartingPriceLabel(product.slug)}</span>
-      </div>
-      {onChoose && <button className={`${styles.control} ${styles.cardAction} ${count > 0 ? styles.inCart : ""}`} type="button" aria-haspopup="dialog" data-shop-choose={product.slug} disabled={disabled} onClick={onChoose}>
-        {count > 0 ? `${count} in cart, edit` : "Choose flavours"}
-      </button>}
-    </article>
-  );
-}
-
-export function FlavourPicker({ product, items, totalLines, onClose }: { product: ShopProduct; items: readonly CartItem[]; totalLines: number; onClose: () => void }) {
-  const overlay = useRef<HTMLDivElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
-  const dismiss = useRef<HTMLButtonElement>(null);
-  const id = useId();
-  useOverlay(true, onClose, panel, dismiss);
-  useEffect(() => {
-    const viewport = window.visualViewport;
-    const element = overlay.current;
-    if (!viewport || !element) return;
-    const fitViewport = () => {
-      element.style.setProperty("--picker-height", `${viewport.height}px`);
-      element.style.setProperty("--picker-top", `${viewport.offsetTop}px`);
-    };
-    fitViewport();
-    viewport.addEventListener("resize", fitViewport);
-    viewport.addEventListener("scroll", fitViewport);
-    return () => {
-      viewport.removeEventListener("resize", fitViewport);
-      viewport.removeEventListener("scroll", fitViewport);
-    };
-  }, []);
-  const lines = items.filter((item) => item.slug === product.slug);
-  const quantities = new Map(lines.map((line) => [line.flavor, line.quantity]));
-  const count = itemCount(lines);
-  const full = totalLines >= SHOP_MAX_LINES;
-
-  return createPortal(
-    <div className={`${styles.page} ${styles.overlay} ${styles.pickerOverlay}`} ref={overlay} data-shop-picker={product.slug}>
-      <button className={styles.scrim} type="button" tabIndex={-1} aria-label={`Close ${product.name} flavours`} onClick={onClose} />
-      <div className={styles.picker} ref={panel} role="dialog" aria-modal="true" aria-labelledby={id} tabIndex={-1}>
-        <div className={styles.pickerArt} style={{ backgroundColor: product.backgroundColor }}><ShopPackImage product={product} sizes="260px" eager /></div>
-        <div className={styles.pickerContent}>
-          <div className={styles.pickerScroll}>
-            <div className={styles.pickerHead}>
-              <div className={styles.pickerCopy}>
-                <h2 className={styles.pickerTitle} id={id}>{product.name} flavours</h2>
-                <span className={styles.pickerMeta}>{product.format}, {getShopStartingPriceLabel(product.slug)}</span>
-              </div>
-              <button className={styles.dismiss} ref={dismiss} type="button" aria-label="Close flavour picker" onClick={onClose}><CloseIcon /></button>
-            </div>
-            <ul className={styles.flavourList} aria-label={`${product.name} flavours`}>
-              {product.flavors.map((flavor) => {
-                const quantity = quantities.get(flavor) ?? 0;
-                const unit = getShopUnitAmount(product.slug, undefined, flavor);
-                return (
-                  <li className={styles.flavourRow} key={flavor} data-shop-flavor={flavor}>
-                    <span className={styles.flavourName}>{skuPaths[`${product.slug}|${flavor}`] ? <SiteLink href={skuPaths[`${product.slug}|${flavor}`]}>{flavor}</SiteLink> : flavor}<small className={styles.flavourPrice}>{unit === null ? "-" : `${formatShopMoney(withVat(unit))} incl. VAT`}</small></span>
-                    <Quantity name={`${flavor} ${product.name}`} quantity={quantity} canAdd={!full || quantity > 0} onChange={(next) => changeQuantity(product.slug, flavor, next, quantity)} />
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          <div className={styles.pickerFoot}>
-            {full && <p className={styles.limitNote} role="status">This checkout supports {SHOP_MAX_LINES} different flavours. Remove a flavour to add another.</p>}
-            <button className={styles.control} type="button" onClick={onClose}>{count > 0 ? `Done: ${count} in cart` : "Close"}</button>
-          </div>
-        </div>
-      </div>
-    </div>,
-    document.body,
-  );
 }
 
 function CartDrawer({ country, countryName, items, onClose }: { country: string; countryName: string; items: readonly ShopBasketItem[]; onClose: () => void }) {

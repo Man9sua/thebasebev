@@ -65,7 +65,7 @@ A product that wins the tasting can still fail in operations. Before ordering, c
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, certified Halal, HACCP and ISO 22000. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Samples are free, there is no minimum order, and lead time starts from 15 days.
+THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, certified Halal, HACCP and ISO 22000. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Samples are free, you can order from one pack, and lead time starts from 15 days.
 
 Every base has a standard dose, so a trial can be run exactly as described above. The [Raf base](/raf-coffee) contains no coffee, so you test it with your own espresso. Bases are medium sweet, work with plant milk and can be served iced. You can compare lines such as [chai latte](/chai-latte) and [frappe](/frappe) in one tasting at the Al Quoz showroom. For chains, the team also develops custom bases and signature drinks after the trial stage.
 

@@ -1,44 +1,24 @@
+import { LINE_NUTRITION } from "@/data/line-nutrition";
 import { Fragment, type CSSProperties } from "react";
 import {
   Faq,
   FlavourEnquiryLink,
   Hero,
   Inside,
-  Kit,
   Responsive,
   Section,
   Shelf,
   Stats,
   Steps,
   cx,
-  productImage,
   productPageStyles as styles,
-  type NutritionSet,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
 import local from "./Cordial.module.css";
 import { ChevronRight } from "@/components/site/Icons";
 
-const SLUG = "cordial";
 
-const nutrition: NutritionSet[] = [
-  {
-    name: "Classic Mojito",
-    caption: "Per serving 15 g",
-    mobileCaption: "Classic Mojito, per serving 15 g",
-    rows: [
-      { label: "Calories", value: "49.5 kcal" },
-      { label: "Total fat", value: "0 g", dv: "0%" },
-      { label: "Sodium", value: "32.3 mg", dv: "1%" },
-      { label: "Total carbohydrates", value: "12.8 g", dv: "4%" },
-      { label: "Dietary fibre", value: "<0.5 g", dv: "0%" },
-      { label: "Total sugar", value: "12.7 g", dv: "14%" },
-      { label: "Added sugar", value: "12.6 g" },
-      { label: "Protein", value: "<0.1 g", dv: "0%" },
-    ],
-    note: "Base powder only. Daily value based on a 2,000-calorie diet.",
-  },
-];
+const nutrition = LINE_NUTRITION["cordial"];
 
 const mix = [
   { label: <Responsive desktop="Sweet and sour mix" mobile="Base" />, value: "15 g", base: true },
@@ -72,11 +52,6 @@ const faq = [
 ];
 
 export function CordialPage({ product, assets }: ProductPageProps) {
-  const hero = productImage(SLUG, "hero", [600, 1000]);
-  const serves = [
-    hero,
-    ...Array.from({ length: 11 }, (_, i) => productImage(SLUG, `serve-${i + 2}`, [640, 1000])),
-  ];
 
   return (
     <main
@@ -112,40 +87,6 @@ export function CordialPage({ product, assets }: ProductPageProps) {
         />
       </Section>
 
-      <Section
-        className={styles.menu}
-        title={
-          <>
-            Ready for
-            <br /> your menu
-          </>
-        }
-        side="One base, twelve serves. Fruit, herbs and spice turn the same cup into a signature drink."
-        label="Ready for your menu"
-      >
-        <div className={local.grid}>
-          <div className={cx(styles.tiles, local.tilesInner)}>
-            {serves.map((tile, i) => (
-              <div key={i} className={styles.tile}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={tile.src}
-                  srcSet={tile.srcSet}
-                  sizes="(max-width: 1023px) 150px, calc((min(100vw, 1440px) - 192px) / 5)"
-                  alt="Cordial serve"
-                  loading={i < 4 ? "eager" : "lazy"}
-                  decoding="async"
-                />
-              </div>
-            ))}
-          </div>
-          <Kit
-            className={local.kitCell}
-            href={assets.marketingKit}
-            text="Menu photos, delivery-app formats, descriptions in English and Arabic."
-          />
-        </div>
-      </Section>
 
       <Section title="How to prepare" label="How to prepare">
         <Steps

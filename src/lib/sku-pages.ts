@@ -46,7 +46,8 @@ function frameFile(id: string, index: number) {
 function priceFor(content: SkuContent) {
   const record = prices.records.find((row) => row.slug === content.line && row.flavor === content.flavour);
   const sellable = availability.some((row) => row.slug === content.line && row.flavor === content.flavour && row.products);
-  return { unitAmount: record && record.unitAmount > 0 ? record.unitAmount : null, sellable: Boolean(record && sellable) };
+  const unitAmount = record && record.unitAmount > 0 ? record.unitAmount : null;
+  return { unitAmount, sellable: Boolean(unitAmount !== null && sellable) };
 }
 
 function clip(value: string, max: number) {
@@ -80,7 +81,7 @@ function build(content: SkuContent): SkuPage {
     // A page goes into search, the sitemap and the Merchant Center feed only when nothing is a placeholder.
     complete: missing.length === 0,
     title: clip(`${content.name} | The Base`, 60),
-    description: clip(`${content.name}, ${content.pack}, made in the UAE by The Base.${dose} No minimum order, lead time from 15 days.`, 155),
+    description: clip(`${content.name}, ${content.pack}, made in the UAE by The Base.${dose} Order from one pack, lead time from 15 days.`, 155),
   };
 }
 

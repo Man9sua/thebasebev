@@ -15,7 +15,15 @@ export type PaidOrderDependencies = {
   createQuotation(order: StoredOrder, session: Stripe.Checkout.Session, paymentId: string): Promise<QuotationResult>;
   // A paid order with a promotion code cannot match the Odoo quotation total; it goes to the team as a lead instead.
   deliverManualOrder?(order: StoredOrder, session: Stripe.Checkout.Session, paymentId: string): Promise<void>;
+  // Products without a price that were in the basket: quoted by the team on WhatsApp.
+  deliverPriceRequests?(order: StoredOrder, session: Stripe.Checkout.Session): Promise<void>;
 };
+
+async function sendPriceRequests(order: StoredOrder, session: Stripe.Checkout.Session, dependencies: PaidOrderDependencies) {
+  if (!session.metadata?.price_requests || !dependencies.deliverPriceRequests) return;
+  // Best effort: the paid order is already safe; a lost quote request must not block it.
+  try { await dependencies.deliverPriceRequests(order, session); } catch { /* logged upstream */ }
+}
 
 // Returns the promotion discount in fils (0 for a full-price order).
 export function verifySessionSnapshot(session: Stripe.Checkout.Session, order: StoredOrder, requirePaid = true, mode: StripeMode = "test") {
@@ -99,12 +107,14 @@ export async function processPaidSession(sessionId: string, dependencies: PaidOr
     if (order.lastError === "MANUAL_DISCOUNTED_ORDER") return { processed: true, duplicate: true, manual: true };
     await dependencies.deliverManualOrder(order, session, paymentId);
     await dependencies.orders.failed(order.id, "MANUAL_DISCOUNTED_ORDER");
+    await sendPriceRequests(order, session, dependencies);
     return { processed: true, manual: true };
   }
   try {
     const result = await dependencies.createQuotation(order, session, paymentId);
     if (result.total !== order.snapshot.amounts.total) throw new Error("ODOO_TOTAL_MISMATCH");
     await dependencies.orders.fulfilled(order.id, result.id, result.name);
+    if (!result.duplicate) await sendPriceRequests(order, session, dependencies);
     return { processed: true, duplicate: result.duplicate };
   } catch (error) {
     const code = error instanceof Error && /^(?:ODOO_[A-Z_0-9]+|ORDER_ADDRESS_INVALID)$/.test(error.message) ? error.message : "ODOO_DELIVERY_RETRY_REQUIRED";

@@ -57,7 +57,7 @@ If swaps are a small share of orders, a tiered upcharge is usually enough. If th
 
 ## Where THE BASE fits
 
-THE BASE bases are medium sweet, work with plant milk and can be served iced, so a café keeps one recipe per drink and swaps only the milk. The [Raf](/raf-coffee) and Cream Latte bases contain no coffee; the barista adds fresh espresso. The [chai latte](/chai-latte) base works with milk or water, and the [matcha](/matcha) range covers flavoured bases and pure powders. No minimum order, lead time from 15 days, and free samples to test with your own plant milk.
+THE BASE bases are medium sweet, work with plant milk and can be served iced, so a café keeps one recipe per drink and swaps only the milk. The [Raf](/raf-coffee) and Cream Latte bases contain no coffee; the barista adds fresh espresso. The [chai latte](/chai-latte) base works with milk or water, and the [matcha](/matcha) range covers flavoured bases and pure powders. Order from one pack, lead time from 15 days, and free samples to test with your own plant milk.
 
 ## FAQ
 

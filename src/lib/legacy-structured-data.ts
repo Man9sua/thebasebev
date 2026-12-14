@@ -17,7 +17,7 @@ const ORGANIZATION_PROFILE = {
     "hotels, restaurants, vending operators, distributors and private label brands. Own factory in the UAE and " +
     "R&D lab in Dubai, team of beverage technologists with 20 years of experience. Works with large chains in " +
     "the GCC and worldwide; exclusive UAE distribution partner Bidfood (Bidcorp). 600+ flavours across 24 product lines, 5,000+ points of sale in 26 countries. " +
-    "Halal, HACCP and ISO 22000 certified. No minimum order, lead time from 15 days, free samples.",
+    "Halal, HACCP and ISO 22000 certified. Order from one pack, lead time from 15 days, free samples.",
   telephone: SITE_FACTS.phones.sales.e164,
   email: SITE_FACTS.email,
   contactPoint: [

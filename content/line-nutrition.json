@@ -1,0 +1,555 @@
+{
+  "matcha": [
+    {
+      "name": "Mango Coconut",
+      "caption": "Per serving 20 g",
+      "mobileCaption": "Mango Coconut, per serving 20 g",
+      "rows": [
+        {
+          "label": "Calories",
+          "value": "90 kcal"
+        },
+        {
+          "label": "Total fat",
+          "value": "3.7 g",
+          "dv": "5%"
+        },
+        {
+          "label": "Saturated fat",
+          "value": "3.0 g",
+          "dv": "13%"
+        },
+        {
+          "label": "Sodium",
+          "value": "6 mg",
+          "dv": "0.25%"
+        },
+        {
+          "label": "Total carbohydrates",
+          "value": "13.2 g",
+          "dv": "4%"
+        },
+        {
+          "label": "Dietary fibre",
+          "value": "0.8 g",
+          "dv": "3%"
+        },
+        {
+          "label": "Total sugar",
+          "value": "9.3 g",
+          "dv": "10%"
+        },
+        {
+          "label": "Added sugar",
+          "value": "7.2 g",
+          "dv": "14.4%"
+        },
+        {
+          "label": "Protein",
+          "value": "0.9 g",
+          "dv": "2%",
+          "desktopOnly": true
+        }
+      ],
+      "note": "Base powder only. Daily value based on a 2,000-calorie diet."
+    }
+  ],
+  "chai-latte": [
+    {
+      "name": "Karak",
+      "caption": "Per serving 25 g, 20 servings per pack",
+      "mobileCaption": "Karak, per serving 25 g",
+      "rows": [
+        {
+          "label": "Calories",
+          "value": "109 kcal"
+        },
+        {
+          "label": "Total fat",
+          "value": "4 g",
+          "dv": "6%"
+        },
+        {
+          "label": "Saturated fat",
+          "value": "2.9 g",
+          "dv": "14%"
+        },
+        {
+          "label": "Cholesterol",
+          "value": "8 mg",
+          "dv": "3%"
+        },
+        {
+          "label": "Sodium",
+          "value": "33.7 mg",
+          "dv": "1%"
+        },
+        {
+          "label": "Total carbohydrates",
+          "value": "16.1 g",
+          "dv": "5%"
+        },
+        {
+          "label": "Total sugar",
+          "value": "13.1 g"
+        },
+        {
+          "label": "Added sugar",
+          "value": "9 g",
+          "dv": "18%"
+        },
+        {
+          "label": "Protein",
+          "value": "2.63 g",
+          "dv": "5%",
+          "desktopOnly": true
+        },
+        {
+          "label": "Calcium",
+          "value": "81.1 mg",
+          "dv": "6.2%",
+          "desktopOnly": true
+        }
+      ],
+      "note": "Base powder only. Daily value based on a 2,000-calorie diet."
+    }
+  ],
+  "chocolate": [
+    {
+      "name": "Hot Chocolate",
+      "caption": "Per serving 35 g, 14 servings per pack",
+      "mobileCaption": "Hot Chocolate, per serving 35 g",
+      "rows": [
+        {
+          "label": "Calories",
+          "value": "129 kcal"
+        },
+        {
+          "label": "Total fat",
+          "value": "1.2 g",
+          "dv": "1.7%"
+        },
+        {
+          "label": "Saturated fat",
+          "value": "0.75 g",
+          "dv": "3.1%"
+        },
+        {
+          "label": "Sodium",
+          "value": "5 mg",
+          "dv": "0.2%"
+        },
+        {
+          "label": "Total carbohydrates",
+          "value": "30.1 g",
+          "dv": "9.7%"
+        },
+        {
+          "label": "Dietary fibre",
+          "value": "1.9 g",
+          "dv": "0.7%"
+        },
+        {
+          "label": "Total sugar",
+          "value": "25 g",
+          "dv": "27.7%"
+        },
+        {
+          "label": "Protein",
+          "value": "1.5 g",
+          "dv": "3%"
+        },
+        {
+          "label": "Calcium",
+          "value": "9 mg",
+          "dv": "0.7%",
+          "desktopOnly": true
+        }
+      ],
+      "note": "Base powder only. Daily value based on a 2,000-calorie diet."
+    }
+  ],
+  "cordial": [
+    {
+      "name": "Classic Mojito",
+      "caption": "Per serving 15 g",
+      "mobileCaption": "Classic Mojito, per serving 15 g",
+      "rows": [
+        {
+          "label": "Calories",
+          "value": "49.5 kcal"
+        },
+        {
+          "label": "Total fat",
+          "value": "0 g",
+          "dv": "0%"
+        },
+        {
+          "label": "Sodium",
+          "value": "32.3 mg",
+          "dv": "1%"
+        },
+        {
+          "label": "Total carbohydrates",
+          "value": "12.8 g",
+          "dv": "4%"
+        },
+        {
+          "label": "Dietary fibre",
+          "value": "<0.5 g",
+          "dv": "0%"
+        },
+        {
+          "label": "Total sugar",
+          "value": "12.7 g",
+          "dv": "14%"
+        },
+        {
+          "label": "Added sugar",
+          "value": "12.6 g"
+        },
+        {
+          "label": "Protein",
+          "value": "<0.1 g",
+          "dv": "0%"
+        }
+      ],
+      "note": "Base powder only. Daily value based on a 2,000-calorie diet."
+    }
+  ],
+  "iced-tea": [
+    {
+      "name": "Peach",
+      "caption": "Per serving 20 g, 25 servings per pack",
+      "mobileCaption": "Peach, per serving 20 g",
+      "rows": [
+        {
+          "label": "Calories",
+          "value": "70.9 kcal"
+        },
+        {
+          "label": "Total fat",
+          "value": "0 g",
+          "dv": "0%"
+        },
+        {
+          "label": "Sodium",
+          "value": "33.4 mg",
+          "dv": "1.4%"
+        },
+        {
+          "label": "Total carbohydrates",
+          "value": "18.2 g",
+          "dv": "5.9%"
+        },
+        {
+          "label": "Dietary fibre",
+          "value": "<0.5 g",
+          "dv": "0%"
+        },
+        {
+          "label": "Total sugar",
+          "value": "17.7 g",
+          "dv": "19.7%"
+        },
+        {
+          "label": "Added sugar",
+          "value": "15 g"
+        },
+        {
+          "label": "Protein",
+          "value": "<0.2 g",
+          "dv": "0%",
+          "desktopOnly": true
+        },
+        {
+          "label": "Calcium",
+          "value": "<0.1 mg",
+          "dv": "0%",
+          "desktopOnly": true
+        }
+      ],
+      "note": "Base powder only. Daily value based on a 2,000-calorie diet."
+    }
+  ],
+  "raf-coffee": [
+    {
+      "name": "Raspberry Coconut",
+      "caption": "Per serving 20 g, 25 servings per pack",
+      "mobileCaption": "Raspberry Coconut, per serving 20 g",
+      "rows": [
+        {
+          "label": "Calories",
+          "value": "89 kcal"
+        },
+        {
+          "label": "Total fat",
+          "value": "3.1 g",
+          "dv": "5%"
+        },
+        {
+          "label": "Saturated fat",
+          "value": "0.4 g",
+          "dv": "1%"
+        },
+        {
+          "label": "Sodium",
+          "value": "4 mg",
+          "dv": "0.2%"
+        },
+        {
+          "label": "Total carbohydrates",
+          "value": "14.9 g",
+          "dv": "5%"
+        },
+        {
+          "label": "Total sugar",
+          "value": "12 g",
+          "dv": "12%"
+        },
+        {
+          "label": "Added sugar",
+          "value": "10 g"
+        },
+        {
+          "label": "Protein",
+          "value": "<1 g",
+          "dv": "0.2%"
+        }
+      ],
+      "note": "Base powder only. Daily value based on a 2,000-calorie diet."
+    }
+  ],
+  "tea": [
+    {
+      "name": "Black",
+      "caption": "Per 1 g sachet, 20 sachets per pack",
+      "mobileCaption": "Black, per 1 g sachet",
+      "rows": [
+        {
+          "label": "Calories",
+          "value": "3 kcal"
+        },
+        {
+          "label": "Total fat",
+          "value": "0 g",
+          "dv": "0%"
+        },
+        {
+          "label": "Sodium",
+          "value": "0.3 mg",
+          "dv": "<0.1%"
+        },
+        {
+          "label": "Total carbohydrates",
+          "value": "0.6 g",
+          "dv": "0.2%"
+        },
+        {
+          "label": "Total sugar",
+          "value": "0 g",
+          "dv": "0%"
+        },
+        {
+          "label": "Protein",
+          "value": "0.2 g",
+          "dv": "0.4%"
+        },
+        {
+          "label": "Calcium",
+          "value": "0.2 mg",
+          "dv": "<0.1%"
+        }
+      ],
+      "note": "Daily value based on a 2,000-calorie diet."
+    }
+  ],
+  "topping": [
+    {
+      "name": "Classic Cheese Cream",
+      "caption": "Per 100 g of dry base",
+      "mobileCaption": "Per 100 g of dry base",
+      "rows": [
+        {
+          "label": "Calories",
+          "value": "525 kcal"
+        },
+        {
+          "label": "Total fat",
+          "value": "34.7 g",
+          "dv": "49.6%"
+        },
+        {
+          "label": "Saturated fat",
+          "value": "31.6 g",
+          "dv": "131.6%"
+        },
+        {
+          "label": "Sodium",
+          "value": "450 mg",
+          "dv": "19.6%"
+        },
+        {
+          "label": "Total carbohydrates",
+          "value": "53.2 g",
+          "dv": "17.2%"
+        },
+        {
+          "label": "Dietary fibre",
+          "value": "4.9 g",
+          "dv": "1.6%"
+        },
+        {
+          "label": "Total sugar",
+          "value": "27.2 g",
+          "dv": "30.2%"
+        },
+        {
+          "label": "Added sugar",
+          "value": "14.6 g",
+          "dv": "29.2%"
+        },
+        {
+          "label": "Protein",
+          "value": "3 g",
+          "dv": "6%",
+          "desktopOnly": true
+        }
+      ],
+      "note": "Dry powder, before whipping. 100 g of base makes 450 g of topping."
+    }
+  ],
+  "milkshake": [
+    {
+      "name": "Vanilla",
+      "caption": "per 30 g serving, 17 per pack",
+      "mobileCaption": "per 30 g, 17 per pack",
+      "rows": [
+        {
+          "label": "Calories",
+          "value": "123"
+        },
+        {
+          "label": "Total fat",
+          "value": "3.5 g",
+          "dv": "4.5%"
+        },
+        {
+          "label": "Saturated fat",
+          "value": "2.6 g",
+          "dv": "11.2%"
+        },
+        {
+          "label": "Trans fat",
+          "value": "0 g"
+        },
+        {
+          "label": "Cholesterol",
+          "value": "<1 mg",
+          "dv": "<0.5%"
+        },
+        {
+          "label": "Sodium",
+          "value": "27 mg",
+          "dv": "1.1%"
+        },
+        {
+          "label": "Total carbohydrates",
+          "value": "22.4 g",
+          "dv": "7.2%"
+        },
+        {
+          "label": "Dietary fibre",
+          "value": "0.7 g",
+          "dv": "0%"
+        },
+        {
+          "label": "Total sugar",
+          "value": "19 g",
+          "dv": "21.2%"
+        },
+        {
+          "label": "Added sugar",
+          "value": "13 g"
+        },
+        {
+          "label": "Protein",
+          "value": "0.9 g",
+          "dv": "<2%"
+        },
+        {
+          "label": "Calcium",
+          "value": "31.4 mg",
+          "dv": "2.4%"
+        }
+      ],
+      "note": "Base powder only, without milk. Daily value based on a 2,000-calorie diet."
+    }
+  ],
+  "frappe": [
+    {
+      "name": "Salted Caramel",
+      "caption": "Salted Caramel, per 35 g, 14 per pack",
+      "mobileCaption": "Salted Caramel, per 35 g, 14 per pack",
+      "rows": [
+        {
+          "label": "Calories",
+          "value": "143"
+        },
+        {
+          "label": "Total fat",
+          "value": "4.4 g",
+          "dv": "6%"
+        },
+        {
+          "label": "Saturated fat",
+          "value": "3.7 g",
+          "dv": "15%"
+        },
+        {
+          "label": "Trans fat",
+          "value": "0 g"
+        },
+        {
+          "label": "Cholesterol",
+          "value": "0 mg"
+        },
+        {
+          "label": "Sodium",
+          "value": "162.8 mg",
+          "dv": "7%"
+        },
+        {
+          "label": "Total carbohydrates",
+          "value": "25.6 g",
+          "dv": "8%"
+        },
+        {
+          "label": "Dietary fibre",
+          "value": "<0.5 g",
+          "dv": "1%"
+        },
+        {
+          "label": "Total sugar",
+          "value": "20.5 g",
+          "dv": "23%"
+        },
+        {
+          "label": "Added sugar",
+          "value": "18 g"
+        },
+        {
+          "label": "Protein",
+          "value": "<0.5 g",
+          "dv": "1%"
+        },
+        {
+          "label": "Calcium",
+          "value": "2.0 mg",
+          "dv": "0%"
+        }
+      ],
+      "note": "Base powder only. Daily value based on a 2,000-calorie diet."
+    }
+  ]
+}

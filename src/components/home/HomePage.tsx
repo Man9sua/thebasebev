@@ -1,9 +1,10 @@
+import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { HomeAddToCart } from "@/components/home/HomeAddToCart";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { HomeHero, type HeroSlide } from "@/components/home/HomeHero";
 import { HomeDrinkRow } from "./HomeDrinkRow";
 import { PRODUCTS } from "@/data/products";
-import { LINE_ORDER, NO_PHOTO_LINES } from "@/lib/line-order";
+import { LINE_ORDER, NO_PHOTO_LINES, SHORT_LINE_NAMES } from "@/lib/line-order";
 import { RecipeCard } from "@/components/recipes/RecipeCard";
 import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -17,7 +18,7 @@ import { recipeCards } from "@/lib/recipes";
 import { formatShopMoney, SHOP_PAYMENT_PRICING, UAE_DELIVERY_TIMING } from "@/lib/shop-payment";
 import { SKU_PAGES, type SkuPage } from "@/lib/sku-pages";
 import styles from "./HomeRelaunch.module.css";
-import { ChevronRight } from "@/components/site/Icons";
+import { ChevronRight, ShieldCheck, ClipboardCheck, BadgeCheck, Store, Globe } from "@/components/site/Icons";
 
 const glass = (line: string, alt: string, width: number, height: number) => ({ src: `/images/glass-${line}.webp`, alt, width, height });
 
@@ -61,7 +62,13 @@ const SLIDES: readonly HeroSlide[] = [
   },
 ];
 
-const TRUST = [...SITE_FACTS.certificates.slice().sort((a, b) => (a === "Halal" ? -1 : b === "Halal" ? 1 : 0)), SITE_FACTS.pointsOfSaleLabel, SITE_FACTS.countriesLabel];
+const TRUST = [
+  { label: "Halal", Icon: ShieldCheck },
+  { label: "HACCP", Icon: ClipboardCheck },
+  { label: "ISO 22000", Icon: BadgeCheck },
+  { label: SITE_FACTS.pointsOfSaleLabel, Icon: Store },
+  { label: SITE_FACTS.countriesLabel, Icon: Globe },
+];
 
 const DRINKS = LINE_ORDER.flatMap((slug) => PRODUCTS.filter((product) => product.slug === slug));
 
@@ -69,7 +76,7 @@ const WHY = [
   { title: "Own factory", text: `${SITE_FACTS.factory}. Every base is made and packed by us, not resold.` },
   { title: "Our own lab", text: "Beverage technologists build and test every recipe on a working bar before it goes to production." },
   { title: "From 15 days", text: "Production lead time starts from 15 days, including private label runs." },
-  { title: "No minimum order", text: "Order one pack or a full pallet. The price list is the same for everyone." },
+  { title: "Order from one pack", text: "One pack or a full pallet from the catalogue, at the same price list for everyone." },
 ] as const;
 
 const BUSINESS = [
@@ -88,7 +95,7 @@ const STEPS = [
 
 const delivery = SHOP_PAYMENT_PRICING.uaeDelivery!;
 const FAQ = [
-  { q: "Is there a minimum order?", a: `No. ${SITE_FACTS.minimumOrder}, and production lead time starts from 15 days.` },
+  { q: "Is there a minimum order?", a: `Catalogue products ship from one pack. ${SITE_FACTS.newProductMinimum} that our lab develops for you. Production lead time starts from 15 days.` },
   { q: "Are your products certified?", a: `Everything is made in our own factory in the UAE under ${SITE_FACTS.certificates.join(", ")} certification.` },
   { q: "Can I try the products before ordering?", a: "Yes. Request free samples through the contact form, or book a tasting at our showroom in Al Quoz, Monday to Saturday, 9:00 to 18:00." },
   { q: "Do you make private label and custom drinks?", a: "Yes. Our R&D lab develops signature drinks for chains and private label products for brands, and our factory produces them." },
@@ -114,12 +121,6 @@ function bestsellers(count = 8): SkuPage[] {
   return picked;
 }
 
-const faqLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
-};
-
 export function HomePage() {
   const structuredData = getLegacyStructuredData("page62361237.html");
   const products = bestsellers();
@@ -130,7 +131,6 @@ export function HomePage() {
       {structuredData.map((block, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: block }} />
       ))}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }} />
 
       <SiteHeader />
       <main className={styles.home}>
@@ -138,7 +138,7 @@ export function HomePage() {
 
         <section className={styles.trust} aria-label="Certificates and reach">
           <ul className={styles.trustList}>
-            {TRUST.map((item) => <li key={item}>{item}</li>)}
+            {TRUST.map(({ label, Icon }) => <li key={label}><Icon size={20} />{label}</li>)}
           </ul>
           {/* Client logos go here once approved logos are supplied. */}
         </section>
@@ -160,7 +160,7 @@ export function HomePage() {
                       <img src={`/images/menu-${drink.slug}.webp`} alt="" width={96} height={96} loading="lazy" decoding="async" />
                     )}
                   </span>
-                  <span>{drink.name}</span>
+                  <span>{SHORT_LINE_NAMES[drink.slug] ?? drink.name}</span>
                 </SiteLink>
               </li>
             ))}
@@ -247,17 +247,7 @@ export function HomePage() {
 
         {/* Customer reviews go here once real reviews are approved. */}
 
-        <section className={styles.section} aria-labelledby="faq-title">
-          <h2 id="faq-title" className={styles.title}>FAQ</h2>
-          <div className={styles.faq}>
-            {FAQ.map((item) => (
-              <details key={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <FaqAccordion id="home-faq" items={FAQ} title="FAQ" tone="white" />
 
         <section className={`${styles.section} ${styles.paper}`} aria-labelledby="lead-title">
           <div className={styles.lead}>
@@ -265,7 +255,7 @@ export function HomePage() {
               <h2 id="lead-title" className={styles.title}>Tell us what you need</h2>
               <p>Products, market and volume. A commercial or production specialist answers, not an autoresponder.</p>
             </div>
-            <LeadForm id="form-home-lead" title="Send an enquiry" />
+            <LeadForm id="form-home-lead" title={null} />
           </div>
         </section>
       </main>

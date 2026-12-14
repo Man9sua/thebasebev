@@ -158,3 +158,11 @@
   .block, .items, .totalsBlock, .upsell { padding: 16px; border-radius: 14px; }
   .fields { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Lines without a price: quoted on WhatsApp, outside the paid total. */
+.requests { display: grid; gap: 8px; margin-top: 4px; padding: 14px; border: 1px dashed var(--ds-line); border-radius: 12px; background: var(--ds-paper, #f6f6f4); }
+.page .requests h3 { margin: 0 !important; font-size: 15px !important; line-height: 1.35 !important; text-transform: none; }
+.requests ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.requests li { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; }
+.requests p { margin: 0 !important; color: var(--ds-muted); font-size: 13px; }
+.linePrice small { display: block; color: var(--ds-muted); font-size: 12px; font-weight: 500; text-align: right; }

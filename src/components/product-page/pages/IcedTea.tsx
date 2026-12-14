@@ -1,44 +1,20 @@
+import { LINE_NUTRITION } from "@/data/line-nutrition";
 import type { CSSProperties } from "react";
 import {
   Faq,
   Hero,
   Inside,
-  Kit,
-  MarketingKitAction,
   Section,
   Shelf,
   Stats,
   Steps,
-  cx,
-  productImage,
   productPageStyles as styles,
-  type NutritionSet,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
 import local from "./IcedTea.module.css";
 
-const SLUG = "iced-tea";
-const KIT_TEXT = "Menu photos, delivery-app formats, descriptions in English and Arabic.";
 
-const nutrition: NutritionSet[] = [
-  {
-    name: "Peach",
-    caption: "Per serving 20 g, 25 servings per pack",
-    mobileCaption: "Peach, per serving 20 g",
-    rows: [
-      { label: "Calories", value: "70.9 kcal" },
-      { label: "Total fat", value: "0 g", dv: "0%" },
-      { label: "Sodium", value: "33.4 mg", dv: "1.4%" },
-      { label: "Total carbohydrates", value: "18.2 g", dv: "5.9%" },
-      { label: "Dietary fibre", value: "<0.5 g", dv: "0%" },
-      { label: "Total sugar", value: "17.7 g", dv: "19.7%" },
-      { label: "Added sugar", value: "15 g" },
-      { label: "Protein", value: "<0.2 g", dv: "0%", desktopOnly: true },
-      { label: "Calcium", value: "<0.1 mg", dv: "0%", desktopOnly: true },
-    ],
-    note: "Base powder only. Daily value based on a 2,000-calorie diet.",
-  },
-];
+const nutrition = LINE_NUTRITION["iced-tea"];
 
 const faq = [
   {
@@ -62,8 +38,6 @@ const faq = [
 ];
 
 export function IcedTeaPage({ product, assets }: ProductPageProps) {
-  const hero = productImage(SLUG, "hero", [600, 1000]);
-  const serves = [hero, ...Array.from({ length: 8 }, (_, i) => productImage(SLUG, `serve-${i + 2}`, [640, 1000]))];
 
   return (
     <main
@@ -99,38 +73,6 @@ export function IcedTeaPage({ product, assets }: ProductPageProps) {
         />
       </Section>
 
-      <Section
-        className={styles.menu}
-        title={
-          <>
-            Ready for
-            <br /> your menu
-          </>
-        }
-        side="One base, nine serves. Rims, citrus, spice and herbs turn the same cup into a signature drink."
-        label="Ready for your menu"
-      >
-        <div className={styles.tiles} style={{ "--cols": 5 } as CSSProperties}>
-          {serves.map((tile, i) => (
-            <div key={i} className={styles.tile}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                {...tile}
-                sizes="(max-width: 1023px) 150px, calc((min(100vw, 1440px) - 192px) / 5)"
-                alt="Iced tea serve"
-                loading={i < 4 ? "eager" : "lazy"}
-                decoding="async"
-              />
-            </div>
-          ))}
-          <div className={cx(local.kitCell, styles.desktopOnly)}>
-            <span className={local.kitCellTitle}>Marketing kit</span>
-            <span className={local.kitCellText}>{KIT_TEXT}</span>
-            <MarketingKitAction href={assets.marketingKit} className={local.kitCellButton} />
-          </div>
-        </div>
-        <Kit href={assets.marketingKit} className={styles.mobileOnly} text={KIT_TEXT} />
-      </Section>
 
       <Section title="How to prepare" label="How to prepare">
         <Steps

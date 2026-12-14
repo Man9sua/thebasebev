@@ -65,7 +65,7 @@ Budget for training stock. If five baristas each make every drink five times, a 
 
 THE BASE makes dry beverage bases and pure powders at its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours in 24 product lines, used in 5,000+ outlets in 26 countries. For a café that is about to open:
 
-- No minimum order, so the first order can match the first weeks of trade.
+- Orders start from one pack, so the first order can match the first weeks of trade.
 - Lead time from 15 days.
 - Free samples for side by side testing.
 - Help with menu development, and masterclasses for teams of 20+.

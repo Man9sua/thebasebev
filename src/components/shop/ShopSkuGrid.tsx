@@ -8,7 +8,9 @@ import { SHOP_PRODUCTS, type ShopProduct } from "@/data/shop";
 import { addCartItem, type CartItem } from "@/lib/cart-store";
 import { formatExclVat, formatInclVat, getShopPackLabel, getShopUnitAmount } from "@/lib/shop-payment";
 import { ShopPackImage } from "./ShopPackImage";
-import { Plus, WhatsAppIcon } from "@/components/site/Icons";
+import { ChevronRight, Plus, WhatsAppIcon } from "@/components/site/Icons";
+import { LINE_HERO } from "@/data/line-hero";
+import { NO_PHOTO_LINES } from "@/lib/line-order";
 import styles from "./ShopSkuGrid.module.css";
 
 // Lines with a 128 px drink thumbnail (public/images/menu-<slug>.webp).
@@ -44,6 +46,17 @@ const SKUS: readonly Sku[] = SHOP_PRODUCTS.flatMap((product) => {
 });
 
 const PACKS = [...new Set(SKUS.map((sku) => sku.pack))].sort();
+const CHIP_LIMIT = 8;
+
+// Drink photo for a line card: the line hero glass, else the drink thumbnail, else the pack.
+function LineImage({ product, index }: { product: ShopProduct; index: number }) {
+  const hero = LINE_HERO[product.slug]?.photo;
+  // eslint-disable-next-line @next/next/no-img-element -- pre-sized drink cutouts
+  if (hero) return <img src={hero} alt="" width={420} height={560} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={styles.lineGlass} />;
+  // eslint-disable-next-line @next/next/no-img-element -- 128 px drink thumbnail
+  if (!NO_PHOTO_LINES.has(product.slug) && THUMBS.has(product.slug)) return <img src={`/images/menu-${product.slug}.webp`} alt="" width={128} height={128} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={styles.thumb} />;
+  return <ShopPackImage product={product} sizes="(max-width: 719px) 46vw, 240px" eager={index < 4} />;
+}
 
 function whatsappHref(name: string) {
   const text = `Hello The Base, please send the wholesale price for ${name}.\nhttps://thebasebev.com/ae/shop?utm_source=whatsapp&utm_medium=shop_get_price`;
@@ -54,6 +67,8 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
   const [line, setLine] = useState("all");
   const [type, setType] = useState("all");
   const [pack, setPack] = useState("all");
+  // Lines grouped by default; every flavour as its own card with "All flavours", a line, a pack size or a search.
+  const [allFlavours, setAllFlavours] = useState(false);
   const [added, setAdded] = useState<string | null>(null);
 
   const search = query.trim().toLowerCase();
@@ -65,6 +80,16 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
       && (pack === "all" || sku.pack === pack));
   }, [search, line, type, pack]);
 
+  const grouped = !allFlavours && line === "all" && pack === "all" && !search;
+  const lines = useMemo(() => {
+    const typeSlugs = TYPES.find((entry) => entry.id === type)?.slugs as readonly string[] | undefined;
+    return SHOP_PRODUCTS.filter((product) => !typeSlugs || typeSlugs.includes(product.slug)).map((product) => {
+      const skus = SKUS.filter((sku) => sku.product.slug === product.slug);
+      const prices = skus.map((sku) => sku.amount).filter((amount): amount is number => amount !== null);
+      return { product, skus, from: prices.length ? Math.min(...prices) : null };
+    });
+  }, [type]);
+
   const inCart = (sku: Sku) => items.find((item) => item.slug === sku.product.slug && item.flavor === sku.flavor)?.quantity ?? 0;
 
   return (
@@ -75,18 +100,45 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
           {TYPES.map((entry) => <button key={entry.id} type="button" aria-pressed={type === entry.id} onClick={() => setType(entry.id)}>{entry.label}</button>)}
         </div>
         <div className={`${styles.types} ds-chip-row`} role="group" aria-label="Line">
-          <button type="button" aria-pressed={line === "all"} onClick={() => setLine("all")}>All lines</button>
+          <button type="button" aria-pressed={line === "all" && !allFlavours} onClick={() => { setLine("all"); setAllFlavours(false); }}>All lines</button>
+          <button type="button" aria-pressed={line === "all" && allFlavours} onClick={() => { setLine("all"); setAllFlavours(true); }}>All flavours</button>
           {SHOP_PRODUCTS.map((product) => <button key={product.slug} type="button" aria-pressed={line === product.slug} onClick={() => setLine(product.slug)}>{product.name}</button>)}
-        </div>
-        <div className={`${styles.types} ds-chip-row`} role="group" aria-label="Pack">
-          <button type="button" aria-pressed={pack === "all"} onClick={() => setPack("all")}>All packs</button>
-          {PACKS.map((value) => <button key={value} type="button" aria-pressed={pack === value} onClick={() => setPack(value)}>{value}</button>)}
         </div>
       </div>
 
-      <p className={styles.count} role="status">{visible.length} {visible.length === 1 ? "product" : "products"}</p>
+      <div className={styles.bar}>
+        <p className={styles.count} role="status">{grouped ? `${lines.length} lines, ${lines.reduce((sum, entry) => sum + entry.skus.length, 0)} flavours` : `${visible.length} ${visible.length === 1 ? "product" : "products"}`}</p>
+        <label className={styles.packSelect}>
+          <span>Pack size</span>
+          <select value={pack} onChange={(event) => setPack(event.target.value)}>
+            <option value="all">All packs</option>
+            {PACKS.map((value) => <option key={value} value={value}>{value}</option>)}
+          </select>
+        </label>
+      </div>
 
-      {visible.length === 0 ? (
+      {grouped ? (
+        <ul className={styles.lineGrid}>
+          {lines.map(({ product, skus, from }, index) => (
+            <li key={product.slug} className={styles.lineCard}>
+              <SiteLink href={product.route} className={styles.lineImage} tabIndex={-1} aria-hidden="true"><LineImage product={product} index={index} /></SiteLink>
+              <div className={styles.lineCopy}>
+                <SiteLink href={product.route} className={styles.lineName}>{product.name}</SiteLink>
+                <span className={styles.pack}>{skus.length} {skus.length === 1 ? "flavour" : "flavours"}{from !== null ? `, from ${formatInclVat(from)}` : ", wholesale price on request"}</span>
+                <ul className={styles.flavourChips} aria-label={`${product.name} flavours`}>
+                  {skus.slice(0, CHIP_LIMIT).map((sku) => (
+                    <li key={sku.key}><SiteLink data-chip href={sku.href ?? product.route}>{sku.flavor || product.name}</SiteLink></li>
+                  ))}
+                  {skus.length > CHIP_LIMIT && <li><SiteLink data-chip href={product.route}>+{skus.length - CHIP_LIMIT} more</SiteLink></li>}
+                </ul>
+                <SiteLink href={product.route} className={styles.lineLink}>See the line <ChevronRight className="ds-chevron" /></SiteLink>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      {grouped ? null : visible.length === 0 ? (
         <p className={styles.empty}>Nothing matches. Try another filter or <SiteLink href="/contacts">ask our team</SiteLink>.</p>
       ) : (
         <ul className={styles.grid}>
@@ -126,7 +178,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
                 ) : (
                   <>
                     <span className={styles.wholesale}>Wholesale only</span>
-                    <a href={whatsappHref(sku.name)} className="ds-btn-secondary ds-btn-sm" target="_blank" rel="noopener noreferrer" data-location="shop_get_price" data-sku={sku.key} data-fab-avoid><WhatsAppIcon size={16} /> Get price</a>
+                    <a href={whatsappHref(sku.name)} className="ds-btn-secondary ds-btn-sm" target="_blank" rel="noopener noreferrer" data-location="shop_get_price" data-sku={sku.key} data-fab-avoid><WhatsAppIcon size={18} /> Get price</a>
                   </>
                 )}
               </li>

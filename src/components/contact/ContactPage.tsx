@@ -36,7 +36,7 @@ const FACTS = [
   },
   {
     title: "Product orders",
-    text: "Write to sales@thebasebev.com with the products, your market and the volume you expect. There is no minimum order, and production lead time starts from 15 days.",
+    text: "Write to sales@thebasebev.com with the products, your market and the volume you expect. Catalogue products ship from one pack, and production lead time starts from 15 days. New products developed for you start at 500 kg per product.",
   },
   {
     title: "Certified production",

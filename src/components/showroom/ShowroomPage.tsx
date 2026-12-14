@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { COMPANY } from "@/lib/site-config";
 import { publicPath } from "@/lib/site-paths";
 import { SiteLink } from "@/components/site/SiteLink";
 import styles from "./ShowroomPage.module.css";
 
 const DIRECTIONS_HREF = "https://maps.app.goo.gl/Yyp9hxTtiFChTNt3A";
-const MAP_EMBED = "https://www.google.com/maps?q=25.1244211,55.2445616&z=13&hl=en&output=embed";
+const MAP_EMBED = "https://www.google.com/maps?q=The+Base+showroom,+Al+Quoz+Industrial+Area+2,+Dubai&ll=25.1244211,55.2445616&z=14&hl=en&output=embed";
+// Showroom photos go here (3 frames) once real photos arrive; the gallery stays hidden while empty.
+const SHOWROOM_PHOTOS: readonly { src: string; alt: string }[] = [];
 
 const TIMES = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"] as const;
 const INTERESTS = ["Frappe", "Matcha and colour powders", "Chocolate", "Chai and karak", "Milkshake", "Iced tea", "Purées and sauces", "Sugar free", "Private label"] as const;
@@ -19,9 +21,18 @@ const VISIT = [
   { title: "Who it is for", text: "Owners, buyers and head baristas of cafés, chains, hotels and restaurants, and distributors. About 45 to 60 minutes." },
 ] as const;
 
-function tomorrow() {
-  const date = new Date(Date.now() + 24 * 60 * 60 * 1000);
-  return date.toISOString().slice(0, 10);
+// The next three weeks of opening days in Dubai, Monday to Saturday, shown as dd/mm/yyyy.
+function visitDays() {
+  const days: { value: string; label: string }[] = [];
+  const now = new Date();
+  for (let offset = 1; days.length < 18 && offset < 30; offset++) {
+    const day = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + offset, 8));
+    if (day.getUTCDay() === 0) continue;
+    const dd = String(day.getUTCDate()).padStart(2, "0"), mm = String(day.getUTCMonth() + 1).padStart(2, "0"), yyyy = day.getUTCFullYear();
+    const weekday = day.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" });
+    days.push({ value: `${yyyy}-${mm}-${dd}`, label: `${weekday}, ${dd}/${mm}/${yyyy}` });
+  }
+  return days;
 }
 
 export function ShowroomPage() {
@@ -30,20 +41,17 @@ export function ShowroomPage() {
   const [guests, setGuests] = useState("2");
   const [interests, setInterests] = useState<string[]>([]);
   const [notes, setNotes] = useState("");
-  const [dateError, setDateError] = useState("");
+  // Built after hydration: the page is prerendered, the dates depend on today.
+  const [days, setDays] = useState<{ value: string; label: string }[]>([]);
+  useEffect(() => { queueMicrotask(() => setDays(visitDays())); }, []);
 
   const toggle = (interest: string) =>
     setInterests((current) => current.includes(interest) ? current.filter((item) => item !== interest) : [...current, interest]);
 
-  const pickDate = (value: string) => {
-    const sunday = value && new Date(`${value}T12:00:00`).getDay() === 0;
-    setDateError(sunday ? "The showroom is closed on Sunday. Please choose another day." : "");
-    setDate(sunday ? "" : value);
-  };
 
   const message = [
     "Showroom tasting request",
-    `Date: ${date || "not chosen"}`,
+    `Date: ${days.find((day) => day.value === date)?.label ?? "not chosen"}`,
     `Time: ${time}`,
     `Guests: ${guests}`,
     `Interested in: ${interests.length ? interests.join(", ") : "not specified"}`,
@@ -51,16 +59,22 @@ export function ShowroomPage() {
   ].filter(Boolean).join("\n");
 
   return (
-    <section className={`${styles.section} ${styles.standalone}`} aria-labelledby="showroom-title" data-surface="dark">
+    <section className={`${styles.section} ${styles.standalone}`} aria-labelledby="showroom-title" data-surface="light">
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h1 id="showroom-title">Taste the range in Al Quoz</h1>
-          <p>Book a free tasting at the Base showroom in Dubai. Try our beverage ingredients on a working bar and leave with recipes for your menu.</p>
+          <p>Book a free tasting at The Base showroom in Dubai. Try our beverage ingredients on a working bar and leave with recipes for your menu.</p>
           <ul className={styles.facts}>
             {VISIT.map((item) => <li key={item.title}><strong>{item.title}</strong><span>{item.text}</span></li>)}
           </ul>
-          <iframe className={styles.map} src={MAP_EMBED} title="Map: the Base showroom, Al Quoz Industrial Area 2, Dubai" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-          <a href={DIRECTIONS_HREF} target="_blank" rel="noopener">Get directions</a>
+          <iframe className={styles.map} src={MAP_EMBED} title="Map: The Base showroom, Al Quoz Industrial Area 2, Dubai" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          <a className="ds-btn-secondary ds-btn-sm" href={DIRECTIONS_HREF} target="_blank" rel="noopener">Get directions</a>
+          {SHOWROOM_PHOTOS.length > 0 && (
+            <div className={styles.photos}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized showroom photos */}
+              {SHOWROOM_PHOTOS.slice(0, 3).map((photo) => <img key={photo.src} src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />)}
+            </div>
+          )}
         </div>
 
         <form
@@ -79,8 +93,11 @@ export function ShowroomPage() {
             <label><span>Phone / WhatsApp</span><input name="Phone" type="tel" autoComplete="tel" placeholder="+971" required /></label>
             <label>
               <span>Preferred date</span>
-              <input name="visit-date" type="date" min={tomorrow()} value={date} onChange={(event) => pickDate(event.target.value)} required />
-              {dateError && <span className={styles.hint} role="alert">{dateError}</span>}
+              <select name="visit-date" value={date} onChange={(event) => setDate(event.target.value)} required>
+                <option value="" disabled>Choose a day</option>
+                {days.map((day) => <option key={day.value} value={day.value}>{day.label}</option>)}
+              </select>
+              <span className={styles.hint}>Open Monday to Saturday. Closed on Sunday.</span>
             </label>
             <label>
               <span>Time</span>

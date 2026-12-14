@@ -112,9 +112,15 @@ export function CheckoutPage() {
     const product = getShopProduct(item.slug);
     return product ? [{ ...item, product, unitAmount: getShopUnitAmount(item.slug, undefined, item.flavor) }] : [];
   }), [items]);
-  const quote = useMemo(() => getShopQuote({ kind, country, shippingMethod: "standard", items }), [country, items]);
-  const quoteNeeded = !SHOP_ORDER_PAYMENTS_READY || !quote.ready || !hasPayableVariants(kind, items)
-    || items.length + (quote.shipping ? 1 : 0) > 100 || (quote.total ?? 0) > 99_999_999;
+  // Lines without a price (older baskets) are quoted on WhatsApp; the priced lines are paid as usual.
+  const pricedItems = useMemo(() => items.filter(item => getShopUnitAmount(item.slug, undefined, item.flavor) !== null), [items]);
+  const requestItems = useMemo(() => items.filter(item => getShopUnitAmount(item.slug, undefined, item.flavor) === null), [items]);
+  const pricedLines = lines.filter(line => line.unitAmount !== null);
+  const requestLines = lines.filter(line => line.unitAmount === null);
+  const priceRequests = useMemo(() => requestItems.map(item => ({ productId: getCheckoutProductId(item.slug) ?? item.slug, flavor: item.flavor, quantity: item.quantity })), [requestItems]);
+  const quote = useMemo(() => getShopQuote({ kind, country, shippingMethod: "standard", items: pricedItems.length ? pricedItems : items }), [country, pricedItems, items]);
+  const quoteNeeded = !SHOP_ORDER_PAYMENTS_READY || !pricedItems.length || !quote.ready || !hasPayableVariants(kind, pricedItems)
+    || pricedItems.length + (quote.shipping ? 1 : 0) > 100 || (quote.total ?? 0) > 99_999_999;
   const empty = ready && lines.length === 0;
   const invoiceMode = fields.invoice && payWith === "invoice" && !quoteNeeded;
   // Embedded Checkout once its publishable key is configured; otherwise our form plus Stripe's hosted page.
@@ -160,14 +166,15 @@ export function CheckoutPage() {
           headers: { "Content-Type": "application/json", "Idempotency-Key": basketKey(signature, fresh) },
           body: JSON.stringify({ kind, country, currency: "aed", shippingMethod: "standard", consent: true, uiMode: "embedded",
             attribution: { ...getFirstTouchAttribution(), currentPage: window.location.href },
-            items: items.map(item => ({ productId: getCheckoutProductId(item.slug) ?? item.slug, flavor: item.flavor, quantity: item.quantity, kind: item.kind })) }),
+            ...(priceRequests.length ? { priceRequests } : {}),
+            items: pricedItems.map(item => ({ productId: getCheckoutProductId(item.slug) ?? item.slug, flavor: item.flavor, quantity: item.quantity, kind: item.kind })) }),
         });
         const body = await response.json().catch(() => null);
         if (!fresh && ["CHECKOUT_EXPIRED", "CHECKOUT_KEY_REUSED", "CHECKOUT_REVIEW_REQUIRED"].includes(body?.error?.code)) continue;
         const sessionId = body?.checkout?.sessionId;
         if (!response.ok || body?.ok !== true || typeof body.checkout?.clientSecret !== "string" || typeof sessionId !== "string"
           || stripeSessionMode(sessionId) !== paymentConfig.mode) throw new Error(body?.error?.message || "Secure payment is temporarily unavailable.");
-        rememberPendingCheckout(sessionId, kind, items);
+        rememberPendingCheckout(sessionId, kind, pricedItems);
         setEmbeddedError("");
         setEmbedded({ sessionId, clientSecret: body.checkout.clientSecret, signature });
         return;
@@ -176,7 +183,7 @@ export function CheckoutPage() {
       if (!controller.signal.aborted) setEmbeddedError(reason instanceof Error ? reason.message : "Secure payment is temporarily unavailable.");
     });
     return () => controller.abort();
-  }, [embeddedMode, ready, empty, signature, items, country, embedded?.signature, paymentConfig.mode]);
+  }, [embeddedMode, ready, empty, signature, pricedItems, priceRequests, country, embedded?.signature, paymentConfig.mode]);
 
   // Our order details ride on the Stripe session, so they reach Odoo with the paid order.
   const details = useMemo(() => ({ business_type: fields.businessType, company: fields.invoice ? fields.company.trim() : "",
@@ -274,7 +281,8 @@ export function CheckoutPage() {
       trackPayment("card");
       const payload = JSON.stringify({ kind, country, currency: "aed", shippingMethod: "standard", uiMode: "hosted", email: customer.email, customer, consent: true,
         attribution: { ...getFirstTouchAttribution(), currentPage: window.location.href },
-        items: items.map(item => ({ productId: getCheckoutProductId(item.slug) ?? item.slug, flavor: item.flavor, quantity: item.quantity, kind: item.kind })) });
+        ...(priceRequests.length ? { priceRequests } : {}),
+        items: pricedItems.map(item => ({ productId: getCheckoutProductId(item.slug) ?? item.slug, flavor: item.flavor, quantity: item.quantity, kind: item.kind })) });
       if (hostedAttempt.current?.payload !== payload) hostedAttempt.current = { payload, key: crypto.randomUUID() };
       const response = await fetch("/api/checkout/stripe", { method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": hostedAttempt.current.key }, body: payload });
       const body = await response.json().catch(() => null);
@@ -283,7 +291,7 @@ export function CheckoutPage() {
       if (["CHECKOUT_KEY_REUSED", "CHECKOUT_EXPIRED"].includes(body?.error?.code)) hostedAttempt.current = null;
       if (!response.ok || body?.ok !== true || !url || typeof sessionId !== "string" || stripeSessionMode(sessionId) !== paymentConfig.mode)
         throw new Error(body?.error?.message || "Secure checkout is temporarily unavailable. Your basket has been kept.");
-      rememberPendingCheckout(sessionId, kind, items);
+      rememberPendingCheckout(sessionId, kind, pricedItems);
       window.location.assign(url);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Your order could not be sent. Please try again.");
@@ -459,7 +467,7 @@ export function CheckoutPage() {
               <section className={styles.items} aria-labelledby="order-summary-title">
                 <h2 id="order-summary-title">Your order</h2>
                 <ul className={styles.lines}>
-                  {lines.map(line => {
+                  {pricedLines.map(line => {
                     const label = `${line.product.name} ${line.flavor}`;
                     return (
                       <li key={shopBasketKey(line)} className={styles.line}>
@@ -478,11 +486,25 @@ export function CheckoutPage() {
                             </button>
                           </div>
                         </div>
-                        <strong className={styles.linePrice}>{line.unitAmount === null ? "Price to confirm" : formatShopMoney(withVat(line.unitAmount) * line.quantity)}</strong>
+                        <strong className={styles.linePrice}>{line.unitAmount === null ? "" : <>{formatShopMoney(withVat(line.unitAmount) * line.quantity)}<small>incl. VAT</small></>}</strong>
                       </li>
                     );
                   })}
                 </ul>
+                {requestLines.length > 0 && (
+                  <div className={styles.requests}>
+                    <h3>Price on request: we&apos;ll send a quote on WhatsApp</h3>
+                    <ul>
+                      {requestLines.map(line => (
+                        <li key={shopBasketKey(line)}>
+                          <span>{lineTitle(line.product.name, line.flavor)} x {line.quantity}</span>
+                          <button type="button" className={styles.remove} disabled={pending} aria-label={`Remove ${line.product.name} ${line.flavor}`} onClick={() => removeCartItem(line.slug, line.flavor)}><Trash size={16} /> Remove</button>
+                        </li>
+                      ))}
+                    </ul>
+                    <p>{pricedLines.length ? "They are not in the total. The quote request goes to our team with your order." : "Send the request and our team will reply with prices."}</p>
+                  </div>
+                )}
               </section>
 
               <section className={styles.totalsBlock} aria-label="Order total">
@@ -527,7 +549,7 @@ export function CheckoutPage() {
                         <div className={styles.thumb}><ShopPackImage product={item.product} sizes="56px" /></div>
                         <div className={styles.upsellCopy}>
                           <span className={styles.lineName}>{lineTitle(item.product.name, item.flavor)}</span>
-                          <span className={styles.lineMeta}>{formatShopMoney(withVat(item.unitAmount))}{item.pack ? `, ${item.pack.replace(/\s+pouch$/, "")}` : ""}</span>
+                          <span className={styles.lineMeta}>{formatShopMoney(withVat(item.unitAmount))} incl. VAT{item.pack ? `, ${item.pack.replace(/\s+pouch$/, "")}` : ""}</span>
                         </div>
                         <button type="button" className="ds-btn-secondary ds-btn-sm" disabled={pending}
                           aria-label={`Add ${item.product.name} ${item.flavor}`}

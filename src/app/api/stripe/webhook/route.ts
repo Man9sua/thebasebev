@@ -7,7 +7,7 @@ import { processPaidSession } from "@/lib/stripe-paid-order";
 import { createPaidQuotation } from "@/lib/odoo-paid-order";
 import { isStripeKey } from "@/lib/stripe-mode";
 import { processExpiredSession } from "@/lib/stripe-expired-session";
-import { deliverAbandonedCheckout, deliverManualPaidOrder, leadUpstreamFromEnv } from "@/lib/server-lead";
+import { deliverAbandonedCheckout, deliverManualPaidOrder, deliverPriceRequests, leadUpstreamFromEnv } from "@/lib/server-lead";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +22,7 @@ export async function POST(request: Request) {
       retrievePaymentIntent: client.retrievePaymentIntent,
       createQuotation: (order, session, paymentId) => createPaidQuotation(order, session, paymentId, runtime.odoo),
       deliverManualOrder: (order, session, paymentId) => deliverManualPaidOrder(order, session, paymentId, leadUpstreamFromEnv(runtime.environment)),
+      deliverPriceRequests: (order, session) => deliverPriceRequests(order, session, leadUpstreamFromEnv(runtime.environment)),
     }) : undefined,
     processExpired: client && runtime.orders ? id => processExpiredSession(id, {
       mode: runtime.mode, orders: runtime.orders!, retrieveSession: client.retrieveSession,

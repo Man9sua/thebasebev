@@ -1,24 +1,5 @@
 import styles from "./AboutHero.module.css";
 
-const FEATURES = [
-  {
-    title: "Own lab and factory",
-    text: "Recipes, testing and production under one roof.",
-  },
-  {
-    title: "Your volumes, your timing",
-    text: "Order size and delivery schedule agreed with each client.",
-  },
-  {
-    title: "Launch in 14 days",
-    text: "From approved sample to first production run.",
-  },
-  {
-    title: "HACCP and Halal",
-    text: "Certified production for every product line.",
-  },
-] as const;
-
 export function AboutHero() {
   return (
     <section className={styles.hero} aria-labelledby="about-title">
@@ -45,20 +26,12 @@ export function AboutHero() {
             sizes="(max-width: 1023px) calc(100vw - 24px), min(1312px, calc(100vw - 8.888vw))"
             width={1312}
             height={984}
-            alt="the Base showroom in Dubai"
+            alt="The Base showroom in Dubai"
             fetchPriority="high"
             decoding="async"
           />
         </div>
 
-        <ul className={styles.features}>
-          {FEATURES.map((feature) => (
-            <li key={feature.title} className={styles.feature}>
-              <span className={styles.featureTitle}>{feature.title}</span>
-              <span className={styles.featureText}>{feature.text}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

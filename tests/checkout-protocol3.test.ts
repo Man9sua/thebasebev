@@ -177,3 +177,25 @@ test("order details from our form update only allowed metadata on an open sessio
   assert.equal((await call({ sessionId: "cs_test_details", details: { notes: "x" } }, { ...session, metadata: {} } as unknown as Stripe.Checkout.Session)).status, 404);
   assert.equal(updates.length, 1);
 });
+
+test("unpriced basket lines ride on the session as price requests, priced lines are charged", async () => {
+  const unpriced = (await import("../src/data/shop")).SHOP_PRODUCTS.flatMap(product => product.flavors.map(flavor => ({ slug: product.slug, flavor })))
+    .find(item => getShopUnitAmountForTest(item.slug, item.flavor) === null)!;
+  let params: Stripe.Checkout.SessionCreateParams | undefined;
+  const body = (priceRequests: unknown) => JSON.stringify({ kind: "products", country: "AE", currency: "aed", shippingMethod: "standard", consent: true, uiMode: "embedded",
+    items: [{ productId: "milkshake", flavor: "Vanilla", quantity: 1 }], priceRequests });
+  const call = (priceRequests: unknown, key: string) => handleStripeCheckout(new Request(`${ORIGIN}/api/checkout/stripe`, {
+    method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": key, Origin: ORIGIN }, body: body(priceRequests),
+  }), { secretKey: "sk_test_unit", orders: testOrderStore(new DatabaseSync(":memory:")), orderReceiverReady: true, taxRateId: "txr_fixture",
+    createClient: () => ({
+      retrieveTaxRate: async () => ({ id: "txr_fixture", active: true, livemode: false, percentage: 5, inclusive: false, country: "AE" }) as Stripe.TaxRate,
+      createSession: async captured => { params = captured; return { id: "cs_test_requests", url: null, livemode: false, client_secret: "cs_test_requests_secret", ui_mode: "embedded_page" }; },
+    }) });
+  assert.equal((await call([{ productId: unpriced.slug, flavor: unpriced.flavor, quantity: 2 }], "requests-unit-key-1")).status, 201);
+  assert.match(String(params?.metadata?.price_requests), new RegExp(`${unpriced.flavor} x 2`));
+  assert.equal(params?.line_items?.length, 1, "Only the priced line is charged");
+  assert.equal((await call([{ productId: "milkshake", flavor: "Vanilla", quantity: 1 }], "requests-unit-key-2")).status, 422, "A priced product cannot pose as a price request");
+});
+
+import { getShopUnitAmount } from "../src/lib/shop-payment";
+function getShopUnitAmountForTest(slug: string, flavor: string) { return getShopUnitAmount(slug, undefined, flavor); }

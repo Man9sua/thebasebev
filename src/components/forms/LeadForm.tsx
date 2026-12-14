@@ -4,11 +4,11 @@ import styles from "@/components/contact/ContactPage.module.css";
 
 // The one lead form of the site (contacts, home and any page that needs it).
 // Leads go to /api/leads through LeadAttributionBridge, form name "Contact Us".
-export function LeadForm({ id = "form860957415", title = "What can we make together?" }: { id?: string; title?: string }) {
+export function LeadForm({ id = "form860957415", title = "What can we make together?" }: { id?: string; title?: string | null }) {
   return (
     <form id={id} className={`t-form js-form-proccess ${styles.card}`} data-success-url="/thank-you-form">
       <input type="hidden" name="tildaspec-formname" value="Contact Us" />
-      <h2 className={styles.cardTitle}>{title}</h2>
+      {title && <h2 className={styles.cardTitle}>{title}</h2>}
       <div className={`t-form__inputsbox ${styles.inputs}`}>
         <ContactRequestFields />
         <div className={styles.twoColumns}>

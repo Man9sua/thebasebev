@@ -77,7 +77,7 @@ A traditional raf uses cream and vanilla sugar weighed per cup. That works in a 
 
 ## Where THE BASE fits
 
-THE BASE makes [RAF coffee bases](/raf-coffee) at its own factory in the UAE. The bases contain **no coffee**: the barista adds fresh espresso, so your own coffee stays the star. They are medium sweet, work with plant milk and can be served iced. For a latte style alternative built the same way, see our [Cream Latte bases](/cream-latte). We are Halal, HACCP and ISO 22000 certified, supply 5,000+ outlets in 26 countries, have no minimum order and ship from 15 days. Our team also helps chains build signature raf menus and runs masterclasses for groups of 20+.
+THE BASE makes [RAF coffee bases](/raf-coffee) at its own factory in the UAE. The bases contain **no coffee**: the barista adds fresh espresso, so your own coffee stays the star. They are medium sweet, work with plant milk and can be served iced. For a latte style alternative built the same way, see our [Cream Latte bases](/cream-latte). We are Halal, HACCP and ISO 22000 certified, supply 5,000+ outlets in 26 countries, take orders from one pack and ship from 15 days. Our team also helps chains build signature raf menus and runs masterclasses for groups of 20+.
 
 ## FAQ
 

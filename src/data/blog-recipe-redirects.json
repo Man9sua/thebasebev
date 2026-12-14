@@ -1,0 +1,14 @@
+[
+  {
+    "source": "/blog/iced-hojicha-cheese-cream-recipe",
+    "destination": "/recipes/iced-hojicha-cheese-cream"
+  },
+  {
+    "source": "/blog/hojicha-latte-guide-for-cafes",
+    "destination": "/recipes"
+  },
+  {
+    "source": "/blog/cold-foam-drinks-without-coffee",
+    "destination": "/recipes"
+  }
+]

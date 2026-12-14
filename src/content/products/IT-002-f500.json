@@ -11,7 +11,8 @@
   "packGrams": 500,
   "gtin": null,
   "description": [
-    "Iced tea is a refreshing, cool drink with a clean, crisp flavor that’s perfect for hot days."
+    "Iced Tea Lemon: 20 g iced tea base + 100 g ice cubes, 25 cups from one 500 g pouch.",
+    "Mix with cold water and ice. Shelf life 18 months."
   ],
   "numbers": {
     "dose": "20 g iced tea base + 100 g ice cubes",
@@ -46,7 +47,7 @@
     },
     {
       "q": "Are the fruit profiles synthetic or natural?",
-      "a": "We prioritize natural fruit extracts and stable flavor encapsulation. This provides a crisp, authentic fruit profile that appeals to health - conscious consumers without the artificial aftertaste found in basic commercial syrups."
+      "a": "We prioritize natural fruit extracts and stable flavour encapsulation. This provides a crisp, authentic fruit profile that appeals to health - conscious consumers without the artificial aftertaste found in basic commercial syrups."
     }
   ]
 }

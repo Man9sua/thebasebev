@@ -15,7 +15,7 @@
   width: 100%;
   max-width: var(--tbb-measure);
   margin: 0 auto;
-  padding: 0 clamp(1.25rem, 6.6667vw, 6rem);
+  padding: 0 var(--ds-page-pad);
 }
 
 .top {
@@ -167,28 +167,14 @@
 
 .wordmark {
   display: block;
-  width: clamp(10rem, 18vw, 20rem);
-  height: auto;
-  color: #2e2e2e;
+  width: auto;
+  height: 72px;
+  color: #fff;
   user-select: none;
 }
 
-@media (min-width: 64rem) {
-  .social {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    width: min(100%, 9.25rem);
-  }
-
-  .socialLink {
-    grid-column: span 2;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-  }
-
-  .socialLink:nth-child(4) { grid-column: 2 / span 2; }
-}
+/* Social links stay on one row at every width. */
+.social { flex-wrap: nowrap; }
 
 @media (max-width: 63.9375rem) {
   .top {

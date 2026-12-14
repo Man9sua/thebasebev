@@ -4,7 +4,7 @@ import { useState } from "react";
 import { addCartItem } from "@/lib/cart-store";
 import { Plus } from "@/components/site/Icons";
 
-export function HomeAddToCart({ line, flavour, name, sku }: { line: string; flavour: string; name: string; sku: string }) {
+export function HomeAddToCart({ line, flavour, name, sku, source = "home_bestsellers" }: { line: string; flavour: string; name: string; sku: string; source?: string }) {
   const [added, setAdded] = useState(false);
   return (
     <button
@@ -15,7 +15,7 @@ export function HomeAddToCart({ line, flavour, name, sku }: { line: string; flav
         if (!addCartItem(line, flavour, 1)) return;
         setAdded(true);
         const layer = ((window as { dataLayer?: unknown[] }).dataLayer ??= []);
-        layer.push({ event: "add_to_cart", currency: "AED", items: [{ item_id: sku, item_name: name, quantity: 1 }], source: "home_bestsellers" });
+        layer.push({ event: "add_to_cart", currency: "AED", items: [{ item_id: sku, item_name: name, quantity: 1 }], source });
         window.setTimeout(() => setAdded(false), 1800);
       }}
     >

@@ -18,7 +18,13 @@ export const SITE_FACTS = {
   distributorCountries: 17,
   distributorCountriesLabel: "distributors in 17 countries",
 
-  minimumOrder: "No minimum order",
+  // Catalogue products: no minimum. A minimum applies only to new products we develop for a client.
+  minimumOrder: "Order from one pack",
+  newProductMinimum: "Minimum order 500 kg per new product",
+  newProductMinimumShort: "500 kg per new product",
+  annualProduction: "3,000 tons annual production",
+  annualProductionValue: "3,000 tons",
+  launchTime: "Launch from 15 days",
   leadTime: "Lead time from 15 days",
   factory: "Own factory in the UAE",
   certificates: ["HACCP", "ISO 22000", "Halal"] as const,

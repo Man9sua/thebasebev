@@ -29,6 +29,18 @@ const RETIRED_CLAIMS: [RegExp, string][] = [
   // Lead-form popups carry an image whose alt text says "Careers form".
   [/alt=(['"])Careers form[^'"]*\1/g, 'alt="Request samples and prices from The Base"'],
   [/©\s?2025\b/g, `© ${new Date().getFullYear()}`],
+  // CEO decisions, December 2026: catalogue products from one pack, minimum only for new products.
+  [/\bNo minimum order\b/g, SITE_FACTS.minimumOrder],
+  [/\bno minimum order\b/g, "orders from one pack"],
+  [/\bNo MOQ\b/gi, SITE_FACTS.minimumOrder],
+  [/\bMOQ 500 ?KG\b/gi, SITE_FACTS.newProductMinimumShort],
+  [/\b1,800 tons\b/g, SITE_FACTS.annualProductionValue],
+  [/\b(?:14|45) days\b(?= from approved sample| to launch)/g, "15 days"],
+  [/\b22 (?:product )?categories\b/g, SITE_FACTS.productLinesLabel],
+  [/\b14 Days to Commercial Reality\b/g, "From 15 Days to Commercial Reality"],
+  [/From 2,000 units per SKU/g, SITE_FACTS.newProductMinimumShort],
+  // The brand is always "The Base".
+  [/(?<![A-Za-z])the Base(?![a-z])/g, "The Base"],
 ];
 
 export function applyCurrentFacts(source: string) {

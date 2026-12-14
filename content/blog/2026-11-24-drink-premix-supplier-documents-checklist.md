@@ -74,7 +74,7 @@ Ask in writing for unopened shelf life, use within period after opening, and sto
 
 ## Where THE BASE fits
 
-THE BASE is a Dubai based B2B maker of dry beverage bases and pure powders with its own factory in the UAE, certified Halal, HACCP and ISO 22000. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries. When you request free samples of [chai latte](/chai-latte), [frappe](/frappe) or [iced tea](/iced-tea) bases, ask the sales team for the certificate copies and product documents for the SKUs you plan to trial. There is no minimum order and lead time starts from 15 days.
+THE BASE is a Dubai based B2B maker of dry beverage bases and pure powders with its own factory in the UAE, certified Halal, HACCP and ISO 22000. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries. When you request free samples of [chai latte](/chai-latte), [frappe](/frappe) or [iced tea](/iced-tea) bases, ask the sales team for the certificate copies and product documents for the SKUs you plan to trial. You can order from one pack and lead time starts from 15 days.
 
 ## FAQ
 

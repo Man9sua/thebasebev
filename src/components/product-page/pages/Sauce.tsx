@@ -9,7 +9,7 @@ const faq = [
   { q: "Can I use it in cold drinks?", a: "Yes. The sauce mixes into cold milk and blends evenly in frappes and milkshakes." },
   { q: "Do I need to refrigerate it?", a: "Follow the storage instructions on your bottle. Request your flavour’s product specification for storage before and after opening." },
   { q: "Can you make a sauce under our brand?", a: "Yes. Private label and custom flavours are available through our R&D team." },
-  { q: "Where can I buy it?", a: "Through your local the Base distributor. Contact our team and we will connect you." },
+  { q: "Where can I buy it?", a: "Through your local The Base distributor. Contact our team and we will connect you." },
 ];
 
 export function SaucePage({ product }: ProductPageProps) {

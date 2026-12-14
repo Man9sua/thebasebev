@@ -4,6 +4,7 @@ import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
 import * as shop from "../src/data/shop";
+import * as payment from "../src/lib/shop-payment";
 import type { CartItem } from "../src/lib/cart-store";
 
 const PAID_KEY = "thebase:cart:v2";
@@ -11,7 +12,12 @@ const SAMPLE_KEY = "thebase:sample-cart:v1";
 const choices = shop.SHOP_PRODUCTS.flatMap((product) =>
   product.flavors.map((flavor) => ({ slug: product.slug, flavor, quantity: 1 })),
 );
-const products = shop.SHOP_PRODUCTS.map((product) => ({ slug: product.slug, flavor: product.flavors[0], quantity: 1 }));
+// The paid cart takes priced flavours only; unpriced ones are quoted on WhatsApp.
+const priced = (slug: string, flavor: string) => payment.getShopUnitAmount(slug, undefined, flavor) !== null;
+const products = shop.SHOP_PRODUCTS.flatMap((product) => {
+  const flavor = product.flavors.find((name) => priced(product.slug, name));
+  return flavor ? [{ slug: product.slug, flavor, quantity: 1 }] : [];
+});
 const compiled = ts.transpileModule(fs.readFileSync(new URL("../src/lib/cart-store.ts", import.meta.url), "utf8"), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
 }).outputText;
@@ -32,7 +38,7 @@ class Browser extends EventTarget {
   }
 }
 
-function cartFor(browser?: Browser) {
+function cartFor(browser?: Browser, prices: Pick<typeof payment, "getShopUnitAmount"> = payment) {
   const moduleBox = { exports: {} as typeof import("../src/lib/cart-store") };
   vm.runInNewContext(compiled, {
     module: moduleBox,
@@ -40,6 +46,7 @@ function cartFor(browser?: Browser) {
     ...(browser ? { window: browser } : {}),
     require(id: string) {
       if (id === "@/data/shop") return shop;
+      if (id === "./shop-payment") return prices;
       throw new Error(`Unexpected cart dependency: ${id}`);
     },
   });
@@ -127,7 +134,8 @@ test("corrupt storage is ignored while valid stored lines retain their flavour a
 
 test("paid baskets retain quantities above ten and use only shared transport bounds", () => {
   const browser = new Browser();
-  const cart = cartFor(browser);
+  // Fewer than SHOP_MAX_LINES flavours are priced today, so this bound check prices every flavour.
+  const cart = cartFor(browser, { getShopUnitAmount: () => 100 });
   assert.ok(choices.length > shop.SHOP_MAX_LINES);
   for (const line of choices.slice(0, shop.SHOP_MAX_LINES)) assert.equal(cart.addCartItem(line.slug, line.flavor, 100), true);
   assert.equal(cart.getCartSnapshot().items.length, shop.SHOP_MAX_LINES);
@@ -144,7 +152,7 @@ test("paid baskets retain quantities above ten and use only shared transport bou
   assert.equal(cart.getCartSnapshot().items.length, shop.SHOP_MAX_LINES - 1);
 
   browser.localStorage.setItem(PAID_KEY, JSON.stringify(choices.slice(0, shop.SHOP_MAX_LINES + 1).map((line) => ({ ...line, quantity: 30 }))));
-  const reloaded = cartFor(new Browser(browser.localStorage));
+  const reloaded = cartFor(new Browser(browser.localStorage), { getShopUnitAmount: () => 100 });
   reloaded.subscribeCart(() => {});
   assert.equal(reloaded.getCartSnapshot().items.length, shop.SHOP_MAX_LINES, "restored baskets obey the same transport bound");
   assert.ok(reloaded.getCartSnapshot().items.every(({ quantity }) => quantity === 30));
@@ -234,4 +242,12 @@ test("denied localStorage keeps both baskets usable for the current document", (
   cart.clearSampleCart();
   assert.deepEqual(items(cart.getCartSnapshot()), []);
   assert.deepEqual(items(cart.getSampleCartSnapshot()), []);
+});
+
+test("a flavour without a price never enters the paid basket", () => {
+  const cart = cartFor(new Browser());
+  const unpriced = choices.find((line) => payment.getShopUnitAmount(line.slug, undefined, line.flavor) === null);
+  assert.ok(unpriced, "fixture: at least one flavour is quoted on request");
+  assert.equal(cart.addCartItem(unpriced!.slug, unpriced!.flavor, 1), false);
+  assert.equal(cart.getCartSnapshot().items.length, 0);
 });

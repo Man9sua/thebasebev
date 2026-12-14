@@ -1,7 +1,7 @@
 [
   {
     "source": "/tpost/tbe5c7eaa3-iced-hojicha-cheese-cream-recipe",
-    "destination": "/blog/iced-hojicha-cheese-cream-recipe"
+    "destination": "/recipes/iced-hojicha-cheese-cream"
   },
   {
     "source": "/tpost/tb33276f2d-drink-premix-rfq-what-to-include",
@@ -113,7 +113,7 @@
   },
   {
     "source": "/tpost/tb113c6394-hojicha-latte-guide-for-cafes",
-    "destination": "/blog/hojicha-latte-guide-for-cafes"
+    "destination": "/recipes"
   },
   {
     "source": "/tpost/tb2e4c25c9-uae-sugar-tax-drink-powders-cafes",
@@ -193,7 +193,7 @@
   },
   {
     "source": "/tpost/tb316c9428-cold-foam-drinks-without-coffee",
-    "destination": "/blog/cold-foam-drinks-without-coffee"
+    "destination": "/recipes"
   },
   {
     "source": "/tpost/tbfb96e5ab-saffron-hot-chocolate-karak-winter-builds",

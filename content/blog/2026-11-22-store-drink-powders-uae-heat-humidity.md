@@ -53,7 +53,7 @@ Record supplier, date, product and batch code in your receiving log, then move t
 - **The storage conditions** that shelf life assumes.
 - **Packaging barrier.** A review in *Foods and Raw Materials* found [aluminium laminated packaging effective](https://doaj.org/article/412d65746d254458b5a6a066a33883f2) at protecting powders during storage.
 - **Batch traceability**, so a problem can be traced to one production run.
-- **Minimum order and lead time.** No minimum order and a short lead time let you buy what you will finish instead of stockpiling through summer.
+- **Minimum order and lead time.** Orders from one pack and a short lead time let you buy what you will finish instead of stockpiling through summer.
 
 ## Is a lumpy powder still safe to use?
 
@@ -61,7 +61,7 @@ Soft lumps that break under the scoop and dissolve normally usually mean the pow
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Because production is local, stock does not travel a long import route before it reaches your store room. There is no minimum order and lead time starts from 15 days, so cafés can order in quantities they will use rather than holding months of stock. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. Ask our team for the specification and storage conditions of each product you list.
+THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Because production is local, stock does not travel a long import route before it reaches your store room. You can order from one pack and lead time starts from 15 days, so cafés can order in quantities they will use rather than holding months of stock. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. Ask our team for the specification and storage conditions of each product you list.
 
 ## FAQ
 

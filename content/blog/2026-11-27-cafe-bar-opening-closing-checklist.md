@@ -83,7 +83,7 @@ Taste each one, leaving **10 to 20 ml** headroom as in service. If a drink taste
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Every base has a fixed dose, so the dose check above takes minutes. The range covers 600+ flavours across 24 product lines, including [chai latte](/chai-latte), [frappe](/frappe), [iced tea](/iced-tea) and [toppings](/topping), and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. There is no minimum order, lead time starts from 15 days, and the team runs masterclasses for groups of 20+ to train bar teams on standards like this one.
+THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Every base has a fixed dose, so the dose check above takes minutes. The range covers 600+ flavours across 24 product lines, including [chai latte](/chai-latte), [frappe](/frappe), [iced tea](/iced-tea) and [toppings](/topping), and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days, and the team runs masterclasses for groups of 20+ to train bar teams on standards like this one.
 
 ## FAQ
 

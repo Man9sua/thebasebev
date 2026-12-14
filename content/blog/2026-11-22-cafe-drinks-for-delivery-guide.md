@@ -53,7 +53,7 @@ These are the parts that fail first.
 
 ## Where THE BASE fits
 
-THE BASE makes dry drink bases in its own UAE factory: 600+ flavours across 24 product lines, Halal, HACCP and ISO 22000 certified. Because each base is weighed, the same drink can be repeated by any barista for dine-in and delivery. Bases are medium sweet, work with plant milk and can be served iced. There is no minimum order, lead time starts from 15 days, and we help cafés develop menus, including delivery lines.
+THE BASE makes dry drink bases in its own UAE factory: 600+ flavours across 24 product lines, Halal, HACCP and ISO 22000 certified. Because each base is weighed, the same drink can be repeated by any barista for dine-in and delivery. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days, and we help cafés develop menus, including delivery lines.
 
 ## FAQ
 

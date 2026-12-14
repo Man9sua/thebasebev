@@ -515,3 +515,18 @@
 }
 
 .lead p { color: var(--ds-muted); }
+
+/* Visual audit: one 1200 px container for every home section, hero included. */
+.home .heroFrame { max-width: var(--ds-container); }
+.home .section > * { max-width: var(--ds-container); margin-inline: auto; }
+/* The global h2 scale resets margins with !important; keep bare section titles on the container edge. */
+.home .section > h2.title { margin-inline: auto !important; }
+.home .trust { padding: 8px var(--ds-gutter) 0; }
+.home .trustList { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: var(--ds-container); gap: 12px; padding: 20px 0; font-size: 15px; }
+.home .trustList li { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.home .trustList svg { flex: none; color: var(--ds-red, #e3141b); }
+@media (max-width: 760px) {
+  .home .trustList { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; font-size: 14px; }
+  .home .trustList li { justify-content: flex-start; text-align: left; }
+}
+.home .drinkRow a span:last-child { white-space: nowrap; }

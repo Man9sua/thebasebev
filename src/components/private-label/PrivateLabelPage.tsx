@@ -1,21 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { CATALOG_PRODUCTS } from "@/data/catalog";
+import { SITE_FACTS } from "@/content/site-facts";
 import { PageAnchor } from "@/components/site/PageAnchor";
 import { SiteLink } from "@/components/site/SiteLink";
 import { publicPath } from "@/lib/site-paths";
 import styles from "./PrivateLabelPage.module.css";
 
 const FACTS = [
-  { title: `${CATALOG_PRODUCTS.length} categories`, body: "Bases, purées, sauces and syrups to build your range from" },
-  { title: "MOQ 500 kg", body: "Per product, mixed across flavours" },
-  { title: "45 days", body: "From approved sample to first production run" },
+  { title: SITE_FACTS.productLinesLabel, body: "Bases, purées, sauces and syrups to build your range from" },
+  { title: SITE_FACTS.newProductMinimumShort, body: "Minimum order for each new product we develop for you" },
+  { title: SITE_FACTS.launchTime, body: "From approved sample to first production run" },
   { title: "HACCP and Halal", body: "Certified production in the UAE" },
 ] as const;
 
 const FORMATS = [
-  { title: "Private label premixes", condition: "From 2,000 units per SKU", body: `Beverage bases under your brand, chosen from our ${CATALOG_PRODUCTS.length} categories. Fast launch, production that scales with you.` },
+  { title: "Private label premixes", condition: SITE_FACTS.newProductMinimumShort, body: `Beverage bases under your brand, chosen from our ${SITE_FACTS.productLinesLabel}. Fast launch, production that scales with you.` },
   { title: "Custom product development", condition: "Pilot samples included", body: "A drink built from scratch: iced tea, juice or carbonated. Ingredient selection, formulation and pilot samples." },
   { title: "Canned milk drinks", condition: "Oat, coconut and dairy", body: "Ready-to-drink matcha, chocolate and coffee in cans. Dairy-stable formulas, ready for the canning line." },
   { title: "R&D and contract manufacturing", condition: "For large brands", body: "Exclusive formulations and contract production in the UAE, with export documents and scale support." },
@@ -61,7 +61,7 @@ export function PrivateLabelPage() {
               <div className={`js-errorbox-all t-form__errorbox-wrapper ${styles.full} ${styles.error}`} style={{ display: "none" }} role="alert"><span className="js-rule-error js-rule-error-all" /></div>
               <button type="submit" className={`${styles.primary} ${styles.full}`}>Request a quote</button>
             </div>
-            <div className={`js-successbox t-form__successbox ${styles.success}`} style={{ display: "none" }} role="status">Thank you. Your brief has been sent to the Base team.</div>
+            <div className={`js-successbox t-form__successbox ${styles.success}`} style={{ display: "none" }} role="status">Thank you. Your brief has been sent to The Base team.</div>
           </form>
         </div>
       </section>

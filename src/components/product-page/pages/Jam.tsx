@@ -3,36 +3,20 @@ import { AnimatedDetails } from "../AnimatedDetails";
 import {
   DistributorLink,
   FaqSchema,
-  FlavourEnquiryLink,
   Hero,
   OwnFlavourButton,
   Section,
   Stats,
   Steps,
-  Tiles,
   cx,
-  productImage,
   productPageStyles as styles,
   type Question,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
 import s from "./Jam.module.css";
 
-const SLUG = "jam";
 
 export { s as jamStyles };
-
-export function RndBand({ name, text }: { name: ReactNode; text: ReactNode }) {
-  return (
-    <div className={s.band}>
-      <div className={s.bandCopy}>
-        <span className={s.bandName}>{name}</span>
-        <span className={s.bandText}>{text}</span>
-      </div>
-      <FlavourEnquiryLink className={s.bandLink} />
-    </div>
-  );
-}
 
 export type Fact = { label: string; value: string };
 
@@ -146,11 +130,6 @@ const faq: Question[] = [
 ];
 
 export function JamPage({ product }: ProductPageProps) {
-  const hero = productImage(SLUG, "hero", [600, 800]);
-  const serves = [
-    { ...hero, alt: "Fruit tea made with the Jam base" },
-    ...[2, 3, 4].map((n) => ({ ...productImage(SLUG, `serve-${n}`, [400, 800]), alt: "Fruit tea made with the Jam base" })),
-  ];
 
   return (
     <main
@@ -188,14 +167,6 @@ export function JamPage({ product }: ProductPageProps) {
         />
       </Section>
 
-      <Section
-        className={cx(styles.menu, s.gap40)}
-        title="Ready for your menu"
-        side="One base, your garnish. Fresh fruit, purée and herbs turn it into a signature tea."
-        label="Ready for your menu"
-      >
-        <Tiles items={serves} columns={4} />
-      </Section>
 
       <Section className={s.gap40} title="How to prepare" label="How to prepare">
         <Steps

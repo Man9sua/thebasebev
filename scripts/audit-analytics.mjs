@@ -38,7 +38,7 @@ const failures = [];
 const gtmBranch = analyticsComponent.indexOf("if (gtmId &&");
 const gaBranch = analyticsComponent.indexOf("if (gaId &&");
 if (gtmBranch < 0 || gaBranch <= gtmBranch ||
-    !/"thebase-gtm",?\s*\);\s*return;\s*}\s*$/.test(analyticsComponent.slice(gtmBranch, gaBranch))) {
+    !/"thebase-gtm"[),\s]*;\s*return;\s*}\s*$/.test(analyticsComponent.slice(gtmBranch, gaBranch))) {
   failures.push("The GTM branch must return after loading its script, before the direct GA fallback.");
 }
 for (const tracker of trackers) {

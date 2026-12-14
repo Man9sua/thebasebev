@@ -1,6 +1,6 @@
-.section { padding: clamp(72px,10vw,144px) clamp(20px,6.667vw,96px); background: #0e0e0e; color: #f6f6f4; }
+.section { padding: clamp(72px,10vw,144px) var(--ds-page-pad); background: #0e0e0e; color: #f6f6f4; }
 .standalone { padding-top: calc(var(--tbb-header-h) + 72px); }
-.inner { display: grid; max-width: 1248px; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; margin-inline: auto; }
+.inner { display: grid; max-width: var(--ds-container); grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; margin-inline: auto; }
 .copy h1,.copy h2 { margin: 0; font-family: var(--tbb-font-heading); font-size: clamp(54px,7.4vw,106px); line-height: .88; font-weight: var(--tbb-font-weight-heading); letter-spacing: -.035em; text-transform: uppercase; }
 .copy p { margin-top: 36px; color: #aaa8a2; font-size: 19px; line-height: 1.6; }
 .copy a { display: inline-block; margin-top: 40px; color: #f6f6f4; font-weight: 600; text-decoration: none; }
