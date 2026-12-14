@@ -85,7 +85,9 @@ for (const product of CATALOG_PRODUCTS) {
       faq: (detail?.faq ?? []).map(({ question, answer }) => ({ q: question, a: answer })),
     };
     const file = path.join(out, `${id}.json`);
-    if (!fs.existsSync(file)) fs.writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`);
+    // Copied product text is US English in places; the site writes "flavour".
+    const json = JSON.stringify(data, null, 2).replace(/\b([Ff])lavor(s?)\b/g, "$1lavour$2");
+    if (!fs.existsSync(file)) fs.writeFileSync(file, `${json}\n`);
     files.push(id);
     const stored = JSON.parse(fs.readFileSync(file, "utf8")) as { lineRoute: string; slug: string };
     pathMap[`${product.slug}|${flavour}`] = `${stored.lineRoute}/${stored.slug}`;
