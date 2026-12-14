@@ -7,7 +7,7 @@ import { useEffect } from "react";
 export function RevealOnScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    const items = [...document.querySelectorAll<HTMLElement>(".v2 [data-reveal]")];
+    const items = [...document.querySelectorAll<HTMLElement>("[data-reveal]")];
     // Already on screen: shown at once, no hide-then-show flicker.
     for (const item of items) if (item.getBoundingClientRect().top < window.innerHeight) item.dataset.in = "";
     document.documentElement.classList.add("v2-reveal");

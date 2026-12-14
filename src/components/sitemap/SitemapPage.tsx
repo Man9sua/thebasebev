@@ -1,5 +1,7 @@
 import { PublicLink as Link } from "@/components/site/PublicLink";
 import { CATALOG_GROUPS, CATALOG_PRODUCTS } from "@/data/catalog";
+import { SITE_FACTS } from "@/content/site-facts";
+import { ChevronRight } from "@/components/site/Icons";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
 import { SHOP_URL } from "@/lib/site-config";
 import styles from "./SitemapPage.module.css";
@@ -88,7 +90,7 @@ export function SitemapPage() {
       <div className={styles.container}>
         <header className={styles.intro}>
           <h1>Sitemap</h1>
-          <p>Every page of The Base: company, services, {CATALOG_PRODUCTS.length} product categories, quality, resources and our {DISTRIBUTOR_MARKETS.length} markets.</p>
+          <p>Every page of The Base: company, services, {SITE_FACTS.productLinesLabel}, quality, resources and our {DISTRIBUTOR_MARKETS.length} markets.</p>
         </header>
         <nav className={styles.sitemap} aria-label="Website sitemap">
           <div className={styles.primaryGrid}>
@@ -101,8 +103,8 @@ export function SitemapPage() {
           </div>
           <section className={styles.products}>
             <header className={styles.sectionHeading}>
-              <h2>Products <span aria-hidden="true">&#183;</span> {CATALOG_PRODUCTS.length} <span className={styles.desktopOnly}>categories</span></h2>
-              <Link className={styles.catalogLink} href="/shop" prefetch={false}>Catalogue <span aria-hidden="true">&#8594;</span></Link>
+              <h2>Products</h2>
+              <Link className={styles.catalogLink} href="/shop" prefetch={false}>Catalogue <ChevronRight className="ds-chevron" /></Link>
             </header>
             <div className={styles.productGrid}>
               {PRODUCT_SECTIONS.map((section) => (
@@ -116,7 +118,7 @@ export function SitemapPage() {
           </section>
           <section className={styles.markets}>
             <header className={styles.sectionHeading}>
-              <h2>Markets <span aria-hidden="true">&#183;</span> {DISTRIBUTOR_MARKETS.length} <span className={styles.desktopOnly}>countries</span></h2>
+              <h2>Markets</h2>
               <p>Select a market to find your distributor.</p>
             </header>
             <ul className={styles.marketGrid}>

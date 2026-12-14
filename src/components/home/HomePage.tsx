@@ -19,8 +19,6 @@ import { formatShopMoney, SHOP_PAYMENT_PRICING, UAE_DELIVERY_TIMING } from "@/li
 import { SKU_PAGES, type SkuPage } from "@/lib/sku-pages";
 import styles from "./HomeRelaunch.module.css";
 import { ArrowRight, ShieldCheck, ClipboardCheck, BadgeCheck, Store, Globe } from "@/components/site/Icons";
-import { RevealOnScroll } from "@/components/site/RevealOnScroll";
-import { CartAddedPanel } from "@/components/cart/CartAddedPanel";
 import type { CSSProperties } from "react";
 
 const tint = (line: string) => ({ "--tint": `var(--line-${line}-tint, var(--ds-cream))` }) as CSSProperties;
@@ -269,8 +267,6 @@ export function HomePage() {
           </div>
         </section>
       </main>
-      <RevealOnScroll />
-      <CartAddedPanel />
       <SiteFooter />
     </div>
   );

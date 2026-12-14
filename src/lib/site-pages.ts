@@ -447,6 +447,26 @@ function splitShellRecords(inner: string): ShellRecord[] {
   ];
 }
 
+// Legacy Tilda copy: British "flavour", no long dashes, no leftover tildacdn references.
+// Text nodes only; scripts, styles and attributes stay as they are.
+function cleanLegacyCopy(html: string) {
+  const withoutDeps = html
+    .replace(/<!--[\s\S]*?-->/g, (comment) => (/tildacdn\.(com|one)/i.test(comment) ? "" : comment))
+    .replace(/<script\b[^>]*\bsrc=["'][^"']*tildacdn\.(?:com|one)[^"']*["'][^>]*>\s*<\/script>|<link\b[^>]*\bhref=["'][^"']*tildacdn\.(?:com|one)[^"']*["'][^>]*>/gi, "");
+  return withoutDeps
+    .split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>)/i)
+    .map((part, index) => (index % 2 === 1 ? part : part.replace(/>([^<]+)</g, (_match, text: string) => `>${legacyText(text)}<`)))
+    .join("");
+}
+
+function legacyText(text: string) {
+  return text
+    .replace(/\b([Ff])lavor(s|ed|ing|less|ful)?\b/g, "$1lavour$2")
+    .replace(/\bFLAVOR(S)?\b/g, "FLAVOUR$1")
+    .replace(/\s+—\s+/g, ", ")
+    .replace(/—/g, ", ");
+}
+
 export function hasLegacyShell(bodyHtml: string) {
   return SHELL_CONTAINERS.every(({ marker, tag }) => {
     const commentAt = bodyHtml.indexOf(marker);
@@ -710,6 +730,7 @@ export function getSitePage(route: string): SitePage | undefined {
     (value) => rewriteLegacyStructuredData(value, Boolean(getProduct(route.slice(1)))),
     brandCaseHtml,
     useCurrentSalesPhone,
+    cleanLegacyCopy,
   ]);
 
   const headAssetsHtml = applyAll(assetsMatch?.[1] ?? "", [
@@ -723,6 +744,9 @@ export function getSitePage(route: string): SitePage | undefined {
     (value) => stabilizeCatalogRuntime(value, definition.file),
     (value) => installCatalogFilterShim(value, definition.file),
     (value) => removeDeadLegacyRuntime(value, bodyHtml),
+    (value) => value.replace(/<!--[\s\S]*?-->/g, (comment) => (/tildacdn\.(com|one)/i.test(comment) ? "" : comment)),
+    // No requests to Tilda's CDN: every asset ships from our own domain.
+    (value) => value.replace(/<script\b[^>]*\bsrc=["'][^"']*tildacdn\.(?:com|one)[^"']*["'][^>]*>\s*<\/script>|<link\b[^>]*\bhref=["'][^"']*tildacdn\.(?:com|one)[^"']*["'][^>]*>/gi, ""),
   ]);
 
   const seo = SEO_OVERRIDES[route];

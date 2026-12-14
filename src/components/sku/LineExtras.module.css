@@ -123,8 +123,8 @@
 .related { min-width: 0; max-width: 100%; }
 
 /* Design V2: sentence-case titles, related lines on their own tint. */
-html :global(.tbb) :global(.v2) ~ .wrap .title { font-family: var(--ds-font); font-weight: 800 !important; text-transform: none !important; letter-spacing: -0.01em !important; }
-:global(.v2) ~ .wrap .custom { padding-inline: var(--ds-page-pad); }
+html :global(.tbb) .wrap .title { font-family: var(--ds-font); font-weight: 800 !important; text-transform: none !important; letter-spacing: -0.01em !important; }
+.wrap .custom { padding-inline: var(--ds-page-pad); }
 
 /* V2 grid: sections on the 1200 container, related lines spread across it. */
 .section { padding: var(--ds-section) var(--ds-page-pad); }

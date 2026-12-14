@@ -12,7 +12,6 @@ import {
   productPageStyles as styles,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
-import { RevealOnScroll } from "@/components/site/RevealOnScroll";
 
 
 const nutrition = LINE_NUTRITION["matcha"];
@@ -132,7 +131,6 @@ export function MatchaPage({ product, assets }: ProductPageProps) {
       />
 
       <Faq items={faq} />
-      <RevealOnScroll />
     </main>
   );
 }

@@ -34,6 +34,7 @@
     "audit:routes": "node scripts/audit-route-indexability.mjs",
     "audit:design": "node scripts/audit-design.mjs",
     "check:chars": "node scripts/check-text-chars.mjs",
+    "check:copy": "node scripts/check-copy.mjs",
     "audit:analytics": "node scripts/audit-analytics.mjs",
     "audit:cloudflare-parity": "node scripts/audit-cloudflare-parity.mjs",
     "audit:deploy-weight": "node scripts/audit-deploy-weight.mjs",

@@ -218,7 +218,7 @@
 }
 
 .valueCardDark .valueNumber {
-  color: var(--tbb-rd-red);
+  color: rgb(255 255 255 / 0.7);
 }
 
 .page .valueTitle {
@@ -308,7 +308,7 @@
   font-size: clamp(2rem, 4.4444vw, 4rem);
   font-weight: var(--tbb-font-weight-heading);
   line-height: 0.9;
-  color: var(--tbb-rd-red);
+  color: var(--ds-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -486,7 +486,7 @@
   font-size: clamp(1.5rem, 2.2222vw, 2rem);
   font-weight: var(--tbb-font-weight-heading);
   line-height: 0.9;
-  color: var(--tbb-rd-red);
+  color: var(--ds-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -515,7 +515,7 @@
 }
 
 .briefAside:hover {
-  color: var(--tbb-rd-red) !important;
+  color: var(--ds-ink) !important;
 }
 
 .formCard {
@@ -772,3 +772,17 @@
     padding: 1.5rem 1rem;
   }
 }
+
+/* V2: lab photo slot empty until real photos arrive; copy takes the full width. */
+.labInner { grid-template-columns: minmax(0, 1fr); }
+
+
+/* V2: one black section per page (the hero). Cards and the brief move to light tones. */
+.valueCardDark { background: var(--ds-white) !important; color: var(--ds-ink) !important; border: 1px solid var(--ds-line); }
+.valueCardDark :is(h3, p, span) { color: inherit !important; }
+.valueCardDark .valueNumber { color: var(--ds-muted) !important; }
+.paidBanner { background: var(--ds-white) !important; color: var(--ds-ink) !important; border: 1px solid var(--ds-line); }
+.paidBanner :is(h2, h3, p, span):not([class*="btn"]) { color: inherit !important; }
+.formInner { background: var(--ds-white) !important; color: var(--ds-ink) !important; border: 1px solid var(--ds-line); }
+.formInner :is(h2, h3, p, li, span, label):not([class*="btn"]):not([class*="chip"]) { color: inherit !important; }
+.formInner .briefNumber { color: var(--ds-ink) !important; }

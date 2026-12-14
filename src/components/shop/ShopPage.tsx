@@ -162,7 +162,7 @@ export function ShopPage() {
         <ShopSkuGrid query={query} purchasable={country === "AE"} items={country === "AE" ? cart.items : []} />
         <section className={styles.quote} aria-labelledby="shop-wholesale-title">
           <div className={styles.noticeCopy}><h2 className={styles.quoteTitle} id="shop-wholesale-title">Buying wholesale?</h2><p className={styles.noticeText}>Distributor prices and private label from Dubai. We reply within one business day.</p></div>
-          <SiteLink className={styles.control} href="/contacts">Get a quote</SiteLink>
+          <SiteLink className={`${styles.quoteCta} ds-btn-primary`} href="/contacts">Get a quote</SiteLink>
         </section>
       </div>
       {total > 0 && !drawerOpen && <button className={styles.cartBar} type="button" data-shop-cart-open aria-haspopup="dialog" onClick={openDrawer}><span>{`${total} in cart, ${amount === null ? "prices pending" : `${formatShopMoney(withVat(amount))} incl. VAT`}`}</span><span className={styles.cartBarAction}>View cart</span></button>}

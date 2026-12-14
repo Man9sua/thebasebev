@@ -154,7 +154,7 @@
 }
 
 .body a:hover {
-  color: var(--tbb-rd-red-dark) !important;
+  color: var(--ds-ink) !important;
 }
 
 .unavailable :global(.tbb-label) {

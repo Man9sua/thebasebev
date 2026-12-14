@@ -28,35 +28,34 @@
   --v2-ease: cubic-bezier(0.45, 0, 0.55, 1);
 }
 
-/* Pages: white, cream only for alternating sections. */
-html .tbb:has(> main.v2), html .tbb:has(main.v2) { background: var(--ds-white); }
-.v2 { --ds-paper: var(--ds-cream); --pp-bg: var(--ds-white); background: var(--ds-white); }
+/* Pages: white, cream only for alternating sections (--ds-paper is the cream). */
+.tbb { --tbb-rd-paper: var(--ds-cream); --pp-bg: var(--ds-white); }
 
 /* Type: Exo 2 900 uppercase only for H1 and huge numbers; H2 800 in sentence case. */
-html .tbb .v2 h2 {
-  font-weight: 800 !important;
-  text-transform: none !important;
-  letter-spacing: -0.01em !important;
-}
-.v2 p { line-height: 1.6; }
-.v2 .v2-measure { max-width: 640px; }
+html .tbb h2 { letter-spacing: -0.01em !important; }
+.tbb p { line-height: 1.6; }
+.tbb .v2-measure { max-width: 640px; }
 
 /* Red stays for the logo, the main button and sale prices only. */
-.v2 .v2-num { font-weight: 900; font-size: 48px; line-height: 0.95; text-transform: uppercase; letter-spacing: -0.02em; color: var(--ds-ink); }
-@media (min-width: 768px) { .v2 .v2-num { font-size: 72px; } }
-.v2 .v2-cap { font-size: 15px; line-height: 1.4; color: var(--ds-muted); }
+.tbb .v2-num { font-weight: 900; font-size: 48px; line-height: 0.95; text-transform: uppercase; letter-spacing: -0.02em; color: var(--ds-ink); }
+@media (min-width: 768px) { .tbb .v2-num { font-size: 72px; } }
+.tbb .v2-cap { font-size: 15px; line-height: 1.4; color: var(--ds-muted); }
 
 /* Motion: barely there. */
-html .tbb .v2 :is(.ds-btn-primary, .ds-btn-secondary, button) { transition: transform 120ms var(--v2-ease), background-color 200ms var(--v2-ease); }
-html .tbb .v2 :is(.ds-btn-primary, .ds-btn-secondary, button):active { transform: scale(0.98); }
-.v2 .v2-zoom { overflow: hidden; }
-.v2 .v2-zoom img { transition: transform 300ms var(--v2-ease); }
-.v2 a:hover .v2-zoom img, .v2 .v2-zoom:hover img { transform: scale(1.03); }
+html .tbb :is(.ds-btn-primary, .ds-btn-secondary, button) { transition: transform 120ms var(--v2-ease), background-color 200ms var(--v2-ease); }
+html .tbb :is(.ds-btn-primary, .ds-btn-secondary, button):active { transform: scale(0.98); }
+.tbb .v2-zoom { overflow: hidden; }
+.tbb .v2-zoom img { transition: transform 300ms var(--v2-ease); }
+.tbb a:hover .v2-zoom img, .tbb .v2-zoom:hover img { transform: scale(1.03); }
 
-html.v2-reveal .v2 [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 400ms var(--v2-ease), transform 400ms var(--v2-ease); }
-html.v2-reveal .v2 [data-reveal][data-in] { opacity: 1; transform: none; }
+html.v2-reveal [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 400ms var(--v2-ease), transform 400ms var(--v2-ease); }
+html.v2-reveal [data-reveal][data-in] { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  html.v2-reveal .v2 [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .v2 .v2-zoom img, html .tbb .v2 button { transition: none; }
+  html.v2-reveal [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .tbb .v2-zoom img, html .tbb button { transition: none; }
 }
-.v2 { --tbb-rd-paper: var(--ds-cream); }
+
+/* Form errors under each field (FieldErrors). Red is allowed here: it is a warning. */
+.ds-field-error { display: block; margin-top: 2px; color: var(--ds-red); font-size: 13px; font-weight: 500; line-height: 1.4; }
+.tbb [aria-invalid="true"]:not([type="checkbox"]) { border-color: var(--ds-red) !important; }
+.tbb input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--ds-red); outline-offset: 2px; }

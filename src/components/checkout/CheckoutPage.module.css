@@ -12,7 +12,7 @@
 .logo svg { display: block; height: 48px; width: auto; }
 .secure { display: inline-flex; align-items: center; gap: 6px; color: var(--ds-muted, #6b6760); font-size: 14px; font-weight: 600; }
 .back { justify-self: end; display: inline-flex; align-items: center; gap: 4px; color: var(--ds-ink); font-size: 15px; font-weight: 600; text-decoration: none; }
-.back:hover { color: var(--ds-red, #e3141b); }
+.back:hover { color: var(--ds-ink); }
 
 .main { box-sizing: border-box; max-width: 1200px; margin-inline: auto; padding: 32px var(--ds-gutter, 16px) 120px; }
 .title { margin: 0 0 24px !important; }
@@ -93,7 +93,7 @@
 .quantity button:disabled { opacity: .35; cursor: default; }
 .quantity input { width: 40px; height: 34px; border: 0; background: none; font: inherit; font-size: 15px; text-align: center; }
 .remove { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--ds-muted); font: inherit; font-size: 13px; font-weight: 500; text-transform: none; letter-spacing: 0; cursor: pointer; }
-.remove:hover { color: var(--ds-red, #e3141b); }
+.remove:hover { color: var(--ds-ink); }
 .linePrice { font-size: 15px; white-space: nowrap; }
 
 .freeBar p { margin: 0 0 8px !important; font-size: 14px; font-weight: 600; }

@@ -118,7 +118,7 @@
 }
 
 .links a:not(.button):hover {
-  color: var(--tbb-rd-red);
+  color: var(--ds-ink);
 }
 
 @media (max-width: 767px) {

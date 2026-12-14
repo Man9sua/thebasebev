@@ -3,6 +3,9 @@ import { BrandMarkStacked } from "@/components/site/BrandMarkStacked";
 import { SiteLink } from "@/components/site/SiteLink";
 import { COMPANY, FOOTER_LINKS, SOCIAL_LINKS } from "@/lib/site-config";
 import styles from "./SiteFooter.module.css";
+import { RevealOnScroll } from "@/components/site/RevealOnScroll";
+import { CartAddedPanel } from "@/components/cart/CartAddedPanel";
+import { FieldErrors } from "@/components/forms/FieldErrors";
 
 function SocialIcon({ label }: { label: string }) {
   if (label === "Instagram") {
@@ -64,6 +67,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
+    <>
     <footer data-surface="dark" className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.top}>
@@ -142,5 +146,10 @@ export function SiteFooter() {
 
       </div>
     </footer>
+    {/* Site-wide V2 behaviour: sections fade in once; a side panel opens after Add to cart. */}
+    <RevealOnScroll />
+    <CartAddedPanel />
+    <FieldErrors />
+    </>
   );
 }

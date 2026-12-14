@@ -231,7 +231,7 @@
 }
 
 .resultBar button:hover {
-  color: var(--tbb-rd-red-dark);
+  color: var(--ds-ink);
 }
 
 .grid {

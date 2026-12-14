@@ -343,7 +343,7 @@
 .dark .steps p { color: rgb(255 255 255 / 0.8); }
 
 .stepNo {
-  color: var(--h-red);
+  color: var(--ds-ink);
   font-family: var(--tbb-font-slogan);
   font-size: 40px;
   line-height: 1;

@@ -6,6 +6,7 @@ import { SiteLink } from "@/components/site/SiteLink";
 import catalogTiles from "@/data/catalog-tiles.json";
 import { CATALOG_PRODUCTS } from "@/data/catalog";
 import styles from "./DistributorsPage.module.css";
+import { Timeline } from "@/components/site/Timeline";
 import { ChevronRight } from "@/components/site/Icons";
 
 const tiles = catalogTiles as Record<string, { image: string; source: string }>;
@@ -134,21 +135,7 @@ export function DistributorsPage() {
   return (
     <main className={styles.page}>
       <section className={styles.hero} aria-labelledby="dist-title" data-hero>
-        <span className={styles.heroFrame} aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className={styles.heroPhoto}
-            src="/images/distributors-hero-truck.webp"
-            srcSet="/images/distributors-hero-truck.webp 1280w, /images/distributors-hero-truck-2x.webp 2400w"
-            sizes="100vw"
-            alt=""
-            width={2400}
-            height={1696}
-            fetchPriority="high"
-            decoding="async"
-          />
-        </span>
-        <span className={styles.heroVeil} aria-hidden="true" />
+        {/* Photo slot: a real photo of our trucks or warehouse goes here (no stock or AI photos). */}
 
         <div className={styles.heroInner}>
           <h1 id="dist-title" className={styles.heroTitle}>
@@ -225,17 +212,7 @@ export function DistributorsPage() {
             to your first sale
           </h2>
 
-          <ol className={styles.stepGrid}>
-            {STEPS.map((step, index) => (
-              <li key={step.title} className={styles.step}>
-                <span className={styles.stepNumber} aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className={styles.stepTitle}>{step.title}</h3>
-                <p className={styles.stepBody}>{step.body}</p>
-              </li>
-            ))}
-          </ol>
+          <Timeline items={STEPS} />
         </div>
       </section>
 
@@ -343,7 +320,7 @@ export function DistributorsPage() {
             </p>
             {/* The one place the marketing kit is offered: partners only. */}
             <p className={styles.sectionLede}>
-              <a className="ds-link" href="mailto:sales@thebasebev.com?subject=Marketing%20kit">Marketing kit for partners</a>: menu photos, delivery-app formats and descriptions in English and Arabic.
+              <a className={styles.kitLink} href="mailto:sales@thebasebev.com?subject=Marketing%20kit">Marketing kit for partners</a>: menu photos, delivery-app formats and descriptions in English and Arabic.
             </p>
 
             <div className={styles.formDirect}>

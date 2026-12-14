@@ -47,9 +47,9 @@ export const PRIVACY_POLICY: LegalDocument = {
         {
           kind: "ul",
           items: [
-            { strong: "Personal Data", text: " — Any information relating to an identified or identifiable natural person." },
-            { strong: "Data Processing", text: " — Operations performed on personal data, including collection, storage, use, or deletion." },
-            { strong: "User", text: " — Any individual or corporate entity accessing our website or placing commercial orders." },
+            { strong: "Personal Data", text: ": Any information relating to an identified or identifiable natural person." },
+            { strong: "Data Processing", text: ": Operations performed on personal data, including collection, storage, use, or deletion." },
+            { strong: "User", text: ": Any individual or corporate entity accessing our website or placing commercial orders." },
           ],
         },
       ],
