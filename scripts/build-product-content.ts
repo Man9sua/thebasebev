@@ -1,8 +1,8 @@
 // Generator for src/content/products/<sku>.json (one file per SKU) and the
 // typed index. It only copies facts that already exist in the repo: catalogue,
 // price list, product page specs and FAQ. Every field without a source stays
-// null and shows as "Coming soon" on the page. Run once; afterwards the JSON
-// files are edited by hand. Existing files are never overwritten.
+// null and shows as "Coming soon" on the page. Rerun after adding flavours or
+// pack photos; existing JSON files are never overwritten.
 import fs from "node:fs";
 import path from "node:path";
 import { CATALOG_PRODUCTS } from "../src/data/catalog";
@@ -39,6 +39,7 @@ function packShort(format: string, grams: number | null) {
 
 const files: string[] = [];
 const pathMap: Record<string, string> = {};
+const frontMap: Record<string, string> = {};
 for (const product of CATALOG_PRODUCTS) {
   const shop = SHOP_PRODUCTS.find((item) => item.slug === product.slug)!;
   const detail = (details as Record<string, Detail>)[product.slug];
@@ -88,6 +89,8 @@ for (const product of CATALOG_PRODUCTS) {
     files.push(id);
     const stored = JSON.parse(fs.readFileSync(file, "utf8")) as { lineRoute: string; slug: string };
     pathMap[`${product.slug}|${flavour}`] = `${stored.lineRoute}/${stored.slug}`;
+    const front = `/images/products/${id}/01-400.webp`;
+    if (fs.existsSync(path.join("public", front))) frontMap[`${product.slug}|${flavour}`] = front;
   }
 }
 const ident = (id: string, index: number) => `p${index}`;
@@ -99,4 +102,6 @@ export const PRODUCT_FILES: readonly unknown[] = [${files.map(ident).join(", ")}
 fs.writeFileSync(path.join(out, "files.ts"), index);
 // Small line|flavour → page map for client components (shop grid), so they do not load every SKU file.
 fs.writeFileSync(path.join("src", "data", "sku-paths.json"), `${JSON.stringify(pathMap, null, 2)}\n`);
+// Same keys → 400 px pack front for shop cards, only where the SKU has its own photo.
+fs.writeFileSync(path.join("src", "data", "sku-fronts.json"), `${JSON.stringify(frontMap, null, 2)}\n`);
 console.log(`${files.length} SKU files in ${out}`);

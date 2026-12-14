@@ -1,0 +1,65 @@
+{
+  "id": "matcha-pistachio-500g",
+  "sku": null,
+  "slug": "matcha-pistachio-500g",
+  "line": "matcha",
+  "lineName": "Matcha",
+  "lineRoute": "/matcha",
+  "flavour": "Pistachio",
+  "name": "Matcha Pistachio 500 g",
+  "pack": "500 g pouch",
+  "packGrams": null,
+  "gtin": null,
+  "description": [
+    "Matcha is a vibrant, earthy drink loved for its rich flavor and smooth texture.",
+    "Our premix powder makes it easy to prepare, delivering the authentic taste of matcha without the need for whisking."
+  ],
+  "numbers": {
+    "dose": "20 g matcha base + 200 ml milk",
+    "cupsPerPack": "25 cups",
+    "prepTime": "30 sec",
+    "shelfLife": "18 months"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": [
+    {
+      "q": "Does your commercial matcha require specialized cold storage?",
+      "a": "Our premium matcha dry bases are engineered for total ambient stability. Hotel networks and boutique cafes can store bulk inventory on standard dry shelves for up to 18 months. This eliminates cold chain logistics and frees up refrigeration space in your kitchens."
+    },
+    {
+      "q": "How do we prevent the powder from clumping during peak hours?",
+      "a": "Traditional raw matcha requires slow manual whisking, which destroys speed of service during a morning rush. The Base applies advanced instantization technology to all our matcha blends. Your frontline staff can dissolve the powder perfectly in seconds using a standard espresso steam wand, ensuring zero clumps and absolute consistency."
+    },
+    {
+      "q": "Do we need traditional preparation tools to serve your matcha menu?",
+      "a": "Zero specialized tools are required. We specifically designed our commercial matcha solutions to integrate directly into your existing operational workflow. Your team can execute premium matcha lattes and frappes using the exact same pitchers and basic equipment already present on your coffee bar."
+    },
+    {
+      "q": "What is the exact yield and cost per serving for high volume locations?",
+      "a": "Commercial profitability relies on predictable unit economics. Our concentrated matcha formulations deliver exact gram to cup ratios. Procurement directors can accurately forecast their net margin per cup without worrying about raw material waste, ingredient spoilage, or barista overpouring."
+    },
+    {
+      "q": "How do you guarantee color and flavor consistency across a multiunit franchise?",
+      "a": "Basic culinary powders often yield a dull olive color and a harsh bitter taste that requires heavy sweetening. We strictly control our sensory baselines and blending processes to guarantee a vibrant green hue and a smooth profile across every single batch. A customer visiting your flagship location will experience the exact same premium quality as someone visiting a remote franchise branch."
+    },
+    {
+      "q": "Is this matcha suitable for automated dispensers and vending operations?",
+      "a": "Yes. We maintain tight control over the bulk density and flowability of our powders. The proprietary anticaking formulation prevents moisture buildup, allowing the powder to flow seamlessly through automated hoppers and commercial dispensing equipment without causing blockages."
+    }
+  ]
+}

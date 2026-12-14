@@ -1,0 +1,50 @@
+{
+  "id": "topping-salted-caramel-500g",
+  "sku": null,
+  "slug": "topping-salted-caramel-500g",
+  "line": "topping",
+  "lineName": "Topping",
+  "lineRoute": "/topping",
+  "flavour": "Salted Caramel",
+  "name": "Topping Salted Caramel 500 g",
+  "pack": "500 g pouch",
+  "packGrams": null,
+  "gtin": null,
+  "description": [],
+  "numbers": {
+    "dose": "100 g toppings base + 200 ml milk",
+    "cupsPerPack": "45 cups",
+    "prepTime": "1 min",
+    "shelfLife": "18 months"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": [
+    {
+      "q": "Will the topping sauces clog standard commercial dispensing pumps?",
+      "a": "Our toppings are formulated with highly controlled viscosity parameters. They flow smoothly through standard QSR pumping systems at room temperature, eliminating the need for heated dispensers or constant pump cleaning."
+    },
+    {
+      "q": "Do the toppings retain their structure on hot beverages?",
+      "a": "Yes. The structural integrity of our toppings ensures they rest perfectly on hot milk foam or whipped cream without immediately sinking, maintaining the premium visual appeal critical for social media marketing."
+    },
+    {
+      "q": "Are these toppings freeze - thaw stable for cold desserts?",
+      "a": "Absolutely. When applied to soft serve or frozen frappes, the toppings maintain their elasticity and flavor release, avoiding the brittle, waxy texture that inferior sauces develop under extreme cold."
+    }
+  ]
+}

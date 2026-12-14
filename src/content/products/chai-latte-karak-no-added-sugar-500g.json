@@ -1,0 +1,53 @@
+{
+  "id": "chai-latte-karak-no-added-sugar-500g",
+  "sku": null,
+  "slug": "chai-latte-karak-no-added-sugar-500g",
+  "line": "chai-latte",
+  "lineName": "Chai Latte",
+  "lineRoute": "/chai-latte",
+  "flavour": "Karak No Added Sugar",
+  "name": "Chai Latte Karak No Added Sugar 500 g",
+  "pack": "500 g pouch",
+  "packGrams": null,
+  "gtin": null,
+  "description": [
+    "Chai latte is a warm, spiced drink loved for its bold, comforting flavor.",
+    "Our premix powder makes it easy to prepare, delivering the authentic taste of chai without the need for extra spices."
+  ],
+  "numbers": {
+    "dose": "25 g chai latte base",
+    "cupsPerPack": "20 cups",
+    "prepTime": "30 Sec",
+    "shelfLife": "18 months"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": [
+    {
+      "q": "What equipment is required to serve this chai at scale?",
+      "a": "Zero specialized equipment is needed. The base dissolves instantly using a standard commercial steam wand or hot water dispenser. This allows large catering halls and bakeries to serve hundreds of cups per hour with entry level staff."
+    },
+    {
+      "q": "How does your dry chai blend compare to liquid concentrates?",
+      "a": "Liquid chai concentrates are heavy to transport and prone to spoilage once opened. Our dry Chai Latte base offers a massive reduction in shipping weight and features an 18 month ambient shelf life, drastically lowering your landed cost and daily waste logs."
+    },
+    {
+      "q": "Are the spice profiles authentic enough for premium boutique cafes?",
+      "a": "We utilize micro - encapsulation technology to lock in genuine cardamom, clove, and cinnamon extracts. The result is a bold, complex sensory profile that perfectly mirrors traditional brewing methods, satisfying even the most demanding consumer demographics."
+    }
+  ]
+}

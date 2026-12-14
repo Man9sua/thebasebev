@@ -58,9 +58,12 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
   const drinkPhoto = LINE_HERO[content.line]?.photo;
   const drinkSrcSet = drinkPhoto ? `${drinkPhoto.replace(/\.webp$/, "-480.webp")} 480w, ${drinkPhoto} 640w` : undefined;
   const drinkSizes = "(max-width: 767px) 80vw, 480px";
-  const photos = page.gallery.filter((frame) => frame.src);
+  // Frame 1 is the pack front; without it the line's drink photo leads and the other frames follow.
+  const front = page.gallery[0].src ? page.gallery[0] : null;
+  const extra = page.gallery.slice(1).filter((frame) => frame.src);
+  const drinkLead = !front && Boolean(drinkPhoto);
   // The hero photo is the LCP element: start it from <head>, before the JS chunks.
-  if (photos.length === 0 && drinkPhoto) preload(drinkPhoto, { as: "image", imageSrcSet: drinkSrcSet, imageSizes: drinkSizes, fetchPriority: "high" });
+  if (drinkLead && drinkPhoto) preload(drinkPhoto, { as: "image", imageSrcSet: drinkSrcSet, imageSizes: drinkSizes, fetchPriority: "high" });
   const numbers = ([["Dose", content.numbers.dose], ["Cups per pack", content.numbers.cupsPerPack], ["Prep time", content.numbers.prepTime], ["Shelf life", content.numbers.shelfLife]] as const)
     .filter(([, value]) => filled(value));
   const specs: [string, string | null][] = [["Ingredients", content.ingredients], ["Allergens", content.allergens], ["Storage", content.storage]];
@@ -85,19 +88,25 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
         <span aria-current="page">{content.name}</span>
       </nav>
 
-      <section className={`${styles.top} ${photos.length === 0 && drinkPhoto ? styles.topDrink : ""}`}>
+      <section className={`${styles.top} ${drinkLead && extra.length === 0 ? styles.topDrink : ""}`}>
         <div className={styles.gallery} aria-label="Product photos">
-          {photos.length > 0 ? photos.map((frame, index) => (
-            <figure key={frame.label} className={`${styles.frame} ${index === 0 ? styles.frameMain : ""}`}>
+          {front ? (
+            <figure className={`${styles.frame} ${styles.frameMain}`}>
               {/* eslint-disable-next-line @next/next/no-img-element -- static export, files ship pre-sized */}
-              <img src={frame.src!} alt={frame.alt} width={900} height={1200} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : undefined} />
+              <img src={front.src!} alt={front.alt} width={1200} height={1200} loading="eager" fetchPriority="high" />
             </figure>
-          )) : drinkPhoto ? (
+          ) : drinkLead ? (
             <figure className={`${styles.frame} ${styles.frameMain} ${styles.drinkFrame}`}>
               {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized drink cutout */}
-              <img src={drinkPhoto} srcSet={drinkSrcSet} sizes={drinkSizes} alt={`${content.lineName} drink made with The Base`} width={900} height={1200}  loading="eager" fetchPriority="high" />
+              <img src={drinkPhoto} srcSet={drinkSrcSet} sizes={drinkSizes} alt={`${content.lineName} drink made with The Base`} width={900} height={1200} loading="eager" fetchPriority="high" />
             </figure>
           ) : null}
+          {extra.map((frame) => (
+            <figure key={frame.label} className={styles.frame}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export, files ship pre-sized */}
+              <img src={frame.src!} alt={frame.alt} width={1200} height={1200} loading="lazy" />
+            </figure>
+          ))}
           {page.gallery.filter((frame) => !frame.src).map((frame) => (
             <figure key={frame.label} className={`${styles.frame} ${styles.previewOnly}`}>
               <div className={styles.placeholder} role="img" aria-label={`${frame.label}, photo coming soon`}><span>{frame.label}, photo coming soon</span></div>

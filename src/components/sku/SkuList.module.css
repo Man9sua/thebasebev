@@ -42,3 +42,5 @@ html :global(.tbb) .title {
   .cardLink { grid-template-columns: 1fr; }
   .thumb { grid-row: auto; width: 100%; height: 88px; margin-bottom: 6px; }
 }
+
+.packPhoto { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }

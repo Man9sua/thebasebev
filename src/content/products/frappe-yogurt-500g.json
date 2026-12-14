@@ -1,0 +1,52 @@
+{
+  "id": "frappe-yogurt-500g",
+  "sku": null,
+  "slug": "frappe-yogurt-500g",
+  "line": "frappe",
+  "lineName": "Frappe",
+  "lineRoute": "/frappe",
+  "flavour": "Yogurt",
+  "name": "Frappe Yogurt 500 g",
+  "pack": "500 g pouch",
+  "packGrams": null,
+  "gtin": null,
+  "description": [
+    "Frappe is a smooth, creamy blended drink, perfect for hot weather or as a dessert-style beverage."
+  ],
+  "numbers": {
+    "dose": "35 g frappe base + 20 g coffee + 150 g ice cubes + 200 ml milk + 60 g topping",
+    "cupsPerPack": "14 cups",
+    "prepTime": "1 min",
+    "shelfLife": "18 months"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": [
+    {
+      "q": "Will the blended frappe separate in high temperature environments?",
+      "a": "We utilize advanced hydrocolloid stabilizers in all our frappe bases. This ensures the ice and liquid remain perfectly bound together, guaranteeing a premium texture for outdoor catering events and busy food trucks operating in extreme summer heat."
+    },
+    {
+      "q": "How does the dry frappe base impact equipment lifespan?",
+      "a": "Our powders are engineered to minimize friction and wear on commercial blender blades. The high dispersibility reduces blending times, cutting energy consumption and extending the operational life of your capital equipment."
+    },
+    {
+      "q": "Can we customize the sweetness level for regional franchise markets?",
+      "a": "Yes. Our frappe foundation provides a balanced base matrix. Franchise operators can easily adjust the final sugar ratios to meet local consumer preferences without compromising the core structural integrity of the drink."
+    }
+  ]
+}

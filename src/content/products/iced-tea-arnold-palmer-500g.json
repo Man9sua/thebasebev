@@ -1,0 +1,52 @@
+{
+  "id": "iced-tea-arnold-palmer-500g",
+  "sku": null,
+  "slug": "iced-tea-arnold-palmer-500g",
+  "line": "iced-tea",
+  "lineName": "Iced Tea",
+  "lineRoute": "/iced-tea",
+  "flavour": "Arnold Palmer",
+  "name": "Iced Tea Arnold Palmer 500 g",
+  "pack": "500 g pouch",
+  "packGrams": null,
+  "gtin": null,
+  "description": [
+    "Iced tea is a refreshing, cool drink with a clean, crisp flavor that’s perfect for hot days."
+  ],
+  "numbers": {
+    "dose": "20 g iced tea base + 100 g ice cubes",
+    "cupsPerPack": "25 cups",
+    "prepTime": "30 sec",
+    "shelfLife": "18 months"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": [
+    {
+      "q": "How does this solution solve the batch brewing spoilage problem?",
+      "a": "Traditional loose leaf batch brewing forces managers to predict daily demand, often leading to massive end - of - day liquid waste. Our instant Iced Tea base allows your staff to prepare exact volumes on demand, driving your daily shrinkage down to near zero."
+    },
+    {
+      "q": "Does the tea base cloud or separate when stored over ice?",
+      "a": "We use high - clarity tea extracts that maintain absolute visual transparency. Your iced tea will never look cloudy or develop muddy sediment at the bottom of the glass, preserving a premium presentation for high - end dining environments."
+    },
+    {
+      "q": "Are the fruit profiles synthetic or natural?",
+      "a": "We prioritize natural fruit extracts and stable flavor encapsulation. This provides a crisp, authentic fruit profile that appeals to health - conscious consumers without the artificial aftertaste found in basic commercial syrups."
+    }
+  ]
+}
