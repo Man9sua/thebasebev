@@ -77,6 +77,7 @@ export const FOOTER_LINKS = {
     { label: "R&D", href: "/rnd" },
     { label: "Showroom & tasting", href: "/showroom" },
     { label: "Contacts", href: "/contacts" },
+    { label: "Careers", href: "/careers" },
   ],
   resources: [
     { label: "Recipes", href: "/recipes" },

@@ -1,0 +1,52 @@
+{
+  "sub_recipe": null,
+  "tags": [
+    "cold foam"
+  ],
+  "published_at": "2026-11-14",
+  "updated_at": "2026-12-14",
+  "cup_ml": 355,
+  "temperature": "cold",
+  "season": [
+    "all_year",
+    "summer"
+  ],
+  "dairy_free": false,
+  "sugar_free": false,
+  "slug": "iced-peach-mango-cream-tea",
+  "title": "Iced Peach Mango Cream Tea",
+  "intro": "Peach mango iced tea over ice with a 50 g Light Vanilla Cream crown, in a 12 oz cup.",
+  "image": "/images/recipes/iced-peach-mango-cream-tea.webp",
+  "image_alt": "Peach mango iced tea with a vanilla cream top",
+  "line": "iced-tea",
+  "drink_type": "iced_tea",
+  "prep_time_min": 3,
+  "ingredients": [
+    {
+      "name": "Peach Mango iced tea base",
+      "amount": 20,
+      "unit": "g"
+    },
+    {
+      "name": "Cold water",
+      "amount": 170,
+      "unit": "ml"
+    },
+    {
+      "name": "Ice",
+      "amount": 80,
+      "unit": "g"
+    },
+    {
+      "name": "Light Vanilla Cream",
+      "amount": 50,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Shake 20 g iced tea base with 170 ml cold water until dissolved.",
+    "Fill the cup with 80 g ice and pour in the tea, leaving 10 ml headroom.",
+    "Top with 50 g Light Vanilla Cream."
+  ],
+  "products": []
+}

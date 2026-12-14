@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { AboutHero } from "@/components/about/AboutHero";
 import { AboutQuality } from "@/components/about/AboutQuality";
-import { CareersSection } from "@/components/about/CareersSection";
 import { AboutFaq } from "@/components/about/AboutFaq";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -64,7 +63,6 @@ export function AboutPage() {
       <div id="quality-control"><AboutQuality /></div>
       <Lab />
       <Manufacturing />
-      <CareersSection />
       <AboutFaq />
     </main>
   );

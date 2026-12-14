@@ -10,6 +10,7 @@ import { ProductRecipes } from "@/components/recipes/RecipePages";
 import { recipesForProduct } from "@/lib/recipes";
 import { getShopProduct } from "@/data/shop";
 import { LINE_HERO } from "@/data/line-hero";
+import { preload } from "react-dom";
 import { LINE_NUTRITION } from "@/data/line-nutrition";
 import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { HomeAddToCart } from "@/components/home/HomeAddToCart";
@@ -55,7 +56,11 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
   const hasLineRecipe = Object.values(LINE_RECIPES[content.line] ?? {}).some(Boolean);
   const lineNutrition = content.nutrition ? null : LINE_NUTRITION[content.line]?.[0] ?? null;
   const drinkPhoto = LINE_HERO[content.line]?.photo;
+  const drinkSrcSet = drinkPhoto ? `${drinkPhoto.replace(/\.webp$/, "-480.webp")} 480w, ${drinkPhoto} 640w` : undefined;
+  const drinkSizes = "(max-width: 767px) 80vw, 480px";
   const photos = page.gallery.filter((frame) => frame.src);
+  // The hero photo is the LCP element: start it from <head>, before the JS chunks.
+  if (photos.length === 0 && drinkPhoto) preload(drinkPhoto, { as: "image", imageSrcSet: drinkSrcSet, imageSizes: drinkSizes, fetchPriority: "high" });
   const numbers = ([["Dose", content.numbers.dose], ["Cups per pack", content.numbers.cupsPerPack], ["Prep time", content.numbers.prepTime], ["Shelf life", content.numbers.shelfLife]] as const)
     .filter(([, value]) => filled(value));
   const specs: [string, string | null][] = [["Ingredients", content.ingredients], ["Allergens", content.allergens], ["Storage", content.storage]];
@@ -90,7 +95,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
           )) : drinkPhoto ? (
             <figure className={`${styles.frame} ${styles.frameMain} ${styles.drinkFrame}`}>
               {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized drink cutout */}
-              <img src={drinkPhoto} alt={`${content.lineName} drink made with The Base`} width={900} height={1200} loading="eager" fetchPriority="high" />
+              <img src={drinkPhoto} srcSet={drinkSrcSet} sizes={drinkSizes} alt={`${content.lineName} drink made with The Base`} width={900} height={1200}  loading="eager" fetchPriority="high" />
             </figure>
           ) : null}
           {page.gallery.filter((frame) => !frame.src).map((frame) => (
@@ -211,7 +216,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
               return (
                 <li key={item.path} className={styles.pairedCard}>
                   <SiteLink href={item.path} className={styles.pairedThumb} tabIndex={-1} aria-hidden="true">
-                    {shop && <ShopPackImage product={shop} sizes="72px" />}
+                    {shop && <ShopPackImage product={shop} sizes="72px" thumb />}
                   </SiteLink>
                   <SiteLink href={item.path} className={styles.pairedName}>{item.content.name}</SiteLink>
                   <span className={styles.pairedMeta}>{item.unitAmount === null ? item.content.lineName : formatInclVat(item.unitAmount)}</span>
