@@ -1,67 +1,44 @@
 .section {
   padding: clamp(2.5rem, 6vw, 4.5rem) var(--ds-page-pad);
-  background: var(--tbb-rd-paper, #f7f4ee);
-  color: var(--tbb-rd-ink, #161616);
-  font-family: var(--tbb-font-body);
+  background: var(--ds-white);
+  color: var(--ds-ink);
 }
 
-.title {
+html :global(.tbb) .title {
   max-width: var(--ds-container);
-  margin: 0 auto 1.25rem;
-  font-family: var(--tbb-font-heading);
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0 auto 12px !important;
+  font-size: clamp(1.75rem, 3vw, 2.5rem) !important;
+  font-weight: 800 !important;
+  text-transform: none !important;
 }
+
+.note { margin: 0 auto 24px !important; max-width: var(--ds-container); color: var(--ds-muted); font-size: 15px; line-height: 1.6 !important; }
+.note a { color: var(--ds-ink); text-decoration: underline; text-underline-offset: 3px; }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 12px;
   max-width: var(--ds-container);
   margin: 0 auto;
   padding: 0;
   list-style: none;
 }
 
-.card {
-  display: grid;
-  gap: 0.25rem;
-  height: 100%;
-  padding: 1rem;
-  border: 1px solid var(--tbb-rd-field-line, #e3ded5);
-  border-radius: 0.875rem;
-  background: #ffffff;
-  color: inherit;
-  text-decoration: none;
+/* Card on the line tint, no frame: pack, name, pack size, price, Add. */
+.card { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 16px; background: var(--tint, var(--ds-cream)); }
+.cardLink { display: grid; grid-template-columns: 56px 1fr; grid-template-rows: auto auto auto; column-gap: 12px; row-gap: 2px; align-items: center; color: inherit; text-decoration: none; }
+.thumb { grid-row: 1 / span 3; display: grid; place-items: center; width: 56px; height: 72px; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; transition: transform 300ms cubic-bezier(0.45, 0, 0.55, 1); }
+.cardLink:hover .thumb img { transform: scale(1.03); }
+.name { font-weight: 700; line-height: 1.3; }
+.meta { color: var(--ds-muted); font-size: 14px; }
+.price { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.card > :last-child { width: 100%; margin-top: auto; }
+
+@media (max-width: 599px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .card { padding: 12px; }
+  .cardLink { grid-template-columns: 1fr; }
+  .thumb { grid-row: auto; width: 100%; height: 88px; margin-bottom: 6px; }
 }
-
-.name {
-  font-weight: 600;
-}
-
-.meta {
-  color: #55524c;
-  font-size: 0.875rem;
-}
-
-.price {
-  margin-top: 0.25rem;
-  font-size: 0.9375rem;
-}
-
-@media (hover: hover) {
-  .card:hover {
-    border-color: var(--tbb-rd-ink, #161616);
-  }
-}
-
-.note { margin: -8px auto 20px !important; max-width: var(--ds-container); color: var(--ds-muted, #6b6760); font-size: 15px; line-height: 1.6 !important; }
-.note a { color: var(--ds-ink); text-decoration: underline; text-underline-offset: 3px; }
-
-/* Design V2: cards on the line tint, no frame. */
-:global(.v2) ~ .section { background: var(--ds-white); }
-html :global(.tbb) :global(.v2) ~ .section .title { font-weight: 800 !important; text-transform: none !important; }
-:global(.v2) ~ .section .card { border: 0; background: var(--tint, var(--ds-cream)); transition: transform 300ms cubic-bezier(0.45, 0, 0.55, 1); }
-:global(.v2) ~ .section .card:hover { transform: translateY(-2px); }
-:global(.v2) ~ .section .note { margin: 0 auto 24px !important; }
-:global(.v2) ~ .section .title { margin-bottom: 12px; }
-@media (max-width: 599px) { :global(.v2) ~ .section .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

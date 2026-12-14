@@ -85,7 +85,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
         <span aria-current="page">{content.name}</span>
       </nav>
 
-      <section className={styles.top}>
+      <section className={`${styles.top} ${photos.length === 0 && drinkPhoto ? styles.topDrink : ""}`}>
         <div className={styles.gallery} aria-label="Product photos">
           {photos.length > 0 ? photos.map((frame, index) => (
             <figure key={frame.label} className={`${styles.frame} ${index === 0 ? styles.frameMain : ""}`}>

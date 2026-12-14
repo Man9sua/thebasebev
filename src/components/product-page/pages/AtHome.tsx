@@ -1,4 +1,4 @@
-import { ProductShopHero } from "../ProductShopHero";
+import { HeroWithFlavours as ProductShopHero } from "../HeroWithFlavours";
 import type { CSSProperties } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { Faq, cx, productPageStyles as styles } from "../blocks";

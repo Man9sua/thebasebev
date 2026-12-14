@@ -586,3 +586,7 @@
   .timeline li { padding-top: 0; }
   .timeline li::before { left: -32px; top: 6px; }
 }
+
+/* Trust strip: each label stays on one line. */
+.home .trustList li { white-space: nowrap; }
+@media (max-width: 760px) { .home .trustList { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; } .home .trustList li { justify-content: center; } }

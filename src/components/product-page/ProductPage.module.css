@@ -981,7 +981,7 @@ html :global(.tbb) .page:global(.v2) .title { text-transform: none !important; f
 .page:global(.v2) .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ds-line); border-bottom: 1px solid var(--ds-line); }
 .page:global(.v2) .stat { background: none; border-radius: 0; padding: 28px 20px 28px 0; }
 .page:global(.v2) .stat + .stat { padding-left: 20px; border-left: 1px solid var(--ds-line); }
-.page:global(.v2) .statValue { font-size: clamp(24px, 2vw, 30px); font-weight: 900; white-space: nowrap; }
+.page:global(.v2) .statValue { font-size: clamp(30px, 2.8vw, 44px); font-weight: 900; white-space: nowrap; }
 .page:global(.v2) .statLabel { font-size: 15px; }
 /* Preparation: the same strip, the cup is not a black card. */
 .page:global(.v2) .steps { gap: 0; border-top: 1px solid currentColor; }
@@ -1010,3 +1010,7 @@ html :global(.tbb) .page:global(.v2) .title { text-transform: none !important; f
 
 .cream { }
 .page:global(.v2) .infoMobile b { color: inherit !important; }
+
+/* Figures like the home page: the number big, the unit small and lowercase. */
+.statValue, .stepValue, .shelfValue { text-transform: none !important; }
+.figureUnit { font-size: 0.5em; font-weight: 800; letter-spacing: 0; }

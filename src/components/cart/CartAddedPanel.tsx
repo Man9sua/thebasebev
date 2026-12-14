@@ -5,12 +5,14 @@ import { useCart } from "@/components/cart/useCart";
 import { SiteLink } from "@/components/site/SiteLink";
 import { ProductPackshot } from "@/components/product/ProductPackshot";
 import { getShopProduct } from "@/data/shop";
-import { formatShopMoney, getShopUnitAmount, withVat } from "@/lib/shop-payment";
+import { formatShopMoney, getShopUnitAmount, SHOP_PAYMENT_PRICING, withVat } from "@/lib/shop-payment";
 import { CART_ADDED_EVENT, type CartAddedDetail } from "@/lib/cart-events";
 import styles from "./CartAddedPanel.module.css";
 
 
 // After "Add to cart" a side panel slides in with the item, the cart total and Checkout.
+const FREE_FROM = SHOP_PAYMENT_PRICING.uaeDelivery?.freeFromSubtotal ?? 0;
+
 export function CartAddedPanel() {
   const cart = useCart();
   const [added, setAdded] = useState<CartAddedDetail | null>(null);
@@ -36,6 +38,9 @@ export function CartAddedPanel() {
 
   const count = cart.items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = cart.items.reduce((sum, item) => sum + withVat(getShopUnitAmount(item.slug, undefined, item.flavor) ?? 0) * item.quantity, 0);
+  // Same rule as checkout: free delivery from the product subtotal excl. VAT.
+  const net = cart.items.reduce((sum, item) => sum + (getShopUnitAmount(item.slug, undefined, item.flavor) ?? 0) * item.quantity, 0);
+  const left = Math.max(0, FREE_FROM - net);
   const unit = added ? getShopUnitAmount(added.slug, undefined, added.flavor) : null;
   const line = added ? getShopProduct(added.slug) : undefined;
 
@@ -63,6 +68,14 @@ export function CartAddedPanel() {
           <dt>{count} {count === 1 ? "item" : "items"} in cart</dt>
           <dd>{formatShopMoney(subtotal)} <span>incl. VAT</span></dd>
         </dl>
+        {FREE_FROM > 0 && (
+          <div className={styles.delivery}>
+            <p>{left > 0 ? <><strong>{formatShopMoney(left)}</strong> to free delivery</> : "Free delivery on this order"}</p>
+            <div className={styles.track} role="progressbar" aria-label="Towards free delivery" aria-valuemin={0} aria-valuemax={FREE_FROM / 100} aria-valuenow={Math.min(net, FREE_FROM) / 100}>
+              <span style={{ width: `${Math.min(100, (net / FREE_FROM) * 100)}%` }} />
+            </div>
+          </div>
+        )}
         <SiteLink href="/checkout" className={`ds-btn-primary ${styles.checkout}`}>Checkout</SiteLink>
         <button type="button" className={styles.continue} onClick={() => setOpen(false)}>Continue shopping</button>
       </aside>

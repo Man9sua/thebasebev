@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { faqPage } from "@/lib/structured-data";
 import { NutritionTabs, type NutritionSet } from "./NutritionTabs";
-import { ProductShopHero } from "./ProductShopHero";
+import { HeroWithFlavours } from "./HeroWithFlavours";
 import styles from "./ProductPage.module.css";
 import { ChevronRight } from "@/components/site/Icons";
 
@@ -69,7 +69,18 @@ export function Hero({ slug, title, lead }: {
   title: ReactNode;
   lead: { desktop: ReactNode; mobile?: ReactNode };
 }) {
-  return <ProductShopHero slug={slug} title={title} lead={<Responsive {...lead} />} />;
+  return <HeroWithFlavours slug={slug} title={title} lead={<Responsive {...lead} />} />;
+}
+
+// Big figure, small lowercase unit: "30" + "sec", "18" + "months". Text values ("No whisk")
+// stay as words in sentence case.
+export function Figure({ value }: { value: ReactNode }) {
+  if (typeof value !== "string") return <>{value}</>;
+  const match = /^(\d[\d.,+]*)(?:\s*([A-Za-z°%][A-Za-z°% ]*))?$/.exec(value.trim());
+  if (!match) return <>{value}</>;
+  const [, number, unit] = match;
+  if (unit === "%") return <>{number}%</>;
+  return <>{number}{unit !== undefined && <span className={styles.figureUnit}>{"\u00a0"}{unit.toLowerCase().replace(/^°c$/, "°C")}</span>}</>;
 }
 
 export type Stat = { value: ReactNode; label: ReactNode };
@@ -79,7 +90,7 @@ export function Stats({ items, columns = 3, className }: { items: Stat[]; column
     <div className={cx(styles.stats, className)} style={{ "--cols": columns } as CSSProperties}>
       {items.map((item, i) => (
         <div key={i} className={styles.stat}>
-          <span className={styles.statValue}>{item.value}</span>
+          <span className={styles.statValue}><Figure value={item.value} /></span>
           <span className={styles.statLabel}>{item.label}</span>
         </div>
       ))}
@@ -97,7 +108,7 @@ export function Steps({ items, columns, className }: { items: Step[]; columns?: 
       {items.map((step, i) => (
         <div key={i} className={cx(styles.step, step.dark && styles.stepDark)}>
           <span className={styles.stepLabel}>{step.label}</span>
-          <span className={styles.stepValue}>{step.value}</span>
+          <span className={styles.stepValue}><Figure value={step.value} /></span>
         </div>
       ))}
     </div>
@@ -155,7 +166,7 @@ export function Shelf({
 }) {
   return (
     <div className={cx(styles.shelf, className)}>
-      <span className={styles.shelfValue}>{value}</span>
+      <span className={styles.shelfValue}><Figure value={value} /></span>
       <span className={styles.shelfText}>
         <Responsive desktop={text} mobile={mobileText} />
       </span>

@@ -83,8 +83,8 @@
 .flavorSelect select { height: 48px; padding: 0 14px; border: 1px solid #e2ded6; border-radius: 12px; background: #fff; color: #0e0e0e; font: inherit; font-size: 16px; font-weight: 500; }
 .purchase { display: flex; gap: 10px; }
 .purchase .add { flex: 1; }
-.whatsappButton { width: 100%; margin-top: 10px; color: #0e0e0e; }
-.textLinks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; font-size: 15px; font-weight: 600; }
+.whatsappButton { width: 100%; margin-top: 0; color: #0e0e0e; }
+.textLinks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 6px; font-size: 15px; font-weight: 600; }
 .textLinks a { display: inline-flex; align-items: center; gap: 6px; }
 .copy .price { font-size: 24px; }
 
@@ -108,3 +108,8 @@ html :global(.tbb) :global(.v2) .whatsappButton { color: inherit !important; }
   :global(.v2) .mainPhoto { order: 0; }
   :global(.v2) .drinkPhoto { height: 280px; width: 100%; }
 }
+/* Two equal buttons in one row, the text links below them. */
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+html :global(.tbb) .actions > a { width: 100%; min-width: 0; }
+.actions > .textLinks { grid-column: 1 / -1; }
+@media (max-width: 359px) { .actions { grid-template-columns: minmax(0, 1fr); } }

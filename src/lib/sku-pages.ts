@@ -3,6 +3,7 @@ import path from "node:path";
 import { SKU_CONTENT, type SkuContent } from "@/content/products";
 import prices from "@/data/shop-prices.json";
 import availability from "@/data/shop-payment-availability.json";
+import { keepUnits } from "@/lib/typography";
 
 // Gallery order. Files go to public/images/products/<sku id>/01.webp … 07.webp;
 // a missing file shows a grey 3:4 placeholder with this label.
@@ -56,7 +57,8 @@ function clip(value: string, max: number) {
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 }
 
-function build(content: SkuContent): SkuPage {
+function build(raw: SkuContent): SkuPage {
+  const content: SkuContent = { ...raw, name: keepUnits(raw.name), pack: keepUnits(raw.pack) };
   const { unitAmount, sellable } = priceFor(content);
   const gallery = GALLERY_FRAMES.map((label, index) => ({
     label,

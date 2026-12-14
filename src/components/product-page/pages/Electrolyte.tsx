@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { Faq, Section, Stats, cx, productPageStyles as styles } from "../blocks";
-import { ProductShopHero } from "../ProductShopHero";
+import { HeroWithFlavours as ProductShopHero } from "../HeroWithFlavours";
 import type { ProductPageProps } from "../types";
 import { UseCards, rangeStyles } from "./Range";
 import local from "./Electrolyte.module.css";
