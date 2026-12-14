@@ -121,3 +121,10 @@
 .specs a { text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; }
 .wrap > * { min-width: 0; }
 .related { min-width: 0; max-width: 100%; }
+
+.relatedThumb { display: contents; }
+/* Design V2: sentence-case titles, related lines on their own tint. */
+html :global(.tbb) :global(.v2) ~ .wrap .title { font-family: var(--ds-font); font-weight: 800 !important; text-transform: none !important; letter-spacing: -0.01em !important; }
+:global(.v2) ~ .wrap .custom { padding-inline: var(--ds-page-pad); }
+:global(.v2) ~ .wrap .relatedThumb { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--tint, var(--ds-cream)); overflow: hidden; }
+:global(.v2) ~ .wrap .relatedThumb img { width: 76%; height: 76%; object-fit: contain; border: 0; background: none; }

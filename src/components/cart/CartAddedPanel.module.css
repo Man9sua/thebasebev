@@ -1,0 +1,23 @@
+.root { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.root[data-open] { pointer-events: auto; }
+.scrim { position: absolute; inset: 0; border: 0; padding: 0; background: rgb(14 14 14 / 0.32); opacity: 0; transition: opacity 300ms cubic-bezier(0.45, 0, 0.55, 1); cursor: default; }
+.root[data-open] .scrim { opacity: 1; }
+.panel { position: absolute; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box; width: min(400px, 100vw); padding: 24px; background: var(--ds-white); box-shadow: -12px 0 40px rgb(14 14 14 / 0.12); transform: translateX(100%); transition: transform 400ms cubic-bezier(0.45, 0, 0.55, 1); }
+.root[data-open] .panel { transform: none; }
+.head { display: flex; align-items: center; justify-content: space-between; }
+html :global(.tbb) .title, .title { margin: 0 !important; font-size: 22px !important; font-weight: 800 !important; text-transform: none !important; }
+.close { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--ds-cream); color: var(--ds-ink); font-size: 24px; line-height: 1; cursor: pointer; }
+.item { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--ds-line); }
+.thumb { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 12px; overflow: hidden; }
+.thumb img { width: 80%; height: 80%; object-fit: contain; }
+.itemText { display: grid; gap: 2px; font-size: 15px; }
+.itemText strong { font-weight: 700; }
+.itemText span { color: var(--ds-muted); font-size: 14px; }
+.itemText .price { color: var(--ds-ink); font-weight: 600; }
+.total { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font-size: 15px; }
+.total dt { color: var(--ds-muted); }
+.total dd { margin: 0; font-size: 20px; font-weight: 800; }
+.total dd span { font-size: 13px; font-weight: 400; color: var(--ds-muted); }
+.checkout { width: 100%; }
+.continue { align-self: center; border: 0; background: none; color: var(--ds-ink); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .scrim, .panel { transition: none; } }

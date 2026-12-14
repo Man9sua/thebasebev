@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ProductPackshot } from "@/components/product/ProductPackshot";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
@@ -26,7 +26,8 @@ export function ProductShopHero({ slug, title, lead, specification }: {
   const whatsapp = `${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I have a question about ${product.name}.\nhttps://thebasebev.com/ae${product.route}?utm_source=whatsapp&utm_medium=line_hero`)}`;
 
   return (
-    <section className={styles.hero} aria-labelledby="product-title" data-product-shop-hero={slug}>
+    <section className={styles.hero} aria-labelledby="product-title" data-product-shop-hero={slug}
+      style={{ "--line": `var(--line-${slug})`, "--line-ink": `var(--line-${slug}-ink, var(--ds-ink))` } as CSSProperties}>
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
         <SiteLink href="/">Home</SiteLink><span aria-hidden="true">/</span>
         <SiteLink href="/shop">Products</SiteLink><span aria-hidden="true">/</span>

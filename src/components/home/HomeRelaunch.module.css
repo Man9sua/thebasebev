@@ -489,7 +489,6 @@
 
 /* Bestsellers: white cards, no colour fill. */
 .product { padding: 12px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius); background: var(--ds-white); }
-.productImage { background: var(--ds-white) !important; border-radius: 12px; }
 .productGrid { gap: var(--ds-gap); }
 .productPrice { font-size: 17px; }
 .productExcl { font-size: 13px; color: var(--ds-muted); }
@@ -517,16 +516,73 @@
 .lead p { color: var(--ds-muted); }
 
 /* Visual audit: one 1200 px container for every home section, hero included. */
-.home .heroFrame { max-width: var(--ds-container); }
+.home .heroFrame { max-width: none; }
 .home .section > * { max-width: var(--ds-container); margin-inline: auto; }
 /* The global h2 scale resets margins with !important; keep bare section titles on the container edge. */
 .home .section > h2.title { margin-inline: auto !important; }
 .home .trust { padding: 8px var(--ds-gutter) 0; }
 .home .trustList { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: var(--ds-container); gap: 12px; padding: 20px 0; font-size: 15px; }
 .home .trustList li { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
-.home .trustList svg { flex: none; color: var(--ds-red, #e3141b); }
+.home .trustList svg { flex: none; color: var(--ds-ink); }
 @media (max-width: 760px) {
   .home .trustList { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; font-size: 14px; }
   .home .trustList li { justify-content: flex-start; text-align: left; }
 }
 .home .drinkRow a span:last-child { white-space: nowrap; }
+
+/* ---------- Design V2 ---------- */
+/* Hero: a full-width band in the slide's line colour, no rounded card. */
+.hero { padding: var(--tbb-header-h) 0 0; }
+.heroFrame { max-width: none; border-radius: 0; }
+.heroSlide { padding: clamp(32px, 5vw, 80px) var(--ds-page-pad); min-height: clamp(440px, 40vw, 600px); }
+.heroTitle { color: var(--slide-ink, #fff) !important; font-weight: 900 !important; }
+.heroGlass { filter: drop-shadow(0 24px 28px rgb(0 0 0 / 0.18)); }
+.heroSlide .heroActions :global(.ds-btn-secondary) { color: inherit; }
+.heroDot { background: color-mix(in srgb, currentColor 35%, transparent); }
+.heroDot[data-active] { background: currentColor; }
+.heroNav { color: #fff; }
+
+
+/* Shop by drink: each thumbnail on its line tint, no ring. */
+.drinkThumb { border: 0; background: var(--tint, var(--ds-cream)); }
+
+/* Product cards: line tint behind the pack, no frame. */
+.product { padding: 0; border: 0; background: transparent; display: flex; flex-direction: column; gap: 6px; }
+.home .productImage { display: block; aspect-ratio: 1; margin-bottom: 8px; padding: 12%; border-radius: 16px; background: var(--tint, var(--ds-cream)) !important; box-sizing: border-box; }
+.productImage img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Why a manufacturer: four huge numbers. */
+.numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 32px auto 0; padding: 0; list-style: none; }
+.numbers li { display: grid; gap: 12px; align-content: start; }
+.numbers :global(.v2-num) { white-space: nowrap; }
+.unit { margin-left: 8px; font-size: 0.4em; font-weight: 800; text-transform: none; letter-spacing: 0; }
+
+/* For your business: full-width link rows with 1 px dividers. */
+.rows { margin: 24px auto 0; padding: 0; list-style: none; border-top: 1px solid var(--ds-line); }
+.rows li { border-bottom: 1px solid var(--ds-line); }
+.row { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr 32px; align-items: center; gap: 24px; padding: 28px 0; color: var(--ds-ink); text-decoration: none; }
+.rowTitle { font-size: clamp(24px, 2.6vw, 36px); font-weight: 800; line-height: 1.1; }
+.rowText { color: var(--ds-muted); font-size: 15px; }
+.rowArrow { width: 28px; height: 28px; transition: transform 300ms cubic-bezier(0.45, 0, 0.55, 1); }
+.row:hover .rowArrow { transform: translateX(6px); }
+
+/* R&D: a thin timeline with four dots, no cards, no red numbers. */
+.timeline { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 40px auto 0; padding: 0; list-style: none; }
+.timeline::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 1px; background: rgb(255 255 255 / 0.3); }
+.timeline li { position: relative; display: grid; gap: 8px; padding-top: 36px; }
+.timeline li::before { content: ""; position: absolute; top: 0; left: 0; width: 15px; height: 15px; border-radius: 50%; background: #fff; }
+.timeline h3 { margin: 0; color: #fff; }
+.timeline p { margin: 0; color: rgb(255 255 255 / 0.75); font-size: 15px; line-height: 1.6; }
+
+@media (max-width: 767px) {
+  .heroSlide { grid-template-columns: minmax(0, 1fr); padding-block: 32px 56px; }
+  .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .row { grid-template-columns: 1fr 24px; gap: 6px 16px; padding: 20px 0; }
+  .rowTitle { grid-column: 1; }
+  .rowText { grid-column: 1; grid-row: 2; }
+  .rowArrow { grid-column: 2; grid-row: 1 / span 2; width: 24px; height: 24px; }
+  .timeline { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-left: 32px; }
+  .timeline::before { top: 0; bottom: 0; left: 7px; right: auto; width: 1px; height: auto; }
+  .timeline li { padding-top: 0; }
+  .timeline li::before { left: -32px; top: 6px; }
+}

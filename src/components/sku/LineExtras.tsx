@@ -2,6 +2,7 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { PRODUCTS } from "@/data/products";
 import { LINE_GROUPS, NO_PHOTO_LINES } from "@/lib/line-order";
 import styles from "./LineExtras.module.css";
+import type { CSSProperties } from "react";
 
 // Shared lower blocks of every line page (relaunch spec, point 5): matcha base vs
 // pure matcha, ingredients and certificates, custom flavour, related lines.
@@ -33,7 +34,7 @@ export function LineExtras({ line, name }: { line: string; name: string }) {
             <li key={product.slug}>
               <SiteLink href={product.route}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- 128 px thumbnails ship pre-sized */}
-                {!NO_PHOTO_LINES.has(product.slug) ? <img src={`/images/menu-${product.slug}.webp`} alt="" width={72} height={72} loading="lazy" decoding="async" /> : <span className={styles.letter} aria-hidden="true">{product.name.slice(0, 1)}</span>}
+                <span className={styles.relatedThumb} style={{ "--tint": `var(--line-${product.slug}-tint, var(--ds-cream))` } as CSSProperties}>{!NO_PHOTO_LINES.has(product.slug) ? <img src={`/images/menu-${product.slug}.webp`} alt="" width={72} height={72} loading="lazy" decoding="async" /> : <span className={styles.letter} aria-hidden="true">{product.name.slice(0, 1)}</span>}</span>
                 <span>{product.name}</span>
               </SiteLink>
             </li>

@@ -3,6 +3,7 @@ import { formatInclVat } from "@/lib/shop-payment";
 import { skuPagesForLine } from "@/lib/sku-pages";
 import { LineExtras } from "./LineExtras";
 import styles from "./SkuList.module.css";
+import type { CSSProperties } from "react";
 
 // Every flavour of a line, linking to its SKU page. Shown on the line page.
 export function SkuList({ line, name }: { line: string; name: string }) {
@@ -10,7 +11,7 @@ export function SkuList({ line, name }: { line: string; name: string }) {
   if (!pages.length) return <LineExtras line={line} name={name} />;
   return (
     <>
-    <section id="flavours" className={styles.section} aria-labelledby={`sku-list-${line}`}>
+    <section id="flavours" className={styles.section} aria-labelledby={`sku-list-${line}`} style={{ "--tint": `var(--line-${line}-tint, var(--ds-cream))` } as CSSProperties}>
       <h2 id={`sku-list-${line}`} className={styles.title}>{name}: all flavours</h2>
       {line === "matcha" && (
         <p className={styles.note}>

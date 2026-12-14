@@ -50,7 +50,7 @@ export function Section({
   label,
 }: WithClass & { title: ReactNode; side?: ReactNode; children?: ReactNode; label: string }) {
   return (
-    <section id={label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")} className={cx(styles.section, className)} style={style} aria-label={label}>
+    <section id={label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")} className={cx(styles.section, className)} style={style} aria-label={label} data-reveal>
       {side ? (
         <div className={styles.sectionHead}>
           <h2 className={styles.title}>{title}</h2>

@@ -56,3 +56,12 @@
 
 .note { margin: -8px auto 20px !important; max-width: var(--ds-container); color: var(--ds-muted, #6b6760); font-size: 15px; line-height: 1.6 !important; }
 .note a { color: var(--ds-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Design V2: cards on the line tint, no frame. */
+:global(.v2) ~ .section { background: var(--ds-white); }
+html :global(.tbb) :global(.v2) ~ .section .title { font-weight: 800 !important; text-transform: none !important; }
+:global(.v2) ~ .section .card { border: 0; background: var(--tint, var(--ds-cream)); transition: transform 300ms cubic-bezier(0.45, 0, 0.55, 1); }
+:global(.v2) ~ .section .card:hover { transform: translateY(-2px); }
+:global(.v2) ~ .section .note { margin: 0 auto 24px !important; }
+:global(.v2) ~ .section .title { margin-bottom: 12px; }
+@media (max-width: 599px) { :global(.v2) ~ .section .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

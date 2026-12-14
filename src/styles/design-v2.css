@@ -1,0 +1,62 @@
+/* Design V2 "Every flavour has its colour". Sample scope: pages whose <main> has .v2
+   (home and Matcha). Line colours are global tokens so any page can use them later. */
+
+:root {
+  --ds-cream: #faf6f0;
+
+  /* Line colours: the drink's own colour. --line-*-tint is the 12% card tone. */
+  --line-matcha: #7dbb83;          --line-matcha-tint: #edf6ee;          --line-matcha-ink: #0e0e0e;
+  --line-chocolate: #5a3a30;       --line-chocolate-tint: #f1ebe8;       --line-chocolate-ink: #ffffff;
+  --line-chai-latte: #b07a4f;      --line-chai-latte-tint: #f6efe9;      --line-chai-latte-ink: #ffffff;
+  --line-raf-coffee: #c9955f;      --line-raf-coffee-tint: #f8f1e9;      --line-raf-coffee-ink: #0e0e0e;
+  --line-cream-latte: #d9c3a5;     --line-cream-latte-tint: #f9f5ef;     --line-cream-latte-ink: #0e0e0e;
+  --line-frappe: #6b4a3a;          --line-frappe-tint: #f1ecea;          --line-frappe-ink: #ffffff;
+  --line-milkshake: #eba3b5;       --line-milkshake-tint: #fcf1f4;       --line-milkshake-ink: #0e0e0e;
+  --line-iced-tea: #f2b632;        --line-iced-tea-tint: #fef6e2;        --line-iced-tea-ink: #0e0e0e;
+  --line-cordial: #e5622c;         --line-cordial-tint: #fdeee8;         --line-cordial-ink: #ffffff;
+  --line-topping: #8e3b2e;         --line-topping-tint: #f4ebea;         --line-topping-ink: #ffffff;
+  --line-sugar-syrup: #e58fa0;     --line-sugar-syrup-tint: #fcf0f2;     --line-sugar-syrup-ink: #0e0e0e;
+  --line-jam: #8c2f45;             --line-jam-tint: #f4e9ec;             --line-jam-ink: #ffffff;
+  --line-colour-collection: #4a6fd1; --line-colour-collection-tint: #ebf0fb; --line-colour-collection-ink: #ffffff;
+  --line-tea: #4e6b47;             --line-tea-tint: #edf1ec;             --line-tea-ink: #ffffff;
+  --line-sugar-free: #9bb7a0;      --line-sugar-free-tint: #f2f6f3;      --line-sugar-free-ink: #0e0e0e;
+  --line-electrolyte: #3fa7c9;     --line-electrolyte-tint: #e9f5f9;     --line-electrolyte-ink: #0e0e0e;
+  --line-garnish: #c7a77a;         --line-garnish-tint: #f8f4ee;         --line-garnish-ink: #0e0e0e;
+  --line-vending: #7b6a5a;         --line-vending-tint: #f2f0ee;         --line-vending-ink: #ffffff;
+  --line-at-home: #74a1cb;         --line-at-home-tint: #eef4f9;         --line-at-home-ink: #0e0e0e;
+
+  --v2-ease: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+/* Pages: white, cream only for alternating sections. */
+html .tbb:has(> main.v2), html .tbb:has(main.v2) { background: var(--ds-white); }
+.v2 { --ds-paper: var(--ds-cream); --pp-bg: var(--ds-white); background: var(--ds-white); }
+
+/* Type: Exo 2 900 uppercase only for H1 and huge numbers; H2 800 in sentence case. */
+html .tbb .v2 h2 {
+  font-weight: 800 !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+}
+.v2 p { line-height: 1.6; }
+.v2 .v2-measure { max-width: 640px; }
+
+/* Red stays for the logo, the main button and sale prices only. */
+.v2 .v2-num { font-weight: 900; font-size: 48px; line-height: 0.95; text-transform: uppercase; letter-spacing: -0.02em; color: var(--ds-ink); }
+@media (min-width: 768px) { .v2 .v2-num { font-size: 72px; } }
+.v2 .v2-cap { font-size: 15px; line-height: 1.4; color: var(--ds-muted); }
+
+/* Motion: barely there. */
+html .tbb .v2 :is(.ds-btn-primary, .ds-btn-secondary, button) { transition: transform 120ms var(--v2-ease), background-color 200ms var(--v2-ease); }
+html .tbb .v2 :is(.ds-btn-primary, .ds-btn-secondary, button):active { transform: scale(0.98); }
+.v2 .v2-zoom { overflow: hidden; }
+.v2 .v2-zoom img { transition: transform 300ms var(--v2-ease); }
+.v2 a:hover .v2-zoom img, .v2 .v2-zoom:hover img { transform: scale(1.03); }
+
+html.v2-reveal .v2 [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 400ms var(--v2-ease), transform 400ms var(--v2-ease); }
+html.v2-reveal .v2 [data-reveal][data-in] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.v2-reveal .v2 [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .v2 .v2-zoom img, html .tbb .v2 button { transition: none; }
+}
+.v2 { --tbb-rd-paper: var(--ds-cream); }
