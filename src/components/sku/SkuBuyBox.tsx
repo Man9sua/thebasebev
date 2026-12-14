@@ -6,6 +6,7 @@ import { useCountryCode } from "@/components/site/useCountryCode";
 import { useCart } from "@/components/cart/useCart";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
 import { addCartItem } from "@/lib/cart-store";
+import { CART_ADDED_EVENT } from "@/lib/cart-events";
 import { SITE_FACTS } from "@/content/site-facts";
 import styles from "./SkuPage.module.css";
 
@@ -92,7 +93,10 @@ export function SkuBuyBox(props: Props) {
             onClick={() => {
               const ok = addCartItem(props.line, props.flavour, quantity);
               setAdded(ok);
-              if (ok) track("add_to_cart", { item_id: props.sku, item_name: props.name, quantity, currency: "AED" });
+              if (ok) {
+                track("add_to_cart", { item_id: props.sku, item_name: props.name, quantity, currency: "AED" });
+                window.dispatchEvent(new CustomEvent(CART_ADDED_EVENT, { detail: { slug: props.line, flavor: props.flavour, name: props.name } }));
+              }
             }}
           >
             {added ? "Added to cart" : "Add to cart"}

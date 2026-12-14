@@ -42,10 +42,9 @@ export function MatchaPage({ product, assets }: ProductPageProps) {
 
   return (
     <main
-      className={styles.page}
+      className={`${styles.page} v2`}
       style={
         {
-          "--pp-bg": "#F6F4F0",
           "--pp-hero-bg": "#7DBB83",
           "--pp-hero-lead": "#18301B",
         } as CSSProperties
@@ -75,7 +74,7 @@ export function MatchaPage({ product, assets }: ProductPageProps) {
       </Section>
 
 
-      <Section title="How to prepare" label="How to prepare">
+      <Section title="How to prepare" label="How to prepare" className={styles.cream}>
         <Steps
           items={[
             { label: "Milk", value: "200 ml" },

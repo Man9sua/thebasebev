@@ -36,7 +36,7 @@ export const PRODUCTS: Product[] = [
     route: "/milkshake",
     name: "Milkshake",
     hyphenatedName: "Milk\u00ADshake",
-    headline: "Milkshake Base Powder — Thick, Creamy & Easy to Blend",
+    headline: "Milkshake Base Powder: Thick, Creamy & Easy to Blend",
     description:
       "Milkshake base powder for cafés and HoReCa: thick, creamy texture from a single scoop, no dairy prep and no waste.",
     image: "/images/tild6133-3232-4764-b264-653138376630__group_903_1.png",
@@ -47,7 +47,7 @@ export const PRODUCTS: Product[] = [
     slug: "matcha",
     route: "/matcha",
     name: "Matcha",
-    headline: "Matcha Beverage Base — Perfect for Cafés, Franchises & OEM",
+    headline: "Matcha Beverage Base: Perfect for Cafés, Franchises & OEM",
     description:
       "Matcha beverage base with a clean, balanced profile that holds its colour hot or iced, built for repeatable service.",
     image: "/images/tild3865-3461-4539-a437-323236316538__group_907_2.png",
@@ -71,7 +71,7 @@ export const PRODUCTS: Product[] = [
     name: "Iced Tea",
     headline: "Iced Tea Base for Refreshing, Crisp, Ready-to-Mix Beverages",
     description:
-      "Crisp iced tea base that mixes instantly and stays bright over ice — consistent from the first cup to the last.",
+      "Crisp iced tea base that mixes instantly and stays bright over ice, consistent from the first cup to the last.",
     image: "/images/tild3363-6566-4933-b332-643866313131__group_905_1.png",
     price: "28.60 AED",
     backgroundColor: "#d7bd64",
@@ -91,9 +91,9 @@ export const PRODUCTS: Product[] = [
     slug: "chai-latte",
     route: "/chai-latte",
     name: "Chai Latte",
-    headline: "Chai Latte Base — Authentic, Spiced, and Easy to Prepare",
+    headline: "Chai Latte Base: Authentic, Spiced, and Easy to Prepare",
     description:
-      "Authentic spiced chai latte base — full aromatic profile without brewing, steeping or waste.",
+      "Authentic spiced chai latte base, full aromatic profile without brewing, steeping or waste.",
     image: "/images/tild3862-3533-4437-b961-623838626563__group_902_1.png",
     price: "40.26 AED",
     backgroundColor: "#c2a899",
@@ -102,7 +102,7 @@ export const PRODUCTS: Product[] = [
     slug: "cordial",
     route: "/cordial",
     name: "Cordial",
-    headline: "Cordial Drink Powders — Add Bold Fruit & Spice Flavors",
+    headline: "Cordial Drink Powders: Add Bold Fruit & Spice Flavours",
     description:
       "Cordial powders for bold fruit and spice builds across mocktails, sodas and signature menu drinks.",
     image: "/images/tild3266-3831-4662-b132-393566336463__group_906_1.png",
@@ -115,7 +115,7 @@ export const PRODUCTS: Product[] = [
     name: "Sugar Syrup",
     headline: "Sugar Syrup for Cafés, Bars & Beverage Brands",
     description:
-      "Consistent sugar syrup for cafés and bars — stable sweetness with no crystallisation behind the counter.",
+      "Consistent sugar syrup for cafés and bars, stable sweetness with no crystallisation behind the counter.",
     image: "/images/tild3762-6437-4936-b831-353461653538__group_911_1.png",
     price: "16.86 AED",
     backgroundColor: "#f1d1b4",
@@ -137,7 +137,7 @@ export const PRODUCTS: Product[] = [
     name: "Raf Coffee",
     headline: "Raf Coffee",
     description:
-      "Raf coffee base — the signature creamy, lightly sweet profile, ready in one step.",
+      "Raf coffee base, the signature creamy, lightly sweet profile, ready in one step.",
     image: "/images/tild3465-3139-4036-b037-343164383039__group_798.png",
     price: "26.95 AED",
     backgroundColor: "#c8a887" ,
@@ -146,7 +146,7 @@ export const PRODUCTS: Product[] = [
     slug: "cream-latte",
     route: "/cream-latte",
     name: "Cream Latte",
-    headline: "Cream Latte Base — Rich, Smooth, and Easy to Prepare",
+    headline: "Cream Latte Base: Rich, Smooth, and Easy to Prepare",
     description:
       "Cream latte base with a rounded dairy body that holds through steaming and over ice.",
     image: "/images/tild6532-6131-4765-a162-316663316136__mask_group_96.png",
@@ -181,7 +181,7 @@ export const PRODUCTS: Product[] = [
     name: "Garnish",
     headline: "Professional Garnishes for Beverages and Desserts",
     description:
-      "Garnishes built for service speed — consistent size, colour and shelf life across every cover.",
+      "Garnishes built for service speed, consistent size, colour and shelf life across every cover.",
     image: "/images/tild6564-3935-4536-b739-306432633831__group_890_1.png",
     price: "7.20 AED",
     backgroundColor: "#ebe2d2",
@@ -203,7 +203,7 @@ export const PRODUCTS: Product[] = [
     name: "Vending",
     headline: "Vending Machine Drink Powders for Automatic Dispensing",
     description:
-      "Free-flowing powders formulated for automatic dispensing — no bridging, no clogging, consistent dose.",
+      "Free-flowing powders formulated for automatic dispensing, no bridging, no clogging, consistent dose.",
     image: "/images/tild6439-3835-4139-b932-323831386638__group_912_1.png",
     price: null,
     backgroundColor: "#583d35",

@@ -116,7 +116,7 @@
 }
 
 .settingsLink:hover {
-  color: var(--tbb-rd-red);
+  color: var(--ds-ink);
 }
 
 .banner button:focus-visible,

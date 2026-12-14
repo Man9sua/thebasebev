@@ -1,6 +1,6 @@
 import { LINE_NUTRITION } from "@/data/line-nutrition";
 import type { CSSProperties } from "react";
-import { ProductShopHero } from "../ProductShopHero";
+import { HeroWithFlavours as ProductShopHero } from "../HeroWithFlavours";
 import { SiteLink } from "@/components/site/SiteLink";
 import {
   Faq,

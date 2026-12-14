@@ -28,6 +28,7 @@
 .card { padding: 12px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius); background: var(--ds-white); }
 .image { display: grid; place-items: center; background: var(--ds-paper) !important; border-radius: 12px; }
 .thumb { width: 50%; height: auto; object-fit: contain; }
+.packPhoto { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .name { color: var(--ds-ink); }
 .excl { font-size: 13px; color: var(--ds-muted); }
 .card :is(a, button)[class~="ds-btn-sm"] { align-self: flex-start; margin-top: 8px; color: var(--ds-ink); }
@@ -53,3 +54,10 @@
   .lineGrid { grid-template-columns: minmax(0, 1fr); }
   .bar { flex-wrap: wrap; }
 }
+
+/* Design V2: cards without frames, photo on the line tint, image zoom 3% on hover. */
+.card, .lineCard { padding: 0; border: 0; background: transparent; }
+.image, .lineImage { background: var(--tint, var(--ds-cream)) !important; }
+.lineCopy { padding: 12px 0 0; }
+.image img, .lineImage img { transition: transform 300ms cubic-bezier(0.45, 0, 0.55, 1); }
+.card:hover .image img, .lineCard:hover .lineImage img { transform: scale(1.03); }

@@ -1,21 +1,36 @@
+import type { CSSProperties } from "react";
+import { NotFoundSearch } from "@/components/site/NotFoundSearch";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteLink } from "@/components/site/SiteLink";
+import { PRODUCTS } from "@/data/products";
 import styles from "./not-found.module.css";
+
+const LINES = ["matcha", "chocolate", "milkshake", "iced-tea"].flatMap((slug) => PRODUCTS.filter((product) => product.slug === slug));
 
 export default function NotFound() {
   return (
-    <main className={styles.page}>
-      <SiteLink className={styles.logo} href="/" aria-label="The Base home">
-        <span className={styles.the}>the</span>
-        <span className={styles.base}>BASE</span>
-      </SiteLink>
-      <section className={styles.content}>
-        <p className={styles.code}>Error 404</p>
-        <h1>Page not found</h1>
-        <p>The page may have moved, or the address may be incorrect.</p>
-        <SiteLink className={styles.button} href="/">
-          Return to homepage
-        </SiteLink>
-      </section>
-    </main>
+    <div className="tbb">
+      <SiteHeader />
+      <main className={styles.page}>
+        <section className={styles.content}>
+          <h1 className={styles.title}>Page not found</h1>
+          <p>The page may have moved, or the address may be incorrect. Search the site or start from a product line.</p>
+          <NotFoundSearch />
+        </section>
+        <ul className={styles.lines}>
+          {LINES.map((line) => (
+            <li key={line.slug}>
+              <SiteLink href={line.route} className={styles.line} style={{ "--tint": `var(--line-${line.slug}-tint)` } as CSSProperties}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized drink cutout */}
+                <img src={`/images/glass-${line.slug}-480.webp`} alt="" width={480} height={760} loading="lazy" />
+                <span>{line.name}</span>
+              </SiteLink>
+            </li>
+          ))}
+        </ul>
+      </main>
+      <SiteFooter />
+    </div>
   );
 }

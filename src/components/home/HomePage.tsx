@@ -18,7 +18,10 @@ import { recipeCards } from "@/lib/recipes";
 import { formatShopMoney, SHOP_PAYMENT_PRICING, UAE_DELIVERY_TIMING } from "@/lib/shop-payment";
 import { SKU_PAGES, type SkuPage } from "@/lib/sku-pages";
 import styles from "./HomeRelaunch.module.css";
-import { ChevronRight, ShieldCheck, ClipboardCheck, BadgeCheck, Store, Globe } from "@/components/site/Icons";
+import { ArrowRight, ShieldCheck, ClipboardCheck, BadgeCheck, Store, Globe } from "@/components/site/Icons";
+import type { CSSProperties } from "react";
+
+const tint = (line: string) => ({ "--tint": `var(--line-${line}-tint, var(--ds-cream))` }) as CSSProperties;
 
 const glass = (line: string, alt: string, width: number, height: number) => ({ src: `/images/glass-${line}.webp`, alt, width, height });
 
@@ -30,7 +33,7 @@ const SLIDES: readonly HeroSlide[] = [
     heading: "Beverage Ingredients Manufacturer in the UAE",
     text: "Chocolate, matcha and chai bases for cafés, chains and hotels.",
     shopHref: "/shop",
-    background: "#5A3A30",
+    background: "var(--line-chocolate)",
     glasses: [glass("matcha", "Matcha latte", 655, 1069), glass("chocolate", "Hot chocolate with marshmallows", 658, 1074), glass("chai-latte", "Chai latte", 578, 944)],
   },
   {
@@ -39,7 +42,8 @@ const SLIDES: readonly HeroSlide[] = [
     heading: "Frappe, iced tea and milkshakes",
     text: "Blended and iced drinks from powder bases. Add milk or water and ice.",
     shopHref: "/shop",
-    background: "#2F5277",
+    background: "var(--line-milkshake)",
+    ink: "var(--ds-ink)",
     glasses: [glass("iced-tea", "Iced tea with lemon", 642, 1048), glass("frappe", "Caramel frappe", 609, 994), glass("milkshake", "Strawberry milkshake", 602, 983)],
   },
   {
@@ -48,7 +52,7 @@ const SLIDES: readonly HeroSlide[] = [
     heading: "Syrups, sauces and toppings",
     text: "Powder syrups, foam toppings and fruit jams for drinks and desserts.",
     shopHref: "/shop",
-    background: "#6E5C9E",
+    background: "var(--line-jam)",
     glasses: [glass("jam", "Fruit jam drink", 639, 1043), glass("topping", "Drink with foam topping", 622, 1015), glass("sugar-syrup", "Drink sweetened with powder syrup", 658, 1074)],
   },
   {
@@ -57,7 +61,8 @@ const SLIDES: readonly HeroSlide[] = [
     heading: "Your own drink, R&D and private label",
     text: "Our lab develops a signature drink for your menu or your brand, then our factory makes it.",
     shopHref: "/rnd",
-    background: "#B5652F",
+    background: "var(--line-matcha)",
+    ink: "var(--ds-ink)",
     glasses: [glass("cordial", "Fruit cordial lemonade", 638, 1041), glass("cream-latte", "Cream latte", 772, 1179), glass("raf-coffee", "Raf coffee", 628, 960)],
   },
 ];
@@ -72,18 +77,19 @@ const TRUST = [
 
 const DRINKS = LINE_ORDER.flatMap((slug) => PRODUCTS.filter((product) => product.slug === slug));
 
-const WHY = [
-  { title: "Own factory", text: `${SITE_FACTS.factory}. Every base is made and packed by us, not resold.` },
-  { title: "Our own lab", text: "Beverage technologists build and test every recipe on a working bar before it goes to production." },
-  { title: "From 15 days", text: "Production lead time starts from 15 days, including private label runs." },
-  { title: "Order from one pack", text: "One pack or a full pallet from the catalogue, at the same price list for everyone." },
+// "Why a manufacturer": four big numbers, no cards.
+const NUMBERS = [
+  { value: "3,000", unit: "t", caption: "Annual production in our own UAE factory" },
+  { value: "15", unit: "days", caption: "From brief to production, private label included" },
+  { value: String(SITE_FACTS.productLines), unit: "lines", caption: `${SITE_FACTS.flavoursLabel} made and packed by us, not resold` },
+  { value: "26", unit: "countries", caption: `Supplied by us, ${SITE_FACTS.distributorCountriesLabel}` },
 ] as const;
 
 const BUSINESS = [
-  { title: "Coffee shops", text: "Menu development, free samples and recipes for your bar.", href: "/contacts?type=samples", cta: "Get samples" },
-  { title: "Chains", text: "Signature drinks that taste the same in every branch.", href: "/rnd", cta: "Talk to R&D" },
-  { title: "Hotels", text: "One supplier for hot and cold drinks, syrups and toppings.", href: "/contacts?type=order", cta: "Request a quote" },
-  { title: "Distributors", text: `Supply in ${SITE_FACTS.countriesLabel}, ${SITE_FACTS.distributorCountriesLabel}.`, href: "/distributors", cta: "Become a distributor" },
+  { title: "Coffee shops", text: "Menu development, free samples and recipes for your bar", href: "/contacts?type=samples" },
+  { title: "Chains", text: "Signature drinks that taste the same in every branch", href: "/rnd" },
+  { title: "Hotels", text: "One supplier for hot and cold drinks, syrups and toppings", href: "/contacts?type=order" },
+  { title: "Distributors", text: `Supply in ${SITE_FACTS.countriesLabel}, up to 40% margin`, href: "/distributors" },
 ] as const;
 
 const STEPS = [
@@ -133,7 +139,7 @@ export function HomePage() {
       ))}
 
       <SiteHeader />
-      <main className={styles.home}>
+      <main className={`${styles.home} v2`}>
         <HomeHero slides={SLIDES} />
 
         <section className={styles.trust} aria-label="Certificates and reach">
@@ -143,7 +149,7 @@ export function HomePage() {
           {/* Client logos go here once approved logos are supplied. */}
         </section>
 
-        <section className={styles.section} aria-labelledby="drinks-title">
+        <section className={styles.section} aria-labelledby="drinks-title" data-reveal>
           <div className={styles.head}>
             <h2 id="drinks-title" className={styles.title}>Shop by drink</h2>
             <SiteLink href="/shop" className={styles.more}>All {SITE_FACTS.productLines} lines</SiteLink>
@@ -152,7 +158,7 @@ export function HomePage() {
             {DRINKS.map((drink) => (
               <li key={drink.slug}>
                 <SiteLink href={drink.route}>
-                  <span className={styles.drinkThumb} aria-hidden="true">
+                  <span className={`${styles.drinkThumb} v2-zoom`} style={tint(drink.slug)} aria-hidden="true">
                     {NO_PHOTO_LINES.has(drink.slug) ? (
                       drink.name.slice(0, 1)
                     ) : (
@@ -167,7 +173,7 @@ export function HomePage() {
           </HomeDrinkRow>
         </section>
 
-        <section id="bestsellers" className={styles.section} aria-labelledby="bestsellers-title">
+        <section id="bestsellers" className={styles.section} aria-labelledby="bestsellers-title" data-reveal>
           <div className={styles.head}>
             <h2 id="bestsellers-title" className={styles.title}>Bestsellers</h2>
             <SiteLink href="/shop" className={styles.more}>Shop all</SiteLink>
@@ -178,7 +184,7 @@ export function HomePage() {
               const amount = page.unitAmount as number;
               return (
                 <li key={page.content.id} className={styles.product}>
-                  <SiteLink href={page.path} className={styles.productImage} tabIndex={-1} aria-hidden="true">
+                  <SiteLink href={page.path} className={`${styles.productImage} v2-zoom`} style={tint(page.content.line)} tabIndex={-1} aria-hidden="true">
                     {shop && <ShopPackImage product={shop} sizes="(max-width: 719px) 46vw, 280px" />}
                   </SiteLink>
                   <SiteLink href={page.path} className={styles.productName}>{page.content.name}</SiteLink>
@@ -191,34 +197,36 @@ export function HomePage() {
           </ul>
         </section>
 
-        <section className={`${styles.section} ${styles.paper}`} aria-labelledby="why-title">
+        <section className={`${styles.section} ${styles.paper}`} aria-labelledby="why-title" data-reveal>
           <h2 id="why-title" className={styles.title}>Why a manufacturer</h2>
-          <ul className={styles.cards4}>
-            {WHY.map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.text}</p></li>)}
+          <ul className={styles.numbers}>
+            {NUMBERS.map((item) => <li key={item.unit}><span className="v2-num">{item.value}<span className={styles.unit}>{item.unit}</span></span><span className="v2-cap">{item.caption}</span></li>)}
           </ul>
         </section>
 
-        <section className={styles.section} aria-labelledby="business-title">
+        <section className={styles.section} aria-labelledby="business-title" data-reveal>
           <h2 id="business-title" className={styles.title}>For your business</h2>
-          <ul className={styles.cards4}>
+          <ul className={styles.rows}>
             {BUSINESS.map((item) => (
               <li key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                <SiteLink href={item.href} className={styles.cardLink}>{item.cta} <ChevronRight className="ds-chevron" /></SiteLink>
+                <SiteLink href={item.href} className={styles.row}>
+                  <span className={styles.rowTitle}>{item.title}</span>
+                  <span className={styles.rowText}>{item.text}</span>
+                  <ArrowRight className={styles.rowArrow} aria-hidden="true" />
+                </SiteLink>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className={`${styles.section} ${styles.dark}`} aria-labelledby="rnd-title">
+        <section className={`${styles.section} ${styles.dark}`} aria-labelledby="rnd-title" data-reveal>
           <div className={styles.head}>
             <h2 id="rnd-title" className={styles.title}>R&amp;D and private label</h2>
             <SiteLink href="/rnd#rnd-form" className="ds-btn-primary">Brief our lab</SiteLink>
           </div>
-          <ol className={styles.steps}>
-            {STEPS.map((step, stepIndex) => (
-              <li key={step.title}><span className={styles.stepNo}>{stepIndex + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>
+          <ol className={styles.timeline}>
+            {STEPS.map((step) => (
+              <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>
             ))}
           </ol>
         </section>
@@ -235,7 +243,7 @@ export function HomePage() {
           </section>
         )}
 
-        <section className={`${styles.section} ${styles.paper}`} aria-labelledby="showroom-title">
+        <section className={`${styles.section} ${styles.paper}`} aria-labelledby="showroom-title" data-reveal>
           <div className={styles.showroom}>
             <div>
               <h2 id="showroom-title" className={styles.title}>Book a tasting in Al Quoz</h2>

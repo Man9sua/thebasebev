@@ -1,0 +1,14 @@
+.timeline { --dot: var(--ds-ink); --rule: var(--ds-line); position: relative; display: grid; grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
+.dark { --dot: #fff; --rule: rgb(255 255 255 / 0.3); color: #fff; }
+.timeline::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 1px; background: var(--rule); }
+.timeline li { position: relative; display: grid; align-content: start; gap: 8px; padding-top: 36px; }
+.timeline li::before { content: ""; position: absolute; top: 0; left: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--dot); }
+html :global(.tbb) .title { margin: 0 !important; color: inherit; }
+.body { margin: 0 !important; color: var(--ds-muted); font-size: 15px; line-height: 1.6; max-width: 640px; }
+.dark .body { color: rgb(255 255 255 / 0.75); }
+@media (max-width: 767px) {
+  .timeline { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-left: 32px; }
+  .timeline::before { top: 0; bottom: 0; left: 7px; right: auto; width: 1px; height: auto; }
+  .timeline li { padding-top: 0; }
+  .timeline li::before { left: -32px; top: 6px; }
+}

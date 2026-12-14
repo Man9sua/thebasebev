@@ -2,7 +2,7 @@
 .inner { width: min(var(--ds-container), 100%); margin-inline: auto; }
 .hero { padding: calc(var(--tbb-header-h) + 64px) var(--ds-page-pad) 96px; }
 .hero h1 { margin: 0; font-family: var(--tbb-font-heading); font-size: clamp(64px,10vw,144px); font-weight: var(--tbb-font-weight-heading); line-height: .86; letter-spacing: -.035em; text-transform: uppercase; }
-.hero h1 span { color: #e3141b; }
+.hero h1 span { color: var(--ds-ink); }
 .lead { max-width: 650px; margin-top: 32px; font-size: 20px; line-height: 1.55; color: #3a3835; }
 .actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
 .primary,.secondary { display: inline-flex; min-height: 56px; align-items: center; justify-content: center; padding: 16px 30px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: var(--tbb-font-weight-button); letter-spacing: .08em; line-height: 1.35; text-transform: uppercase; text-decoration: none; cursor: pointer;

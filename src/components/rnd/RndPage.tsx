@@ -2,6 +2,7 @@ import Image from "next/image";
 import { PageAnchor } from "@/components/site/PageAnchor";
 import { SiteLink } from "@/components/site/SiteLink";
 import styles from "./RndPage.module.css";
+import { Timeline } from "@/components/site/Timeline";
 
 const HERO_TERMS = [
   { title: "Paid development", body: "Fee credited to your first order" },
@@ -178,17 +179,7 @@ export function RndPage() {
             </p>
           </div>
 
-          <ol className={styles.processGrid}>
-            {PROCESS.map((step, index) => (
-              <li key={step.title} className={styles.processStep}>
-                <span className={styles.processNumber} aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className={styles.processTitle}>{step.title}</h3>
-                <p className={styles.processBody}>{step.body}</p>
-              </li>
-            ))}
-          </ol>
+          <Timeline items={PROCESS} />
 
           <div className={styles.paidBanner}>
             <div className={styles.paidCopy}>
@@ -207,14 +198,7 @@ export function RndPage() {
 
       <section className={styles.lab} aria-labelledby="rnd-lab">
         <div className={styles.labInner}>
-          <span className={styles.labMedia}>
-            <Image
-              src="/images/tild6261-3964-4535-b037-643166626332__rectangle_1134_1.jpg"
-              alt="The Base branded laboratory room render with tasting workstations"
-              fill
-              sizes="(max-width: 63.9375rem) 92vw, 35rem"
-            />
-          </span>
+          {/* Photo slot: a real photo of our lab goes here (no renders or stock photos). */}
 
           <div className={styles.labCopy}>
             <h2 id="rnd-lab" className={styles.sectionTitle}>

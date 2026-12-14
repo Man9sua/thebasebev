@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type TouchEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
 import { WhatsAppIcon } from "@/components/site/Icons";
@@ -14,6 +14,8 @@ export type HeroSlide = {
   text: string;
   shopHref: string;
   background: string;
+  /** Text colour on the slide: white or Ink, by contrast with the line colour. */
+  ink?: string;
   glasses: readonly Glass[];
 };
 
@@ -69,7 +71,7 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
               <div
                 key={slide.key}
                 className={styles.heroSlide}
-                style={{ background: slide.background }}
+                style={{ background: slide.background, color: slide.ink ?? "#fff", "--slide-ink": slide.ink ?? "#fff" } as CSSProperties}
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${slideIndex + 1} of ${count}: ${slide.eyebrow}`}

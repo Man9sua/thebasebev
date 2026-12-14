@@ -4,7 +4,7 @@
   --shop-muted: var(--tbb-rd-muted);
   --shop-field: var(--tbb-rd-field);
   min-height: 100vh;
-  background: var(--shop-paper);
+  background: var(--ds-white);
   color: var(--shop-ink);
   font-family: var(--tbb-font-body);
   font-weight: var(--tbb-font-weight-body);
@@ -44,7 +44,7 @@
 .info { display: grid; justify-items: center; text-align: center; gap: 5px; }
 .info .name { min-width: 0; overflow-wrap: anywhere; margin: 0 !important; font-size: 22px; font-weight: var(--tbb-font-weight-subheading) !important; line-height: 1.1 !important; text-transform: none; }
 .name a { color: var(--shop-ink); text-decoration: none; }
-.name a:hover { color: var(--tbb-rd-red); }
+.name a:hover { color: var(--ds-ink); }
 .price { white-space: nowrap; font-size: clamp(12px, 1.05vw, 16px); font-weight: var(--tbb-font-weight-subheading); text-align: right; line-height: 1.25; }
 .control { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border: 1.5px solid transparent; border-radius: 999px; padding: 12px 24px; background: var(--tbb-rd-red); color: #fff; font-family: var(--tbb-font-button); font-size: 14px; font-weight: var(--tbb-font-weight-button); line-height: 1.25; letter-spacing: .1em; text-align: center; text-transform: uppercase; text-decoration: none !important; cursor: pointer; transition: background-color var(--tbb-dur-fast) var(--tbb-ease), color var(--tbb-dur-fast) var(--tbb-ease); }
 .control:hover { background: var(--tbb-rd-red-dark); color: #fff; }
@@ -60,7 +60,7 @@
 .quote .control { min-height: 56px; padding-inline: 32px; background: #fff; color: var(--shop-ink); }
 .quote .control:hover { background: var(--tbb-rd-red); color: #fff; }
 .page .empty { margin: 0 !important; color: var(--tbb-rd-body); font-size: 18px; line-height: 1.5 !important; }
-.empty a { color: var(--tbb-rd-red); text-decoration: underline; }
+.empty a { color: var(--ds-ink); text-decoration: underline; }
 .cartBar { appearance: none; display: flex; position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 45; align-items: center; gap: 20px; max-width: calc(100% - 24px); min-height: 56px; transform: translateX(-50%); border: 0; border-radius: 28px; padding: 8px 8px 8px 24px; background: var(--shop-ink); color: #fff; box-shadow: 0 12px 32px rgba(0, 0, 0, .25); font: inherit; font-size: 15px; font-weight: var(--tbb-font-weight-button); cursor: pointer; }
 .cartBarAction { display: flex; flex: none; align-items: center; justify-content: center; min-height: 40px; padding: 8px 20px; border-radius: 20px; background: var(--tbb-rd-red); color: #fff; font-size: 12px; font-weight: var(--tbb-font-weight-button); line-height: 1.2; letter-spacing: .1em; text-transform: uppercase; }
 .overlay { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; }
@@ -144,3 +144,4 @@
   .cartLine { gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .page *, .page *::before, .page *::after { transition: none !important; } }
+.quoteCta { flex: none; }

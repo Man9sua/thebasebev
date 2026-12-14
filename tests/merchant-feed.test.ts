@@ -29,7 +29,7 @@ test("only complete, sellable, priced SKUs go into the feed", () => {
   assert.match(feed, /<g:brand>The Base<\/g:brand>/);
   assert.match(feed, /<g:link>https:\/\/thebasebev\.com\/ae\/matcha\/matcha-classic-500g<\/g:link>/);
   assert.match(feed, /<g:identifier_exists>no<\/g:identifier_exists>/);
-  assert.equal((feed.match(/<g:additional_image_link>/g) ?? []).length, 6);
+  assert.equal((feed.match(/<g:additional_image_link>/g) ?? []).length, base.gallery.length - 1);
 });
 
 test("today's catalogue produces a valid empty feed while pages have placeholders", () => {

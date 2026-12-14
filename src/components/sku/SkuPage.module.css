@@ -54,7 +54,7 @@
   margin: 0;
   overflow: hidden;
   border-radius: 0.75rem;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 1;
   background: #ffffff;
 }
 
@@ -67,7 +67,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .placeholder {
@@ -515,3 +515,15 @@
 .pairedName { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; color: inherit; text-decoration: none; }
 .pairedCard > button { grid-column: 3; grid-row: 1 / span 2; }
 @media (max-width: 47.9375rem) { .paired { grid-template-columns: minmax(0, 1fr); } }
+
+/* Phones, drink photo only: H1 first, a smaller drink right under it, then the buy box. */
+.topDrink { }
+@media (max-width: 52rem) {
+  .topDrink { row-gap: 12px; }
+  .topDrink .summary { display: contents; }
+  .topDrink .summary > * { order: 2; }
+  .topDrink .summary > .title { order: 0; }
+  .topDrink .gallery { order: 1; display: block; margin: 0; padding: 0; overflow: visible; }
+  .topDrink .drinkFrame { width: 56%; max-width: 220px; margin: 0 auto 8px; aspect-ratio: 3 / 4; }
+  .topDrink .drinkFrame img { padding: 0; }
+}

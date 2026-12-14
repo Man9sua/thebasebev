@@ -36,12 +36,12 @@
 .recipeMethod h3 { font-size: calc(32 * var(--u)); line-height: 1; font-weight: var(--tbb-font-weight-subheading); text-transform: uppercase; }
 .recipeMethod p { font-size: calc(17 * var(--u)); line-height: 1.5; color: #55524c; }
 .recipeLink { font-size: calc(16 * var(--u)); font-weight: var(--tbb-font-weight-button); line-height: 1.4; color: inherit; text-decoration: none; }
-.recipeLink:hover { color: var(--pp-red); }
+.recipeLink:hover { color: var(--ds-ink); }
 .formula { display: flex; gap: calc(16 * var(--u)); align-items: stretch; }
 .formulaPart { display: flex; gap: calc(16 * var(--u)); min-width: 0; flex: 1; }
 .formulaPart:last-child { flex: 1.4; }
 .operator { align-self: center; font-size: calc(40 * var(--u)); font-weight: var(--tbb-font-weight-heading); }
-.formulaPart:last-child .operator { color: #e3141b; }
+.formulaPart:last-child .operator { color: var(--ds-ink); }
 .ingredient { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: calc(10 * var(--u)); padding: calc(28 * var(--u)); border-radius: calc(24 * var(--u)); background: white; }
 .ingredient > :first-child { font-size: calc(16 * var(--u)); font-weight: 600; color: #6e6a63; }
 .ingredient strong { font-weight: var(--tbb-font-weight-heading); font-size: calc(56 * var(--u)); line-height: .9; letter-spacing: -.02em; white-space: nowrap; text-transform: uppercase; }

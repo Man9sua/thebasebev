@@ -17,6 +17,7 @@ import { HomePage } from "@/components/home/HomePage";
 import { LegacyDocument } from "@/components/legacy/LegacyDocument";
 import { SkuPage } from "@/components/sku/SkuPage";
 import { SkuList } from "@/components/sku/SkuList";
+import { LineExtras } from "@/components/sku/LineExtras";
 import { RecipeLinePage, RecipePage, RecipesIndexPage } from "@/components/recipes/RecipePages";
 import { amountText, findRecipe, findRecipeLine, LABELS, RECIPE_LINES, RECIPES, type Recipe } from "@/lib/recipes";
 import { findSkuPage, SKU_PAGES, type SkuPage as SkuPageData } from "@/lib/sku-pages";
@@ -674,7 +675,7 @@ async function RouteBody({ params }: RouteProps) {
           </>
         )
       )}
-      {product && <SkuList line={product.slug} name={product.name} />}
+      {product && (RedesignedProduct ? <LineExtras line={product.slug} name={product.name} /> : <SkuList line={product.slug} name={product.name} />)}
       {!page.native && <LegacyPageShell page={shellPage} opensPage={!intro && !product} />}
       {zoomCall && <ZoomCallBlock />}
       <SiteFooter />

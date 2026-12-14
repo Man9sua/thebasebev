@@ -121,3 +121,17 @@
 .specs a { text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; }
 .wrap > * { min-width: 0; }
 .related { min-width: 0; max-width: 100%; }
+
+/* Design V2: sentence-case titles, related lines on their own tint. */
+html :global(.tbb) .wrap .title { font-family: var(--ds-font); font-weight: 800 !important; text-transform: none !important; letter-spacing: -0.01em !important; }
+.wrap .custom { padding-inline: var(--ds-page-pad); }
+
+/* V2 grid: sections on the 1200 container, related lines spread across it. */
+.section { padding: var(--ds-section) var(--ds-page-pad); }
+.section > * { max-width: var(--ds-container); margin-inline: auto; }
+.related { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-gap); overflow: visible; }
+.related a { width: auto; justify-items: center; gap: 12px; font-size: 16px; }
+.relatedThumb { display: grid; place-items: center; width: clamp(96px, 12vw, 160px); height: clamp(96px, 12vw, 160px); border-radius: 50%; background: var(--tint, var(--ds-cream)); overflow: hidden; }
+.relatedThumb img, .relatedThumb .letter { width: 72% !important; height: 72% !important; padding: 0; border: 0; background: none; transition: transform 300ms cubic-bezier(0.45, 0, 0.55, 1); }
+.related a:hover .relatedThumb img { transform: scale(1.03); }
+@media (max-width: 599px) { .related { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; } }

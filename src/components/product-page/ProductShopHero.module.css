@@ -83,7 +83,33 @@
 .flavorSelect select { height: 48px; padding: 0 14px; border: 1px solid #e2ded6; border-radius: 12px; background: #fff; color: #0e0e0e; font: inherit; font-size: 16px; font-weight: 500; }
 .purchase { display: flex; gap: 10px; }
 .purchase .add { flex: 1; }
-.whatsappButton { width: 100%; margin-top: 10px; color: #0e0e0e; }
-.textLinks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; font-size: 15px; font-weight: 600; }
+.whatsappButton { width: 100%; margin-top: 0; color: #0e0e0e; }
+.textLinks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 6px; font-size: 15px; font-weight: 600; }
 .textLinks a { display: inline-flex; align-items: center; gap: 6px; }
 .copy .price { font-size: 24px; }
+
+/* Design V2: on .v2 pages the hero is a full-width band in the line colour, the H1 on the
+   left, the drink on the right with no card around it. */
+.hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; padding: 32px var(--ds-page-pad) 72px; background: var(--line, var(--ds-cream)); color: var(--line-ink, var(--ds-ink)); }
+.hero .breadcrumbs, .hero .breadcrumbs > :last-child { color: inherit; opacity: 0.8; }
+.copy { order: 1; }
+.mainPhoto { order: 2; position: static; max-height: none; }
+.drinkPhoto { background: transparent; border-radius: 0; aspect-ratio: auto; height: clamp(420px, 40vw, 600px); }
+.drinkPhoto img { width: 100%; height: 100%; filter: drop-shadow(0 28px 32px rgb(0 0 0 / 0.2)); }
+html :global(.tbb) .copy .name { color: inherit; }
+.copy .lead, .heroBenefits, .fromPrice, .benefits { color: inherit; }
+.copy .lead { opacity: 0.85; }
+.heroBenefits li::before, .benefits li::before { color: inherit; }
+.benefits { border-top-color: color-mix(in srgb, currentColor 20%, transparent); }
+.hero :global(.ds-link) { color: inherit !important; }
+html :global(.tbb) .whatsappButton { color: inherit !important; }
+@media (max-width: 767px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 48px; }
+  .mainPhoto { order: 0; }
+  .drinkPhoto { height: 280px; width: 100%; }
+}
+/* Two equal buttons in one row, the text links below them. */
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+html :global(.tbb) .actions > a { width: 100%; min-width: 0; }
+.actions > .textLinks { grid-column: 1 / -1; }
+@media (max-width: 359px) { .actions { grid-template-columns: minmax(0, 1fr); } }

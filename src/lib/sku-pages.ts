@@ -3,17 +3,19 @@ import path from "node:path";
 import { SKU_CONTENT, type SkuContent } from "@/content/products";
 import prices from "@/data/shop-prices.json";
 import availability from "@/data/shop-payment-availability.json";
+import { keepUnits } from "@/lib/typography";
 
-// Gallery order. Files go to public/images/products/<sku id>/01.webp … 07.webp;
-// a missing file shows a grey 3:4 placeholder with this label.
+// Gallery order. Own files go to public/images/products/<sku id>/01.webp … 06.webp.
+// Frames 4 to 6 fall back to shared files: the line's preparation card
+// (_lines/<line>.webp) and, for 500 g pouches, the carton and pallet (_shared/).
+// A frame without any file shows a grey placeholder in preview only.
 export const GALLERY_FRAMES = [
-  "Pack on white",
-  "Pack + drink",
-  "Drink close-up",
-  "Texture",
-  "Carton",
+  "Pack front",
+  "Pack back",
   "Nutrition facts",
-  "Certificates",
+  "Preparation",
+  "Carton",
+  "Pallet",
 ] as const;
 
 export type GalleryFrame = { label: string; src: string | null; alt: string };
@@ -33,12 +35,19 @@ export type SkuPage = {
 
 const PUBLIC = path.join(process.cwd(), "public");
 
-function frameFile(id: string, index: number) {
-  const stem = String(index + 1).padStart(2, "0");
+function publicFile(stem: string) {
   for (const ext of ["webp", "avif", "jpg", "png"]) {
-    const rel = `/images/products/${id}/${stem}.${ext}`;
+    const rel = `/images/products/${stem}.${ext}`;
     if (fs.existsSync(path.join(PUBLIC, rel))) return rel;
   }
+  return null;
+}
+
+function frameFile(content: SkuContent, index: number) {
+  const own = publicFile(`${content.id}/${String(index + 1).padStart(2, "0")}`);
+  if (own) return own;
+  if (index === 3) return publicFile(`_lines/${content.line}`);
+  if ((index === 4 || index === 5) && content.pack === "500 g pouch") return publicFile(`_shared/${index === 4 ? "carton" : "pallet"}`);
   return null;
 }
 
@@ -56,16 +65,17 @@ function clip(value: string, max: number) {
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 }
 
-function build(content: SkuContent): SkuPage {
+function build(raw: SkuContent): SkuPage {
+  const content: SkuContent = { ...raw, name: keepUnits(raw.name), pack: keepUnits(raw.pack) };
   const { unitAmount, sellable } = priceFor(content);
   const gallery = GALLERY_FRAMES.map((label, index) => ({
     label,
-    src: frameFile(content.id, index),
+    src: frameFile(content, index),
     alt: `${content.name}, ${label.toLowerCase()}`,
   }));
   const specSheet = content.specSheet && fs.existsSync(path.join(PUBLIC, content.specSheet)) ? content.specSheet : null;
   const missing = [
-    ...gallery.filter((frame) => !frame.src).map((frame) => `photo ${frame.label}`),
+    ...gallery.slice(0, 3).filter((frame) => !frame.src).map((frame) => `photo ${frame.label}`),
     ...(unitAmount === null ? ["price"] : []),
     ...(content.nutrition ? [] : ["nutrition facts"]),
   ];

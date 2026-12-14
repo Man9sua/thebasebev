@@ -149,3 +149,8 @@
   margin-top: clamp(1.5rem, 4vw, 2.5rem);
   color: var(--tbb-muted);
 }
+
+/* Empty search: message, four popular lines, WhatsApp. */
+.empty { display: grid; gap: 16px; justify-items: start; }
+.empty p { margin: 0; font-size: 18px; font-weight: 600; }
+.emptyLines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; }
