@@ -2,6 +2,9 @@ import blogContent from "./blog-content.json";
 import blogRecipeRedirects from "./blog-recipe-redirects.json";
 import { blogPublicPath, withPublicCanonical } from "@/lib/post-paths";
 import { seoDescription, seoTitle } from "@/lib/seo-text";
+import { BLOG_PAGE_SIZE, blogPagePath } from "@/lib/blog-paging";
+
+export { BLOG_PAGE_SIZE, blogPagePath };
 
 export type BlogInline =
   | { type: "text"; text: string; strong?: boolean; em?: boolean }
@@ -129,12 +132,8 @@ export function getRelatedBlogPosts(post: BlogPost, limit = 3) {
     .map(({ candidate }) => candidate);
 }
 
-export const BLOG_PAGE_SIZE = 12;
 export const BLOG_PAGE_COUNT = Math.max(1, Math.ceil(posts.length / BLOG_PAGE_SIZE));
 
-export function blogPagePath(page: number) {
-  return page <= 1 ? "/resources/blog" : `/resources/blog/page/${page}`;
-}
 
 export function blogPageFromPath(route: string) {
   if (route === "/resources/blog") return 1;
@@ -161,3 +160,25 @@ export function recipeKinds(post: BlogPost) {
   const text = `${post.title} ${post.excerpt}`;
   return Object.keys(KIND_WORDS).filter((kind) => post.tags?.includes(kind) || (!post.tags?.length && KIND_WORDS[kind].test(text)));
 }
+
+// What the blog list needs on the client: no bodies, a short search text.
+export type BlogCard = Pick<BlogPost, "uid" | "path" | "title" | "excerpt" | "published" | "topic" | "cover" | "card" | "readingMinutes"> & {
+  recipe: boolean;
+  kinds: string[];
+  searchText: string;
+};
+
+export const BLOG_CARDS: readonly BlogCard[] = posts.map((post) => ({
+  uid: post.uid,
+  path: post.path,
+  title: post.title,
+  excerpt: post.excerpt,
+  published: post.published,
+  topic: post.topic,
+  cover: post.cover,
+  card: post.card,
+  readingMinutes: post.readingMinutes,
+  recipe: isRecipePost(post),
+  kinds: recipeKinds(post),
+  searchText: [post.title, post.excerpt, post.topic.label, post.bodyText.slice(0, 600)].join(" ").toLocaleLowerCase("en"),
+}));

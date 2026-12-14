@@ -3,7 +3,9 @@ import { glossaryPublicPath, withPublicCanonical } from "@/lib/post-paths";
 import { resolveBlogPath } from "@/data/blog";
 import { seoDescription, seoTitle } from "@/lib/seo-text";
 
-export type GlossaryCategory = "ingredients" | "tech" | "business";
+import { categoryLabel, type GlossaryCategory } from "@/lib/glossary-labels";
+
+export { categoryLabel, type GlossaryCategory };
 
 export type GlossaryInline =
   | { type: "text"; text: string }
@@ -59,12 +61,6 @@ const ENTRY_BY_UID = new Map(entries.map((entry) => [/^\/tpost\/([a-z0-9]+)-/i.e
 
 export const GLOSSARY_ENTRIES: readonly GlossaryEntry[] = entries;
 
-const CATEGORY_LABELS: Record<GlossaryCategory, string> = {
-  ingredients: "Ingredients & bases",
-  tech: "Beverage tech",
-  business: "HoReCa & business",
-};
-
 const ENTRY_BY_PATH = new Map(entries.map((entry) => [entry.path, entry]));
 
 function normalizePath(value: string) {
@@ -76,10 +72,6 @@ function normalizePath(value: string) {
     const normalized = value.split(/[?#]/, 1)[0].replace(/\/+$/, "");
     return normalized || "/";
   }
-}
-
-export function categoryLabel(category: GlossaryCategory) {
-  return CATEGORY_LABELS[category];
 }
 
 export function findGlossaryEntryByPath(value: string) {
@@ -102,3 +94,17 @@ export function getRelatedGlossaryEntries(entry: GlossaryEntry, limit = 3) {
     .filter((candidate) => candidate.uid !== entry.uid && candidate.category === entry.category)
     .slice(0, limit);
 }
+
+// What the glossary list needs on the client: no bodies, a short search text.
+export type GlossaryCard = Pick<GlossaryEntry, "uid" | "path" | "title" | "category" | "published" | "excerpt" | "contentStatus"> & { searchText: string };
+
+export const GLOSSARY_CARDS: readonly GlossaryCard[] = entries.map((entry) => ({
+  uid: entry.uid,
+  path: entry.path,
+  title: entry.title,
+  category: entry.category,
+  published: entry.published,
+  excerpt: entry.excerpt,
+  contentStatus: entry.contentStatus,
+  searchText: [entry.title, entry.excerpt, categoryLabel(entry.category), entry.bodyText.slice(0, 600)].join(" ").toLocaleLowerCase("en"),
+}));

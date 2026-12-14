@@ -3,11 +3,8 @@
 import { brandCase } from "@/lib/brand";
 import { PublicLink as Link } from "@/components/site/PublicLink";
 import { useMemo, useState } from "react";
-import {
-  GLOSSARY_ENTRIES,
-  categoryLabel,
-  type GlossaryCategory,
-} from "@/data/glossary";
+import type { GlossaryCard } from "@/data/glossary";
+import { categoryLabel, type GlossaryCategory } from "@/lib/glossary-labels";
 import styles from "./GlossaryPage.module.css";
 import { ArrowUpRight } from "@/components/site/Icons";
 
@@ -27,35 +24,27 @@ function displayDate(value: string) {
   return `${day}.${month}.${year}`;
 }
 
-export function GlossaryPage() {
+export function GlossaryPage({ entries }: { entries: readonly GlossaryCard[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [letter, setLetter] = useState("all");
 
   const availableLetters = useMemo(
-    () => new Set(GLOSSARY_ENTRIES.map((term) => term.title.charAt(0).toUpperCase())),
-    [],
+    () => new Set(entries.map((term) => term.title.charAt(0).toUpperCase())),
+    [entries],
   );
 
   const filtered = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("en");
 
-    return GLOSSARY_ENTRIES.filter((term) => {
-      const searchableText = [
-        term.title,
-        term.excerpt,
-        categoryLabel(term.category),
-        term.bodyText,
-      ]
-        .join(" ")
-        .toLocaleLowerCase("en");
-      const matchesQuery = !normalizedQuery || searchableText.includes(normalizedQuery);
+    return entries.filter((term) => {
+      const matchesQuery = !normalizedQuery || term.searchText.includes(normalizedQuery);
       const matchesCategory = category === "all" || term.category === category;
       const matchesLetter = letter === "all" || term.title.charAt(0).toUpperCase() === letter;
 
       return matchesQuery && matchesCategory && matchesLetter;
     });
-  }, [category, letter, query]);
+  }, [entries, category, letter, query]);
 
   function clearFilters() {
     setQuery("");

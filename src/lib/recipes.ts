@@ -11,9 +11,11 @@ import hotHojichaLatte from "../../content/recipes/hot-hojicha-latte.json";
 import icedHojichaLatte from "../../content/recipes/iced-hojicha-latte.json";
 import persianBlueColdFoam from "../../content/recipes/persian-blue-cold-foam.json";
 import pinkDragonCloud from "../../content/recipes/pink-dragon-cloud.json";
+import blueVanillaHojichaCloud from "../../content/recipes/blue-vanilla-hojicha-cloud.json";
+import icedPeachMangoCreamTea from "../../content/recipes/iced-peach-mango-cream-tea.json";
 
 // Add each new recipe file here (one import per file).
-const FILES: unknown[] = [icedHojichaCheeseCream, hotHojichaLatte, icedHojichaLatte, persianBlueColdFoam, pinkDragonCloud];
+const FILES: unknown[] = [icedHojichaCheeseCream, hotHojichaLatte, icedHojichaLatte, persianBlueColdFoam, pinkDragonCloud, blueVanillaHojichaCloud, icedPeachMangoCreamTea];
 
 export const DRINK_TYPES = ["latte", "frappe", "milkshake", "matcha", "chai", "iced_tea", "hot_chocolate", "mocktail", "lemonade"] as const;
 export const TEMPERATURES = ["hot", "cold", "blended"] as const;

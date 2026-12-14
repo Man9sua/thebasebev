@@ -41,14 +41,17 @@ import { PRIVACY_POLICY, TERMS_AND_CONDITIONS } from "@/components/legal/legal-c
 import { getPageIntro, getPageOffers } from "@/data/page-intros";
 import { getProduct } from "@/data/products";
 import {
+  GLOSSARY_CARDS,
   GLOSSARY_ENTRIES,
   findGlossaryEntryByPath,
   getRelatedGlossaryEntries,
   type GlossaryEntry,
 } from "@/data/glossary";
 import {
+  BLOG_CARDS,
   BLOG_PAGE_COUNT,
   BLOG_POSTS,
+  BLOG_TOPICS,
   blogPageFromPath,
   blogPagePath,
   findBlogPostByPath,
@@ -478,7 +481,7 @@ async function RouteBody({ params }: RouteProps) {
     return (
       <div className="tbb">
         <SiteHeader />
-        <BlogPage page={blogPage} />
+        <BlogPage page={blogPage} posts={BLOG_CARDS} topics={BLOG_TOPICS} />
         <SiteFooter />
       </div>
     );
@@ -611,7 +614,7 @@ async function RouteBody({ params }: RouteProps) {
           />
         ))}
         <SiteHeader />
-        {route === "/resources/blog" ? <BlogPage /> : <GlossaryPage />}
+        {route === "/resources/blog" ? <BlogPage posts={BLOG_CARDS} topics={BLOG_TOPICS} /> : <GlossaryPage entries={GLOSSARY_CARDS} />}
         <SiteFooter />
       </div>
     );

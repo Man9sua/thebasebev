@@ -5,7 +5,8 @@ import Image from "next/image";
 import { PublicLink as Link } from "@/components/site/PublicLink";
 import { SiteLink } from "@/components/site/SiteLink";
 import { Fragment, useMemo, useState, type MouseEvent } from "react";
-import { BLOG_PAGE_SIZE, BLOG_POSTS, BLOG_TOPICS, blogPagePath, isRecipePost, recipeKinds, type BlogPost } from "@/data/blog";
+import type { BlogCard, BlogTopic } from "@/data/blog";
+import { BLOG_PAGE_SIZE, blogPagePath } from "@/lib/blog-paging";
 import styles from "./BlogPage.module.css";
 
 const RECIPE_KINDS = ["hot", "iced", "matcha", "chocolate", "tea", "toppings"] as const;
@@ -29,7 +30,7 @@ function displayDate(value: string) {
   });
 }
 
-function PostCard({ post, eager }: { post: BlogPost; eager: boolean }) {
+function PostCard({ post, eager }: { post: BlogCard; eager: boolean }) {
   const art = post.card ?? post.cover;
   return (
     <Link className={styles.post} href={post.path} prefetch={false} data-blog-post data-blog-uid={post.uid}>
@@ -48,7 +49,7 @@ function PostCard({ post, eager }: { post: BlogPost; eager: boolean }) {
       </span>
       <span className={styles.postBody}>
         <span className={styles.postMeta}>
-          <span>{isRecipePost(post) ? "Recipes" : post.topic.label}</span>
+          <span>{post.recipe ? "Recipes" : post.topic.label}</span>
           <time dateTime={post.published}>{displayDate(post.published)}</time>
         </span>
         <h2>{post.title}</h2>
@@ -73,7 +74,7 @@ function SamplesBand() {
   );
 }
 
-export function BlogPage({ page = 1 }: { page?: number }) {
+export function BlogPage({ page = 1, posts, topics }: { page?: number; posts: readonly BlogCard[]; topics: readonly BlogTopic[] }) {
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState<string>("all");
   const [kind, setKind] = useState<RecipeKind | null>(null);
@@ -81,17 +82,17 @@ export function BlogPage({ page = 1 }: { page?: number }) {
 
   const filtered = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("en");
-    return BLOG_POSTS.filter((post) => {
+    return posts.filter((post) => {
       if (topic === "recipes") {
-        if (!isRecipePost(post)) return false;
-        if (kind && !recipeKinds(post).includes(kind)) return false;
+        if (!post.recipe) return false;
+        if (kind && !post.kinds.includes(kind)) return false;
       } else if (topic !== "all" && post.topic.id !== topic) {
         return false;
       }
       if (!normalizedQuery) return true;
-      return [post.title, post.excerpt, post.topic.label, post.bodyText].join(" ").toLocaleLowerCase("en").includes(normalizedQuery);
+      return post.searchText.includes(normalizedQuery);
     });
-  }, [query, topic, kind]);
+  }, [posts, query, topic, kind]);
 
   const isFiltered = Boolean(query.trim()) || topic !== "all";
   const totalPages = Math.max(1, Math.ceil(filtered.length / BLOG_PAGE_SIZE));
@@ -140,7 +141,7 @@ export function BlogPage({ page = 1 }: { page?: number }) {
           </label>
 
           <div className={styles.filterGroup} role="group" aria-label="Article topics">
-            {[{ id: "all", label: "All" }, { id: "recipes", label: "Recipes" }, ...BLOG_TOPICS.map((t) => ({ id: t.id, label: SHORT_TOPICS[t.id] ?? t.label }))].map((option) => (
+            {[{ id: "all", label: "All" }, { id: "recipes", label: "Recipes" }, ...topics.map((t) => ({ id: t.id, label: SHORT_TOPICS[t.id] ?? t.label }))].map((option) => (
               <button
                 key={option.id}
                 type="button"
