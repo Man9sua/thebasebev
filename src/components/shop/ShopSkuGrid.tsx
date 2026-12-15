@@ -53,8 +53,9 @@ const SKUS: readonly Sku[] = SHOP_PRODUCTS.flatMap((product) => {
 const PACKS = [...new Set(SKUS.map((sku) => sku.pack))].sort();
 const CHIP_LIMIT = 8;
 
-// Drink photo for a line card: the line hero glass, else the drink thumbnail, else the pack.
+// Line card photo: the product pack; lines without one fall back to the drink photo.
 function LineImage({ product, index, flavor }: { product: ShopProduct; index: number; flavor?: string }) {
+  if (flavor) return <ShopPackImage product={product} flavor={flavor} sizes="(max-width: 719px) 90vw, 400px" eager={index < 4} />;
   const hero = LINE_HERO[product.slug]?.photo;
   // eslint-disable-next-line @next/next/no-img-element -- pre-sized drink cutouts
   if (hero) return <img src={hero} alt="" width={420} height={560} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={styles.lineGlass} />;
@@ -155,7 +156,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
                 <SiteLink href={sku.href ?? sku.product.route} className={styles.image} tabIndex={-1} aria-hidden="true">
                   {sku.front
                     // eslint-disable-next-line @next/next/no-img-element -- 400 px pack front, pre-sized
-                    ? <img src={sku.front} alt="" width={400} height={400} loading={index < 8 ? "eager" : "lazy"} decoding="async" className={styles.packPhoto} />
+                    ? <img src={sku.front} srcSet={`${sku.front} 400w, ${sku.front.replace("-400", "")} 1200w`} sizes="(max-width: 719px) 46vw, 300px" alt="" width={400} height={400} loading={index < 8 ? "eager" : "lazy"} decoding="async" className={styles.packPhoto} />
                     : THUMBS.has(sku.product.slug)
                     // eslint-disable-next-line @next/next/no-img-element -- 128 px drink thumbnail as the placeholder until SKU photos exist
                     ? <img src={`/images/menu-${sku.product.slug}.webp`} alt="" width={128} height={128} loading={index < 8 ? "eager" : "lazy"} decoding="async" className={styles.thumb} />

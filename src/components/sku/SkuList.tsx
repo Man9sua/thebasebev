@@ -28,8 +28,8 @@ export function SkuGrid({ line, name }: { line: string; name: string }) {
               <span className={styles.thumb} aria-hidden="true">
                 {page.gallery[0].src
                   // eslint-disable-next-line @next/next/no-img-element -- the flavour's own pack front, 400 px
-                  ? <img src={page.gallery[0].src.replace(/01\.webp$/, "01-400.webp")} alt="" width={400} height={400} loading="lazy" decoding="async" className={styles.packPhoto} />
-                  : <ProductPackshot slug={line} sizes="72px" thumb alt="" />}
+                  ? <img src={page.gallery[0].src.replace(/01\.webp$/, "01-400.webp")} srcSet={`${page.gallery[0].src.replace(/01\.webp$/, "01-400.webp")} 400w, ${page.gallery[0].src} 1200w`} sizes="(max-width: 599px) 46vw, 260px" alt="" width={400} height={400} loading="lazy" decoding="async" className={styles.packPhoto} />
+                  : <ProductPackshot slug={line} sizes="(max-width: 599px) 46vw, 260px" alt="" />}
               </span>
               <span className={styles.name}>{page.content.flavour}</span>
               <span className={styles.meta}>{page.content.pack}</span>

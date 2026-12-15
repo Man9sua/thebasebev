@@ -44,3 +44,10 @@ html :global(.tbb) .title {
 }
 
 .packPhoto { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+
+/* Catalogue look: the pack is the card, large on white. */
+.card { background: var(--ds-white); padding: 0; text-align: center; }
+.cardLink { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.thumb { grid-row: auto; width: 100%; height: auto; aspect-ratio: 4 / 5; margin-bottom: 8px; }
+.thumb .packPhoto { object-fit: cover; }
+.thumb img:not(.packPhoto) { box-sizing: border-box; padding: 12% 0; }
