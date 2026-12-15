@@ -37,6 +37,9 @@ function packShort(format: string, grams: number | null) {
   return single ? `${single[1]} ${single[2]}` : null;
 }
 
+// Renamed flavours keep their published page address.
+const KEPT_SLUGS: Record<string, string> = { "sauce|Salted Caramel": "sauces-caramel-1-89l" };
+
 const files: string[] = [];
 const pathMap: Record<string, string> = {};
 const frontMap: Record<string, string> = {};
@@ -53,7 +56,7 @@ for (const product of CATALOG_PRODUCTS) {
     const short = packShort(shop.format, record?.packGrams ?? null);
     const flavourHasLine = lineWords.some((word) => flavour.toLowerCase().includes(word));
     const base = flavourHasLine ? flavour : `${shop.name} ${flavour}`;
-    const slug = slugify([base, short?.replace(/\s/g, "").replace("×", "x")].filter(Boolean).join(" "));
+    const slug = KEPT_SLUGS[`${product.slug}|${flavour}`] ?? slugify([base, short?.replace(/\s/g, "").replace("×", "x")].filter(Boolean).join(" "));
     const id = record?.sku ?? slug;
     const cups = spec(/proportion/i);
     const data = {

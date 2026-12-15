@@ -51,6 +51,10 @@ function frameFile(content: SkuContent, index: number) {
   return null;
 }
 
+export function madeIn(line: string) {
+  return line === "sauce" ? "Italy" : "the UAE";
+}
+
 // Only the flavour's own price list row counts; the line's starting price is never shown as a SKU price.
 function priceFor(content: SkuContent) {
   const record = prices.records.find((row) => row.slug === content.line && row.flavor === content.flavour);
@@ -91,7 +95,7 @@ function build(raw: SkuContent): SkuPage {
     // A page goes into search, the sitemap and the Merchant Center feed only when nothing is a placeholder.
     complete: missing.length === 0,
     title: clip(`${content.name} | The Base`, 60),
-    description: clip(`${content.name}, ${content.pack}, made in the UAE by The Base.${dose} Order from one pack, lead time from 15 days.`, 155),
+    description: clip(`${content.name}, ${content.pack}, made in ${madeIn(content.line)} by The Base.${dose} Order from one pack, lead time from 15 days.`, 155),
   };
 }
 

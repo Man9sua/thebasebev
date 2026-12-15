@@ -225,7 +225,7 @@ export const PRODUCTS: Product[] = [
     name: "Sauces",
     headline: "Sauces",
     description:
-      "Caramel, chocolate and white chocolate sauces for coffee, cold drinks and desserts.",
+      "Salted caramel, chocolate and white chocolate sauces for coffee, cold drinks and desserts.",
     image: null,
     price: null,
     backgroundColor: "#d3a877",
