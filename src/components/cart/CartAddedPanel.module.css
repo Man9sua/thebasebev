@@ -8,7 +8,7 @@
 html :global(.tbb) .title, .title { margin: 0 !important; font-size: 22px !important; font-weight: 800 !important; text-transform: none !important; }
 .close { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--ds-cream); color: var(--ds-ink); font-size: 24px; line-height: 1; cursor: pointer; }
 .item { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--ds-line); }
-.thumb { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 12px; overflow: hidden; }
+.thumb { position: relative; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 12px; overflow: hidden; }
 .thumb img { width: 80%; height: 80%; object-fit: contain; }
 .itemText { display: grid; gap: 2px; font-size: 15px; }
 .itemText strong { font-weight: 700; }

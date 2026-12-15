@@ -6,6 +6,7 @@ import { formatExclVat, formatInclVat } from "@/lib/shop-payment";
 import { LINE_RECIPES } from "@/data/line-recipes";
 import { madeIn, pairedSkuPages, type SkuPage as SkuPageData } from "@/lib/sku-pages";
 import { SkuBuyBox } from "./SkuBuyBox";
+import { SkuGallery } from "./SkuGallery";
 import { ProductRecipes } from "@/components/recipes/RecipePages";
 import { recipesForProduct } from "@/lib/recipes";
 import { getShopProduct } from "@/data/shop";
@@ -94,18 +95,13 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
 
       <section className={`${styles.top} ${drinkLead && extra.length === 0 ? styles.topDrink : ""}`}>
         <div className={styles.gallery} aria-label="Product photos">
-          {front ? (
-            <figure className={`${styles.frame} ${styles.frameMain}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- static export, files ship pre-sized */}
-              <img src={front.src!} alt={front.alt} width={1200} height={1200} loading="eager" fetchPriority="high" />
-            </figure>
-          ) : drinkLead ? (
-            <figure className={`${styles.frame} ${styles.frameMain} ${styles.drinkFrame}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized drink cutout */}
-              <img src={drinkPhoto} srcSet={drinkSrcSet} sizes={drinkSizes} alt={`${content.lineName} drink made with The Base`} width={900} height={1200} loading="eager" fetchPriority="high" />
-            </figure>
-          ) : null}
-          {extra.map((frame) => (
+          {front || drinkLead ? (
+            <SkuGallery
+              key={page.path}
+              lead={front ? { src: front.src!, alt: front.alt } : { src: drinkPhoto!, srcSet: drinkSrcSet, sizes: drinkSizes, alt: `${content.lineName} drink made with The Base`, drink: true }}
+              rest={extra.map((frame) => ({ src: frame.src!, alt: frame.alt }))}
+            />
+          ) : extra.map((frame) => (
             <figure key={frame.label} className={styles.frame}>
               {/* eslint-disable-next-line @next/next/no-img-element -- static export, files ship pre-sized */}
               <img src={frame.src!} alt={frame.alt} width={1200} height={1200} loading="lazy" />
@@ -229,7 +225,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
               return (
                 <li key={item.path} className={styles.pairedCard}>
                   <SiteLink href={item.path} className={styles.pairedThumb} tabIndex={-1} aria-hidden="true">
-                    {shop && <ShopPackImage product={shop} sizes="72px" thumb />}
+                    {shop && <ShopPackImage product={shop} flavor={item.content.flavour} sizes="72px" thumb />}
                   </SiteLink>
                   <SiteLink href={item.path} className={styles.pairedName}>{item.content.name}</SiteLink>
                   <span className={styles.pairedMeta}>{item.unitAmount === null ? item.content.lineName : formatInclVat(item.unitAmount)}</span>

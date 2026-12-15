@@ -40,7 +40,7 @@
 .packSelect select { min-height: 40px; padding: 0 36px 0 14px; border: 1px solid var(--ds-line); border-radius: 999px; background: var(--ds-white); color: var(--ds-ink); font: inherit; font-size: 14px; }
 .lineGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-gap, 16px); margin: 0; padding: 0; list-style: none; }
 .lineCard { display: grid; grid-template-rows: auto 1fr; padding: 12px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius, 16px); background: var(--ds-white); }
-.lineImage { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: var(--ds-paper); }
+.lineImage { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: var(--ds-paper); }
 .lineImage img { max-height: 100%; }
 .lineGlass { width: auto; height: 92%; object-fit: contain; }
 .lineCopy { display: flex; flex-direction: column; gap: 6px; padding: 12px 4px 4px; }

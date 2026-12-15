@@ -550,6 +550,9 @@
 .product { padding: 0; border: 0; background: transparent; display: flex; flex-direction: column; gap: 6px; }
 .home .productImage { display: block; aspect-ratio: 1; margin-bottom: 8px; padding: 12%; border-radius: 16px; background: var(--tint, var(--ds-cream)) !important; box-sizing: border-box; }
 .productImage img { width: 100%; height: 100%; object-fit: contain; }
+/* Pack photos are square on white and carry their own margin. */
+.home .productImage:has(.packPhoto) { padding: 2%; }
+.productImage .packPhoto { mix-blend-mode: multiply; }
 
 /* Why a manufacturer: four huge numbers. */
 .numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 32px auto 0; padding: 0; list-style: none; }

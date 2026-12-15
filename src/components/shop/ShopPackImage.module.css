@@ -1,4 +1,4 @@
-.fullPhoto, .image {
+.fullPhoto, .image, .front {
   position: absolute;
   inset: 0;
   display: block;
@@ -12,4 +12,9 @@
 .image {
   padding: 8%;
   object-fit: contain;
+}
+.front {
+  padding: 2%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }

@@ -54,13 +54,13 @@ const PACKS = [...new Set(SKUS.map((sku) => sku.pack))].sort();
 const CHIP_LIMIT = 8;
 
 // Drink photo for a line card: the line hero glass, else the drink thumbnail, else the pack.
-function LineImage({ product, index }: { product: ShopProduct; index: number }) {
+function LineImage({ product, index, flavor }: { product: ShopProduct; index: number; flavor?: string }) {
   const hero = LINE_HERO[product.slug]?.photo;
   // eslint-disable-next-line @next/next/no-img-element -- pre-sized drink cutouts
   if (hero) return <img src={hero} alt="" width={420} height={560} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={styles.lineGlass} />;
   // eslint-disable-next-line @next/next/no-img-element -- 128 px drink thumbnail
   if (!NO_PHOTO_LINES.has(product.slug) && THUMBS.has(product.slug)) return <img src={`/images/menu-${product.slug}.webp`} alt="" width={128} height={128} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={styles.thumb} />;
-  return <ShopPackImage product={product} sizes="(max-width: 719px) 46vw, 240px" eager={index < 4} />;
+  return <ShopPackImage product={product} flavor={flavor} sizes="(max-width: 719px) 46vw, 240px" eager={index < 4} />;
 }
 
 function whatsappHref(name: string) {
@@ -126,7 +126,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
         <ul className={styles.lineGrid}>
           {lines.map(({ product, skus, from }, index) => (
             <li key={product.slug} className={styles.lineCard} style={{ "--tint": `var(--line-${product.slug}-tint, var(--ds-cream))` } as CSSProperties}>
-              <SiteLink href={product.route} className={styles.lineImage} tabIndex={-1} aria-hidden="true"><LineImage product={product} index={index} /></SiteLink>
+              <SiteLink href={product.route} className={styles.lineImage} tabIndex={-1} aria-hidden="true"><LineImage product={product} index={index} flavor={skus.find((sku) => sku.front)?.flavor} /></SiteLink>
               <div className={styles.lineCopy}>
                 <SiteLink href={product.route} className={styles.lineName}>{product.name}</SiteLink>
                 <span className={styles.pack}>{skus.length} {skus.length === 1 ? "flavour" : "flavours"}{from !== null ? `, from ${formatInclVat(from)}` : ", wholesale price on request"}</span>

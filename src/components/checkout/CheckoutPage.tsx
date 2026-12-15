@@ -471,7 +471,7 @@ export function CheckoutPage() {
                     const label = `${line.product.name} ${line.flavor}`;
                     return (
                       <li key={shopBasketKey(line)} className={styles.line}>
-                        <div className={styles.thumb}><ShopPackImage product={line.product} sizes="64px" /></div>
+                        <div className={styles.thumb}><ShopPackImage product={line.product} flavor={line.flavor} sizes="64px" /></div>
                         <div className={styles.lineCopy}>
                           <h3 className={styles.lineName}>{lineTitle(line.product.name, line.flavor)}</h3>
                           <p className={styles.lineMeta}>{getShopPackLabel(line.slug, line.flavor) ?? line.product.format}</p>
@@ -546,7 +546,7 @@ export function CheckoutPage() {
                   <ul>
                     {suggestions.map(item => (
                       <li key={`${item.product.slug}-${item.flavor}`}>
-                        <div className={styles.thumb}><ShopPackImage product={item.product} sizes="56px" /></div>
+                        <div className={styles.thumb}><ShopPackImage product={item.product} flavor={item.flavor} sizes="56px" /></div>
                         <div className={styles.upsellCopy}>
                           <span className={styles.lineName}>{lineTitle(item.product.name, item.flavor)}</span>
                           <span className={styles.lineMeta}>{formatShopMoney(withVat(item.unitAmount))} incl. VAT{item.pack ? `, ${item.pack.replace(/\s+pouch$/, "")}` : ""}</span>

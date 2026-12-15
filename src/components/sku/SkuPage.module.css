@@ -70,6 +70,24 @@
   object-fit: contain;
 }
 
+/* Thumbnails are buttons over the image; the picked photo replaces the lead one. */
+.pick { position: absolute; inset: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+.pick:focus-visible { outline: 2px solid var(--sku-ink); outline-offset: -2px; }
+.frame:has(.pick) { position: relative; }
+.leadFrame:has(~ .pickedFrame) { display: none; }
+.currentThumb { box-shadow: inset 0 0 0 2px var(--sku-ink); }
+.currentThumb img { padding: 2px; }
+@media (min-width: 52.0625rem) {
+  .pickedFrame { order: -1; }
+}
+@media (max-width: 52rem) {
+  /* The swipe strip already shows every photo. */
+  .gallery .pickedFrame, .gallery .leadThumb, .gallery .pick { display: none; }
+  .leadFrame:has(~ .pickedFrame) { display: block; }
+  .currentThumb { box-shadow: none; }
+  .currentThumb img { padding: 0; }
+}
+
 .placeholder {
   display: grid;
   place-items: center;

@@ -12,6 +12,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
 import { BESTSELLER_SLUGS } from "@/data/products";
+import skuFronts from "@/data/sku-fronts.json";
 import { getShopProduct } from "@/data/shop";
 import { getLegacyStructuredData } from "@/lib/legacy-structured-data";
 import { recipeCards } from "@/lib/recipes";
@@ -121,7 +122,9 @@ function bestsellers(count = 8): SkuPage[] {
   for (const line of lines) {
     if (picked.length >= count) break;
     if (picked.some((page) => page.content.line === line)) continue;
-    const page = priced.find((item) => item.content.line === line);
+    const ofLine = priced.filter((item) => item.content.line === line);
+    // Prefer a flavour with its own pack photo: the card then shows the flavour name on the pack.
+    const page = ofLine.find((item) => `${line}|${item.content.flavour}` in skuFronts) ?? ofLine[0];
     if (page) picked.push(page);
   }
   return picked;
@@ -182,10 +185,15 @@ export function HomePage() {
             {products.map((page) => {
               const shop = getShopProduct(page.content.line);
               const amount = page.unitAmount as number;
+              // The flavour's own pack, so the label names it; the blank line pack is only the fallback.
+              const front = (skuFronts as Record<string, string>)[`${page.content.line}|${page.content.flavour}`];
               return (
                 <li key={page.content.id} className={styles.product}>
                   <SiteLink href={page.path} className={`${styles.productImage} v2-zoom`} style={tint(page.content.line)} tabIndex={-1} aria-hidden="true">
-                    {shop && <ShopPackImage product={shop} sizes="(max-width: 719px) 46vw, 280px" />}
+                    {front
+                      // eslint-disable-next-line @next/next/no-img-element -- pack fronts ship pre-sized
+                      ? <img src={front.replace("-400", "")} srcSet={`${front} 400w, ${front.replace("-400", "")} 1200w`} sizes="(max-width: 719px) 46vw, 280px" alt="" width={1200} height={1200} loading="lazy" decoding="async" className={styles.packPhoto} />
+                      : shop && <ShopPackImage product={shop} sizes="(max-width: 719px) 46vw, 280px" />}
                   </SiteLink>
                   <SiteLink href={page.path} className={styles.productName}>{page.content.name}</SiteLink>
                   <span className={styles.productPrice}>{formatShopMoney(inclVat(amount))} incl. VAT</span>
