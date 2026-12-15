@@ -4,7 +4,7 @@ import { BLOG_POSTS } from "@/data/blog";
 import { SITE_FACTS } from "@/content/site-facts";
 import { formatExclVat, formatInclVat } from "@/lib/shop-payment";
 import { LINE_RECIPES } from "@/data/line-recipes";
-import { pairedSkuPages, type SkuPage as SkuPageData } from "@/lib/sku-pages";
+import { madeIn, pairedSkuPages, type SkuPage as SkuPageData } from "@/lib/sku-pages";
 import { SkuBuyBox } from "./SkuBuyBox";
 import { ProductRecipes } from "@/components/recipes/RecipePages";
 import { recipesForProduct } from "@/lib/recipes";
@@ -71,7 +71,11 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
   const recipes = BLOG_POSTS.filter((post) =>
     post.products?.some((ref) => ref.slug === content.line && ref.flavor.toLowerCase() === content.flavour.toLowerCase()),
   ).slice(0, 3);
-  const faq = [...content.faq, ...FACT_FAQ].slice(0, 4);
+  // The certificates answer describes the UAE factory; sauces come from the one in Italy.
+  const factFaq = content.line === "sauce"
+    ? FACT_FAQ.map((item) => item.q === "Which certificates do you have?" ? { q: "Where is it made?", a: `In our own factory in ${madeIn(content.line)}.` } : item)
+    : FACT_FAQ;
+  const faq = [...content.faq, ...factFaq].slice(0, 4);
   const productRecipes = recipesForProduct(page);
   const paired = pairedSkuPages(page);
 
@@ -194,11 +198,11 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
       ) : null}
 
       <section className={styles.block}>
-        <h2>Certificates</h2>
-        <p>{SITE_FACTS.certificates.join(", ")}. {SITE_FACTS.factory}.</p>
+        <h2>{content.line === "sauce" ? "Factory" : "Certificates"}</h2>
+        <p>{content.line === "sauce" ? `Own factory in ${madeIn(content.line)}.` : `${SITE_FACTS.certificates.join(", ")}. ${SITE_FACTS.factory}.`}</p>
         <div className={styles.docs}>
           {page.specSheet && <a className={styles.secondaryLink} href={page.specSheet} download>Download spec sheet (PDF)</a>}
-          <SiteLink className={styles.textLink} href="/certificates">See certificates</SiteLink>
+          {content.line !== "sauce" && <SiteLink className={styles.textLink} href="/certificates">See certificates</SiteLink>}
         </div>
       </section>
 

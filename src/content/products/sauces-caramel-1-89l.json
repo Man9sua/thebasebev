@@ -5,13 +5,13 @@
   "line": "sauce",
   "lineName": "Sauces",
   "lineRoute": "/sauce",
-  "flavour": "Caramel",
-  "name": "Sauces Caramel 1.89 L",
+  "flavour": "Salted Caramel",
+  "name": "Sauces Salted Caramel 1.89 L",
   "pack": "1.89 L bottle",
   "packGrams": null,
   "gtin": null,
   "description": [
-    "Caramel, chocolate and white chocolate sauces for coffee, cold drinks and desserts."
+    "Salted caramel, chocolate and white chocolate sauces for coffee, cold drinks and desserts."
   ],
   "numbers": {
     "dose": null,

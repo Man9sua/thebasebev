@@ -20,8 +20,8 @@ export function SaucePage({ product }: ProductPageProps) {
         title="Sauces"
         lead={{
           desktop:
-            "Caramel, chocolate and white chocolate sauces for coffee, cold drinks and desserts. One bottle flavours the cup and finishes the glass.",
-          mobile: "Caramel, chocolate and white chocolate sauces for coffee, cold drinks and desserts.",
+            "Salted caramel, chocolate and white chocolate sauces for coffee, cold drinks and desserts. One bottle flavours the cup and finishes the glass.",
+          mobile: "Salted caramel, chocolate and white chocolate sauces for coffee, cold drinks and desserts.",
         }}
       />
 

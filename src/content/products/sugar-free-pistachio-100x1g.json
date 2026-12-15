@@ -1,0 +1,52 @@
+{
+  "id": "sugar-free-pistachio-100x1g",
+  "sku": null,
+  "slug": "sugar-free-pistachio-100x1g",
+  "line": "sugar-free",
+  "lineName": "Sugar Free",
+  "lineRoute": "/sugar-free",
+  "flavour": "Pistachio",
+  "name": "Sugar Free Pistachio 100 × 1 g",
+  "pack": "100 × 1 g sachets",
+  "packGrams": null,
+  "gtin": null,
+  "description": [
+    "Sugar Free is a convenient premix powder to enhance any drink with a bold, recognizable flavour without the added sweetness."
+  ],
+  "numbers": {
+    "dose": "1 g sugar free base + 200 ml milk",
+    "cupsPerPack": "100 cups",
+    "prepTime": "30 sec",
+    "shelfLife": "18 months"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": [
+    {
+      "q": "Does the sugar - free base alter our standard recipe dose weights?",
+      "a": "No. We engineer our sugar - free solutions to match the exact bulk density and sweetness profile of traditional bases. Your staff uses the exact same scoops and pumps, requiring zero menu recalculations or staff retraining."
+    },
+    {
+      "q": "How does this category drive revenue in institutional catering?",
+      "a": "Corporate campuses and healthcare facilities demand strict dietary compliance. Offering a premium sugar - free alternative allows operators to capture high - margin, health - conscious demographics without complicating the existing supply chain."
+    },
+    {
+      "q": "Do your sugar - free products have a bitter chemical aftertaste?",
+      "a": "We utilize advanced multi - sweetener blending technology to mimic the exact flavour curve of sucrose. This guarantees a clean, natural finish without the astringent aftertaste commonly associated with basic zero - calorie syrups."
+    }
+  ]
+}
