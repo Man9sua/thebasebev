@@ -593,3 +593,9 @@
 /* Trust strip: each label stays on one line. */
 .home .trustList li { white-space: nowrap; }
 @media (max-width: 760px) { .home .trustList { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; } .home .trustList li { justify-content: center; } }
+
+/* Catalogue look: large packs on white, no tinted plates, centred name, price and button. */
+.home .productImage, .home .productImage:has(.packPhoto) { position: relative; align-self: stretch; aspect-ratio: 4 / 5; padding: 0; border-radius: 0; background: var(--ds-white) !important; }
+.home .productImage .packPhoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.product { align-items: center; text-align: center; }
+.product .addButton { align-self: center; margin-top: auto; }

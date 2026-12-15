@@ -9,7 +9,7 @@
   min-height: 100vh;
   padding: calc(var(--tbb-header-h) + clamp(1rem, 2.5vw, 2.25rem)) var(--sku-gutter) clamp(4rem, 8vw, 7rem);
   overflow-x: clip;
-  background: var(--sku-paper);
+  background: #ffffff;
   color: var(--sku-ink);
   font-family: var(--tbb-font-body);
 }
@@ -545,3 +545,10 @@
   .topDrink .drinkFrame { width: 56%; max-width: 220px; margin: 0 auto 8px; aspect-ratio: 3 / 4; }
   .topDrink .drinkFrame img { padding: 0; }
 }
+
+/* Catalogue look: the product sits large on white, thumbnails in thin frames. */
+.gallery .frame { background: var(--ds-white); }
+.gallery .frameMain { border-radius: 0; }
+.gallery .frame:not(.frameMain) { border: 1px solid var(--ds-line); border-radius: 8px; }
+.gallery .currentThumb { border-color: var(--sku-ink); }
+.pairedThumb { background: var(--ds-white); }
