@@ -21,11 +21,11 @@
 .socialLink:hover, .socialLink:focus-visible { border-color: #fff; background: #fff; color: #121212; }
 .socialLink svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
 
-.certs { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0; padding: 0; list-style: none; }
-.certs img { display: block; width: auto; height: 80px; }
+.certs { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 56px; margin: 0; padding: 0; list-style: none; }
+.certs img { display: block; width: auto; height: 88px; opacity: 0.9; }
 
 @media (max-width: 63.9375rem) {
-  .certs { gap: 10px; }
+  .certs { gap: 20px 32px; }
   .certs img { height: 56px; }
   .body { gap: 40px; }
   .footer { padding: 72px 0 40px; }

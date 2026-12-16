@@ -65,10 +65,10 @@ const SUPPORT_LINKS = [
 ] as const;
 
 const CERTIFICATES = [
-  { src: "/images/certs/haccp.png", alt: "HACCP registered, EIAC", width: 208 },
-  { src: "/images/certs/halal.png", alt: "Halal UAE", width: 104 },
-  { src: "/images/certs/brcgs.png", alt: "BRCGS Food Safety", width: 208 },
-  { src: "/images/certs/iso22000.png", alt: "ISO 22000 registered, EIAC", width: 208 },
+  { src: "/images/certs/haccp.png", alt: "HACCP registered, EIAC", width: 146 },
+  { src: "/images/certs/halal.png", alt: "Halal UAE", width: 86 },
+  { src: "/images/certs/brcgs.png", alt: "BRCGS Food Safety", width: 168 },
+  { src: "/images/certs/iso22000.png", alt: "ISO 22000 registered, EIAC", width: 146 },
 ] as const;
 
 export function SiteFooter() {
