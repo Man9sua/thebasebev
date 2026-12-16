@@ -16,6 +16,8 @@ export type HeroSlide = {
   background: string;
   /** Text colour on the slide: white or Ink, by contrast with the line colour. */
   ink?: string;
+  /** Full-width studio photo with room for text on the left; replaces the drink cutouts. */
+  photo?: { src: string; phone: string; alt: string; floor: string; /** Pale veil under the text when the photo is busy there. */ wash?: boolean };
   glasses: readonly Glass[];
 };
 
@@ -70,8 +72,8 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
             return (
               <div
                 key={slide.key}
-                className={styles.heroSlide}
-                style={{ background: slide.background, color: slide.ink ?? "#fff", "--slide-ink": slide.ink ?? "#fff" } as CSSProperties}
+                className={[styles.heroSlide, slide.photo ? styles.heroPhotoSlide : "", slide.photo?.wash ? styles.heroWash : ""].filter(Boolean).join(" ")}
+                style={{ background: slide.background, color: slide.ink ?? "#fff", "--slide-ink": slide.ink ?? "#fff", "--floor": slide.photo?.floor } as CSSProperties}
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${slideIndex + 1} of ${count}: ${slide.eyebrow}`}
@@ -90,7 +92,14 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
                     </a>
                   </div>
                 </div>
-                <div className={styles.heroGlasses}>
+                {slide.photo ? (
+                  <picture className={styles.heroPhoto}>
+                    <source media="(max-width: 767px)" srcSet={slide.photo.phone} />
+                    {/* eslint-disable-next-line @next/next/no-img-element -- images ship pre-sized (unoptimized export) */}
+                    <img src={slide.photo.src} alt={slide.photo.alt} width={2400} height={1350} loading={slideIndex === 0 ? "eager" : "lazy"} fetchPriority={slideIndex === 0 ? "high" : undefined} decoding="async" draggable={false} />
+                  </picture>
+                ) : null}
+                {slide.photo ? null : <div className={styles.heroGlasses}>
                   {slide.glasses.map((glass, glassIndex) => (
                     // eslint-disable-next-line @next/next/no-img-element -- images ship pre-sized (unoptimized export)
                     <img
@@ -107,7 +116,7 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
                       draggable={false}
                     />
                   ))}
-                </div>
+                </div>}
               </div>
             );
           })}
