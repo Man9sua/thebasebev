@@ -46,9 +46,9 @@ export function ChocolatePage({ product, assets }: ProductPageProps) {
       className={styles.page}
       style={
         {
-          "--pp-bg": "#F6F4F0",
+          "--pp-bg": "#f4f4f4",
           "--pp-hero-bg": "#4E3630",
-          "--pp-hero-title": "#F6F1EC",
+          "--pp-hero-title": "#f2f2f2",
           "--pp-hero-lead": "#E6D8CF",
         } as CSSProperties
       }
@@ -105,7 +105,7 @@ export function ChocolatePage({ product, assets }: ProductPageProps) {
                   <b style={{ color: "#5E3A2C" }}>No milk powder inside:</b> use plant milk for dairy-free guests.
                 </>
               }
-              background="#F1E7E1"
+              background="#e9e9e9"
               titleColor="#5E3A2C"
               textColor="#3A2E2A"
             />

@@ -1,13 +1,13 @@
 .page {
   --calc-ink: #0e0e0e;
   --calc-soft: #55524c;
-  --calc-faint: #8a867f;
-  --calc-wash: #f3f2ef;
-  --calc-line: #e6e4df;
-  --calc-rule: #dedad2;
-  --calc-chip-line: #c9c5bd;
+  --calc-faint: #868686;
+  --calc-wash: #f2f2f2;
+  --calc-line: #e4e4e4;
+  --calc-rule: #dadada;
+  --calc-chip-line: #c5c5c5;
   --calc-red: #e3141b;
-  --calc-dark-soft: #bdb9b1;
+  --calc-dark-soft: #b9b9b9;
   --calc-dark-input: #2a2927;
 
   padding-top: var(--tbb-header-h);

@@ -61,10 +61,10 @@ export function TeaPage({ product, assets }: ProductPageProps) {
       className={styles.page}
       style={
         {
-          "--pp-bg": "#F6F4F0",
+          "--pp-bg": "#f4f4f4",
           "--pp-hero-bg": "#121212",
           "--pp-hero-title": "#F6F6F4",
-          "--pp-hero-lead": "#C9C6C0",
+          "--pp-hero-lead": "#c6c6c6",
         } as CSSProperties
       }
     >

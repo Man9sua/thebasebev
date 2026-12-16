@@ -58,7 +58,7 @@ export function CordialPage({ product, assets }: ProductPageProps) {
       className={styles.page}
       style={
         {
-          "--pp-bg": "#F6F4F0",
+          "--pp-bg": "#f4f4f4",
           "--pp-hero-bg": "#93A6C0",
           "--pp-hero-lead": "#1E2633",
         } as CSSProperties

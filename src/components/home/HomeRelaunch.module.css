@@ -2,7 +2,7 @@
   --h-ink: var(--tbb-rd-ink, #161616);
   --h-body: var(--tbb-rd-body, #2b2a28);
   --h-muted: #55524c;
-  --h-line: var(--tbb-rd-field-line, #e3ded5);
+  --h-line: var(--tbb-rd-field-line, #dedede);
   --h-paper: var(--tbb-rd-paper, #f6f6f6);
   --h-red: var(--tbb-rd-red, #e3242b);
   --h-gutter: var(--tbb-gutter, 24px);
@@ -617,21 +617,21 @@
 
 /* Shop products: the pack itself, six to a page, names without underlines, air on both sides. */
 .home .drinkRow { gap: 32px; scroll-snap-type: x mandatory; }
-.home .drinkRow li { flex: 0 0 calc((100% - 5 * 32px) / 6); }
+.home .drinkRow li { flex: 0 0 calc((100% - 4 * 32px) / 5); }
 .home .drinkRow .drinkLink { width: 100%; gap: 20px; font-size: 16px; text-decoration: none !important; }
-.home .drinkThumb { width: 128px; height: 168px; padding: 0; border: 0; border-radius: 0; background: transparent; }
-.home .drinkArrow { top: 64px; }
+.home .drinkThumb { width: 100%; height: 280px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.home .drinkArrow { top: 120px; }
 @media (min-width: 1400px) {
   .home .drinkArrowPrev { left: -56px; }
   .home .drinkArrowNext { right: -56px; }
 }
 @media (max-width: 1099px) {
-  .home .drinkRow li { flex-basis: calc((100% - 3 * 32px) / 4); }
+  .home .drinkRow li { flex-basis: calc((100% - 2 * 32px) / 3); }
 }
 @media (max-width: 760px) {
-  .home .drinkRow li { flex-basis: 40%; }
+  .home .drinkRow li { flex-basis: 56%; }
   .home .drinkRow .drinkLink { gap: 14px; font-size: 14px; }
-  .home .drinkThumb { width: 104px; height: 136px; }
+  .home .drinkThumb { width: 100%; height: 220px; }
 }
 
 /* Shop products hover, as on the shop page. */
@@ -649,7 +649,7 @@
 .heroPhoto img { display: block; width: auto; height: 100%; max-width: none; aspect-ratio: 16 / 9; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); }
 .hero .heroPhotoSlide .heroCopy { max-width: min(36rem, 41vw); align-self: center; }
 .heroPhotoSlide .heroFacts { display: none; }
-/* Every slide headline: Exo 2 Black, uppercase, one size, as in the design system. */
+/* Every slide headline: Exo Black, uppercase, one size, as in the design system. */
 .hero .heroPhotoSlide .heroTitle { font-size: clamp(30px, 3.34vw, 48px) !important; font-weight: 900 !important; line-height: 1.12 !important; text-transform: uppercase !important; text-wrap: balance; }
 .heroSlide.heroPhotoSlide .heroEyebrow { color: var(--ds-red); }
 .heroSlide.heroPhotoSlide .heroActions > * { color: var(--ds-ink); }

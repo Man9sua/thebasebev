@@ -28,7 +28,7 @@ const faq = [
 
 export function VendingPage({ product }: ProductPageProps) {
   return (
-    <FamilyPage tint="#E7DCD3">
+    <FamilyPage tint="#dedede">
       <Hero
         slug={product.slug}
         title="Vending"

@@ -19,14 +19,14 @@
   --tbb-on-dark: var(--tbb-white);
   --tbb-on-light: var(--tbb-black);
 
-  --tbb-card-wash-from: #fbf8f0;
+  --tbb-card-wash-from: #f8f8f8;
   --tbb-card-wash-to: #e7e0cf;
-  --tbb-card-label: #8f8b7a;
-  --tbb-stone: #7e7a72;
+  --tbb-card-label: #8b8b8b;
+  --tbb-stone: #7a7a7a;
   --tbb-rule: #ededed;
   --tbb-hero-veil-warm: #f6ddbf;
   --tbb-hero-veil-sand: #e1b995;
-  --tbb-hero-pill: #fefaf5;
+  --tbb-hero-pill: #fafafa;
   --tbb-display-from: #a14fb3;
   --tbb-display-to: #340962;
   --tbb-band: #707070;
@@ -34,7 +34,7 @@
 
   --tbb-card-radius: 20px;
 
-  --tbb-font-family: var(--tbb-font-exo, "Exo 2"), "Helvetica Neue", Arial, sans-serif;
+  --tbb-font-family: var(--tbb-font-exo, "Exo"), "Helvetica Neue", Arial, sans-serif;
   --tbb-font-body: var(--tbb-font-family);
   --tbb-font-heading: var(--tbb-font-family);
   --tbb-font-button: var(--tbb-font-family);
@@ -45,7 +45,7 @@
   --tbb-font-weight-button: 600;
   --tbb-font-sans: var(--tbb-font-body);
   --tbb-font-display: var(--tbb-font-heading);
-  --tbb-font-slogan: var(--tbb-font-noodle, "Big Noodle Titling"), var(--tbb-font-exo, "Exo 2"), sans-serif;
+  --tbb-font-slogan: var(--tbb-font-noodle, "Big Noodle Titling"), var(--tbb-font-exo, "Exo"), sans-serif;
 
   --tbb-text-hero: clamp(3.2rem, 11vw, 11rem);
   --tbb-text-display: clamp(2.4rem, 6.4vw, 6rem);
@@ -80,19 +80,19 @@
   --tbb-rd-ink: #0e0e0e;
   --tbb-rd-ink-deep: #0b0e14;
   --tbb-rd-paper: #f6f6f6;
-  --tbb-rd-card: #ece9e3;
-  --tbb-rd-field: #f1efea;
-  --tbb-rd-field-line: #e2ded6;
+  --tbb-rd-card: #e9e9e9;
+  --tbb-rd-field: #efefef;
+  --tbb-rd-field-line: #dedede;
   --tbb-rd-red: #e3141b;
   --tbb-rd-red-dark: #c20f15;
 
   --tbb-rd-body: #3a3835;
   --tbb-rd-body-soft: #5a5751;
-  --tbb-rd-muted: #6e6a63;
-  --tbb-rd-dim: #8a867f;
-  --tbb-rd-placeholder: #9a968e;
-  --tbb-rd-on-ink: #c9c6c0;
-  --tbb-rd-on-ink-soft: #b5b1aa;
+  --tbb-rd-muted: #6a6a6a;
+  --tbb-rd-dim: #868686;
+  --tbb-rd-placeholder: #969696;
+  --tbb-rd-on-ink: #c6c6c6;
+  --tbb-rd-on-ink-soft: #b1b1b1;
 }
 
 html {

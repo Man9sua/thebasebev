@@ -1,0 +1,5 @@
+.about { padding: var(--ds-section) var(--ds-page-pad) 0; background: var(--ds-white); }
+.about h2 { margin: 0 0 16px !important; }
+.about p { max-width: 44rem; margin: 0; font-size: 17px; line-height: 1.7; }
+/* On a product (SKU) page the section already sits inside the page column. */
+.inColumn { padding: clamp(2rem, 5vw, 3rem) 0 0; background: transparent; }

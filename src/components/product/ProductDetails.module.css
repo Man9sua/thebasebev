@@ -1,7 +1,7 @@
 .root {
   position: relative;
   overflow: clip;
-  background: var(--tbb-paper-warm, #f8f7f5);
+  background: var(--tbb-paper-warm, #f7f7f7);
   color: var(--tbb-ink, #151515);
 }
 

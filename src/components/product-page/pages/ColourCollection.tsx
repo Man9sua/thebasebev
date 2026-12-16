@@ -32,7 +32,7 @@ const faq = [
 
 export function ColourCollectionPage({ product }: ProductPageProps) {
   return (
-    <main className={styles.page} style={{ "--pp-bg": "#ECE8E2", "--pp-chip": "#ECE8E2", "--stat": 34 } as CSSProperties}>
+    <main className={styles.page} style={{ "--pp-bg": "#e8e8e8", "--pp-chip": "#e8e8e8", "--stat": 34 } as CSSProperties}>
       <Hero
         slug={product.slug}
         title={

@@ -111,7 +111,7 @@ export function SugarFreePage({ product }: ProductPageProps) {
         facts={facts}
         side={
           <div className={j.sideCol}>
-            <div className={j.note} style={{ background: "#FBEDEA" }}>
+            <div className={j.note} style={{ background: "#f0f0f0" }}>
               <span className={j.noteHead} style={{ color: "#7A1F14" }}>
                 Allergens
               </span>
@@ -131,7 +131,7 @@ export function SugarFreePage({ product }: ProductPageProps) {
 
       <TryBand
         text="Talk to our R&D team about a custom sugar-free flavour."
-        style={{ "--try-bg": "#0E0E0E", "--try-sub": "#C9C6C0" } as CSSProperties}
+        style={{ "--try-bg": "#0E0E0E", "--try-sub": "#c6c6c6" } as CSSProperties}
       />
     </main>
   );

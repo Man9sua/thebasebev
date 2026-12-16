@@ -172,7 +172,7 @@ export function HomePage() {
                       drink.name.slice(0, 1)
                     ) : (
                       // eslint-disable-next-line @next/next/no-img-element -- 128 px thumbnails ship pre-sized
-                      <img src={`/images/line-${drink.slug}.webp`} alt="" width={160} height={160} loading="lazy" decoding="async" />
+                      <img src={`/images/line-${drink.slug}.webp`} alt="" width={320} height={320} loading="lazy" decoding="async" />
                     )}
                   </span>
                   <span>{SHORT_LINE_NAMES[drink.slug] ?? drink.name}</span>

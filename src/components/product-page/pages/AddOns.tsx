@@ -27,7 +27,7 @@ const faq = [
 
 export function AddOnsPage({ product }: ProductPageProps) {
   return (
-    <main className={styles.page} style={{ "--pp-bg": "#F6F4F0" } as CSSProperties}>
+    <main className={styles.page} style={{ "--pp-bg": "#f4f4f4" } as CSSProperties}>
       <Hero
         slug={product.slug}
         title={

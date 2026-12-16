@@ -2,7 +2,7 @@
   --rc-ink: var(--tbb-rd-ink, #161616);
   --rc-body: var(--tbb-rd-body, #2b2a28);
   --rc-muted: #55524c;
-  --rc-line: var(--tbb-rd-field-line, #e3ded5);
+  --rc-line: var(--tbb-rd-field-line, #dedede);
   --rc-paper: var(--tbb-rd-paper, #f6f6f6);
   --rc-red: var(--tbb-rd-red, #e3242b);
   --rc-gutter: var(--ds-page-pad);
@@ -257,7 +257,7 @@
 .cardPlaceholder {
   display: grid;
   place-items: center;
-  background: #d9d6d0;
+  background: #d6d6d6;
   color: var(--rc-muted);
   font-size: 0.875rem;
 }
@@ -304,7 +304,7 @@
 .heroPlaceholder {
   display: grid;
   place-items: center;
-  background: #d9d6d0;
+  background: #d6d6d6;
   color: var(--rc-muted);
 }
 
