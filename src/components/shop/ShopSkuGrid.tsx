@@ -55,7 +55,7 @@ const CHIP_LIMIT = 8;
 
 // Line card photo: the product pack; lines without one fall back to the drink photo.
 function LineImage({ product, index, flavor }: { product: ShopProduct; index: number; flavor?: string }) {
-  if (flavor) return <ShopPackImage product={product} flavor={flavor} sizes="(max-width: 719px) 90vw, 400px" eager={index < 4} />;
+  if (flavor && product.slug !== "colour-collection") return <ShopPackImage product={product} flavor={flavor} sizes="(max-width: 719px) 90vw, 400px" eager={index < 4} />;
   const hero = LINE_HERO[product.slug]?.photo;
   // eslint-disable-next-line @next/next/no-img-element -- pre-sized drink cutouts
   if (hero) return <img src={hero} alt="" width={420} height={560} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={styles.lineGlass} />;

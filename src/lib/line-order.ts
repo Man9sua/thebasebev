@@ -12,8 +12,8 @@ export const HIDDEN_LINES: ReadonlySet<string> = new Set(["electrolyte", "add-on
 
 export const LINE_ORDER: readonly string[] = LINE_GROUPS.flat().filter((slug) => !HIDDEN_LINES.has(slug));
 
-// Lines without a pack picture for thumbnails yet (Pure Powders waits for powder photos).
-export const NO_PHOTO_LINES: ReadonlySet<string> = new Set(["colour-collection", "add-ons"]);
+// Lines without a pack picture for thumbnails yet.
+export const NO_PHOTO_LINES: ReadonlySet<string> = new Set(["add-ons"]);
 
 // One-line labels for line thumbnails.
 export const SHORT_LINE_NAMES: Readonly<Record<string, string>> = {
