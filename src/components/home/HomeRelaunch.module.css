@@ -613,3 +613,4 @@
 /* No rules between blocks: spacing separates them. */
 .home .trust, .rows, .rows li { border: 0; }
 .rows li { padding-block: 8px; }
+.home .trust .trustList { border: 0; }
