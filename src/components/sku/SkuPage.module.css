@@ -3,7 +3,7 @@
   --sku-body: var(--tbb-rd-body, #2b2a28);
   --sku-muted: #55524c;
   --sku-line: var(--tbb-rd-field-line, #e3ded5);
-  --sku-paper: var(--tbb-rd-paper, #f7f4ee);
+  --sku-paper: var(--tbb-rd-paper, #f6f6f6);
   --sku-red: var(--tbb-rd-red, #e3242b);
   --sku-gutter: var(--ds-page-pad);
   min-height: 100vh;

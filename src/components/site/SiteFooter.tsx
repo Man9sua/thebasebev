@@ -1,6 +1,7 @@
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import { BrandMarkStacked } from "@/components/site/BrandMarkStacked";
 import { SiteLink } from "@/components/site/SiteLink";
+import { SITE_FACTS } from "@/content/site-facts";
 import { COMPANY, FOOTER_LINKS, SOCIAL_LINKS } from "@/lib/site-config";
 import styles from "./SiteFooter.module.css";
 import { RevealOnScroll } from "@/components/site/RevealOnScroll";
@@ -63,74 +64,102 @@ const COLUMNS = [
   { title: "Resources", links: FOOTER_LINKS.resources },
 ] as const;
 
+const LINES = [
+  { label: "Matcha", href: "/matcha" },
+  { label: "Chocolate", href: "/chocolate" },
+  { label: "Chai Latte", href: "/chai-latte" },
+  { label: "Frappe", href: "/frappe" },
+  { label: "Cordial", href: "/cordial" },
+] as const;
+
 export function SiteFooter() {
   const year = new Date().getFullYear();
+  const { showroom, phones, delivery } = SITE_FACTS;
 
   return (
     <>
     <footer data-surface="dark" className={styles.footer}>
       <div className={styles.inner}>
+        <div className={styles.wordmarkWrap} aria-hidden="true">
+          <BrandMarkStacked className={styles.wordmark} />
+        </div>
+
         <div className={styles.top}>
-          <div className={styles.brand}>
-            <div className={styles.wordmarkWrap} aria-hidden="true">
-              <BrandMarkStacked className={styles.wordmark} />
+          <div className={styles.about}>
+            <div className={styles.office}>
+              <div className={styles.column}>
+                <span className={styles.columnTitle}>Showroom</span>
+                <span>{showroom.address}</span>
+                <span>{showroom.hours}</span>
+              </div>
+              <div className={styles.column}>
+                <span className={styles.columnTitle}>Contact</span>
+                <a className={styles.contactLink} href={COMPANY.phoneHref}>{phones.sales.label}</a>
+                <a className={styles.contactLink} href={COMPANY.exportPhoneHref}>Export {phones.export.label}</a>
+                <a className={styles.contactLink} href={COMPANY.emailHref}>{COMPANY.email}</a>
+              </div>
             </div>
 
-            <p className={styles.statement}>
-              Beverage ingredients for HoReCa, retail and private label. Made in UAE.
-            </p>
+            <div className={styles.join}>
+              <p className={styles.joinTitle}>Your next menu starts here</p>
+              <p className={styles.statement}>
+                Beverage ingredients for HoReCa, retail and private label. {SITE_FACTS.minimumOrder}.
+              </p>
+              <p className={styles.statement}>{delivery.uae}</p>
+              <span className={styles.joinActions}>
+                <SiteLink className={styles.action} href="/contacts">Contact us</SiteLink>
+                <a className={styles.actionGhost} href={COMPANY.whatsappHref} target="_blank" rel="noreferrer noopener">
+                  Ask on WhatsApp
+                </a>
+              </span>
+            </div>
           </div>
 
-          {COLUMNS.map((column) => (
-            <div key={column.title} className={styles.column}>
-              <span className={styles.columnTitle}>{column.title}</span>
-              {column.links.map((item) => (
-                <SiteLink key={item.href} className={styles.link} href={item.href}>
+          <div className={styles.nav}>
+            <div className={styles.shop}>
+              <span className={styles.columnTitle}>Shop</span>
+              {LINES.map((item) => (
+                <SiteLink key={item.href} className={styles.line} href={item.href}>
                   {item.label}
                 </SiteLink>
               ))}
             </div>
-          ))}
-
-          <div className={styles.column}>
-            <span className={styles.columnTitle}>Contact</span>
-            <a className={styles.contactLink} href={COMPANY.emailHref}>
-              {COMPANY.email}
-            </a>
-            <a className={styles.contactLink} href={COMPANY.phoneHref}>
-              {COMPANY.phone}
-            </a>
-            <span className={styles.social}>
-              {SOCIAL_LINKS.map((item) => (
-                <a
-                  key={item.href}
-                  className={styles.socialLink}
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label={item.label}
-                >
-                  <SocialIcon label={item.label} />
-                  <span className="tbb-visually-hidden">{item.label}</span>
-                </a>
-              ))}
-              <a
-                className={styles.socialLink}
-                href={COMPANY.whatsappHref}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="WhatsApp"
-              >
-                <SocialIcon label="WhatsApp" />
-                <span className="tbb-visually-hidden">WhatsApp</span>
-              </a>
-            </span>
+            {COLUMNS.map((column) => (
+              <div key={column.title} className={styles.column}>
+                <span className={styles.columnTitle}>{column.title}</span>
+                {column.links.map((item) => (
+                  <SiteLink key={item.href} className={styles.link} href={item.href}>
+                    {item.label}
+                  </SiteLink>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
+
+        <p className={styles.certificates}>
+          {SITE_FACTS.flavoursLabel}, {SITE_FACTS.productLinesLabel}, {SITE_FACTS.countriesLabel}
+        </p>
 
         <div className={styles.legal}>
           <span className={styles.copyright}>
             © {year} {COMPANY.legalName} {COMPANY.city}, {COMPANY.country}
+          </span>
+
+          <span className={styles.social}>
+            {[...SOCIAL_LINKS, { label: "WhatsApp", href: COMPANY.whatsappHref }].map((item) => (
+              <a
+                key={item.href}
+                className={styles.socialLink}
+                href={item.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={item.label}
+              >
+                <SocialIcon label={item.label} />
+                <span className="tbb-visually-hidden">{item.label}</span>
+              </a>
+            ))}
           </span>
 
           <span className={styles.legalLinks}>
@@ -141,9 +170,7 @@ export function SiteFooter() {
             ))}
             <CookieSettingsButton className={styles.link} />
           </span>
-
         </div>
-
       </div>
     </footer>
     {/* Site-wide V2 behaviour: sections fade in once; a side panel opens after Add to cart. */}

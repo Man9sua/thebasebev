@@ -2,7 +2,7 @@
    (home and Matcha). Line colours are global tokens so any page can use them later. */
 
 :root {
-  --ds-cream: #faf6f0;
+  --ds-cream: #f6f6f6;
 
   /* Line colours: the drink's own colour. --line-*-tint is the 12% card tone. */
   --line-matcha: #7dbb83;          --line-matcha-tint: #edf6ee;          --line-matcha-ink: #0e0e0e;
@@ -28,7 +28,7 @@
   --v2-ease: cubic-bezier(0.45, 0, 0.55, 1);
 }
 
-/* Pages: white, cream only for alternating sections (--ds-paper is the cream). */
+/* Pages: white, light neutral grey only for alternating sections (--ds-paper). */
 .tbb { --tbb-rd-paper: var(--ds-cream); --pp-bg: var(--ds-white); }
 
 /* Type: Exo 2 900 uppercase only for H1 and huge numbers; H2 800 in sentence case. */

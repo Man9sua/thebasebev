@@ -63,7 +63,7 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
       onBlurCapture={() => setPaused(false)}
     >
       <div className={styles.heroFrame} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-        <div className={styles.heroTrack} style={{ transform: `translateX(${-index * 100}%)` }}>
+        <div className={styles.heroTrack}>
           {slides.map((slide, slideIndex) => {
             const active = slideIndex === index;
             const Heading = slideIndex === 0 ? "h1" : "h2";

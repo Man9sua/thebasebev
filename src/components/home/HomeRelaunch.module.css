@@ -3,7 +3,7 @@
   --h-body: var(--tbb-rd-body, #2b2a28);
   --h-muted: #55524c;
   --h-line: var(--tbb-rd-field-line, #e3ded5);
-  --h-paper: var(--tbb-rd-paper, #f7f4ee);
+  --h-paper: var(--tbb-rd-paper, #f6f6f6);
   --h-red: var(--tbb-rd-red, #e3242b);
   --h-gutter: var(--tbb-gutter, 24px);
   /* Recipe cards reuse the recipes section styles, which read these. */
@@ -599,3 +599,17 @@
 .home .productImage .packPhoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .product { align-items: center; text-align: center; }
 .product .addButton { align-self: center; margin-top: auto; }
+
+/* Slides cross-fade; the new slide's words and picture rise in. */
+.heroTrack { display: grid; transition: none; }
+.heroSlide { grid-area: 1 / 1; transition: opacity 0.9s ease, visibility 0.9s; }
+.heroSlide[aria-hidden="true"] { opacity: 0; visibility: hidden; }
+.heroCopy > *, .heroGlasses { transition: opacity 0.8s ease 0.2s, transform 0.9s cubic-bezier(0.22, 0.8, 0.24, 1) 0.2s; }
+.heroSlide[aria-hidden="true"] :is(.heroCopy > *, .heroGlasses) { opacity: 0; transform: translateY(24px); transition-delay: 0s; }
+.heroCopy > :nth-child(2) { transition-delay: 0.28s; }
+.heroCopy > :nth-child(n + 3) { transition-delay: 0.36s; }
+@media (prefers-reduced-motion: reduce) { .heroSlide, .heroCopy > *, .heroGlasses { transition: none; } }
+
+/* No rules between blocks: spacing separates them. */
+.home .trust, .rows, .rows li { border: 0; }
+.rows li { padding-block: 8px; }

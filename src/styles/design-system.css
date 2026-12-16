@@ -3,14 +3,14 @@
 :root {
   --ds-red: #e3141b;
   --ds-ink: #0e0e0e;
-  --ds-paper: #faf6f0;
+  --ds-paper: #f6f6f6;
   --ds-white: #ffffff;
-  --ds-line: #e2ded6;
+  --ds-line: #ececec;
   --ds-muted: #6b6760;
   --ds-whatsapp: #25d366;
   --ds-font: var(--tbb-font-exo, "Exo 2"), "Helvetica Neue", Arial, sans-serif;
-  --ds-section: 64px;
-  --ds-container: 1200px;
+  --ds-section: 88px;
+  --ds-container: 1280px;
   /* Horizontal padding that keeps every section's content in one centred 1200 px column. */
   --ds-page-pad: max(var(--ds-gutter), calc((100% - var(--ds-container)) / 2));
   --ds-gutter: 16px;
@@ -29,9 +29,9 @@
 
 @media (min-width: 768px) {
   :root {
-    --ds-section: 112px;
+    --ds-section: 152px;
     --ds-gutter: 32px;
-    --ds-gap: 24px;
+    --ds-gap: 32px;
     --ds-btn-h: 52px;
   }
 }
