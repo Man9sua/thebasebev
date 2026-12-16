@@ -136,7 +136,7 @@ export function JamPage({ product }: ProductPageProps) {
       className={styles.page}
       style={
         {
-          "--pp-bg": "#F4F3EF",
+          "--pp-bg": "#F6F6F6",
           "--pp-hero-bg": "#3A0A0E",
           "--pp-hero-title": "#F6F6F4",
           "--pp-hero-lead": "#E6CFCF",

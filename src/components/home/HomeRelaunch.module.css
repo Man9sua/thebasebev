@@ -3,7 +3,7 @@
   --h-body: var(--tbb-rd-body, #2b2a28);
   --h-muted: #55524c;
   --h-line: var(--tbb-rd-field-line, #e3ded5);
-  --h-paper: var(--tbb-rd-paper, #f7f4ee);
+  --h-paper: var(--tbb-rd-paper, #f6f6f6);
   --h-red: var(--tbb-rd-red, #e3242b);
   --h-gutter: var(--tbb-gutter, 24px);
   /* Recipe cards reuse the recipes section styles, which read these. */
@@ -550,6 +550,9 @@
 .product { padding: 0; border: 0; background: transparent; display: flex; flex-direction: column; gap: 6px; }
 .home .productImage { display: block; aspect-ratio: 1; margin-bottom: 8px; padding: 12%; border-radius: 16px; background: var(--tint, var(--ds-cream)) !important; box-sizing: border-box; }
 .productImage img { width: 100%; height: 100%; object-fit: contain; }
+/* Pack photos are square on white and carry their own margin. */
+.home .productImage:has(.packPhoto) { padding: 2%; }
+.productImage .packPhoto { mix-blend-mode: multiply; }
 
 /* Why a manufacturer: four huge numbers. */
 .numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 32px auto 0; padding: 0; list-style: none; }
@@ -590,3 +593,52 @@
 /* Trust strip: each label stays on one line. */
 .home .trustList li { white-space: nowrap; }
 @media (max-width: 760px) { .home .trustList { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; } .home .trustList li { justify-content: center; } }
+
+/* Catalogue look: large packs on white, no tinted plates, centred name, price and button. */
+.home .productImage, .home .productImage:has(.packPhoto) { position: relative; align-self: stretch; aspect-ratio: 4 / 5; padding: 0; border-radius: 0; background: var(--ds-white) !important; }
+.home .productImage .packPhoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.product { align-items: center; text-align: center; }
+.product .addButton { align-self: center; margin-top: auto; }
+
+/* Slides cross-fade; the new slide's words and picture rise in. */
+.heroTrack { display: grid; transition: none; }
+.heroSlide { grid-area: 1 / 1; transition: opacity 0.9s ease, visibility 0.9s; }
+.heroSlide[aria-hidden="true"] { opacity: 0; visibility: hidden; }
+.heroCopy > *, .heroGlasses { transition: opacity 0.8s ease 0.2s, transform 0.9s cubic-bezier(0.22, 0.8, 0.24, 1) 0.2s; }
+.heroSlide[aria-hidden="true"] :is(.heroCopy > *, .heroGlasses) { opacity: 0; transform: translateY(24px); transition-delay: 0s; }
+.heroCopy > :nth-child(2) { transition-delay: 0.28s; }
+.heroCopy > :nth-child(n + 3) { transition-delay: 0.36s; }
+@media (prefers-reduced-motion: reduce) { .heroSlide, .heroCopy > *, .heroGlasses { transition: none; } }
+
+/* No rules between blocks: spacing separates them. */
+.home .trust, .rows, .rows li { border: 0; }
+.rows li { padding-block: 8px; }
+.home .trust .trustList { border: 0; }
+
+/* Shop products: the pack itself, six to a page, names without underlines, air on both sides. */
+.home .drinkRow { gap: 32px; scroll-snap-type: x mandatory; }
+.home .drinkRow li { flex: 0 0 calc((100% - 5 * 32px) / 6); }
+.home .drinkRow .drinkLink { width: 100%; gap: 20px; font-size: 16px; text-decoration: none !important; }
+.home .drinkThumb { width: 128px; height: 168px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.home .drinkArrow { top: 64px; }
+@media (min-width: 1400px) {
+  .home .drinkArrowPrev { left: -56px; }
+  .home .drinkArrowNext { right: -56px; }
+}
+@media (max-width: 1099px) {
+  .home .drinkRow li { flex-basis: calc((100% - 3 * 32px) / 4); }
+}
+@media (max-width: 760px) {
+  .home .drinkRow li { flex-basis: 40%; }
+  .home .drinkRow .drinkLink { gap: 14px; font-size: 14px; }
+  .home .drinkThumb { width: 104px; height: 136px; }
+}
+
+/* Shop products hover, as on the shop page. */
+.home .drinkThumb img { transition: transform 300ms ease; }
+.home .drinkThumb + span { transition: opacity 300ms ease; }
+@media (hover: hover) {
+  .home .drinkRow .drinkLink:hover .drinkThumb img { transform: scale(1.05); }
+  .home .drinkRow .drinkLink:hover .drinkThumb + span { opacity: 0.6; }
+}
+@media (prefers-reduced-motion: reduce) { .home .drinkRow .drinkLink:hover .drinkThumb img { transform: none; } }

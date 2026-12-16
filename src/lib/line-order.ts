@@ -7,13 +7,16 @@ export const LINE_GROUPS: readonly (readonly string[])[] = [
   ["sugar-free", "add-ons", "vending", "at-home"],
 ];
 
-export const LINE_ORDER: readonly string[] = LINE_GROUPS.flat();
+// Closed for now: left out of menus, shop, search and home. Their pages still open by address.
+export const HIDDEN_LINES: ReadonlySet<string> = new Set(["electrolyte", "add-ons"]);
 
-// Lines without a drink photo yet (no photo, or only a pack shot): thumbnails show the first letter.
-export const NO_PHOTO_LINES: ReadonlySet<string> = new Set(["sauce", "puree", "add-ons"]);
+export const LINE_ORDER: readonly string[] = LINE_GROUPS.flat().filter((slug) => !HIDDEN_LINES.has(slug));
+
+// Lines without a pack picture for thumbnails yet.
+export const NO_PHOTO_LINES: ReadonlySet<string> = new Set(["add-ons"]);
 
 // One-line labels for line thumbnails.
 export const SHORT_LINE_NAMES: Readonly<Record<string, string>> = {
-  "colour-collection": "Colour", "add-ons": "Add-ons", jam: "Jam", "sugar-syrup": "Syrup", "sugar-free": "Sugar free",
-  puree: "Purées", sauce: "Sauces", topping: "Toppings",
+  "colour-collection": "Pure Powders", "add-ons": "Add-ons", jam: "Jam", "sugar-syrup": "Syrup", "sugar-free": "Sugar free",
+  puree: "Purées", sauce: "Sauces", topping: "Cold Foam",
 };

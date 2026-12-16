@@ -12,6 +12,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
 import { BESTSELLER_SLUGS } from "@/data/products";
+import skuFronts from "@/data/sku-fronts.json";
 import { getShopProduct } from "@/data/shop";
 import { getLegacyStructuredData } from "@/lib/legacy-structured-data";
 import { recipeCards } from "@/lib/recipes";
@@ -48,12 +49,12 @@ const SLIDES: readonly HeroSlide[] = [
   },
   {
     key: "syrups",
-    eyebrow: "Syrups, sauces & toppings",
-    heading: "Syrups, sauces and toppings",
-    text: "Powder syrups, foam toppings and fruit jams for drinks and desserts.",
+    eyebrow: "Syrups, sauces & Cold Foam",
+    heading: "Syrups, sauces and Cold Foam",
+    text: "Powder syrups, Cold Foam and fruit jams for drinks and desserts.",
     shopHref: "/shop",
     background: "var(--line-jam)",
-    glasses: [glass("jam", "Fruit jam drink", 639, 1043), glass("topping", "Drink with foam topping", 622, 1015), glass("sugar-syrup", "Drink sweetened with powder syrup", 658, 1074)],
+    glasses: [glass("jam", "Fruit jam drink", 639, 1043), glass("topping", "Drink with Cold Foam", 622, 1015), glass("sugar-syrup", "Drink sweetened with powder syrup", 658, 1074)],
   },
   {
     key: "own",
@@ -75,7 +76,7 @@ const TRUST = [
   { label: SITE_FACTS.countriesLabel, Icon: Globe },
 ];
 
-const DRINKS = LINE_ORDER.flatMap((slug) => PRODUCTS.filter((product) => product.slug === slug));
+const DRINKS = LINE_ORDER.filter((slug) => !NO_PHOTO_LINES.has(slug)).flatMap((slug) => PRODUCTS.filter((product) => product.slug === slug));
 
 // "Why a manufacturer": four big numbers, no cards.
 const NUMBERS = [
@@ -88,7 +89,7 @@ const NUMBERS = [
 const BUSINESS = [
   { title: "Coffee shops", text: "Menu development, free samples and recipes for your bar", href: "/contacts?type=samples" },
   { title: "Chains", text: "Signature drinks that taste the same in every branch", href: "/rnd" },
-  { title: "Hotels", text: "One supplier for hot and cold drinks, syrups and toppings", href: "/contacts?type=order" },
+  { title: "Hotels", text: "One supplier for hot and cold drinks, syrups and Cold Foam", href: "/contacts?type=order" },
   { title: "Distributors", text: `Supply in ${SITE_FACTS.countriesLabel}, up to 40% margin`, href: "/distributors" },
 ] as const;
 
@@ -121,7 +122,9 @@ function bestsellers(count = 8): SkuPage[] {
   for (const line of lines) {
     if (picked.length >= count) break;
     if (picked.some((page) => page.content.line === line)) continue;
-    const page = priced.find((item) => item.content.line === line);
+    const ofLine = priced.filter((item) => item.content.line === line);
+    // Prefer a flavour with its own pack photo: the card then shows the flavour name on the pack.
+    const page = ofLine.find((item) => `${line}|${item.content.flavour}` in skuFronts) ?? ofLine[0];
     if (page) picked.push(page);
   }
   return picked;
@@ -151,19 +154,19 @@ export function HomePage() {
 
         <section className={styles.section} aria-labelledby="drinks-title" data-reveal>
           <div className={styles.head}>
-            <h2 id="drinks-title" className={styles.title}>Shop by drink</h2>
-            <SiteLink href="/shop" className={styles.more}>All {SITE_FACTS.productLines} lines</SiteLink>
+            <h2 id="drinks-title" className={styles.title}>Shop products</h2>
+            <SiteLink href="/shop" className={styles.more}>Shop all</SiteLink>
           </div>
           <HomeDrinkRow>
             {DRINKS.map((drink) => (
               <li key={drink.slug}>
-                <SiteLink href={drink.route}>
-                  <span className={`${styles.drinkThumb} v2-zoom`} style={tint(drink.slug)} aria-hidden="true">
+                <SiteLink href={drink.route} className={styles.drinkLink}>
+                  <span className={`${styles.drinkThumb} v2-zoom`} aria-hidden="true">
                     {NO_PHOTO_LINES.has(drink.slug) ? (
                       drink.name.slice(0, 1)
                     ) : (
                       // eslint-disable-next-line @next/next/no-img-element -- 128 px thumbnails ship pre-sized
-                      <img src={`/images/menu-${drink.slug}.webp`} alt="" width={96} height={96} loading="lazy" decoding="async" />
+                      <img src={`/images/line-${drink.slug}.webp`} alt="" width={160} height={160} loading="lazy" decoding="async" />
                     )}
                   </span>
                   <span>{SHORT_LINE_NAMES[drink.slug] ?? drink.name}</span>
@@ -182,10 +185,15 @@ export function HomePage() {
             {products.map((page) => {
               const shop = getShopProduct(page.content.line);
               const amount = page.unitAmount as number;
+              // The flavour's own pack, so the label names it; the blank line pack is only the fallback.
+              const front = (skuFronts as Record<string, string>)[`${page.content.line}|${page.content.flavour}`];
               return (
                 <li key={page.content.id} className={styles.product}>
                   <SiteLink href={page.path} className={`${styles.productImage} v2-zoom`} style={tint(page.content.line)} tabIndex={-1} aria-hidden="true">
-                    {shop && <ShopPackImage product={shop} sizes="(max-width: 719px) 46vw, 280px" />}
+                    {front
+                      // eslint-disable-next-line @next/next/no-img-element -- pack fronts ship pre-sized
+                      ? <img src={front.replace("-400", "")} srcSet={`${front} 400w, ${front.replace("-400", "")} 1200w`} sizes="(max-width: 719px) 46vw, 280px" alt="" width={1200} height={1200} loading="lazy" decoding="async" className={styles.packPhoto} />
+                      : shop && <ShopPackImage product={shop} sizes="(max-width: 719px) 46vw, 280px" />}
                   </SiteLink>
                   <SiteLink href={page.path} className={styles.productName}>{page.content.name}</SiteLink>
                   <span className={styles.productPrice}>{formatShopMoney(inclVat(amount))} incl. VAT</span>

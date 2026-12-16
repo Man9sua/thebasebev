@@ -47,7 +47,7 @@ function frameFile(content: SkuContent, index: number) {
   const own = publicFile(`${content.id}/${String(index + 1).padStart(2, "0")}`);
   if (own) return own;
   if (index === 3) return publicFile(`_lines/${content.line}`);
-  if ((index === 4 || index === 5) && content.pack === "500 g pouch") return publicFile(`_shared/${index === 4 ? "carton" : "pallet"}`);
+  if ((index === 4 || index === 5) && content.pack.replace(/\s/g, " ") === "500 g pouch") return publicFile(`_shared/${index === 4 ? "carton" : "pallet"}`);
   return null;
 }
 

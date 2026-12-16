@@ -569,6 +569,10 @@ export function normalizeSitePath(parts?: string[]) {
 // Owner-approved (Dec 2026) titles and descriptions that replace the Tilda
 // export values: The Base is positioned as a beverage ingredients manufacturer.
 const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: string }>> = {
+  "/topping": {
+    title: "Cold Foam Powder for Drinks and Desserts | The Base",
+    description: "Cold Foam and cheese foam powder for cafés: no fresh cream, whisk with milk in a minute. Halal, made in the UAE.",
+  },
   "/": {
     title: "Beverage Ingredients Manufacturer in UAE | The Base",
     description: "UAE manufacturer of beverage ingredients for cafés and distributors: 600+ flavours, purées and sauces. HACCP, ISO 22000, Halal. Order from one pack, free samples.",
@@ -640,9 +644,9 @@ const NATIVE_ROUTES: NativeRoute[] = [
   },
   {
     route: "/colour-collection",
-    title: "Colour Collection: Natural Colour Powders for Drinks | The Base",
+    title: "100% Pure Powders: Matcha, Hojicha, Ube for Drinks | The Base",
     description:
-      "Five natural colour powders for beverage menus: matcha, hojicha, butterfly pea, dragon fruit and ube. One ingredient in every tin, nothing added.",
+      "Five 100% pure powders for beverage menus: matcha, hojicha, butterfly pea, dragon fruit and ube. One ingredient in every tin, nothing added.",
   },
   {
     route: "/add-ons",

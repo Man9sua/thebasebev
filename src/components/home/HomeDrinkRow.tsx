@@ -32,7 +32,9 @@ export function HomeDrinkRow({ children }: { children: ReactNode }) {
   const scroll = (direction: 1 | -1) => {
     const row = rowRef.current;
     if (!row) return;
-    row.scrollBy({ left: direction * row.clientWidth * 0.8, behavior: "smooth" });
+    // One full page of whole items, plus the gap before the next one.
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+    row.scrollBy({ left: direction * (row.clientWidth + gap), behavior: "smooth" });
   };
 
   return (

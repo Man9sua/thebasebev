@@ -1,13 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { HIDDEN_LINES } from "@/lib/line-order";
 import { SiteLink } from "@/components/site/SiteLink";
 import { PRODUCTS } from "@/data/products";
 import { SITE_NAV, SITE_NAV_SECONDARY } from "@/lib/site-config";
 import styles from "@/app/not-found.module.css";
 
 const HITS = [
-  ...PRODUCTS.map((product) => ({ href: product.route, name: product.name, kind: "Product line" })),
+  ...PRODUCTS.filter((product) => !HIDDEN_LINES.has(product.slug)).map((product) => ({ href: product.route, name: product.name, kind: "Product line" })),
   ...[...SITE_NAV, ...SITE_NAV_SECONDARY].map((item) => ({ href: item.href, name: item.label, kind: "Page" })),
 ];
 

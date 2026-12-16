@@ -40,15 +40,11 @@
 .packSelect select { min-height: 40px; padding: 0 36px 0 14px; border: 1px solid var(--ds-line); border-radius: 999px; background: var(--ds-white); color: var(--ds-ink); font: inherit; font-size: 14px; }
 .lineGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-gap, 16px); margin: 0; padding: 0; list-style: none; }
 .lineCard { display: grid; grid-template-rows: auto 1fr; padding: 12px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius, 16px); background: var(--ds-white); }
-.lineImage { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: var(--ds-paper); }
+.lineImage { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: var(--ds-paper); }
 .lineImage img { max-height: 100%; }
 .lineGlass { width: auto; height: 92%; object-fit: contain; }
 .lineCopy { display: flex; flex-direction: column; gap: 6px; padding: 12px 4px 4px; }
 .lineName { color: var(--ds-ink); font-size: 20px; font-weight: 700; text-decoration: none; }
-.flavourChips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; padding: 0; list-style: none; }
-.flavourChips a { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 1px solid var(--ds-line); border-radius: 999px; color: var(--ds-ink); font-size: 14px; font-weight: 600; text-decoration: none; }
-.flavourChips a:hover { border-color: var(--ds-ink); }
-.lineLink { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 6px; color: var(--ds-ink); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1100px) { .lineGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 719px) {
   .lineGrid { grid-template-columns: minmax(0, 1fr); }
@@ -59,5 +55,31 @@
 .card, .lineCard { padding: 0; border: 0; background: transparent; }
 .image, .lineImage { background: var(--tint, var(--ds-cream)) !important; }
 .lineCopy { padding: 12px 0 0; }
-.image img, .lineImage img { transition: transform 300ms cubic-bezier(0.45, 0, 0.55, 1); }
-.card:hover .image img, .lineCard:hover .lineImage img { transform: scale(1.03); }
+
+/* Catalogue look: large packs on white, no tinted plates, centred names. */
+.image, .lineImage { background: var(--ds-white) !important; border-radius: 0; }
+.image { aspect-ratio: 4 / 5; }
+.lineImage { aspect-ratio: 4 / 5; }
+/* The pack shots are square with wide white sides; cover crops only that margin. */
+.image .packPhoto, .lineImage img[src*="/images/products/"] { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; padding: 0; object-fit: cover; }
+.card { text-align: center; }
+.card :is(a, button)[class~="ds-btn-sm"] { align-self: center; }
+.lineCopy { align-items: center; text-align: center; }
+.grid, .lineGrid { row-gap: 48px; }
+@media (max-width: 719px) { .grid { row-gap: 28px; column-gap: 8px; } }
+
+/* Room around the pack, and between one product and the next.
+   The whole square studio photo is shown, so the shadow is never cut. */
+.lineImage { aspect-ratio: 1; }
+.lineImage img[src*="/images/products/"] { object-fit: contain; }
+.lineImage .thumb { width: 58%; height: 100%; }
+.lineGrid { column-gap: 48px; }
+
+/* Hover, mouse only: the pack comes closer and its name steps back. Nothing else moves. */
+.image img, .lineImage img { transition: transform 300ms ease; }
+.name, .lineName { transition: opacity 300ms ease; }
+@media (hover: hover) {
+  .card:hover .image img, .lineCard:hover .lineImage img { transform: scale(1.05); }
+  .card:hover .name, .lineCard:hover .lineName { opacity: 0.6; }
+}
+@media (prefers-reduced-motion: reduce) { .card:hover .image img, .lineCard:hover .lineImage img { transform: none; } }

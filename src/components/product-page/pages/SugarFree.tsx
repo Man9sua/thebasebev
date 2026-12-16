@@ -51,7 +51,7 @@ export function SugarFreePage({ product }: ProductPageProps) {
       className={styles.page}
       style={
         {
-          "--pp-bg": "#F4F3EF",
+          "--pp-bg": "#F6F6F6",
           "--pp-hero-lead": "#3A3835",
           "--mini-value": 30,
           "--step-m": "18px",

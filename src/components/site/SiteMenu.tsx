@@ -23,8 +23,10 @@ const SECONDARY = [
 
 const WHATSAPP = `${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent("Hello The Base, I have a question.\nhttps://thebasebev.com/ae?utm_source=whatsapp&utm_medium=menu")}`;
 
-// Light mega menu grouped by drink. Desktop shows all groups; on mobile each
-// group is an accordion, so any line is three taps away: menu, group, line.
+// One drink family at a time, with large packs on plain white. The last group
+// (for your business) has no products, so it stays a plain list of links.
+const PRODUCT_GROUPS = MEGA_MENU.slice(0, -1);
+const BUSINESS = MEGA_MENU[MEGA_MENU.length - 1]!;
 export function SiteMenu({
   open,
   closing,
@@ -38,10 +40,11 @@ export function SiteMenu({
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const pathname = toDefaultCountryPath(usePathname()).replace(/\/+$/, "");
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const [chosen, setChosen] = useState<string | null>(null);
   useOverlay(open, onClose, panelRef);
 
   const current = (href: string) => pathname === publicPath(href);
+  const active = chosen ?? PRODUCT_GROUPS.find((group) => group.items.some((item) => current(item.href)))?.label ?? PRODUCT_GROUPS[0]!.label;
 
   return (
     <div
@@ -61,42 +64,57 @@ export function SiteMenu({
           <span>Search products</span>
         </button>
 
-        <nav className={styles.groups} aria-label="Products">
-          {MEGA_MENU.map((group) => {
-            const isOpen = expanded === group.label;
-            const id = `menu-${group.label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
-            return (
-              <section key={group.label} className={styles.group} data-open={isOpen || undefined}>
-                <div className={styles.groupTitle} role="heading" aria-level={2}>
-                  <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setExpanded(isOpen ? null : group.label)}>
-                    {group.label}
-                    <span aria-hidden="true" className={styles.mark}>+</span>
-                  </button>
-                </div>
-                <ul id={id} className={styles.items}>
-                  {group.items.map((item) => (
-                    <li key={item.label}>
-                      <SiteLink
-                        href={item.href}
-                        className={`${styles.item} ${current(item.href) ? styles.current : ""}`}
-                        aria-current={current(item.href) ? "page" : undefined}
-                        onClick={onClose}
-                      >
-                        {item.thumb ? (
-                          // eslint-disable-next-line @next/next/no-img-element -- 128 px thumbnails ship pre-sized
-                          <img src={item.thumb} alt="" width={64} height={64} loading="lazy" decoding="async" className={styles.thumb} />
-                        ) : (
-                          <span className={styles.thumbText} aria-hidden="true">{item.label.slice(0, 1)}</span>
+        <div className={styles.browse}>
+          <div className={styles.side}>
+            <div className={styles.tabs}>
+              {PRODUCT_GROUPS.map((group) => (
+                <button
+                  key={group.label}
+                  type="button"
+                  className={styles.tab}
+                  aria-current={group.label === active ? "true" : undefined}
+                  onClick={() => setChosen(group.label)}
+                  onMouseEnter={() => setChosen(group.label)}
+                >
+                  {group.label}
+                </button>
+              ))}
+            </div>
+            <nav className={styles.business} aria-label={BUSINESS.label}>
+              <span className={styles.businessTitle}>{BUSINESS.label}</span>
+              {BUSINESS.items.map((item) => (
+                <SiteLink key={item.label} href={item.href} className={styles.businessLink} onClick={onClose}>
+                  {item.label}
+                </SiteLink>
+              ))}
+            </nav>
+          </div>
+
+          <nav className={styles.panels} aria-label="Products">
+            {PRODUCT_GROUPS.map((group) => (
+              <ul key={group.label} className={styles.items} aria-label={group.label} hidden={group.label !== active}>
+                {group.items.map((item) => (
+                  <li key={item.label}>
+                    <SiteLink
+                      href={item.href}
+                      className={`${styles.item} ${current(item.href) ? styles.current : ""}`}
+                      aria-current={current(item.href) ? "page" : undefined}
+                      onClick={onClose}
+                    >
+                      <span className={styles.picture}>
+                        {item.thumb && (
+                          // eslint-disable-next-line @next/next/no-img-element -- pre-sized pack cutouts
+                          <img src={item.thumb} alt="" width={240} height={240} loading="lazy" decoding="async" />
                         )}
-                        <span>{item.label}</span>
-                      </SiteLink>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
-        </nav>
+                      </span>
+                      <span className={styles.name}>{item.label}</span>
+                    </SiteLink>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </nav>
+        </div>
 
         <div className={styles.secondary}>
           {SECONDARY.map((item) => (

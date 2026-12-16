@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/cart/useCart";
 import { SiteLink } from "@/components/site/SiteLink";
-import { ProductPackshot } from "@/components/product/ProductPackshot";
+import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { getShopProduct } from "@/data/shop";
 import { formatShopMoney, getShopUnitAmount, SHOP_PAYMENT_PRICING, withVat } from "@/lib/shop-payment";
 import { CART_ADDED_EVENT, type CartAddedDetail } from "@/lib/cart-events";
@@ -55,7 +55,7 @@ export function CartAddedPanel() {
         {added && (
           <div className={styles.item}>
             <span className={styles.thumb} style={{ background: `var(--line-${added.slug}-tint, var(--ds-cream))` }}>
-              <ProductPackshot slug={added.slug} sizes="72px" thumb alt="" />
+              <ShopPackImage product={added} flavor={added.flavor} sizes="72px" thumb />
             </span>
             <span className={styles.itemText}>
               <strong>{added.name}</strong>

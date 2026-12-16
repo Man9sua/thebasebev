@@ -3,13 +3,13 @@
   --sku-body: var(--tbb-rd-body, #2b2a28);
   --sku-muted: #55524c;
   --sku-line: var(--tbb-rd-field-line, #e3ded5);
-  --sku-paper: var(--tbb-rd-paper, #f7f4ee);
+  --sku-paper: var(--tbb-rd-paper, #f6f6f6);
   --sku-red: var(--tbb-rd-red, #e3242b);
   --sku-gutter: var(--ds-page-pad);
   min-height: 100vh;
   padding: calc(var(--tbb-header-h) + clamp(1rem, 2.5vw, 2.25rem)) var(--sku-gutter) clamp(4rem, 8vw, 7rem);
   overflow-x: clip;
-  background: var(--sku-paper);
+  background: #ffffff;
   color: var(--sku-ink);
   font-family: var(--tbb-font-body);
 }
@@ -68,6 +68,24 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* Thumbnails are buttons over the image; the picked photo replaces the lead one. */
+.pick { position: absolute; inset: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+.pick:focus-visible { outline: 2px solid var(--sku-ink); outline-offset: -2px; }
+.frame:has(.pick) { position: relative; }
+.leadFrame:has(~ .pickedFrame) { display: none; }
+.currentThumb { box-shadow: inset 0 0 0 2px var(--sku-ink); }
+.currentThumb img { padding: 2px; }
+@media (min-width: 52.0625rem) {
+  .pickedFrame { order: -1; }
+}
+@media (max-width: 52rem) {
+  /* The swipe strip already shows every photo. */
+  .gallery .pickedFrame, .gallery .leadThumb, .gallery .pick { display: none; }
+  .leadFrame:has(~ .pickedFrame) { display: block; }
+  .currentThumb { box-shadow: none; }
+  .currentThumb img { padding: 0; }
 }
 
 .placeholder {
@@ -527,3 +545,10 @@
   .topDrink .drinkFrame { width: 56%; max-width: 220px; margin: 0 auto 8px; aspect-ratio: 3 / 4; }
   .topDrink .drinkFrame img { padding: 0; }
 }
+
+/* Catalogue look: the product sits large on white, thumbnails in thin frames. */
+.gallery .frame { background: var(--ds-white); }
+.gallery .frameMain { border-radius: 0; }
+.gallery .frame:not(.frameMain) { border: 1px solid var(--ds-line); border-radius: 8px; }
+.gallery .currentThumb { border-color: var(--sku-ink); }
+.pairedThumb { background: var(--ds-white); }
