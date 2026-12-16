@@ -31,7 +31,7 @@
 .office { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
 .joinTitle { margin: 0 0 0.5rem !important; color: #fff; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; line-height: 1.2 !important; }
 .joinActions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
-.action, .actionGhost { display: inline-flex; align-items: center; min-height: 52px; padding: 0 2rem; border: 1px solid transparent; border-radius: 999px; font-weight: 700; text-decoration: none; }
+.action, .actionGhost { display: inline-flex; align-items: center; min-height: 52px; padding: 0 2rem; border: 1px solid transparent; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; }
 .action { background: var(--tbb-rd-red); color: #fff !important; }
 .actionGhost { border-color: #fff; color: #fff !important; }
 
