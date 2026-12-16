@@ -642,3 +642,26 @@
   .home .drinkRow .drinkLink:hover .drinkThumb + span { opacity: 0.6; }
 }
 @media (prefers-reduced-motion: reduce) { .home .drinkRow .drinkLink:hover .drinkThumb img { transform: none; } }
+
+/* Photo slide: the studio shot keeps its own shape, anchored right; its gradient runs on to the left. */
+.hero .heroPhotoSlide { position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr); min-height: clamp(520px, 50vw, 724px); }
+.heroPhoto { position: absolute; z-index: -1; inset: 0 0 0 auto; }
+.heroPhoto img { display: block; width: auto; height: 100%; max-width: none; aspect-ratio: 16 / 9; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); }
+.hero .heroPhotoSlide .heroCopy { max-width: min(36rem, 41vw); align-self: center; }
+.heroPhotoSlide .heroFacts { display: none; }
+/* Every slide headline: Exo 2 Black, uppercase, one size, as in the design system. */
+.hero .heroPhotoSlide .heroTitle { font-size: clamp(30px, 3.34vw, 48px) !important; font-weight: 900 !important; line-height: 1.12 !important; text-transform: uppercase !important; text-wrap: balance; }
+.heroSlide.heroPhotoSlide .heroEyebrow { color: var(--ds-red); }
+.heroSlide.heroPhotoSlide .heroActions > * { color: var(--ds-ink); }
+.heroSlide.heroPhotoSlide .heroActions :global(.ds-btn-primary) { color: #fff; }
+.heroFrame:has(.heroPhotoSlide[aria-hidden="false"]) .heroNav { color: var(--ds-ink); }
+@media (max-width: 767px) {
+  .hero .heroPhotoSlide { min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; padding: 0 0 56px; background: var(--floor) !important; }
+  .heroPhoto { position: static; order: -1; width: 100%; }
+  .heroPhoto img { width: 100%; height: auto; aspect-ratio: 1; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+  .hero .heroPhotoSlide .heroCopy { max-width: none; align-self: stretch; padding: 0 16px; }
+  .hero .heroPhotoSlide .heroTitle { font-size: 32px !important; }
+}
+/* Laboratory shot: the room shows through, the headline stays clear. */
+.heroWash::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.86) 30%, rgba(255, 255, 255, 0) 56%); pointer-events: none; }
+@media (max-width: 767px) { .heroWash::after { content: none; } }
