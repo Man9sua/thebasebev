@@ -665,3 +665,11 @@
 /* Laboratory shot: the room shows through, the headline stays clear. */
 .heroWash::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.86) 30%, rgba(255, 255, 255, 0) 56%); pointer-events: none; }
 @media (max-width: 767px) { .heroWash::after { content: none; } }
+
+/* Bestseller cards: prices and Add buttons sit on one line whatever the name length. */
+.home .productName { min-height: 3.2em; }
+.home .product > :last-child { margin-top: auto; }
+/* Certificates moved to the footer: only reach stays here, client logos above it. */
+.home .trustList { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 64px; }
+.clientList { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px 56px; margin: 0; padding: 32px 0 8px; list-style: none; }
+.clientList img { display: block; width: auto; height: 48px; filter: grayscale(1); }

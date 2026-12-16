@@ -74,10 +74,10 @@ const SLIDES: readonly HeroSlide[] = [
   },
 ];
 
+// Client logos under the banner: add only logos the company has approved.
+const CLIENTS: { name: string; logo: string }[] = [];
+
 const TRUST = [
-  { label: "Halal", Icon: ShieldCheck },
-  { label: "HACCP", Icon: ClipboardCheck },
-  { label: "ISO 22000", Icon: BadgeCheck },
   { label: SITE_FACTS.pointsOfSaleLabel, Icon: Store },
   { label: SITE_FACTS.countriesLabel, Icon: Globe },
 ];
@@ -151,11 +151,18 @@ export function HomePage() {
       <main className={`${styles.home} v2`}>
         <HomeHero slides={SLIDES} />
 
-        <section className={styles.trust} aria-label="Certificates and reach">
+        <section className={styles.trust} aria-label="Who trusts us">
+          {CLIENTS.length > 0 && (
+            <ul className={styles.clientList}>
+              {CLIENTS.map((client) => (
+                // eslint-disable-next-line @next/next/no-img-element -- logos ship pre-sized
+                <li key={client.name}><img src={client.logo} alt={client.name} height={48} loading="lazy" decoding="async" /></li>
+              ))}
+            </ul>
+          )}
           <ul className={styles.trustList}>
             {TRUST.map(({ label, Icon }) => <li key={label}><Icon size={20} />{label}</li>)}
           </ul>
-          {/* Client logos go here once approved logos are supplied. */}
         </section>
 
         <section className={styles.section} aria-labelledby="drinks-title" data-reveal>

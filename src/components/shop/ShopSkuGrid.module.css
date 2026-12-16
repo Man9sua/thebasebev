@@ -84,3 +84,7 @@
   .card:hover .name, .lineCard:hover .lineName { opacity: 0.6; }
 }
 @media (prefers-reduced-motion: reduce) { .card:hover .image img, .lineCard:hover .lineImage img { transform: none; } }
+
+/* Add and Get price stay on one line across a row. */
+.card { display: flex; flex-direction: column; }
+.card > :last-child { margin-top: auto; }

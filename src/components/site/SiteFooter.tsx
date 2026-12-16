@@ -64,6 +64,13 @@ const SUPPORT_LINKS = [
   { label: "Recipes", href: "/recipes" },
 ] as const;
 
+const CERTIFICATES = [
+  { src: "/images/certs/haccp.png", alt: "HACCP registered, EIAC", width: 208 },
+  { src: "/images/certs/halal.png", alt: "Halal UAE", width: 104 },
+  { src: "/images/certs/brcgs.png", alt: "BRCGS Food Safety", width: 208 },
+  { src: "/images/certs/iso22000.png", alt: "ISO 22000 registered, EIAC", width: 208 },
+] as const;
+
 export function SiteFooter() {
   const year = new Date().getFullYear();
   const { showroom, phones } = SITE_FACTS;
@@ -104,6 +111,13 @@ export function SiteFooter() {
               ))}
             </div>
           </div>
+
+          <ul className={styles.certs} aria-label="Certificates">
+            {CERTIFICATES.map((item) => (
+              // eslint-disable-next-line @next/next/no-img-element -- small certificate badges
+              <li key={item.src}><img src={item.src} alt={item.alt} width={item.width} height={104} loading="lazy" decoding="async" /></li>
+            ))}
+          </ul>
 
           <div className={styles.bottom}>
             <div className={styles.meta}>
