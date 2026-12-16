@@ -633,3 +633,12 @@
   .home .drinkRow .drinkLink { gap: 14px; font-size: 14px; }
   .home .drinkThumb { width: 104px; height: 136px; }
 }
+
+/* Shop products hover, as on the shop page. */
+.home .drinkThumb img { transition: transform 300ms ease; }
+.home .drinkThumb + span { transition: opacity 300ms ease; }
+@media (hover: hover) {
+  .home .drinkRow .drinkLink:hover .drinkThumb img { transform: scale(1.05); }
+  .home .drinkRow .drinkLink:hover .drinkThumb + span { opacity: 0.6; }
+}
+@media (prefers-reduced-motion: reduce) { .home .drinkRow .drinkLink:hover .drinkThumb img { transform: none; } }

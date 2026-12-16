@@ -11,7 +11,7 @@ import { SHOP_PRODUCTS, type ShopProduct } from "@/data/shop";
 import { addCartItem, type CartItem } from "@/lib/cart-store";
 import { formatExclVat, formatInclVat, getShopPackLabel, getShopUnitAmount } from "@/lib/shop-payment";
 import { ShopPackImage } from "./ShopPackImage";
-import { ChevronRight, Plus, WhatsAppIcon } from "@/components/site/Icons";
+import { Plus, WhatsAppIcon } from "@/components/site/Icons";
 import { LINE_HERO } from "@/data/line-hero";
 import { HIDDEN_LINES, NO_PHOTO_LINES } from "@/lib/line-order";
 import styles from "./ShopSkuGrid.module.css";
@@ -51,7 +51,6 @@ const SKUS: readonly Sku[] = LISTED.flatMap((product) => {
 });
 
 const PACKS = [...new Set(SKUS.map((sku) => sku.pack))].sort();
-const CHIP_LIMIT = 8;
 
 // Line card photo: the product pack; lines without one fall back to the drink photo.
 function LineImage({ product, index, flavor }: { product: ShopProduct; index: number; flavor?: string }) {
@@ -131,13 +130,6 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
               <div className={styles.lineCopy}>
                 <SiteLink href={product.route} className={styles.lineName}>{product.name}</SiteLink>
                 <span className={styles.pack}>{skus.length} {skus.length === 1 ? "flavour" : "flavours"}{from !== null ? `, from ${formatInclVat(from)}` : ", wholesale price on request"}</span>
-                <ul className={styles.flavourChips} aria-label={`${product.name} flavours`}>
-                  {skus.slice(0, CHIP_LIMIT).map((sku) => (
-                    <li key={sku.key}><SiteLink data-chip href={sku.href ?? product.route}>{sku.flavor || product.name}</SiteLink></li>
-                  ))}
-                  {skus.length > CHIP_LIMIT && <li><SiteLink data-chip href={product.route}>+{skus.length - CHIP_LIMIT} more</SiteLink></li>}
-                </ul>
-                <SiteLink href={product.route} className={styles.lineLink}>See the line <ChevronRight className="ds-chevron" /></SiteLink>
               </div>
             </li>
           ))}
