@@ -615,13 +615,21 @@
 .rows li { padding-block: 8px; }
 .home .trust .trustList { border: 0; }
 
-/* Shop products: the pack itself, no circle behind it. */
-.home .drinkRow { gap: 32px; }
-.home .drinkRow a { width: 144px; font-size: 16px; }
-.home .drinkThumb { width: 144px; height: 176px; padding: 0; border: 0; border-radius: 0; background: transparent; }
-.home .drinkArrow { top: 68px; }
+/* Shop products: the pack itself, six to a page, names without underlines, air on both sides. */
+.home .drinkRow { gap: 32px; scroll-snap-type: x mandatory; }
+.home .drinkRow li { flex: 0 0 calc((100% - 5 * 32px) / 6); }
+.home .drinkRow .drinkLink { width: 100%; gap: 20px; font-size: 16px; text-decoration: none !important; }
+.home .drinkThumb { width: 128px; height: 168px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.home .drinkArrow { top: 64px; }
+@media (min-width: 1400px) {
+  .home .drinkArrowPrev { left: -56px; }
+  .home .drinkArrowNext { right: -56px; }
+}
+@media (max-width: 1099px) {
+  .home .drinkRow li { flex-basis: calc((100% - 3 * 32px) / 4); }
+}
 @media (max-width: 760px) {
-  .home .drinkRow { gap: 20px; }
-  .home .drinkRow a { width: 108px; font-size: 14px; }
-  .home .drinkThumb { width: 108px; height: 132px; }
+  .home .drinkRow li { flex-basis: 40%; }
+  .home .drinkRow .drinkLink { gap: 14px; font-size: 14px; }
+  .home .drinkThumb { width: 104px; height: 136px; }
 }

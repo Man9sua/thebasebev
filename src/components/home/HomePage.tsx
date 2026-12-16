@@ -160,7 +160,7 @@ export function HomePage() {
           <HomeDrinkRow>
             {DRINKS.map((drink) => (
               <li key={drink.slug}>
-                <SiteLink href={drink.route}>
+                <SiteLink href={drink.route} className={styles.drinkLink}>
                   <span className={`${styles.drinkThumb} v2-zoom`} aria-hidden="true">
                     {NO_PHOTO_LINES.has(drink.slug) ? (
                       drink.name.slice(0, 1)
