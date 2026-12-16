@@ -614,3 +614,14 @@
 .home .trust, .rows, .rows li { border: 0; }
 .rows li { padding-block: 8px; }
 .home .trust .trustList { border: 0; }
+
+/* Shop products: the pack itself, no circle behind it. */
+.home .drinkRow { gap: 32px; }
+.home .drinkRow a { width: 144px; font-size: 16px; }
+.home .drinkThumb { width: 144px; height: 176px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.home .drinkArrow { top: 68px; }
+@media (max-width: 760px) {
+  .home .drinkRow { gap: 20px; }
+  .home .drinkRow a { width: 108px; font-size: 14px; }
+  .home .drinkThumb { width: 108px; height: 132px; }
+}

@@ -167,10 +167,10 @@ export const PRODUCTS: Product[] = [
   {
     slug: "topping",
     route: "/topping",
-    name: "Toppings",
-    headline: "Professional Toppings for Drinks and Desserts",
+    name: "Cold Foam",
+    headline: "Cold Foam for Drinks and Desserts",
     description:
-      "Professional toppings that finish drinks and desserts with consistent texture and clean release.",
+      "Cold Foam bases that finish drinks and desserts with consistent texture and clean release.",
     image: "/images/tild3764-3966-4862-a438-323039663536__group_929_1.png",
     price: null,
     backgroundColor: "#eeebe1",
@@ -233,10 +233,10 @@ export const PRODUCTS: Product[] = [
   {
     slug: "colour-collection",
     route: "/colour-collection",
-    name: "Colour Collection",
-    headline: "Colour Collection",
+    name: "Pure Powders",
+    headline: "100% Pure Powders",
     description:
-      "Five natural powders for beverage menus. One ingredient in every tin, nothing added.",
+      "Five 100% pure powders for beverage menus. One ingredient in every tin, nothing added.",
     image: "/images/products/colour-collection/tin-butterfly-pea-560.webp",
     price: null,
     backgroundColor: "#afbaeb",

@@ -1,4 +1,5 @@
 import { PublicLink as Link } from "@/components/site/PublicLink";
+import { HIDDEN_LINES } from "@/lib/line-order";
 import { CATALOG_GROUPS, CATALOG_PRODUCTS } from "@/data/catalog";
 import { SITE_FACTS } from "@/content/site-facts";
 import { ChevronRight } from "@/components/site/Icons";
@@ -60,7 +61,7 @@ const LEGAL_LINKS: readonly SitemapLink[] = [
 
 const PRODUCT_SECTIONS: readonly SitemapSection[] = CATALOG_GROUPS.map((group) => ({
   title: group.id === "bar" ? "Bar ingredients" : group.id === "business" ? "Bisuness lines" : group.label,
-  links: CATALOG_PRODUCTS.filter((product) => product.categoryId === group.id).map((product) => ({
+  links: CATALOG_PRODUCTS.filter((product) => product.categoryId === group.id && !HIDDEN_LINES.has(product.slug)).map((product) => ({
     href: product.route,
     label: product.name,
   })),

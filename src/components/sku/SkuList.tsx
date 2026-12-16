@@ -18,7 +18,7 @@ export function SkuGrid({ line, name }: { line: string; name: string }) {
       {line === "matcha" && (
         <p className={styles.note}>
           Matcha latte base: a premix with milk protein, 20&nbsp;g with 200&nbsp;ml milk, 25 cups from a 500&nbsp;g pouch.<br />
-          Pure matcha, dosed by the barista: <SiteLink href="/matcha/matcha-pure-500g">Matcha Pure 500&nbsp;g</SiteLink> and the <SiteLink href="/colour-collection">Colour Collection tin</SiteLink>.
+          Pure matcha, dosed by the barista: <SiteLink href="/matcha/matcha-pure-500g">Matcha Pure 500&nbsp;g</SiteLink> and the <SiteLink href="/colour-collection">Pure Powders tin</SiteLink>.
         </p>
       )}
       <ul className={styles.grid}>

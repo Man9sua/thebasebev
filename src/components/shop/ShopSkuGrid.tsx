@@ -13,17 +13,15 @@ import { formatExclVat, formatInclVat, getShopPackLabel, getShopUnitAmount } fro
 import { ShopPackImage } from "./ShopPackImage";
 import { ChevronRight, Plus, WhatsAppIcon } from "@/components/site/Icons";
 import { LINE_HERO } from "@/data/line-hero";
-import { NO_PHOTO_LINES } from "@/lib/line-order";
+import { HIDDEN_LINES, NO_PHOTO_LINES } from "@/lib/line-order";
 import styles from "./ShopSkuGrid.module.css";
 
-// Lines with a 128 px drink thumbnail (public/images/menu-<slug>.webp).
-const THUMBS = new Set(["matcha", "chocolate", "chai-latte", "raf-coffee", "cream-latte", "tea", "frappe", "milkshake", "iced-tea", "cordial", "electrolyte", "sugar-syrup", "topping", "garnish", "jam", "colour-collection", "sugar-free", "vending", "at-home"]);
 
 // Shop grid of individual SKUs (relaunch spec, point 7): one card per line and flavour.
 const TYPES = [
   { id: "hot", label: "Hot", slugs: ["matcha", "raf-coffee", "chocolate", "cream-latte", "chai-latte", "tea", "vending"] },
   { id: "cold", label: "Cold", slugs: ["milkshake", "iced-tea", "frappe", "cordial"] },
-  { id: "toppings", label: "Syrups & toppings", slugs: ["sugar-syrup", "sugar-free", "jam", "topping", "garnish", "puree", "sauce"] },
+  { id: "toppings", label: "Syrups & Cold Foam", slugs: ["sugar-syrup", "sugar-free", "jam", "topping", "garnish", "puree", "sauce"] },
   { id: "functional", label: "Functional", slugs: ["colour-collection", "add-ons", "electrolyte", "at-home"] },
 ] as const;
 
@@ -32,7 +30,9 @@ const skuFronts = skuFrontData as Record<string, string>;
 
 type Sku = { key: string; product: ShopProduct; flavor: string; name: string; pack: string; amount: number | null; href: string | null; front: string | null; text: string };
 
-const SKUS: readonly Sku[] = SHOP_PRODUCTS.flatMap((product) => {
+const LISTED = SHOP_PRODUCTS.filter((product) => !HIDDEN_LINES.has(product.slug));
+
+const SKUS: readonly Sku[] = LISTED.flatMap((product) => {
   const flavors = product.flavors.length ? product.flavors : [""];
   return flavors.map((flavor) => {
     const name = flavor ? `${product.name} ${flavor}` : product.name;
@@ -60,7 +60,7 @@ function LineImage({ product, index, flavor }: { product: ShopProduct; index: nu
   // eslint-disable-next-line @next/next/no-img-element -- pre-sized drink cutouts
   if (hero) return <img src={hero} alt="" width={420} height={560} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={styles.lineGlass} />;
   // eslint-disable-next-line @next/next/no-img-element -- 128 px drink thumbnail
-  if (!NO_PHOTO_LINES.has(product.slug) && THUMBS.has(product.slug)) return <img src={`/images/menu-${product.slug}.webp`} alt="" width={128} height={128} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={styles.thumb} />;
+  if (!NO_PHOTO_LINES.has(product.slug)) return <img src={`/images/line-${product.slug}.webp`} alt="" width={128} height={128} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={styles.thumb} />;
   return <ShopPackImage product={product} flavor={flavor} sizes="(max-width: 719px) 46vw, 240px" eager={index < 4} />;
 }
 
@@ -89,7 +89,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
   const grouped = !allFlavours && line === "all" && pack === "all" && !search;
   const lines = useMemo(() => {
     const typeSlugs = TYPES.find((entry) => entry.id === type)?.slugs as readonly string[] | undefined;
-    return SHOP_PRODUCTS.filter((product) => !typeSlugs || typeSlugs.includes(product.slug)).map((product) => {
+    return LISTED.filter((product) => !typeSlugs || typeSlugs.includes(product.slug)).map((product) => {
       const skus = SKUS.filter((sku) => sku.product.slug === product.slug);
       const prices = skus.map((sku) => sku.amount).filter((amount): amount is number => amount !== null);
       return { product, skus, from: prices.length ? Math.min(...prices) : null };
@@ -108,7 +108,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
         <div className={`${styles.types} ds-chip-row`} role="group" aria-label="Line">
           <button type="button" aria-pressed={line === "all" && !allFlavours} onClick={() => { setLine("all"); setAllFlavours(false); }}>All lines</button>
           <button type="button" aria-pressed={line === "all" && allFlavours} onClick={() => { setLine("all"); setAllFlavours(true); }}>All flavours</button>
-          {SHOP_PRODUCTS.map((product) => <button key={product.slug} type="button" aria-pressed={line === product.slug} onClick={() => setLine(product.slug)}>{product.name}</button>)}
+          {LISTED.map((product) => <button key={product.slug} type="button" aria-pressed={line === product.slug} onClick={() => setLine(product.slug)}>{product.name}</button>)}
         </div>
       </div>
 
@@ -157,10 +157,10 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
                   {sku.front
                     // eslint-disable-next-line @next/next/no-img-element -- 400 px pack front, pre-sized
                     ? <img src={sku.front} srcSet={`${sku.front} 400w, ${sku.front.replace("-400", "")} 1200w`} sizes="(max-width: 719px) 46vw, 300px" alt="" width={400} height={400} loading={index < 8 ? "eager" : "lazy"} decoding="async" className={styles.packPhoto} />
-                    : THUMBS.has(sku.product.slug)
+                    : sku.product.slug !== "garnish" && !NO_PHOTO_LINES.has(sku.product.slug)
                     // eslint-disable-next-line @next/next/no-img-element -- 128 px drink thumbnail as the placeholder until SKU photos exist
-                    ? <img src={`/images/menu-${sku.product.slug}.webp`} alt="" width={128} height={128} loading={index < 8 ? "eager" : "lazy"} decoding="async" className={styles.thumb} />
-                    : <ShopPackImage product={sku.product} sizes="(max-width: 719px) 46vw, 240px" eager={index < 4} />}
+                    ? <img src={`/images/line-${sku.product.slug}.webp`} alt="" width={128} height={128} loading={index < 8 ? "eager" : "lazy"} decoding="async" className={styles.thumb} />
+                    : <ShopPackImage product={sku.product} flavor={sku.flavor} sizes="(max-width: 719px) 46vw, 240px" eager={index < 4} />}
                 </SiteLink>
                 <SiteLink href={sku.href ?? sku.product.route} className={styles.name}>{sku.name}</SiteLink>
                 <span className={styles.pack}>{sku.pack}</span>

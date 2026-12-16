@@ -65,7 +65,7 @@ const QUICK: Quick[] = [
   { label: "Matcha", on: (s) => s.type.includes("matcha"), toggle: (s) => ({ ...s, type: listToggle(s.type, ["matcha"]) }) },
   { label: "Chocolate", on: (s) => s.type.includes("hot_chocolate"), toggle: (s) => ({ ...s, type: listToggle(s.type, ["hot_chocolate"]) }) },
   { label: "Tea", on: (s) => s.type.includes("iced_tea") && s.type.includes("chai"), toggle: (s) => ({ ...s, type: listToggle(s.type, ["iced_tea", "chai"]) }) },
-  { label: "Toppings", on: (s) => s.line.includes("topping"), toggle: (s) => ({ ...s, line: listToggle(s.line, ["topping"]) }) },
+  { label: "Cold Foam", on: (s) => s.line.includes("topping"), toggle: (s) => ({ ...s, line: listToggle(s.line, ["topping"]) }) },
   { label: "Dairy free", on: (s) => s.dairy, toggle: (s) => ({ ...s, dairy: !s.dairy }) },
   { label: "Sugar free", on: (s) => s.sugar, toggle: (s) => ({ ...s, sugar: !s.sugar }) },
 ];

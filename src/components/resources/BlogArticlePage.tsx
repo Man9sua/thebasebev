@@ -205,7 +205,7 @@ type RecipeBlock = Extract<BlogBlock, { type: "recipe" }>;
 
 // Each product card belongs to the first recipe that uses it (by name), or to the first recipe.
 function recipeFor(product: BlogProductCardData, recipes: { block: RecipeBlock; index: number }[]) {
-  const words = [product.flavor, product.name.replace(/ (Powder|Premix|Base|Topping)$/i, "")].map((word) => word.toLowerCase());
+  const words = [product.flavor, product.name.replace(/ (Powder|Premix|Base|Topping|Cold Foam)$/i, "")].map((word) => word.toLowerCase());
   const match = recipes.find(({ block }) =>
     block.sections.some((section) => section.rows.some((row) => words.some((word) => row.name.toLowerCase().includes(word)))),
   );

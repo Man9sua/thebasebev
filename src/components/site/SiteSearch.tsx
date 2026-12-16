@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { PRODUCTS } from "@/data/products";
 import { SITE_NAV, SITE_NAV_SECONDARY } from "@/lib/site-config";
+import { HIDDEN_LINES } from "@/lib/line-order";
 import { useOverlay } from "./useOverlay";
 import styles from "./Overlay.module.css";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -23,7 +24,7 @@ const PAGE_HITS: Hit[] = [...SITE_NAV, ...SITE_NAV_SECONDARY].map((item) => ({
   image: null,
 }));
 
-const PRODUCT_HITS: Hit[] = PRODUCTS.map((product) => ({
+const PRODUCT_HITS: Hit[] = PRODUCTS.filter((product) => !HIDDEN_LINES.has(product.slug)).map((product) => ({
   href: product.route,
   name: product.name,
   kind: "Product",

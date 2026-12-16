@@ -29,10 +29,10 @@ const faq = [
   },
   {
     q: "Can I freeze it for desserts?",
-    a: "Yes, whipped topping can be frozen for cold desserts. Thaw in the fridge before serving.",
+    a: "Yes, Cold Foam can be frozen for cold desserts. Thaw in the fridge before serving.",
   },
-  { q: "How many serves from one pouch?", a: "Yield depends on the recipe, whipping and final serving size. Ask your distributor for the recipe and specification for your topping." },
-  { q: "How long does whipped topping keep?", a: "Keep it covered in the fridge and use it within the shift." },
+  { q: "How many serves from one pouch?", a: "Yield depends on the recipe, whipping and final serving size. Ask your distributor for the recipe and specification for your flavour." },
+  { q: "How long does Cold Foam keep?", a: "Keep it covered in the fridge and use it within the shift." },
   { q: "Can I use plant milk?", a: "Yes. Oat and almond milk whip well with the base." },
   { q: "Does it contain milk?", a: "Yes, it contains milk protein." },
   { q: "Is it Halal?", a: "Yes. Produced in the UAE under HACCP and ISO 22000:2018, Halal certified." },
@@ -57,11 +57,11 @@ export function ToppingPage({ product, assets }: ProductPageProps) {
     >
       <Hero
         slug={product.slug}
-        title="Toppings"
+        title="Cold Foam"
         lead={{
           desktop:
-            "Whipped toppings and cheese foam without fresh cream. Whisk the base with milk for a stable topping in a minute.",
-          mobile: "Whipped topping and cheese foam without fresh cream. Whisk with milk in a minute.",
+            "Cold Foam and cheese foam without fresh cream. Whisk the base with milk for a stable foam in a minute.",
+          mobile: "Cold Foam and cheese foam without fresh cream. Whisk with milk in a minute.",
         }}
       />
 
@@ -86,7 +86,7 @@ export function ToppingPage({ product, assets }: ProductPageProps) {
             { label: "Milk", value: "200 ml" },
             { label: "Base", value: "100 g" },
             { label: "Whisk", value: <span className={local.whisk}>20–30 sec</span> },
-            { label: "Result", value: "Whipped topping", dark: true },
+            { label: "Result", value: "Cold Foam", dark: true },
             { label: "Serve", value: "50 g", dark: true },
           ]}
         />
@@ -103,7 +103,7 @@ export function ToppingPage({ product, assets }: ProductPageProps) {
           <>
             <div className={local.prepared}>
               <span className={local.preparedLabel}>
-                One 50 g serve of whipped topping
+                One 50 g serve of Cold Foam
               </span>
               <span className={local.preparedValue}>≈ 72 kcal</span>
               <span className={local.preparedText}>
