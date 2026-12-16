@@ -115,7 +115,7 @@ export function MatchaPage({ product, assets }: ProductPageProps) {
                   <b style={{ color: "#A10E13" }}>Allergens:</b> contains milk protein.
                 </>
               }
-              background="#FBE7E7"
+              background="#ebebeb"
               titleColor="#A10E13"
               textColor="#3A2A2A"
             />

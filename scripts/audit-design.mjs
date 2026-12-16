@@ -1,6 +1,6 @@
 // Design-system check (docs/design-system.md): 13 key pages x 390 and 1440 px.
 // Fails on non-standard buttons, decorative arrows or em dashes, browser-blue links,
-// fonts other than Exo 2, horizontal scroll, or first-screen CLS above 0.05.
+// fonts other than Exo, horizontal scroll, or first-screen CLS above 0.05.
 // Usage: node scripts/audit-design.mjs http://127.0.0.1:3000 [--verbose]
 import { chromium } from "@playwright/test";
 

@@ -14,7 +14,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #25d366;
+    background: var(--ds-ink);
     color: #fff;
     box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
   }

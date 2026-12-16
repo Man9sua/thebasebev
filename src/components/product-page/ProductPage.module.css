@@ -8,9 +8,9 @@
   --pp-paper: #f6f6f4;
   --pp-on-ink: var(--tbb-rd-on-ink);
   --pp-chip: var(--tbb-rd-card);
-  --pp-line: #eeeae3;
+  --pp-line: #eaeaea;
 
-  --pp-bg: #f6f4f0;
+  --pp-bg: #f4f4f4;
   --pp-hero-bg: transparent;
   --pp-hero-title: var(--pp-ink);
   --pp-hero-lead: var(--tbb-rd-body);

@@ -38,7 +38,7 @@ const faq = [
 
 export function ElectrolytePage({ product }: ProductPageProps) {
   return (
-    <main className={styles.page} style={{ "--pp-bg": "#F6F4F0" } as CSSProperties}>
+    <main className={styles.page} style={{ "--pp-bg": "#f4f4f4" } as CSSProperties}>
       <ProductShopHero slug={product.slug} title={product.name}
         lead="Electrolyte powder drink in five flavours. In single-serve sticks, bar packs and 25 kg bulk." />
       <Section title="In every stick" label="In every stick">

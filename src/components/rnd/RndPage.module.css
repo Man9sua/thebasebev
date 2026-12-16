@@ -86,7 +86,7 @@
 }
 
 .ghost {
-  border-color: rgba(246, 246, 244, 0.5);
+  border-color: rgba(246, 246, 246, 0.5);
   color: var(--tbb-rd-paper) !important;
 }
 

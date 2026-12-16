@@ -171,7 +171,7 @@
 }
 
 .fact + .fact {
-  border-top: 1px solid #eceae5;
+  border-top: 1px solid #eaeaea;
 }
 
 .fact > :first-child {

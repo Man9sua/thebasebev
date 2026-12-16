@@ -12,6 +12,7 @@ import { recipesForProduct } from "@/lib/recipes";
 import { getShopProduct } from "@/data/shop";
 import { LINE_HERO } from "@/data/line-hero";
 import { preload } from "react-dom";
+import { ProductAbout } from "@/components/site/ProductAbout";
 import { LINE_NUTRITION } from "@/data/line-nutrition";
 import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { HomeAddToCart } from "@/components/home/HomeAddToCart";
@@ -61,12 +62,19 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
   const drinkSizes = "(max-width: 767px) 80vw, 480px";
   // Frame 1 is the pack front; without it the line's drink photo leads and the other frames follow.
   const front = page.gallery[0].src ? page.gallery[0] : null;
-  const extra = page.gallery.slice(1).filter((frame) => frame.src);
+  // The nutrition table is on the page, so its picture stays out of the gallery.
+  const hasNutritionTable = Boolean(content.nutrition || LINE_NUTRITION[content.line]?.[0]);
+  const extra = page.gallery.slice(1).filter((frame) => frame.src && !(hasNutritionTable && frame.label === "Nutrition facts"));
   const drinkLead = !front && Boolean(drinkPhoto);
   // The hero photo is the LCP element: start it from <head>, before the JS chunks.
   if (drinkLead && drinkPhoto) preload(drinkPhoto, { as: "image", imageSrcSet: drinkSrcSet, imageSizes: drinkSizes, fetchPriority: "high" });
   const numbers = ([["Dose", content.numbers.dose], ["Cups per pack", content.numbers.cupsPerPack], ["Prep time", content.numbers.prepTime], ["Shelf life", content.numbers.shelfLife]] as const)
     .filter(([, value]) => filled(value));
+  // Dose, cups and shelf life already stand in the numbers strip above the text.
+  const description = content.description
+    .filter((line) => !(filled(content.numbers.cupsPerPack) && /cups? from one/i.test(line)))
+    .map((line) => (filled(content.numbers.shelfLife) ? line.replace(/\s*Shelf life[^.]*\./i, "") : line).trim())
+    .filter(Boolean);
   const specs: [string, string | null][] = [["Ingredients", content.ingredients], ["Allergens", content.allergens], ["Storage", content.storage]];
   const packaging: [string, string | number | null][] = [["Packs per carton", content.packaging.unitsPerCarton], ["Carton weight", content.packaging.cartonWeight], ["Carton size", content.packaging.cartonSize], ["Pallet", content.packaging.pallet]];
   const recipes = BLOG_POSTS.filter((post) =>
@@ -76,7 +84,13 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
   const factFaq = content.line === "sauce"
     ? FACT_FAQ.map((item) => item.q === "Which certificates do you have?" ? { q: "Where is it made?", a: `In our own factory in ${madeIn(content.line)}.` } : item)
     : FACT_FAQ;
-  const faq = [...content.faq, ...factFaq].slice(0, 4);
+  // Plain answers from this product's own numbers, then the company facts. No sales copy.
+  const { dose, cupsPerPack, shelfLife } = content.numbers;
+  const productFaq = [
+    ...(filled(dose) ? [{ q: "How much do I use per cup?", a: `${dose}.${filled(cupsPerPack) ? ` One pack makes ${cupsPerPack}.` : ""}` }] : []),
+    ...(filled(shelfLife) ? [{ q: "How long does it keep?", a: `${shelfLife} in the closed pack.` }] : []),
+  ];
+  const faq = [...productFaq, ...factFaq].slice(0, 4);
   const productRecipes = recipesForProduct(page);
   const paired = pairedSkuPages(page);
 
@@ -143,9 +157,9 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
         </section>
       )}
 
-      {content.description.length > 0 && (
+      {description.length > 0 && (
         <section className={styles.block}>
-          {content.description.map((line) => <p key={line}>{line}</p>)}
+          {description.map((line) => <p key={line}>{line}</p>)}
         </section>
       )}
 
@@ -157,6 +171,8 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
       ) : hasLineRecipe && (
         <p className={styles.recipeLine}>Recipe: see <SiteLink href={`${content.lineRoute}#how-to-prepare`}>{content.lineName} line</SiteLink></p>
       )}
+
+      <ProductAbout line={content.line} inColumn />
 
       {(content.nutrition || lineNutrition || specs.some(([, value]) => filled(value))) && (
         <section className={styles.block}>

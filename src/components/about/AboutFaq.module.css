@@ -2,8 +2,8 @@
 .standalone { padding-top: calc(var(--tbb-header-h) + 72px); min-height: 80vh; }
 .inner { display: grid; grid-template-columns: 1fr 1.45fr; gap: 64px; max-width: var(--ds-container); margin-inline: auto; }
 .inner h1,.inner h2 { margin: 0; font-family: var(--tbb-font-heading); font-size: clamp(42px, 4.5vw, 64px); line-height: .94; font-weight: var(--tbb-font-weight-heading); letter-spacing: -.035em; text-transform: uppercase; }
-.list details { border-bottom: 1px solid #dedbd4; }
-.list details:first-child { border-top: 1px solid #dedbd4; }
+.list details { border-bottom: 1px solid #dbdbdb; }
+.list details:first-child { border-top: 1px solid #dbdbdb; }
 .list summary { display: flex; min-height: 88px; gap: 24px; align-items: center; justify-content: space-between; padding: 24px 0; font-size: 19px; font-weight: var(--tbb-font-weight-button); cursor: pointer; list-style: none;
   font-family: var(--tbb-font-button);
 }

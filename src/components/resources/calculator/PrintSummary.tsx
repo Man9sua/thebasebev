@@ -11,22 +11,22 @@ export const PRINT_CSS = `
   [data-calc-print]{display:flex!important;flex-direction:column;gap:28px;color:#0e0e0e;font-family:var(--tbb-font-body);-webkit-print-color-adjust:exact;print-color-adjust:exact}
   [data-calc-print] .cp-head{display:flex;justify-content:space-between;align-items:flex-start}
   [data-calc-print] .cp-logo{width:110px;height:auto;color:#0e0e0e}
-  [data-calc-print] .cp-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:11pt;color:#8a867f}
+  [data-calc-print] .cp-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:11pt;color:#868686}
   [data-calc-print] .cp-title{display:flex;flex-direction:column;gap:6px}
   [data-calc-print] .cp-drink{font-family:var(--tbb-font-heading);font-weight:var(--tbb-font-weight-heading);font-size:30pt;line-height:.9;text-transform:uppercase}
   [data-calc-print] .cp-sub{font-size:11pt;color:#55524c}
   [data-calc-print] .cp-table{display:flex;flex-direction:column;font-size:11pt}
-  [data-calc-print] .cp-tr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:8px;padding:8px 0;border-bottom:1px solid #e6e4df}
+  [data-calc-print] .cp-tr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:8px;padding:8px 0;border-bottom:1px solid #e4e4e4}
   [data-calc-print] .cp-th{font-weight:700;border-bottom:1.5px solid #0e0e0e}
   [data-calc-print] .cp-tr span:first-child{font-weight:700}
   [data-calc-print] .cp-th span:first-child{font-weight:700}
   [data-calc-print] .cp-r{text-align:right}
   [data-calc-print] .cp-note{padding:8px 0;color:#55524c}
-  [data-calc-print] .cp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px;background:#f3f2ef;border-radius:14px;font-size:11pt}
+  [data-calc-print] .cp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px;background:#f2f2f2;border-radius:14px;font-size:11pt}
   [data-calc-print] .cp-cell{display:flex;flex-direction:column;gap:4px}
   [data-calc-print] .cp-cell span{color:#55524c}
   [data-calc-print] .cp-cell strong{font-family:var(--tbb-font-heading);font-weight:var(--tbb-font-weight-heading);font-size:20pt;color:#0e0e0e}
-  [data-calc-print] .cp-foot{display:flex;justify-content:space-between;gap:20px;padding-top:16px;border-top:1px solid #e6e4df;font-size:10pt;color:#55524c}
+  [data-calc-print] .cp-foot{display:flex;justify-content:space-between;gap:20px;padding-top:16px;border-top:1px solid #e4e4e4;font-size:10pt;color:#55524c}
 }
 `;
 

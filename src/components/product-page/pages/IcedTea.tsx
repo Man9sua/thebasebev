@@ -44,7 +44,7 @@ export function IcedTeaPage({ product, assets }: ProductPageProps) {
       className={styles.page}
       style={
         {
-          "--pp-bg": "#F6F4F0",
+          "--pp-bg": "#f4f4f4",
           "--pp-hero-bg": "#D8BB62",
           "--pp-hero-lead": "#2E2A1E",
         } as CSSProperties

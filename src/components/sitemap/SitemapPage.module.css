@@ -16,7 +16,7 @@
 .link { display: inline-flex; min-height: 2rem; gap: .4rem; align-items: baseline; padding-block: .25rem; color: inherit !important; font-size: 1rem; line-height: 1.45; text-decoration: none !important; transition: color var(--tbb-dur-fast) var(--tbb-ease); }
 .link:hover, .link:focus-visible, .marketLink:hover, .catalogLink:hover, .shopLink:hover { color: var(--tbb-accent) !important; text-decoration: none !important; }
 .link:focus-visible, .marketLink:focus-visible, .catalogLink:focus-visible, .shopLink:focus-visible { outline: 2px solid var(--tbb-accent); outline-offset: 4px; }
-.products { margin-inline: clamp(-2rem, -2.4vw, -1rem); padding: clamp(1.5rem, 3vw, 3rem); border-radius: 2rem; background: #ece9e3; }
+.products { margin-inline: clamp(-2rem, -2.4vw, -1rem); padding: clamp(1.5rem, 3vw, 3rem); border-radius: 2rem; background: #e9e9e9; }
 .sectionHeading { display: flex; justify-content: space-between; gap: 2rem; align-items: baseline; margin-bottom: 2rem; }
 .sectionHeading h2 { margin: 0; font-size: clamp(1.5rem, 2.9vw, 2.75rem); }
 .catalogLink, .shopLink { color: inherit !important; font-size: .9375rem; font-weight: 600; line-height: 1.5; text-decoration: none !important; }

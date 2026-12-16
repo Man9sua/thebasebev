@@ -98,7 +98,7 @@
 
 .code {
   font-size: calc(13 * var(--u));
-  color: #8a867f;
+  color: #868686;
 }
 
 .band {
@@ -126,7 +126,7 @@
 .bandText {
   font-size: calc(17 * var(--u));
   line-height: 1.5;
-  color: #b5b1aa;
+  color: #b1b1b1;
 }
 
 .notes {

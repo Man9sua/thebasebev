@@ -67,7 +67,7 @@ async function font(locator, weight, label, { uppercase = false, tracking = fals
   });
   samples.push({ label, ...value });
   const weights = [weight].flat().map(String);
-  check(value.family.includes("Exo 2") && weights.includes(value.weight), `${label}: Exo 2 / ${weights.join(" or ")}`, value);
+  check(value.family.includes("Exo") && weights.includes(value.weight), `${label}: Exo / ${weights.join(" or ")}`, value);
   if (uppercase) check(value.transform === "uppercase" || value.text === value.text.toUpperCase(), `${label}: uppercase`, value);
   if (tracking) check(Math.abs(Number.parseFloat(value.tracking) / Number.parseFloat(value.size) - 0.1) < 0.005,
     `${label}: 0.1em tracking`, value);
@@ -114,7 +114,7 @@ async function typography(page, slug, label) {
   }
   check(paintedCards > 0, `${label} ${slug}: actual flavour/product card titles checked`);
   check(await page.evaluate(() => Array.from(document.fonts).some((face) =>
-    face.family.replace(/["']/g, "") === "Exo 2" && face.status === "loaded")), `${label} ${slug}: Exo 2 font face loaded`);
+    face.family.replace(/["']/g, "") === "Exo" && face.status === "loaded")), `${label} ${slug}: Exo font face loaded`);
   const geometry = await main.evaluate((element) => {
     const rect = element.getBoundingClientRect();
     return { left: rect.left, right: rect.right, viewport: innerWidth };

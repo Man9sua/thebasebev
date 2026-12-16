@@ -2,7 +2,7 @@
   --sku-ink: var(--tbb-rd-ink, #161616);
   --sku-body: var(--tbb-rd-body, #2b2a28);
   --sku-muted: #55524c;
-  --sku-line: var(--tbb-rd-field-line, #e3ded5);
+  --sku-line: var(--tbb-rd-field-line, #dedede);
   --sku-paper: var(--tbb-rd-paper, #f6f6f6);
   --sku-red: var(--tbb-rd-red, #e3242b);
   --sku-gutter: var(--ds-page-pad);
@@ -94,7 +94,7 @@
   width: 100%;
   height: 100%;
   padding: 0.5rem;
-  background: #d9d6d0;
+  background: #d6d6d6;
   color: #55524c;
   font-size: 0.6875rem;
   line-height: 1.3;
@@ -305,7 +305,7 @@
 }
 
 .soon {
-  color: #8a867e;
+  color: #868686;
 }
 
 .recipes {
@@ -409,7 +409,7 @@
 
 .disabled {
   border-color: var(--sku-line);
-  color: #8a867e;
+  color: #868686;
 }
 
 .links {

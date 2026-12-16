@@ -5,7 +5,7 @@ applies to native components, retained Tilda content, new pages and future edits
 
 ## Font source
 
-`src/app/layout.tsx` self-hosts Exo 2 through `next/font/google`, exposes
+`src/app/layout.tsx` self-hosts Exo through `next/font/google`, exposes
 `--tbb-font-exo` on `<html>` and loads weights 300 through 900. There is no runtime
 Google Fonts request. The shared family includes the matching Next.js fallback;
 Arial/Helvetica are last-resort fallbacks, never a component's first choice.
@@ -20,7 +20,7 @@ Arial/Helvetica are last-resort fallbacks, never a component's first choice.
 | CTA buttons and functional controls | `--tbb-font-button` | `--tbb-font-weight-button` = 600 | Home Request samples / Explore the shop |
 | Medium body emphasis | `--tbb-font-body` | `--tbb-font-weight-medium` = 500 | Supporting copy |
 
-All three family roles resolve to the same Exo 2 stack. Existing `--tbb-font-sans`
+All three family roles resolve to the same Exo stack. Existing `--tbb-font-sans`
 and `--tbb-font-display` aliases remain for compatibility. Prices, statistics and
 functional metadata can keep their existing emphasis; they do not become large
 display headings just because their element is a label.
@@ -28,7 +28,7 @@ display headings just because their element is a label.
 ## Applying the roles
 
 The owner's final instruction on 15 October 2026 applies to every page:
-main and section headings use Exo 2 Black (900), uppercase; subheadings, card
+main and section headings use Exo Black (900), uppercase; subheadings, card
 names and FAQ questions use ExtraBold (800). Buttons use SemiBold (600),
 uppercase with 0.1em tracking. Body copy uses Regular (400) or Medium (500).
 Numerical display statistics retain their display role. Card names keep their

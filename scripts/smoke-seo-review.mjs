@@ -110,8 +110,8 @@ async function runViewport(label, viewport) {
       family: getComputedStyle(element).fontFamily,
       weight: getComputedStyle(element).fontWeight,
     }));
-    check(font.family.includes("Exo 2") && font.weight === String(weight), `${label} ${role}: Exo 2 weight ${weight}`);
-    check(await page.evaluate(() => Array.from(document.fonts).some((face) => face.family.replace(/["']/g, "") === "Exo 2" && face.status === "loaded")), `${label} ${role}: self-hosted Exo 2 is loaded`);
+    check(font.family.includes("Exo") && font.weight === String(weight), `${label} ${role}: Exo weight ${weight}`);
+    check(await page.evaluate(() => Array.from(document.fonts).some((face) => face.family.replace(/["']/g, "") === "Exo" && face.status === "loaded")), `${label} ${role}: self-hosted Exo is loaded`);
   }
 
   async function checkNativeShop() {

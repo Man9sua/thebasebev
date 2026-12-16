@@ -49,7 +49,7 @@ export function RafCoffeePage({ product, assets }: ProductPageProps) {
       className={styles.page}
       style={
         {
-          "--pp-bg": "#F6F4F0",
+          "--pp-bg": "#f4f4f4",
           "--pp-hero-bg": "#D6C6A8",
           "--pp-hero-lead": "#2E261A",
         } as CSSProperties
@@ -106,7 +106,7 @@ export function RafCoffeePage({ product, assets }: ProductPageProps) {
                   <b style={{ color: "#A10E13" }}>Allergens:</b> contains milk protein.
                 </>
               }
-              background="#FBE7E7"
+              background="#ebebeb"
               titleColor="#A10E13"
               textColor="#3A2A2A"
             />

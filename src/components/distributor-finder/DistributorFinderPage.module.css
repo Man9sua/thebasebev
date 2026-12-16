@@ -52,20 +52,20 @@
 .search {
   min-height: 3.5rem;
   padding: 0.75rem 1.25rem;
-  border: 1px solid #e2ded6;
+  border: 1px solid #dedede;
   border-radius: 1.75rem;
   background: #fff;
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  color: #6e6a63;
+  color: #6a6a6a;
 }
 
 .search svg { width: 18px; height: 18px; flex: none; }
 .search:focus-within { outline: 2px solid #0e0e0e; outline-offset: 2px; }
 .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; color: #0e0e0e; }
 .group { display: grid; gap: 0.375rem; }
-.groupName { margin: 0; padding: 0.5rem 0.25rem 0.125rem; color: #6e6a63; font-size: 0.875rem; font-weight: var(--tbb-font-weight-subheading); }
+.groupName { margin: 0; padding: 0.5rem 0.25rem 0.125rem; color: #6a6a6a; font-size: 0.875rem; font-weight: var(--tbb-font-weight-subheading); }
 .countries { display: grid; gap: 0.375rem; }
 
 .country {
@@ -75,7 +75,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  border: 1px solid #e2ded6;
+  border: 1px solid #dedede;
   border-radius: 1rem;
   background: #fff;
   color: #0e0e0e;
@@ -108,7 +108,7 @@
 .languages { min-height: 2.125rem; padding: 0.375rem 0.875rem; border: 1px solid #3a3835; border-radius: 1.0625rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; }
 .details { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 .details div { padding: 1.25rem; border-radius: 1.125rem; background: #1a1a1a; }
-.details dt { margin-bottom: 0.375rem; color: #8a867f; font-size: 0.8125rem; }
+.details dt { margin-bottom: 0.375rem; color: #868686; font-size: 0.8125rem; }
 .details dd { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
 .details a { color: inherit; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.625rem; }
@@ -121,7 +121,7 @@
 .shop { border: 1.5px solid #3a3835; color: #f6f6f4; }
 .shop:hover { border-color: #f6f6f4; }
 .partnerFoot { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-.partnerFoot p { margin: 0; color: #8a867f; font-size: 0.875rem; line-height: 1.5; }
+.partnerFoot p { margin: 0; color: #868686; font-size: 0.875rem; line-height: 1.5; }
 .marketLink { color: #f6f6f4; font-size: 0.9375rem; font-weight: 700; }
 .support { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 7.5rem; }
 .supportCard { min-width: 0; border-radius: 1.75rem; padding: clamp(1.5rem, 4vw, 3rem); background: #fff; }

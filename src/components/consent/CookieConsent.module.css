@@ -246,7 +246,7 @@
   width: 3rem;
   height: 1.75rem;
   border-radius: 999px;
-  background: #cfcbc4;
+  background: #cbcbcb;
   transition: background-color var(--tbb-dur-fast) var(--tbb-ease);
 }
 

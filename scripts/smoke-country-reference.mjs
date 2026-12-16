@@ -142,12 +142,12 @@ async function run(label, viewport) {
       const style = getComputedStyle(element);
       return { family: style.fontFamily, weight: style.fontWeight, transform: style.textTransform };
     });
-    check(title.family.includes("Exo 2") && title.weight === "900" && title.transform === "uppercase", `${label} KW catalogue: global title typography`, title);
+    check(title.family.includes("Exo") && title.weight === "900" && title.transform === "uppercase", `${label} KW catalogue: global title typography`, title);
     const chocolate = catalogue.locator('[data-catalog-name][href="/kw/chocolate"]');
     await chocolate.scrollIntoViewIfNeeded();
     await page.evaluate(async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); });
     const productFont = await chocolate.evaluate((element) => ({ family: getComputedStyle(element).fontFamily, weight: getComputedStyle(element).fontWeight }));
-    check(productFont.family.includes("Exo 2") && productFont.weight === "800", `${label} KW catalogue: painted product name weight 800`, productFont);
+    check(productFont.family.includes("Exo") && productFont.weight === "800", `${label} KW catalogue: painted product name weight 800`, productFont);
     await page.screenshot({ path: path.join(output, `${label}-country-catalogue.png`) });
     await chocolate.click();
     await page.waitForURL((url) => url.pathname === "/kw/chocolate");
