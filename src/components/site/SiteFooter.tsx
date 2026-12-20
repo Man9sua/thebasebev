@@ -1,5 +1,6 @@
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import { DistributorNote } from "@/components/site/DistributorNote";
+import { MarketSwitcher } from "@/components/site/MarketSwitcher";
 import { BrandMarkStacked } from "@/components/site/BrandMarkStacked";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -128,6 +129,7 @@ export function SiteFooter() {
                 <SiteLink key={item.href} href={item.href}>{item.label}</SiteLink>
               ))}
               <CookieSettingsButton />
+              <MarketSwitcher />
             </div>
             <span className={styles.social}>
               {SOCIAL_LINKS.map((item) => (
