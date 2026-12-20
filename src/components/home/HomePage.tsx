@@ -17,6 +17,7 @@ import { getShopProduct } from "@/data/shop";
 import { getLegacyStructuredData } from "@/lib/legacy-structured-data";
 import { recipeCards } from "@/lib/recipes";
 import { formatShopMoney, SHOP_PAYMENT_PRICING, UAE_DELIVERY_TIMING } from "@/lib/shop-payment";
+import { Money } from "@/components/shop/Money";
 import { SKU_PAGES, type SkuPage } from "@/lib/sku-pages";
 import styles from "./HomeRelaunch.module.css";
 import { ArrowRight, ShieldCheck, ClipboardCheck, BadgeCheck, Store, Globe } from "@/components/site/Icons";
@@ -209,8 +210,8 @@ export function HomePage() {
                       : shop && <ShopPackImage product={shop} sizes="(max-width: 719px) 46vw, 280px" />}
                   </SiteLink>
                   <SiteLink href={page.path} className={styles.productName}>{page.content.name}</SiteLink>
-                  <span className={styles.productPrice}>{formatShopMoney(inclVat(amount))} incl. VAT</span>
-                  <span className={styles.productExcl}>{formatShopMoney(amount)} excl. VAT</span>
+                  <span className={styles.productPrice}><Money minor={inclVat(amount)} /> incl. VAT</span>
+                  <span className={styles.productExcl}><Money minor={amount} /> excl. VAT</span>
                   <HomeAddToCart line={page.content.line} flavour={page.content.flavour} name={page.content.name} sku={page.content.sku ?? page.content.id} />
                 </li>
               );
