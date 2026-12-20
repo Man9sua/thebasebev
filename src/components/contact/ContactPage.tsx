@@ -1,4 +1,5 @@
 import { CopyButton } from "@/components/site/CopyButton";
+import { DistributorContacts } from "@/components/site/DistributorContacts";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { SITE_FACTS } from "@/content/site-facts";
 import { SiteLink } from "@/components/site/SiteLink";
@@ -62,6 +63,10 @@ export function ContactPage() {
             Tell us the product, market and volume. Every enquiry goes to a commercial or
             production specialist, not an autoresponder.
           </p>
+
+          {/* In a distributor market the local desk comes first; the Dubai
+              channels below stay for anything they do not handle. */}
+          <DistributorContacts />
 
           <div className={styles.phoneBlock}>
             <div className={styles.phoneRow}>

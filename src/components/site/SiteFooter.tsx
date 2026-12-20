@@ -1,4 +1,5 @@
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
+import { DistributorNote } from "@/components/site/DistributorNote";
 import { BrandMarkStacked } from "@/components/site/BrandMarkStacked";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -122,6 +123,7 @@ export function SiteFooter() {
           <div className={styles.bottom}>
             <div className={styles.meta}>
               <span className={styles.copyright}>{year} © All rights reserved by {COMPANY.legalName}</span>
+              <DistributorNote className={styles.copyright} />
               {FOOTER_LINKS.legal.map((item) => (
                 <SiteLink key={item.href} href={item.href}>{item.label}</SiteLink>
               ))}
