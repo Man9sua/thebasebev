@@ -314,7 +314,7 @@ export function RndPage() {
                 <input name="privacy-consent" type="checkbox" required />
                 <span>
                   I consent to The Base processing this inquiry as described in the{" "}
-                  <SiteLink href="/privacy">Privacy Policy</SiteLink>.
+                  <SiteLink href="/privacy" className="ds-link">Privacy Policy</SiteLink>.
                 </span>
               </label>
 

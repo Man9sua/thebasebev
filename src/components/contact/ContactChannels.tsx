@@ -84,11 +84,11 @@ export function ContactChannels() {
       <div className={styles.channels} key={local ? "local" : "house"}>
         {channels.map((channel) => (
           <div key={channel.value} className={styles.channel}>
-            <a
-              className={styles.channelLink}
-              href={`mailto:${channel.value}`}
-              aria-label={`${channel.label}: ${channel.value}`}
-            >
+            {/* No aria-label: the two spans below already read as "General
+                enquiries sales@thebasebev.com". A label that repeats them in
+                another order makes the visible text absent from the
+                accessible name, which is a WCAG failure, not an improvement. */}
+            <a className={styles.channelLink} href={`mailto:${channel.value}`}>
               <span className={styles.channelLabel}>{channel.label}</span>
               <span className={styles.channelValue}>{channel.value}</span>
             </a>
