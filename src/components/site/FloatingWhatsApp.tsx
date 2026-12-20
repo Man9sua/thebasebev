@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SITE_FACTS } from "@/content/site-facts";
+import { marketContacts } from "@/lib/market-contacts";
 import { SITE_ORIGIN } from "@/lib/site-paths";
 import styles from "./FloatingWhatsApp.module.css";
 
@@ -21,6 +22,11 @@ function route(pathname: string) {
 
 export function whatsappTarget(pathname: string) {
   const { country, rest } = route(pathname);
+  // A market with its own distributor answers its own messages, export pages
+  // included: sending a Riyadh buyer to the Dubai export desk only adds a
+  // forward and a day.
+  const local = marketContacts(country);
+  if (local.company) return local.whatsapp;
   return EXPORT_ROUTES.test(rest) || country !== "ae" ? SITE_FACTS.exportWhatsapp : SITE_FACTS.whatsapp;
 }
 
