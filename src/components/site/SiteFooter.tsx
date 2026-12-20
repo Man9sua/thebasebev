@@ -1,9 +1,9 @@
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import { DistributorNote } from "@/components/site/DistributorNote";
+import { FooterContacts } from "@/components/site/FooterContacts";
 import { MarketSwitcher } from "@/components/site/MarketSwitcher";
 import { BrandMarkStacked } from "@/components/site/BrandMarkStacked";
 import { SiteLink } from "@/components/site/SiteLink";
-import { SITE_FACTS } from "@/content/site-facts";
 import { COMPANY, FOOTER_LINKS, SHOP_URL, SOCIAL_LINKS } from "@/lib/site-config";
 import styles from "./SiteFooter.module.css";
 import { RevealOnScroll } from "@/components/site/RevealOnScroll";
@@ -75,7 +75,6 @@ const CERTIFICATES = [
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
-  const { showroom, phones } = SITE_FACTS;
 
   return (
     <>
@@ -97,20 +96,7 @@ export function SiteFooter() {
             ))}
             <div className={styles.column}>
               <span className={styles.title}>Contact Info</span>
-              <span className={styles.contact}>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5a7 7 0 1 0-14 0C5 14.9 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-                <span>{showroom.address}<br />{showroom.hours}</span>
-              </span>
-              <a className={styles.contact} href={COMPANY.emailHref}>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4" /><path d="m7 10 5 3.5 5-3.5" /></svg>
-                {COMPANY.email}
-              </a>
-              {[[COMPANY.phoneHref, phones.sales.label], [COMPANY.exportPhoneHref, `Export ${phones.export.label}`]].map(([href, label]) => (
-                <a key={href} className={styles.contact} href={href}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z" /></svg>
-                  {label}
-                </a>
-              ))}
+              <FooterContacts className={styles.contact} />
             </div>
           </div>
 

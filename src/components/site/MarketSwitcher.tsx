@@ -33,11 +33,14 @@ export function MarketSwitcher({ className }: { className?: string }) {
   }
 
   return (
-    <label className={[styles.wrap, className].filter(Boolean).join(" ")}>
-      <span className={styles.label}>Market</span>
+    <span className={[styles.wrap, className].filter(Boolean).join(" ")}>
       <select
         className={styles.select}
         value={current}
+        // The word "Market" is carried by the label rather than printed beside
+        // the control: in a row of footer links a shouted caption reads as an
+        // unfinished piece of UI.
+        aria-label="Market"
         onChange={(event) => go(event.target.value)}
       >
         {DISTRIBUTOR_MARKETS.map((market) => (
@@ -46,7 +49,7 @@ export function MarketSwitcher({ className }: { className?: string }) {
           </option>
         ))}
       </select>
-    </label>
+    </span>
   );
 }
 
