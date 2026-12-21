@@ -1,0 +1,30 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  overflow: hidden;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.on,
+.off {
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font: inherit;
+  cursor: pointer;
+}
+
+.on {
+  background: #fff;
+  color: #111;
+}
+
+.on:focus-visible,
+.off:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}

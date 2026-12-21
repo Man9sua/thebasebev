@@ -3,6 +3,7 @@ import { SITE_FACTS } from "@/content/site-facts";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
 import { isShopQuantity, SHOP_MAX_LINES } from "./shop-limits";
 import priceList from "@/data/shop-prices.json";
+import { formatDisplayMoney, type DisplayCurrency } from "./display-currency";
 import availability from "@/data/shop-payment-availability.json";
 
 export type ShopCheckoutKind = "products" | "samples";
@@ -67,7 +68,7 @@ function variantFor(slug: string, flavor: string, pricing: ShopPaymentPricing) {
     : pricing.variants?.find(item => item.slug === slug && item.flavor === flavor);
 }
 
-const formatter = new Intl.NumberFormat("en-AE", { style: "currency", currency: "AED", currencyDisplay: "code" });
+
 const countries = new Set(DISTRIBUTOR_MARKETS.map(({ code }) => code));
 
 export function isShopCountry(country: string) {
@@ -117,8 +118,13 @@ export function getShopPackLabel(slug: string, flavor: string) {
   return item?.sku.includes("dp100") ? "100 × 1 g sachets" : item?.packGrams ? `${item.packGrams} g pouch` : null;
 }
 
-export function formatShopMoney(minor: number): string {
-  return formatter.format(minor / 100);
+/**
+ * Amounts are held, quoted and charged in AED fils. The currency argument
+ * changes how the number is shown to a visitor who asked for dollars, never
+ * what is charged: see src/lib/display-currency.ts.
+ */
+export function formatShopMoney(minor: number, currency: DisplayCurrency = "AED"): string {
+  return formatDisplayMoney(minor, currency);
 }
 
 export function getShopQuote(input: ShopQuoteInput, pricing: ShopPaymentPricing = SHOP_PAYMENT_PRICING): ShopQuote {

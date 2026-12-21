@@ -7,6 +7,7 @@ import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { getShopProduct } from "@/data/shop";
 import { formatShopMoney, getShopUnitAmount, SHOP_PAYMENT_PRICING, withVat } from "@/lib/shop-payment";
 import { CART_ADDED_EVENT, type CartAddedDetail } from "@/lib/cart-events";
+import { useDisplayCurrency } from "@/components/shop/useDisplayCurrency";
 import styles from "./CartAddedPanel.module.css";
 
 
@@ -14,6 +15,7 @@ import styles from "./CartAddedPanel.module.css";
 const FREE_FROM = SHOP_PAYMENT_PRICING.uaeDelivery?.freeFromSubtotal ?? 0;
 
 export function CartAddedPanel() {
+  const currency = useDisplayCurrency();
   const cart = useCart();
   const [added, setAdded] = useState<CartAddedDetail | null>(null);
   const [open, setOpen] = useState(false);
@@ -60,17 +62,17 @@ export function CartAddedPanel() {
             <span className={styles.itemText}>
               <strong>{added.name}</strong>
               {line && <span>{line.name}</span>}
-              {unit !== null && <span className={styles.price}>{formatShopMoney(withVat(unit))} incl. VAT</span>}
+              {unit !== null && <span className={styles.price}>{formatShopMoney(withVat(unit), currency)} incl. VAT</span>}
             </span>
           </div>
         )}
         <dl className={styles.total}>
           <dt>{count} {count === 1 ? "item" : "items"} in cart</dt>
-          <dd>{formatShopMoney(subtotal)} <span>incl. VAT</span></dd>
+          <dd>{formatShopMoney(subtotal, currency)} <span>incl. VAT</span></dd>
         </dl>
         {FREE_FROM > 0 && (
           <div className={styles.delivery}>
-            <p>{left > 0 ? <><strong>{formatShopMoney(left)}</strong> to free delivery</> : "Free delivery on this order"}</p>
+            <p>{left > 0 ? <><strong>{formatShopMoney(left, currency)}</strong> to free delivery</> : "Free delivery on this order"}</p>
             <div className={styles.track} role="progressbar" aria-label="Towards free delivery" aria-valuemin={0} aria-valuemax={FREE_FROM / 100} aria-valuenow={Math.min(net, FREE_FROM) / 100}>
               <span style={{ width: `${Math.min(100, (net / FREE_FROM) * 100)}%` }} />
             </div>

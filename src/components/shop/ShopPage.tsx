@@ -23,6 +23,7 @@ import { combineShopBaskets, shopBasketKey, type ShopBasketItem } from "@/lib/sh
 import { ShopPackImage } from "./ShopPackImage";
 import { QuantityInput } from "./QuantityInput";
 import { DeliveryProgress } from "./DeliveryProgress";
+import { useDisplayCurrency } from "@/components/shop/useDisplayCurrency";
 import styles from "./ShopPage.module.css";
 import { ShopSkuGrid } from "./ShopSkuGrid";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -63,6 +64,7 @@ function changeQuantity(slug: string, flavor: string, quantity: number, previous
 }
 
 function CartDrawer({ country, countryName, items, onClose }: { country: string; countryName: string; items: readonly ShopBasketItem[]; onClose: () => void }) {
+  const currency = useDisplayCurrency();
   const panel = useRef<HTMLDivElement>(null);
   const dismiss = useRef<HTMLButtonElement>(null);
   const id = useId();
@@ -94,7 +96,7 @@ function CartDrawer({ country, countryName, items, onClose }: { country: string;
                   <Quantity name={`${item.flavor} ${product.name}`} quantity={item.quantity} onChange={(next) => changeQuantity(item.slug, item.flavor, next, item.quantity)} />
                   <button className={styles.remove} type="button" aria-label={`Remove ${item.flavor} ${product.name}`} onClick={() => removeCartItem(item.slug, item.flavor)}>Remove</button>
                 </div>
-                <span className={styles.linePrice}>{unit === null ? "-" : `${formatShopMoney(withVat(unit) * item.quantity)} incl. VAT`}</span>
+                <span className={styles.linePrice}>{unit === null ? "-" : `${formatShopMoney(withVat(unit) * item.quantity, currency)} incl. VAT`}</span>
               </li>
             );
           })}
@@ -103,11 +105,19 @@ function CartDrawer({ country, countryName, items, onClose }: { country: string;
         {total > 0 && (
           <div className={styles.drawerFoot}>
             <dl className={styles.summary}>
-              <div><dt>Subtotal, excl. VAT</dt><dd>{quote.subtotal === null ? "-" : formatShopMoney(quote.subtotal)}</dd></div>
-              <div><dt>Delivery to {countryName}</dt><dd>{quote.shipping === null ? "To be confirmed" : quote.shipping === 0 ? "Free" : formatShopMoney(quote.shipping)}</dd></div>
-              <div><dt>VAT (5%)</dt><dd>{quote.vat === null ? "To be confirmed" : formatShopMoney(quote.vat)}</dd></div>
-              <div className={styles.total}><dt>Total incl. VAT</dt><dd>{quote.total === null ? "To be confirmed" : formatShopMoney(quote.total)}</dd></div>
+              <div><dt>Subtotal, excl. VAT</dt><dd>{quote.subtotal === null ? "-" : formatShopMoney(quote.subtotal, currency)}</dd></div>
+              <div><dt>Delivery to {countryName}</dt><dd>{quote.shipping === null ? "To be confirmed" : quote.shipping === 0 ? "Free" : formatShopMoney(quote.shipping, currency)}</dd></div>
+              <div><dt>VAT (5%)</dt><dd>{quote.vat === null ? "To be confirmed" : formatShopMoney(quote.vat, currency)}</dd></div>
+              <div className={styles.total}><dt>Total incl. VAT</dt><dd>{quote.total === null ? "To be confirmed" : formatShopMoney(quote.total, currency)}</dd></div>
             </dl>
+            {/* Dollars are a reading aid; the card is charged in dirhams. Saying
+                so here, before checkout, is the difference between a conversion
+                and a surprise on a bank statement. */}
+            {currency === "USD" && quote.total !== null && (
+              <p className={styles.chargeNote}>
+                Charged in AED. Your card is debited {formatShopMoney(quote.total)}.
+              </p>
+            )}
             <SiteLink className={styles.control} href={checkoutHref}>Checkout</SiteLink>
           </div>
         )}
@@ -117,6 +127,7 @@ function CartDrawer({ country, countryName, items, onClose }: { country: string;
 }
 
 export function ShopPage() {
+  const currency = useDisplayCurrency();
   const country = useCountryCode();
   const countryName = MARKETS.find((market) => market.code === country)?.name ?? country;
   const cart = useCart();
@@ -165,7 +176,7 @@ export function ShopPage() {
           <SiteLink className={`${styles.quoteCta} ds-btn-primary`} href="/contacts">Get a quote</SiteLink>
         </section>
       </div>
-      {total > 0 && !drawerOpen && <button className={styles.cartBar} type="button" data-shop-cart-open aria-haspopup="dialog" onClick={openDrawer}><span>{`${total} in cart, ${amount === null ? "prices pending" : `${formatShopMoney(withVat(amount))} incl. VAT`}`}</span><span className={styles.cartBarAction}>View cart</span></button>}
+      {total > 0 && !drawerOpen && <button className={styles.cartBar} type="button" data-shop-cart-open aria-haspopup="dialog" onClick={openDrawer}><span>{`${total} in cart, ${amount === null ? "prices pending" : `${formatShopMoney(withVat(amount), currency)} incl. VAT`}`}</span><span className={styles.cartBarAction}>View cart</span></button>}
       {drawerOpen && <CartDrawer country={country} countryName={countryName} items={basket} onClose={closeDrawer} />}
     </main>
   );

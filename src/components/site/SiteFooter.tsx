@@ -1,5 +1,6 @@
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import { DistributorNote } from "@/components/site/DistributorNote";
+import { CurrencyToggle } from "@/components/shop/CurrencyToggle";
 import { FooterContacts } from "@/components/site/FooterContacts";
 import { MarketSwitcher } from "@/components/site/MarketSwitcher";
 import { BrandMarkStacked } from "@/components/site/BrandMarkStacked";
@@ -116,6 +117,7 @@ export function SiteFooter() {
               ))}
               <CookieSettingsButton />
               <MarketSwitcher />
+              <CurrencyToggle />
             </div>
             <span className={styles.social}>
               {SOCIAL_LINKS.map((item) => (
