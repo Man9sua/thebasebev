@@ -1,6 +1,7 @@
 "use client";
 
 import { useCountryCode } from "@/components/site/useCountryCode";
+import { useMounted } from "@/components/site/useMounted";
 import { marketContacts } from "@/lib/market-contacts";
 
 /**
@@ -13,7 +14,8 @@ import { marketContacts } from "@/lib/market-contacts";
  * none of them carry a country, while the path already does.
  */
 export function DistributorNote({ className }: { className?: string }) {
-  const contacts = marketContacts(useCountryCode());
+  const country = useCountryCode();
+  const contacts = marketContacts(useMounted() ? country : "AE");
   if (!contacts.company) return null;
 
   return (

@@ -1,34 +1,8 @@
-import { CopyButton } from "@/components/site/CopyButton";
-import { DistributorContacts } from "@/components/site/DistributorContacts";
+import { ContactChannels } from "@/components/contact/ContactChannels";
 import { LeadForm } from "@/components/forms/LeadForm";
-import { SITE_FACTS } from "@/content/site-facts";
 import { SiteLink } from "@/components/site/SiteLink";
-import { COMPANY } from "@/lib/site-config";
 import styles from "./ContactPage.module.css";
 import { ChevronRight } from "@/components/site/Icons";
-
-const CHANNELS = [
-  {
-    label: "General enquiries",
-    value: COMPANY.email,
-    href: COMPANY.emailHref,
-  },
-  {
-    label: "New wholesale accounts",
-    value: "sales@thebasebev.com",
-    href: "mailto:sales@thebasebev.com",
-  },
-  {
-    label: "Retail and HoReCa orders",
-    value: "retail@thebasebev.com",
-    href: "mailto:retail@thebasebev.com",
-  },
-  {
-    label: "Existing orders and logistics",
-    value: "supply@thebasebev.com",
-    href: "mailto:supply@thebasebev.com",
-  },
-] as const;
 
 const FACTS = [
   {
@@ -37,7 +11,9 @@ const FACTS = [
   },
   {
     title: "Product orders",
-    text: "Write to sales@thebasebev.com with the products, your market and the volume you expect. Catalogue products ship from one pack, and production lead time starts from 15 days. New products developed for you start at 500 kg per product.",
+    // No address in the sentence: the desk that serves this market is right
+    // above it, and in a distributor market that is not ours.
+    text: "Write to the contact above with the products, your market and the volume you expect. Catalogue products ship from one pack, and production lead time starts from 15 days. New products developed for you start at 500 kg per product.",
   },
   {
     title: "Certified production",
@@ -64,33 +40,7 @@ export function ContactPage() {
             production specialist, not an autoresponder.
           </p>
 
-          {/* In a distributor market the local desk comes first; the Dubai
-              channels below stay for anything they do not handle. */}
-          <DistributorContacts />
-
-          <div className={styles.phoneBlock}>
-            <div className={styles.phoneRow}>
-              <a className={styles.phone} href={`tel:${SITE_FACTS.phones.sales.e164}`}>
-                {SITE_FACTS.phones.sales.label}
-              </a>
-              <CopyButton className={styles.copyButton} value={SITE_FACTS.phones.sales.label} label="Copy phone number" />
-            </div>
-            <span className={styles.hours}>Sales and WhatsApp, Monday to Saturday, 09:00 to 18:00 Dubai time</span>
-            <a className={`${styles.hours} ds-link`} href={SITE_FACTS.whatsapp.href} target="_blank" rel="noopener noreferrer">Write on WhatsApp</a>
-            <span className={styles.hours}>Office: <a className="ds-link" href={`tel:${SITE_FACTS.phones.office.e164}`}>{SITE_FACTS.phones.office.label}</a></span>
-          </div>
-
-          <div className={styles.channels}>
-            {CHANNELS.map((channel) => (
-              <div key={channel.value} className={styles.channel}>
-                <a className={styles.channelLink} href={channel.href} aria-label={`${channel.label}: ${channel.value}`}>
-                  <span className={styles.channelLabel}>{channel.label}</span>
-                  <span className={styles.channelValue}>{channel.value}</span>
-                </a>
-                <CopyButton className={styles.copyButton} value={channel.value} label={`Copy ${channel.value}`} />
-              </div>
-            ))}
-          </div>
+          <ContactChannels />
         </div>
 
         <LeadForm />
