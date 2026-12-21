@@ -33,6 +33,7 @@
     "audit:seo-parity": "node scripts/audit-seo-parity.mjs",
     "audit:routes": "node scripts/audit-route-indexability.mjs",
     "audit:design": "node scripts/audit-design.mjs",
+    "audit:a11y": "node scripts/audit-a11y.mjs",
     "check:chars": "node scripts/check-text-chars.mjs",
     "check:copy": "node scripts/check-copy.mjs",
     "audit:analytics": "node scripts/audit-analytics.mjs",
@@ -64,11 +65,13 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.62.1",
     "@types/leaflet": "1.9.20",
     "@types/node": "^26.2.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
+    "axe-core": "^4.14.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.1",
     "fast-glob": "file:tools/eslint-glob",

@@ -422,7 +422,7 @@ export function DistributorsPage() {
               <label className={styles.consent}>
                 <input name="privacy-consent" type="checkbox" required />
                 <span>
-                  I agree to the <SiteLink href="/privacy">Privacy Policy</SiteLink>.
+                  I agree to the <SiteLink href="/privacy" className="ds-link">Privacy Policy</SiteLink>.
                 </span>
               </label>
 

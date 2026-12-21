@@ -90,7 +90,7 @@ export function CookieConsent() {
             <p className={styles.text}>
               <span className={styles.longText}>We use cookies to run the site and, with your consent, to measure traffic.</span>
               <span className={styles.shortText}>We use cookies.</span>{" "}
-              <SiteLink href="/cookie-policy" className={styles.policy}>
+              <SiteLink href="/cookie-policy" className={`${styles.policy} ds-link`}>
                 Cookie policy
               </SiteLink>
               {" or "}

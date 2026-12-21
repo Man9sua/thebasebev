@@ -181,13 +181,24 @@ const routes = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((match) => 
   return url.pathname !== "/" ? url.pathname.replace(/\/$/, "") : "/";
 });
 
-if (
-  sitemapResponse.status !== 200 ||
-  routes.length !== expectedSitemapRoutes ||
-  new Set(routes).size !== expectedSitemapRoutes
-) {
+// The sitemap grows on its own: the blog publishes daily and recipes and
+// glossary entries are added by hand. An equality check against a count
+// derived here fails on the next published post, for a reason that has
+// nothing to do with parity, so what is asserted is that nothing was lost and
+// nothing is listed twice.
+if (sitemapResponse.status !== 200) {
+  throw new Error(`Sitemap request failed with status ${sitemapResponse.status}.`);
+}
+
+if (new Set(routes).size !== routes.length) {
+  const seen = new Set();
+  const duplicates = routes.filter((route) => seen.size === seen.add(route).size);
+  throw new Error(`Sitemap lists ${[...new Set(duplicates)].join(", ")} more than once.`);
+}
+
+if (routes.length < expectedSitemapRoutes) {
   throw new Error(
-    `Expected ${expectedSitemapRoutes} unique target sitemap URLs, received ${routes.length}.`,
+    `Sitemap lost routes: expected at least ${expectedSitemapRoutes}, received ${routes.length}.`,
   );
 }
 

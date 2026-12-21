@@ -39,10 +39,15 @@ body > .t-zoomer__wrapper,
   display: contents;
 }
 
-a,
-a:hover,
-a:focus,
-a:focus-visible {
+/* Chrome and nav links carry no underline, but a link inside a sentence keeps
+   one. Ours differ from the text around them by colour alone, at 2.68:1, which
+   fails WCAG and is invisible to anyone who cannot tell the two shades apart.
+   The exceptions are the two the design system already underlines: .ds-link
+   and a bare link inside running text. */
+a:not(.ds-link):not(:is(p, li, dd, td) > a),
+a:not(.ds-link):not(:is(p, li, dd, td) > a):hover,
+a:not(.ds-link):not(:is(p, li, dd, td) > a):focus,
+a:not(.ds-link):not(:is(p, li, dd, td) > a):focus-visible {
   text-decoration-line: none !important;
 }
 

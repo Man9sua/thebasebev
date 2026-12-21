@@ -139,7 +139,7 @@ export function PartnerRequestModal({
                     <span className={styles.checkbox} aria-hidden="true" />
                     <span>
                       I agree to the processing of my personal data in accordance
-                      with the <SiteLink href="/privacy">Privacy Policy</SiteLink>.
+                      with the <SiteLink href="/privacy" className="ds-link">Privacy Policy</SiteLink>.
                     </span>
                   </label>
 

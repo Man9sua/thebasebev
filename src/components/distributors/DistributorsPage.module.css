@@ -262,7 +262,9 @@
 }
 
 .reasonNumber {
-  color: var(--tbb-rd-dim);
+  /* The dim token is 2.99:1 on this panel. These are small numerals, so they
+     need 4.5:1 to be read by anyone whose contrast sensitivity is reduced. */
+  color: #656565;
   font-size: 0.875rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
