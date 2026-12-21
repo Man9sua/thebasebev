@@ -22,6 +22,9 @@ const PAGES = [
   "/ae/recipes",
   "/ae/resources",
   "/sa/contacts",
+  // The Arabic section: right to left, its own type and its own form.
+  "/sa/ar",
+  "/sa/ar/samples",
 ];
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];

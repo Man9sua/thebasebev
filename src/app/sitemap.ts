@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { BLOG_PAGE_COUNT, BLOG_POSTS, blogPagePath } from "@/data/blog";
 import { GLOSSARY_ENTRIES } from "@/data/glossary";
 import { PRODUCTS } from "@/data/products";
+import { ARABIC_PAGES, arabicUrl } from "@/lib/arabic-pages";
 import { SELF_RENDERED_MARKETS } from "@/lib/markets";
 import { nativeSitemapRoutes, SITE_ORIGIN, sitemapRoutes } from "@/lib/site-pages";
 import { publicPath } from "@/lib/site-paths";
@@ -40,6 +41,7 @@ const auditedLastModified = {
 } as const;
 
 const UPDATED_LAST_MODIFIED = "2026-10-07T00:00:00+00:00";
+const ARABIC_LAST_MODIFIED = "2026-12-21T00:00:00+00:00";
 const updatedRoutes = new Set(["/about-us", "/private-labeling", "/resources", "/sitemap", "/distributors", ...PRODUCTS.map((product) => product.route)]);
 
 /**
@@ -132,6 +134,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: languages(`${SITE_ORIGIN}${publicPath(route)}`),
   }));
 
+  // The Arabic section is six pages of its own, not a copy of the English
+  // tree, so it is listed directly rather than repeated per market.
+  const arabicPages = ARABIC_PAGES.map((page) => {
+    const english = `${SITE_ORIGIN}/sa${page.english === "/" ? "" : page.english}`;
+    return {
+      url: arabicUrl(page.slug),
+      lastModified: ARABIC_LAST_MODIFIED,
+      alternates: {
+        languages: { "ar-SA": arabicUrl(page.slug), "en-SA": english, "x-default": english },
+      },
+    };
+  });
+
   const uae = [...publicPages, ...nativePages, ...skuPages, ...recipePages, ...glossaryArticles, ...blogArticles, ...blogPages];
-  return [...uae, ...marketEntries(uae)];
+  return [...uae, ...marketEntries(uae), ...arabicPages];
 }

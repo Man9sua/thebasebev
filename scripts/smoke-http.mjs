@@ -22,7 +22,9 @@ const skuPageCount = readSkuRoutes().filter(({ complete }) => complete).length;
 // prefix, so the sitemap carries one copy per market, not one in total.
 const selfRenderedMarkets = JSON.parse(fs.readFileSync("src/data/self-rendered-markets.json", "utf8"));
 const expectedUaeSitemapUrls = 28  + nativeRoutes.length + glossaryContent.entries.length + blogContent.posts.length + blogIndexPages + skuPageCount + readRecipeRoutes().length;
-const expectedSitemapUrls = expectedUaeSitemapUrls * (1 + selfRenderedMarkets.length);
+// The Arabic section is six pages of its own, not a copy of the English tree.
+const arabicPageCount = JSON.parse(fs.readFileSync("src/data/arabic-pages.json", "utf8")).length;
+const expectedSitemapUrls = expectedUaeSitemapUrls * (1 + selfRenderedMarkets.length) + arabicPageCount;
 
 const publicRoutes = [
   "/",

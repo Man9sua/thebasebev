@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MarketProvider } from "@/components/site/MarketProvider";
+import { arabicPageForEnglish, arabicUrl } from "@/lib/arabic-pages";
 import { SELF_RENDERED_MARKETS } from "@/lib/market-contacts";
 import { notFound } from "next/navigation";
 import { AboutPage } from "@/components/about/AboutPage";
@@ -721,6 +722,15 @@ function marketAlternates(route: string) {
   for (const code of SELF_RENDERED_MARKETS) {
     languages[`en-${code}`] = `${SITE_ORIGIN}${marketPath(code, route)}`;
   }
+
+  // The six pages that also exist in Arabic. Without the pair, Google has an
+  // Arabic page and an English page covering the same thing on one site and
+  // picks whichever it likes.
+  const arabic = arabicPageForEnglish(route);
+  if (arabic) {
+    languages["ar-SA"] = arabicUrl(arabic.slug);
+  }
+
   languages["x-default"] = languages["en-AE"];
   return languages;
 }
