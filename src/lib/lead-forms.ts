@@ -1,3 +1,6 @@
+import { countryCodeFromPath } from "@/lib/country-paths";
+import { marketContacts } from "@/lib/market-contacts";
+
 export const LEAD_FORM_TYPES = [
   "contact",
   "partner",
@@ -137,6 +140,34 @@ export type LegacyMappableLead = LeadAttributionFields & {
   order?: unknown;
 };
 
+/**
+ * Which market the form was filled in on, and who answers there.
+ *
+ * Read from the submission path rather than from a form field: the path is
+ * what the visitor actually browsed, and a hidden field is something a bot can
+ * set. A market held by a distributor carries their name and address so the
+ * receiving system can route the lead without a second table of its own.
+ */
+function marketFields(submissionPage: string): Record<string, string> {
+  let pathname: string;
+  try {
+    pathname = new URL(submissionPage).pathname;
+  } catch {
+    return {};
+  }
+
+  const market = countryCodeFromPath(pathname);
+  const fields: Record<string, string> = { market };
+
+  const contacts = marketContacts(market);
+  if (contacts.company) {
+    fields.market_owner = contacts.company;
+    fields.market_owner_email = contacts.email;
+  }
+
+  return fields;
+}
+
 export function toTildaLeadPayload(
   lead: LegacyMappableLead,
   context?: { requestId?: string; receivedAt?: string },
@@ -165,6 +196,11 @@ export function toTildaLeadPayload(
   put("submission_page", lead.submissionPage);
   put("current_page", lead.submissionPage);
   put("source_path", new URL(lead.submissionPage).pathname || "/");
+
+  for (const [key, value] of Object.entries(marketFields(lead.submissionPage))) {
+    put(key, value);
+  }
+
   put("referrer", lead.referrer);
   put("utm_source", lead.utm_source);
   put("utm_medium", lead.utm_medium);

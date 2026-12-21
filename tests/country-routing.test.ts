@@ -8,6 +8,8 @@ import { tryToParsePath } from "next/dist/lib/try-to-parse-path";
 import nextConfig from "../next.config";
 import * as countryPaths from "../src/lib/country-paths";
 import { publicPath } from "../src/lib/site-paths";
+import { marketContacts } from "../src/lib/market-contacts";
+import { toTildaLeadPayload } from "../src/lib/lead-forms";
 import retiredRedirects from "../src/data/legacy-route-redirects.json";
 import publicRoutes from "../src/data/public-route-paths.json";
 import legacyPostRedirects from "../src/data/legacy-post-redirects.json";
@@ -61,13 +63,11 @@ test("external URLs, assets and public APIs are not country-prefixed or aliased"
   assert.equal(countryPaths.toDefaultCountryPath("/xx/milkshake"), "/xx/milkshake");
 });
 
-test("every market built as its own site has contacts of its own", async () => {
+test("every market built as its own site has contacts of its own", () => {
   // The two lists are separate because next.config reads one of them and must
   // not transpile the other. Separate lists drift, and the drift is silent:
   // a market in SELF_RENDERED_MARKETS without its own desk would be built as
   // 475 duplicate pages of the UAE site, competing with it in search.
-  const { marketContacts } = await import("../src/lib/market-contacts");
-
   for (const code of SELF_RENDERED_MARKETS) {
     assert.ok(expectedCodes.includes(code), `${code} is not a market`);
     assert.ok(marketContacts(code).company, `${code} has no distributor of its own`);
@@ -229,5 +229,68 @@ test("unknown countries and prefixed asset/API requests keep the existing 404 be
     }, {});
     assert.equal(response.status, 404);
     assert.ok(!requested.some(path => path.startsWith("/__static_pages/ae/")));
+  }
+});
+
+test("a lead carries the market it was filled in on", () => {
+  const base = {
+    formType: "contact" as const,
+    formName: "Contact Us",
+    name: "QA",
+    email: "qa@example.com",
+    consent: true,
+    landingPage: "https://thebasebev.com/sa",
+    referrer: "",
+    utm_source: null,
+    utm_medium: null,
+    utm_campaign: null,
+    utm_content: null,
+    utm_term: null,
+    clientTimestamp: "2026-12-21T09:00:00.000Z",
+  };
+
+  const saudi = toTildaLeadPayload({ ...base, submissionPage: "https://thebasebev.com/sa/contacts" });
+  assert.equal(saudi.market, "SA");
+  assert.equal(saudi.market_owner, marketContacts("SA").company);
+  assert.equal(saudi.market_owner_email, marketContacts("SA").email);
+
+  // A market we answer from Dubai names no owner, or the receiving system
+  // would route our own leads away from our own desk.
+  for (const [page, code] of [
+    ["https://thebasebev.com/ae/contacts", "AE"],
+    ["https://thebasebev.com/kw/contacts", "KW"],
+  ]) {
+    const lead = toTildaLeadPayload({ ...base, submissionPage: page });
+    assert.equal(lead.market, code);
+    assert.equal(lead.market_owner, undefined);
+    assert.equal(lead.market_owner_email, undefined);
+  }
+});
+
+test("the lead endpoint turns away a form posted from another site", async () => {
+  const { POST } = await import("../src/app/api/leads/route");
+  const body = JSON.stringify({ formType: "contact", name: "QA", email: "qa@example.com" });
+
+  const foreign = await POST(
+    new Request("https://thebasebev.com/api/leads", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://not-the-base.example" },
+      body,
+    }),
+  );
+  assert.equal(foreign.status, 403);
+
+  // www and the apex are the same site, and a server-to-server client sends no
+  // Origin at all: neither may be turned away here.
+  const sameSite: Record<string, string>[] = [
+    { "content-type": "application/json", origin: "https://www.thebasebev.com" },
+    { "content-type": "application/json" },
+  ];
+
+  for (const headers of sameSite) {
+    const allowed = await POST(
+      new Request("https://thebasebev.com/api/leads", { method: "POST", headers, body }),
+    );
+    assert.notEqual(allowed.status, 403);
   }
 });
