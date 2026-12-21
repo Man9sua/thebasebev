@@ -18,7 +18,11 @@ const nativeRoutes = readNativeRoutes();
 // The Blog index is paged by 12: /resources/blog/page/2 and on are in the sitemap too.
 const blogIndexPages = Math.max(0, Math.ceil(blogContent.posts.length / 12) - 1);
 const skuPageCount = readSkuRoutes().filter(({ complete }) => complete).length;
-const expectedSitemapUrls = 28  + nativeRoutes.length + glossaryContent.entries.length + blogContent.posts.length + blogIndexPages + skuPageCount + readRecipeRoutes().length;
+// Markets built as their own site repeat the whole UAE set under their own
+// prefix, so the sitemap carries one copy per market, not one in total.
+const selfRenderedMarkets = JSON.parse(fs.readFileSync("src/data/self-rendered-markets.json", "utf8"));
+const expectedUaeSitemapUrls = 28  + nativeRoutes.length + glossaryContent.entries.length + blogContent.posts.length + blogIndexPages + skuPageCount + readRecipeRoutes().length;
+const expectedSitemapUrls = expectedUaeSitemapUrls * (1 + selfRenderedMarkets.length);
 
 const publicRoutes = [
   "/",
