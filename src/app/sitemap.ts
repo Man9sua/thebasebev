@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { BLOG_PAGE_COUNT, BLOG_POSTS, blogPagePath } from "@/data/blog";
 import { GLOSSARY_ENTRIES } from "@/data/glossary";
 import { PRODUCTS } from "@/data/products";
+import { SELF_RENDERED_MARKETS } from "@/lib/markets";
 import { nativeSitemapRoutes, SITE_ORIGIN, sitemapRoutes } from "@/lib/site-pages";
 import { publicPath } from "@/lib/site-paths";
 import { SKU_PAGES } from "@/lib/sku-pages";
@@ -41,8 +42,35 @@ const auditedLastModified = {
 const UPDATED_LAST_MODIFIED = "2026-10-07T00:00:00+00:00";
 const updatedRoutes = new Set(["/about-us", "/private-labeling", "/resources", "/sitemap", "/distributors", ...PRODUCTS.map((product) => product.route)]);
 
+/**
+ * The same page in every market that has its own version of it.
+ *
+ * Search engines use these to serve the Saudi page to a search in Saudi
+ * Arabia and the UAE page everywhere else. Listing only the UAE URL, which is
+ * what this did before, leaves the market pages looking like duplicates.
+ */
 function languages(url: string) {
-  return { languages: { "en-AE": url, "x-default": url } };
+  const route = url.startsWith(`${SITE_ORIGIN}/ae`) ? url.slice(`${SITE_ORIGIN}/ae`.length) || "/" : null;
+  const entries: Record<string, string> = { "en-AE": url, "x-default": url };
+  if (route) {
+    for (const code of SELF_RENDERED_MARKETS) {
+      const prefix = `${SITE_ORIGIN}/${code.toLowerCase()}`;
+      entries[`en-${code}`] = route === "/" ? prefix : `${prefix}${route}`;
+    }
+  }
+  return { languages: entries };
+}
+
+/** Every UAE entry, repeated under each market that is built as its own site. */
+function marketEntries(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+  return SELF_RENDERED_MARKETS.flatMap((code) =>
+    entries
+      .filter((entry) => entry.url.startsWith(`${SITE_ORIGIN}/ae`))
+      .map((entry) => ({
+        ...entry,
+        url: `${SITE_ORIGIN}/${code.toLowerCase()}${entry.url.slice(`${SITE_ORIGIN}/ae`.length)}`,
+      })),
+  );
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -104,5 +132,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: languages(`${SITE_ORIGIN}${publicPath(route)}`),
   }));
 
-  return [...publicPages, ...nativePages, ...skuPages, ...recipePages, ...glossaryArticles, ...blogArticles, ...blogPages];
+  const uae = [...publicPages, ...nativePages, ...skuPages, ...recipePages, ...glossaryArticles, ...blogArticles, ...blogPages];
+  return [...uae, ...marketEntries(uae)];
 }

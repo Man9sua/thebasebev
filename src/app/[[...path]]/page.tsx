@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { MarketProvider } from "@/components/site/MarketProvider";
+import { SELF_RENDERED_MARKETS } from "@/lib/market-contacts";
 import { notFound } from "next/navigation";
 import { AboutPage } from "@/components/about/AboutPage";
 import { AboutFaq } from "@/components/about/AboutFaq";
@@ -69,6 +71,7 @@ import { getShopPriceRange } from "@/lib/shop-payment";
 import {
   getSitePage,
   getStaticSiteParams,
+  marketFromParams,
   normalizeSitePath,
   SITE_ORIGIN,
   withoutLegacyRecords,
@@ -81,20 +84,23 @@ type RouteProps = {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  const articleParams = [...GLOSSARY_ENTRIES, ...BLOG_POSTS].map(({ path }) => ({
-    path: ["ae", ...path.replace(/^\//, "").split("/")],
-  }));
+  const routes = [
+    ...[...GLOSSARY_ENTRIES, ...BLOG_POSTS].map(({ path }) => path),
+    ...Array.from({ length: BLOG_PAGE_COUNT - 1 }, (_, index) => blogPagePath(index + 2)),
+    ...SKU_PAGES.map(({ path }) => path),
+    "/recipes",
+    ...RECIPES.map((recipe) => recipe.path),
+    ...RECIPE_LINES.map((line) => line.path),
+  ].map((route) => route.replace(/^\//, "").split("/"));
 
-  const blogPages = Array.from({ length: BLOG_PAGE_COUNT - 1 }, (_, index) => ({
-    path: ["ae", ...blogPagePath(index + 2).slice(1).split("/")],
-  }));
+  // Each market with pages of its own is built as a full site. Every other
+  // market is rewritten onto the UAE one, so it needs no params here.
+  const prefixes = ["ae", ...SELF_RENDERED_MARKETS.map((code) => code.toLowerCase())];
 
-  const skuParams = SKU_PAGES.map(({ path }) => ({ path: ["ae", ...path.replace(/^\//, "").split("/")] }));
-
-  const recipeParams = ["/recipes", ...RECIPES.map((recipe) => recipe.path), ...RECIPE_LINES.map((line) => line.path)]
-    .map((route) => ({ path: ["ae", ...route.slice(1).split("/")] }));
-
-  return [...getStaticSiteParams(), ...articleParams, ...blogPages, ...skuParams, ...recipeParams];
+  return prefixes.flatMap((prefix) => [
+    ...getStaticSiteParams(prefix),
+    ...routes.map((parts) => ({ path: [prefix, ...parts] })),
+  ]);
 }
 
 function glossaryMetadata(entry: GlossaryEntry): Metadata {
@@ -240,7 +246,7 @@ function skuMetadata(page: SkuPageData): Metadata {
   };
 }
 
-export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {
+async function routeMetadata({ params }: RouteProps): Promise<Metadata> {
   const route = normalizeSitePath((await params).path);
   const skuPage = findSkuPage(route);
   if (skuPage) return skuMetadata(skuPage);
@@ -413,7 +419,13 @@ function productStructuredData(route: string) {
 }
 
 export default async function SiteRoute({ params }: RouteProps) {
-  const route = normalizeSitePath((await params).path);
+  const parts = (await params).path;
+  const route = normalizeSitePath(parts);
+  // Only a market built as its own site hands its code down. The UAE document
+  // is also served under the other markets' URLs, so there the components read
+  // the address bar instead.
+  const market = marketFromParams(parts);
+  const ownMarket = SELF_RENDERED_MARKETS.includes(market) ? market : null;
   const crumbs = breadcrumbsFor(route);
   const product = productStructuredData(route);
   const recipeData = findRecipe(route);
@@ -427,7 +439,9 @@ export default async function SiteRoute({ params }: RouteProps) {
       )}
       {product && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: product }} />}
       {recipeData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: recipeSchema(recipeData) }} />}
-      <RouteBody params={params} />
+      <MarketProvider value={ownMarket}>
+        <RouteBody params={params} />
+      </MarketProvider>
     </>
   );
 }
@@ -681,4 +695,53 @@ async function RouteBody({ params }: RouteProps) {
       <SiteFooter />
     </div>
   );
+}
+
+/**
+ * Canonical and hreflang for the market this page belongs to.
+ *
+ * A market built as its own site points its canonical at itself. Pointing it
+ * at /ae, which is what every market page did until now, tells search engines
+ * that the Riyadh page is a copy of the Dubai one and that only the Dubai one
+ * should be indexed: the market's own contacts never reach a result page.
+ *
+ * The alternates then tie the versions together, so a search in Saudi Arabia
+ * is offered the Saudi page and a search anywhere else is offered the UAE one.
+ */
+/** The path of a route inside a market: /sa/contacts, /sa for the home page. */
+function marketPath(code: string, route: string) {
+  const prefix = `/${code.toLowerCase()}`;
+  return route === "/" ? prefix : `${prefix}${route}`;
+}
+
+function marketAlternates(route: string) {
+  const languages: Record<string, string> = {
+    "en-AE": `${SITE_ORIGIN}${publicPath(route)}`,
+  };
+  for (const code of SELF_RENDERED_MARKETS) {
+    languages[`en-${code}`] = `${SITE_ORIGIN}${marketPath(code, route)}`;
+  }
+  languages["x-default"] = languages["en-AE"];
+  return languages;
+}
+
+export async function generateMetadata(props: RouteProps): Promise<Metadata> {
+  const parts = (await props.params).path;
+  const metadata = await routeMetadata(props);
+  if (!metadata.title && !metadata.description) return metadata;
+
+  const route = normalizeSitePath(parts);
+  const market = marketFromParams(parts);
+  const owns = SELF_RENDERED_MARKETS.includes(market);
+
+  return {
+    ...metadata,
+    alternates: {
+      ...metadata.alternates,
+      canonical: owns
+        ? `${SITE_ORIGIN}${marketPath(market, route)}`
+        : metadata.alternates?.canonical,
+      languages: marketAlternates(route),
+    },
+  };
 }

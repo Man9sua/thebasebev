@@ -251,7 +251,11 @@ const sitemapXml = await sitemapResponse.text();
 const sitemapPaths = new Set(
   [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((match) => new URL(match[1]).pathname.replace(/\/$/, "") || "/"),
 );
-const expectedSitemapRoutes = 28  + nativeRoutes.length + glossaryRoutes.length + blogRoutes.length + completeSkuRoutes.length + recipeRoutes.length;
+// A market built as its own site repeats the whole UAE set under its prefix.
+const selfRenderedMarkets = JSON.parse(fs.readFileSync("src/data/self-rendered-markets.json", "utf8"));
+const expectedSitemapRoutes =
+  (28 + nativeRoutes.length + glossaryRoutes.length + blogRoutes.length + completeSkuRoutes.length + recipeRoutes.length) *
+  (1 + selfRenderedMarkets.length);
 if (sitemapResponse.status !== 200 || sitemapPaths.size !== expectedSitemapRoutes) {
   throw new Error(
     `Expected HTTP 200 with ${expectedSitemapRoutes} target sitemap URLs; received HTTP ${sitemapResponse.status} with ${sitemapPaths.size}.`,

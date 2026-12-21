@@ -3,7 +3,6 @@
 import { SITE_FACTS } from "@/content/site-facts";
 import { COMPANY } from "@/lib/site-config";
 import { useCountryCode } from "@/components/site/useCountryCode";
-import { useMounted } from "@/components/site/useMounted";
 import { marketContacts } from "@/lib/market-contacts";
 
 /**
@@ -17,7 +16,7 @@ import { marketContacts } from "@/lib/market-contacts";
  */
 export function FooterContacts({ className }: { className?: string }) {
   const country = useCountryCode();
-  const contacts = marketContacts(useMounted() ? country : "AE");
+  const contacts = marketContacts(country);
   const local = contacts.company !== null;
 
   const place = local
