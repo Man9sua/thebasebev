@@ -118,6 +118,15 @@ for (const route of publicRoutes) {
         failures.push(`/: expected ${name}: ${expected}`);
       }
     }
+    // Report-only, so a missing origin costs a report and not a broken page;
+    // a missing header costs us the reports themselves, silently.
+    const csp = response.headers.get("content-security-policy-report-only") ?? "";
+    for (const directive of ["default-src 'self'", "object-src 'none'", "report-uri /api/csp-report"]) {
+      if (!csp.includes(directive)) {
+        failures.push(`/: content-security-policy-report-only is missing ${directive}`);
+      }
+    }
+
     const xRobots = response.headers.get("x-robots-tag") ?? "";
     if (workerTarget && !/noindex/i.test(xRobots)) {
       failures.push("/: workers.dev preview is missing X-Robots-Tag noindex");

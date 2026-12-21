@@ -6,6 +6,7 @@ import legacyPostRedirects from "./src/data/legacy-post-redirects.json";
 import blogRecipeRedirects from "./src/data/blog-recipe-redirects.json";
 import { publicPath } from "./src/lib/site-paths";
 import { retiredRouteRedirect, toDefaultCountryPath } from "./src/lib/country-paths";
+import { CONTENT_SECURITY_POLICY_REPORT_ONLY } from "./src/lib/content-security-policy";
 
 type WorkerEnvironment = {
   APP_ENV?: "staging" | "production";
@@ -96,6 +97,7 @@ function withDeploymentHeaders(
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   headers.set("X-Frame-Options", "SAMEORIGIN");
+  headers.set("Content-Security-Policy-Report-Only", CONTENT_SECURITY_POLICY_REPORT_ONLY);
 
   if (!isApprovedProductionHost) {
     headers.set("X-Robots-Tag", "noindex, nofollow");
