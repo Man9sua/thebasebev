@@ -2,6 +2,7 @@ import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton"
 import { DistributorNote } from "@/components/site/DistributorNote";
 import { CurrencyToggle } from "@/components/shop/CurrencyToggle";
 import { FooterContacts } from "@/components/site/FooterContacts";
+import { ArabicLink } from "@/components/site/ArabicLink";
 import { MarketSwitcher } from "@/components/site/MarketSwitcher";
 import { BrandMarkStacked } from "@/components/site/BrandMarkStacked";
 import { SiteLink } from "@/components/site/SiteLink";
@@ -116,6 +117,7 @@ export function SiteFooter() {
                 <SiteLink key={item.href} href={item.href}>{item.label}</SiteLink>
               ))}
               <CookieSettingsButton />
+              <ArabicLink />
               <MarketSwitcher />
               <CurrencyToggle />
             </div>

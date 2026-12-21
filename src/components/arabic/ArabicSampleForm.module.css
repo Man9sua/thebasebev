@@ -1,0 +1,83 @@
+.form {
+  border: 1px solid var(--tbb-line);
+  border-radius: var(--tbb-card-radius);
+  padding: clamp(20px, 3vw, 32px);
+  max-width: 720px;
+}
+
+.inputs {
+  display: grid;
+  gap: 16px;
+}
+
+.twoColumns {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 40rem) {
+  .twoColumns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: var(--tbb-ink-soft);
+}
+
+.field input,
+.field textarea {
+  font: inherit;
+  font-family: var(--tbb-font-arabic), var(--tbb-font-body);
+  color: var(--tbb-ink);
+  background: var(--tbb-paper);
+  border: 1px solid var(--tbb-line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  min-height: 48px;
+  width: 100%;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--tbb-ink);
+  outline-offset: 1px;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: var(--tbb-ink-soft);
+}
+
+.consent input {
+  margin-top: 5px;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.submit {
+  justify-self: start;
+  border: 1px solid var(--tbb-ink);
+  cursor: pointer;
+}
+
+.error {
+  color: var(--tbb-accent);
+  font-size: 0.95rem;
+}
+
+.success {
+  margin-top: 16px;
+  font-weight: 600;
+}

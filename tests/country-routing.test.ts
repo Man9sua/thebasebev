@@ -301,3 +301,36 @@ test("the lead endpoint turns away a form posted from another site", async () =>
     assert.notEqual(allowed.status, 403);
   }
 });
+
+test("every Arabic page points at an English page that exists", async () => {
+  const { ARABIC_PAGES, arabicPath } = await import("../src/lib/arabic-pages");
+  const { getSitePage } = await import("../src/lib/site-pages");
+
+  assert.ok(ARABIC_PAGES.length > 0);
+
+  for (const page of ARABIC_PAGES) {
+    // A dangling hreflang pair is worse than none: it tells Google the two
+    // pages are translations of each other and one of them 404s.
+    assert.ok(getSitePage(page.english), `${page.slug} translates ${page.english}, which is not a page`);
+    assert.ok(page.title.length <= 60, `${page.slug} title is ${page.title.length} characters`);
+    assert.ok(page.description.length <= 160, `${page.slug} description is ${page.description.length} characters`);
+  }
+
+  assert.equal(arabicPath(""), "/sa/ar");
+  assert.equal(arabicPath("contacts"), "/sa/ar/contacts");
+});
+
+test("the sitemap lists the Arabic pages with both sides of the pair", async () => {
+  const { default: sitemap } = await import("../src/app/sitemap");
+  const { ARABIC_PAGES, arabicUrl } = await import("../src/lib/arabic-pages");
+
+  const entries = sitemap();
+
+  for (const page of ARABIC_PAGES) {
+    const entry = entries.find(item => item.url === arabicUrl(page.slug));
+    assert.ok(entry, `the sitemap is missing ${arabicUrl(page.slug)}`);
+    const languages = entry.alternates?.languages as Record<string, string> | undefined;
+    assert.equal(languages?.["ar-SA"], arabicUrl(page.slug));
+    assert.ok(languages?.["en-SA"]?.startsWith("https://thebasebev.com/sa"));
+  }
+});
