@@ -10,6 +10,7 @@ import * as countryPaths from "../src/lib/country-paths";
 import { publicPath } from "../src/lib/site-paths";
 import { marketContacts } from "../src/lib/market-contacts";
 import { toTildaLeadPayload } from "../src/lib/lead-forms";
+import { CONTENT_SECURITY_POLICY_REPORT_ONLY } from "../src/lib/content-security-policy";
 import retiredRedirects from "../src/data/legacy-route-redirects.json";
 import publicRoutes from "../src/data/public-route-paths.json";
 import legacyPostRedirects from "../src/data/legacy-post-redirects.json";
@@ -123,6 +124,7 @@ function workerForTest(): TestWorker {
       if (id === "./.open-next/worker.js") return { fetch() { throw new Error("Country document bypassed the Static Assets fast path"); } };
       if (id === "./src/lib/country-paths") return countryPaths;
       if (id === "./src/lib/site-paths") return { publicPath };
+      if (id === "./src/lib/content-security-policy") return { CONTENT_SECURITY_POLICY_REPORT_ONLY };
       if (id === "./src/data/legacy-route-redirects.json") return retiredRedirects;
       if (id === "./src/data/public-route-paths.json") return publicRoutes;
       if (id === "./src/data/legacy-post-redirects.json") return legacyPostRedirects;
@@ -187,6 +189,11 @@ test("all country documents reuse one existing HTML asset and retain preview hea
     assert.equal(response.status, 200, code);
     assert.equal(response.headers.get("X-Robots-Tag"), "noindex, nofollow", code);
     assert.equal(response.headers.get("Location"), null, code);
+    assert.equal(
+      response.headers.get("Content-Security-Policy-Report-Only"),
+      CONTENT_SECURITY_POLICY_REPORT_ONLY,
+      code,
+    );
     assert.match(await response.text(), /https:\/\/thebasebev.com\/ae\/milkshake/);
     assert.deepEqual(assetRequests, [`/${code.toLowerCase()}/milkshake?utm_source=chatgpt.com`, "/__static_pages/ae/milkshake.html?utm_source=chatgpt.com"]);
   }
