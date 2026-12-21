@@ -1,4 +1,7 @@
 import { SITE_FACTS } from "@/content/site-facts";
+import { SELF_RENDERED_MARKETS } from "@/lib/markets";
+
+export { SELF_RENDERED_MARKETS };
 
 /**
  * Who a visitor reaches, by market.

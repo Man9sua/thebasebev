@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { SELF_RENDERED_MARKETS } from "../src/lib/markets";
 import fs from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
@@ -60,11 +61,34 @@ test("external URLs, assets and public APIs are not country-prefixed or aliased"
   assert.equal(countryPaths.toDefaultCountryPath("/xx/milkshake"), "/xx/milkshake");
 });
 
+test("every market built as its own site has contacts of its own", async () => {
+  // The two lists are separate because next.config reads one of them and must
+  // not transpile the other. Separate lists drift, and the drift is silent:
+  // a market in SELF_RENDERED_MARKETS without its own desk would be built as
+  // 475 duplicate pages of the UAE site, competing with it in search.
+  const { marketContacts } = await import("../src/lib/market-contacts");
+
+  for (const code of SELF_RENDERED_MARKETS) {
+    assert.ok(expectedCodes.includes(code), `${code} is not a market`);
+    assert.ok(marketContacts(code).company, `${code} has no distributor of its own`);
+  }
+
+  for (const code of expectedCodes) {
+    if (code === "AE" || !marketContacts(code).company) continue;
+    assert.ok(
+      SELF_RENDERED_MARKETS.includes(code),
+      `${code} has its own desk but is rewritten onto the UAE pages`,
+    );
+  }
+});
+
 test("Next beforeFiles rewrites compile and match country documents, never literal API/media paths", async () => {
   const routes = await nextConfig.rewrites!();
   assert.ok(!Array.isArray(routes));
   const rewrites = routes.beforeFiles ?? [];
-  assert.equal(rewrites.length, 32);
+  // Two rewrites per rewritten market, and a market built as its own site is
+  // not among them: rewriting it would serve the UAE document under its URL.
+  assert.equal(rewrites.length, countryPaths.COUNTRY_REWRITE_PREFIXES.length * 2);
   const patterns = rewrites.map(({ source, destination }) => {
     const parsed = tryToParsePath(source);
     assert.equal(parsed.error, undefined, source);
@@ -74,8 +98,9 @@ test("Next beforeFiles rewrites compile and match country documents, never liter
   });
   for (const code of expectedCodes.filter(code => code !== "AE")) {
     const prefix = `/${code.toLowerCase()}`;
-    assert.ok(patterns.some(pattern => pattern.test(prefix)));
-    assert.ok(patterns.some(pattern => pattern.test(`${prefix}/resources/blog`)));
+    const rewritten = !SELF_RENDERED_MARKETS.includes(code);
+    assert.equal(patterns.some(pattern => pattern.test(prefix)), rewritten, prefix);
+    assert.equal(patterns.some(pattern => pattern.test(`${prefix}/resources/blog`)), rewritten, prefix);
     assert.ok(!patterns.some(pattern => pattern.test(`${prefix}/checkout`)));
     for (const blocked of blockedPaths) assert.ok(!patterns.some(pattern => pattern.test(`${prefix}${blocked}`)), `${prefix}${blocked}`);
   }

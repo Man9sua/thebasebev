@@ -1,6 +1,7 @@
 import { applyCurrentFacts } from "@/lib/current-facts";
 import shopPrices from "@/data/shop-prices.json";
 import { brandCaseHtml } from "@/lib/brand";
+import { COUNTRY_CODES, DEFAULT_COUNTRY_CODE } from "@/lib/country-paths";
 import { publicPath, publicUrl, SITE_ORIGIN } from "@/lib/site-paths";
 import { seoDescription, seoTitle } from "@/lib/seo-text";
 import fs from "node:fs";
@@ -562,8 +563,15 @@ function localizePageLinks(source: string) {
 const pageCache = new Map<string, SitePage>();
 
 export function normalizeSitePath(parts?: string[]) {
-  const routeParts = parts?.[0] === "ae" ? parts.slice(1) : parts;
+  const first = parts?.[0]?.toUpperCase();
+  const routeParts = first && COUNTRY_CODES.includes(first) ? parts!.slice(1) : parts;
   return routeParts?.length ? `/${routeParts.map(decodeURIComponent).join("/")}` : "/";
+}
+
+/** The market a route's segments belong to, defaulting to the UAE. */
+export function marketFromParams(parts?: string[]): string {
+  const first = parts?.[0]?.toUpperCase();
+  return first && COUNTRY_CODES.includes(first) ? first : DEFAULT_COUNTRY_CODE;
 }
 
 // Owner-approved (Dec 2026) titles and descriptions that replace the Tilda
@@ -783,8 +791,8 @@ export const sitemapRoutes = friendlyRoutes.filter((definition) => definition.in
 
 export const nativeSitemapRoutes = NATIVE_ROUTES.map((definition) => definition.route);
 
-export function getStaticSiteParams() {
+export function getStaticSiteParams(prefix = "ae") {
   return [...new Set([...routeDefinitions, ...NATIVE_ROUTES].map((definition) => definition.route))].map((route) => ({
-    path: route === "/" ? ["ae"] : ["ae", ...route.slice(1).split("/")],
+    path: route === "/" ? [prefix] : [prefix, ...route.slice(1).split("/")],
   }));
 }

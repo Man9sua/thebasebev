@@ -1,7 +1,6 @@
 "use client";
 
 import { useCountryCode } from "@/components/site/useCountryCode";
-import { useMounted } from "@/components/site/useMounted";
 import { marketContacts } from "@/lib/market-contacts";
 
 /**
@@ -15,7 +14,7 @@ import { marketContacts } from "@/lib/market-contacts";
  */
 export function DistributorNote({ className }: { className?: string }) {
   const country = useCountryCode();
-  const contacts = marketContacts(useMounted() ? country : "AE");
+  const contacts = marketContacts(country);
   if (!contacts.company) return null;
 
   return (
