@@ -1,6 +1,9 @@
 import { consentSnapshot } from "@/lib/consent";
 import type { LeadFormType } from "@/lib/lead-forms";
 import { pageMarket } from "@/lib/market-preference";
+import skuCodeData from "@/data/sku-codes.json";
+
+const SKU_CODES = skuCodeData as Record<string, string>;
 
 // Stable analytics names for Google Ads conversions. Form IDs change with edits,
 // so GTM triggers listen to these events instead.
@@ -130,4 +133,32 @@ export function trackContactClick(event: MouseEvent) {
   const sku = link.dataset.sku || document.querySelector<HTMLElement>("[data-sku]")?.dataset.sku;
   if (method === "whatsapp") trackEvent("whatsapp_click", { sku, page: document.title, link_location: link.dataset.location, ...context });
   if (method === "phone") trackEvent("phone_click", { page: document.title, ...context });
+}
+
+// One shape for add_to_cart, because five call sites each had their own and
+// Google Ads cannot build a remarketing list or a value out of mixed payloads.
+// item_id is the code the Merchant Center feed publishes as g:id, so an item in
+// analytics and the same item in Shopping are one product to Google.
+export function trackAddToCart({ line, flavour, name, quantity = 1, unitAmount, source }: {
+  line: string;
+  flavour: string;
+  name: string;
+  quantity?: number;
+  unitAmount?: number | null;
+  source?: string;
+}) {
+  const item: Record<string, unknown> = {
+    item_id: SKU_CODES[`${line}|${flavour}`] ?? `${line}|${flavour}`,
+    item_name: name,
+    item_variant: flavour,
+    item_category: line,
+    quantity,
+  };
+  if (typeof unitAmount === "number") item.price = unitAmount / 100;
+  trackEvent("add_to_cart", {
+    currency: "AED",
+    ...(typeof unitAmount === "number" ? { value: (unitAmount * quantity) / 100 } : {}),
+    items: [item],
+    ...(source ? { source } : {}),
+  });
 }

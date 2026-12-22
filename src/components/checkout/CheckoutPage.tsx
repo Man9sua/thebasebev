@@ -24,7 +24,7 @@ import {
 } from "@/lib/checkout-form";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
 import { stripeSessionMode } from "@/lib/stripe-mode";
-import { trackEvent } from "@/lib/tracking";
+import { trackAddToCart, trackEvent } from "@/lib/tracking";
 import { useShopPaymentConfig } from "./useShopPaymentConfig";
 import { DeliveryPin, type Pin, type PinAddress } from "./DeliveryPin";
 import { EmbeddedPayment } from "./EmbeddedPayment";
@@ -572,8 +572,7 @@ export function CheckoutPage() {
                         </div>
                         <button type="button" className="ds-btn-secondary ds-btn-sm" disabled={pending}
                           aria-label={`Add ${item.product.name} ${item.flavor}`}
-                          onClick={() => { if (addCartItem(item.product.slug, item.flavor, 1)) trackEvent("add_to_cart", { currency: "AED", value: withVat(item.unitAmount) / 100, source: "checkout_upsell",
-                            items: [{ item_id: item.product.slug, item_name: item.product.name, item_variant: item.flavor, price: withVat(item.unitAmount) / 100, quantity: 1 }] }); }}>
+                          onClick={() => { if (addCartItem(item.product.slug, item.flavor, 1)) trackAddToCart({ line: item.product.slug, flavour: item.flavor, name: item.product.name, unitAmount: withVat(item.unitAmount), source: "checkout_upsell" }); }}>
                           <Plus /> Add
                         </button>
                       </li>
