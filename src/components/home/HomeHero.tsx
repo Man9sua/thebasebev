@@ -31,6 +31,11 @@ function whatsappHref(topic: string) {
 
 export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
   const [index, setIndex] = useState(0);
+  // Every slide sits in the track inside the viewport, so loading="lazy" did not
+  // hold any of them back: 214 KB of slides nobody had reached yet. Images are
+  // rendered for the slide on screen and the one after it, which the rotation
+  // reaches in a few seconds, so the swap is still ready in time.
+  const [reached, setReached] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchX = useRef<number | null>(null);
   const count = slides.length;
@@ -43,6 +48,7 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
     return () => window.clearInterval(timer);
   }, [paused, count]);
 
+  useEffect(() => { setReached((current) => Math.max(current, index)); }, [index]);
   const go = (next: number) => setIndex((next + count) % count);
   const onTouchStart = (event: TouchEvent) => { touchX.current = event.touches[0]?.clientX ?? null; };
   const onTouchEnd = (event: TouchEvent) => {
@@ -68,6 +74,8 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
         <div className={styles.heroTrack}>
           {slides.map((slide, slideIndex) => {
             const active = slideIndex === index;
+            const loadImages = slideIndex <= reached + 1 // seen already, or next in the rotation
+              || slideIndex === (index + count - 1) % count; // and the one a back tap shows
             const Heading = slideIndex === 0 ? "h1" : "h2";
             return (
               <div
@@ -92,14 +100,14 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
                     </a>
                   </div>
                 </div>
-                {slide.photo ? (
+                {slide.photo && loadImages ? (
                   <picture className={styles.heroPhoto}>
                     <source media="(max-width: 767px)" srcSet={slide.photo.phone} />
                     {/* eslint-disable-next-line @next/next/no-img-element -- images ship pre-sized (unoptimized export) */}
                     <img src={slide.photo.src} alt={slide.photo.alt} width={2400} height={1350} loading={slideIndex === 0 ? "eager" : "lazy"} fetchPriority={slideIndex === 0 ? "high" : undefined} decoding="async" draggable={false} />
                   </picture>
                 ) : null}
-                {slide.photo ? null : <div className={styles.heroGlasses}>
+                {slide.photo || !loadImages ? null : <div className={styles.heroGlasses}>
                   {slide.glasses.map((glass, glassIndex) => (
                     // eslint-disable-next-line @next/next/no-img-element -- images ship pre-sized (unoptimized export)
                     <img

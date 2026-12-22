@@ -12,7 +12,10 @@ type Entry = { hit: SearchHit; name: string; flavour: string; text: string; word
 export const MAX_RESULTS = 12;
 const skuPaths = skuPathData as Record<string, string>;
 const skuFronts = skuFrontData as Record<string, string>;
-const packImage = (slug: string) => `/images/pack-${slug}.webp`;
+// The 44px thumbnail in the search panel was loading the full pack shot: six of
+// them, 302 KB, on every page of the site, for a panel nobody had opened. The
+// menu variant is the same picture at about 5 KB and already exists for every line.
+const packImage = (slug: string) => `/images/menu-${slug}.webp`;
 
 const plain = (text: string) => searchWords(text).join(" ");
 
