@@ -118,7 +118,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   const SKU_LAST_MODIFIED = "2026-12-13T00:00:00.000Z";
-  const skuPages = SKU_PAGES.filter((page) => page.complete).map((page) => ({
+  const skuPages = SKU_PAGES.filter((page) => page.listable).map((page) => ({
     url: `${SITE_ORIGIN}${publicPath(page.path)}`,
     lastModified: SKU_LAST_MODIFIED,
     alternates: languages(`${SITE_ORIGIN}${publicPath(page.path)}`),
