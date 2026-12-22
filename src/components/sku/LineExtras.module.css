@@ -66,18 +66,6 @@
 .custom p { max-width: 640px; margin: 0; color: rgb(255 255 255 / 0.8); line-height: 1.5; }
 .custom > * { margin-inline: 0; }
 
-.button {
-  display: inline-flex;
-  min-height: 52px;
-  align-items: center;
-  padding: 0 28px;
-  border-radius: 999px;
-  background: var(--tbb-rd-red, #e3242b);
-  color: #fff;
-  font-weight: var(--tbb-font-weight-button);
-  text-decoration: none;
-}
-
 .related {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

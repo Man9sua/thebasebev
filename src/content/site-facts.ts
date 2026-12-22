@@ -26,6 +26,10 @@ export const SITE_FACTS = {
   annualProductionValue: "3,000 tons",
   launchTime: "Launch from 15 days",
   leadTime: "Lead time from 15 days",
+  // Stocked packs ship next day; the 15 days are production, and printing both
+  // beside each other told a buyer to expect a fortnight for something checkout
+  // promises tomorrow.
+  stockDelivery: "Next-day UAE delivery, Monday to Saturday",
   factory: "Own factory in the UAE",
   certificates: ["HACCP", "ISO 22000", "Halal"] as const,
 

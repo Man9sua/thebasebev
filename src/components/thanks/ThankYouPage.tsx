@@ -19,14 +19,14 @@ export function ThankYouPage() {
 
           <div className={styles.actions}>
             <a
-              className={`${styles.button} ${styles.buttonInk}`}
+              className={`${styles.action} ${styles.actionInk}`}
               href={ZOOM_BOOKING_URL}
               target="_blank"
               rel="noreferrer noopener"
             >
               Book a Zoom call
             </a>
-            <SiteLink href="/shop" className={`${styles.button} ${styles.buttonOutline}`}>
+            <SiteLink href="/shop" className={`${styles.action} ${styles.actionOutline}`}>
               Browse the catalogue
             </SiteLink>
           </div>

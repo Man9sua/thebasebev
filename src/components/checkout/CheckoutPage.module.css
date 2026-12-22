@@ -114,6 +114,8 @@
 .terms a { color: inherit; text-decoration: underline; }
 .note { margin: 0 !important; padding: 12px 14px; border-radius: 12px; background: var(--ds-paper, #f6f6f4); font-size: 14px; }
 .error { margin: 0 !important; color: var(--ds-red, #e3141b); font-size: 14px; font-weight: 600; }
+.errorBlock { display: grid; gap: 16px; }
+.errorActions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 !important; }
 
 .upsell ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .upsell li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; }

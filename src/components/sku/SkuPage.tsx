@@ -24,7 +24,7 @@ const SOON = "Coming soon";
 
 // Company facts that hold for every SKU; they fill the FAQ up to four questions.
 const FACT_FAQ = [
-  { q: "Is there a minimum order?", a: `This product ships from one pack, ${SITE_FACTS.leadTime.toLowerCase()}. ${SITE_FACTS.newProductMinimum} developed for your brand.` },
+  { q: "Is there a minimum order?", a: `This product ships from one pack. ${SITE_FACTS.newProductMinimum} developed for your brand, with production lead time from 15 days.` },
   { q: "How much is delivery in the UAE?", a: "AED 30 per order, free from AED 500." },
   { q: "Which certificates do you have?", a: `${SITE_FACTS.certificates.join(", ")}. Made in our own factory in the UAE.` },
   { q: "Can I get a sample first?", a: "Yes. Samples for cafés are free. Ask on WhatsApp or visit the showroom in Al Quoz, Mon to Sat 9:00 to 18:00." },
@@ -146,7 +146,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
           <ul className={styles.terms}>
             <li>UAE delivery AED 30, free from AED 500</li>
             <li>{SITE_FACTS.minimumOrder}</li>
-            <li>{SITE_FACTS.leadTime}</li>
+            <li>{page.sellable ? SITE_FACTS.stockDelivery : SITE_FACTS.leadTime}</li>
           </ul>
         </div>
       </section>

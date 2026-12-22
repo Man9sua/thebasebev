@@ -118,7 +118,11 @@ function CartDrawer({ country, countryName, items, onClose }: { country: string;
                 Charged in AED. Your card is debited {formatShopMoney(quote.total)}.
               </p>
             )}
-            <SiteLink className={styles.control} href={checkoutHref}>Checkout</SiteLink>
+            {/* ds-btn-primary, not styles.control: the global normaliser matches any
+                class containing _control and forces background: transparent !important,
+                which left white text on the near-white drawer. The last step of the
+                purchase does not get to depend on winning a specificity race. */}
+            <SiteLink className={`${styles.checkout} ds-btn-primary`} href={checkoutHref}>Checkout</SiteLink>
           </div>
         )}
       </aside>

@@ -23,6 +23,7 @@ import {
   saveRememberedDetails, suggestAddOns, uaeMobileE164, type RememberedDetails,
 } from "@/lib/checkout-form";
 import { CHECKOUT_TIMEOUT_MS, isTimeout, timeoutSignal } from "@/lib/fetch-timeout";
+import { SITE_FACTS } from "@/content/site-facts";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
 import { stripeSessionMode } from "@/lib/stripe-mode";
 import { trackAddToCart, trackEvent } from "@/lib/tracking";
@@ -36,6 +37,12 @@ type Fields = {
   invoice: boolean; company: string; trn: string;
   emirate: string; city: string; street: string; unit: string; notes: string;
 };
+// Messages we wrote, which a customer may see. Anything else — "Failed to fetch"
+// is the browser talking to itself — gets the written fallback below.
+class CheckoutMessage extends Error {}
+
+const PAYMENT_UNAVAILABLE = "We could not load the payment form. Your basket has been kept. Check your connection and try again, or finish the order with us on WhatsApp.";
+
 type OrderDetails = { business_type: string; company: string; trn: string; notes: string };
 type FieldKey = Exclude<keyof Fields, "invoice">;
 type Errors = Partial<Record<FieldKey, string>>;
@@ -179,7 +186,7 @@ export function CheckoutPage() {
         if (!fresh && ["CHECKOUT_EXPIRED", "CHECKOUT_KEY_REUSED", "CHECKOUT_REVIEW_REQUIRED"].includes(body?.error?.code)) continue;
         const sessionId = body?.checkout?.sessionId;
         if (!response.ok || body?.ok !== true || typeof body.checkout?.clientSecret !== "string" || typeof sessionId !== "string"
-          || stripeSessionMode(sessionId) !== paymentConfig.mode) throw new Error(body?.error?.message || "Secure payment is temporarily unavailable.");
+          || stripeSessionMode(sessionId) !== paymentConfig.mode) throw new CheckoutMessage(body?.error?.message || "Secure payment is temporarily unavailable.");
         rememberPendingCheckout(sessionId, kind, pricedItems);
         setEmbeddedError("");
         setEmbedded({ sessionId, clientSecret: body.checkout.clientSecret, signature });
@@ -187,7 +194,7 @@ export function CheckoutPage() {
       }
     })().catch(reason => {
       if (controller.signal.reason === tooSlow) setEmbeddedError(tooSlow.message);
-      else if (!controller.signal.aborted) setEmbeddedError(reason instanceof Error ? reason.message : "Secure payment is temporarily unavailable.");
+      else if (!controller.signal.aborted) setEmbeddedError(reason instanceof CheckoutMessage ? reason.message : PAYMENT_UNAVAILABLE);
     });
     return () => { window.clearTimeout(giveUp); controller.abort(); };
   }, [embeddedMode, ready, empty, signature, pricedItems, priceRequests, country, embedded?.signature, paymentConfig.mode]);
@@ -315,14 +322,14 @@ export function CheckoutPage() {
       const sessionId = body?.checkout?.sessionId;
       if (["CHECKOUT_KEY_REUSED", "CHECKOUT_EXPIRED"].includes(body?.error?.code)) hostedAttempt.current = null;
       if (!response.ok || body?.ok !== true || !url || typeof sessionId !== "string" || stripeSessionMode(sessionId) !== paymentConfig.mode)
-        throw new Error(body?.error?.message || "Secure checkout is temporarily unavailable. Your basket has been kept.");
+        throw new CheckoutMessage(body?.error?.message || "Secure checkout is temporarily unavailable. Your basket has been kept.");
       rememberPendingCheckout(sessionId, kind, pricedItems);
       window.location.assign(url);
     } catch (reason) {
       // The idempotency key is kept for the same basket, so pressing the button
       // again reuses the session rather than charging twice.
       setError(isTimeout(reason) ? "The network is slow and we lost the connection. Your basket has been kept, so press Pay again."
-        : reason instanceof Error ? reason.message : "Your order could not be sent. Please try again.");
+        : reason instanceof CheckoutMessage ? reason.message : PAYMENT_UNAVAILABLE);
     } finally {
       setPending(false);
     }
@@ -482,7 +489,16 @@ export function CheckoutPage() {
               {embeddedMode && (
                 <section id="checkout-payment" className={styles.block} aria-labelledby="checkout-payment-title">
                   <h2 id="checkout-payment-title"><Lock size={18} /> Payment and delivery</h2>
-                  {embeddedError ? <p className={styles.error} role="alert">{embeddedError}</p>
+                  {embeddedError ? (
+                    <div className={styles.errorBlock} role="alert">
+                      <p className={styles.error}>{embeddedError}</p>
+                      {/* A message with no way out is where the order ends. */}
+                      <p className={styles.errorActions}>
+                        <button type="button" className="ds-btn-primary" onClick={() => { setEmbeddedError(""); setEmbedded(null); }}>Try again</button>
+                        <a className="ds-btn-secondary" href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent("Hello The Base, the payment form did not load and I would like to finish my order.")}`} target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+                      </p>
+                    </div>
+                  )
                     : embedded ? <EmbeddedPayment key={embedded.clientSecret} publishableKey={paymentConfig.publishableKey!} clientSecret={embedded.clientSecret}
                       onEvent={onEmbeddedEvent} onError={setEmbeddedError} />
                       : <p className={styles.embeddedLoading} role="status">Loading secure payment…</p>}
