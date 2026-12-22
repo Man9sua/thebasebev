@@ -7,7 +7,7 @@ import { useCart } from "@/components/cart/useCart";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
 import { addCartItem } from "@/lib/cart-store";
 import { CART_ADDED_EVENT } from "@/lib/cart-events";
-import { trackAddToCart } from "@/lib/tracking";
+import { trackAddToCart, trackEvent } from "@/lib/tracking";
 import { SITE_FACTS } from "@/content/site-facts";
 import styles from "./SkuPage.module.css";
 
@@ -24,14 +24,6 @@ type Props = {
   packs: Pack[];
   path: string;
 };
-
-type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
-
-function track(event: string, data: Record<string, unknown>) {
-  const target = window as DataLayerWindow;
-  target.dataLayer = target.dataLayer ?? [];
-  target.dataLayer.push({ event, ...data });
-}
 
 // The WhatsApp message carries product, SKU, page and ad source, so sales sees where the lead came from.
 function whatsAppText({ name, sku, path }: Props, quantity: number) {
@@ -55,7 +47,7 @@ export function SkuBuyBox(props: Props) {
   const [added, setAdded] = useState(false);
   const inShop = country === "AE" && props.price !== null && props.sellable;
   const ask = () => {
-    track("whatsapp_click", { item_id: props.sku ?? `${props.line}/${props.flavour}`, page_path: props.path });
+    trackEvent("whatsapp_click", { item_id: props.sku ?? `${props.line}/${props.flavour}`, page_path: props.path });
     window.open(`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(whatsAppText(props, quantity))}`, "_blank", "noopener,noreferrer");
   };
 

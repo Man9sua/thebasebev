@@ -7,6 +7,8 @@ const SKU_CODES = skuCodeData as Record<string, string>;
 
 // Stable analytics names for Google Ads conversions. Form IDs change with edits,
 // so GTM triggers listen to these events instead.
+type ContactMethod = "whatsapp" | "phone" | "email";
+
 export type AnalyticsFormType =
   | "contact"
   | "sample"
@@ -21,11 +23,59 @@ type AnalyticsWindow = Window & {
   gtag?: (...args: unknown[]) => void;
 };
 
+// ---- What each event carries -------------------------------------------------
+// Google Ads cannot build a remarketing list or a conversion value out of events
+// whose shape varies by call site, and a missing `items` or `value` is invisible
+// until a campaign has been running for a week. So the payloads are declared
+// here and the compiler refuses a call that does not match.
+
+export type AnalyticsItem = {
+  item_id: string;
+  item_name: string;
+  item_variant?: string;
+  item_category?: string;
+  price?: number;
+  quantity: number;
+};
+
+// Every event may also carry where it happened; it is spread in, not repeated below.
+type PageContext = { page_path: string; market: string | null; language: string; page: string };
+
+type Basket = { currency: "AED"; value?: number; items: AnalyticsItem[] };
+
+export type AnalyticsEvents = {
+  // Shop and checkout, in the order a buyer meets them.
+  add_to_cart: Basket & { source?: string };
+  begin_checkout: Basket;
+  add_shipping_info: Basket & { value: number; shipping_tier: string };
+  add_payment_info: Basket & { value: number; payment_type: string };
+  express_checkout_click: { currency: "AED"; value: number; payment_type: string };
+  purchase: { transaction_id: string; currency: "AED"; value: number; tax?: number; shipping?: number; order_kind?: string; items?: AnalyticsItem[] };
+  // Leads. form_type is what the Ads conversion action counts.
+  generate_lead: { form_type: AnalyticsFormType | null; inquiry_type?: string; product?: string; country?: string };
+  tasting_booking: { inquiry_type?: string };
+  existing_order: Partial<PageContext>;
+  careers_apply: Partial<PageContext>;
+  // Contact taps.
+  contact_click: { method: ContactMethod };
+  whatsapp_click: { sku?: string; item_id?: string; link_location?: string };
+  phone_click: Partial<PageContext>;
+  // Content and tools.
+  recipe_view: { recipe_slug: string; recipe_line?: string };
+  recipe_filter: { filter_name: string; filter_value: string };
+  calculator_pdf: Partial<PageContext>;
+  page_error: { page: string };
+};
+
 // The Base's own GA4 property. Events carry send_to, so this must name the
 // property the container's Google tag configures, or they land nowhere.
 const GA4_DESTINATION = process.env.NEXT_PUBLIC_GA_ID?.trim() || "G-89J9ZDN1B1";
 
-export function trackEvent(event: string, parameters: Record<string, unknown>, userData?: Record<string, unknown>) {
+export function trackEvent<K extends keyof AnalyticsEvents>(
+  event: K,
+  parameters: AnalyticsEvents[K] & Partial<PageContext>,
+  userData?: { email?: string; phone_number?: string },
+) {
   const analytics = window as AnalyticsWindow;
   const layer = (analytics.dataLayer ??= []);
   if (!analytics.gtag) {
@@ -108,8 +158,6 @@ export function trackLeadSuccess(form: HTMLFormElement, lead: LeadDetails) {
   if (formType === "tasting") trackEvent("tasting_booking", { inquiry_type: lead.product, ...context });
 }
 
-type ContactMethod = "whatsapp" | "phone" | "email";
-
 function contactMethod(link: HTMLAnchorElement): ContactMethod | null {
   const declared = link.dataset.track;
   if (declared === "whatsapp" || declared === "phone" || declared === "email") return declared;
@@ -147,7 +195,7 @@ export function trackAddToCart({ line, flavour, name, quantity = 1, unitAmount, 
   unitAmount?: number | null;
   source?: string;
 }) {
-  const item: Record<string, unknown> = {
+  const item: AnalyticsItem = {
     item_id: SKU_CODES[`${line}|${flavour}`] ?? `${line}|${flavour}`,
     item_name: name,
     item_variant: flavour,

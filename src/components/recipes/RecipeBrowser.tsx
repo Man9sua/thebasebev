@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { RecipeCardData } from "@/lib/recipes";
+import { trackEvent } from "@/lib/tracking";
 import { RecipeCard } from "./RecipeCard";
 import { SlidersHorizontal } from "@/components/site/Icons";
 import styles from "./Recipes.module.css";
@@ -35,13 +36,6 @@ function toQuery(state: State) {
 
 function isActive(state: State) {
   return LIST_KEYS.some((key) => state[key].length > 0) || state.dairy || state.sugar || state.q.trim() !== "";
-}
-
-type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
-function track(event: string, data: Record<string, unknown>) {
-  const target = window as DataLayerWindow;
-  target.dataLayer = target.dataLayer ?? [];
-  target.dataLayer.push({ event, ...data });
 }
 
 // Filter combinations stay out of search; only the plain list is indexable.
@@ -103,7 +97,7 @@ export function RecipeBrowser({ cards, groups }: { cards: RecipeCardData[]; grou
     setState(next);
     setShown(PAGE);
     window.history.pushState(null, "", `${window.location.pathname}${toQuery(next)}`);
-    if (filter) track("recipe_filter", { filter_name: filter.name, filter_value: filter.value });
+    if (filter) trackEvent("recipe_filter", { filter_name: filter.name, filter_value: filter.value });
   }, []);
 
   const toggle = (key: (typeof LIST_KEYS)[number], value: string) => {

@@ -13,6 +13,8 @@ import styles from "./not-found.module.css";
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     console.error("[site] render failed", error.digest ?? error.message);
+    // The one event that does not go through trackEvent. Whatever just crashed
+    // may be a module trackEvent imports, and the boundary has to stand even then.
     const layer = ((window as { dataLayer?: unknown[] }).dataLayer ??= []);
     layer.push({ event: "page_error", page_path: window.location.pathname, digest: error.digest });
   }, [error]);

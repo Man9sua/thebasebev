@@ -20,12 +20,10 @@ import { formatShopMoney, SHOP_PAYMENT_PRICING, UAE_DELIVERY_TIMING } from "@/li
 import { Money } from "@/components/shop/Money";
 import { SKU_PAGES, type SkuPage } from "@/lib/sku-pages";
 import styles from "./HomeRelaunch.module.css";
-import { ArrowRight, ShieldCheck, ClipboardCheck, BadgeCheck, Store, Globe } from "@/components/site/Icons";
+import { ArrowRight, Store, Globe } from "@/components/site/Icons";
 import type { CSSProperties } from "react";
 
 const tint = (line: string) => ({ "--tint": `var(--line-${line}-tint, var(--ds-cream))` }) as CSSProperties;
-
-const glass = (line: string, alt: string, width: number, height: number) => ({ src: `/images/glass-${line}.webp`, alt, width, height });
 
 // Drink photos only (no packs) until the new hero shots arrive.
 const SLIDES: readonly HeroSlide[] = [

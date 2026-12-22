@@ -22,12 +22,13 @@ import {
 } from "./calculator/calc-model";
 import { pageMarket } from "@/lib/market-preference";
 import { PrintSummary, PRINT_CSS } from "./calculator/PrintSummary";
+import { trackEvent } from "@/lib/tracking";
 import styles from "./ToolsPage.module.css";
 
 const subscribeNoop = () => () => {};
 
 function printSummary() {
-  ((window as { dataLayer?: unknown[] }).dataLayer ??= []).push({ event: "calculator_pdf", ...pageMarket(window.location.pathname) });
+  trackEvent("calculator_pdf", pageMarket(window.location.pathname));
   window.print();
 }
 
