@@ -33,6 +33,9 @@ export function trackEvent(event: string, parameters: Record<string, unknown>, u
   if (userData) layer.push({ user_data: userData });
   analytics.gtag("event", event, { ...parameters, send_to: GA4_DESTINATION });
   if (userData) layer.push({ user_data: null });
+  // gtag reaches GA4 directly, but Tag Manager's Custom Event triggers only see
+  // pushes that carry an `event` key. Google Ads conversion tags hang off those.
+  layer.push({ event, ...parameters });
 }
 
 // Request types of the single /contacts form, mapped to the stable names.
