@@ -11,6 +11,7 @@ import {
   aed,
   calculate,
   lineCost,
+  isAmount,
   newRowId,
   num,
   presetRows,
@@ -242,6 +243,7 @@ export function ToolsPage() {
                 type="text"
                 inputMode="decimal"
                 autoComplete="off"
+                aria-invalid={!isAmount(price)}
                 value={price}
                 onChange={(event) => setPrice(event.target.value)}
               />
@@ -298,6 +300,7 @@ export function ToolsPage() {
                   type="text"
                   inputMode="numeric"
                   autoComplete="off"
+                  aria-invalid={!isAmount(perDay)}
                   value={perDay}
                   onChange={(event) => setPerDay(event.target.value)}
                 />
@@ -409,6 +412,7 @@ function NumberCell({
           inputMode="decimal"
           autoComplete="off"
           aria-label={a11yLabel}
+          aria-invalid={!isAmount(value)}
           value={value}
           onChange={(event) => onChange(event.target.value)}
         />
@@ -441,6 +445,7 @@ function PercentBox({
         inputMode="decimal"
         autoComplete="off"
         aria-label={ariaLabel}
+        aria-invalid={!isAmount(value)}
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />
@@ -472,6 +477,7 @@ function CmpInput({
         type="text"
         inputMode={numeric ? "numeric" : "decimal"}
         autoComplete="off"
+        aria-invalid={!isAmount(value)}
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />

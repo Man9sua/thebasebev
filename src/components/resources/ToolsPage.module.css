@@ -37,6 +37,14 @@
   outline: none;
 }
 
+/* A field the calculator could not read counts as zero, so it has to look wrong:
+   silently costing a drink at nothing is worse than an underlined field. */
+:where(.page) input[aria-invalid="true"] {
+  color: var(--tbb-red, #c20f15);
+  text-decoration: underline wavy currentColor 1px;
+  text-underline-offset: 3px;
+}
+
 :where(.page) button {
   font-family: var(--tbb-font-button);
   color: inherit;

@@ -22,6 +22,7 @@ import {
   BUSINESS_TYPES, EMIRATES, deliveryEstimate, lineTitle, formatUaeMobile, isEmail, isTrn, isUaeMobile, loadRememberedDetails, normaliseTrn,
   saveRememberedDetails, suggestAddOns, uaeMobileE164, type RememberedDetails,
 } from "@/lib/checkout-form";
+import { CHECKOUT_TIMEOUT_MS, isTimeout, timeoutSignal } from "@/lib/fetch-timeout";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
 import { stripeSessionMode } from "@/lib/stripe-mode";
 import { trackAddToCart, trackEvent } from "@/lib/tracking";
@@ -160,6 +161,10 @@ export function CheckoutPage() {
   useEffect(() => {
     if (!embeddedMode || !ready || empty || embedded?.signature === signature) return;
     const controller = new AbortController();
+    // Without this the payment form spins for as long as the network holds the
+    // socket open. Aborting with our own reason keeps it apart from the unmount.
+    const tooSlow = new DOMException("The payment form is taking too long to load. Check your connection and reload the page.", "TimeoutError");
+    const giveUp = window.setTimeout(() => controller.abort(tooSlow), CHECKOUT_TIMEOUT_MS);
     (async () => {
       for (const fresh of [false, true]) {
         const response = await fetch("/api/checkout/stripe", {
@@ -181,9 +186,10 @@ export function CheckoutPage() {
         return;
       }
     })().catch(reason => {
-      if (!controller.signal.aborted) setEmbeddedError(reason instanceof Error ? reason.message : "Secure payment is temporarily unavailable.");
+      if (controller.signal.reason === tooSlow) setEmbeddedError(tooSlow.message);
+      else if (!controller.signal.aborted) setEmbeddedError(reason instanceof Error ? reason.message : "Secure payment is temporarily unavailable.");
     });
-    return () => controller.abort();
+    return () => { window.clearTimeout(giveUp); controller.abort(); };
   }, [embeddedMode, ready, empty, signature, pricedItems, priceRequests, country, embedded?.signature, paymentConfig.mode]);
 
   // Our order details ride on the Stripe session, so they reach Odoo with the paid order.
@@ -199,7 +205,7 @@ export function CheckoutPage() {
     for (let attempt = 0; attempt < 2; attempt += 1) {
       try {
         const response = await fetch("/api/checkout/stripe/details",
-          { method: "POST", headers: { "Content-Type": "application/json" }, body: payload });
+          { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, signal: timeoutSignal(CHECKOUT_TIMEOUT_MS) });
         if (response.ok) { sentDetails.current = payload; return true; }
       } catch { /* fall through to the retry */ }
       if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 400));
@@ -303,7 +309,7 @@ export function CheckoutPage() {
         ...(priceRequests.length ? { priceRequests } : {}),
         items: pricedItems.map(item => ({ productId: getCheckoutProductId(item.slug) ?? item.slug, flavor: item.flavor, quantity: item.quantity, kind: item.kind })) });
       if (hostedAttempt.current?.payload !== payload) hostedAttempt.current = { payload, key: crypto.randomUUID() };
-      const response = await fetch("/api/checkout/stripe", { method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": hostedAttempt.current.key }, body: payload });
+      const response = await fetch("/api/checkout/stripe", { method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": hostedAttempt.current.key }, body: payload, signal: timeoutSignal(CHECKOUT_TIMEOUT_MS) });
       const body = await response.json().catch(() => null);
       const url = stripeCheckoutUrl(body?.checkout?.url);
       const sessionId = body?.checkout?.sessionId;
@@ -313,7 +319,10 @@ export function CheckoutPage() {
       rememberPendingCheckout(sessionId, kind, pricedItems);
       window.location.assign(url);
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "Your order could not be sent. Please try again.");
+      // The idempotency key is kept for the same basket, so pressing the button
+      // again reuses the session rather than charging twice.
+      setError(isTimeout(reason) ? "The network is slow and we lost the connection. Your basket has been kept, so press Pay again."
+        : reason instanceof Error ? reason.message : "Your order could not be sent. Please try again.");
     } finally {
       setPending(false);
     }

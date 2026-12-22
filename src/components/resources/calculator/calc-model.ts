@@ -1,3 +1,5 @@
+import { parseAmount } from "@/lib/digits";
+
 export type Unit = "g" | "ml" | "pc";
 
 export type Row = {
@@ -106,9 +108,16 @@ export const T = {
   remove: "Remove",
 } as const;
 
+// A number the calculator can work with. Garbage counts as zero so the sheet
+// still renders; isAmount tells the field to mark itself, so nobody reads a
+// cost built on a value we quietly dropped.
 export function num(value: string | number): number {
-  const parsed = Number.parseFloat(String(value).replace(",", "."));
-  return Number.isFinite(parsed) ? parsed : 0;
+  if (typeof value === "number") return Number.isFinite(value) ? value : 0;
+  return parseAmount(value) ?? 0;
+}
+
+export function isAmount(value: string) {
+  return value.trim() === "" || parseAmount(value) !== null;
 }
 
 export const aed = (value: number) => `${value.toFixed(2)} AED`;

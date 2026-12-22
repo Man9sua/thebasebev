@@ -1,6 +1,7 @@
 import { toTildaLeadPayload } from "@/lib/lead-forms";
 import { validateLeadPayload } from "@/lib/leads";
-import { checkRateLimit, getRateLimitKey } from "@/lib/rate-limit";
+import { checkSharedRateLimit, getRateLimiter, getRateLimitKey } from "@/lib/rate-limit";
+import { workerEnvironment } from "@/lib/worker-env";
 
 const FORWARD_TIMEOUT_MS = 10_000;
 const MAX_BODY_BYTES = 64 * 1024;
@@ -132,7 +133,7 @@ export async function POST(request: Request) {
     return fail(403, "forbidden_origin", requestId);
   }
 
-  const rateLimit = checkRateLimit(getRateLimitKey(request));
+  const rateLimit = await checkSharedRateLimit(getRateLimitKey(request), getRateLimiter(await workerEnvironment(), "LEAD_RATE_LIMIT"));
   if (!rateLimit.allowed) {
     done("rate_limited", null, null, null);
     return fail(429, "rate_limited", requestId, {

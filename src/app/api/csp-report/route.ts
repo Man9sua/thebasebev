@@ -1,4 +1,5 @@
-import { checkRateLimit, getRateLimitKey } from "@/lib/rate-limit";
+import { checkSharedRateLimit, getRateLimiter, getRateLimitKey } from "@/lib/rate-limit";
+import { workerEnvironment } from "@/lib/worker-env";
 
 /**
  * Where the browser posts what the report-only policy would have blocked.
@@ -44,7 +45,7 @@ function text(value: unknown): string | null {
 }
 
 export async function POST(request: Request) {
-  if (!checkRateLimit(getRateLimitKey(request)).allowed) return noContent();
+  if (!(await checkSharedRateLimit(getRateLimitKey(request), getRateLimiter(await workerEnvironment(), "REPORT_RATE_LIMIT"))).allowed) return noContent();
 
   const declaredLength = Number(request.headers.get("content-length") ?? "0");
   if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) return noContent();

@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
 import { countryCodeFromPath, countryPath } from "@/lib/country-paths";
+import { isTimeout, LEAD_TIMEOUT_MS, timeoutSignal } from "@/lib/fetch-timeout";
 import {
   LEGACY_FORM_NAMES,
   resolveLeadFormType,
@@ -340,6 +341,7 @@ export function LeadAttributionBridge() {
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
+        signal: timeoutSignal(LEAD_TIMEOUT_MS),
       })
         .then(async (response) => {
           const body = await response.json().catch(() => null);
@@ -350,8 +352,11 @@ export function LeadAttributionBridge() {
           completeLegacySuccess(form, payload);
         })
         .catch((error: unknown) => {
-          const message =
-            error instanceof Error
+          // A timed-out request may still have arrived upstream, so the message
+          // points at WhatsApp rather than inviting a duplicate enquiry.
+          const message = isTimeout(error)
+            ? "The network is slow and we lost the connection. Your request may still have reached us, so please message us on WhatsApp rather than sending it twice."
+            : error instanceof Error
               ? error.message
               : "We could not send your request. Please try again.";
           showLegacyError(form, message);

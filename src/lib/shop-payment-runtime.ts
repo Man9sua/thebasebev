@@ -1,7 +1,7 @@
-import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { createOrderStore, type OrderDatabase } from "./shop-order-store";
 import { isStripeKey, validLiveOrigin, type StripeMode } from "./stripe-mode";
 import mapping from "@/data/shop-odoo.json";
+import { workerEnvironment } from "./worker-env";
 
 export function resolveShopPaymentRuntime(environment: Record<string, unknown>) {
   const value = (name: string) => typeof environment[name] === "string" ? environment[name] as string : undefined;
@@ -26,7 +26,5 @@ export function resolveShopPaymentRuntime(environment: Record<string, unknown>) 
 }
 
 export async function getShopPaymentRuntime() {
-  let environment: Record<string, unknown> = process.env;
-  try { environment = (await getCloudflareContext({ async: true })).env as unknown as Record<string, unknown>; } catch {  }
-  return resolveShopPaymentRuntime(environment);
+  return resolveShopPaymentRuntime(await workerEnvironment());
 }
