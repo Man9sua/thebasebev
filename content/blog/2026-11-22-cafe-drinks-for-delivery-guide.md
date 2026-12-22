@@ -51,9 +51,9 @@ These are the parts that fail first.
 - **Sauces:** chocolate and caramel sauce at 15 to 20 g are best pumped inside the cup or into the pitcher, not drizzled on the rim where they smear on the lid.
 - **Freeze dried garnish:** 1 to 2 g. Pack it in a small separate pot so it stays crisp and the customer adds it on arrival.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry drink bases in its own UAE factory: 600+ flavours across 24 product lines, Halal, HACCP and ISO 22000 certified. Because each base is weighed, the same drink can be repeated by any barista for dine-in and delivery. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days, and we help cafés develop menus, including delivery lines.
+The Base makes dry drink bases in its own UAE factory: 600+ flavours across 24 product lines, Halal, HACCP and ISO 22000 certified. Because each base is weighed, the same drink can be repeated by any barista for dine-in and delivery. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days, and we help cafés develop menus, including delivery lines.
 
 ## FAQ
 

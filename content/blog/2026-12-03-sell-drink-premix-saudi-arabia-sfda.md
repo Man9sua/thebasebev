@@ -63,7 +63,7 @@ Before signing, request a full pack per SKU:
 
 ## How should a distributor plan stock and yield?
 
-Café buyers think in cups, so translate kilograms into drinks. Using THE BASE barista standard doses:
+Café buyers think in cups, so translate kilograms into drinks. Using The Base barista standard doses:
 
 - **Chai latte**: 25 g base with 150 ml milk in an 8 oz cup, about **40 cups per kg**
 - **Frappe**: 35 g base, 200 ml milk, 150 g ice in a 14 oz cup, about **28 cups per kg**
@@ -72,9 +72,9 @@ Café buyers think in cups, so translate kilograms into drinks. Using THE BASE b
 
 A café selling 30 chai lattes a day uses about 0.75 kg of base a day, around 22 kg a month. Build first orders on numbers like these, then adjust after the first month of sell through.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, from [chai latte](/chai-latte) and [frappe](/frappe) to [iced tea](/iced-tea), and is used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days and samples are free, so a distributor can register and test a short range before scaling. The team also develops custom bases and signature drinks for chains and runs masterclasses for groups of 20+, which helps distributors launch with their café customers.
+The Base makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, from [chai latte](/chai-latte) and [frappe](/frappe) to [iced tea](/iced-tea), and is used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days and samples are free, so a distributor can register and test a short range before scaling. The team also develops custom bases and signature drinks for chains and runs masterclasses for groups of 20+, which helps distributors launch with their café customers.
 
 ## FAQ
 

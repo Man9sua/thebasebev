@@ -94,9 +94,9 @@ Karak, chocolate and a double ristretto, for guests who want caffeine and spice 
 4. Pour the karak mixture and the espresso over the ice.
 5. Garnish with the cinnamon stick, star anise and cinnamon powder.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The [chai latte range](/chai-latte) includes karak and masala bases, alongside chocolate, [Raf](/raf-coffee) and 600+ other flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served hot or iced. You can order from one pack, lead time starts from 15 days, and the team helps cafés and chains build signature drinks and menus.
+The Base makes dry beverage bases in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The [chai latte range](/chai-latte) includes karak and masala bases, alongside chocolate, [Raf](/raf-coffee) and 600+ other flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served hot or iced. You can order from one pack, lead time starts from 15 days, and the team helps cafés and chains build signature drinks and menus.
 
 ## FAQ
 

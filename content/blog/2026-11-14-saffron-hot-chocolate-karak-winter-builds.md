@@ -81,9 +81,9 @@ A lighter chocolate with a citrus finish, built from a chocolate base and a [Raf
 
 Our bases work with plant milk, so oat or almond milk can replace dairy at the same 180 ml. They can also be served iced: dissolve the bases fully before building over ice, so no powder settles at the bottom of the cup.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own UAE factory, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including chocolate, chai latte, Raf and cream latte bases, and is used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days, and the team helps cafés and chains build seasonal menus and signature drinks. For training, we run masterclasses for groups of 20+.
+The Base makes dry beverage bases and pure powders in its own UAE factory, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including chocolate, chai latte, Raf and cream latte bases, and is used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days, and the team helps cafés and chains build seasonal menus and signature drinks. For training, we run masterclasses for groups of 20+.
 
 ## FAQ
 

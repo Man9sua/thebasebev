@@ -70,9 +70,9 @@ Lab tastings do not show speed at peak hour or how guests reorder. Run the drink
 
 Only then fix the recipe card, train the remaining outlets and set the reorder quantity.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The team develops signature drinks and custom bases for chains and helps with menu development. The standard range of 600+ flavours across 24 product lines, including [Raf](/raf-coffee), [cream latte](/cream-latte) and [frappe](/frappe) bases, gives chains a wide starting point for prototypes. You can order from one pack, lead time starts from 15 days, samples are free, and masterclasses for groups of 20+ cover staff training at launch.
+The Base makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The team develops signature drinks and custom bases for chains and helps with menu development. The standard range of 600+ flavours across 24 product lines, including [Raf](/raf-coffee), [cream latte](/cream-latte) and [frappe](/frappe) bases, gives chains a wide starting point for prototypes. You can order from one pack, lead time starts from 15 days, samples are free, and masterclasses for groups of 20+ cover staff training at launch.
 
 ## FAQ
 
@@ -82,11 +82,11 @@ A custom base is a dry powder that carries flavour, sweetness and body in one do
 
 ### Do Raf and cream latte bases contain coffee?
 
-No. THE BASE Raf and Cream Latte bases contain no coffee, so the barista adds fresh espresso and the chain keeps control of its coffee.
+No. The Base Raf and Cream Latte bases contain no coffee, so the barista adds fresh espresso and the chain keeps control of its coffee.
 
 ### Can a custom base work with plant milk and iced drinks?
 
-It should be tested for both in the sample stage. THE BASE bases are medium sweet, work with plant milk and can be served iced.
+It should be tested for both in the sample stage. The Base bases are medium sweet, work with plant milk and can be served iced.
 
 ### Should a small chain start with a custom base?
 

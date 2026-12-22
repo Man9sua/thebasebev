@@ -65,9 +65,9 @@ Not always, but for most cafés it is the safer one. A low or zero minimum lets 
 
 A larger order can make sense for a chain or distributor with steady volumes, enough dry storage below 30°C, and stock rotation in place. The check is the same: cups per order, days of sales, shelf life.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, Halal, HACCP and ISO 22000 certified. You can order **from one pack**, lead time is **from 15 days**, and samples are free. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries, including [iced tea](/iced-tea), [frappe](/frappe) and [chai latte](/chai-latte) bases. For chains, the team develops signature drinks and custom bases and helps with menu development.
+The Base makes dry beverage bases and pure powders in its own factory in the UAE, Halal, HACCP and ISO 22000 certified. You can order **from one pack**, lead time is **from 15 days**, and samples are free. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries, including [iced tea](/iced-tea), [frappe](/frappe) and [chai latte](/chai-latte) bases. For chains, the team develops signature drinks and custom bases and helps with menu development.
 
 ## FAQ
 

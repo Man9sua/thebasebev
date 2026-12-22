@@ -18,7 +18,7 @@ The fix is to ask for **cost per finished drink** at a stated dose, cup size and
 
 ## What should the drink specification say?
 
-Write one line per drink, in the same format a barista would use. For example, using THE BASE barista standard:
+Write one line per drink, in the same format a barista would use. For example, using The Base barista standard:
 
 - **Chai latte**: 25 g base, 150 ml milk or water, 8 oz cup, steam or stir
 - **Hot chocolate**: 35 g base, 200 ml milk, 8 oz cup, steam
@@ -31,7 +31,7 @@ Then add what matters to your menu:
 1. **Sweetness level** you expect, or whether the drink is sweetened separately
 2. **Milk type**, including plant milk if you offer it
 3. **Hot, iced or both**
-4. **Coffee or no coffee** in the base (THE BASE raf and cream latte bases contain none, so the barista adds fresh espresso)
+4. **Coffee or no coffee** in the base (The Base raf and cream latte bases contain none, so the barista adds fresh espresso)
 
 If a supplier recommends a different dose, ask for cost per cup at both.
 
@@ -82,9 +82,9 @@ Use a simple weighted sheet so the decision is not made on price alone. Agree th
 
 Run the taste trial blind, with the staff who will make the drinks, and check hot and iced versions.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE is a Dubai based maker of dry beverage bases and pure powders, with its own factory in the UAE and Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including [chai latte](/chai-latte), [chocolate](/chocolate) and [frappe](/frappe), and is used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days and samples are free, which makes it simple to include in a trial round. For chains, the team develops custom bases and signature drinks, helps with menu development and runs masterclasses for groups of 20+.
+The Base is a Dubai based maker of dry beverage bases and pure powders, with its own factory in the UAE and Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including [chai latte](/chai-latte), [chocolate](/chocolate) and [frappe](/frappe), and is used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days and samples are free, which makes it simple to include in a trial round. For chains, the team develops custom bases and signature drinks, helps with menu development and runs masterclasses for groups of 20+.
 
 ## FAQ
 

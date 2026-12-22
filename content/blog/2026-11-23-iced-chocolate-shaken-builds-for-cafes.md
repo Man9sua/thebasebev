@@ -70,9 +70,9 @@ Two rules keep a new drink sellable:
 
 For a cream crown, whisk 50 g of [topping base](/topping) into 250 ml of milk (ratio 1:5) with a hand frother or an aerating blender. One batch tops several drinks, so prepare it at the start of the shift.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes chocolate bases and toppings in its own factory in the UAE. The range is Halal, HACCP and ISO 22000 certified. Bases are medium sweet, work with plant milk and can be served iced, so one product covers hot and cold menus.
+The Base makes chocolate bases and toppings in its own factory in the UAE. The range is Halal, HACCP and ISO 22000 certified. Bases are medium sweet, work with plant milk and can be served iced, so one product covers hot and cold menus.
 
 Orders start from one pack, lead time starts from 15 days, and samples are free. For chains, the team develops signature drinks and custom bases and can help build the full drinks menu. Syrup accents can come from the [sugar syrup line](/sugar-syrup).
 
@@ -84,7 +84,7 @@ Ice melts into the drink and cold temperatures make sweetness and cocoa taste we
 
 ### Can iced chocolate be made with plant milk?
 
-Yes. THE BASE chocolate bases work with plant milk. Shake a test serve first, because oat, almond and soy milks differ in body and sweetness.
+Yes. The Base chocolate bases work with plant milk. Shake a test serve first, because oat, almond and soy milks differ in body and sweetness.
 
 ### Should iced chocolate be blended or shaken?
 
@@ -94,4 +94,4 @@ Shaken, if you want a smooth drink over ice. Blending with ice gives a frappe te
 
 About 22 at 45 g per drink. Hot chocolate at 35 g per drink gives about 28 cups per kilogram.
 
-Request free samples at [/contacts](/contacts) or visit the THE BASE showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples at [/contacts](/contacts) or visit the The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

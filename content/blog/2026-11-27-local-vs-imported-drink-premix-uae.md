@@ -60,9 +60,9 @@ Import is a reasonable choice when:
 
 In these cases, hold higher safety stock and approve a backup product for best sellers.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE. The products are Halal, HACCP and ISO 22000 certified. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries.
+The Base makes dry beverage bases and pure powders in its own factory in the UAE. The products are Halal, HACCP and ISO 22000 certified. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries.
 
 You can order from one pack, lead time starts from 15 days, and samples are free. The team develops custom bases and signature drinks for chains and helps with menu development. You can compare bases such as [chai latte](/chai-latte), [frappe](/frappe) and [iced tea](/iced-tea) on their product pages, or taste them at the Al Quoz showroom.
 
@@ -84,4 +84,4 @@ Hold enough to cover the full lead time plus a safety margin, and more when the 
 
 Often yes. Send the current product spec and a sample, and a manufacturer with an R&D team can build a matching or improved base for side by side testing.
 
-Request free samples at [/contacts](/contacts) or visit the THE BASE showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples at [/contacts](/contacts) or visit the The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

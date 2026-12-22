@@ -23,7 +23,7 @@ Staff turnover makes this worse. A white paper by TFG Asset Management with the 
 
 ## What doses should a café use for each drink base?
 
-This is the standard THE BASE uses in training and in its showroom. Every line is base + liquid + cup + method.
+This is the standard The Base uses in training and in its showroom. Every line is base + liquid + cup + method.
 
 **Hot, milk based (8 oz cup, steam):**
 
@@ -77,9 +77,9 @@ The rule is **a maximum of two flavour accents per drink**.
 4. Match each drink to one cup size and remove the others from that station.
 5. Taste the same drink from each barista weekly and log remakes; a rise points to the drink that needs retraining.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders at its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The doses above are built around its bases, which are medium sweet, work with plant milk and can be served iced. The [Raf](/raf-coffee) and Cream Latte bases contain no coffee, so the barista adds fresh espresso and keeps control of the coffee. The range covers 600+ flavours across 24 lines, including [chai latte](/chai-latte), frappe, iced tea and cordial. For teams, THE BASE runs masterclasses for groups of 20+ and helps chains build menus and signature drinks.
+The Base makes dry beverage bases and pure powders at its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The doses above are built around its bases, which are medium sweet, work with plant milk and can be served iced. The [Raf](/raf-coffee) and Cream Latte bases contain no coffee, so the barista adds fresh espresso and keeps control of the coffee. The range covers 600+ flavours across 24 lines, including [chai latte](/chai-latte), frappe, iced tea and cordial. For teams, The Base runs masterclasses for groups of 20+ and helps chains build menus and signature drinks.
 
 ## FAQ
 
@@ -89,7 +89,7 @@ Weigh it while the team is learning. Once the scoop has been checked against the
 
 ### Can the same doses be used with plant milk?
 
-Yes. THE BASE bases are designed to work with plant milk, so keep the same grams and millilitres and adjust only if the plant milk itself is sweetened.
+Yes. The Base bases are designed to work with plant milk, so keep the same grams and millilitres and adjust only if the plant milk itself is sweetened.
 
 ### What cup size suits a frappe?
 

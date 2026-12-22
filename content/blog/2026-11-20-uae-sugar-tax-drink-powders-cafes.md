@@ -65,9 +65,9 @@ Add these to your supplier checklist next to Halal and food safety certificates:
 
 You can also control sugar at the bar. Weigh bases instead of scooping, and use [sugar syrup](/sugar-syrup) only in recipes that call for it.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification, so cafés buying locally do not import the product themselves. Bases are medium sweet and come with a fixed dose per cup. The range of 600+ flavours across 24 product lines also includes pure powders; Ube Premium, for example, is 100% purple yam with no sugar, colourants or fillers. You can order from one pack, lead time starts from 15 days and samples are free.
+The Base makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification, so cafés buying locally do not import the product themselves. Bases are medium sweet and come with a fixed dose per cup. The range of 600+ flavours across 24 product lines also includes pure powders; Ube Premium, for example, is 100% purple yam with no sugar, colourants or fillers. You can order from one pack, lead time starts from 15 days and samples are free.
 
 ## FAQ
 
