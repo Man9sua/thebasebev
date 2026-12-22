@@ -39,8 +39,11 @@ const RETIRED_CLAIMS: [RegExp, string][] = [
   [/\b22 (?:product )?categories\b/g, SITE_FACTS.productLinesLabel],
   [/\b14 Days to Commercial Reality\b/g, "From 15 Days to Commercial Reality"],
   [/From 2,000 units per SKU/g, SITE_FACTS.newProductMinimumShort],
-  // The brand is always "The Base".
+  // The brand is always "The Base", never shouted.
   [/(?<![A-Za-z])the Base(?![a-z])/g, "The Base"],
+  [/THE BASE BEVERAGE/g, "The Base Beverage"],
+  [/THE BASE(?! BEVERAGE)/g, "The Base"],
+  [/\b(?:more than )?16 lines\b/g, "24 product lines"],
 ];
 
 export function applyCurrentFacts(source: string) {

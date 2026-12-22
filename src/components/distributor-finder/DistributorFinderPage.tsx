@@ -96,20 +96,20 @@ export function DistributorFinderPage() {
             <dl className={styles.details}>
               <div><dt>Address</dt><dd>{uae ? "Showroom, Dubai, UAE" : "Details pending"}</dd></div>
               <div><dt>Working hours</dt><dd>{uae ? "Mon–Sat, 09:00–18:00 GST" : "Details pending"}</dd></div>
-              <div><dt>Phone</dt><dd>{uae ? <a href={COMPANY.phoneHref}>{COMPANY.phone}</a> : "Contact the UAE team"}</dd></div>
-              <div><dt>Email</dt><dd>{uae ? <a href="mailto:sales@thebasebev.com">sales@thebasebev.com</a> : "Contact the UAE team"}</dd></div>
+              <div><dt>Phone</dt><dd>{uae ? <a className={styles.contactLink} href={COMPANY.phoneHref}>{COMPANY.phone}</a> : "Contact the UAE team"}</dd></div>
+              <div><dt>Email</dt><dd>{uae ? <a className={styles.contactLink} href="mailto:sales@thebasebev.com">sales@thebasebev.com</a> : "Contact the UAE team"}</dd></div>
             </dl>
             <div className={styles.actions}>
               <a
                 href={uae ? COMPANY.whatsappHref : `${COMPANY.whatsappHref}?text=${encodeURIComponent(`Hello, I would like to find The Base distributor in ${selected.name}.`)}`}
-                className={`${styles.button} ${styles.red}`}
+                className={`${styles.pill} ${styles.red}`}
                 target="_blank"
                 rel="noreferrer noopener"
               >
                 {uae ? "WhatsApp" : "WhatsApp UAE team"}
               </a>
-              <SiteLink href="/rnd#rnd-form" className={`${styles.button} ${styles.outline}`}>My own Flavour</SiteLink>
-              {uae && <a className={`${styles.button} ${styles.shop}`} href={countryPath(SHOP_URL, selected.code)}>Shop online</a>}
+              <SiteLink href="/rnd#rnd-form" className={`${styles.pill} ${styles.outline}`}>My own Flavour</SiteLink>
+              {uae && <a className={`${styles.pill} ${styles.shop}`} href={countryPath(SHOP_URL, selected.code)}>Shop online</a>}
             </div>
             <div className={styles.partnerFoot}>
               <p>
@@ -124,12 +124,12 @@ export function DistributorFinderPage() {
           <section className={styles.supportCard} aria-labelledby="finder-not-listed">
             <h2 id="finder-not-listed">Not on the list?</h2>
             <p>We supply direct from the UAE to any country. Tell us your market and volume.</p>
-            <SiteLink href="/contacts" className={`${styles.button} ${styles.black}`}>Contact the UAE team</SiteLink>
+            <SiteLink href="/contacts" className={`${styles.pill} ${styles.black}`}>Contact the UAE team</SiteLink>
           </section>
           <section className={styles.supportCard} aria-labelledby="finder-apply">
             <h2 id="finder-apply">Become a distributor</h2>
             <p>Discuss a partnership for your market. Territory rights depend on agreed scope, sales commitments and performance review.</p>
-            <SiteLink href="/distributors#distributor-form" className={`${styles.button} ${styles.apply}`}>Apply for distribution</SiteLink>
+            <SiteLink href="/distributors#distributor-form" className={`${styles.pill} ${styles.apply}`}>Apply for distribution</SiteLink>
           </section>
         </div>
       </div>

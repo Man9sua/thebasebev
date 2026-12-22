@@ -3,6 +3,7 @@ import blogRecipeRedirects from "./blog-recipe-redirects.json";
 import { blogPublicPath, withPublicCanonical } from "@/lib/post-paths";
 import { seoDescription, seoTitle } from "@/lib/seo-text";
 import { BLOG_PAGE_SIZE, blogPagePath } from "@/lib/blog-paging";
+import { blogBrandCase } from "@/lib/brand";
 
 export { BLOG_PAGE_SIZE, blogPagePath };
 
@@ -63,16 +64,21 @@ export function blogRecipeRedirect(path: string) {
   return RECIPE_REDIRECTS.get(path);
 }
 
+// Article bodies are brand-cased where they render. Titles, excerpts and the
+// meta that search results show are normalised once here, so a post written by
+// the publishing pipeline cannot shout the brand on a card or in Google.
 const posts = (blogContent.posts as BlogPost[]).filter((post) => !RECIPE_REDIRECTS.has(blogPublicPath(post.path))).map((post) => {
   const path = blogPublicPath(post.path);
   return {
     ...post,
     legacyPath: post.path,
     path,
+    title: blogBrandCase(post.title),
+    excerpt: blogBrandCase(post.excerpt ?? ""),
     seo: {
       ...post.seo,
-      title: seoTitle(post.seo?.title || post.title),
-      description: seoDescription(post.seo?.description || post.excerpt || ""),
+      title: blogBrandCase(seoTitle(post.seo?.title || post.title)),
+      description: blogBrandCase(seoDescription(post.seo?.description || post.excerpt || "")),
       canonical: withPublicCanonical(post.seo?.canonical, path, "https://thebasebev.com"),
     },
   };
