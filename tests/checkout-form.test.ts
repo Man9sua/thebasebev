@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { deliveryEstimate, formatUaeMobile, isTrn, isUaeMobile, lineTitle, suggestAddOns, uaeMobileE164 } from "../src/lib/checkout-form";
+import { deliveryEstimate, formatUaeMobile, isEmail, isTrn, isUaeMobile, lineTitle, normaliseTrn, suggestAddOns, uaeMobileE164 } from "../src/lib/checkout-form";
 
 test("UAE mobile mask accepts what browsers autofill and people paste", () => {
   for (const value of ["+971 55 765 4321", "+971557654321", "00971557654321", "0557654321", "55 765 4321"]) {
@@ -10,6 +10,26 @@ test("UAE mobile mask accepts what browsers autofill and people paste", () => {
   }
   assert.equal(isUaeMobile("5012"), false);
   assert.equal(isUaeMobile("42800375"), false, "A landline is not a mobile");
+});
+
+test("UAE mobile reads Arabic digits and shows one digit too many instead of hiding it", () => {
+  assert.equal(formatUaeMobile("٠٥٥٧٦٥٤٣٢١"), "55 765 4321", "Arabic-Indic digits");
+  assert.equal(formatUaeMobile("۰۵۵۷۶۵۴۳۲۱"), "55 765 4321", "Persian digits");
+  assert.equal(isUaeMobile("٠٥٥٧٦٥٤٣٢١"), true);
+  assert.equal(formatUaeMobile("5576543219"), "55 765 4321 9", "The extra digit stays visible");
+  assert.equal(isUaeMobile("5576543219"), false, "Ten digits is a typo, not a number");
+});
+
+test("TRN keeps a mistyped extra digit so the customer is told, not quietly corrected", () => {
+  assert.equal(normaliseTrn("100 1234 5670 0003"), "100123456700003");
+  assert.equal(normaliseTrn("١٠٠١٢٣٤٥٦٧٠٠٠٠٣"), "100123456700003", "Arabic digits");
+  assert.equal(isTrn("١٠٠١٢٣٤٥٦٧٠٠٠٠٣"), true);
+  assert.equal(isTrn("1001234567000031"), false, "Sixteen digits is not a TRN");
+});
+
+test("an email needs something on both sides of every dot", () => {
+  for (const value of ["sales@thebasebev.com", "a.b+tag@mail.co.uk", " ops@thebasebev.com "]) assert.equal(isEmail(value), true, value);
+  for (const value of ["a@b..co", "a@b.", "a@.co", ".a@b.co", "a@bco", "a b@c.co"]) assert.equal(isEmail(value), false, value);
 });
 
 test("TRN has 15 digits and starts with 100", () => {

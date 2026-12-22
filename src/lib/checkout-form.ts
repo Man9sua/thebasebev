@@ -12,18 +12,31 @@ export const EMIRATES = ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaim
 const UAE_MOBILE = /^5[0-9]\d{7}$/;
 const UAE_MOBILE_PREFIXES = new Set(["50", "52", "53", "54", "55", "56", "57", "58"]);
 
-// Accepts what people paste: "+971 50…", "00971…", "050…" or "50…".
+// An Arabic or Persian keyboard sends ٠١٢ or ۰۱۲, which \d does not match. A UAE
+// customer typing their own number that way would be told it is not a number at all.
+const ARABIC_DIGITS = /[\u0660-\u0669\u06F0-\u06F9]/g;
+
+export function asciiDigits(value: string) {
+  return value.replace(ARABIC_DIGITS, char => {
+    const code = char.charCodeAt(0);
+    return String(code - (code < 0x06f0 ? 0x0660 : 0x06f0));
+  });
+}
+
+// Accepts what people paste: "+971 50…", "00971…", "050…" or "50…". One digit past
+// the nine is kept, not trimmed: a mistyped number has to show, or the customer
+// corrects nothing and we deliver to a number that does not exist.
 export function uaeMobileDigits(value: string) {
-  let digits = value.replace(/\D/g, "");
+  let digits = asciiDigits(value).replace(/\D/g, "");
   if (digits.startsWith("00971")) digits = digits.slice(5);
   else if (digits.startsWith("971")) digits = digits.slice(3);
   if (digits.startsWith("0")) digits = digits.slice(1);
-  return digits.slice(0, 9);
+  return digits.slice(0, 10);
 }
 
 export function formatUaeMobile(value: string) {
   const digits = uaeMobileDigits(value);
-  return [digits.slice(0, 2), digits.slice(2, 5), digits.slice(5, 9)].filter(Boolean).join(" ");
+  return [digits.slice(0, 2), digits.slice(2, 5), digits.slice(5, 9), digits.slice(9)].filter(Boolean).join(" ");
 }
 
 export function isUaeMobile(value: string) {
@@ -37,16 +50,21 @@ export function uaeMobileE164(value: string) {
 
 // ---- TRN: 15 digits issued by the UAE Federal Tax Authority, starting with 100 ----
 
+// Nothing is trimmed to 15 here either: a 16-digit TRN is a typo the accountant
+// has to see, not something to silently shorten into a plausible-looking one.
 export function normaliseTrn(value: string) {
-  return value.replace(/\D/g, "").slice(0, 15);
+  return asciiDigits(value).replace(/\D/g, "");
 }
 
 export function isTrn(value: string) {
   return /^100\d{12}$/.test(normaliseTrn(value));
 }
 
+// Every label between the dots has to carry something, so "a@b..co" and "a@b." fail.
+const EMAIL = /^[^\s@.]+(\.[^\s@.]+)*@[^\s@.]+(\.[^\s@.]+)+$/;
+
 export function isEmail(value: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+  return EMAIL.test(value.trim());
 }
 
 // ---- Delivery date ----------------------------------------------------------------
