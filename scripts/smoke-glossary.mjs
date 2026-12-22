@@ -5,8 +5,9 @@ import { chromium } from "@playwright/test";
 
 const baseUrl = (process.argv[2] ?? "http://127.0.0.1:3000").replace(/\/$/, "");
 const captureScreenshots = process.argv.includes("--screenshots");
-const chromePath =
-  process.env.CHROME_PATH ?? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+// No Chrome at a Windows path on a Linux runner: without CHROME_PATH, use the
+// chromium Playwright installs.
+const chromePath = process.env.CHROME_PATH;
 const artifactRoot = path.join(os.tmpdir(), "thebase-glossary-ui");
 const glossary = JSON.parse(fs.readFileSync("src/data/glossary-content.json", "utf8"));
 const entries = glossary.entries;
@@ -156,7 +157,7 @@ async function auditArticle(browser, viewport, entry, suffix = "") {
   await page.close();
 }
 
-const browser = await chromium.launch({ executablePath: chromePath, headless: true });
+const browser = await chromium.launch({ ...(chromePath ? { executablePath: chromePath } : {}), headless: true });
 const longest = entries.reduce((current, entry) =>
   entry.bodyText.length > current.bodyText.length ? entry : current,
 );

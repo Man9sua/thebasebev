@@ -2,8 +2,9 @@ import fs from "node:fs";
 import { chromium } from "@playwright/test";
 
 const baseUrl = (process.argv[2] ?? "http://127.0.0.1:3000").replace(/\/$/, "");
-const chromePath =
-  process.env.CHROME_PATH ?? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+// No Chrome at a Windows path on a Linux runner: without CHROME_PATH, use the
+// chromium Playwright installs.
+const chromePath = process.env.CHROME_PATH;
 const failures = [];
 const artifacts = ".audit-artifacts/native-ui";
 fs.mkdirSync(artifacts, { recursive: true });
@@ -12,7 +13,7 @@ function check(condition, message) {
   if (!condition) failures.push(message);
 }
 
-const browser = await chromium.launch({ executablePath: chromePath, headless: true });
+const browser = await chromium.launch({ ...(chromePath ? { executablePath: chromePath } : {}), headless: true });
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
