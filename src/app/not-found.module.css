@@ -17,3 +17,5 @@ html :global(.tbb) .title { margin: 0 !important; text-transform: none !importan
   .lines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .line img { height: 140px; }
 }
+/* Error page: the two ways out sit side by side and wrap on a phone. */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }

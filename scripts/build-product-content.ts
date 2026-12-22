@@ -42,6 +42,7 @@ const KEPT_SLUGS: Record<string, string> = { "sauce|Salted Caramel": "sauces-car
 
 const files: string[] = [];
 const pathMap: Record<string, string> = {};
+const codeMap: Record<string, string> = {};
 const frontMap: Record<string, string> = {};
 for (const product of CATALOG_PRODUCTS) {
   const shop = SHOP_PRODUCTS.find((item) => item.slug === product.slug)!;
@@ -94,8 +95,9 @@ for (const product of CATALOG_PRODUCTS) {
     const json = JSON.stringify(data, null, 2).replace(/\b([Ff])lavor(s|ful)?\b/g, "$1lavour$2");
     if (!fs.existsSync(file)) fs.writeFileSync(file, `${json}\n`);
     files.push(id);
-    const stored = JSON.parse(fs.readFileSync(file, "utf8")) as { lineRoute: string; slug: string };
+    const stored = JSON.parse(fs.readFileSync(file, "utf8")) as { lineRoute: string; slug: string; sku: string | null; id: string };
     pathMap[`${product.slug}|${flavour}`] = `${stored.lineRoute}/${stored.slug}`;
+    codeMap[`${product.slug}|${flavour}`] = stored.sku ?? stored.id;
     const front = `/images/products/${id}/01-400.webp`;
     if (fs.existsSync(path.join("public", front))) frontMap[`${product.slug}|${flavour}`] = front;
   }
@@ -109,6 +111,9 @@ export const PRODUCT_FILES: readonly unknown[] = [${files.map(ident).join(", ")}
 fs.writeFileSync(path.join(out, "files.ts"), index);
 // Small line|flavour → page map for client components (shop grid), so they do not load every SKU file.
 fs.writeFileSync(path.join("src", "data", "sku-paths.json"), `${JSON.stringify(pathMap, null, 2)}\n`);
+// Same keys → the code the Merchant Center feed publishes as g:id, so analytics
+// items and Shopping items are the same product to Google.
+fs.writeFileSync(path.join("src", "data", "sku-codes.json"), `${JSON.stringify(codeMap, null, 2)}\n`);
 // Same keys → 400 px pack front for shop cards, only where the SKU has its own photo.
 fs.writeFileSync(path.join("src", "data", "sku-fronts.json"), `${JSON.stringify(frontMap, null, 2)}\n`);
 console.log(`${files.length} SKU files in ${out}`);

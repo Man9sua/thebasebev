@@ -24,7 +24,7 @@ import {
 } from "@/lib/checkout-form";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
 import { stripeSessionMode } from "@/lib/stripe-mode";
-import { trackEvent } from "@/lib/tracking";
+import { trackAddToCart, trackEvent } from "@/lib/tracking";
 import { useShopPaymentConfig } from "./useShopPaymentConfig";
 import { DeliveryPin, type Pin, type PinAddress } from "./DeliveryPin";
 import { EmbeddedPayment } from "./EmbeddedPayment";
@@ -35,6 +35,7 @@ type Fields = {
   invoice: boolean; company: string; trn: string;
   emirate: string; city: string; street: string; unit: string; notes: string;
 };
+type OrderDetails = { business_type: string; company: string; trn: string; notes: string };
 type FieldKey = Exclude<keyof Fields, "invoice">;
 type Errors = Partial<Record<FieldKey, string>>;
 type PayWith = "card" | "invoice";
@@ -186,16 +187,32 @@ export function CheckoutPage() {
   }, [embeddedMode, ready, empty, signature, pricedItems, priceRequests, country, embedded?.signature, paymentConfig.mode]);
 
   // Our order details ride on the Stripe session, so they reach Odoo with the paid order.
-  const details = useMemo(() => ({ business_type: fields.businessType, company: fields.invoice ? fields.company.trim() : "",
+  const details: OrderDetails = useMemo(() => ({ business_type: fields.businessType, company: fields.invoice ? fields.company.trim() : "",
     trn: fields.invoice ? normaliseTrn(fields.trn) : "", notes: driverNotes(fields.notes, pin) }), [fields, pin]);
+  // A silent failure here means a paid order that reaches Odoo with no company,
+  // no TRN and no driver note, and nobody finds out. So the send is checked,
+  // retried once, and logged when it still does not land.
+  const sentDetails = useRef("");
+  const sendDetails = useCallback(async (sessionId: string, value: OrderDetails) => {
+    const payload = JSON.stringify({ sessionId, details: value });
+    if (sentDetails.current === payload) return true;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        const response = await fetch("/api/checkout/stripe/details",
+          { method: "POST", headers: { "Content-Type": "application/json" }, body: payload });
+        if (response.ok) { sentDetails.current = payload; return true; }
+      } catch { /* fall through to the retry */ }
+      if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 400));
+    }
+    console.warn("[checkout] order details did not reach the Stripe session", sessionId);
+    return false;
+  }, []);
+
   useEffect(() => {
     if (!embeddedMode || !embedded) return;
-    const timer = setTimeout(() => {
-      void fetch("/api/checkout/stripe/details", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId: embedded.sessionId, details }) }).catch(() => {});
-    }, 600);
+    const timer = setTimeout(() => { void sendDetails(embedded.sessionId, details); }, 600);
     return () => clearTimeout(timer);
-  }, [embeddedMode, embedded, details]);
+  }, [embeddedMode, embedded, details, sendDetails]);
 
   function onEmbeddedEvent(event: StripeEmbeddedCheckoutAnalyticsEventUnion) {
     if (event.eventType !== "checkoutSubmitted") return;
@@ -204,6 +221,8 @@ export function CheckoutPage() {
     trackShipping();
     trackPayment(method);
     persistDetails();
+    // Paying inside the 600 ms debounce would otherwise leave the details behind.
+    if (embedded) void sendDetails(embedded.sessionId, details);
   }
 
   // ---- Fields and validation (errors appear when a field is left) ----
@@ -553,8 +572,7 @@ export function CheckoutPage() {
                         </div>
                         <button type="button" className="ds-btn-secondary ds-btn-sm" disabled={pending}
                           aria-label={`Add ${item.product.name} ${item.flavor}`}
-                          onClick={() => { if (addCartItem(item.product.slug, item.flavor, 1)) trackEvent("add_to_cart", { currency: "AED", value: withVat(item.unitAmount) / 100, source: "checkout_upsell",
-                            items: [{ item_id: item.product.slug, item_name: item.product.name, item_variant: item.flavor, price: withVat(item.unitAmount) / 100, quantity: 1 }] }); }}>
+                          onClick={() => { if (addCartItem(item.product.slug, item.flavor, 1)) trackAddToCart({ line: item.product.slug, flavour: item.flavor, name: item.product.name, unitAmount: withVat(item.unitAmount), source: "checkout_upsell" }); }}>
                           <Plus /> Add
                         </button>
                       </li>

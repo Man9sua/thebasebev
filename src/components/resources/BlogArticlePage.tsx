@@ -17,7 +17,7 @@ import { FaqAccordion } from "@/components/site/FaqAccordion";
 
 export const BLOG_AUTHOR = {
   name: "The Base R&D Lab",
-  about: "Beverage technologists and baristas with 20 years in drinks, developing recipes for cafés and chains.",
+  about: "Beverage technologists and baristas with 20 years in drinks, developing recipes for cafÃ©s and chains.",
 };
 
 // Old posts sometimes link with the bare address as the text ("/contacts").
@@ -224,7 +224,7 @@ function HelpBlock({ title }: { title: string }) {
     <section className={styles.help} aria-labelledby="menu-help-title">
       <div>
         <h2 id="menu-help-title">Need help with your menu?</h2>
-        <p>We develop drinks for cafés and chains. Taste them at our Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.</p>
+        <p>We develop drinks for cafÃ©s and chains. Taste them at our Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.</p>
       </div>
       <div className={styles.helpActions}>
         <a className={styles.helpPrimary} href={whatsAppHref(`Hi, I read your article ${title} and need help with our drinks menu`)} target="_blank" rel="noreferrer noopener">
@@ -270,9 +270,9 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
       <article className={styles.article}>
         <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
           <Link href="/" prefetch={false}>Home</Link>
-          <span aria-hidden="true">/</span>
+          <span aria-hidden="true">›</span>
           <Link href="/resources/blog" prefetch={false}>Blog</Link>
-          <span aria-hidden="true">/</span>
+          <span aria-hidden="true">›</span>
           <span aria-current="page">{post.title}</span>
         </nav>
 
