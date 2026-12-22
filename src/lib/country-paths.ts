@@ -100,5 +100,9 @@ export function toDefaultCountryPath(pathname: string) {
   if (!pathname.startsWith("/") || pathname.startsWith("//")) return pathname;
   const parsed = documentPath(pathname);
   if (!parsed?.country || parsed.country.code === DEFAULT_COUNTRY_CODE) return pathname;
+  // A market built as its own site has documents of its own. Mapping it onto
+  // the UAE here serves Dubai contacts under its prefix and hides anything it
+  // has that the UAE does not, such as the Arabic pages under /sa/ar.
+  if (SELF_RENDERED_MARKETS.includes(parsed.country.code)) return pathname;
   return `/ae${parsed.route === "/" ? "" : parsed.route}`;
 }
