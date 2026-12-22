@@ -5,6 +5,7 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { PRODUCTS } from "@/data/products";
 import { SITE_NAV, SITE_NAV_SECONDARY } from "@/lib/site-config";
 import { HIDDEN_LINES } from "@/lib/line-order";
+import skuPaths from "@/data/sku-paths.json";
 import { useOverlay } from "./useOverlay";
 import styles from "./Overlay.module.css";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -31,6 +32,15 @@ const PRODUCT_HITS: Hit[] = PRODUCTS.filter((product) => !HIDDEN_LINES.has(produ
   image: `/images/pack-${product.slug}.webp`,
 }));
 
+// Every flavour, so "pistachio" or "banana" finds the pack rather than nothing.
+// The key is "<line slug>|<Flavour>"; the line's packshot stands in for the SKU.
+const SKU_HITS: Hit[] = Object.entries(skuPaths as Record<string, string>).flatMap(([key, route]) => {
+  const [slug, flavour] = key.split("|");
+  const line = PRODUCTS.find((product) => product.slug === slug);
+  if (!line || HIDDEN_LINES.has(slug)) return [];
+  return [{ href: route, name: `${line.name} ${flavour}`, kind: "Flavour", image: `/images/pack-${slug}.webp` }];
+});
+
 // Shown when a search finds nothing: the four lines people buy most.
 const POPULAR = ["matcha", "chocolate", "milkshake", "iced-tea"].flatMap((slug) => PRODUCT_HITS.filter((hit) => hit.href === PRODUCTS.find((product) => product.slug === slug)?.route));
 
@@ -56,7 +66,7 @@ export function SiteSearch({
 
   const corpus = useMemo(
     () =>
-      [...PRODUCT_HITS, ...PAGE_HITS].map((hit) => {
+      [...PRODUCT_HITS, ...SKU_HITS, ...PAGE_HITS].map((hit) => {
         const product = PRODUCTS.find((item) => item.route === hit.href);
         return {
           hit,
@@ -120,7 +130,7 @@ export function SiteSearch({
         </div>
 
         <span className="tbb-label" style={{ marginTop: "1.5rem", display: "block" }}>
-          {query.trim() ? `${results.length} results` : "Popular"}
+          {query.trim() ? `${results.length} ${results.length === 1 ? "result" : "results"}` : "Popular"}
         </span>
 
         {results.length > 0 ? (
