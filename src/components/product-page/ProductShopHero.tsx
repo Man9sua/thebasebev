@@ -29,8 +29,8 @@ export function ProductShopHero({ slug, title, lead, specification }: {
     <section className={styles.hero} aria-labelledby="product-title" data-product-shop-hero={slug}
       style={{ "--line": `var(--line-${slug})`, "--line-ink": `var(--line-${slug}-ink, var(--ds-ink))` } as CSSProperties}>
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-        <SiteLink href="/">Home</SiteLink><span aria-hidden="true">/</span>
-        <SiteLink href="/shop">Products</SiteLink><span aria-hidden="true">/</span>
+        <SiteLink href="/">Home</SiteLink><span aria-hidden="true">›</span>
+        <SiteLink href="/shop">Products</SiteLink><span aria-hidden="true">›</span>
         <SiteLink href={product.route} aria-current="page">{product.name}</SiteLink>
       </nav>
       <div className={`${styles.mainPhoto} ${hero?.photo ? styles.drinkPhoto : ""}`}>
@@ -46,7 +46,7 @@ export function ProductShopHero({ slug, title, lead, specification }: {
         {fromPrice && <p className={styles.fromPrice}>{fromPrice}</p>}
         <div className={styles.actions}>
           {/* Flavours are chosen in the "All flavours" grid below; each opens its product page with Add to cart. */}
-          <a href="#flavours" className={`${styles.add} ds-btn-primary`}>Choose a flavour</a>
+          <SiteLink href={`${product.route}#flavours`} className={`${styles.add} ds-btn-primary`}>Choose a flavour</SiteLink>
           <a href={whatsapp} className={`${styles.whatsappButton} ds-btn-secondary`} target="_blank" rel="noopener noreferrer" data-location="line_hero"><WhatsAppIcon /> Ask on WhatsApp</a>
           <nav className={styles.textLinks} aria-label="More options">
             <SiteLink href="/contacts?type=order" className="ds-link"><Mail size={18} /> Get wholesale quote</SiteLink>

@@ -3,44 +3,14 @@
 import { useMemo, useRef, useState } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { PRODUCTS } from "@/data/products";
-import { SITE_NAV, SITE_NAV_SECONDARY } from "@/lib/site-config";
-import { HIDDEN_LINES } from "@/lib/line-order";
+import { PRODUCT_HITS, resultLabel, searchSite } from "@/lib/site-search";
 import { useOverlay } from "./useOverlay";
 import styles from "./Overlay.module.css";
 import { SITE_FACTS } from "@/content/site-facts";
 import { WhatsAppIcon } from "@/components/site/Icons";
 
-type Hit = {
-  href: string;
-  name: string;
-  kind: string;
-  image: string | null;
-};
-
-const PAGE_HITS: Hit[] = [...SITE_NAV, ...SITE_NAV_SECONDARY].map((item) => ({
-  href: item.href,
-  name: item.label,
-  kind: "Page",
-  image: null,
-}));
-
-const PRODUCT_HITS: Hit[] = PRODUCTS.filter((product) => !HIDDEN_LINES.has(product.slug)).map((product) => ({
-  href: product.route,
-  name: product.name,
-  kind: "Product",
-  image: `/images/pack-${product.slug}.webp`,
-}));
-
 // Shown when a search finds nothing: the four lines people buy most.
 const POPULAR = ["matcha", "chocolate", "milkshake", "iced-tea"].flatMap((slug) => PRODUCT_HITS.filter((hit) => hit.href === PRODUCTS.find((product) => product.slug === slug)?.route));
-
-function score(hit: Hit, query: string, haystack: string): number {
-  const name = hit.name.toLowerCase();
-  if (name === query) return 0;
-  if (name.startsWith(query)) return 1;
-  if (name.includes(query)) return 2;
-  return haystack.includes(query) ? 3 : Number.POSITIVE_INFINITY;
-}
 
 export function SiteSearch({
   open,
@@ -54,32 +24,7 @@ export function SiteSearch({
   const [query, setQuery] = useState("");
   useOverlay(open, onClose, panelRef, inputRef);
 
-  const corpus = useMemo(
-    () =>
-      [...PRODUCT_HITS, ...PAGE_HITS].map((hit) => {
-        const product = PRODUCTS.find((item) => item.route === hit.href);
-        return {
-          hit,
-          haystack: [hit.name, hit.kind, product?.headline, product?.description]
-            .filter(Boolean)
-            .join(" ")
-            .toLowerCase(),
-        };
-      }),
-    [],
-  );
-
-  const results = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    if (!normalized) return PRODUCT_HITS.slice(0, 6);
-
-    return corpus
-      .map((entry) => ({ ...entry, rank: score(entry.hit, normalized, entry.haystack) }))
-      .filter((entry) => Number.isFinite(entry.rank))
-      .sort((a, b) => a.rank - b.rank)
-      .slice(0, 12)
-      .map((entry) => entry.hit);
-  }, [corpus, query]);
+  const results = useMemo(() => (query.trim() ? searchSite(query) : PRODUCT_HITS.slice(0, 6)), [query]);
 
   const close = () => {
     setQuery("");
@@ -120,14 +65,14 @@ export function SiteSearch({
         </div>
 
         <span className="tbb-label" style={{ marginTop: "1.5rem", display: "block" }}>
-          {query.trim() ? `${results.length} results` : "Popular"}
+          {query.trim() ? resultLabel(results.length) : "Popular"}
         </span>
 
         {results.length > 0 ? (
           <div className={styles.results} data-native-scroll>
             {results.map((hit, index) => (
               <span
-                key={hit.href + hit.kind}
+                key={hit.kind + hit.name}
                 className={styles.item}
                 style={{ transitionDelay: open ? `${200 + index * 35}ms` : "0ms" }}
               >
@@ -142,7 +87,7 @@ export function SiteSearch({
                   />
                   <span>
                     <span className={styles.resultName}>{hit.name}</span>
-                    {hit.kind !== "Product" && (
+                    {hit.kind === "Page" && (
                       <span className={styles.resultKind}>{hit.kind}</span>
                     )}
                   </span>

@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 
 import { useMemo, useState } from "react";
 import skuPathData from "@/data/sku-paths.json";
+import { trackAddToCart } from "@/lib/tracking";
 import skuFrontData from "@/data/sku-fronts.json";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -168,8 +169,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
                         onClick={() => {
                           if (!addCartItem(sku.product.slug, sku.flavor, 1)) return;
                           setAdded(sku.key);
-                          const layer = ((window as { dataLayer?: unknown[] }).dataLayer ??= []);
-                          layer.push({ event: "add_to_cart", currency: "AED", items: [{ item_id: sku.key, item_name: sku.name, quantity: 1 }], source: "shop_grid" });
+                          trackAddToCart({ line: sku.product.slug, flavour: sku.flavor, name: sku.name, unitAmount: sku.amount, source: "shop_grid" });
                         }}
                       >
                         <Plus /> {added === sku.key || count > 0 ? `Add (${count || 1} in cart)` : "Add"}

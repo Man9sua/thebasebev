@@ -41,14 +41,13 @@
   .button { transition: none; }
 }
 
-/* The Odoo chat bubble takes this corner once it loads, so the WhatsApp
-   button steps above it instead of sitting underneath. */
+/* The Odoo chat bubble owns the right corner once it loads, and its size and
+   offset are set by Odoo, not by us. Stepping the WhatsApp button up still
+   collided, so on small screens it moves to the opposite corner, where no
+   geometry on their side can reach it. */
 @media (max-width: 900px) {
   :global(html[data-livechat="on"]) .button {
-    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-  }
-
-  :global(html[data-livechat="on"]) .raised {
-    bottom: calc(164px + env(safe-area-inset-bottom, 0px));
+    right: auto;
+    left: 16px;
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { trackEvent } from "@/lib/tracking";
+import { trackAddToCart } from "@/lib/tracking";
 import { useCart } from "@/components/cart/useCart";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
@@ -58,7 +58,7 @@ function Quantity({ name, quantity, canAdd = true, onChange }: { name: string; q
 
 
 function changeQuantity(slug: string, flavor: string, quantity: number, previous: number) {
-  if (quantity > previous) trackEvent("add_to_cart", { currency: "AED", items: [{ item_id: `${slug}/${flavor}`, item_variant: flavor, quantity: quantity - previous }] });
+  if (quantity > previous) trackAddToCart({ line: slug, flavour: flavor, name: `${slug} ${flavor}`, quantity: quantity - previous, source: "shop_quantity" });
   if (previous === 0 && quantity > 0) addCartItem(slug, flavor, quantity);
   else setCartItemQuantity(slug, flavor, quantity);
 }
