@@ -1,6 +1,7 @@
 // SKU pages for the audits: <line route>/<slug> from src/content/products/*.json.
-// A page is complete (indexable, in the sitemap) only when all 7 photos, the
-// price and the nutrition facts exist; mirrors src/lib/sku-pages.ts.
+// listable (indexable, in the sitemap) needs the front pack shot; complete
+// (Merchant Center feed) needs the first three photos and a price. Mirrors
+// src/lib/sku-pages.ts.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -16,7 +17,11 @@ export function readSkuRoutes() {
   return fs.readdirSync(dir).filter((file) => file.endsWith(".json")).map((file) => {
     const sku = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
     const priced = prices.some((row) => row.slug === sku.line && row.flavor === sku.flavour && row.unitAmount > 0);
-    const photos = Array.from({ length: 7 }, (_, index) => hasFrame(sku.id, index)).every(Boolean);
-    return { route: `${sku.lineRoute}/${sku.slug}`, complete: priced && photos && Array.isArray(sku.nutrition) };
+    const feedPhotos = Array.from({ length: 3 }, (_, index) => hasFrame(sku.id, index)).every(Boolean);
+    return {
+      route: `${sku.lineRoute}/${sku.slug}`,
+      listable: hasFrame(sku.id, 0),
+      complete: priced && feedPhotos,
+    };
   });
 }

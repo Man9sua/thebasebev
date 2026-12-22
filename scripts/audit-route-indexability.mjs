@@ -19,7 +19,7 @@ const blogRoutes = [...blogContent.posts.map((post) => `/blog/${publicSlug(post.
 const skuPages = readSkuRoutes();
 const skuRoutes = skuPages.map(({ route }) => route);
 const recipeRoutes = readRecipeRoutes();
-const completeSkuRoutes = skuPages.filter(({ complete }) => complete).map(({ route }) => route);
+const listableSkuRoutes = skuPages.filter(({ listable }) => listable).map(({ route }) => route);
 const publicRoutePaths = JSON.parse(fs.readFileSync("src/data/public-route-paths.json", "utf8"));
 const publicPath = (route) => route === "/" ? "/ae" : `/ae${route}`;
 
@@ -255,7 +255,7 @@ const sitemapPaths = new Set(
 const selfRenderedMarkets = JSON.parse(fs.readFileSync("src/data/self-rendered-markets.json", "utf8"));
 const arabicPageCount = JSON.parse(fs.readFileSync("src/data/arabic-pages.json", "utf8")).length;
 const expectedSitemapRoutes = arabicPageCount +
-  (28 + nativeRoutes.length + glossaryRoutes.length + blogRoutes.length + completeSkuRoutes.length + recipeRoutes.length) *
+  (28 + nativeRoutes.length + glossaryRoutes.length + blogRoutes.length + listableSkuRoutes.length + recipeRoutes.length) *
   (1 + selfRenderedMarkets.length);
 if (sitemapResponse.status !== 200 || sitemapPaths.size !== expectedSitemapRoutes) {
   throw new Error(
