@@ -12,7 +12,9 @@
   --tbb-ink-soft: #333333;
   --tbb-ink-black: var(--tbb-black);
   --tbb-sand: var(--tbb-grey-light);
-  --tbb-muted: var(--tbb-grey);
+  /* Secondary text, not decoration: #8e8e8e drops under 4.5:1 on our paper
+     backgrounds, so muted text uses a darker grey than borders and rules. */
+  --tbb-muted: #656565;
   --tbb-line: var(--tbb-grey-light);
   --tbb-accent: var(--tbb-red);
 
@@ -90,7 +92,9 @@
   --tbb-rd-body-soft: #5a5751;
   --tbb-rd-muted: #6a6a6a;
   --tbb-rd-dim: #868686;
-  --tbb-rd-placeholder: #969696;
+  /* The same role on a light panel: #868686 is 3.0:1 there, this passes. */
+  --tbb-rd-dim-on-light: #646464;
+  --tbb-rd-placeholder: #767676;
   --tbb-rd-on-ink: #c6c6c6;
   --tbb-rd-on-ink-soft: #b1b1b1;
 }

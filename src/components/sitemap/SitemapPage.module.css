@@ -55,3 +55,6 @@
   .legal .linkList { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { .link { transition: none; } }
+
+.marketNote { margin: 1rem 0 0; color: var(--tbb-ink-soft); font-size: .9375rem; line-height: 1.5; }
+.marketNote a { text-decoration: underline; text-underline-offset: .2em; }

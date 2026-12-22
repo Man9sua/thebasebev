@@ -18,7 +18,9 @@ type AnalyticsWindow = Window & {
   gtag?: (...args: unknown[]) => void;
 };
 
-const GA4_DESTINATION = process.env.NEXT_PUBLIC_GA_ID?.trim() || "G-VKXMKBRV73";
+// The Base's own GA4 property. Events carry send_to, so this must name the
+// property the container's Google tag configures, or they land nowhere.
+const GA4_DESTINATION = process.env.NEXT_PUBLIC_GA_ID?.trim() || "G-89J9ZDN1B1";
 
 export function trackEvent(event: string, parameters: Record<string, unknown>, userData?: Record<string, unknown>) {
   const analytics = window as AnalyticsWindow;

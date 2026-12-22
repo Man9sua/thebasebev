@@ -58,8 +58,8 @@ export function ChocolatePage({ product, assets }: ProductPageProps) {
         title="Hot chocolate"
         lead={{
           desktop:
-            "Rich, creamy hot chocolate for cafés, hotels and vending. Steam with milk and serve in 40 seconds, hot or iced.",
-          mobile: "Rich, creamy and ready in 40 seconds, hot or iced.",
+            "Rich, creamy hot chocolate for cafés, hotels and vending. Steam it with milk in winter, shake it over ice in summer: one pouch covers both menus.",
+          mobile: "Cacao-rich base for cafés, hotels and vending. One pouch for the hot and the iced menu.",
         }}
       />
 

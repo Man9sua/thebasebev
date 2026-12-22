@@ -4,6 +4,7 @@ import { CATALOG_GROUPS, CATALOG_PRODUCTS } from "@/data/catalog";
 import { SITE_FACTS } from "@/content/site-facts";
 import { ChevronRight } from "@/components/site/Icons";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
+import { ARABIC_ROOT } from "@/lib/arabic-pages";
 import { SHOP_URL } from "@/lib/site-config";
 import styles from "./SitemapPage.module.css";
 
@@ -26,7 +27,8 @@ const SECTIONS: readonly SitemapSection[] = [
       { href: "/distributors", label: "Distributors" },
       { href: "/private-labeling", label: "Private label" },
       { href: "/rnd", label: "R&D" },
-      { href: "/rnd#rnd-form", label: "My own Flavour" },
+      { href: "/rnd#rnd-form", label: "My own flavour" },
+      { href: "/request-samples", label: "Free samples" },
       { href: "/contacts", label: "Get a quote" },
       { href: "/find-your-distributor", label: "Find your distributor" },
     ],
@@ -60,7 +62,7 @@ const LEGAL_LINKS: readonly SitemapLink[] = [
 ];
 
 const PRODUCT_SECTIONS: readonly SitemapSection[] = CATALOG_GROUPS.map((group) => ({
-  title: group.id === "bar" ? "Bar ingredients" : group.id === "business" ? "Bisuness lines" : group.label,
+  title: group.id === "bar" ? "Bar ingredients" : group.id === "business" ? "Business lines" : group.label,
   links: CATALOG_PRODUCTS.filter((product) => product.categoryId === group.id && !HIDDEN_LINES.has(product.slug)).map((product) => ({
     href: product.route,
     label: product.name,
@@ -131,6 +133,9 @@ export function SitemapPage() {
                 </li>
               ))}
             </ul>
+            <p className={styles.marketNote}>
+              Saudi Arabia also reads in Arabic: <Link className={styles.link} href={ARABIC_ROOT} prefetch={false} hrefLang="ar">النسخة العربية</Link>
+            </p>
           </section>
           <div className={styles.legal}><SitemapLinkList links={LEGAL_LINKS} /></div>
         </nav>
