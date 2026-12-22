@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Exo } from "next/font/google";
 import { Analytics } from "@/components/analytics/Analytics";
+import { LiveChat } from "@/components/site/LiveChat";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { CookieConsent } from "@/components/consent/CookieConsent";
 import { LeadAttributionBridge } from "@/components/forms/LeadAttributionBridge";
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <FloatingWhatsApp />
         <CookieConsent />
         <Analytics />
+        <LiveChat />
       </body>
     </html>
   );

@@ -29,6 +29,10 @@ const GOOGLE_ADS = [
 const STRIPE = ["https://js.stripe.com", "https://checkout.stripe.com", "https://api.stripe.com"];
 // The delivery pin: tiles and reverse geocoding.
 const OPENSTREETMAP = ["https://tile.openstreetmap.org", "https://nominatim.openstreetmap.org"];
+// The live chat bubble: the embed bundle, its avatars and sounds, and the
+// socket it keeps open to the Odoo that also receives the site's leads.
+const ODOO_LIVE_CHAT = ["https://odoo.thebasebev.com"];
+const ODOO_LIVE_CHAT_SOCKET = ["wss://odoo.thebasebev.com"];
 
 const DIRECTIVES: Record<string, string[]> = {
   "default-src": ["'self'"],
@@ -38,14 +42,14 @@ const DIRECTIVES: Record<string, string[]> = {
   "form-action": ["'self'"],
   // Next.js inlines its hydration payload, and the pages are static, so there
   // is no per-request nonce to give it.
-  "script-src": ["'self'", "'unsafe-inline'", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, "https://js.stripe.com"],
+  "script-src": ["'self'", "'unsafe-inline'", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, "https://js.stripe.com", ...ODOO_LIVE_CHAT],
   "style-src": ["'self'", "'unsafe-inline'"],
-  "img-src": ["'self'", "data:", "blob:", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, "https://tile.openstreetmap.org"],
-  "font-src": ["'self'", "data:"],
-  "connect-src": ["'self'", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, ...STRIPE, ...OPENSTREETMAP],
+  "img-src": ["'self'", "data:", "blob:", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, "https://tile.openstreetmap.org", ...ODOO_LIVE_CHAT],
+  "font-src": ["'self'", "data:", ...ODOO_LIVE_CHAT],
+  "connect-src": ["'self'", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, ...STRIPE, ...OPENSTREETMAP, ...ODOO_LIVE_CHAT, ...ODOO_LIVE_CHAT_SOCKET],
   "frame-src": ["'self'", ...STRIPE, "https://www.youtube-nocookie.com", ...GOOGLE_TAGS, "https://td.doubleclick.net"],
   "worker-src": ["'self'", "blob:"],
-  "media-src": ["'self'"],
+  "media-src": ["'self'", ...ODOO_LIVE_CHAT],
 };
 
 export const CSP_REPORT_PATH = "/api/csp-report";
