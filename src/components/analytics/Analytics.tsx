@@ -11,9 +11,13 @@ type AnalyticsWindow = Window & {
 
 const PRODUCTION_HOSTS = new Set(["thebasebev.com", "www.thebasebev.com"]);
 
-// The owned GTM container (it carries the GA4 tag). Build-time env overrides it;
-// the literal fallback keeps tracking alive when CI does not provide the variable.
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-WPRV8CZ2";
+// The Base's own GTM container, in the company's Tag Manager account: it carries
+// the GA4 tag for the company's own property and the Google Ads conversion tags.
+// The container the Tilda export shipped (GTM-WPRV8CZ2) belongs to an account
+// the company has no access to, so its data was unreadable and its tags
+// uneditable. Build-time env overrides this; the literal keeps tracking alive
+// when CI does not provide the variable.
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-P99PF655";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim() || "";
 
 function appendScript(src: string, id: string) {
