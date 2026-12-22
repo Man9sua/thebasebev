@@ -48,7 +48,7 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
     return () => window.clearInterval(timer);
   }, [paused, count]);
 
-  useEffect(() => { setReached((current) => Math.max(current, index)); }, [index]);
+  if (index > reached) setReached(index);
   const go = (next: number) => setIndex((next + count) % count);
   const onTouchStart = (event: TouchEvent) => { touchX.current = event.touches[0]?.clientX ?? null; };
   const onTouchEnd = (event: TouchEvent) => {

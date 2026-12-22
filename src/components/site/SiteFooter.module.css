@@ -1,6 +1,8 @@
 /* Footer as drawn in the Figma file: watermark mark, three columns, one rule, one bottom line. */
 .footer { background: #121212; color: #fff; padding: 128px 0 96px; }
 .inner { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); align-items: center; gap: 88px; width: 100%; padding: 0 var(--ds-page-pad); box-sizing: border-box; }
+/* At 1024px the sales address was 2px wider than its column and moved the page sideways. */
+@media (max-width: 1100px) { .inner { gap: 48px; } }
 .wordmark { display: block; width: 100%; height: auto; color: #292929; user-select: none; }
 .body { display: flex; flex-direction: column; gap: 56px; min-width: 0; }
 .columns { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 32px; }

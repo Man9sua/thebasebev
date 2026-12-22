@@ -1,3 +1,4 @@
+import { cacheControlFor } from "../src/lib/cache-policy";
 import assert from "node:assert/strict";
 import { SELF_RENDERED_MARKETS } from "../src/lib/markets";
 import fs from "node:fs";
@@ -127,6 +128,7 @@ function workerForTest(): TestWorker {
       if (id === "./.open-next/worker.js") return { fetch() { throw new Error("Country document bypassed the Static Assets fast path"); } };
       if (id === "./src/lib/country-paths") return countryPaths;
       if (id === "./src/lib/site-paths") return { publicPath };
+      if (id === "./src/lib/cache-policy") return { cacheControlFor };
       if (id === "./src/lib/content-security-policy") return { CONTENT_SECURITY_POLICY_REPORT_ONLY };
       if (id === "./src/data/legacy-route-redirects.json") return retiredRedirects;
       if (id === "./src/data/public-route-paths.json") return publicRoutes;

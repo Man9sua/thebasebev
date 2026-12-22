@@ -73,6 +73,7 @@ test("hashed build output is cached for a year, and nothing else is", () => {
   assert.equal(cacheControlFor("/_next/static/chunks/main-abc123.js", true), IMMUTABLE_CACHE_CONTROL);
   assert.equal(cacheControlFor("/_next/static/css/abc123.css", false), IMMUTABLE_CACHE_CONTROL, "A hashed name is safe to pin on staging too");
   // Images keep their names between releases, so a year would strand a new pack shot.
+  assert.equal(cacheControlFor("/_next/static/chunks/gone.js", true, 404), "no-store", "A missing chunk is never pinned");
   assert.equal(cacheControlFor("/images/pack-chocolate.webp", true), null);
   assert.equal(cacheControlFor("/ae/shop", true), null, "Documents keep what the framework set");
   assert.equal(cacheControlFor("/api/leads", true), "no-store");

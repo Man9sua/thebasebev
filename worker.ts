@@ -106,7 +106,7 @@ function withDeploymentHeaders(
     headers.delete("X-Robots-Tag");
   }
 
-  const cacheControl = cacheControlFor(new URL(request.url).pathname, isApprovedProductionHost);
+  const cacheControl = cacheControlFor(new URL(request.url).pathname, isApprovedProductionHost, response.status);
   if (cacheControl) headers.set("Cache-Control", cacheControl);
 
   return new Response(response.body, {

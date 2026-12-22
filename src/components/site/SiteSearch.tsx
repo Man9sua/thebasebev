@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { PRODUCTS } from "@/data/products";
 import { MAX_RESULTS, PRODUCT_HITS, resultLabel, searchAll } from "@/lib/site-search";
@@ -27,7 +27,7 @@ export function SiteSearch({
   // fetched on every page load. Nothing is rendered until it is first opened; the
   // flag stays true afterwards so the closing animation still has its content.
   const [opened, setOpened] = useState(false);
-  useEffect(() => { if (open) setOpened(true); }, [open]);
+  if (open && !opened) setOpened(true);
 
   const matches = useMemo(() => (!opened ? [] : query.trim() ? searchAll(query) : PRODUCT_HITS.slice(0, 6)), [opened, query]);
   const results = matches.slice(0, MAX_RESULTS);
