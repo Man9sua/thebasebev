@@ -35,3 +35,18 @@ test("the result count reads correctly", () => {
   assert.equal(resultLabel(1), "1 result");
   assert.equal(resultLabel(2), "2 results");
 });
+
+test("a misspelt flavour still finds the product", () => {
+  for (const typo of ["choclate", "chocolat", "mathca", "carmel", "pistachio"]) {
+    assert.ok(searchSite(typo).length > 0, `${typo} found nothing`);
+  }
+  assert.equal(searchSite("choclate")[0]?.name.toLowerCase().includes("chocolate"), true);
+  assert.equal(searchSite("mathca")[0]?.name.toLowerCase().includes("matcha"), true);
+});
+
+test("typo tolerance never outranks a real match, and never catches nonsense", () => {
+  const exact = searchSite("chocolate");
+  assert.equal(exact[0]?.name.toLowerCase().includes("chocolate"), true, "An exact query is answered exactly");
+  assert.equal(searchSite("xqzyw").length, 0, "Nonsense still finds nothing");
+  assert.equal(searchSite("abc").length, 0, "Three letters are too short to guess at");
+});
