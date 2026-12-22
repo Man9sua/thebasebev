@@ -112,7 +112,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
       </div>
 
       <div className={styles.bar}>
-        <p className={styles.count} role="status">{grouped ? `${lines.length} lines, ${lines.reduce((sum, entry) => sum + entry.skus.length, 0)} flavours` : `${visible.length} ${visible.length === 1 ? "product" : "products"}`}</p>
+        <p className={styles.count} role="status">{grouped ? `${lines.length} lines, ${lines.reduce((sum, entry) => sum + entry.skus.length, 0)} flavours in stock online` : `${visible.length} ${visible.length === 1 ? "product" : "products"}`}</p>
         <label className={styles.packSelect}>
           <span>Pack size</span>
           <select value={pack} onChange={(event) => setPack(event.target.value)}>

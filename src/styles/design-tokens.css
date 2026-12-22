@@ -91,8 +91,9 @@
   --tbb-rd-body: #3a3835;
   --tbb-rd-body-soft: #5a5751;
   --tbb-rd-muted: #6a6a6a;
-  /* Step numbers and captions sit on light grey panels; #868686 fails AA there. */
-  --tbb-rd-dim: #646464;
+  --tbb-rd-dim: #868686;
+  /* The same role on a light panel: #868686 is 3.0:1 there, this passes. */
+  --tbb-rd-dim-on-light: #646464;
   --tbb-rd-placeholder: #767676;
   --tbb-rd-on-ink: #c6c6c6;
   --tbb-rd-on-ink-soft: #b1b1b1;

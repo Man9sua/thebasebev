@@ -55,8 +55,8 @@ export function IcedTeaPage({ product, assets }: ProductPageProps) {
         title="Iced tea"
         lead={{
           desktop:
-            "Iced tea base for cafés. No brewing and no batch waste: add water and ice, and the cup is ready in 30 seconds.",
-          mobile: "No brewing and no batch waste: add water and ice, ready in 30 seconds.",
+            "Iced tea base for cafés. Nothing is brewed in advance, so nothing is poured away at close and every cup tastes the same as the first.",
+          mobile: "Iced tea with no brewing and no batch poured away at close.",
         }}
       />
 

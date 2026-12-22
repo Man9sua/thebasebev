@@ -56,13 +56,15 @@
   gap: 14px;
 }
 
+/* The slide label is brand red on a pale photo edge; at 0.85 opacity it fell
+   to 4.03:1, so it is drawn at full strength in the darker brand red. */
 .heroEyebrow {
   margin: 0;
+  color: #c20f15;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.85;
 }
 
 .heroTitle {
@@ -651,7 +653,8 @@
 .heroPhotoSlide .heroFacts { display: none; }
 /* Every slide headline: Exo Black, uppercase, one size, as in the design system. */
 .hero .heroPhotoSlide .heroTitle { font-size: clamp(30px, 3.34vw, 48px) !important; font-weight: 900 !important; line-height: 1.12 !important; text-transform: uppercase !important; text-wrap: balance; }
-.heroSlide.heroPhotoSlide .heroEyebrow { color: var(--ds-red); }
+/* Brand red is 4.03:1 on the photo slide's pale edge; the darker red passes. */
+.heroSlide.heroPhotoSlide .heroEyebrow { color: #c20f15; }
 .heroSlide.heroPhotoSlide .heroActions > * { color: var(--ds-ink); }
 .heroSlide.heroPhotoSlide .heroActions :global(.ds-btn-primary) { color: #fff; }
 .heroFrame:has(.heroPhotoSlide[aria-hidden="false"]) .heroNav { color: var(--ds-ink); }

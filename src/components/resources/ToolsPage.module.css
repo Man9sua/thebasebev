@@ -1,12 +1,14 @@
 .page {
   --calc-ink: #0e0e0e;
   --calc-soft: #55524c;
-  --calc-faint: #868686;
+  /* Small captions and units on white and on the wash; #868686 is 3.5:1 there. */
+  --calc-faint: #646464;
   --calc-wash: #f2f2f2;
   --calc-line: #e4e4e4;
   --calc-rule: #dadada;
   --calc-chip-line: #c5c5c5;
-  --calc-red: #e3141b;
+  /* The verdict line is 14px: brand red is 4.37:1 on white, the darker red passes. */
+  --calc-red: #c20f15;
   --calc-dark-soft: #b9b9b9;
   --calc-dark-input: #2a2927;
 

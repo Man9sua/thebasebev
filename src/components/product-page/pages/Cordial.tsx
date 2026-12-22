@@ -69,8 +69,8 @@ export function CordialPage({ product, assets }: ProductPageProps) {
         title="Cordial"
         lead={{
           desktop:
-            "Mojitos, lemonades and mocktails without fresh fruit or house syrups. Add sparkling water and ice, ready in 30 seconds.",
-          mobile: "Mojitos and lemonades without fresh fruit or syrups. Ready in 30 seconds.",
+            "Mojitos, lemonades and mocktails without fresh fruit or house syrups. Add sparkling water, ice and a garnish, and the bar runs the same drink all year.",
+          mobile: "Mojitos, lemonades and mocktails without fresh fruit or house syrups.",
         }}
       />
 
