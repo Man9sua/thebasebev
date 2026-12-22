@@ -27,6 +27,7 @@ import { useDisplayCurrency } from "@/components/shop/useDisplayCurrency";
 import styles from "./ShopPage.module.css";
 import { ShopSkuGrid } from "./ShopSkuGrid";
 import { SITE_FACTS } from "@/content/site-facts";
+import { OPEN_CART_EVENT } from "@/lib/cart-events";
 
 function itemCount(items: readonly CartItem[]) {
   return items.reduce((count, item) => count + item.quantity, 0);
@@ -142,8 +143,8 @@ export function ShopPage() {
   const openDrawer = useCallback(() => setDrawerOpen(true), []);
 
   useEffect(() => {
-    window.addEventListener("thebase:open-cart", openDrawer);
-    return () => window.removeEventListener("thebase:open-cart", openDrawer);
+    window.addEventListener(OPEN_CART_EVENT, openDrawer);
+    return () => window.removeEventListener(OPEN_CART_EVENT, openDrawer);
   }, [openDrawer]);
 
   useEffect(() => {

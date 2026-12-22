@@ -10,6 +10,7 @@ import { useCart } from "@/components/cart/useCart";
 import { useCountryCode } from "./useCountryCode";
 import { ODOO_ACCOUNT_URL, SHOP_URL } from "@/lib/site-config";
 import styles from "./SiteHeader.module.css";
+import { OPEN_CART_EVENT } from "@/lib/cart-events";
 
 function AccountIcon() {
   return (
@@ -96,7 +97,7 @@ export function SiteHeader({
       {/* First in the tab order on every page: without it a keyboard started each
           page at the logo and walked the whole header again. Visible only when
           focused. */}
-      <a href="#main" className={styles.skip}>Skip to content</a>
+      <a href="#main" className={styles.skip} data-not-a-button>Skip to content</a>
       <header
         className={[
           styles.header,
@@ -129,7 +130,7 @@ export function SiteHeader({
                 event.preventDefault();
                 setSearchOpen(false);
                 setMenuOpen(false);
-                window.dispatchEvent(new Event("thebase:open-cart"));
+                window.dispatchEvent(new Event(OPEN_CART_EVENT));
               }
             }}
           >

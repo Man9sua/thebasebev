@@ -42,6 +42,9 @@ function inPage() {
     const w = el.getBoundingClientRect().width;
     // Cards (tall) and round icon links (square) are not buttons.
     const looksLikeButton = (hasFill || hasBorder) && h >= 30 && h <= 70 && w > h * 1.3 && px(s.borderTopLeftRadius) >= 12;
+    // An element that declares itself outside the button system: the skip link is
+    // off screen until it takes focus and belongs to no visual variant.
+    if (el.closest("[data-not-a-button]")) continue;
     if (!looksLikeButton) {
       if (s.color === "rgb(0, 0, 238)") problems.push(`browser-blue link ${label(el)}`);
       continue;

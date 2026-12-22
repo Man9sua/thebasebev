@@ -106,7 +106,6 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
                 {slide.photo && loadImages ? (
                   <picture className={styles.heroPhoto}>
                     <source media="(max-width: 767px)" srcSet={slide.photo.phone} />
-                    {/* eslint-disable-next-line @next/next/no-img-element -- images ship pre-sized (unoptimized export) */}
                     <img src={slide.photo.src} alt={slide.photo.alt} width={2400} height={1350} loading={slideIndex === 0 ? "eager" : "lazy"} fetchPriority={slideIndex === 0 ? "high" : undefined} decoding="async" draggable={false} />
                   </picture>
                 ) : null}
