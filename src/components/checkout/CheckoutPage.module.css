@@ -91,7 +91,7 @@
 .quantity { display: inline-flex; align-items: center; height: 36px; border: 1px solid var(--ds-line); border-radius: 999px; }
 .quantity button { width: 36px; height: 34px; border: 0; background: none; color: var(--ds-ink); font-size: 18px; cursor: pointer; }
 .quantity button:disabled { opacity: .35; cursor: default; }
-.quantity input { width: 40px; height: 34px; border: 0; background: none; font: inherit; font-size: 15px; text-align: center; }
+.quantity input { width: 40px; height: 34px; border: 0; background: none; font: inherit; font-size: 16px; text-align: center; }
 .remove { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--ds-muted); font: inherit; font-size: 13px; font-weight: 500; text-transform: none; letter-spacing: 0; cursor: pointer; }
 .remove:hover { color: var(--ds-ink); }
 .linePrice { font-size: 15px; white-space: nowrap; }
