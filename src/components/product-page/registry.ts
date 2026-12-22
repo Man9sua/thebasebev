@@ -48,4 +48,7 @@ export const PRODUCT_PAGES: Record<string, ComponentType<ProductPageProps>> = {
   matcha: MatchaPage,
 };
 
+// Pages that carry their own custom-flavour block, so the shared one below is left out.
+export const OWN_FLAVOUR_BLOCK = new Set(["chocolate"]);
+
 export const PRODUCT_PAGE_ASSETS: Record<string, ProductPageAssets> = {};
