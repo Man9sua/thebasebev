@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/cart/useCart";
 import { SiteLink } from "@/components/site/SiteLink";
 import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { getShopProduct } from "@/data/shop";
 import { formatShopMoney, getShopUnitAmount, SHOP_PAYMENT_PRICING, withVat } from "@/lib/shop-payment";
 import { CART_ADDED_EVENT, type CartAddedDetail } from "@/lib/cart-events";
+import { useOverlay } from "@/components/site/useOverlay";
 import { useDisplayCurrency } from "@/components/shop/useDisplayCurrency";
 import styles from "./CartAddedPanel.module.css";
 
@@ -20,6 +21,7 @@ export function CartAddedPanel() {
   const [added, setAdded] = useState<CartAddedDetail | null>(null);
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onAdded = (event: Event) => {
@@ -30,13 +32,10 @@ export function CartAddedPanel() {
     return () => window.removeEventListener(CART_ADDED_EVENT, onAdded);
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-    closeRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  // The same hook the other overlays use: it locks the page behind the panel,
+  // keeps Tab inside it and hands focus back to the Add button on close.
+  const close = useCallback(() => setOpen(false), []);
+  useOverlay(open, close, panelRef, closeRef);
 
   const count = cart.items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = cart.items.reduce((sum, item) => sum + withVat(getShopUnitAmount(item.slug, undefined, item.flavor) ?? 0) * item.quantity, 0);
@@ -49,7 +48,7 @@ export function CartAddedPanel() {
   return (
     <div className={styles.root} data-open={open || undefined} aria-hidden={!open}>
       <button type="button" className={styles.scrim} tabIndex={-1} aria-label="Close" onClick={() => setOpen(false)} />
-      <aside className={styles.panel} role="dialog" aria-modal="true" aria-labelledby="cart-added-title" inert={!open}>
+      <aside ref={panelRef} className={styles.panel} role="dialog" aria-modal="true" aria-labelledby="cart-added-title" inert={!open}>
         <div className={styles.head}>
           <h2 id="cart-added-title" className={styles.title}>Added to cart</h2>
           <button ref={closeRef} type="button" className={styles.close} aria-label="Close" onClick={() => setOpen(false)}>×</button>
