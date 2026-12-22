@@ -4,7 +4,7 @@ import styles from "./ThankYouPage.module.css";
 
 export function ThankYouPage() {
   return (
-    <main className={styles.page}>
+    <main id="main" className={styles.page}>
       <div className={styles.inner}>
         <section className={styles.head} aria-labelledby="thanks-title">
           <span className={styles.label}>Request received</span>

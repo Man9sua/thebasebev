@@ -73,7 +73,7 @@ export function RecipesIndexPage() {
     season: SEASONS.filter((value) => RECIPES.some((recipe) => recipe.season.includes(value))).map((value) => ({ value, label: LABELS.season[value] })),
   };
   return (
-    <main className={styles.page}>
+    <main id="main" className={styles.page}>
       <header className={styles.head}>
         <h1>Drink Recipes</h1>
         <p>Café drink recipes with exact doses, built on The Base ingredients.</p>
@@ -86,7 +86,7 @@ export function RecipesIndexPage() {
 export function RecipeLinePage({ line }: { line: { slug: string; name: string } }) {
   const recipes = recipesForLine(line.slug);
   return (
-    <main className={styles.page}>
+    <main id="main" className={styles.page}>
       <nav className={styles.crumbs} aria-label="Breadcrumb">
         <SiteLink href="/recipes">Recipes</SiteLink>
         <span aria-hidden="true">›</span>
@@ -107,7 +107,7 @@ export function RecipeLinePage({ line }: { line: { slug: string; name: string } 
 export function RecipePage({ recipe }: { recipe: Recipe }) {
   const related = relatedRecipes(recipe);
   return (
-    <main className={styles.page}>
+    <main id="main" className={styles.page}>
       <RecipeView slug={recipe.slug} line={recipe.line} />
       <article className={styles.article}>
         <nav className={styles.crumbs} aria-label="Breadcrumb">

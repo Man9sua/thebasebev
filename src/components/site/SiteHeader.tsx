@@ -93,6 +93,10 @@ export function SiteHeader({
 
   return (
     <>
+      {/* First in the tab order on every page: without it a keyboard started each
+          page at the logo and walked the whole header again. Visible only when
+          focused. */}
+      <a href="#main" className={styles.skip}>Skip to content</a>
       <header
         className={[
           styles.header,

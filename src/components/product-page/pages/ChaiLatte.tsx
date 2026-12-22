@@ -47,7 +47,7 @@ const faq = [
 export function ChaiLattePage({ product, assets }: ProductPageProps) {
 
   return (
-    <main
+    <main id="main"
       className={styles.page}
       style={
         {

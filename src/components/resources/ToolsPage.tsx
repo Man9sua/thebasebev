@@ -91,7 +91,7 @@ export function ToolsPage() {
   const saveTime = signed(result.saveHours, `${result.saveHours.toFixed(1)} ${T.hours}`);
 
   return (
-    <main className={styles.page} data-tools-page>
+    <main id="main" className={styles.page} data-tools-page>
       <div className={styles.inner}>
         <div className={styles.intro}>
           <h1 className={styles.title}>{T.title}</h1>

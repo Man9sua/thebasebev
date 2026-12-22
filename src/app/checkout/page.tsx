@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function CheckoutRoute() {
-  return <Suspense fallback={<main aria-busy="true">Preparing checkout…</main>}><CheckoutFlow /></Suspense>;
+  return <Suspense fallback={<main id="main" aria-busy="true">Preparing checkout…</main>}><CheckoutFlow /></Suspense>;
 }

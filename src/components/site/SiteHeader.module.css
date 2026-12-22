@@ -1,3 +1,24 @@
+/* Skip link: off screen until it takes focus, then a real button at the top left. */
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--ds-ink, #121212);
+  color: #fff;
+  font: 600 15px/1 var(--tbb-font-button, inherit);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
 .header {
   position: fixed;
   inset: 0 0 auto 0;

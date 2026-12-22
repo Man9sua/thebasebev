@@ -168,6 +168,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
                         type="button"
                         data-cart-add
                         className="ds-btn-secondary ds-btn-sm"
+                        aria-label={count > 0 ? `${sku.name}, ${count} in cart, add another` : `Add ${sku.name} to cart`}
                         onClick={() => {
                           if (!addCartItem(sku.product.slug, sku.flavor, 1)) return;
                           setAdded(sku.key);
@@ -181,7 +182,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
                 ) : (
                   <>
                     <span className={styles.wholesale}>Wholesale only</span>
-                    <a href={whatsappHref(sku.name)} className="ds-btn-secondary ds-btn-sm" target="_blank" rel="noopener noreferrer" data-location="shop_get_price" data-sku={sku.key} data-fab-avoid><WhatsAppIcon size={18} /> Get price</a>
+                    <a href={whatsappHref(sku.name)} className="ds-btn-secondary ds-btn-sm" target="_blank" rel="noopener noreferrer" aria-label={`Ask the price of ${sku.name} on WhatsApp`} data-location="shop_get_price" data-sku={sku.key} data-fab-avoid><WhatsAppIcon size={18} /> Get price</a>
                   </>
                 )}
               </li>

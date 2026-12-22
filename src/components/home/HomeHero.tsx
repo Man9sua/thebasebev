@@ -37,16 +37,19 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
   // reaches in a few seconds, so the swap is still ready in time.
   const [reached, setReached] = useState(0);
   const [paused, setPaused] = useState(false);
+  // paused is the hover and focus courtesy; stopped is the visitor's own decision,
+  // and it holds. Anything that moves by itself for more than five seconds needs one.
+  const [stopped, setStopped] = useState(false);
   const touchX = useRef<number | null>(null);
   const count = slides.length;
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || stopped) return;
     const timer = window.setInterval(() => {
       if (!document.hidden) setIndex((current) => (current + 1) % count);
     }, INTERVAL);
     return () => window.clearInterval(timer);
-  }, [paused, count]);
+  }, [paused, stopped, count]);
 
   if (index > reached) setReached(index);
   const go = (next: number) => setIndex((next + count) % count);
@@ -141,6 +144,17 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
               onClick={() => go(slideIndex)}
             />
           ))}
+          <button
+            type="button"
+            className={styles.heroPause}
+            aria-pressed={stopped}
+            aria-label={stopped ? "Start the slideshow" : "Stop the slideshow"}
+            onClick={() => setStopped((current) => !current)}
+          >
+            {stopped
+              ? <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" /></svg>
+              : <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2.5v8H2zM5.5 1H8v8H5.5z" /></svg>}
+          </button>
         </div>
       </div>
     </section>

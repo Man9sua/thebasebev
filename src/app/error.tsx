@@ -24,7 +24,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   return (
     <div className="tbb">
       <SiteHeader />
-      <main className={styles.page}>
+      <main id="main" className={styles.page}>
         <section className={styles.content}>
           <h1 className={styles.title}>Something went wrong</h1>
           <p>

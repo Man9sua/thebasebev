@@ -45,7 +45,7 @@ const faq = [
 export function RafCoffeePage({ product, assets }: ProductPageProps) {
 
   return (
-    <main
+    <main id="main"
       className={styles.page}
       style={
         {

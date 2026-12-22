@@ -12,7 +12,7 @@ const SAMPLE_FACTS = [
 ];
 
 export function RequestSamplesPage() {
-  return <main className={styles.page}>
+  return <main id="main" className={styles.page}>
     <h1>Request free samples</h1>
     <p className={styles.intro}>Tell us which lines you want to taste. Samples are free; you pay nothing for the products and nothing for the recipes that come with them.</p>
     <div className={`${styles.cards} ${styles.trio}`}>{SAMPLE_FACTS.map(({ title, text }) => <section key={title} className={styles.card}><h2>{title}</h2><p>{text}</p></section>)}</div>
@@ -36,7 +36,7 @@ const QUALITY_ITEMS = [
 ];
 
 export function CertificatesPage() {
-  return <main className={styles.page}>
+  return <main id="main" className={styles.page}>
     <h1>Quality, documented.</h1>
     <p className={styles.intro}>The right documentation for your product, your business and your market. Contact The Base for current certificates and product specifications.</p>
     <div className={styles.cards}>{QUALITY_ITEMS.map(({ title, text }) => <section key={title} className={styles.card}><h2>{title}</h2><p>{text}</p></section>)}</div>
@@ -53,7 +53,7 @@ export function CertificatesPage() {
 }
 
 export function CookiePolicyPage() {
-  return <main className={styles.page}>
+  return <main id="main" className={styles.page}>
     <h1>Cookie policy.</h1>
     <div className={styles.copy}>
       <p>This page describes storage used by The Base website. Your browser can also control or remove cookies and website data.</p>

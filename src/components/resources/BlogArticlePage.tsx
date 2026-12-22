@@ -262,7 +262,7 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
   }
 
   return (
-    <main className={styles.page} data-blog-article>
+    <main id="main" className={styles.page} data-blog-article>
       {articleSchemas(post).map((block, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: block }} />
       ))}

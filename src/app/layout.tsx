@@ -60,11 +60,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="alternate" type="application/rss+xml" title="THE BASE" href="/rss.xml" />
       </head>
       <body className="t-body" suppressHydrationWarning>
+        {/* The consent banner comes first in the document so a keyboard reaches
+            Accept at once. It was last, and 97 elements stood in front of it.
+            It is fixed with z-index 120, above every other overlay here, so
+            the move changes nothing on screen. */}
+        <CookieConsent />
         {children}
         <LeadAttributionBridge />
         <MarketPrompt />
         <FloatingWhatsApp />
-        <CookieConsent />
         <Analytics />
         <LiveChat />
       </body>

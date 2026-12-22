@@ -133,7 +133,7 @@ const FAQ = [
 
 export function DistributorsPage() {
   return (
-    <main className={styles.page}>
+    <main id="main" className={styles.page}>
       <section className={styles.hero} aria-labelledby="dist-title" data-hero>
         {/* Photo slot: a real photo of our trucks or warehouse goes here (no stock or AI photos). */}
 

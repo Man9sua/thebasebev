@@ -147,7 +147,7 @@ export function HomePage() {
       ))}
 
       <SiteHeader />
-      <main className={`${styles.home} v2`}>
+      <main id="main" className={`${styles.home} v2`}>
         <HomeHero slides={SLIDES} />
 
         <section className={styles.trust} aria-label="Who trusts us">

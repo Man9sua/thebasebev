@@ -123,7 +123,7 @@ export function BlendPage(props: ProductPageProps & { kind: Blend }) {
   const { kind, product } = props;
   const milkshake = kind === "milkshake";
   return (
-    <main className={cx(styles.page, local.page, !milkshake && local.frappe)} style={{ "--pp-bg": "#F6F6F4", "--blend-tint": milkshake ? "#F3E4E7" : "#EBDCCB" } as CSSProperties}>
+    <main id="main" className={cx(styles.page, local.page, !milkshake && local.frappe)} style={{ "--pp-bg": "#F6F6F4", "--blend-tint": milkshake ? "#F3E4E7" : "#EBDCCB" } as CSSProperties}>
       <BlendHero {...props} />
       <Section className={cx(local.band, milkshake && local.service)} title="Made for service" label="Made for service">
         {milkshake && <p className={local.serviceIntro}>Fast at the bar, simple to store, the same result from every barista.</p>}

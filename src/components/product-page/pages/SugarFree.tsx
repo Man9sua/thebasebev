@@ -47,7 +47,7 @@ const faq: Question[] = [
 
 export function SugarFreePage({ product }: ProductPageProps) {
   return (
-    <main
+    <main id="main"
       className={styles.page}
       style={
         {

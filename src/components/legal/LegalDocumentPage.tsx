@@ -63,7 +63,7 @@ function Block({ block }: { block: LegalBlock }) {
 
 export function LegalDocumentPage({ content }: { content: LegalDocument }) {
   return (
-    <main className={styles.page}>
+    <main id="main" className={styles.page}>
       <article className={styles.article} aria-labelledby="legal-title">
         <div className={styles.head}>
           <span className={styles.badge}>{content.badge}</span>

@@ -24,7 +24,7 @@ const FORMATS = [
 export function PrivateLabelPage() {
   const [format, setFormat] = useState<string>(FORMATS[0].title);
   return (
-    <main className={styles.page}>
+    <main id="main" className={styles.page}>
       <section className={styles.hero} aria-labelledby="private-label-title">
         <div className={styles.inner}>
           <h1 id="private-label-title">Your brand.<br /><span>Our craft.</span></h1>

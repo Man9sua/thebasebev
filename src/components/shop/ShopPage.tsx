@@ -159,7 +159,7 @@ export function ShopPage() {
   const amount = subtotal(country === "AE" ? cart.items : []);
 
   return (
-    <main className={styles.page} data-shop-page>
+    <main id="main" className={styles.page} data-shop-page>
       <div className={styles.content}>
         <section className={styles.intro} aria-labelledby="shop-title">
           <div className={styles.introCopy}>

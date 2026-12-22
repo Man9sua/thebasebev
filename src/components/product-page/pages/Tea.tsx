@@ -57,7 +57,7 @@ const faq = [
 export function TeaPage({ product, assets }: ProductPageProps) {
 
   return (
-    <main
+    <main id="main"
       className={styles.page}
       style={
         {

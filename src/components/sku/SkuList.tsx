@@ -37,7 +37,7 @@ export function SkuGrid({ line, name }: { line: string; name: string }) {
             </SiteLink>
             {page.sellable
               ? <HomeAddToCart line={line} flavour={page.content.flavour} name={page.content.name} sku={page.content.sku ?? page.content.id} source="line_flavours" />
-              : <SiteLink href={page.path} className="ds-btn-secondary ds-btn-sm">Get price</SiteLink>}
+              : <SiteLink href={page.path} className="ds-btn-secondary ds-btn-sm" aria-label={`Get the price of ${page.content.name}`}>Get price</SiteLink>}
           </li>
         ))}
       </ul>

@@ -53,7 +53,7 @@ type GlossaryArticlePageProps = {
 
 export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePageProps) {
   return (
-    <main className={styles.page} data-glossary-article>
+    <main id="main" className={styles.page} data-glossary-article>
       <article
         className={styles.article}
         itemScope

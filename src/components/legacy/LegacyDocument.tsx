@@ -9,7 +9,7 @@ export function LegacyDocument({ page }: LegacyDocumentProps) {
   return (
     <>
       <LegacyHeadAssets html={page.headAssetsHtml} />
-      <main
+      <main id="main"
         className="legacy-document"
         data-source-file={page.file}
         suppressHydrationWarning

@@ -123,26 +123,64 @@
 .heroNav {
   position: absolute;
   left: 50%;
-  bottom: 16px;
+  bottom: 8px;
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 2px;
   transform: translateX(-50%);
 }
 
+/* The dot stays 10px, but the thing a finger has to hit is 24px: the button is
+   transparent and the dot is drawn inside it. */
 .heroDot {
-  width: 10px;
-  height: 10px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.45);
+  background: none;
   cursor: pointer;
 }
 
+.heroDot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.45);
+  transition: width var(--tbb-dur-fast, 180ms) var(--tbb-ease, ease);
+}
+
 .heroDot[data-active] {
+  width: 42px;
+}
+
+.heroDot[data-active]::before {
   width: 28px;
   border-radius: 5px;
   background: #fff;
+}
+
+/* Slides move on their own, so there has to be a way to stop them. */
+.heroPause {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.2);
+  color: inherit;
+  cursor: pointer;
+}
+
+.heroPause svg {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
 }
 
 /* Buttons */
@@ -542,8 +580,8 @@
 .heroTitle { color: var(--slide-ink, #fff) !important; font-weight: 900 !important; }
 .heroGlass { filter: drop-shadow(0 24px 28px rgb(0 0 0 / 0.18)); }
 .heroSlide .heroActions :global(.ds-btn-secondary) { color: inherit; }
-.heroDot { background: color-mix(in srgb, currentColor 35%, transparent); }
-.heroDot[data-active] { background: currentColor; }
+.heroDot::before { background: color-mix(in srgb, currentColor 35%, transparent); }
+.heroDot[data-active]::before { background: currentColor; }
 .heroNav { color: #fff; }
 
 

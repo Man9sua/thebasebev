@@ -373,7 +373,7 @@ export function CheckoutPage() {
     return (
       <div className={`tbb ${styles.page}`}>
         <Header shopHref={shopHref} />
-        <main className={styles.success} aria-live="polite">
+        <main id="main" className={styles.success} aria-live="polite">
           <span className={styles.successMark} aria-hidden="true">✓</span>
           <h1 className={styles.title}>{completed === "invoice" ? "Order received" : "Request received"}</h1>
           <p>{completed === "invoice"
@@ -388,7 +388,7 @@ export function CheckoutPage() {
   return (
     <div className={`tbb ${styles.page}`}>
       <Header shopHref={shopHref} />
-      <main className={styles.main}>
+      <main id="main" className={styles.main}>
         <h1 className={styles.title}>Checkout</h1>
         {cancelled && <p className={styles.note} role="status">Payment was cancelled. Your basket has been kept.</p>}
         {!ready ? <p role="status">Preparing your basket…</p> : empty ? (

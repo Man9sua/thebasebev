@@ -95,7 +95,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
   const paired = pairedSkuPages(page);
 
   return (
-    <main className={styles.page} data-sku={content.sku ?? content.id} data-sku-name={content.name}>
+    <main id="main" className={styles.page} data-sku={content.sku ?? content.id} data-sku-name={content.name}>
       <PreviewFlag />
       <nav className={styles.crumbs} aria-label="Breadcrumb">
         <SiteLink href="/">Home</SiteLink>
