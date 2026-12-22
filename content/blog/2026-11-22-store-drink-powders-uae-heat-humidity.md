@@ -59,9 +59,9 @@ Record supplier, date, product and batch code in your receiving log, then move t
 
 Soft lumps that break under the scoop and dissolve normally usually mean the powder has picked up some moisture. Use that pack first and fix the storage. Hard cakes, colour change, an off smell, any sign of insects or mould, or a pack past its date should be discarded and reported to the supplier with the batch code. If in doubt, do not serve it.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Because production is local, stock does not travel a long import route before it reaches your store room. You can order from one pack and lead time starts from 15 days, so cafés can order in quantities they will use rather than holding months of stock. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. Ask our team for the specification and storage conditions of each product you list.
+The Base makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Because production is local, stock does not travel a long import route before it reaches your store room. You can order from one pack and lead time starts from 15 days, so cafés can order in quantities they will use rather than holding months of stock. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. Ask our team for the specification and storage conditions of each product you list.
 
 ## FAQ
 

@@ -22,7 +22,7 @@ For a GCC café the timing is practical:
 
 ## What is the standard dose for a cordial mojito and an iced tea?
 
-From THE BASE barista standard card:
+From The Base barista standard card:
 
 | Drink | Base | Liquid | Ice | Cup | Method |
 |---|---|---|---|---|---|
@@ -103,9 +103,9 @@ Calculated from the standard doses:
 
 Prep fruit before service and keep herbs chilled so a mocktail takes no longer to build than an iced latte.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry cordial, iced tea and jam bases at its own factory in the UAE. Products are Halal, HACCP and ISO 22000 certified, with 600+ flavours across 24 product lines and orders from one pack. Lead time starts from 15 days. The team develops signature drinks and helps cafés build a zero proof section around one cordial and one iced tea base. Freeze dried [garnish](/garnish) at 1 to 2 g per drink adds colour when fresh fruit is out of season.
+The Base makes dry cordial, iced tea and jam bases at its own factory in the UAE. Products are Halal, HACCP and ISO 22000 certified, with 600+ flavours across 24 product lines and orders from one pack. Lead time starts from 15 days. The team develops signature drinks and helps cafés build a zero proof section around one cordial and one iced tea base. Freeze dried [garnish](/garnish) at 1 to 2 g per drink adds colour when fresh fruit is out of season.
 
 ## FAQ
 
@@ -121,8 +121,8 @@ No. Shaking releases the carbonation and the drink goes flat. Stir the cordial b
 
 Yes. Dissolve the iced tea base in water at the 20 g to 150 ml ratio, chill, then shake individual portions with fruit or syrup to order.
 
-### Are THE BASE cordial and iced tea bases Halal?
+### Are The Base cordial and iced tea bases Halal?
 
-Yes. All THE BASE products are Halal certified and made in the UAE under HACCP and ISO 22000.
+Yes. All The Base products are Halal certified and made in the UAE under HACCP and ISO 22000.
 
 Request free samples of cordial and iced tea bases at [/contacts](/contacts) or taste them at the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.

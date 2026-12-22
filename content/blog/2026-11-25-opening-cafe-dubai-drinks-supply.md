@@ -61,9 +61,9 @@ A workable timeline for a café opening in six weeks:
 
 Budget for training stock. If five baristas each make every drink five times, a seven drink menu uses 175 cups of base before day one.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders at its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours in 24 product lines, used in 5,000+ outlets in 26 countries. For a café that is about to open:
+The Base makes dry beverage bases and pure powders at its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours in 24 product lines, used in 5,000+ outlets in 26 countries. For a café that is about to open:
 
 - Orders start from one pack, so the first order can match the first weeks of trade.
 - Lead time from 15 days.

@@ -69,9 +69,9 @@ Our flavour card lists **caramel, pistachio, banana, pomegranate, peach and cher
 
 A practical menu has three options: a classic Spanish latte, one nut or caramel version and one fruit version that changes with the season.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The [Raf](/raf-coffee) and [Cream Latte](/cream-latte) lines contain no coffee: the barista adds fresh espresso and the café keeps control of its coffee. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days and samples are free. For chains, the team develops signature drinks and custom bases and helps with menu development.
+The Base makes dry beverage bases in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The [Raf](/raf-coffee) and [Cream Latte](/cream-latte) lines contain no coffee: the barista adds fresh espresso and the café keeps control of its coffee. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days and samples are free. For chains, the team develops signature drinks and custom bases and helps with menu development.
 
 ## FAQ
 

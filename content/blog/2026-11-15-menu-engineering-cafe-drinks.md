@@ -78,9 +78,9 @@ Each extra drink built on a base you already stock adds menu choice without addi
 
 Every quarter, and after every seasonal launch. Compare the new matrix with the previous one: a star that slips into plowhorse usually means a cost or dose change, not a change in what guests want.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own UAE factory, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including [chocolate](/chocolate), [matcha](/matcha), chai latte, Raf and cream latte bases. Each base comes with a fixed dose, which makes the cost per cup on a recipe card exact. Orders start from one pack, so a café can trial a new drink without a large stock commitment, and lead time starts from 15 days. The team helps cafés and chains with menu development and signature drinks.
+The Base makes dry beverage bases and pure powders in its own UAE factory, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including [chocolate](/chocolate), [matcha](/matcha), chai latte, Raf and cream latte bases. Each base comes with a fixed dose, which makes the cost per cup on a recipe card exact. Orders start from one pack, so a café can trial a new drink without a large stock commitment, and lead time starts from 15 days. The team helps cafés and chains with menu development and signature drinks.
 
 ## FAQ
 

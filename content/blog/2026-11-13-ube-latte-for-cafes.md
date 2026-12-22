@@ -5,7 +5,7 @@ excerpt: What ube is, why the purple latte keeps trending, and how a café can a
 topic: product
 published: 2026-11-13
 cover: images/ube-premium-tin.jpg
-coverAlt: THE BASE Ube Premium 100 g tin, 100% purple yam powder
+coverAlt: The Base Ube Premium 100 g tin, 100% purple yam powder
 ---
 Ube is purple yam (*Dioscorea alata*), a root from the Philippines with a mild, nutty, vanilla-like taste and a colour no syrup can fake. In a café it works the way matcha does: a small dose of powder, whisked and topped with milk, gives a drink guests photograph before they taste it. If your menu already runs matcha, you can add an ube latte this week with the same bar tools.
 
@@ -43,9 +43,9 @@ At 5 g per drink, one 100 g tin makes 20 drinks. Your ingredient cost is the tin
 2. **Dirty ube latte.** A shot of espresso poured over an iced ube latte. Coffee guests get something new without leaving coffee.
 3. **Ube and coconut.** Swap dairy for coconut milk for a tropical, plant-based version.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes beverage bases and pure powders at its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. **Ube Premium** is our 100 g tin of 100% purple yam powder: no sugar, no colourants, no fillers. It is launching soon; cafés and distributors can ask for a free sample now and taste it at our showroom in Al Quoz, Dubai.
+The Base makes beverage bases and pure powders at its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. **Ube Premium** is our 100 g tin of 100% purple yam powder: no sugar, no colourants, no fillers. It is launching soon; cafés and distributors can ask for a free sample now and taste it at our showroom in Al Quoz, Dubai.
 
 ## FAQ
 

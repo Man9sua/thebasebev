@@ -63,9 +63,9 @@ Fixed costs make small events expensive per guest. US booking data shows the per
 
 Charge extras separately: branded cups, a signature drink named for the client, plant milk across the menu.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own UAE factory, with Halal, HACCP and ISO 22000 certification. Each base has a fixed dose per cup, so an event order can be calculated to the kilogram. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served hot or iced. You can order from one pack and lead time starts from 15 days, so a café can order for one event without extra stock. The team also develops signature drinks.
+The Base makes dry beverage bases and pure powders in its own UAE factory, with Halal, HACCP and ISO 22000 certification. Each base has a fixed dose per cup, so an event order can be calculated to the kilogram. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served hot or iced. You can order from one pack and lead time starts from 15 days, so a café can order for one event without extra stock. The team also develops signature drinks.
 
 ## FAQ
 

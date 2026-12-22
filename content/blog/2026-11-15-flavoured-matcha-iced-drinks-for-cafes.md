@@ -96,9 +96,9 @@ Blue matcha under a dark, salty sweet sesame layer. The most visual drink of the
 
 Yes, and many cafés keep both. Pure powder is for guests who order a plain matcha latte. Our standard for pure powders in an iced 12 oz drink is 4 g whisked in 40 ml water at 70°C, then 210 ml milk and 80 g ice. Flavoured bases cover the signature and seasonal side of the menu.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including flavoured matcha bases, pure matcha, butterfly pea and hojicha powders, [chai latte](/chai-latte) and frappe. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days, and the team helps cafés and chains build signature drinks and full menus.
+The Base makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including flavoured matcha bases, pure matcha, butterfly pea and hojicha powders, [chai latte](/chai-latte) and frappe. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days, and the team helps cafés and chains build signature drinks and full menus.
 
 ## FAQ
 

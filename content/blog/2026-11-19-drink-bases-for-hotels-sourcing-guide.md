@@ -48,9 +48,9 @@ For iced tea that also means 15 litres of water and 15 kg of ice per 100 cups. P
 3. **Pool bar**: cordial with sparkling water as a mocktail base, frappe at 35 g with 200 ml milk and 150 g ice, blended 30 seconds.
 4. **Kids menu and in room dining**: milkshake at 30 g with 200 ml milk and 100 g ice, blended 30 seconds.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE is a Dubai manufacturer of dry beverage bases and pure powders with its own factory in the UAE. Products are **Halal, HACCP and ISO 22000 certified**, with 600+ flavours across 24 product lines, supplied to 5,000+ outlets in 26 countries.
+The Base is a Dubai manufacturer of dry beverage bases and pure powders with its own factory in the UAE. Products are **Halal, HACCP and ISO 22000 certified**, with 600+ flavours across 24 product lines, supplied to 5,000+ outlets in 26 countries.
 
 For hotels this means orders from one pack, lead time from 15 days and free samples for a trial. Bases are medium sweet, work with plant milk and can be served iced. The team develops signature drinks and custom bases, helps with menu development, and runs masterclasses for groups of 20 or more, which suits training banquet and outlet staff together.
 
@@ -70,6 +70,6 @@ Ask for current Halal, HACCP and ISO 22000 certificates. Many hotel groups also 
 
 ### Can a hotel get a signature drink developed for its brand?
 
-Yes. THE BASE develops signature drinks and custom bases for chains and properties, starting from a flavour brief and samples.
+Yes. The Base develops signature drinks and custom bases for chains and properties, starting from a flavour brief and samples.
 
-Request free samples at [/contacts](/contacts) or visit the THE BASE showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples at [/contacts](/contacts) or visit the The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

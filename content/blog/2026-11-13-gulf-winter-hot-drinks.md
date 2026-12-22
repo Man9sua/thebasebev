@@ -5,7 +5,7 @@ excerpt: From November to February, evenings in the UAE and Saudi Arabia cool do
 topic: economics
 published: 2026-11-13
 cover: /images/hero-chocolate.webp
-coverAlt: Hot chocolate made with THE BASE chocolate base
+coverAlt: Hot chocolate made with The Base chocolate base
 ---
 Winter in the Gulf is short and mild, but it changes what guests order. From November to February the evenings cool down, terraces fill up, and hot drinks start to outsell iced ones after sunset. A café that switches part of its menu for these months catches demand that an all-iced menu leaves on the table.
 
@@ -41,9 +41,9 @@ Keep the menu short. For each winter drink you add, remove or pause one iced dri
 
 Work from cost per cup, not from the competitor's board. Add base, milk, cup, lid and any topping, then set the menu price so ingredients stay at the share of price you target for the rest of your menu. Toppings such as marshmallows, whipped cream or a chocolate drizzle cost little and let you charge more for the same drink.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE produces ready bases for [hot chocolate](/chocolate), [chai latte](/chai-latte), [raf coffee](/raf-coffee) and [cream latte](/cream-latte) at its own factory in the UAE, Halal, HACCP and ISO 22000 certified. The raf and cream latte bases contain no coffee: your barista adds fresh espresso, so the drink still tastes like your coffee. Bases are medium sweet, work with plant milk, and can also be served iced when the weather turns warm again.
+The Base produces ready bases for [hot chocolate](/chocolate), [chai latte](/chai-latte), [raf coffee](/raf-coffee) and [cream latte](/cream-latte) at its own factory in the UAE, Halal, HACCP and ISO 22000 certified. The raf and cream latte bases contain no coffee: your barista adds fresh espresso, so the drink still tastes like your coffee. Bases are medium sweet, work with plant milk, and can also be served iced when the weather turns warm again.
 
 ## FAQ
 

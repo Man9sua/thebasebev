@@ -62,9 +62,9 @@ Compare **cost per cup**, not price per kilogram or per litre.
 3. Leave one cup to stand for 10 minutes and check for settling.
 4. Time each build. Speed at peak hour counts as much as taste.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, from chai, chocolate and frappe to iced tea, cordial and sugar syrup, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days, and samples are free, so a café can run the side by side test above before committing to stock.
+The Base makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, from chai, chocolate and frappe to iced tea, cordial and sugar syrup, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days, and samples are free, so a café can run the side by side test above before committing to stock.
 
 ## FAQ
 
@@ -74,7 +74,7 @@ Yes, if the powder is mixed into the liquid first. Dry shake it with the milk, o
 
 ### Is a powder premix sweeter than syrup?
 
-It depends on the product. THE BASE bases are medium sweet, so taste at the standard dose before adding any syrup.
+It depends on the product. The Base bases are medium sweet, so taste at the standard dose before adding any syrup.
 
 ### Can a café use only powder bases and no syrups?
 

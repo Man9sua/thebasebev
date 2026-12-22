@@ -5,7 +5,7 @@ excerpt: How to calculate the real cost of a frappe, line by line, and why the c
 topic: economics
 published: 2026-11-13
 cover: /images/hero-frappe.webp
-coverAlt: Frappe made with THE BASE frappe base
+coverAlt: Frappe made with The Base frappe base
 ---
 A frappe looks cheap on paper: ice, milk, coffee, something sweet. In practice it is one of the drinks where cafés lose the most margin without noticing, because the real cost hides in waste, labour and inconsistency rather than in the ingredient invoice.
 
@@ -52,9 +52,9 @@ A powdered frappe base combines flavour, sweetness, milk solids and stabiliser i
 
 Make ten frappes each way on a normal shift. Record ingredients used, time per drink and every remake. Divide the totals by ten. That one-hour test gives you a real cost per cup for your café, which beats any supplier's claim, including ours.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes [frappe bases](/frappe) in classic and seasonal flavours at its own factory in the UAE, Halal, HACCP and ISO 22000 certified, and its drinks are served at 5,000 points of sale in 24+ markets. We can also develop a custom frappe for a chain's menu. Samples are free, so you can run the ten-cup test above with our base against your current recipe.
+The Base makes [frappe bases](/frappe) in classic and seasonal flavours at its own factory in the UAE, Halal, HACCP and ISO 22000 certified, and its drinks are served at 5,000 points of sale in 24+ markets. We can also develop a custom frappe for a chain's menu. Samples are free, so you can run the ten-cup test above with our base against your current recipe.
 
 ## FAQ
 

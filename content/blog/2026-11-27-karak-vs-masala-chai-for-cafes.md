@@ -74,9 +74,9 @@ Keep accents to a **maximum of two per drink**, so the spice of each base stays 
 
 Yes. Our bases work with plant milk at the same 150 ml, and they can be served iced. For an iced chai, dissolve the base fully in the milk first (dry shake it, or stir it into a little warm water) before pouring over ice, so no powder settles at the bottom of the cup.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The [chai latte range](/chai-latte) includes karak, saffron karak and masala bases, alongside [Raf](/raf-coffee), [chocolate](/chocolate) and 600+ other flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days, and the team helps cafés and chains build signature drinks and menus.
+The Base makes dry beverage bases in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The [chai latte range](/chai-latte) includes karak, saffron karak and masala bases, alongside [Raf](/raf-coffee), [chocolate](/chocolate) and 600+ other flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days, and the team helps cafés and chains build signature drinks and menus.
 
 ## FAQ
 
