@@ -333,8 +333,8 @@ export function DistributorsPage() {
               </div>
               <div className={styles.formLinks}>
                 <span className={styles.desktopOnly}>Prefer to talk?</span>
-                <a className={styles.formPhone} href="tel:+971586071080">
-                  +971 58 607 1080
+                <a className={styles.formPhone} href={`tel:${SITE_FACTS.phones.export.e164}`}>
+                  {SITE_FACTS.phones.export.label}
                 </a>
                 <a
                   className={styles.formCall}

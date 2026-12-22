@@ -31,6 +31,7 @@ import { useShopPaymentConfig } from "./useShopPaymentConfig";
 import { DeliveryPin, type Pin, type PinAddress } from "./DeliveryPin";
 import { EmbeddedPayment } from "./EmbeddedPayment";
 import styles from "./CheckoutPage.module.css";
+import { UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-terms";
 
 type Fields = {
   phone: string; name: string; email: string; businessType: string;
@@ -200,8 +201,16 @@ export function CheckoutPage() {
   }, [embeddedMode, ready, empty, signature, pricedItems, priceRequests, country, embedded?.signature, paymentConfig.mode]);
 
   // Our order details ride on the Stripe session, so they reach Odoo with the paid order.
+  // The Pay button lives inside Stripe's iframe, so a wrong TRN cannot be stopped
+  // the way the transfer path stops it. What we can do is refuse to carry it: a
+  // bad number in the order means an invoice to reissue, and the customer is told
+  // to fix it beside the payment form instead.
+  const invoiceFault = fields.invoice
+    ? !fields.company.trim() ? "company"
+      : fields.trn.trim() && !isTrn(fields.trn) ? "trn" : null
+    : null;
   const details: OrderDetails = useMemo(() => ({ business_type: fields.businessType, company: fields.invoice ? fields.company.trim() : "",
-    trn: fields.invoice ? normaliseTrn(fields.trn) : "", notes: driverNotes(fields.notes, pin) }), [fields, pin]);
+    trn: fields.invoice && isTrn(fields.trn) ? normaliseTrn(fields.trn) : "", notes: driverNotes(fields.notes, pin) }), [fields, pin]);
   // A silent failure here means a paid order that reaches Odoo with no company,
   // no TRN and no driver note, and nobody finds out. So the send is checked,
   // retried once, and logged when it still does not land.
@@ -247,7 +256,9 @@ export function CheckoutPage() {
           : (/^\+?[\d\s().-]{7,20}$/.test(value) ? undefined : "Enter a phone number with the country code.");
       case "name": return needsContact && !value ? "Enter your full name." : undefined;
       case "email": if (!needsContact) return; return !value ? "Enter your email." : isEmail(value) ? undefined : "Enter a valid email address.";
-      case "company": return values.invoice && invoiceMode && !value ? "Enter the company name for the invoice." : undefined;
+      // Was invoiceMode only, so a card payer who ticked "I need a tax invoice"
+      // was never asked for the company at all: the invoice had nobody to bill.
+      case "company": return values.invoice && !value ? "Enter the company name for the invoice." : undefined;
       case "trn": return values.invoice && value && !isTrn(value) ? "A TRN has 15 digits and starts with 100." : undefined;
       case "emirate": return needsContact && !value ? "Choose the emirate." : undefined;
       case "city": return needsContact && !value ? "Enter the area." : undefined;
@@ -292,7 +303,7 @@ export function CheckoutPage() {
 
     const phone = uae ? uaeMobileE164(fields.phone) : fields.phone.trim();
     const customer = { name: fields.name.trim(), phone, email: fields.email.trim(), businessType: fields.businessType || undefined,
-      company: fields.invoice ? fields.company.trim() || undefined : undefined, trn: fields.invoice && fields.trn ? normaliseTrn(fields.trn) : undefined,
+      company: fields.invoice ? fields.company.trim() || undefined : undefined, trn: fields.invoice && isTrn(fields.trn) ? normaliseTrn(fields.trn) : undefined,
       emirate: fields.emirate, city: fields.city.trim(), street: fields.street.trim(), unit: fields.unit.trim() || undefined,
       notes: driverNotes(fields.notes, pin) || undefined };
     setPending(true);
@@ -489,6 +500,13 @@ export function CheckoutPage() {
               {embeddedMode && (
                 <section id="checkout-payment" className={styles.block} aria-labelledby="checkout-payment-title">
                   <h2 id="checkout-payment-title"><Lock size={18} /> Payment and delivery</h2>
+                  {invoiceFault && (
+                    <p className={styles.error} role="alert">
+                      {invoiceFault === "company"
+                        ? "Enter the company name above before paying, or we cannot issue the tax invoice."
+                        : "Correct the TRN above before paying: this one will not go on the invoice."}
+                    </p>
+                  )}
                   {embeddedError ? (
                     <div className={styles.errorBlock} role="alert">
                       <p className={styles.error}>{embeddedError}</p>
@@ -564,7 +582,7 @@ export function CheckoutPage() {
                   <div className={styles.delivery}>
                     <strong>Standard, next working day</strong>
                     <span>{quote.shipping === null ? "To confirm" : quote.shipping === 0 ? "Free" : `${formatShopMoney(quote.shipping)} excl. VAT`}</span>
-                    <small>Arrives {estimate.label}. Free from AED 500.</small>
+                    <small>Arrives {estimate.label}. Free from {UAE_FREE_DELIVERY_FROM_LABEL}.</small>
                   </div>
                 )}
                 <dl className={styles.totals}>

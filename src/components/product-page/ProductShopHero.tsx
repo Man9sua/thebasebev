@@ -10,6 +10,7 @@ import { SITE_FACTS } from "@/content/site-facts";
 import { LINE_HERO } from "@/data/line-hero";
 import { Calendar, Mail, WhatsAppIcon } from "@/components/site/Icons";
 import styles from "./ProductShopHero.module.css";
+import { UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-terms";
 
 export function ProductShopHero({ slug, title, lead, specification }: {
   slug: string;
@@ -55,7 +56,7 @@ export function ProductShopHero({ slug, title, lead, specification }: {
         </div>
         {specification && <a className={styles.specification} href={specification} download>Download spec sheet (PDF)</a>}
         {country === "AE" && <ul className={styles.benefits}>
-          <li>Weekday orders delivered the next day</li><li>Free delivery on product orders from AED 500</li>
+          <li>Weekday orders delivered the next day</li><li>Free delivery on product orders from {UAE_FREE_DELIVERY_FROM_LABEL}</li>
         </ul>}
       </div>
     </section>

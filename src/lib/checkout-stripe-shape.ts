@@ -3,8 +3,9 @@
 // amount already includes its 5% VAT, because Stripe cannot attach a manual tax
 // rate to a shipping rate. Totals stay identical to the server quote.
 
+import { UAE_FREE_DELIVERY_FROM_LABEL } from "./uae-terms";
 export const CHECKOUT_PROTOCOL = "3";
-export const CHECKOUT_SUBMIT_TEXT = "Next working day delivery in the UAE. Free from AED 500";
+export const CHECKOUT_SUBMIT_TEXT = `Next working day delivery in the UAE. Free from ${UAE_FREE_DELIVERY_FROM_LABEL}`;
 // An unpaid session expires after one hour; the expiry webhook turns it into an abandoned-cart lead.
 export const SESSION_LIFETIME_SECONDS = 60 * 60;
 
