@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { PRODUCTS } from "@/data/products";
-import { PRODUCT_HITS, resultLabel, searchSite } from "@/lib/site-search";
+import { MAX_RESULTS, PRODUCT_HITS, resultLabel, searchAll } from "@/lib/site-search";
 import { useOverlay } from "./useOverlay";
 import styles from "./Overlay.module.css";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -24,7 +24,8 @@ export function SiteSearch({
   const [query, setQuery] = useState("");
   useOverlay(open, onClose, panelRef, inputRef);
 
-  const results = useMemo(() => (query.trim() ? searchSite(query) : PRODUCT_HITS.slice(0, 6)), [query]);
+  const matches = useMemo(() => (query.trim() ? searchAll(query) : PRODUCT_HITS.slice(0, 6)), [query]);
+  const results = matches.slice(0, MAX_RESULTS);
 
   const close = () => {
     setQuery("");
@@ -65,7 +66,7 @@ export function SiteSearch({
         </div>
 
         <span className="tbb-label" style={{ marginTop: "1.5rem", display: "block" }}>
-          {query.trim() ? resultLabel(results.length) : "Popular"}
+          {query.trim() ? resultLabel(matches.length) : "Popular"}
         </span>
 
         {results.length > 0 ? (
@@ -94,6 +95,11 @@ export function SiteSearch({
                 </SiteLink>
               </span>
             ))}
+            {matches.length > results.length && (
+              <SiteLink href={`/shop?search=${encodeURIComponent(query.trim())}`} className={`${styles.seeAll} ds-btn-secondary`} onClick={close}>
+                See all in the shop
+              </SiteLink>
+            )}
           </div>
         ) : (
           <div className={styles.empty}>

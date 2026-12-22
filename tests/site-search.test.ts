@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { SHOP_PRODUCTS } from "../src/data/shop";
 import { HIDDEN_LINES } from "../src/lib/line-order";
-import { resultLabel, searchSite } from "../src/lib/site-search";
+import { matchByWords, searchWords } from "../src/lib/search-text";
+import { MAX_RESULTS, resultLabel, searchAll, searchSite } from "../src/lib/site-search";
 
 const listed = SHOP_PRODUCTS.filter((product) => !HIDDEN_LINES.has(product.slug));
 
@@ -36,17 +37,44 @@ test("the result count reads correctly", () => {
   assert.equal(resultLabel(2), "2 results");
 });
 
-test("a misspelt flavour still finds the product", () => {
-  for (const typo of ["choclate", "chocolat", "mathca", "carmel", "pistachio"]) {
-    assert.ok(searchSite(typo).length > 0, `${typo} found nothing`);
+test("a one-letter typo in any catalogue word still finds that word", () => {
+  const names = listed.flatMap((product) => product.flavors.map((flavour) => `${product.name} ${flavour}`));
+  const vocabulary = [...new Set(names.flatMap(searchWords))].filter((word) => word.length >= 5 && !/\d/.test(word));
+  const missed: string[] = [];
+  for (const word of vocabulary) {
+    for (let index = 0; index < word.length; index += 1) {
+      const typos = [word.slice(0, index) + word.slice(index + 1), word.slice(0, index) + word[index] + word.slice(index)];
+      if (index) typos.push(word.slice(0, index - 1) + word[index] + word[index - 1] + word.slice(index + 1));
+      for (const typo of typos) if (!searchAll(typo).length) missed.push(`${word}: ${typo}`);
+    }
   }
-  assert.equal(searchSite("choclate")[0]?.name.toLowerCase().includes("chocolate"), true);
-  assert.equal(searchSite("mathca")[0]?.name.toLowerCase().includes("matcha"), true);
+  assert.deepEqual(missed, []);
 });
 
-test("typo tolerance never outranks a real match, and never catches nonsense", () => {
-  const exact = searchSite("chocolate");
-  assert.equal(exact[0]?.name.toLowerCase().includes("chocolate"), true, "An exact query is answered exactly");
-  assert.equal(searchSite("xqzyw").length, 0, "Nonsense still finds nothing");
-  assert.equal(searchSite("abc").length, 0, "Three letters are too short to guess at");
+test("typos lead to the right product", () => {
+  for (const [query, expected] of [["choclate", "Chocolate"], ["safron", "Saffron"], ["matca", "Matcha"], ["hazlenut", "Hazelnut"], ["milkshake safron", "Milkshake Saffron"]]) {
+    assert.ok(searchSite(query)[0]?.name.includes(expected), `${query}: ${searchSite(query)[0]?.name}`);
+  }
+});
+
+test("accents are optional", () => {
+  const plainHits = searchSite("creme brulee").map((hit) => hit.name);
+  assert.ok(plainHits.length > 0);
+  assert.deepEqual(plainHits, searchSite("Crème Brûlée").map((hit) => hit.name));
+});
+
+test("unrelated words do not turn into products", () => {
+  for (const query of ["pizza", "zzzzqq", "halal"]) assert.deepEqual(searchAll(query), [], query);
+});
+
+test("nothing is cut off silently", () => {
+  assert.equal(searchSite("chocolate").length, MAX_RESULTS);
+  assert.ok(searchAll("chocolate").length > MAX_RESULTS);
+});
+
+test("the shop finds words in any order and keeps exact matches free of guesses", () => {
+  const skus = listed.flatMap((product) => product.flavors.map((flavour) => `${product.name} ${flavour}`));
+  assert.deepEqual(matchByWords(skus, "mango iced tea", searchWords), ["Iced Tea Mango"]);
+  assert.ok(matchByWords(skus, "saffron", searchWords).every((name) => name.includes("Saffron")));
+  assert.equal(matchByWords(skus, " ", searchWords).length, skus.length);
 });

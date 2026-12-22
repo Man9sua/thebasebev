@@ -15,6 +15,7 @@ import { ShopPackImage } from "./ShopPackImage";
 import { Plus, WhatsAppIcon } from "@/components/site/Icons";
 import { LINE_HERO } from "@/data/line-hero";
 import { HIDDEN_LINES, NO_PHOTO_LINES } from "@/lib/line-order";
+import { matchByWords, searchWords } from "@/lib/search-text";
 import styles from "./ShopSkuGrid.module.css";
 
 
@@ -29,7 +30,7 @@ const TYPES = [
 const skuPaths = skuPathData as Record<string, string>;
 const skuFronts = skuFrontData as Record<string, string>;
 
-type Sku = { key: string; product: ShopProduct; flavor: string; name: string; pack: string; amount: number | null; href: string | null; front: string | null; text: string };
+type Sku = { key: string; product: ShopProduct; flavor: string; name: string; pack: string; amount: number | null; href: string | null; front: string | null; words: readonly string[] };
 
 const LISTED = SHOP_PRODUCTS.filter((product) => !HIDDEN_LINES.has(product.slug));
 
@@ -46,7 +47,7 @@ const SKUS: readonly Sku[] = LISTED.flatMap((product) => {
       amount: getShopUnitAmount(product.slug, undefined, flavor),
       href: skuPaths[`${product.slug}|${flavor}`] ?? null,
       front: skuFronts[`${product.slug}|${flavor}`] ?? null,
-      text: `${name} ${product.slug}`.toLowerCase(),
+      words: searchWords(`${name} ${product.slug}`),
     };
   });
 });
@@ -80,8 +81,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
   const search = query.trim().toLowerCase();
   const visible = useMemo(() => {
     const typeSlugs = TYPES.find((entry) => entry.id === type)?.slugs as readonly string[] | undefined;
-    return SKUS.filter((sku) => (!search || sku.text.includes(search))
-      && (line === "all" || sku.product.slug === line)
+    return matchByWords(SKUS, search, (sku) => sku.words).filter((sku) => (line === "all" || sku.product.slug === line)
       && (!typeSlugs || typeSlugs.includes(sku.product.slug))
       && (pack === "all" || sku.pack === pack));
   }, [search, line, type, pack]);
