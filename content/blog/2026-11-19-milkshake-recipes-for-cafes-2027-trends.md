@@ -72,9 +72,9 @@ Blend until smooth and pour into a 12 oz glass. Garnish with a fresh lychee and 
 3. **Faster service.** Blending takes 30 seconds, with no scooping or thawing.
 4. **Easy rotation.** You can swap the trend accent each season without retraining the team.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry [milkshake bases](/milkshake) in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Our bases are medium sweet, work with plant milk, and suit blended and iced serves. Cafés can finish shakes with our [garnishes](/garnish) and [toppings](/topping). You can order from one pack, lead time starts from 15 days, and we send free samples. Our team also helps with menu development and can build a custom base for chains.
+The Base makes dry [milkshake bases](/milkshake) in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Our bases are medium sweet, work with plant milk, and suit blended and iced serves. Cafés can finish shakes with our [garnishes](/garnish) and [toppings](/topping). You can order from one pack, lead time starts from 15 days, and we send free samples. Our team also helps with menu development and can build a custom base for chains.
 
 ## FAQ
 
@@ -84,7 +84,7 @@ Use 30 g of base with 200 ml milk and 100 g ice for a 12 oz cup. Blend for 30 se
 
 ### Can I make these milkshakes with plant milk?
 
-Yes. THE BASE milkshake bases work with plant milk. Keep the same 200 ml volume so the texture stays consistent.
+Yes. The Base milkshake bases work with plant milk. Keep the same 200 ml volume so the texture stays consistent.
 
 ### Do I need ice cream for a café milkshake?
 

@@ -73,9 +73,9 @@ Toppings fail when they are made too early or in too large a batch.
 
 Yes. A dry base is stock you can open as you need it, with one weighed dose per cup. A drink built from several fresh components (sauce, purée, syrup and garnish) has more items that spoil and more steps where a dose goes wrong.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Every base has a fixed dose, cup size and method, so a café can measure waste against a standard. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. Orders start from one pack, so a café can order in line with sales, and lead time starts from 15 days. The team also runs masterclasses for groups of 20+.
+The Base makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Every base has a fixed dose, cup size and method, so a café can measure waste against a standard. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. Orders start from one pack, so a café can order in line with sales, and lead time starts from 15 days. The team also runs masterclasses for groups of 20+.
 
 ## FAQ
 

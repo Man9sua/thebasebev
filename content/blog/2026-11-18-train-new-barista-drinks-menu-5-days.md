@@ -77,9 +77,9 @@ Run a test ticket of ten mixed drinks across all four methods and check:
 
 Sign off method by method. A trainee who passes steam and shake but not blend works hot and iced until blend is retested. After sign off, keep a gram recipe card at every station and weigh one finished drink per shift.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own UAE factory: 600+ flavours across 24 product lines, Halal, HACCP and ISO 22000 certified. Bases are medium sweet, work with plant milk and can be served iced, so one base covers hot and cold lines. The team helps with menu development and runs masterclasses for groups of 20+.
+The Base makes dry beverage bases and pure powders in its own UAE factory: 600+ flavours across 24 product lines, Halal, HACCP and ISO 22000 certified. Bases are medium sweet, work with plant milk and can be served iced, so one base covers hot and cold lines. The team helps with menu development and runs masterclasses for groups of 20+.
 
 ## FAQ
 
@@ -93,10 +93,10 @@ Scales. A scoop holds a different weight depending on how the powder settles, wh
 
 ### Can the same base be used for hot and iced drinks?
 
-Yes. THE BASE bases can be steamed or served iced; only the dose, liquid and ice change.
+Yes. The Base bases can be steamed or served iced; only the dose, liquid and ice change.
 
-### Does THE BASE train café staff?
+### Does The Base train café staff?
 
-Yes. THE BASE runs masterclasses for groups of 20+ and helps cafés and chains with menu development.
+Yes. The Base runs masterclasses for groups of 20+ and helps cafés and chains with menu development.
 
 Request free samples at [/contacts](/contacts) or visit the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.

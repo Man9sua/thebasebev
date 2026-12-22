@@ -63,9 +63,9 @@ Ask for these before the first order and keep them on file for inspections:
 
 A supplier with a working ISO 22000 system should be able to send all of this quickly. Long delays are a signal worth noting.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE. Production is **Halal, HACCP and ISO 22000 certified**. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries.
+The Base makes dry beverage bases and pure powders in its own factory in the UAE. Production is **Halal, HACCP and ISO 22000 certified**. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries.
 
 For buyers this means:
 
@@ -89,7 +89,7 @@ ISO 22000 includes HACCP and adds a full management system with third party audi
 
 No. ISO 22000 alone is not GFSI benchmarked. FSSC 22000, which is based on ISO 22000, is GFSI approved.
 
-### Can I see THE BASE certificates before ordering?
+### Can I see The Base certificates before ordering?
 
 Yes. Ask sales@thebasebev.com for the Halal, HACCP and ISO 22000 certificates along with specifications for the products you plan to trial.
 

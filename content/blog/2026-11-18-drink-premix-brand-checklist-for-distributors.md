@@ -45,7 +45,7 @@ Ask for:
 
 ## How do you calculate yield per kilo?
 
-Price per kilo means little until you convert it into drinks. Use the brand's own standard dose. Here are the doses from THE BASE bar standard and what they give per 1 kg bag:
+Price per kilo means little until you convert it into drinks. Use the brand's own standard dose. Here are the doses from The Base bar standard and what they give per 1 kg bag:
 
 | Base | Dose | Liquid | Cup | Drinks per 1 kg |
 |---|---|---|---|---|
@@ -66,11 +66,11 @@ Distributors win reorders when the drink tastes the same in every outlet. Check 
 3. Training for your sales team and for client baristas.
 4. Custom or signature drinks for key accounts that want something no one else on the street sells.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE is a Dubai based B2B manufacturer of dry beverage bases and pure powders with its own factory in the UAE. The company is **Halal, HACCP and ISO 22000 certified** and makes **600+ flavours across 24 product lines**, from [chai latte](/chai-latte) and [frappe](/frappe) to [iced tea](/iced-tea), cordials, toppings and matcha. Its products are used in **5,000+ outlets in 26 countries**.
+The Base is a Dubai based B2B manufacturer of dry beverage bases and pure powders with its own factory in the UAE. The company is **Halal, HACCP and ISO 22000 certified** and makes **600+ flavours across 24 product lines**, from [chai latte](/chai-latte) and [frappe](/frappe) to [iced tea](/iced-tea), cordials, toppings and matcha. Its products are used in **5,000+ outlets in 26 countries**.
 
-For distributors this means orders **from one pack**, lead time **from 15 days**, free samples for account trials, and a fixed dosing standard for every product. THE BASE develops signature drinks and custom bases for chains, helps with menu development, and runs masterclasses for groups of 20+ people, which distributors can use to activate their own client base.
+For distributors this means orders **from one pack**, lead time **from 15 days**, free samples for account trials, and a fixed dosing standard for every product. The Base develops signature drinks and custom bases for chains, helps with menu development, and runs masterclasses for groups of 20+ people, which distributors can use to activate their own client base.
 
 ## FAQ
 
@@ -78,16 +78,16 @@ For distributors this means orders **from one pack**, lead time **from 15 days**
 
 Check how the certificate is issued. Many certificates list products by name, so confirm every SKU you plan to import appears on it before the first shipment.
 
-### Is there a minimum order to start distributing THE BASE?
+### Is there a minimum order to start distributing The Base?
 
 No. Orders start from one pack, so a distributor can start with a mixed trial order and scale by SKU once accounts reorder.
 
 ### How many drinks does 1 kg of premix make?
 
-It depends on the dose. At THE BASE standard doses, 1 kg of chai latte base makes 40 drinks of 8 oz, and 1 kg of iced tea base makes 50 drinks of 12 oz.
+It depends on the dose. At The Base standard doses, 1 kg of chai latte base makes 40 drinks of 8 oz, and 1 kg of iced tea base makes 50 drinks of 12 oz.
 
-### Can THE BASE create a product for one of my key accounts?
+### Can The Base create a product for one of my key accounts?
 
-Yes. THE BASE develops custom bases and signature drinks for chains, and the request can come through the distributor.
+Yes. The Base develops custom bases and signature drinks for chains, and the request can come through the distributor.
 
 Request free samples at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday from 9:00 to 18:00.

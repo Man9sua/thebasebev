@@ -59,9 +59,9 @@ Price per kilogram means little on its own. Compare cost per cup at your tested 
 - No answer on lead time, or a lead time that changes with every order
 - A supplier that cannot tell you where the product is made
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE. Production is Halal, HACCP and ISO 22000 certified. The range covers 600+ flavours across 24 product lines, from [chai latte](/chai-latte) and [frappe](/frappe) to [iced tea](/iced-tea), and is used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days, and samples are free. Bases are medium sweet, work with plant milk and can be served iced. The team develops custom bases and signature drinks for chains, helps with menu development and runs masterclasses for groups of 20+.
+The Base makes dry beverage bases and pure powders in its own factory in the UAE. Production is Halal, HACCP and ISO 22000 certified. The range covers 600+ flavours across 24 product lines, from [chai latte](/chai-latte) and [frappe](/frappe) to [iced tea](/iced-tea), and is used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days, and samples are free. Bases are medium sweet, work with plant milk and can be served iced. The team develops custom bases and signature drinks for chains, helps with menu development and runs masterclasses for groups of 20+.
 
 ## FAQ
 

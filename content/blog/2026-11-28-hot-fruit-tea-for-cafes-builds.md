@@ -96,15 +96,15 @@ Weigh the base for the pot exactly as for a cup. A weak teapot is the most commo
 
 Our pairing card lists **strawberry, watermelon, sea buckthorn, honey, citrus and ginger** as the strongest accents. The range covers six flavours: strawberry watermelon, lemon ginger honey, pomegranate rose, mango passion fruit, sea buckthorn orange and apple cinnamon cardamom. Two or three are enough for a winter list. A 1 to 2 g dusting of freeze dried [garnish](/garnish) works on the granita.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases in its own UAE factory, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including fruit tea, [iced tea](/iced-tea) and [cordial](/cordial), used in 5,000+ outlets in 26 countries. Order from one pack, lead time from 15 days, free samples. The team also develops custom flavours and signature drinks for chains.
+The Base makes dry beverage bases in its own UAE factory, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including fruit tea, [iced tea](/iced-tea) and [cordial](/cordial), used in 5,000+ outlets in 26 countries. Order from one pack, lead time from 15 days, free samples. The team also develops custom flavours and signature drinks for chains.
 
 ## FAQ
 
 ### Does fruit tea contain caffeine?
 
-Yes, if it is made with black tea. THE BASE fruit tea base contains black tea, so do not list it as caffeine free.
+Yes, if it is made with black tea. The Base fruit tea base contains black tea, so do not list it as caffeine free.
 
 ### Can fruit tea be served iced?
 

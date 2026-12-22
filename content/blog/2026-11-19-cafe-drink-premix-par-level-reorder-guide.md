@@ -84,9 +84,9 @@ Store bases sealed and dry, and rotate stock first in, first out.
 - **Dose drift.** Over scooping 5 g on a 25 g dose raises usage 20%. Fix the recipe card first; see our [frappe](/frappe) page for a standard build.
 - **One par for all outlets.** Each location needs its own numbers.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE is a Dubai based manufacturer of dry beverage bases and pure powders with its own factory in the UAE, certified Halal, HACCP and ISO 22000. You can order **from one pack** and lead time starts **from 15 days**, so a café can order to its real par instead of a supplier's case quantity. The range covers 600+ flavours across 24 product lines, including [Chai Latte](/chai-latte), [Iced Tea](/iced-tea) and [Chocolate](/chocolate). Every base has a standard dose, so usage is predictable.
+The Base is a Dubai based manufacturer of dry beverage bases and pure powders with its own factory in the UAE, certified Halal, HACCP and ISO 22000. You can order **from one pack** and lead time starts **from 15 days**, so a café can order to its real par instead of a supplier's case quantity. The range covers 600+ flavours across 24 product lines, including [Chai Latte](/chai-latte), [Iced Tea](/iced-tea) and [Chocolate](/chocolate). Every base has a standard dose, so usage is predictable.
 
 ## FAQ
 
@@ -102,8 +102,8 @@ No. Par level is the stock you want after a delivery; reorder point is the lower
 
 Shelf life depends on the product, so follow the best before date on each pack and keep it sealed and dry.
 
-### Is there a minimum order with THE BASE?
+### Is there a minimum order with The Base?
 
 No. You can order from one pack, lead time starts from 15 days and free samples are available.
 
-Request free samples at [/contacts](/contacts) or visit the THE BASE showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.
+Request free samples at [/contacts](/contacts) or visit the The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.

@@ -38,7 +38,7 @@ Involve the people who make and sell the drink: your head barista, one floor sta
 
 ## Which doses should you use for the test?
 
-Use the supplier's standard, not your current recipe adjusted by feel. For reference, these are the standard builds THE BASE uses for its bases:
+Use the supplier's standard, not your current recipe adjusted by feel. For reference, these are the standard builds The Base uses for its bases:
 
 - **Chai Latte**: 25 g base, 150 ml milk or water, 8 oz cup, steamed or stirred
 - **Raf**: 20 g base, 200 ml milk, 20 ml espresso, 8 oz cup, steamed
@@ -63,9 +63,9 @@ Use a 1 to 5 score on the same sheet for every cup:
 
 A product that wins the tasting can still fail in operations. Before ordering, check lead time against the stock you can hold, whether the next batch will match the sample, and whether the supplier helps with recipe cards and staff training.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, certified Halal, HACCP and ISO 22000. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Samples are free, you can order from one pack, and lead time starts from 15 days.
+The Base makes dry beverage bases and pure powders in its own factory in the UAE, certified Halal, HACCP and ISO 22000. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Samples are free, you can order from one pack, and lead time starts from 15 days.
 
 Every base has a standard dose, so a trial can be run exactly as described above. The [Raf base](/raf-coffee) contains no coffee, so you test it with your own espresso. Bases are medium sweet, work with plant milk and can be served iced. You can compare lines such as [chai latte](/chai-latte) and [frappe](/frappe) in one tasting at the Al Quoz showroom. For chains, the team also develops custom bases and signature drinks after the trial stage.
 

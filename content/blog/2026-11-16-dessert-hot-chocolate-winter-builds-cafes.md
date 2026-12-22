@@ -68,9 +68,9 @@ Yes. A banana bread hojicha gives the same dessert profile with roasted tea inst
 
 It gives non chocolate drinkers a seasonal option and uses the same steaming routine as the rest of the list.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes dry beverage bases in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The flavoured lines used above sit in the [chocolate range](/chocolate) and the [Raf range](/raf-coffee); hojicha and other pure tea powders sit with [matcha](/matcha). There are 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries.
+The Base makes dry beverage bases in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The flavoured lines used above sit in the [chocolate range](/chocolate) and the [Raf range](/raf-coffee); hojicha and other pure tea powders sit with [matcha](/matcha). There are 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries.
 
 For cafés, the practical terms are: orders from one pack, lead time from 15 days and free samples. Bases are medium sweet, work with plant milk and can also be served iced. For chains, the team develops signature drinks and custom bases, helps with menu development and runs masterclasses for groups of 20+.
 
@@ -82,7 +82,7 @@ These builds use 60 to 65°C. That range keeps the milk sweet and the chocolate 
 
 ### Can dessert hot chocolates be made with oat or almond milk?
 
-Yes. THE BASE bases work with plant milk, so the same doses apply. Check the fill on the first cups, since plant milks foam differently.
+Yes. The Base bases work with plant milk, so the same doses apply. Check the fill on the first cups, since plant milks foam differently.
 
 ### How many winter dessert drinks should a café add?
 

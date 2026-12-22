@@ -55,9 +55,9 @@ Run the numbers for one month before you change the menu:
 
 If swaps are a small share of orders, a tiered upcharge is usually enough. If they are a large share, folding the cost into the menu causes less friction than a modifier on half your tickets. Whichever model you pick, keep the base dose and milk volume the same and test each drink with the exact plant milk you stock.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE bases are medium sweet, work with plant milk and can be served iced, so a café keeps one recipe per drink and swaps only the milk. The [Raf](/raf-coffee) and Cream Latte bases contain no coffee; the barista adds fresh espresso. The [chai latte](/chai-latte) base works with milk or water, and the [matcha](/matcha) range covers flavoured bases and pure powders. Order from one pack, lead time from 15 days, and free samples to test with your own plant milk.
+The Base bases are medium sweet, work with plant milk and can be served iced, so a café keeps one recipe per drink and swaps only the milk. The [Raf](/raf-coffee) and Cream Latte bases contain no coffee; the barista adds fresh espresso. The [chai latte](/chai-latte) base works with milk or water, and the [matcha](/matcha) range covers flavoured bases and pure powders. Order from one pack, lead time from 15 days, and free samples to test with your own plant milk.
 
 ## FAQ
 
@@ -67,7 +67,7 @@ It can, but the charge should match the milk volume. A tiered upcharge by cup si
 
 ### Do premix bases work with oat or almond milk?
 
-THE BASE milk based lines work with plant milk, hot or iced. Test with the plant milk you stock, since brands differ in sweetness and foam.
+The Base milk based lines work with plant milk, hot or iced. Test with the plant milk you stock, since brands differ in sweetness and foam.
 
 ### Is it better to make plant milk free for everyone?
 

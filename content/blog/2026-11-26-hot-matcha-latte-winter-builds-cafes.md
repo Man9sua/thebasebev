@@ -83,9 +83,9 @@ This build uses 280 ml milk, a bigger serve than the 8 oz standard, so test the 
 
 Our flavour pairing card lists **white chocolate, vanilla, coconut, mango, strawberry and butterfly pea** for matcha. Keep to a maximum of two flavour accents per drink, and add a freeze dried [garnish](/garnish) at 1 to 2 g if you want colour on the foam.
 
-## Where THE BASE fits
+## Where The Base fits
 
-THE BASE makes flavoured [matcha bases](/matcha) and pure powders, including matcha, hojicha and butterfly pea, at its own factory in the UAE. Production is Halal, HACCP and ISO 22000 certified. The range covers 600+ flavours across 24 product lines, from matcha to [chai latte](/chai-latte) and chocolate, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced, so one product covers the hot winter list and the iced summer list. You can order from one pack, lead time starts from 15 days, and samples are free.
+The Base makes flavoured [matcha bases](/matcha) and pure powders, including matcha, hojicha and butterfly pea, at its own factory in the UAE. Production is Halal, HACCP and ISO 22000 certified. The range covers 600+ flavours across 24 product lines, from matcha to [chai latte](/chai-latte) and chocolate, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced, so one product covers the hot winter list and the iced summer list. You can order from one pack, lead time starts from 15 days, and samples are free.
 
 ## FAQ
 
@@ -99,6 +99,6 @@ With a matcha base, 20 g with 200 ml milk in an 8 oz cup. With pure matcha powde
 
 ### Can hot matcha be made with oat or almond milk?
 
-Yes. THE BASE matcha bases work with plant milk at the same volume. Plant milks foam differently, so check the fill on your first cups.
+Yes. The Base matcha bases work with plant milk at the same volume. Plant milks foam differently, so check the fill on your first cups.
 
 Request free samples of our matcha bases at [/contacts](/contacts), or taste these builds at the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
