@@ -32,8 +32,11 @@ for (const code of expectedCodes) {
     assert.equal(countryPaths.countryPath("/ae/rnd#rnd-form", code), `${prefix}/rnd#rnd-form`);
     assert.equal(countryPaths.countryPath("/", code), prefix);
     assert.equal(countryPaths.countryCodeFromPath(`${prefix}/shop`), code);
-    assert.equal(countryPaths.toDefaultCountryPath(`${prefix}/milkshake`), "/ae/milkshake");
-    assert.equal(countryPaths.toDefaultCountryPath(prefix), "/ae");
+    // A market built as its own site keeps its documents; the rest reuse the
+    // UAE's, which is what the Worker looks up.
+    const document = SELF_RENDERED_MARKETS.includes(code) ? prefix : "/ae";
+    assert.equal(countryPaths.toDefaultCountryPath(`${prefix}/milkshake`), `${document}/milkshake`);
+    assert.equal(countryPaths.toDefaultCountryPath(prefix), document);
   });
 }
 
@@ -174,14 +177,17 @@ test("Tilda blog and glossary URLs answer with one 301 to /ae/blog and /ae/gloss
 test("all country documents reuse one existing HTML asset and retain preview headers", async () => {
   const worker = workerForTest();
   for (const code of expectedCodes) {
+    // A market with its own site is served its own document; every other one
+    // is served the UAE's.
+    const document = SELF_RENDERED_MARKETS.includes(code) ? code.toLowerCase() : "ae";
     const assetRequests: string[] = [];
     const environment: WorkerEnvironment = {
       APP_ENV: "staging",
       ASSETS: { async fetch(request) {
         const url = new URL(request.url);
         assetRequests.push(`${url.pathname}${url.search}`);
-        return url.pathname === "/__static_pages/ae/milkshake.html"
-          ? new Response('<link rel="canonical" href="https://thebasebev.com/ae/milkshake"><h1>Milkshake</h1>')
+        return url.pathname === `/__static_pages/${document}/milkshake.html`
+          ? new Response(`<link rel="canonical" href="https://thebasebev.com/${document}/milkshake"><h1>Milkshake</h1>`)
           : new Response("Missing", { status: 404 });
       } },
     };
@@ -194,8 +200,8 @@ test("all country documents reuse one existing HTML asset and retain preview hea
       CONTENT_SECURITY_POLICY_REPORT_ONLY,
       code,
     );
-    assert.match(await response.text(), /https:\/\/thebasebev.com\/ae\/milkshake/);
-    assert.deepEqual(assetRequests, [`/${code.toLowerCase()}/milkshake?utm_source=chatgpt.com`, "/__static_pages/ae/milkshake.html?utm_source=chatgpt.com"]);
+    assert.match(await response.text(), new RegExp(`https://thebasebev.com/${document}/milkshake`));
+    assert.deepEqual(assetRequests, [`/${code.toLowerCase()}/milkshake?utm_source=chatgpt.com`, `/__static_pages/${document}/milkshake.html?utm_source=chatgpt.com`]);
   }
 });
 
@@ -332,5 +338,42 @@ test("the sitemap lists the Arabic pages with both sides of the pair", async () 
     const languages = entry.alternates?.languages as Record<string, string> | undefined;
     assert.equal(languages?.["ar-SA"], arabicUrl(page.slug));
     assert.ok(languages?.["en-SA"]?.startsWith("https://thebasebev.com/sa"));
+  }
+});
+
+test("a market built as its own site keeps its own documents in the Worker", async () => {
+  // This is what broke in production: the Worker mapped every market onto the
+  // UAE before looking an asset up, so /sa served Dubai's page and /sa/ar had
+  // no page at all. The rewrite list and this mapper have to agree.
+  assert.equal(countryPaths.toDefaultCountryPath("/sa"), "/sa");
+  assert.equal(countryPaths.toDefaultCountryPath("/sa/contacts"), "/sa/contacts");
+  assert.equal(countryPaths.toDefaultCountryPath("/sa/ar/samples"), "/sa/ar/samples");
+  assert.equal(countryPaths.toDefaultCountryPath("/kw/contacts"), "/ae/contacts");
+  assert.equal(countryPaths.toDefaultCountryPath("/contacts"), "/contacts");
+
+  const worker = workerForTest();
+  const asked: string[] = [];
+  const environment = {
+    APP_ENV: "staging" as const,
+    ASSETS: {
+      async fetch(request: Request) {
+        const { pathname } = new URL(request.url);
+        asked.push(pathname);
+        return pathname.startsWith("/__static_pages/")
+          ? new Response("<!doctype html>", { status: 200, headers: { "Content-Type": "text/html" } })
+          : new Response(null, { status: 404 });
+      },
+    },
+  };
+
+  for (const [requested, document] of [
+    ["/sa/contacts", "/__static_pages/sa/contacts.html"],
+    ["/sa/ar/samples", "/__static_pages/sa/ar/samples.html"],
+    ["/kw/contacts", "/__static_pages/ae/contacts.html"],
+  ]) {
+    asked.length = 0;
+    const response = await worker.fetch(new Request(`https://preview.workers.dev${requested}`), environment, {});
+    assert.equal(response.status, 200, requested);
+    assert.ok(asked.includes(document), `${requested} asked for ${asked.join(", ")}`);
   }
 });
