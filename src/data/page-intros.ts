@@ -13,7 +13,7 @@ export const PAGE_INTROS: Record<string, PageIntro> = {
     tagline: "Your Brand. Our Craft.",
     lead:
       "We design and manufacture exclusive beverage formulations for brands who refuse to " +
-      "compromise — from concept to finished product, made in the UAE.",
+      "compromise, from concept to finished product, made in the UAE.",
     video: "/images/vide6532-6533-4465-b562-656236323061__11900460_1920_1080_2.mp4",
   },
   "/rnd": {
@@ -50,7 +50,7 @@ export const PAGE_OFFERS: Record<string, PageOffer[]> = {
       title: "Custom Product Development",
       from: "From 16,000 AED",
       description:
-        "Beverage development from scratch — bottled iced tea, juices, carbonated drinks. " +
+        "Beverage development from scratch, bottled iced tea, juices, carbonated drinks. " +
         "Ingredient selection, formulation, and pilot samples included.",
       image: "/images/tild3462-3061-4138-b930-663963343630__rectangle_1132_1.jpg",
     },

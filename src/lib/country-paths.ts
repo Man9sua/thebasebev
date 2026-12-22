@@ -1,4 +1,5 @@
 import { DISTRIBUTOR_MARKETS } from "../data/distributor-markets";
+import { SELF_RENDERED_MARKETS } from "./markets";
 import retiredRoutes from "../data/retired-routes.json";
 
 export const DEFAULT_COUNTRY_CODE = "AE";
@@ -6,6 +7,19 @@ export const COUNTRY_CODES = DISTRIBUTOR_MARKETS.map(({ code }) => code);
 export const COUNTRY_ALIAS_PREFIXES = COUNTRY_CODES
   .filter((code) => code !== DEFAULT_COUNTRY_CODE)
   .map((code) => code.toLowerCase());
+
+/**
+ * The markets that are served by rewriting them onto the UAE pages. A market
+ * with pages of its own is not among them: rewriting it would serve the UAE
+ * document under its URL, which is how /sa came to show Dubai contacts to
+ * every crawler.
+ */
+export const COUNTRY_REWRITE_PREFIXES = COUNTRY_ALIAS_PREFIXES.filter(
+  (prefix) => !SELF_RENDERED_MARKETS.includes(prefix.toUpperCase()),
+);
+
+/** Lower-case prefixes of markets that are built as their own site. */
+export const SELF_RENDERED_PREFIXES = SELF_RENDERED_MARKETS.map((code) => code.toLowerCase());
 
 const countryCodes = new Set(COUNTRY_CODES);
 const countryPrefix = /^\/([a-z]{2})(?=\/|$)/i;
@@ -86,5 +100,9 @@ export function toDefaultCountryPath(pathname: string) {
   if (!pathname.startsWith("/") || pathname.startsWith("//")) return pathname;
   const parsed = documentPath(pathname);
   if (!parsed?.country || parsed.country.code === DEFAULT_COUNTRY_CODE) return pathname;
+  // A market built as its own site has documents of its own. Mapping it onto
+  // the UAE here serves Dubai contacts under its prefix and hides anything it
+  // has that the UAE does not, such as the Arabic pages under /sa/ar.
+  if (SELF_RENDERED_MARKETS.includes(parsed.country.code)) return pathname;
   return `/ae${parsed.route === "/" ? "" : parsed.route}`;
 }

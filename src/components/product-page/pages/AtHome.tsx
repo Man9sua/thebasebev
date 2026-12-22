@@ -1,4 +1,4 @@
-import { ProductShopHero } from "../ProductShopHero";
+import { HeroWithFlavours as ProductShopHero } from "../HeroWithFlavours";
 import type { CSSProperties } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { Faq, cx, productPageStyles as styles } from "../blocks";
@@ -10,13 +10,13 @@ const faq = [
     q: "How do I make it at home?",
     a: "Each pouch has the recipe on the back and a QR code with video instructions. Most drinks need only milk or water.",
   },
-  { q: "Can my café sell these?", a: "Yes. Order through your local the Base distributor and ask about shelf displays and price cards." },
-  { q: "Where can I buy online?", a: "In the the Base online shop." },
+  { q: "Can my café sell these?", a: "Yes. Order through your local The Base distributor and ask about shelf displays and price cards." },
+  { q: "Where can I buy online?", a: "In the The Base online shop." },
 ];
 
 export function AtHomePage({ product }: ProductPageProps) {
   return (
-    <main className={styles.page} style={{ "--pp-bg": "#F6F4F0" } as CSSProperties}>
+    <main className={styles.page} style={{ "--pp-bg": "#f4f4f4" } as CSSProperties}>
       <ProductShopHero slug={product.slug} title={<>Crafted for cafés,<br /> now at home</>}
         lead="The same café recipes in 150 g pouches. Guests pick one up with their coffee and make the drink at home in a minute." />
 

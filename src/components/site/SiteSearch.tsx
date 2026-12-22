@@ -4,8 +4,11 @@ import { useMemo, useRef, useState } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { PRODUCTS } from "@/data/products";
 import { SITE_NAV, SITE_NAV_SECONDARY } from "@/lib/site-config";
+import { HIDDEN_LINES } from "@/lib/line-order";
 import { useOverlay } from "./useOverlay";
 import styles from "./Overlay.module.css";
+import { SITE_FACTS } from "@/content/site-facts";
+import { WhatsAppIcon } from "@/components/site/Icons";
 
 type Hit = {
   href: string;
@@ -21,12 +24,15 @@ const PAGE_HITS: Hit[] = [...SITE_NAV, ...SITE_NAV_SECONDARY].map((item) => ({
   image: null,
 }));
 
-const PRODUCT_HITS: Hit[] = PRODUCTS.map((product) => ({
+const PRODUCT_HITS: Hit[] = PRODUCTS.filter((product) => !HIDDEN_LINES.has(product.slug)).map((product) => ({
   href: product.route,
   name: product.name,
   kind: "Product",
   image: `/images/pack-${product.slug}.webp`,
 }));
+
+// Shown when a search finds nothing: the four lines people buy most.
+const POPULAR = ["matcha", "chocolate", "milkshake", "iced-tea"].flatMap((slug) => PRODUCT_HITS.filter((hit) => hit.href === PRODUCTS.find((product) => product.slug === slug)?.route));
 
 function score(hit: Hit, query: string, haystack: string): number {
   const name = hit.name.toLowerCase();
@@ -145,13 +151,23 @@ export function SiteSearch({
             ))}
           </div>
         ) : (
-          <p className={styles.empty}>
-            Nothing matches “{query.trim()}”. Try a product name, or{" "}
-            <SiteLink href="/contacts" onClick={close}>
-              contact us
-            </SiteLink>
-            .
-          </p>
+          <div className={styles.empty}>
+            <p>Nothing found for “{query.trim()}”</p>
+            <span className="tbb-label">Popular lines</span>
+            <ul className={styles.emptyLines}>
+              {POPULAR.map((hit) => (
+                <li key={hit.href}>
+                  <SiteLink href={hit.href} className={styles.result} onClick={close}>
+                    <span className={styles.pouch} style={{ backgroundImage: `url(${hit.image})` }} />
+                    <span className={styles.resultName}>{hit.name}</span>
+                  </SiteLink>
+                </li>
+              ))}
+            </ul>
+            <a href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I am looking for: ${query.trim()}`)}`} className="ds-btn-secondary" target="_blank" rel="noopener noreferrer" data-location="search_empty">
+              <WhatsAppIcon /> Ask on WhatsApp
+            </a>
+          </div>
         )}
       </div>
     </div>

@@ -1,0 +1,137 @@
+.wrap {
+  display: grid;
+  gap: 0;
+  font-family: var(--tbb-font-body);
+}
+
+.section {
+  padding: clamp(32px, 5vw, 64px) var(--tbb-gutter, 24px);
+}
+
+.section > * {
+  max-width: var(--ds-container);
+  margin-inline: auto;
+}
+
+.title {
+  margin: 0 auto 20px !important;
+  font-family: var(--tbb-font-slogan);
+  font-size: clamp(30px, 3.6vw, 52px) !important;
+  font-weight: 400 !important;
+  line-height: 0.95 !important;
+  text-transform: uppercase;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.compare article,
+.specs > div {
+  padding: 24px;
+  border: 1px solid #dedede;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.compare h3 { margin: 0 0 8px; font-size: 20px; }
+.compare p { margin: 0 0 12px; line-height: 1.5; color: #2b2a28; }
+.compare a,
+.specs a { color: inherit; font-weight: 600; }
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 0;
+}
+
+.specs dt { margin-bottom: 6px; font-weight: 700; }
+.specs dd { margin: 0; color: #2b2a28; line-height: 1.5; }
+
+.custom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #161616;
+  color: #fff;
+}
+
+.custom > div { margin: 0; }
+.custom .title { color: #fff !important; margin-bottom: 10px !important; }
+.custom p { max-width: 640px; margin: 0; color: rgb(255 255 255 / 0.8); line-height: 1.5; }
+.custom > * { margin-inline: 0; }
+
+.button {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--tbb-rd-red, #e3242b);
+  color: #fff;
+  font-weight: var(--tbb-font-weight-button);
+  text-decoration: none;
+}
+
+.related {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.related a {
+  display: grid;
+  gap: 8px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.related img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .compare,
+  .specs { grid-template-columns: 1fr; }
+  .related { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Design system pass */
+.section { padding: var(--ds-section) var(--ds-gutter); }
+.section > * { max-width: var(--ds-container); }
+.title { margin-bottom: 24px !important; }
+.related { display: flex; gap: var(--ds-gap); overflow-x: auto; scrollbar-width: none; }
+.related a { justify-items: center; width: 120px; text-align: center; font-size: 15px; }
+.related img,
+.letter { width: 72px !important; height: 72px !important; aspect-ratio: 1 !important; padding: 6px; border: 1px solid var(--ds-line); border-radius: 50% !important; background: var(--ds-white); object-fit: contain !important; }
+.letter { display: grid; place-items: center; color: var(--ds-muted); font-size: 24px; }
+.compare a,
+.specs a { text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; }
+.wrap > * { min-width: 0; }
+.related { min-width: 0; max-width: 100%; }
+
+/* Design V2: sentence-case titles, related lines on their own tint. */
+html :global(.tbb) .wrap .title { font-family: var(--ds-font); font-weight: 800 !important; text-transform: none !important; letter-spacing: -0.01em !important; }
+.wrap .custom { padding-inline: var(--ds-page-pad); }
+
+/* V2 grid: sections on the 1200 container, related lines spread across it. */
+.section { padding: var(--ds-section) var(--ds-page-pad); }
+.section > * { max-width: var(--ds-container); margin-inline: auto; }
+.related { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-gap); overflow: visible; }
+.related a { width: auto; justify-items: center; gap: 12px; font-size: 16px; }
+.relatedThumb { display: grid; place-items: center; width: clamp(96px, 12vw, 160px); height: clamp(96px, 12vw, 160px); border-radius: 50%; background: var(--tint, var(--ds-cream)); overflow: hidden; }
+.relatedThumb img, .relatedThumb .letter { width: 72% !important; height: 72% !important; padding: 0; border: 0; background: none; transition: transform 300ms cubic-bezier(0.45, 0, 0.55, 1); }
+.related a:hover .relatedThumb img { transform: scale(1.03); }
+@media (max-width: 599px) { .related { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; } }

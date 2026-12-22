@@ -58,7 +58,7 @@ Keep 10 to 20 ml of headroom in every cup. Overfilled drinks spill at handoff, l
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases and pure powders in its own UAE factory, with Halal, HACCP and ISO 22000 certification. Each base has a fixed dose and method, so it is easy to pre-portion and train. Raf and Cream Latte bases contain no coffee, so the barista adds fresh espresso. Bases are medium sweet, work with plant milk and can be served iced. There is no minimum order, lead time is from 15 days, and we can help build a rush menu and dose card for your bar. Details are on the [contacts page](/contacts).
+THE BASE makes dry beverage bases and pure powders in its own UAE factory, with Halal, HACCP and ISO 22000 certification. Each base has a fixed dose and method, so it is easy to pre-portion and train. Raf and Cream Latte bases contain no coffee, so the barista adds fresh espresso. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time is from 15 days, and we can help build a rush menu and dose card for your bar. Details are on the [contacts page](/contacts).
 
 ## FAQ
 

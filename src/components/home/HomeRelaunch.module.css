@@ -1,0 +1,681 @@
+.home {
+  --h-ink: var(--tbb-rd-ink, #161616);
+  --h-body: var(--tbb-rd-body, #2b2a28);
+  --h-muted: #55524c;
+  --h-line: var(--tbb-rd-field-line, #dedede);
+  --h-paper: var(--tbb-rd-paper, #f6f6f6);
+  --h-red: var(--tbb-rd-red, #e3242b);
+  --h-gutter: var(--tbb-gutter, 24px);
+  /* Recipe cards reuse the recipes section styles, which read these. */
+  --rc-ink: var(--h-ink);
+  --rc-muted: var(--h-muted);
+  --rc-line: var(--h-line);
+  color: var(--h-ink);
+  font-family: var(--tbb-font-body);
+}
+
+/* Hero */
+.hero {
+  padding: calc(var(--tbb-header-h) + 16px) var(--h-gutter) 16px;
+}
+
+.heroFrame {
+  position: relative;
+  max-width: 1920px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 20px;
+  touch-action: pan-y;
+}
+
+.heroTrack {
+  display: flex;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroTrack { transition: none; }
+}
+
+.heroSlide {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  min-height: clamp(420px, 42vw, 640px);
+  padding: clamp(28px, 4vw, 72px);
+  box-sizing: border-box;
+  color: #fff;
+}
+
+.heroCopy {
+  display: flex;
+  max-width: 640px;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* The slide label is brand red on a pale photo edge; at 0.85 opacity it fell
+   to 4.03:1, so it is drawn at full strength in the darker brand red. */
+.heroEyebrow {
+  margin: 0;
+  color: #c20f15;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  margin: 0 !important;
+  color: #fff !important;
+  font-family: var(--tbb-font-slogan);
+  font-size: clamp(36px, 4.6vw, 72px) !important;
+  font-weight: 400 !important;
+  line-height: 0.95 !important;
+  text-transform: uppercase;
+}
+
+.heroText {
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.45;
+}
+
+.heroFacts {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.heroGlasses {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 280px;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.heroGlass {
+  width: auto;
+  height: 78%;
+  max-height: 460px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgb(0 0 0 / 0.25));
+  user-select: none;
+}
+
+.heroGlass[data-position="0"],
+.heroGlass[data-position="2"] {
+  height: 62%;
+  margin-inline: -4%;
+}
+
+.heroNav {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.heroDot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.45);
+  cursor: pointer;
+}
+
+.heroDot[data-active] {
+  width: 28px;
+  border-radius: 5px;
+  background: #fff;
+}
+
+/* Buttons */
+.btnPrimary,
+.btnGhost,
+.btnPrimaryLight,
+.addButton {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--tbb-font-button);
+  font-size: 15px;
+  font-weight: var(--tbb-font-weight-button);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btnPrimary { border: 0; background: #fff; color: var(--h-ink); }
+.btnGhost { border: 1.5px solid #fff; background: transparent; color: #fff; }
+.btnPrimaryLight { border: 0; background: var(--h-red); color: #fff; }
+.section .btnPrimary { background: var(--h-ink); color: #fff; }
+.btnPrimary:hover, .btnGhost:hover, .btnPrimaryLight:hover, .addButton:hover { opacity: 0.85; }
+
+/* Trust strip */
+.trust {
+  padding: 8px var(--h-gutter) 0;
+}
+
+.trustList {
+  display: flex;
+  max-width: 1440px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 28px;
+  margin: 0 auto;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--h-line);
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Sections */
+.section {
+  padding: clamp(48px, 6vw, 88px) var(--h-gutter);
+}
+
+.section > * {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.paper { background: var(--h-paper); }
+.dark { background: #161616; color: #fff; }
+.dark .title { color: #fff !important; }
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+
+.title {
+  margin: 0 0 clamp(20px, 3vw, 36px) !important;
+  font-family: var(--tbb-font-slogan);
+  font-size: clamp(36px, 4.4vw, 68px) !important;
+  font-weight: 400 !important;
+  line-height: 0.95 !important;
+  text-transform: uppercase;
+}
+
+.head .title { margin: 0 !important; }
+
+.more {
+  border-bottom: 1.5px solid currentColor;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Shop by drink */
+.drinkGrid,
+.productGrid,
+.recipeGrid,
+.cards4,
+.steps {
+  display: grid;
+  gap: clamp(12px, 1.6vw, 24px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.drinkGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.drinkTile {
+  position: relative;
+  display: flex;
+  aspect-ratio: 3 / 4;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 16px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.drinkTile img {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  width: auto;
+  height: 72%;
+  transform: translateX(-50%);
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.25));
+  transition: transform 0.4s ease;
+}
+
+.drinkTile:hover img { transform: translateX(-50%) scale(1.04); }
+
+.drinkTile span {
+  position: relative;
+  padding: 0 12px 16px;
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 700;
+}
+
+/* Bestsellers */
+.productGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.product {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.productImage {
+  position: relative;
+  display: block;
+  aspect-ratio: 672 / 780;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.productName {
+  margin-top: 6px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.productPrice { font-size: 17px; font-weight: 700; }
+.productExcl { color: var(--h-muted); font-size: 13px; }
+
+.addButton {
+  min-height: 42px;
+  margin-top: 6px;
+  border: 1.5px solid var(--h-ink);
+  background: #fff;
+  color: var(--h-ink);
+}
+
+/* Cards and steps */
+.cards4,
+.steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.cards4 li,
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid var(--h-line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.cards4 h3,
+.steps h3 { margin: 0; font-size: 20px; }
+.cards4 p,
+.steps p { margin: 0; color: var(--h-body); line-height: 1.5; }
+
+.cardLink {
+  margin-top: auto;
+  color: var(--h-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dark .steps li { border-color: rgb(255 255 255 / 0.18); background: transparent; }
+.dark .steps p { color: rgb(255 255 255 / 0.8); }
+
+.stepNo {
+  color: var(--ds-ink);
+  font-family: var(--tbb-font-slogan);
+  font-size: 40px;
+  line-height: 1;
+}
+
+/* Recipes */
+.recipeGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Showroom */
+.showroom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.showroom p { max-width: 640px; margin: 0; line-height: 1.5; }
+.showroom .title { margin-bottom: 12px !important; }
+
+/* FAQ */
+.faq { display: grid; gap: 0; }
+
+.faq details {
+  border-bottom: 1px solid var(--h-line);
+}
+
+.faq summary {
+  padding: 18px 0;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq p { margin: 0 0 18px; color: var(--h-body); line-height: 1.55; }
+
+/* Lead form */
+.lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.lead p { color: rgb(255 255 255 / 0.8); line-height: 1.5; }
+
+.leadForm :global(.t-form__inputsbox) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.leadForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.leadForm input:not([type="checkbox"]),
+.leadForm select,
+.leadForm textarea {
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+  font: inherit;
+}
+
+.leadForm select option { color: #161616; }
+.full,
+.consent,
+.leadForm button { grid-column: 1 / -1; }
+.consent { flex-direction: row !important; align-items: center; }
+.consent a { color: #fff; }
+
+@media (max-width: 1100px) {
+  .recipeGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cards4,
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .heroSlide {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 220px;
+    min-height: 0;
+    padding: 28px 20px 48px;
+  }
+  .heroGlasses { min-height: 220px; }
+  .heroGlass { height: 100%; }
+  .heroGlass[data-position="0"],
+  .heroGlass[data-position="2"] { height: 80%; }
+  .drinkGrid,
+  .productGrid,
+  .recipeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards4,
+  .steps,
+  .lead,
+  .leadForm :global(.t-form__inputsbox) { grid-template-columns: 1fr; }
+}
+
+/* Design system pass (docs/design-system.md) */
+.home { --h-gutter: var(--ds-gutter); }
+.section { padding: var(--ds-section) var(--ds-gutter); }
+.section > * { max-width: var(--ds-container); }
+.head { margin-bottom: 24px; }
+.title { margin-bottom: 24px !important; }
+.more { font-size: 15px; display: inline-flex; align-items: center; }
+
+/* Hero: fixed sizes in CSS so nothing moves after load. */
+.heroSlide { min-height: 0; grid-template-rows: auto; padding: 48px 56px; }
+.heroGlasses { height: 420px; min-height: 0; }
+.heroGlass { height: 380px; max-height: none; }
+.heroGlass[data-position="0"],
+.heroGlass[data-position="2"] { height: 300px; }
+.heroActions { display: grid; grid-template-columns: repeat(2, max-content); gap: 12px; }
+.heroActions > * { color: #fff; }
+.heroEyebrow { font-size: 12px; }
+.heroText { font-size: 17px; line-height: 1.6; }
+
+/* Shop by drink: round thumbnails in one scrolling row. */
+/* Shop by drink: all lines in one row, aligned to the container, arrows at the edges. */
+.drinkScroller { position: relative; }
+.drinkRow { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.drinkRow::-webkit-scrollbar { display: none; }
+.drinkRow li { flex: none; scroll-snap-align: start; }
+.drinkRow a { display: grid; justify-items: center; gap: 8px; width: 112px; color: var(--ds-ink); font-size: 15px; font-weight: 600; text-align: center; text-decoration: none; }
+/* The circle is the frame; the glass sits centred inside it with 10% margins, never cropped. */
+.drinkThumb { display: grid; place-items: center; box-sizing: border-box; width: 96px; height: 96px; padding: 9.6px; border: 1px solid var(--ds-line); border-radius: 50%; background: var(--ds-white); color: var(--ds-muted); font-size: 28px; font-weight: 600; }
+.drinkThumb img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.drinkArrow { position: absolute; top: 28px; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--ds-line); border-radius: 50%; background: var(--ds-white); color: var(--ds-ink); box-shadow: 0 2px 8px rgba(14, 14, 14, 0.12); cursor: pointer; }
+.drinkArrow[hidden] { display: none; }
+.drinkArrow:hover { border-color: var(--ds-ink); }
+.drinkArrow svg { width: 20px; height: 20px; }
+.drinkArrowPrev { left: -20px; }
+.drinkArrowNext { right: -20px; }
+
+/* Section rhythm: adjacent white sections share one gap (112 desktop, 64 mobile), not two paddings. */
+.section:not(.paper):not(.dark) + .section:not(.paper):not(.dark) { padding-top: 0; }
+
+/* Bestsellers: white cards, no colour fill. */
+.product { padding: 12px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius); background: var(--ds-white); }
+.productGrid { gap: var(--ds-gap); }
+.productPrice { font-size: 17px; }
+.productExcl { font-size: 13px; color: var(--ds-muted); }
+.addButton { align-self: flex-start; }
+.cardLink { display: inline-flex; align-items: center; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .hero { padding: calc(var(--tbb-header-h) + 8px) var(--ds-gutter) 8px; }
+  .heroSlide { grid-template-rows: auto 180px; padding: 24px 16px 40px; gap: 16px; }
+  .heroGlasses { height: 180px; }
+  .heroGlass { height: 170px !important; }
+  .heroGlass[data-position="0"],
+  .heroGlass[data-position="2"] { height: 140px !important; }
+  .heroActions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .longLabel { display: none; }
+  .heroActions > * { width: 100%; padding: 0 12px !important; }
+  .drinkScroller { margin-inline: calc(var(--ds-gutter) * -1); }
+  .drinkRow { gap: 16px; padding-inline: var(--ds-gutter); scroll-padding-inline: var(--ds-gutter); }
+  .drinkRow a { width: 84px; font-size: 14px; }
+  .drinkThumb { width: 72px; height: 72px; padding: 7.2px; font-size: 22px; }
+  .drinkArrow { display: none; }
+  .product { padding: 8px; }
+}
+
+.lead p { color: var(--ds-muted); }
+
+/* Visual audit: one 1200 px container for every home section, hero included. */
+.home .heroFrame { max-width: none; }
+.home .section > * { max-width: var(--ds-container); margin-inline: auto; }
+/* The global h2 scale resets margins with !important; keep bare section titles on the container edge. */
+.home .section > h2.title { margin-inline: auto !important; }
+.home .trust { padding: 8px var(--ds-gutter) 0; }
+.home .trustList { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: var(--ds-container); gap: 12px; padding: 20px 0; font-size: 15px; }
+.home .trustList li { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.home .trustList svg { flex: none; color: var(--ds-ink); }
+@media (max-width: 760px) {
+  .home .trustList { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; font-size: 14px; }
+  .home .trustList li { justify-content: flex-start; text-align: left; }
+}
+.home .drinkRow a span:last-child { white-space: nowrap; }
+
+/* ---------- Design V2 ---------- */
+/* Hero: a full-width band in the slide's line colour, no rounded card. */
+.hero { padding: var(--tbb-header-h) 0 0; }
+.heroFrame { max-width: none; border-radius: 0; }
+.heroSlide { padding: clamp(32px, 5vw, 80px) var(--ds-page-pad); min-height: clamp(440px, 40vw, 600px); }
+.heroTitle { color: var(--slide-ink, #fff) !important; font-weight: 900 !important; }
+.heroGlass { filter: drop-shadow(0 24px 28px rgb(0 0 0 / 0.18)); }
+.heroSlide .heroActions :global(.ds-btn-secondary) { color: inherit; }
+.heroDot { background: color-mix(in srgb, currentColor 35%, transparent); }
+.heroDot[data-active] { background: currentColor; }
+.heroNav { color: #fff; }
+
+
+/* Shop by drink: each thumbnail on its line tint, no ring. */
+.drinkThumb { border: 0; background: var(--tint, var(--ds-cream)); }
+
+/* Product cards: line tint behind the pack, no frame. */
+.product { padding: 0; border: 0; background: transparent; display: flex; flex-direction: column; gap: 6px; }
+.home .productImage { display: block; aspect-ratio: 1; margin-bottom: 8px; padding: 12%; border-radius: 16px; background: var(--tint, var(--ds-cream)) !important; box-sizing: border-box; }
+.productImage img { width: 100%; height: 100%; object-fit: contain; }
+/* Pack photos are square on white and carry their own margin. */
+.home .productImage:has(.packPhoto) { padding: 2%; }
+.productImage .packPhoto { mix-blend-mode: multiply; }
+
+/* Why a manufacturer: four huge numbers. */
+.numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 32px auto 0; padding: 0; list-style: none; }
+.numbers li { display: grid; gap: 12px; align-content: start; }
+.numbers :global(.v2-num) { white-space: nowrap; }
+.unit { margin-left: 8px; font-size: 0.4em; font-weight: 800; text-transform: none; letter-spacing: 0; }
+
+/* For your business: full-width link rows with 1 px dividers. */
+.rows { margin: 24px auto 0; padding: 0; list-style: none; border-top: 1px solid var(--ds-line); }
+.rows li { border-bottom: 1px solid var(--ds-line); }
+.row { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr 32px; align-items: center; gap: 24px; padding: 28px 0; color: var(--ds-ink); text-decoration: none; }
+.rowTitle { font-size: clamp(24px, 2.6vw, 36px); font-weight: 800; line-height: 1.1; }
+.rowText { color: var(--ds-muted); font-size: 15px; }
+.rowArrow { width: 28px; height: 28px; transition: transform 300ms cubic-bezier(0.45, 0, 0.55, 1); }
+.row:hover .rowArrow { transform: translateX(6px); }
+
+/* R&D: a thin timeline with four dots, no cards, no red numbers. */
+.timeline { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 40px auto 0; padding: 0; list-style: none; }
+.timeline::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 1px; background: rgb(255 255 255 / 0.3); }
+.timeline li { position: relative; display: grid; gap: 8px; padding-top: 36px; }
+.timeline li::before { content: ""; position: absolute; top: 0; left: 0; width: 15px; height: 15px; border-radius: 50%; background: #fff; }
+.timeline h3 { margin: 0; color: #fff; }
+.timeline p { margin: 0; color: rgb(255 255 255 / 0.75); font-size: 15px; line-height: 1.6; }
+
+@media (max-width: 767px) {
+  .heroSlide { grid-template-columns: minmax(0, 1fr); padding-block: 32px 56px; }
+  .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .row { grid-template-columns: 1fr 24px; gap: 6px 16px; padding: 20px 0; }
+  .rowTitle { grid-column: 1; }
+  .rowText { grid-column: 1; grid-row: 2; }
+  .rowArrow { grid-column: 2; grid-row: 1 / span 2; width: 24px; height: 24px; }
+  .timeline { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-left: 32px; }
+  .timeline::before { top: 0; bottom: 0; left: 7px; right: auto; width: 1px; height: auto; }
+  .timeline li { padding-top: 0; }
+  .timeline li::before { left: -32px; top: 6px; }
+}
+
+/* Trust strip: each label stays on one line. */
+.home .trustList li { white-space: nowrap; }
+@media (max-width: 760px) { .home .trustList { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; } .home .trustList li { justify-content: center; } }
+
+/* Catalogue look: large packs on white, no tinted plates, centred name, price and button. */
+.home .productImage, .home .productImage:has(.packPhoto) { position: relative; align-self: stretch; aspect-ratio: 4 / 5; padding: 0; border-radius: 0; background: var(--ds-white) !important; }
+.home .productImage .packPhoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.product { align-items: center; text-align: center; }
+.product .addButton { align-self: center; margin-top: auto; }
+
+/* Slides cross-fade; the new slide's words and picture rise in. */
+.heroTrack { display: grid; transition: none; }
+.heroSlide { grid-area: 1 / 1; transition: opacity 0.9s ease, visibility 0.9s; }
+.heroSlide[aria-hidden="true"] { opacity: 0; visibility: hidden; }
+.heroCopy > *, .heroGlasses { transition: opacity 0.8s ease 0.2s, transform 0.9s cubic-bezier(0.22, 0.8, 0.24, 1) 0.2s; }
+.heroSlide[aria-hidden="true"] :is(.heroCopy > *, .heroGlasses) { opacity: 0; transform: translateY(24px); transition-delay: 0s; }
+.heroCopy > :nth-child(2) { transition-delay: 0.28s; }
+.heroCopy > :nth-child(n + 3) { transition-delay: 0.36s; }
+@media (prefers-reduced-motion: reduce) { .heroSlide, .heroCopy > *, .heroGlasses { transition: none; } }
+
+/* No rules between blocks: spacing separates them. */
+.home .trust, .rows, .rows li { border: 0; }
+.rows li { padding-block: 8px; }
+.home .trust .trustList { border: 0; }
+
+/* Shop products: the pack itself, six to a page, names without underlines, air on both sides. */
+.home .drinkRow { gap: 32px; scroll-snap-type: x mandatory; }
+.home .drinkRow li { flex: 0 0 calc((100% - 5 * 32px) / 6); }
+.home .drinkRow .drinkLink { width: 100%; gap: 20px; font-size: 16px; text-decoration: none !important; }
+.home .drinkThumb { width: 128px; height: 168px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.home .drinkArrow { top: 64px; }
+@media (min-width: 1400px) {
+  .home .drinkArrowPrev { left: -56px; }
+  .home .drinkArrowNext { right: -56px; }
+}
+@media (max-width: 1099px) {
+  .home .drinkRow li { flex-basis: calc((100% - 3 * 32px) / 4); }
+}
+@media (max-width: 760px) {
+  .home .drinkRow li { flex-basis: 40%; }
+  .home .drinkRow .drinkLink { gap: 14px; font-size: 14px; }
+  .home .drinkThumb { width: 104px; height: 136px; }
+}
+
+/* Shop products hover, as on the shop page. */
+.home .drinkThumb img { transition: transform 300ms ease; }
+.home .drinkThumb + span { transition: opacity 300ms ease; }
+@media (hover: hover) {
+  .home .drinkRow .drinkLink:hover .drinkThumb img { transform: scale(1.05); }
+  .home .drinkRow .drinkLink:hover .drinkThumb + span { opacity: 0.6; }
+}
+@media (prefers-reduced-motion: reduce) { .home .drinkRow .drinkLink:hover .drinkThumb img { transform: none; } }
+
+/* Photo slide: the studio shot keeps its own shape, anchored right; its gradient runs on to the left. */
+.hero .heroPhotoSlide { position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr); min-height: clamp(520px, 50vw, 724px); }
+.heroPhoto { position: absolute; z-index: -1; inset: 0 0 0 auto; }
+.heroPhoto img { display: block; width: auto; height: 100%; max-width: none; aspect-ratio: 16 / 9; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); }
+.hero .heroPhotoSlide .heroCopy { max-width: min(36rem, 41vw); align-self: center; }
+.heroPhotoSlide .heroFacts { display: none; }
+/* Every slide headline: Exo Black, uppercase, one size, as in the design system. */
+.hero .heroPhotoSlide .heroTitle { font-size: clamp(30px, 3.34vw, 48px) !important; font-weight: 900 !important; line-height: 1.12 !important; text-transform: uppercase !important; text-wrap: balance; }
+/* Brand red is 4.03:1 on the photo slide's pale edge; the darker red passes. */
+.heroSlide.heroPhotoSlide .heroEyebrow { color: #c20f15; }
+.heroSlide.heroPhotoSlide .heroActions > * { color: var(--ds-ink); }
+.heroSlide.heroPhotoSlide .heroActions :global(.ds-btn-primary) { color: #fff; }
+.heroFrame:has(.heroPhotoSlide[aria-hidden="false"]) .heroNav { color: var(--ds-ink); }
+@media (max-width: 767px) {
+  .hero .heroPhotoSlide { min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; padding: 0 0 56px; background: var(--floor) !important; }
+  .heroPhoto { position: static; order: -1; width: 100%; }
+  .heroPhoto img { width: 100%; height: auto; aspect-ratio: 1; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+  .hero .heroPhotoSlide .heroCopy { max-width: none; align-self: stretch; padding: 0 16px; }
+  .hero .heroPhotoSlide .heroTitle { font-size: 32px !important; }
+}
+/* Laboratory shot: the room shows through, the headline stays clear. */
+.heroWash::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.86) 30%, rgba(255, 255, 255, 0) 56%); pointer-events: none; }
+@media (max-width: 767px) { .heroWash::after { content: none; } }
+
+/* Bestseller cards: prices and Add buttons sit on one line whatever the name length. */
+.home .productName { min-height: 3.2em; }
+.home .product > :last-child { margin-top: auto; }
+/* Certificates moved to the footer: only reach stays here, client logos above it. */
+.home .trustList { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 64px; }
+.clientList { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px 56px; margin: 0; padding: 32px 0 8px; list-style: none; }
+.clientList img { display: block; width: auto; height: 48px; filter: grayscale(1); }
+/* Shop products sits close to its neighbours. */
+.home section[aria-labelledby="drinks-title"] { padding-block: 32px; }
+@media (max-width: 760px) { .home section[aria-labelledby="drinks-title"] { padding-block: 24px; } }

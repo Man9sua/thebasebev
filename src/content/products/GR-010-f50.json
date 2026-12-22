@@ -1,0 +1,50 @@
+{
+  "id": "GR-010-f50",
+  "sku": "GR-010-f50",
+  "slug": "garnish-raspberry-cubes-50g",
+  "line": "garnish",
+  "lineName": "Garnish",
+  "lineRoute": "/garnish",
+  "flavour": "Raspberry Cubes",
+  "name": "Garnish Raspberry Cubes 50 g",
+  "pack": "50 g pouch",
+  "packGrams": 50,
+  "gtin": null,
+  "description": [],
+  "numbers": {
+    "dose": "0.5 g garnish base",
+    "cupsPerPack": "100 cups",
+    "prepTime": "10 sec",
+    "shelfLife": "18 months, preservative-free"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": [
+    {
+      "q": "How do garnishes impact operational speed during peak service?",
+      "a": "Pre - portioned commercial garnishes eliminate manual prep work. Baristas and bartenders bypass slicing, drying, or zesting, allowing them to finalize premium drink presentations in seconds while maintaining strict visual uniformity across all franchise locations."
+    },
+    {
+      "q": "Are these garnishes stable in high humidity environments?",
+      "a": "Yes. Our garnishes undergo precise dehydration and moisture control processing. They resist clumping and wilting, ensuring a perfect aesthetic finish even in humid coastal resorts or busy open - air catering events."
+    },
+    {
+      "q": "Can premium garnishes justify a higher menu price?",
+      "a": "Absolutely. A standardized, high - quality visual finish dramatically elevates the perceived value of the beverage. This allows operators to comfortably increase their retail price, driving higher net margins on standard drink categories."
+    }
+  ]
+}

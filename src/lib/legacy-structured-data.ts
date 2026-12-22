@@ -3,11 +3,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { PRODUCTS } from "@/data/products";
 import { ORGANIZATION_ID } from "@/lib/structured-data";
+import { applyCurrentFacts } from "@/lib/current-facts";
+import { SITE_FACTS } from "@/content/site-facts";
 
 const exportRoot = path.join(process.cwd(), "tilda_export", "project12027355");
 
-// Current company facts. The Tilda export keeps older figures (16 product lines,
-// a mobile number as the main phone), so the published Organization node is
+// Current company facts. The Tilda export keeps older figures and retired
+// phone numbers, so the published Organization node is
 // corrected here without touching the export itself.
 const ORGANIZATION_PROFILE = {
   description:
@@ -15,22 +17,22 @@ const ORGANIZATION_PROFILE = {
     "hotels, restaurants, vending operators, distributors and private label brands. Own factory in the UAE and " +
     "R&D lab in Dubai, team of beverage technologists with 20 years of experience. Works with large chains in " +
     "the GCC and worldwide; exclusive UAE distribution partner Bidfood (Bidcorp). 600+ flavours across 24 product lines, 5,000+ points of sale in 26 countries. " +
-    "Halal, HACCP and ISO 22000 certified. No minimum order, lead time from 15 days, free samples.",
-  telephone: "+971-4-280-0375",
-  email: "sales@thebasebev.com",
+    "Halal, HACCP and ISO 22000 certified. Order from one pack, lead time from 15 days, free samples.",
+  telephone: SITE_FACTS.phones.sales.e164,
+  email: SITE_FACTS.email,
   contactPoint: [
     {
       "@type": "ContactPoint",
       contactType: "sales",
-      telephone: "+971-4-280-0375",
-      email: "sales@thebasebev.com",
+      telephone: SITE_FACTS.phones.sales.e164,
+      email: SITE_FACTS.email,
       availableLanguage: ["en", "ar", "ru"],
     },
     {
       "@type": "ContactPoint",
       contactType: "customer service",
-      telephone: "+971-50-989-0429",
-      email: "info@thebasebev.com",
+      telephone: SITE_FACTS.phones.office.e164,
+      email: SITE_FACTS.email,
       availableLanguage: ["en", "ar", "ru"],
     },
   ],
@@ -110,7 +112,7 @@ export function getLegacyStructuredData(file: string, { omitFaq = false } = {}):
 
   const blocks: string[] = [];
   for (const match of source.matchAll(LD_JSON)) {
-    const raw = match[1].trim();
+    const raw = applyCurrentFacts(match[1].trim());
     if (!raw) continue;
 
     try {
@@ -126,6 +128,32 @@ export function getLegacyStructuredData(file: string, { omitFaq = false } = {}):
 
 let organizationGraph: string | undefined;
 
+// Showroom as a LocalBusiness (relaunch spec, point 10), same phone as the Organization.
+const SHOWROOM_LOCAL_BUSINESS = {
+  "@type": "LocalBusiness",
+  "@id": "https://thebasebev.com/#showroom",
+  name: "The Base Showroom",
+  url: "https://thebasebev.com/ae/showroom",
+  image: "https://thebasebev.com/images/tild3435-6364-4232-a539-303363373037__frame_1413375666_1.jpg",
+  telephone: SITE_FACTS.phones.sales.e164,
+  email: SITE_FACTS.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: SITE_FACTS.showroom.area,
+    addressLocality: SITE_FACTS.showroom.city,
+    addressRegion: "Dubai",
+    addressCountry: "AE",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: 25.1244211, longitude: 55.2445616 },
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "09:00",
+    closes: "18:00",
+  }],
+  parentOrganization: { "@id": "https://thebasebev.com/#organization" },
+};
+
 export function getOrganizationStructuredData() {
   if (organizationGraph) return organizationGraph;
   const blocks = getLegacyStructuredData("page62588185.html").map((block) => JSON.parse(block));
@@ -133,6 +161,7 @@ export function getOrganizationStructuredData() {
     const types = Array.isArray(item["@type"]) ? item["@type"] : [item["@type"]];
     return types.includes("Organization") || types.includes("WebSite");
   });
+  graph.push(SHOWROOM_LOCAL_BUSINESS);
   organizationGraph = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
   return organizationGraph;
 }

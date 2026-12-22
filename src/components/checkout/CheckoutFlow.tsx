@@ -13,6 +13,7 @@ import type { ShopKind } from "@/data/shop";
 import { combineShopBaskets } from "@/lib/shop-basket";
 import styles from "./CheckoutReturn.module.css";
 import { stripeSessionMode } from "@/lib/stripe-mode";
+import { trackEvent } from "@/lib/tracking";
 
 type VerifiedPayment = {
   sessionId: string;
@@ -63,6 +64,19 @@ function PaymentReturn({ sessionId, requestedCountry }: { sessionId: string; req
     return () => { controller.abort(); if (timer) clearTimeout(timer); };
   }, [sessionId]);
 
+  // GA4 purchase, once per Stripe session (reloads of the return page do not count twice).
+  useEffect(() => {
+    if (!confirmed || !payment || payment.testMode || typeof payment.total !== "number") return;
+    const key = `tb_purchase_${sessionId}`;
+    try {
+      if (window.localStorage.getItem(key)) return;
+      window.localStorage.setItem(key, "1");
+    } catch {
+      // Storage blocked: still report once for this render.
+    }
+    trackEvent("purchase", { transaction_id: sessionId, value: payment.total / 100, currency: "AED", order_kind: payment.kind });
+  }, [confirmed, payment, sessionId]);
+
   useEffect(() => {
     if (!confirmed || !payment || !cart.ready || !sampleCart.ready) return;
     if (payment.kind === "products" && consumePendingCheckout(sessionId, "products", combineShopBaskets(payment.country, cart.items, []))) {
@@ -79,7 +93,7 @@ function PaymentReturn({ sessionId, requestedCountry }: { sessionId: string; req
   return <div className={`tbb ${styles.page}`}>
     <header className={styles.header}><SiteLink href={`/${country.toLowerCase()}/shop`} aria-label="The Base shop"><BrandLogo /></SiteLink></header>
     <main className={styles.content} aria-live="polite">
-      <p className={styles.label}>Secure checkout{payment?.testMode === true ? " · Test mode" : ""}</p>
+      <p className={styles.label}>Secure checkout{payment?.testMode === true ? ", test mode" : ""}</p>
       <h1>{!checked ? "Checking payment" : confirmed ? "Payment received" : "Payment not confirmed"}</h1>
       <p>{!checked ? "Checking the payment status with Stripe…" : confirmed
         ? payment?.fulfilled ? `Your ${payment.testMode ? "test " : ""}payment is confirmed. Order ${payment.quotation ?? "received"} is registered. Our team will review delivery before dispatch.`

@@ -1,3 +1,4 @@
+import { ArrowUpRight, ChevronLeft } from "@/components/site/Icons";
 import { brandCase } from "@/lib/brand";
 import { publicUrl } from "@/lib/site-paths";
 import { PublicLink as Link } from "@/components/site/PublicLink";
@@ -62,7 +63,7 @@ export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePa
         <meta itemProp="author" content="The Base Beverage LLC" />
 
         <Link className={styles.backLink} href="/resources/glossary">
-          <span aria-hidden="true">←</span>
+          <ChevronLeft className="ds-chevron" />
           Back to Glossary
         </Link>
 
@@ -108,7 +109,7 @@ export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePa
                     prefetch={false}
                   >
                     <span>{related.title}</span>
-                    <span aria-hidden="true">↗</span>
+                    <ArrowUpRight className="ds-chevron" />
                   </Link>
                 ))}
               </div>
@@ -116,7 +117,7 @@ export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePa
           )}
 
           <Link className={styles.bottomBackLink} href="/resources/glossary">
-            <span aria-hidden="true">←</span>
+            <ChevronLeft className="ds-chevron" />
             All glossary terms
           </Link>
         </footer>

@@ -17,18 +17,6 @@ export function UseCards({ items }: { items: readonly Use[] }) {
   );
 }
 
-export function Band({ title, text, action }: { title: ReactNode; text: ReactNode; action: ReactNode }) {
-  return (
-    <div className={local.band}>
-      <div className={local.bandCopy}>
-        <span className={local.bandTitle}>{title}</span>
-        <span className={local.bandText}>{text}</span>
-      </div>
-      {action}
-    </div>
-  );
-}
-
 export function NoteCards({ items, columns = 3 }: { items: readonly { title: ReactNode; text: ReactNode }[]; columns?: number }) {
   return (
     <div className={local.notes} style={{ "--cols": columns } as CSSProperties}>

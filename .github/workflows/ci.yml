@@ -37,11 +37,14 @@ jobs:
       - run: npm run check:eslint-glob
       - run: npm run typecheck
       - run: npm run lint
+      - run: npm run check:chars
       - run: npm run audit:leads
       - run: npm run test:stripe
       - run: npm run test:shop
       - run: npm run test:country-routing
+      - run: npm run test:security-headers
       - run: npm run build
+      - run: npm run check:copy
       - run: npm run check:assets
       - run: npm audit --audit-level=high
 
@@ -61,3 +64,5 @@ jobs:
           npm run smoke:http -- http://127.0.0.1:3000
           npm run audit:routes -- http://127.0.0.1:3000 /tmp/route-indexability-audit.md
           npm run audit:analytics -- http://127.0.0.1:3000 /tmp/analytics-audit.md
+          npx playwright install --with-deps chromium
+          npm run audit:design -- http://127.0.0.1:3000

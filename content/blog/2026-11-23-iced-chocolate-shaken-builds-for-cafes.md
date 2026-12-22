@@ -74,7 +74,7 @@ For a cream crown, whisk 50 g of [topping base](/topping) into 250 ml of milk (r
 
 THE BASE makes chocolate bases and toppings in its own factory in the UAE. The range is Halal, HACCP and ISO 22000 certified. Bases are medium sweet, work with plant milk and can be served iced, so one product covers hot and cold menus.
 
-Orders have no minimum, lead time starts from 15 days, and samples are free. For chains, the team develops signature drinks and custom bases and can help build the full drinks menu. Syrup accents can come from the [sugar syrup line](/sugar-syrup).
+Orders start from one pack, lead time starts from 15 days, and samples are free. For chains, the team develops signature drinks and custom bases and can help build the full drinks menu. Syrup accents can come from the [sugar syrup line](/sugar-syrup).
 
 ## FAQ
 

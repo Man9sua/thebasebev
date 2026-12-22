@@ -67,7 +67,7 @@ A larger order can make sense for a chain or distributor with steady volumes, en
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, Halal, HACCP and ISO 22000 certified. There is **no minimum order**, lead time is **from 15 days**, and samples are free. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries, including [iced tea](/iced-tea), [frappe](/frappe) and [chai latte](/chai-latte) bases. For chains, the team develops signature drinks and custom bases and helps with menu development.
+THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, Halal, HACCP and ISO 22000 certified. You can order **from one pack**, lead time is **from 15 days**, and samples are free. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries, including [iced tea](/iced-tea), [frappe](/frappe) and [chai latte](/chai-latte) bases. For chains, the team develops signature drinks and custom bases and helps with menu development.
 
 ## FAQ
 

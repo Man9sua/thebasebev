@@ -1,0 +1,57 @@
+// Single source of company facts for the site. Change a number here, not in
+// components. Anything not confirmed by the company stays out of this file.
+
+export const SITE_FACTS = {
+  brand: "The Base",
+  legalName: "The Base Beverage LLC",
+  positioning: "Beverage ingredients manufacturer in the UAE",
+
+  flavours: 600,
+  flavoursLabel: "600+ flavours",
+  productLines: 24,
+  productLinesLabel: "24 product lines",
+  pointsOfSale: 5000,
+  pointsOfSaleLabel: "5000+ points of sale",
+  countries: 26,
+  countriesLabel: "26 countries",
+  // Countries with a distributor. Use only in distributor context.
+  distributorCountries: 17,
+  distributorCountriesLabel: "distributors in 17 countries",
+
+  // Catalogue products: no minimum. A minimum applies only to new products we develop for a client.
+  minimumOrder: "Order from one pack",
+  newProductMinimum: "Minimum order 500 kg per new product",
+  newProductMinimumShort: "500 kg per new product",
+  annualProduction: "3,000 tons annual production",
+  annualProductionValue: "3,000 tons",
+  launchTime: "Launch from 15 days",
+  leadTime: "Lead time from 15 days",
+  factory: "Own factory in the UAE",
+  certificates: ["HACCP", "ISO 22000", "Halal"] as const,
+
+  phones: {
+    sales: { label: "+971 52 966 0133", e164: "+971529660133", digits: "971529660133" },
+    export: { label: "+971 58 607 1080", e164: "+971586071080", digits: "971586071080", contact: "Gaukhar" },
+    office: { label: "+971 4 280 0375", e164: "+97142800375", digits: "97142800375" },
+  },
+  whatsapp: { digits: "971529660133", href: "https://wa.me/971529660133" },
+  exportWhatsapp: { digits: "971586071080", href: "https://wa.me/971586071080" },
+  email: "sales@thebasebev.com",
+
+  // One delivery text for the whole site (shop, product pages, FAQ).
+  delivery: {
+    timing: "Orders placed on weekdays are delivered the next day. Weekend orders are delivered in 1–2 days.",
+    uae: "UAE delivery AED 30, free on product orders from AED 500. Orders placed on weekdays are delivered the next day, weekend orders in 1–2 days.",
+  },
+
+  showroom: {
+    address: "Al Quoz Industrial Area 2, Dubai, UAE",
+    area: "Al Quoz Industrial Area 2",
+    city: "Dubai",
+    country: "United Arab Emirates",
+    hours: "Mon to Sat 9:00 to 18:00, Sunday closed",
+    openingHours: ["Mo-Sa 09:00-18:00"],
+  },
+} as const;
+
+export type SiteFacts = typeof SITE_FACTS;

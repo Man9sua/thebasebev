@@ -7,12 +7,12 @@ const faq = [
   { q: "Where can I find ingredients?", a: "Request your flavour’s product specification for the full ingredients and allergens." },
   { q: "How do I store an opened bottle?", a: "Follow the storage instructions on your bottle. Request your flavour’s product specification for storage before and after opening." },
   { q: "Can you make a purée under our brand?", a: "Yes. Private label and custom flavours are available through our R&D team." },
-  { q: "Where can I buy it?", a: "Through your local the Base distributor. Contact our team and we will connect you." },
+  { q: "Where can I buy it?", a: "Through your local The Base distributor. Contact our team and we will connect you." },
 ];
 
 export function PureePage({ product }: ProductPageProps) {
   return (
-    <main className={styles.page} style={{ "--pp-bg": "#F6F4F0" } as CSSProperties}>
+    <main className={styles.page} style={{ "--pp-bg": "#f4f4f4" } as CSSProperties}>
       <Hero
         slug={product.slug}
         title="Purées"

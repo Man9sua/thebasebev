@@ -103,8 +103,8 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 189px;
-  height: 50px;
+  width: auto;
+  height: 40px;
   padding: 0 10px;
   border-radius: 100px;
   background: var(--tbb-ink);
@@ -132,9 +132,9 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 767px) {
   .cta {
-    display: none;
+    display: none !important;
   }
 }
 

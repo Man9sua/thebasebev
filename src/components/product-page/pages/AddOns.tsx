@@ -5,12 +5,12 @@ import { UseCards, rangeStyles } from "./Range";
 import local from "./AddOns.module.css";
 
 const menuMap = [
-  { drink: "Espresso and milk", serves: "Latte, cappuccino, flat white", add: "Collagen · Magnesium" },
-  { drink: "Chocolate", serves: "Hot and iced chocolate, mocha", add: "Glycine · Magnesium" },
-  { drink: "Matcha", serves: "Matcha latte", add: "Collagen · Magnesium" },
-  { drink: "Iced coffee", serves: "Iced espresso, cold brew, shakers", add: "Creatine · Electrolyte" },
-  { drink: "Blended", serves: "Coffee and coffee-free coolers", add: "Creatine · Fiber · Glycine" },
-  { drink: "Smoothies", serves: "Fruit and protein smoothies", add: "Electrolyte · Immunity · Fiber" },
+  { drink: "Espresso and milk", serves: "Latte, cappuccino, flat white", add: "Collagen, Magnesium" },
+  { drink: "Chocolate", serves: "Hot and iced chocolate, mocha", add: "Glycine, Magnesium" },
+  { drink: "Matcha", serves: "Matcha latte", add: "Collagen, Magnesium" },
+  { drink: "Iced coffee", serves: "Iced espresso, cold brew, shakers", add: "Creatine, Electrolyte" },
+  { drink: "Blended", serves: "Coffee and coffee-free coolers", add: "Creatine, Fiber, Glycine" },
+  { drink: "Smoothies", serves: "Fruit and protein smoothies", add: "Electrolyte, Immunity, Fiber" },
   { drink: "Tea", serves: "Chamomile and herbal", add: "Glycine" },
 ];
 
@@ -27,7 +27,7 @@ const faq = [
 
 export function AddOnsPage({ product }: ProductPageProps) {
   return (
-    <main className={styles.page} style={{ "--pp-bg": "#F6F4F0" } as CSSProperties}>
+    <main className={styles.page} style={{ "--pp-bg": "#f4f4f4" } as CSSProperties}>
       <Hero
         slug={product.slug}
         title={

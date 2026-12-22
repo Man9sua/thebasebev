@@ -2,8 +2,11 @@
 import openNextWorker from "./.open-next/worker.js";
 import legacyRouteRedirects from "./src/data/legacy-route-redirects.json";
 import publicRoutePaths from "./src/data/public-route-paths.json";
+import legacyPostRedirects from "./src/data/legacy-post-redirects.json";
+import blogRecipeRedirects from "./src/data/blog-recipe-redirects.json";
 import { publicPath } from "./src/lib/site-paths";
 import { retiredRouteRedirect, toDefaultCountryPath } from "./src/lib/country-paths";
+import { CONTENT_SECURITY_POLICY_REPORT_ONLY } from "./src/lib/content-security-policy";
 
 type WorkerEnvironment = {
   APP_ENV?: "staging" | "production";
@@ -28,6 +31,14 @@ const RETIRED_LEGACY_REDIRECTS = legacyRouteRedirects as ReadonlyArray<{
 const PERMANENT_REDIRECTS = new Map<string, string>([
   ...publicRoutePaths.map((route) => [route, publicPath(route)] as const),
   ...RETIRED_LEGACY_REDIRECTS.map(({ source, destination }) => [source, publicPath(destination)] as const),
+  ...blogRecipeRedirects.flatMap(({ source, destination }) => [
+    [source, publicPath(destination)] as const,
+    [`/ae${source}`, publicPath(destination)] as const,
+  ]),
+  ...legacyPostRedirects.flatMap(({ source, destination }) => [
+    [source, publicPath(destination)] as const,
+    [`/ae${source}`, publicPath(destination)] as const,
+  ]),
   ["/page65953477.html", publicPath("/")],
   ["/page65953593.html", publicPath("/")],
   ["/raf-cofeee", publicPath("/raf-coffee")],
@@ -36,18 +47,18 @@ const PERMANENT_REDIRECTS = new Map<string, string>([
   ["/cabinet", publicPath("/")],
   [
     "/tpost/vb9gvbp5m1-the-unmanned-cafe-is-already-here-its-we",
-    publicPath("/tpost/vb9gvbp5m1-unmanned-cafs-have-one-weak-link-ingredi"),
+    publicPath("/blog/unmanned-cafs-have-one-weak-link-ingredi"),
   ],
   [
     "/tpost/gflfp1fx41-why-matcha-belongs-on-your-menu-the-numb",
-    publicPath("/tpost/gflfp1fx41-the-numbers-behind-matchas-green-rush"),
+    publicPath("/blog/the-numbers-behind-matchas-green-rush"),
   ],
   [
     "/tpost/eljzud0n91-karak-and-masala-are-different-builds-on",
-    publicPath("/tpost/eljzud0n91-one-sku-two-builds-30-seconds"),
+    publicPath("/blog/one-sku-two-builds-30-seconds"),
   ],
-  ["/tpost/je9sca5h71-brix", publicPath("/tpost/j6bavd35i1-brix")],
-  ["/ae/tpost/je9sca5h71-brix", publicPath("/tpost/j6bavd35i1-brix")],
+  ["/tpost/je9sca5h71-brix", publicPath("/glossary/brix")],
+  ["/ae/tpost/je9sca5h71-brix", publicPath("/glossary/brix")],
 ]);
 
 function normalizePathname(pathname: string) {
@@ -86,6 +97,7 @@ function withDeploymentHeaders(
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   headers.set("X-Frame-Options", "SAMEORIGIN");
+  headers.set("Content-Security-Policy-Report-Only", CONTENT_SECURITY_POLICY_REPORT_ONLY);
 
   if (!isApprovedProductionHost) {
     headers.set("X-Robots-Tag", "noindex, nofollow");

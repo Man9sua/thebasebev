@@ -1,9 +1,14 @@
+import { applyCurrentFacts } from "@/lib/current-facts";
+import shopPrices from "@/data/shop-prices.json";
 import { brandCaseHtml } from "@/lib/brand";
+import { COUNTRY_CODES, DEFAULT_COUNTRY_CODE } from "@/lib/country-paths";
 import { publicPath, publicUrl, SITE_ORIGIN } from "@/lib/site-paths";
+import { seoDescription, seoTitle } from "@/lib/seo-text";
 import fs from "node:fs";
 import { rewriteLegacyStructuredData } from "@/lib/legacy-structured-data";
 import path from "node:path";
 import { BLOG_POSTS } from "@/data/blog";
+import { GLOSSARY_ENTRIES } from "@/data/glossary";
 import { getProduct } from "@/data/products";
 import legacyImageVariants from "@/data/legacy-image-variants.json";
 import catalogTilesJson from "@/data/catalog-tiles.json";
@@ -242,21 +247,17 @@ function scopeLegacyImagePasses(source: string) {
     );
 }
 
-const catalogPriceFallback = {
-  milkshake: { price: "45.38", cur: "AED" },
-  frappe: { price: "49.40", cur: "AED" },
-  "iced tea": { price: "42.81", cur: "AED" },
-  cordial: { price: "50.15", cur: "AED" },
-  raf: { price: "38.74", cur: "AED" },
-  "chai latte": { price: "52.05", cur: "AED" },
-  matcha: { price: "70.42", cur: "AED" },
-  chocolate: { price: "67.88", cur: "AED" },
-  "cream latte": { price: "38.76", cur: "AED" },
-  jam: { price: "64.94", cur: "AED" },
-  garnish: { price: "4.91", cur: "AED" },
-  "sugar syrop": { price: "48.82", cur: "AED" },
-  "sugar free": { price: "14.22", cur: "AED" },
+// Legacy catalogue runtime on /shop: "from" prices come from the price list,
+// the same source as the cart, so they cannot drift.
+const CATALOG_NAME_TO_SLUG: Record<string, string> = {
+  milkshake: "milkshake", frappe: "frappe", "iced tea": "iced-tea", cordial: "cordial", raf: "raf-coffee",
+  "chai latte": "chai-latte", matcha: "matcha", chocolate: "chocolate", "cream latte": "cream-latte",
+  jam: "jam", garnish: "garnish", "sugar syrop": "sugar-syrup", "sugar free": "sugar-free",
 };
+const catalogPriceFallback = Object.fromEntries(Object.entries(CATALOG_NAME_TO_SLUG).flatMap(([name, slug]) => {
+  const amounts = shopPrices.records.filter((row) => row.slug === slug && row.unitAmount > 0).map((row) => row.unitAmount);
+  return amounts.length ? [[name, { price: (Math.min(...amounts) / 100).toFixed(2), cur: "AED" }]] : [];
+}));
 
 function preserveCatalogPrices(source: string, file: string) {
   if (file !== "page114743626.html") return source;
@@ -337,6 +338,31 @@ const REMOVED_BODY_RECORDS: Record<string, readonly string[]> = {
   "page62576005.html": ["rec2489072221"],
 };
 
+// Tilda popup forms (#form, #flavor, #brand-flavor) are replaced by the single
+// /contacts form: the popup wrappers and their form records are removed and the
+// triggers link to /contacts with the matching request type.
+const POPUP_TARGETS: Readonly<Record<string, string>> = {
+  "#form": "/contacts?type=order",
+  "#flavor": "/contacts?type=private-label",
+  "#brand-flavor": "/contacts?type=private-label",
+};
+
+function retireLegacyPopups(source: string) {
+  const records = [...source.matchAll(/<div id="(rec\d+)"[^>]*data-record-type="1093"[\s\S]*?data-popup-rec-ids="([^"]*)"/g)];
+  let result = source;
+  for (const [, wrapper, contents] of records) {
+    result = dropRecord(result, wrapper);
+    for (const id of contents.split(",").map((value) => value.trim()).filter(Boolean)) result = dropRecord(result, `rec${id}`);
+  }
+  // The legacy CTA script also pushed whatsapp_click / phone_click; the site-wide
+  // tracker sends those now, so the legacy copies are renamed to avoid double counting.
+  result = result.replace(/name: "(whatsapp_click|phone_click)"/g, 'name: "legacy_$1"');
+  return result.replace(
+    /\bhref=(["'])(?:(?:https?:\/\/(?:www\.)?thebasebev\.com)?\/?)(#form|#flavor|#brand-flavor)\1/gi,
+    (_whole, quote: string, hook: string) => `href=${quote}${POPUP_TARGETS[hook.toLowerCase()]}${quote}`,
+  );
+}
+
 function dropTemplateDebris(source: string, file: string) {
   return (REMOVED_BODY_RECORDS[file] ?? []).reduce(dropRecord, source);
 }
@@ -344,7 +370,9 @@ function dropTemplateDebris(source: string, file: string) {
 function relinkBlogPosts(source: string) {
   return source.replace(/\/tpost\/([a-z0-9]+)-[a-z0-9-]+/gi, (match, uid: string) => {
     const post = BLOG_POSTS.find((candidate) => candidate.uid === uid);
-    return post ? post.path : match;
+    if (post) return post.path;
+    const entry = GLOSSARY_ENTRIES.find((candidate) => candidate.uid === uid);
+    return entry ? entry.path : match;
   });
 }
 
@@ -418,6 +446,26 @@ function splitShellRecords(inner: string): ShellRecord[] {
       html: inner.slice(start.at, index + 1 < starts.length ? starts[index + 1].at : inner.length),
     })),
   ];
+}
+
+// Legacy Tilda copy: British "flavour", no long dashes, no leftover tildacdn references.
+// Text nodes only; scripts, styles and attributes stay as they are.
+function cleanLegacyCopy(html: string) {
+  const withoutDeps = html
+    .replace(/<!--[\s\S]*?-->/g, (comment) => (/tildacdn\.(com|one)/i.test(comment) ? "" : comment))
+    .replace(/<script\b[^>]*\bsrc=["'][^"']*tildacdn\.(?:com|one)[^"']*["'][^>]*>\s*<\/script>|<link\b[^>]*\bhref=["'][^"']*tildacdn\.(?:com|one)[^"']*["'][^>]*>/gi, "");
+  return withoutDeps
+    .split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>)/i)
+    .map((part, index) => (index % 2 === 1 ? part : part.replace(/>([^<]+)</g, (_match, text: string) => `>${legacyText(text)}<`)))
+    .join("");
+}
+
+function legacyText(text: string) {
+  return text
+    .replace(/\b([Ff])lavor(s|ed|ing|less|ful)?\b/g, "$1lavour$2")
+    .replace(/\bFLAVOR(S)?\b/g, "FLAVOUR$1")
+    .replace(/\s+—\s+/g, ", ")
+    .replace(/—/g, ", ");
 }
 
 export function hasLegacyShell(bodyHtml: string) {
@@ -515,20 +563,31 @@ function localizePageLinks(source: string) {
 const pageCache = new Map<string, SitePage>();
 
 export function normalizeSitePath(parts?: string[]) {
-  const routeParts = parts?.[0] === "ae" ? parts.slice(1) : parts;
+  const first = parts?.[0]?.toUpperCase();
+  const routeParts = first && COUNTRY_CODES.includes(first) ? parts!.slice(1) : parts;
   return routeParts?.length ? `/${routeParts.map(decodeURIComponent).join("/")}` : "/";
+}
+
+/** The market a route's segments belong to, defaulting to the UAE. */
+export function marketFromParams(parts?: string[]): string {
+  const first = parts?.[0]?.toUpperCase();
+  return first && COUNTRY_CODES.includes(first) ? first : DEFAULT_COUNTRY_CODE;
 }
 
 // Owner-approved (Dec 2026) titles and descriptions that replace the Tilda
 // export values: The Base is positioned as a beverage ingredients manufacturer.
 const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: string }>> = {
+  "/topping": {
+    title: "Cold Foam Powder for Drinks and Desserts | The Base",
+    description: "Cold Foam and cheese foam powder for cafés: no fresh cream, whisk with milk in a minute. Halal, made in the UAE.",
+  },
   "/": {
     title: "Beverage Ingredients Manufacturer in UAE | The Base",
-    description: "UAE manufacturer of beverage ingredients for cafés and distributors: 600+ flavours, purées and sauces. HACCP, ISO 22000, Halal. No minimum order, free samples.",
+    description: "UAE manufacturer of beverage ingredients for cafés and distributors: 600+ flavours, purées and sauces. HACCP, ISO 22000, Halal. Order from one pack, free samples.",
   },
   "/shop": {
     title: "Beverage Ingredients Catalog: Frappe, Matcha, Purées | The Base",
-    description: "24 lines of beverage ingredients for HoReCa: frappe, matcha, chocolate, chai, milkshake, iced tea, purées and sauces. UAE prices and next-day delivery.",
+    description: "Shop 24 lines of The Base drink ingredients for cafés: matcha, chocolate, frappe, chai, iced tea, sauces. Prices incl. VAT, delivery AED 30.",
   },
   "/private-labeling": {
     title: "Private Label Beverage Ingredients, Made in UAE | The Base",
@@ -571,14 +630,14 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
 type NativeRoute = { route: string; title: string; description: string };
 
 const NATIVE_ROUTES: NativeRoute[] = [
-  { route: "/electrolyte", title: "Electrolyte Drink Mix for HoReCa & Retail | The Base", description: "Electrolyte drink mixes for hydration menus, hospitality and retail. Explore the range and request specifications or samples from THE BASE in UAE." },
-  { route: "/find-your-distributor", title: "Find Your Distributor | The Base", description: "Find THE BASE beverage supply contacts across 17 markets. Contact our UAE team, request samples or enquire about distribution in your country." },
-  { route: "/showroom", title: "Showroom & Tasting in Al Quoz, Dubai | The Base", description: "Book a free tasting at THE BASE showroom in Al Quoz Industrial Area 2, Dubai. Try our beverage ingredients on a working bar, Monday to Saturday 9:00 to 18:00." },
-  { route: "/careers", title: "Careers at THE BASE | UAE Beverage Manufacturing", description: "Join THE BASE in UAE. Tell us about your experience in production, quality, logistics, sales, marketing or beverage development." },
-  { route: "/request-samples", title: "Develop Your Own Flavour | The Base UAE", description: "Develop a custom beverage flavour for your café, bar or hospitality business with our R&D team in Dubai." },
-  { route: "/certificates", title: "Quality & Certificates | The Base", description: "Learn about THE BASE quality standards, HACCP and Halal documentation. Request product-specific certificates and specifications from our team." },
-  { route: "/faq", title: "Frequently Asked Questions | The Base", description: "Answers about THE BASE beverage production, private label, custom R&D, samples, storage and distribution." },
-  { route: "/cookie-policy", title: "Cookie Policy | The Base", description: "How THE BASE uses necessary storage, analytics and marketing consent. Manage your cookie preferences at any time." },
+  { route: "/electrolyte", title: "Electrolyte Drink Mix for HoReCa & Retail | The Base", description: "Electrolyte drink mixes for hydration menus, hospitality and retail. Explore the range and request specifications or samples from The Base in UAE." },
+  { route: "/find-your-distributor", title: "Find Your Distributor | The Base", description: "Find The Base beverage supply contacts across 26 countries. Contact our UAE team, request samples or enquire about distribution in your country." },
+  { route: "/showroom", title: "Showroom & Tasting in Al Quoz, Dubai | The Base", description: "Book a free tasting at The Base showroom in Al Quoz Industrial Area 2, Dubai. Try our beverage ingredients on a working bar, Monday to Saturday 9:00 to 18:00." },
+  { route: "/careers", title: "Careers at The Base | UAE Beverage Manufacturing", description: "Join The Base in UAE. Tell us about your experience in production, quality, logistics, sales, marketing or beverage development." },
+  { route: "/request-samples", title: "Free Beverage Samples in UAE | The Base", description: "Request free samples of The Base beverage bases for your café, hotel or chain. Dosage and recipe cards included, delivered in the UAE in two to three working days." },
+  { route: "/certificates", title: "Quality & Certificates | The Base", description: "Learn about The Base quality standards, HACCP and Halal documentation. Request product-specific certificates and specifications from our team." },
+  { route: "/faq", title: "Frequently Asked Questions | The Base", description: "Answers about The Base beverage production, private label, custom R&D, samples, storage and distribution." },
+  { route: "/cookie-policy", title: "Cookie Policy | The Base", description: "How The Base uses necessary storage, analytics and marketing consent. Manage your cookie preferences at any time." },
   {
     route: "/puree",
     title: "Fruit Purées for Cafés, Bars & HoReCa | The Base",
@@ -593,9 +652,9 @@ const NATIVE_ROUTES: NativeRoute[] = [
   },
   {
     route: "/colour-collection",
-    title: "Colour Collection: Natural Colour Powders for Drinks | The Base",
+    title: "100% Pure Powders: Matcha, Hojicha, Ube for Drinks | The Base",
     description:
-      "Five natural colour powders for beverage menus: matcha, hojicha, butterfly pea, dragon fruit and ube. One ingredient in every tin, nothing added.",
+      "Five 100% pure powders for beverage menus: matcha, hojicha, butterfly pea, dragon fruit and ube. One ingredient in every tin, nothing added.",
   },
   {
     route: "/add-ons",
@@ -620,8 +679,8 @@ function nativePage({ route, title, description }: NativeRoute): SitePage {
     route,
     file: "",
     indexable: true,
-    title,
-    description,
+    title: seoTitle(title),
+    description: seoDescription(description),
     canonical,
     robots: "",
     openGraph: { url: canonical, title, description, type: "website", image: `${SITE_ORIGIN}${image}` },
@@ -632,12 +691,14 @@ function nativePage({ route, title, description }: NativeRoute): SitePage {
   };
 }
 
-// The Tilda export still carries the retired sales number; point every link,
-// label and contact-data entry at the current UAE sales manager line.
 function useCurrentSalesPhone(source: string) {
-  return source
-    .replaceAll("971509890429", "971529660133")
-    .replaceAll("+971 50 989 0429", "+971 52 966 0133");
+  return applyCurrentFacts(source);
+}
+
+// Each product line has its own 1200x630 drink photo for social cards.
+function lineOgImage(route: string) {
+  const file = `/images/og-${route.slice(1)}.jpg`;
+  return /^\/[a-z-]+$/.test(route) && fs.existsSync(path.join(process.cwd(), "public", file)) ? `${SITE_ORIGIN}${file}` : null;
 }
 
 export function getSitePage(route: string): SitePage | undefined {
@@ -668,6 +729,7 @@ export function getSitePage(route: string): SitePage | undefined {
     (value) => value.replace(/<a\b[^>]*\bhref=(["'])(?:(?:https?:\/\/(?:www\.)?thebasebev\.com)?\/?)#sample\1[^>]*>[\s\S]*?<\/a>/gi,
       (anchor) => anchor.replace(/\bhref=(["'])[^"']*#sample\1/i, 'href="/rnd#rnd-form"')
         .replace(/(?:request|get|order)(?: a)?(?: free)? samples?/gi, "My own Flavour")),
+    retireLegacyPopups,
     relinkBlogPosts,
     (value) => normalizeContentLandmarks(value, definition.file),
     (value) => stabilizeCatalogRuntime(value, definition.file),
@@ -680,6 +742,7 @@ export function getSitePage(route: string): SitePage | undefined {
     (value) => rewriteLegacyStructuredData(value, Boolean(getProduct(route.slice(1)))),
     brandCaseHtml,
     useCurrentSalesPhone,
+    cleanLegacyCopy,
   ]);
 
   const headAssetsHtml = applyAll(assetsMatch?.[1] ?? "", [
@@ -693,13 +756,16 @@ export function getSitePage(route: string): SitePage | undefined {
     (value) => stabilizeCatalogRuntime(value, definition.file),
     (value) => installCatalogFilterShim(value, definition.file),
     (value) => removeDeadLegacyRuntime(value, bodyHtml),
+    (value) => value.replace(/<!--[\s\S]*?-->/g, (comment) => (/tildacdn\.(com|one)/i.test(comment) ? "" : comment)),
+    // No requests to Tilda's CDN: every asset ships from our own domain.
+    (value) => value.replace(/<script\b[^>]*\bsrc=["'][^"']*tildacdn\.(?:com|one)[^"']*["'][^>]*>\s*<\/script>|<link\b[^>]*\bhref=["'][^"']*tildacdn\.(?:com|one)[^"']*["'][^>]*>/gi, ""),
   ]);
 
   const seo = SEO_OVERRIDES[route];
   const result: SitePage = {
     ...definition,
-    title: seo?.title ?? matchFirst(source, /<title[^>]*>([\s\S]*?)<\/title>/i),
-    description: seo?.description ?? meta(source, "description"),
+    title: seoTitle(seo?.title ?? matchFirst(source, /<title[^>]*>([\s\S]*?)<\/title>/i)),
+    description: seoDescription(seo?.description ?? meta(source, "description")),
     canonical: publicUrl(
       matchFirst(source, /<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)/i) ||
         `${SITE_ORIGIN}${definition.route === "/" ? "" : definition.route}`,
@@ -710,7 +776,7 @@ export function getSitePage(route: string): SitePage | undefined {
       title: seo?.title ?? meta(source, "og:title"),
       description: seo?.description ?? meta(source, "og:description"),
       type: meta(source, "og:type") || "website",
-      image: toAbsoluteUrl(meta(source, "og:image")),
+      image: lineOgImage(route) ?? toAbsoluteUrl(meta(source, "og:image")),
     },
     usesSharedShell,
     bodyHtml,
@@ -725,8 +791,8 @@ export const sitemapRoutes = friendlyRoutes.filter((definition) => definition.in
 
 export const nativeSitemapRoutes = NATIVE_ROUTES.map((definition) => definition.route);
 
-export function getStaticSiteParams() {
+export function getStaticSiteParams(prefix = "ae") {
   return [...new Set([...routeDefinitions, ...NATIVE_ROUTES].map((definition) => definition.route))].map((route) => ({
-    path: route === "/" ? ["ae"] : ["ae", ...route.slice(1).split("/")],
+    path: route === "/" ? [prefix] : [prefix, ...route.slice(1).split("/")],
   }));
 }

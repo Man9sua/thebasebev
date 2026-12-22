@@ -25,6 +25,25 @@ function appendScript(src: string, id: string) {
   document.head.append(script);
 }
 
+// GTM is fetched after the first interaction or 3 s, whichever comes first, so it
+// never competes with the page's own JS. Consent defaults and dataLayer events
+// pushed before that are queued and replayed by GTM when it loads.
+const LOAD_DELAY_MS = 3000;
+const INTERACTION_EVENTS = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
+
+function whenIdle(load: () => void) {
+  let done = false;
+  const run = () => {
+    if (done) return;
+    done = true;
+    window.clearTimeout(timer);
+    INTERACTION_EVENTS.forEach((type) => window.removeEventListener(type, run));
+    load();
+  };
+  const timer = window.setTimeout(run, LOAD_DELAY_MS);
+  INTERACTION_EVENTS.forEach((type) => window.addEventListener(type, run, { once: true, passive: true }));
+}
+
 function gtagFor(window: AnalyticsWindow) {
   const layer = (window.dataLayer = window.dataLayer ?? []);
   if (!window.gtag) {
@@ -60,9 +79,8 @@ function bootstrap(window: AnalyticsWindow) {
 
   if (gtmId && /^GTM-[A-Z0-9]+$/i.test(gtmId)) {
     window.dataLayer?.push({ "gtm.start": Date.now(), event: "gtm.js" });
-    appendScript(
-      `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`,
-      "thebase-gtm",
+    whenIdle(() =>
+      appendScript(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`, "thebase-gtm"),
     );
     return;
   }
@@ -70,7 +88,7 @@ function bootstrap(window: AnalyticsWindow) {
   if (gaId && /^G-[A-Z0-9]+$/i.test(gaId)) {
     gtag("js", new Date());
     gtag("config", gaId);
-    appendScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`, "thebase-ga4");
+    whenIdle(() => appendScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`, "thebase-ga4"));
   }
 }
 

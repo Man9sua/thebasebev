@@ -1,9 +1,13 @@
+import { FaqAccordion } from "@/components/site/FaqAccordion";
 import Image from "next/image";
+import { SITE_FACTS } from "@/content/site-facts";
 import { PageAnchor } from "@/components/site/PageAnchor";
 import { SiteLink } from "@/components/site/SiteLink";
 import catalogTiles from "@/data/catalog-tiles.json";
 import { CATALOG_PRODUCTS } from "@/data/catalog";
 import styles from "./DistributorsPage.module.css";
+import { Timeline } from "@/components/site/Timeline";
+import { ChevronRight } from "@/components/site/Icons";
 
 const tiles = catalogTiles as Record<string, { image: string; source: string }>;
 
@@ -56,8 +60,8 @@ const STEPS = [
 const TIERS = [
   {
     name: "Starter",
-    entryLabel: "Minimum order",
-    entryValue: "MOQ 500 kg",
+    entryLabel: "Catalogue",
+    entryValue: "Order from one pack",
     featured: false,
     cta: "Apply",
     items: ["Wholesale pricing", "Digital brochures", "Sample kit", "Email support"],
@@ -107,7 +111,7 @@ const DEFAULT_TIER = "Regional";
 const FAQ = [
   {
     q: "What is the minimum first order?",
-    a: "MOQ is 500 kg, and you can mix it across product lines.",
+    a: "Catalogue products have no minimum: you order from one pack and mix any product lines. A minimum of 500 kg applies only to a new product we develop under your brand.",
   },
   {
     q: "Do you offer exclusive territory rights?",
@@ -131,21 +135,7 @@ export function DistributorsPage() {
   return (
     <main className={styles.page}>
       <section className={styles.hero} aria-labelledby="dist-title" data-hero>
-        <span className={styles.heroFrame} aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className={styles.heroPhoto}
-            src="/images/distributors-hero-truck.webp"
-            srcSet="/images/distributors-hero-truck.webp 1280w, /images/distributors-hero-truck-2x.webp 2400w"
-            sizes="100vw"
-            alt=""
-            width={2400}
-            height={1696}
-            fetchPriority="high"
-            decoding="async"
-          />
-        </span>
-        <span className={styles.heroVeil} aria-hidden="true" />
+        {/* Photo slot: a real photo of our trucks or warehouse goes here (no stock or AI photos). */}
 
         <div className={styles.heroInner}>
           <h1 id="dist-title" className={styles.heroTitle}>
@@ -154,7 +144,7 @@ export function DistributorsPage() {
 
           <div className={styles.heroFoot}>
             <p className={styles.heroLede}>
-              {CATALOG_PRODUCTS.length} categories from our own plant in the UAE, 18 months shelf life, no
+              {SITE_FACTS.productLinesLabel} from our own plant in the UAE, 18 months shelf life, no
               refrigeration. Built to move across 26 markets.
             </p>
             <div className={styles.heroActions}>
@@ -222,17 +212,7 @@ export function DistributorsPage() {
             to your first sale
           </h2>
 
-          <ol className={styles.stepGrid}>
-            {STEPS.map((step, index) => (
-              <li key={step.title} className={styles.step}>
-                <span className={styles.stepNumber} aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className={styles.stepTitle}>{step.title}</h3>
-                <p className={styles.stepBody}>{step.body}</p>
-              </li>
-            ))}
-          </ol>
+          <Timeline items={STEPS} />
         </div>
       </section>
 
@@ -294,7 +274,7 @@ export function DistributorsPage() {
               you will carry
             </h2>
             <SiteLink href="/shop" className={styles.rangeLink}>
-              See all {CATALOG_PRODUCTS.length} categories <span aria-hidden="true">→</span>
+              See all {SITE_FACTS.productLines} product lines <ChevronRight className="ds-chevron" />
             </SiteLink>
           </div>
 
@@ -304,7 +284,7 @@ export function DistributorsPage() {
                 <span className={styles.rangeMedia}>
                   {product.rangeImage && <Image
                     src={product.rangeImage}
-                    alt={`${product.name} beverage base by the Base`}
+                    alt={`${product.name} beverage base by The Base`}
                     fill
                     sizes="(max-width: 47.9375rem) 46vw, (max-width: 63.9375rem) 31vw, 25vw"
                     loading="lazy"
@@ -317,39 +297,14 @@ export function DistributorsPage() {
           </div>
 
           <SiteLink href="/shop" className={styles.rangeButton}>
-            See all {CATALOG_PRODUCTS.length} categories
+            See all {SITE_FACTS.productLines} product lines
           </SiteLink>
         </div>
       </section>
 
-      <section className={styles.faq} aria-labelledby="dist-faq">
-        <div className={styles.faqInner}>
-          <div className={styles.faqCopy}>
-            <h2 id="dist-faq" className={styles.sectionTitle}>
-              Questions
-            </h2>
-            <p className={styles.sectionLede}>
-              Supply terms, minimums, certification and delivery. If your question is not here,
-              write to us and we will answer directly.
-            </p>
-            <a className={styles.faqLink} href="mailto:info@thebasebev.com">
-              Write to us <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <div className={styles.faqList}>
-            {FAQ.map((item, index) => (
-              <details key={item.q} className={styles.faqItem} open={index === 0}>
-                <summary className={styles.faqQuestion}>
-                  {item.q}
-                  <span className={styles.faqMark} aria-hidden="true" />
-                </summary>
-                <p className={styles.faqAnswer}>{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqAccordion id="dist-faq" items={FAQ} title="Questions"
+        intro="Supply terms, minimums, certification and delivery. If your question is not here, write to us and we will answer directly."
+        link={<a href="mailto:sales@thebasebev.com">Write to us <ChevronRight className="ds-chevron" /></a>} />
 
       <section className={styles.form} id="distributor-form" aria-labelledby="dist-form-title">
         <div className={styles.formInner}>
@@ -362,6 +317,10 @@ export function DistributorsPage() {
                 Territory, the lines you want to carry and the volume you expect.{" "}
               </span>
               We come back within one business day with wholesale terms, documentation and a sample kit.
+            </p>
+            {/* The one place the marketing kit is offered: partners only. */}
+            <p className={styles.sectionLede}>
+              <a className={styles.kitLink} href="mailto:sales@thebasebev.com?subject=Marketing%20kit">Marketing kit for partners</a>: menu photos, delivery-app formats and descriptions in English and Arabic.
             </p>
 
             <div className={styles.formDirect}>
@@ -463,7 +422,7 @@ export function DistributorsPage() {
               <label className={styles.consent}>
                 <input name="privacy-consent" type="checkbox" required />
                 <span>
-                  I agree to the <SiteLink href="/privacy">Privacy Policy</SiteLink>.
+                  I agree to the <SiteLink href="/privacy" className="ds-link">Privacy Policy</SiteLink>.
                 </span>
               </label>
 

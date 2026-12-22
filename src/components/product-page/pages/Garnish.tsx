@@ -31,7 +31,7 @@ const faq = [
 export function GarnishPage({ product }: ProductPageProps) {
 
   return (
-    <FamilyPage tint="#EFE6DA">
+    <FamilyPage tint="#F6F6F6">
       <Hero
         slug={product.slug}
         title="Garnish"

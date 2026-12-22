@@ -1,6 +1,10 @@
 import { PublicLink as Link } from "@/components/site/PublicLink";
+import { HIDDEN_LINES } from "@/lib/line-order";
 import { CATALOG_GROUPS, CATALOG_PRODUCTS } from "@/data/catalog";
+import { SITE_FACTS } from "@/content/site-facts";
+import { ChevronRight } from "@/components/site/Icons";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
+import { ARABIC_ROOT } from "@/lib/arabic-pages";
 import { SHOP_URL } from "@/lib/site-config";
 import styles from "./SitemapPage.module.css";
 
@@ -23,7 +27,8 @@ const SECTIONS: readonly SitemapSection[] = [
       { href: "/distributors", label: "Distributors" },
       { href: "/private-labeling", label: "Private label" },
       { href: "/rnd", label: "R&D" },
-      { href: "/rnd#rnd-form", label: "My own Flavour" },
+      { href: "/rnd#rnd-form", label: "My own flavour" },
+      { href: "/request-samples", label: "Free samples" },
       { href: "/contacts", label: "Get a quote" },
       { href: "/find-your-distributor", label: "Find your distributor" },
     ],
@@ -57,8 +62,8 @@ const LEGAL_LINKS: readonly SitemapLink[] = [
 ];
 
 const PRODUCT_SECTIONS: readonly SitemapSection[] = CATALOG_GROUPS.map((group) => ({
-  title: group.id === "bar" ? "Bar ingredients" : group.id === "business" ? "Bisuness lines" : group.label,
-  links: CATALOG_PRODUCTS.filter((product) => product.categoryId === group.id).map((product) => ({
+  title: group.id === "bar" ? "Bar ingredients" : group.id === "business" ? "Business lines" : group.label,
+  links: CATALOG_PRODUCTS.filter((product) => product.categoryId === group.id && !HIDDEN_LINES.has(product.slug)).map((product) => ({
     href: product.route,
     label: product.name,
   })),
@@ -88,7 +93,7 @@ export function SitemapPage() {
       <div className={styles.container}>
         <header className={styles.intro}>
           <h1>Sitemap</h1>
-          <p>Every page of the Base: company, services, {CATALOG_PRODUCTS.length} product categories, quality, resources and our {DISTRIBUTOR_MARKETS.length} markets.</p>
+          <p>Every page of The Base: company, services, {SITE_FACTS.productLinesLabel}, quality, resources and our {DISTRIBUTOR_MARKETS.length} markets.</p>
         </header>
         <nav className={styles.sitemap} aria-label="Website sitemap">
           <div className={styles.primaryGrid}>
@@ -101,8 +106,8 @@ export function SitemapPage() {
           </div>
           <section className={styles.products}>
             <header className={styles.sectionHeading}>
-              <h2>Products <span aria-hidden="true">&#183;</span> {CATALOG_PRODUCTS.length} <span className={styles.desktopOnly}>categories</span></h2>
-              <Link className={styles.catalogLink} href="/shop" prefetch={false}>Catalogue <span aria-hidden="true">&#8594;</span></Link>
+              <h2>Products</h2>
+              <Link className={styles.catalogLink} href="/shop" prefetch={false}>Catalogue <ChevronRight className="ds-chevron" /></Link>
             </header>
             <div className={styles.productGrid}>
               {PRODUCT_SECTIONS.map((section) => (
@@ -116,7 +121,7 @@ export function SitemapPage() {
           </section>
           <section className={styles.markets}>
             <header className={styles.sectionHeading}>
-              <h2>Markets <span aria-hidden="true">&#183;</span> {DISTRIBUTOR_MARKETS.length} <span className={styles.desktopOnly}>countries</span></h2>
+              <h2>Markets</h2>
               <p>Select a market to find your distributor.</p>
             </header>
             <ul className={styles.marketGrid}>
@@ -128,6 +133,9 @@ export function SitemapPage() {
                 </li>
               ))}
             </ul>
+            <p className={styles.marketNote}>
+              Saudi Arabia also reads in Arabic: <Link className={styles.link} href={ARABIC_ROOT} prefetch={false} hrefLang="ar">النسخة العربية</Link>
+            </p>
           </section>
           <div className={styles.legal}><SitemapLinkList links={LEGAL_LINKS} /></div>
         </nav>

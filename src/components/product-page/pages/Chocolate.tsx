@@ -1,43 +1,22 @@
+import { LINE_NUTRITION } from "@/data/line-nutrition";
 import type { CSSProperties } from "react";
 import {
   Faq,
   Hero,
   Info,
   Inside,
-  MarketingKitAction,
   Section,
   Shelf,
   Stats,
   Steps,
   cx,
-  productImage,
   productPageStyles as styles,
-  type NutritionSet,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
 import local from "./Chocolate.module.css";
 
-const SLUG = "chocolate";
 
-const nutrition: NutritionSet[] = [
-  {
-    name: "Hot Chocolate",
-    caption: "Per serving 35 g · 14 servings per pack",
-    mobileCaption: "Hot Chocolate · per serving 35 g",
-    rows: [
-      { label: "Calories", value: "129 kcal" },
-      { label: "Total fat", value: "1.2 g", dv: "1.7%" },
-      { label: "Saturated fat", value: "0.75 g", dv: "3.1%" },
-      { label: "Sodium", value: "5 mg", dv: "0.2%" },
-      { label: "Total carbohydrates", value: "30.1 g", dv: "9.7%" },
-      { label: "Dietary fibre", value: "1.9 g", dv: "0.7%" },
-      { label: "Total sugar", value: "25 g", dv: "27.7%" },
-      { label: "Protein", value: "1.5 g", dv: "3%" },
-      { label: "Calcium", value: "9 mg", dv: "0.7%", desktopOnly: true },
-    ],
-    note: "Base powder only. Daily value based on a 2,000-calorie diet.",
-  },
-];
+const nutrition = LINE_NUTRITION["chocolate"];
 
 const faq = [
   {
@@ -56,26 +35,20 @@ const faq = [
   { q: "Is it Halal?", a: "Yes. Produced in the UAE under HACCP and ISO 22000:2018, Halal certified." },
   {
     q: "Where can I buy it in my country?",
-    a: "Through our distributors in 17 markets. Find yours on the Distributors page.",
+    a: "Through our distributors in 17 countries. Find yours on the Distributors page.",
   },
 ];
 
 export function ChocolatePage({ product, assets }: ProductPageProps) {
-  const hero = productImage(SLUG, "hero", [600, 1000]);
-  const serves = [
-    { ...hero, alt: "Hot chocolate serve" },
-    { ...productImage(SLUG, "serve-2", [640, 997]), alt: "Hot chocolate serve" },
-    { ...productImage(SLUG, "serve-3", [640, 982]), alt: "Hot chocolate serve" },
-  ];
 
   return (
     <main
       className={styles.page}
       style={
         {
-          "--pp-bg": "#F6F4F0",
+          "--pp-bg": "#f4f4f4",
           "--pp-hero-bg": "#4E3630",
-          "--pp-hero-title": "#F6F1EC",
+          "--pp-hero-title": "#f2f2f2",
           "--pp-hero-lead": "#E6D8CF",
         } as CSSProperties
       }
@@ -85,8 +58,8 @@ export function ChocolatePage({ product, assets }: ProductPageProps) {
         title="Hot chocolate"
         lead={{
           desktop:
-            "Rich, creamy hot chocolate for cafés, hotels and vending. Steam with milk and serve in 40 seconds, hot or iced.",
-          mobile: "Rich, creamy and ready in 40 seconds, hot or iced.",
+            "Rich, creamy hot chocolate for cafés, hotels and vending. Steam it with milk in winter, shake it over ice in summer: one pouch covers both menus.",
+          mobile: "Cacao-rich base for cafés, hotels and vending. One pouch for the hot and the iced menu.",
         }}
       />
 
@@ -104,34 +77,6 @@ export function ChocolatePage({ product, assets }: ProductPageProps) {
         />
       </Section>
 
-      <section className={local.menu} aria-label="Ready for your menu">
-        <div className={local.menuHead}>
-          <h2 className={cx(styles.title, local.menuTitle)}>
-            Ready for
-            <br /> your menu
-          </h2>
-          <div className={local.kit}>
-            <span className={local.kitTitle}>Marketing kit</span>
-            <span className={local.kitText}>Menu photos, delivery-app formats, descriptions in English and Arabic.</span>
-            <MarketingKitAction href={assets.marketingKit} className={local.kitButton} />
-          </div>
-        </div>
-        <div className={local.tiles}>
-          {serves.map((tile, i) => (
-            <div key={i} className={local.tile}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={tile.src}
-                srcSet={tile.srcSet}
-                sizes="(max-width: 1023px) 110px, 260px"
-                alt={tile.alt}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          ))}
-        </div>
-      </section>
 
       <Section title="How to prepare" label="How to prepare">
         <Steps
@@ -160,7 +105,7 @@ export function ChocolatePage({ product, assets }: ProductPageProps) {
                   <b style={{ color: "#5E3A2C" }}>No milk powder inside:</b> use plant milk for dairy-free guests.
                 </>
               }
-              background="#F1E7E1"
+              background="#e9e9e9"
               titleColor="#5E3A2C"
               textColor="#3A2E2A"
             />
@@ -168,7 +113,7 @@ export function ChocolatePage({ product, assets }: ProductPageProps) {
               value="18 months"
               text="Store in a cool, dry place below 25 °C, away from direct sunlight."
               mobileText="Below 25 °C, dry place, no direct sun."
-              certifications="HACCP · ISO 22000:2018 · Halal · EAC · Made in the UAE"
+              certifications="HACCP, ISO 22000:2018, Halal, EAC, Made in the UAE"
               specHref={assets.specification}
             />
           </>

@@ -153,11 +153,11 @@
 }
 
 .stepDark .stepNo {
-  color: #b5b1aa;
+  color: #b1b1b1;
 }
 
 .stepDark .stepText {
-  color: #c9c6c0;
+  color: #c6c6c6;
 }
 
 .flavours {
@@ -221,7 +221,7 @@
 .bandText {
   font-size: calc(17 * var(--u));
   line-height: normal;
-  color: #b5b1aa;
+  color: #b1b1b1;
 }
 
 .menuTrack {

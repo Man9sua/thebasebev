@@ -1,0 +1,53 @@
+{
+  "id": "milkshake-peanut-butter-500g",
+  "sku": null,
+  "slug": "milkshake-peanut-butter-500g",
+  "line": "milkshake",
+  "lineName": "Milkshake",
+  "lineRoute": "/milkshake",
+  "flavour": "Peanut Butter",
+  "name": "Milkshake Peanut Butter 500 g",
+  "pack": "500 g pouch",
+  "packGrams": null,
+  "gtin": null,
+  "description": [
+    "Milkshake is a classic treat loved for its thick, creamy texture and rich flavour.",
+    "Our premix powder makes it easy to create without the need for ice cream and syrup, blending perfectly with dairy or plant-based milk."
+  ],
+  "numbers": {
+    "dose": "30 g milkshake base + 200 ml milk",
+    "cupsPerPack": "17 cups",
+    "prepTime": "1 min",
+    "shelfLife": "18 months"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": [
+    {
+      "q": "Can your milkshake base replace soft serve ice cream machines?",
+      "a": "Absolutely. Heavy ice cream machines require constant cleaning cycles and expensive maintenance contracts. Our dry milkshake base delivers an identical rich, frozen dairy texture using only standard commercial blenders and ice, drastically cutting your initial CapEx."
+    },
+    {
+      "q": "How do you handle lactose or dairy variations across regions?",
+      "a": "Our versatile milkshake formulations are designed to perform exceptionally well with both standard dairy and modern plant - based milk alternatives. This allows franchise menus to easily capture the growing vegan demographic using a single core inventory item."
+    },
+    {
+      "q": "Is the powder prone to clumping in humid kitchen environments?",
+      "a": "We incorporate specialized anti - caking agents into the blend. Even in high humidity environments like busy fast food kitchens or coastal tourist resorts, the powder remains free flowing to ensure precise portion control."
+    }
+  ]
+}

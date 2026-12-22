@@ -9,6 +9,7 @@ type ErrorCode =
   | "method_not_allowed"
   | "payload_too_large"
   | "invalid_payload"
+  | "forbidden_origin"
   | "rate_limited"
   | "lead_backend_unavailable"
   | "lead_delivery_failed"
@@ -18,12 +19,33 @@ const USER_MESSAGES: Record<ErrorCode, string> = {
   method_not_allowed: "Something went wrong. Please try again.",
   payload_too_large: "Your message is too long. Please shorten it.",
   invalid_payload: "Please check the required fields.",
+  forbidden_origin: "Something went wrong. Please try again.",
   rate_limited: "Too many attempts. Please wait a moment and try again.",
   lead_backend_unavailable:
     "Lead delivery is temporarily unavailable. Please contact us directly.",
   lead_delivery_failed: "Something went wrong. Please try again.",
   lead_delivery_timeout: "Something went wrong. Please try again.",
 };
+
+/**
+ * A browser tells us which page the form was on. Our own pages are the only
+ * ones allowed to post here: a form on someone else's site that pushes leads
+ * into our pipeline is spam with our name on it. Clients that send no Origin
+ * at all (server-to-server, curl, the deploy smoke test) are left alone, since
+ * the header is a browser guarantee and not an authentication.
+ */
+function originAllowed(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+
+  const bare = (host: string) => host.replace(/^www\./, "");
+
+  try {
+    return bare(new URL(origin).host) === bare(new URL(request.url).host);
+  } catch {
+    return false;
+  }
+}
 
 function newRequestId(): string {
   return crypto.randomUUID();
@@ -103,6 +125,11 @@ export async function POST(request: Request) {
   if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
     done("payload_too_large", null, null, null);
     return fail(413, "payload_too_large", requestId);
+  }
+
+  if (!originAllowed(request)) {
+    done("forbidden_origin", null, null, null);
+    return fail(403, "forbidden_origin", requestId);
   }
 
   const rateLimit = checkRateLimit(getRateLimitKey(request));

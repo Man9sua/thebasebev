@@ -1,10 +1,12 @@
-type Packshot = Readonly<{ src: string; srcSet?: string; alt: string }>;
+// thumb: a 160 px webp for small lazy thumbnails (Often bought with, cart).
+type Packshot = Readonly<{ src: string; srcSet?: string; thumb: string; alt: string }>;
 
 function pouch(slug: string, alt: string): Packshot {
   const base = `/images/packshots/${slug}`;
   return {
-    src: `${base}-640.png`,
-    srcSet: [120, 320, 640, 1000].map(width => `${base}-${width}.png ${width}w`).join(", "),
+    src: `${base}-640.webp`,
+    thumb: `${base}-160.webp`,
+    srcSet: [120, 320, 640, 1000].map(width => `${base}-${width}.webp ${width}w`).join(", "),
     alt,
   };
 }
@@ -27,12 +29,9 @@ const packshots: Readonly<Record<string, Packshot | undefined>> = {
   vending: pouch("vending", "Vending pouch"),
   jam: pouch("jam", "Jam pouch"),
   "at-home": pouch("at-home", "At Home Blue Matcha 150 g pouch"),
-  "colour-collection": {
-    src: "/images/products/colour-collection/tin-butterfly-pea-560.webp",
-    srcSet: [360, 560, 880].map(w => `/images/products/colour-collection/tin-butterfly-pea-${w}.webp ${w}w`).join(", "),
-    alt: "Colour Collection Butterfly Pea powder tin",
-  },
-  electrolyte: { src: "/images/shop/electrolyte.webp", alt: "The Base Electrolyte 5 g stick" },
+  // Loose powder, not the tin: the line card shows what is inside.
+  "colour-collection": pouch("pure-powders", "The Base pure matcha powder"),
+  electrolyte: { src: "/images/shop/electrolyte.webp", thumb: "/images/shop/electrolyte-160.webp", alt: "The Base Electrolyte 5 g stick" },
 };
 
 export const getProductPackshot = (slug: string) => packshots[slug];

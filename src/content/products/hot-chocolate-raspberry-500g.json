@@ -1,0 +1,52 @@
+{
+  "id": "hot-chocolate-raspberry-500g",
+  "sku": null,
+  "slug": "hot-chocolate-raspberry-500g",
+  "line": "chocolate",
+  "lineName": "Chocolate",
+  "lineRoute": "/chocolate",
+  "flavour": "Hot Chocolate Raspberry",
+  "name": "Hot Chocolate Raspberry 500 g",
+  "pack": "500 g pouch",
+  "packGrams": null,
+  "gtin": null,
+  "description": [
+    "Chocolate is a rich, creamy premix powder that makes preparing indulgent hot chocolate and cold cocoa drinks easy."
+  ],
+  "numbers": {
+    "dose": "35 g chocolate base + 200 ml milk",
+    "cupsPerPack": "14 cups",
+    "prepTime": "40 sec",
+    "shelfLife": "18 months"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": [
+    {
+      "q": "Is the commercial chocolate powder compatible with automated vending machines?",
+      "a": "Yes. The powder features specialized anti - caking technology and optimal flowability. It will not bridge or block inside automated hoppers, drastically reducing maintenance call - outs for self - serve gas station kiosks."
+    },
+    {
+      "q": "How do you prevent cocoa separation in the final beverage?",
+      "a": "We utilize advanced emulsification processes during manufacturing. The cocoa particles remain perfectly suspended in hot water or milk, ensuring the customer never receives a watery cup with a thick sludge layer at the bottom."
+    },
+    {
+      "q": "Does the chocolate base require liquid milk to taste rich?",
+      "a": "We integrate premium dairy and lipid components directly into the dry mix. Operators can execute a thick, luxurious hot chocolate using only hot water, instantly eliminating fresh milk expenses and safeguarding profit margins."
+    }
+  ]
+}

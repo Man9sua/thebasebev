@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import { formatShopMoney, getShopPriceRange } from "@/lib/shop-payment";
+import { getShopPriceRange, withVat } from "@/lib/shop-payment";
+import { Money } from "@/components/shop/Money";
 import { productDesktop } from "@/data/product-desktop";
 import { productMargins } from "@/data/product-margins";
 import { productMobile } from "@/data/product-mobile";
@@ -68,9 +69,14 @@ export function ProductDetails({ product }: { product: Product }) {
     : -1;
 
   const range = getShopPriceRange(product.slug);
-  const priceLabel = range
-    ? `${range.min === range.max ? "" : "From "}${formatShopMoney(range.min)}`
-    : "-";
+  const priceLabel = range ? (
+    <>
+      {range.min === range.max ? "" : "From "}
+      <Money minor={withVat(range.min)} /> incl. VAT
+    </>
+  ) : (
+    "-"
+  );
 
   return (
     <div className={styles.root} style={vars}>
@@ -93,7 +99,11 @@ export function ProductDetails({ product }: { product: Product }) {
                   <h3 className={styles.metricTitle}>{label}</h3>
                   <p className={styles.metricValue}>{spec.value}</p>
                   {price && (
-                    <p className={styles.metricPrice} aria-label={`Current price ${price}`}>
+                    <p className={styles.metricPrice}>
+                      {/* The label is read out rather than set as aria-label,
+                          so the figure a screen reader hears is the same one
+                          on screen once the visitor switches currency. */}
+                      <span className="tbb-visually-hidden">Current price </span>
                       {price}
                     </p>
                   )}
@@ -111,7 +121,7 @@ export function ProductDetails({ product }: { product: Product }) {
               {calculation.title}
             </h2>
             <p className={styles.eyebrow}>
-              Actual Recipe <strong>VS</strong> Based on the Base
+              Actual Recipe <strong>VS</strong> Based on The Base
             </p>
           </div>
 
@@ -153,7 +163,7 @@ export function ProductDetails({ product }: { product: Product }) {
                 </div>
                 <span aria-hidden="true">VS</span>
                 <div data-ours="true">
-                  <dt>with the Base</dt>
+                  <dt>with The Base</dt>
                   <dd>{margin.base}</dd>
                 </div>
               </dl>

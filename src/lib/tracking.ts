@@ -33,12 +33,22 @@ export function trackEvent(event: string, parameters: Record<string, unknown>, u
   if (userData) layer.push({ user_data: null });
 }
 
-function analyticsFormType(form: HTMLFormElement, type: LeadFormType): AnalyticsFormType | null {
+// Request types of the single /contacts form, mapped to the stable names.
+const CONTACT_REQUEST_TYPES: Readonly<Record<string, AnalyticsFormType>> = {
+  order: "order",
+  samples: "sample",
+  "r&d": "rnd",
+  "private label": "private_label",
+  distribution: "distributor",
+  showroom: "tasting",
+};
+
+function analyticsFormType(form: HTMLFormElement, type: LeadFormType, product?: string): AnalyticsFormType | null {
   const override = form.dataset.analyticsFormType;
   if (override) return override as AnalyticsFormType;
   switch (type) {
     case "contact":
-      return "contact";
+      return CONTACT_REQUEST_TYPES[product?.trim().toLowerCase() ?? ""] ?? "contact";
     case "sample":
       return "sample";
     case "custom-flavour":
@@ -78,13 +88,16 @@ export function trackLeadSuccess(form: HTMLFormElement, lead: LeadDetails) {
     ? { email: lead.email, phone_number: lead.phone }
     : undefined;
 
+  const formType = analyticsFormType(form, lead.formType, lead.product);
   trackEvent("generate_lead", {
-    form_type: analyticsFormType(form, lead.formType),
+    form_type: formType,
     inquiry_type: lead.product,
     product: form.dataset.analyticsProduct,
     country: lead.country,
     ...context,
   }, userData);
+
+  if (formType === "tasting") trackEvent("tasting_booking", { inquiry_type: lead.product, ...context });
 }
 
 type ContactMethod = "whatsapp" | "phone" | "email";
@@ -105,9 +118,11 @@ export function trackContactClick(event: MouseEvent) {
   if (!link) return;
   const method = contactMethod(link);
   if (!method) return;
-  trackEvent("contact_click", {
-    method,
-    page_path: window.location.pathname,
-    ...pageMarket(window.location.pathname),
-  });
+  const context = { page_path: window.location.pathname, ...pageMarket(window.location.pathname) };
+  trackEvent("contact_click", { method, ...context });
+  // Components that send their own whatsapp_click mark the link with data-track-self.
+  if (link.dataset.trackSelf) return;
+  const sku = link.dataset.sku || document.querySelector<HTMLElement>("[data-sku]")?.dataset.sku;
+  if (method === "whatsapp") trackEvent("whatsapp_click", { sku, page: document.title, link_location: link.dataset.location, ...context });
+  if (method === "phone") trackEvent("phone_click", { page: document.title, ...context });
 }

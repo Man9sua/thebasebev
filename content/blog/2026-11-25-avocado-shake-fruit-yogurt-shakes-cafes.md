@@ -101,7 +101,7 @@ For classic flavours such as vanilla or chocolate, use a flavoured [milkshake ba
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including yogurt and flavoured milkshake bases, frappe, jam and garnish, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet and work with plant milk. There is no minimum order, lead time starts from 15 days, and the team helps cafés and chains build signature drinks and menus.
+THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including yogurt and flavoured milkshake bases, frappe, jam and garnish, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet and work with plant milk. You can order from one pack, lead time starts from 15 days, and the team helps cafés and chains build signature drinks and menus.
 
 ## FAQ
 

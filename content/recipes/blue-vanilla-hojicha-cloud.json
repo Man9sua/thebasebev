@@ -1,0 +1,68 @@
+{
+  "sub_recipe": null,
+  "tags": [
+    "cold foam"
+  ],
+  "published_at": "2026-11-14",
+  "updated_at": "2026-12-14",
+  "cup_ml": 355,
+  "temperature": "cold",
+  "season": [
+    "all_year",
+    "summer"
+  ],
+  "dairy_free": false,
+  "sugar_free": false,
+  "slug": "blue-vanilla-hojicha-cloud",
+  "title": "Blue Vanilla Hojicha Cloud",
+  "intro": "Iced hojicha with a Salted Caramel Raf base and a 50 g Blue Vanilla Cloud foam, in a 12 oz cup.",
+  "image": "/images/recipes/blue-vanilla-hojicha-cloud.webp",
+  "image_alt": "Iced hojicha drink with a blue vanilla cold foam top",
+  "line": "matcha",
+  "drink_type": "latte",
+  "prep_time_min": 4,
+  "ingredients": [
+    {
+      "name": "Hojicha premix",
+      "amount": 10,
+      "unit": "g",
+      "product_slug": "matcha-hojicha-500g"
+    },
+    {
+      "name": "Salted Caramel Raf base",
+      "amount": 15,
+      "unit": "g",
+      "product_slug": "raf-coffee-salted-caramel-500g"
+    },
+    {
+      "name": "Hot water at 70°C",
+      "amount": 25,
+      "unit": "ml"
+    },
+    {
+      "name": "Milk",
+      "amount": 160,
+      "unit": "ml"
+    },
+    {
+      "name": "Ice",
+      "amount": 80,
+      "unit": "g"
+    },
+    {
+      "name": "Blue Vanilla Cloud",
+      "amount": 50,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Whisk the hojicha premix and Raf base with 25 ml water at 70°C until smooth.",
+    "Fill the cup with 80 g ice and pour in 160 ml milk.",
+    "Pour the hojicha mixture over the top, leaving 10 ml headroom.",
+    "Top with 50 g Blue Vanilla Cloud and dust lightly with hojicha powder."
+  ],
+  "products": [
+    "matcha-hojicha-500g",
+    "raf-coffee-salted-caramel-500g"
+  ]
+}

@@ -1,3 +1,4 @@
+import { getShopUnitAmount } from "./shop-payment";
 import { getShopProduct, SHOP_MAX_QUANTITY, SHOP_MAX_LINES } from "@/data/shop";
 
 export type CartItem = Readonly<{ slug: string; flavor: string; quantity: number }>;
@@ -7,7 +8,7 @@ const SERVER_STATE: CartState = Object.freeze({ ready: false, items: Object.free
 export function cartLineKey(slug: string, flavor: string): string { return `${slug}::${flavor}`; }
 function sameLine(item: CartItem, slug: string, flavor: string) { return item.slug === slug && item.flavor === flavor; }
 
-function createCartStore(storageKey: string) {
+function createCartStore(storageKey: string, options: { pricedOnly?: boolean } = {}) {
   let state = SERVER_STATE;
   let hydrated = false;
   const listeners = new Set<() => void>();
@@ -51,6 +52,8 @@ function createCartStore(storageKey: string) {
   }
   function add(slug: string, flavor: string, quantity = 1): boolean {
     if (!getShopProduct(slug)?.flavors.includes(flavor) || !Number.isSafeInteger(quantity) || quantity < 1) return false;
+    // A product without a price list entry is quoted on WhatsApp ("Get price"); it never enters the paid cart.
+    if (options.pricedOnly && getShopUnitAmount(slug, undefined, flavor) === null) return false;
     hydrate();
     const existing = state.items.find((item) => sameLine(item, slug, flavor));
     if (!existing && state.items.length >= SHOP_MAX_LINES) return false;
@@ -88,7 +91,7 @@ function createCartStore(storageKey: string) {
   };
 }
 
-const cart = createCartStore("thebase:cart:v2");
+const cart = createCartStore("thebase:cart:v2", { pricedOnly: true });
 const sampleCart = createCartStore("thebase:sample-cart:v1");
 export const subscribeCart = cart.subscribe;
 export const getCartSnapshot = cart.getSnapshot;

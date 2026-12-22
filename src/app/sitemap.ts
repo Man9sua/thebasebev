@@ -1,9 +1,13 @@
 import type { MetadataRoute } from "next";
-import { BLOG_POSTS } from "@/data/blog";
+import { BLOG_PAGE_COUNT, BLOG_POSTS, blogPagePath } from "@/data/blog";
 import { GLOSSARY_ENTRIES } from "@/data/glossary";
 import { PRODUCTS } from "@/data/products";
+import { ARABIC_PAGES, arabicUrl } from "@/lib/arabic-pages";
+import { SELF_RENDERED_MARKETS } from "@/lib/markets";
 import { nativeSitemapRoutes, SITE_ORIGIN, sitemapRoutes } from "@/lib/site-pages";
 import { publicPath } from "@/lib/site-paths";
+import { SKU_PAGES } from "@/lib/sku-pages";
+import { RECIPE_LINES, RECIPES } from "@/lib/recipes";
 
 const auditedLastModified = {
   "/": "2026-08-20T20:38:39+00:00",
@@ -37,10 +41,38 @@ const auditedLastModified = {
 } as const;
 
 const UPDATED_LAST_MODIFIED = "2026-10-07T00:00:00+00:00";
+const ARABIC_LAST_MODIFIED = "2026-12-21T00:00:00+00:00";
 const updatedRoutes = new Set(["/about-us", "/private-labeling", "/resources", "/sitemap", "/distributors", ...PRODUCTS.map((product) => product.route)]);
 
+/**
+ * The same page in every market that has its own version of it.
+ *
+ * Search engines use these to serve the Saudi page to a search in Saudi
+ * Arabia and the UAE page everywhere else. Listing only the UAE URL, which is
+ * what this did before, leaves the market pages looking like duplicates.
+ */
 function languages(url: string) {
-  return { languages: { en: url, "x-default": url } };
+  const route = url.startsWith(`${SITE_ORIGIN}/ae`) ? url.slice(`${SITE_ORIGIN}/ae`.length) || "/" : null;
+  const entries: Record<string, string> = { "en-AE": url, "x-default": url };
+  if (route) {
+    for (const code of SELF_RENDERED_MARKETS) {
+      const prefix = `${SITE_ORIGIN}/${code.toLowerCase()}`;
+      entries[`en-${code}`] = route === "/" ? prefix : `${prefix}${route}`;
+    }
+  }
+  return { languages: entries };
+}
+
+/** Every UAE entry, repeated under each market that is built as its own site. */
+function marketEntries(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+  return SELF_RENDERED_MARKETS.flatMap((code) =>
+    entries
+      .filter((entry) => entry.url.startsWith(`${SITE_ORIGIN}/ae`))
+      .map((entry) => ({
+        ...entry,
+        url: `${SITE_ORIGIN}/${code.toLowerCase()}${entry.url.slice(`${SITE_ORIGIN}/ae`.length)}`,
+      })),
+  );
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -76,9 +108,45 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogArticles = BLOG_POSTS.map((post) => ({
     url: `${SITE_ORIGIN}${publicPath(post.path)}`,
-    lastModified: `${post.published}T00:00:00.000Z`,
+    lastModified: `${post.modified ?? post.published}T00:00:00.000Z`,
     alternates: languages(`${SITE_ORIGIN}${publicPath(post.path)}`),
   }));
 
-  return [...publicPages, ...nativePages, ...glossaryArticles, ...blogArticles];
+  const blogPages = Array.from({ length: BLOG_PAGE_COUNT - 1 }, (_, index) => {
+    const url = `${SITE_ORIGIN}${publicPath(blogPagePath(index + 2))}`;
+    return { url, lastModified: `${BLOG_POSTS[0]?.published ?? "2026-12-13"}T00:00:00.000Z`, alternates: languages(url) };
+  });
+
+  const SKU_LAST_MODIFIED = "2026-12-13T00:00:00.000Z";
+  const skuPages = SKU_PAGES.filter((page) => page.complete).map((page) => ({
+    url: `${SITE_ORIGIN}${publicPath(page.path)}`,
+    lastModified: SKU_LAST_MODIFIED,
+    alternates: languages(`${SITE_ORIGIN}${publicPath(page.path)}`),
+  }));
+
+  const recipePages = [
+    { route: "/recipes", lastModified: RECIPES[0]?.updated_at ?? "2026-12-13" },
+    ...RECIPE_LINES.map((line) => ({ route: line.path, lastModified: RECIPES.find((recipe) => recipe.line === line.slug)?.updated_at ?? "2026-12-13" })),
+    ...RECIPES.map((recipe) => ({ route: recipe.path, lastModified: recipe.updated_at })),
+  ].map(({ route, lastModified }) => ({
+    url: `${SITE_ORIGIN}${publicPath(route)}`,
+    lastModified: `${lastModified}T00:00:00.000Z`,
+    alternates: languages(`${SITE_ORIGIN}${publicPath(route)}`),
+  }));
+
+  // The Arabic section is six pages of its own, not a copy of the English
+  // tree, so it is listed directly rather than repeated per market.
+  const arabicPages = ARABIC_PAGES.map((page) => {
+    const english = `${SITE_ORIGIN}/sa${page.english === "/" ? "" : page.english}`;
+    return {
+      url: arabicUrl(page.slug),
+      lastModified: ARABIC_LAST_MODIFIED,
+      alternates: {
+        languages: { "ar-SA": arabicUrl(page.slug), "en-SA": english, "x-default": english },
+      },
+    };
+  });
+
+  const uae = [...publicPages, ...nativePages, ...skuPages, ...recipePages, ...glossaryArticles, ...blogArticles, ...blogPages];
+  return [...uae, ...marketEntries(uae), ...arabicPages];
 }

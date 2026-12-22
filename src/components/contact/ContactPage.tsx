@@ -1,40 +1,8 @@
-import { CopyButton } from "@/components/site/CopyButton";
+import { ContactChannels } from "@/components/contact/ContactChannels";
+import { LeadForm } from "@/components/forms/LeadForm";
 import { SiteLink } from "@/components/site/SiteLink";
-import { COMPANY } from "@/lib/site-config";
 import styles from "./ContactPage.module.css";
-
-const CHANNELS = [
-  {
-    label: "General enquiries",
-    value: COMPANY.email,
-    href: COMPANY.emailHref,
-  },
-  {
-    label: "New wholesale accounts",
-    value: "sales@thebasebev.com",
-    href: "mailto:sales@thebasebev.com",
-  },
-  {
-    label: "Retail and HoReCa orders",
-    value: "retail@thebasebev.com",
-    href: "mailto:retail@thebasebev.com",
-  },
-  {
-    label: "Existing orders and logistics",
-    value: "supply@thebasebev.com",
-    href: "mailto:supply@thebasebev.com",
-  },
-] as const;
-
-const INTERESTS = [
-  "Wholesale",
-  "Distribution",
-  "R&D",
-  "Private label",
-  "Existing order",
-] as const;
-
-const DEFAULT_INTEREST = "Wholesale";
+import { ChevronRight } from "@/components/site/Icons";
 
 const FACTS = [
   {
@@ -43,7 +11,9 @@ const FACTS = [
   },
   {
     title: "Product orders",
-    text: "Write to sales@thebasebev.com with the products, your market and the volume you expect. There is no minimum order, and production lead time starts from 15 days.",
+    // No address in the sentence: the desk that serves this market is right
+    // above it, and in a distributor market that is not ours.
+    text: "Write to the contact above with the products, your market and the volume you expect. Catalogue products ship from one pack, and production lead time starts from 15 days. New products developed for you start at 500 kg per product.",
   },
   {
     title: "Certified production",
@@ -57,7 +27,7 @@ const FACTS = [
 
 export function ContactPage() {
   return (
-    <main className={styles.page} data-surface="dark">
+    <main className={styles.page}>
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h1 className={styles.title}>
@@ -70,119 +40,10 @@ export function ContactPage() {
             production specialist, not an autoresponder.
           </p>
 
-          <div className={styles.phoneBlock}>
-            <div className={styles.phoneRow}>
-              <a className={styles.phone} href="tel:+97142800375">
-                +971 4 280 0375
-              </a>
-              <CopyButton className={styles.copyButton} value="+971 4 280 0375" label="Copy phone number" />
-            </div>
-            <span className={styles.hours}>Monday to Saturday, 09:00–18:00 GST (UTC+4)</span>
-          </div>
-
-          <div className={styles.channels}>
-            {CHANNELS.map((channel) => (
-              <div key={channel.value} className={styles.channel}>
-                <a className={styles.channelLink} href={channel.href} aria-label={`${channel.label}: ${channel.value}`}>
-                  <span className={styles.channelLabel}>{channel.label}</span>
-                  <span className={styles.channelValue}>{channel.value}</span>
-                </a>
-                <CopyButton className={styles.copyButton} value={channel.value} label={`Copy ${channel.value}`} />
-              </div>
-            ))}
-          </div>
+          <ContactChannels />
         </div>
 
-        <form
-          id="form860957415"
-          className={`t-form js-form-proccess ${styles.card}`}
-          data-success-url="/thank-you-form"
-        >
-          <input type="hidden" name="tildaspec-formname" value="Contact Us" />
-
-          <h2 className={styles.cardTitle}>What can we make together?</h2>
-
-          <div className={`t-form__inputsbox ${styles.inputs}`}>
-            <fieldset className={styles.chips}>
-              <legend>I am interested in</legend>
-              <div className={styles.chipRow}>
-                {INTERESTS.map((interest) => (
-                  <label key={interest} className={styles.chip}>
-                    <input
-                      type="radio"
-                      name="product"
-                      value={interest}
-                      defaultChecked={interest === DEFAULT_INTEREST}
-                    />
-                    <span>{interest}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-
-            <div className={styles.twoColumns}>
-              <label className={styles.field}>
-                <span>Full name</span>
-                <input name="name" type="text" autoComplete="name" required />
-              </label>
-              <label className={styles.field}>
-                <span>Company</span>
-                <input name="company" type="text" autoComplete="organization" />
-              </label>
-            </div>
-
-            <div className={styles.twoColumns}>
-              <label className={styles.field}>
-                <span>Email</span>
-                <input name="email" type="email" autoComplete="email" required />
-              </label>
-              <label className={styles.field}>
-                <span>Phone / WhatsApp</span>
-                <input name="Phone" type="tel" autoComplete="tel" placeholder="+971" required />
-              </label>
-            </div>
-
-            <label className={styles.field}>
-              <span>Country</span>
-              <input name="country" type="text" autoComplete="country-name" required />
-            </label>
-
-            <label className={styles.field}>
-              <span>Your request</span>
-              <textarea
-                name="text"
-                rows={4}
-                required
-                placeholder="Product, monthly volume, market and timing."
-              />
-            </label>
-
-            <label className={styles.consent}>
-              <input name="privacy-consent" type="checkbox" required />
-              <span>
-                I agree to the <SiteLink href="/privacy">Privacy Policy</SiteLink>.
-              </span>
-            </label>
-
-            <div
-              className={`js-errorbox-all t-form__errorbox-wrapper ${styles.error}`}
-              style={{ display: "none" }}
-            >
-              <span className="js-rule-error js-rule-error-all" />
-            </div>
-
-            <button type="submit" className={styles.submit}>
-              Send enquiry
-            </button>
-          </div>
-
-          <div
-            className={`js-successbox t-form__successbox ${styles.success}`}
-            style={{ display: "none" }}
-          >
-            Thank you. Your enquiry has been sent to the Base team.
-          </div>
-        </form>
+        <LeadForm />
       </div>
 
       <section className={styles.facts} aria-labelledby="contact-facts-title">
@@ -194,7 +55,7 @@ export function ContactPage() {
             <article key={fact.title} className={styles.fact}>
               <h3>{fact.title}</h3>
               <p>{fact.text}</p>
-              {fact.title === "Showroom in Al Quoz" && <SiteLink href="/showroom">Book a tasting →</SiteLink>}
+              {fact.title === "Showroom in Al Quoz" && <SiteLink href="/showroom" className="ds-link">Book a tasting <ChevronRight className="ds-chevron" /></SiteLink>}
             </article>
           ))}
         </div>

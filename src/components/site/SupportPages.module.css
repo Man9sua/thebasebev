@@ -2,9 +2,9 @@
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
-  max-width: 1248px;
+  max-width: var(--ds-container);
   margin: 0 auto;
-  padding: calc(var(--tbb-header-h) + clamp(2.5rem, 5vw, 4.5rem)) clamp(1.25rem, 6.6667vw, 6rem) clamp(4rem, 8vw, 7rem);
+  padding: calc(var(--tbb-header-h) + clamp(2.5rem, 5vw, 4.5rem)) var(--ds-page-pad) clamp(4rem, 8vw, 7rem);
   color: var(--tbb-rd-ink);
 }
 
@@ -37,6 +37,7 @@
   flex-direction: column;
   gap: 0.75rem;
   padding: clamp(1.5rem, 2.2vw, 2rem);
+  border: 1px solid var(--tbb-line, #e5e5e5);
   border-radius: 1.5rem;
   background: #fff;
 }
@@ -74,7 +75,7 @@
   text-transform: uppercase;
 }
 
-.button {
+.cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -94,7 +95,7 @@
   transition: background-color var(--tbb-dur-fast) var(--tbb-ease);
 }
 
-.button:hover {
+.cta:hover {
   background: var(--tbb-rd-red);
   color: #fff;
 }
@@ -107,8 +108,8 @@
   padding-top: 0.5rem;
 }
 
-.links a:not(.button),
-.links a:not(.button):visited {
+.links a:not(.cta),
+.links a:not(.cta):visited {
   color: var(--tbb-rd-ink);
   font-size: 0.875rem;
   font-weight: var(--tbb-font-weight-button);
@@ -117,12 +118,27 @@
   text-decoration: none;
 }
 
-.links a:not(.button):hover {
-  color: var(--tbb-rd-red);
+.links a:not(.cta):hover {
+  color: var(--ds-ink);
+}
+
+/* Three facts read as one row on a desktop and stack like the rest below. */
+.trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1023px) {
+  .trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 767px) {
   .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trio {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -131,7 +147,7 @@
     align-items: stretch;
   }
 
-  .button {
+  .cta {
     width: 100%;
   }
 }

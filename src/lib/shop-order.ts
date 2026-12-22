@@ -21,7 +21,7 @@ export type StoredOrder = Readonly<{
   id: string; checkoutKey: string; hash: string; snapshot: OrderSnapshot;
   sessionId: string | null; state: "pending" | "paid" | "fulfilled" | "expired";
   paymentIntent: string | null; odooOrderId: number | null; odooOrderName: string | null;
-  createdAt: number;
+  createdAt: number; lastError?: string | null;
 }>;
 export interface OrderStore {
   reserve(key: string, snapshot: OrderSnapshot): Promise<StoredOrder>;
@@ -31,6 +31,8 @@ export interface OrderStore {
   paid(id: string, paymentIntent: string): Promise<void>;
   fulfilled(id: string, orderId: number, orderName: string): Promise<void>;
   failed(id: string, code: string): Promise<void>;
+  // Marks an unpaid order expired; resolves true only for the call that changed it.
+  expire?(id: string): Promise<boolean>;
 }
 
 const variants = new Map(mapping.records.map(row => [`${row.slug}::${row.flavor}`, row]));

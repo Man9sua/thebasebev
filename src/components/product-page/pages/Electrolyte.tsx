@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { Faq, Section, Stats, cx, productPageStyles as styles } from "../blocks";
-import { ProductShopHero } from "../ProductShopHero";
+import { HeroWithFlavours as ProductShopHero } from "../HeroWithFlavours";
 import type { ProductPageProps } from "../types";
 import { UseCards, rangeStyles } from "./Range";
 import local from "./Electrolyte.module.css";
@@ -10,7 +10,7 @@ const formats = [
   { label: "Single serve", name: "5 g stick", text: "For cafés, gyms and retail. One stick per drink." },
   { label: "Bar format", name: "500 g pack", text: "For drink stations and juice bars. Dose with a scoop." },
   { label: "Bar format", name: "1 kg pack", text: "For high-volume outlets and chains." },
-  { label: "Wholesale", name: "25 kg bulk", text: "For manufacturers and repackers. MOQ 500 kg." },
+  { label: "Wholesale", name: "25 kg bulk", text: "For manufacturers and repackers, in 25 kg bags." },
 ] as const;
 
 const stickStats = [
@@ -31,14 +31,14 @@ const preparation = [
 const faq = [
   { q: "Where can I find ingredients and nutrition?", a: "Request the specification sheet for your chosen flavour from our team." },
   { q: "Can we add it to hot or milk drinks?", a: "No. Electrolytes work in cold, non-dairy drinks: water, juice, lemonades, smoothies and iced coffee." },
-  { q: "What is the minimum order?", a: "Sticks, 500 g and 1 kg packs through your distributor. Bulk 25 kg bags from 500 kg per order." },
+  { q: "What is the minimum order?", a: "None for catalogue formats: sticks, 500 g and 1 kg packs and 25 kg bulk bags ship from one pack. A 500 kg minimum applies only to a new formula we develop for your brand." },
   { q: "Can you produce it under our brand?", a: "Yes. Private label is available for sticks, packs and bulk, from 500 kg." },
-  { q: "Where can I buy it?", a: "Through your local the Base distributor. Contact our team and we will connect you." },
+  { q: "Where can I buy it?", a: "Through your local The Base distributor. Contact our team and we will connect you." },
 ];
 
 export function ElectrolytePage({ product }: ProductPageProps) {
   return (
-    <main className={styles.page} style={{ "--pp-bg": "#F6F4F0" } as CSSProperties}>
+    <main className={styles.page} style={{ "--pp-bg": "#f4f4f4" } as CSSProperties}>
       <ProductShopHero slug={product.slug} title={product.name}
         lead="Electrolyte powder drink in five flavours. In single-serve sticks, bar packs and 25 kg bulk." />
       <Section title="In every stick" label="In every stick">

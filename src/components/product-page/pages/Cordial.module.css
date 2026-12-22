@@ -103,7 +103,7 @@
 
 .mix .mixText {
   font-size: calc(18 * var(--u));
-  color: #c9c6c0;
+  color: #c6c6c6;
   text-wrap: pretty;
 }
 
@@ -131,7 +131,7 @@
   font-size: calc(15 * var(--u));
   font-weight: 600;
   line-height: normal;
-  color: #b5b1aa;
+  color: #b1b1b1;
 }
 
 .partBase .partLabel {

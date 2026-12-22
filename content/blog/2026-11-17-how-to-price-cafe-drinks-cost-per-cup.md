@@ -70,7 +70,7 @@ Check every size against the target on its own. A larger cup does not just add m
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Each base has a fixed dose per cup, so a café can cost a drink to the gram. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. There is no minimum order, lead time starts from 15 days, and samples are free. The team also helps cafés and chains with menu development.
+THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Each base has a fixed dose per cup, so a café can cost a drink to the gram. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days, and samples are free. The team also helps cafés and chains with menu development.
 
 ## FAQ
 

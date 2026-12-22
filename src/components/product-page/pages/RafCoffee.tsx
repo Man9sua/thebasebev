@@ -1,43 +1,21 @@
+import { LINE_NUTRITION } from "@/data/line-nutrition";
 import type { CSSProperties } from "react";
 import {
   Faq,
   Hero,
   Info,
   Inside,
-  Kit,
   Section,
   Shelf,
   Stats,
   Steps,
-  Tiles,
-  productImage,
   productPageStyles as styles,
-  type NutritionSet,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
 
-const SLUG = "raf-coffee";
 
-const SERVE_MAX: Record<number, number> = { 2: 975, 3: 982 };
 
-const nutrition: NutritionSet[] = [
-  {
-    name: "Raspberry Coconut",
-    caption: "Per serving 20 g · 25 servings per pack",
-    mobileCaption: "Raspberry Coconut · per serving 20 g",
-    rows: [
-      { label: "Calories", value: "89 kcal" },
-      { label: "Total fat", value: "3.1 g", dv: "5%" },
-      { label: "Saturated fat", value: "0.4 g", dv: "1%" },
-      { label: "Sodium", value: "4 mg", dv: "0.2%" },
-      { label: "Total carbohydrates", value: "14.9 g", dv: "5%" },
-      { label: "Total sugar", value: "12 g", dv: "12%" },
-      { label: "Added sugar", value: "10 g" },
-      { label: "Protein", value: "<1 g", dv: "0.2%" },
-    ],
-    note: "Base powder only. Daily value based on a 2,000-calorie diet.",
-  },
-];
+const nutrition = LINE_NUTRITION["raf-coffee"];
 
 const faq = [
   {
@@ -59,26 +37,19 @@ const faq = [
   { q: "Is it Halal?", a: "Yes. Produced in the UAE under HACCP and ISO 22000:2018, Halal certified." },
   {
     q: "Where can I buy it in my country?",
-    a: "Through our distributors in 17 markets. Find yours on the Distributors page.",
+    a: "Through our distributors in 17 countries. Find yours on the Distributors page.",
   },
 ];
 
+
 export function RafCoffeePage({ product, assets }: ProductPageProps) {
-  const hero = productImage(SLUG, "hero", [600, 1000]);
-  const serves = [
-    { ...hero, alt: "Raf coffee serve" },
-    ...Array.from({ length: 9 }, (_, i) => ({
-      ...productImage(SLUG, `serve-${i + 2}`, [640, SERVE_MAX[i + 2] ?? 1000]),
-      alt: "Raf coffee serve",
-    })),
-  ];
 
   return (
     <main
       className={styles.page}
       style={
         {
-          "--pp-bg": "#F6F4F0",
+          "--pp-bg": "#f4f4f4",
           "--pp-hero-bg": "#D6C6A8",
           "--pp-hero-lead": "#2E261A",
         } as CSSProperties
@@ -107,20 +78,6 @@ export function RafCoffeePage({ product, assets }: ProductPageProps) {
         />
       </Section>
 
-      <Section
-        className={styles.menu}
-        title={
-          <>
-            Ready for
-            <br /> your menu
-          </>
-        }
-        side="One base, ten serves. Cream, cookies, nuts and caramel turn the same cup into a signature drink."
-        label="Ready for your menu"
-      >
-        <Tiles items={serves} />
-        <Kit href={assets.marketingKit} text="Menu photos, delivery-app formats, descriptions in English and Arabic." />
-      </Section>
 
       <Section title="How to prepare" label="How to prepare">
         <Steps
@@ -149,7 +106,7 @@ export function RafCoffeePage({ product, assets }: ProductPageProps) {
                   <b style={{ color: "#A10E13" }}>Allergens:</b> contains milk protein.
                 </>
               }
-              background="#FBE7E7"
+              background="#ebebeb"
               titleColor="#A10E13"
               textColor="#3A2A2A"
             />
@@ -157,7 +114,7 @@ export function RafCoffeePage({ product, assets }: ProductPageProps) {
               value="18 months"
               text="Store in a cool, dry place below 25 °C, away from direct sunlight."
               mobileText="Below 25 °C, dry place, no direct sun."
-              certifications="HACCP · ISO 22000:2018 · Halal · EAC · Made in the UAE"
+              certifications="HACCP, ISO 22000:2018, Halal, EAC, Made in the UAE"
               specHref={assets.specification}
             />
           </>

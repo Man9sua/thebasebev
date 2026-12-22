@@ -1,0 +1,39 @@
+{
+  "id": "MS-023-f150",
+  "sku": "MS-023-f150",
+  "slug": "at-home-milkshake-cookies-cream-150g",
+  "line": "at-home",
+  "lineName": "At Home",
+  "lineRoute": "/at-home",
+  "flavour": "Milkshake Cookies & Cream",
+  "name": "At Home Milkshake Cookies & Cream 150 g",
+  "pack": "150 g pouch",
+  "packGrams": 150,
+  "gtin": null,
+  "description": [
+    "The same café recipes in 150 g pouches, for guests to make the drink at home."
+  ],
+  "numbers": {
+    "dose": null,
+    "cupsPerPack": null,
+    "prepTime": null,
+    "shelfLife": null
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": []
+}

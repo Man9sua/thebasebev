@@ -75,7 +75,7 @@ Then pull POS sales after 6 pm for four weeks before and after launch, and keep 
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including milkshake, cordial, chocolate and pure powders, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. Ube Premium, a 100 g tin of 100% purple yam with no sugar, colourants or fillers, is launching soon. There is no minimum order, lead time starts from 15 days, and the team helps cafés with menu development.
+THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including milkshake, cordial, chocolate and pure powders, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. Ube Premium, a 100 g tin of 100% purple yam with no sugar, colourants or fillers, is launching soon. You can order from one pack, lead time starts from 15 days, and the team helps cafés with menu development.
 
 ## FAQ
 

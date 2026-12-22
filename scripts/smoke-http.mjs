@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import { readSkuRoutes } from "./sku-routes.mjs";
+import { readRecipeRoutes } from "./recipe-routes.mjs";
 import { readNativeRoutes } from "./native-routes.mjs";
 
 const baseUrl = (process.argv[2] ?? "http://127.0.0.1:3000").replace(/\/$/, "");
@@ -13,7 +15,16 @@ const retiredLegacyRedirects = JSON.parse(fs.readFileSync("src/data/legacy-route
 const publicPath = (route) => route === "/" ? "/ae" : `/ae${route}`;
 const publicRoutePaths = JSON.parse(fs.readFileSync("src/data/public-route-paths.json", "utf8"));
 const nativeRoutes = readNativeRoutes();
-const expectedSitemapUrls = 28  + nativeRoutes.length + glossaryContent.entries.length + blogContent.posts.length;
+// The Blog index is paged by 12: /resources/blog/page/2 and on are in the sitemap too.
+const blogIndexPages = Math.max(0, Math.ceil(blogContent.posts.length / 12) - 1);
+const skuPageCount = readSkuRoutes().filter(({ complete }) => complete).length;
+// Markets built as their own site repeat the whole UAE set under their own
+// prefix, so the sitemap carries one copy per market, not one in total.
+const selfRenderedMarkets = JSON.parse(fs.readFileSync("src/data/self-rendered-markets.json", "utf8"));
+const expectedUaeSitemapUrls = 28  + nativeRoutes.length + glossaryContent.entries.length + blogContent.posts.length + blogIndexPages + skuPageCount + readRecipeRoutes().length;
+// The Arabic section is six pages of its own, not a copy of the English tree.
+const arabicPageCount = JSON.parse(fs.readFileSync("src/data/arabic-pages.json", "utf8")).length;
+const expectedSitemapUrls = expectedUaeSitemapUrls * (1 + selfRenderedMarkets.length) + arabicPageCount;
 
 const publicRoutes = [
   "/",
@@ -72,18 +83,18 @@ const redirects = new Map([
   ["/sa/wholesale-strategy", "/sa/distributors"],
   [
     "/tpost/vb9gvbp5m1-the-unmanned-cafe-is-already-here-its-we",
-    publicPath("/tpost/vb9gvbp5m1-unmanned-cafs-have-one-weak-link-ingredi"),
+    publicPath("/blog/unmanned-cafs-have-one-weak-link-ingredi"),
   ],
   [
     "/tpost/gflfp1fx41-why-matcha-belongs-on-your-menu-the-numb",
-    publicPath("/tpost/gflfp1fx41-the-numbers-behind-matchas-green-rush"),
+    publicPath("/blog/the-numbers-behind-matchas-green-rush"),
   ],
   [
     "/tpost/eljzud0n91-karak-and-masala-are-different-builds-on",
-    publicPath("/tpost/eljzud0n91-one-sku-two-builds-30-seconds"),
+    publicPath("/blog/one-sku-two-builds-30-seconds"),
   ],
-  ["/tpost/je9sca5h71-brix", publicPath("/tpost/j6bavd35i1-brix")],
-  ["/ae/tpost/je9sca5h71-brix", publicPath("/tpost/j6bavd35i1-brix")],
+  ["/tpost/je9sca5h71-brix", publicPath("/glossary/brix")],
+  ["/ae/tpost/je9sca5h71-brix", publicPath("/glossary/brix")],
 ]);
 
 const failures = [];
@@ -109,6 +120,15 @@ for (const route of publicRoutes) {
         failures.push(`/: expected ${name}: ${expected}`);
       }
     }
+    // Report-only, so a missing origin costs a report and not a broken page;
+    // a missing header costs us the reports themselves, silently.
+    const csp = response.headers.get("content-security-policy-report-only") ?? "";
+    for (const directive of ["default-src 'self'", "object-src 'none'", "report-uri /api/csp-report"]) {
+      if (!csp.includes(directive)) {
+        failures.push(`/: content-security-policy-report-only is missing ${directive}`);
+      }
+    }
+
     const xRobots = response.headers.get("x-robots-tag") ?? "";
     if (workerTarget && !/noindex/i.test(xRobots)) {
       failures.push("/: workers.dev preview is missing X-Robots-Tag noindex");

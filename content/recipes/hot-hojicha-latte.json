@@ -1,0 +1,48 @@
+{
+  "slug": "hot-hojicha-latte",
+  "title": "Hot Hojicha Latte",
+  "intro": "Roasted green tea powder whisked with a little hot water and topped with steamed milk. Nutty and toasty, with far less bitterness than matcha.",
+  "image": "/images/recipes/hot-hojicha-latte.webp",
+  "image_alt": "Hot hojicha latte in an 8 oz cup",
+  "line": "colour-collection",
+  "drink_type": "latte",
+  "temperature": "hot",
+  "season": [
+    "all_year",
+    "winter"
+  ],
+  "dairy_free": false,
+  "sugar_free": false,
+  "cup_ml": 237,
+  "prep_time_min": 3,
+  "ingredients": [
+    {
+      "name": "Hojicha powder",
+      "amount": 3,
+      "unit": "g",
+      "product_slug": "colour-collection-hojicha-100g"
+    },
+    {
+      "name": "Water at 70°C",
+      "amount": 40,
+      "unit": "ml"
+    },
+    {
+      "name": "Steamed milk",
+      "amount": 170,
+      "unit": "ml"
+    }
+  ],
+  "sub_recipe": null,
+  "steps": [
+    "Whisk 3 g hojicha powder with 40 ml water at 70°C until there are no lumps.",
+    "Steam 170 ml milk and pour it over the tea.",
+    "Leave 10 to 20 ml headroom in the cup."
+  ],
+  "products": [
+    "colour-collection-hojicha-100g"
+  ],
+  "tags": [],
+  "published_at": "2026-12-13",
+  "updated_at": "2026-12-13"
+}

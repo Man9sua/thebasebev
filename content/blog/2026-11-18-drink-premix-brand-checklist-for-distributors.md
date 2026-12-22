@@ -70,7 +70,7 @@ Distributors win reorders when the drink tastes the same in every outlet. Check 
 
 THE BASE is a Dubai based B2B manufacturer of dry beverage bases and pure powders with its own factory in the UAE. The company is **Halal, HACCP and ISO 22000 certified** and makes **600+ flavours across 24 product lines**, from [chai latte](/chai-latte) and [frappe](/frappe) to [iced tea](/iced-tea), cordials, toppings and matcha. Its products are used in **5,000+ outlets in 26 countries**.
 
-For distributors this means **no minimum order**, lead time **from 15 days**, free samples for account trials, and a fixed dosing standard for every product. THE BASE develops signature drinks and custom bases for chains, helps with menu development, and runs masterclasses for groups of 20+ people, which distributors can use to activate their own client base.
+For distributors this means orders **from one pack**, lead time **from 15 days**, free samples for account trials, and a fixed dosing standard for every product. THE BASE develops signature drinks and custom bases for chains, helps with menu development, and runs masterclasses for groups of 20+ people, which distributors can use to activate their own client base.
 
 ## FAQ
 
@@ -80,7 +80,7 @@ Check how the certificate is issued. Many certificates list products by name, so
 
 ### Is there a minimum order to start distributing THE BASE?
 
-No. There is no minimum order, so a distributor can start with a mixed trial order and scale by SKU once accounts reorder.
+No. Orders start from one pack, so a distributor can start with a mixed trial order and scale by SKU once accounts reorder.
 
 ### How many drinks does 1 kg of premix make?
 

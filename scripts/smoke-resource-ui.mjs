@@ -131,7 +131,7 @@ async function auditViewport(browser, viewport) {
       .first()
       .getAttribute("href");
     check(
-      Boolean(firstPost?.startsWith("/ae/tpost/")),
+      Boolean(firstPost?.startsWith("/ae/blog/")),
       `${label}: the Blog's first card points at ${firstPost}`,
     );
     await open(blogPage, firstPost ?? "/resources/blog");

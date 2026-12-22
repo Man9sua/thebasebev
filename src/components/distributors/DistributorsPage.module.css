@@ -1,6 +1,6 @@
 .page {
   --pad-y: clamp(4rem, 10vw, 9rem);
-  --gutter: clamp(1.25rem, 6.6667vw, 6rem);
+  --gutter: var(--ds-page-pad);
   --radius: clamp(1.25rem, 1.9444vw, 1.75rem);
 
   background: var(--tbb-rd-paper);
@@ -83,7 +83,7 @@
 }
 
 .ghost {
-  border-color: rgba(246, 246, 244, 0.5);
+  border-color: rgba(246, 246, 246, 0.5);
   color: var(--tbb-rd-paper) !important;
 }
 
@@ -262,7 +262,9 @@
 }
 
 .reasonNumber {
-  color: var(--tbb-rd-dim);
+  /* The dim token is 2.99:1 on this panel. These are small numerals, so they
+     need 4.5:1 to be read by anyone whose contrast sensitivity is reduced. */
+  color: #656565;
   font-size: 0.875rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -318,7 +320,7 @@
   font-size: clamp(2rem, 4.4444vw, 4rem);
   font-weight: var(--tbb-font-weight-heading);
   line-height: 0.9;
-  color: var(--tbb-rd-red);
+  color: var(--ds-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -479,7 +481,7 @@
 }
 
 .rangeLink:hover {
-  color: var(--tbb-rd-red) !important;
+  color: var(--ds-ink) !important;
 }
 
 .rangeGrid {
@@ -500,7 +502,7 @@
 }
 
 .rangeCard:hover {
-  color: var(--tbb-rd-red) !important;
+  color: var(--ds-ink) !important;
 }
 
 .rangeMedia {
@@ -570,7 +572,7 @@
 }
 
 .faqLink:hover {
-  color: var(--tbb-rd-red) !important;
+  color: var(--ds-ink) !important;
 }
 
 .faqList {
@@ -748,7 +750,7 @@
 
 .formPhone:hover,
 .formCall:hover {
-  color: var(--tbb-rd-red) !important;
+  color: var(--ds-ink) !important;
 }
 
 .formCard {
@@ -1114,3 +1116,8 @@
     transform: none;
   }
 }
+
+/* V2: no truck photo; the hero is a full-width colour band with type only. */
+.hero { min-height: 0; padding-top: calc(var(--tbb-header-h) + clamp(3rem, 8vw, 7rem)); padding-bottom: clamp(3rem, 7vw, 6rem); background: var(--line-chocolate); }
+@media (max-width: 767px) { .hero { padding-top: calc(var(--tbb-header-h) + 2.5rem); } }
+.kitLink { color: inherit !important; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }

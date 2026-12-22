@@ -1571,7 +1571,7 @@ margin-bottom: 2px;
 .tbc-title{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#1A1311}
 .tbc-close{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#6B625B}
 .tbc-body{flex:1;overflow:auto;padding:8px 0}
-.tbc-row{display:flex;align-items:flex-start;gap:12px;padding:14px 24px;border-bottom:1px solid #F4F0EB}
+.tbc-row{display:flex;align-items:flex-start;gap:12px;padding:14px 24px;border-bottom:1px solid #F2F2F2}
 .tbc-nm{font-size:13px;color:#1A1311;font-weight:600;letter-spacing:.03em}
 .tbc-sb{font-size:11px;color:#9A8F86;margin-top:3px}
 .tbc-del{margin-left:auto;border:0;background:none;color:#9A8F86;cursor:pointer;font-size:16px;line-height:1}
@@ -1581,7 +1581,7 @@ margin-bottom: 2px;
 .tbc-send{display:block;width:100%;padding:14px;background:#1A1311;color:#fff;text-align:center;text-decoration:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border-radius:4px}
 .tbc-send:hover{opacity:.9}
 
-html body .catg-img-wrap{background:#F4F1EC !important;border-radius:14px;overflow:hidden;transition:box-shadow .35s ease}
+html body .catg-img-wrap{background:#F6F6F6 !important;border-radius:14px;overflow:hidden;transition:box-shadow .35s ease}
 html body a.catg-card{position:relative !important;padding-bottom:56px !important;transition:transform .35s cubic-bezier(.22,.61,.36,1) !important}
 html body a.catg-card:hover{transform:translateY(-6px)}
 html body a.catg-card:hover .catg-img-wrap{box-shadow:0 18px 40px rgba(26,19,17,.13)}
@@ -2249,7 +2249,7 @@ html body #allrecords:not(.avx1):not(.avx2) .tbh-wrap.is-scrolled .tbh-bar,html 
 @media(max-width:900px){
 #allrecords #rec909008440 .t396__artboard,#allrecords #rec909008440 .t396__filter,#allrecords #rec909008440 .t396__carrier{height:920px!important}
 #allrecords #rec1862296951 .t396__artboard,#allrecords #rec1862296951 .t396__filter,#allrecords #rec1862296951 .t396__carrier{height:24px!important;min-height:0!important}
-#allrecords:not(.avx1):not(.avx2) .catg-img-wrap{border-radius:12px!important;background:#F4F1EC!important;aspect-ratio:1/1.05!important;height:auto!important;overflow:hidden}
+#allrecords:not(.avx1):not(.avx2) .catg-img-wrap{border-radius:12px!important;background:#F6F6F6!important;aspect-ratio:1/1.05!important;height:auto!important;overflow:hidden}
 #allrecords:not(.avx1):not(.avx2) .catg-card img{padding:8px 6px!important;object-fit:contain!important;width:100%!important;height:100%!important}
 #allrecords:not(.avx1):not(.avx2) .catg-text{
 text-align:left!important;

@@ -37,7 +37,7 @@ export function CreamLattePage({ product, assets }: ProductPageProps) {
       className={styles.page}
       style={
         {
-          "--pp-bg": "#F6F4F0",
+          "--pp-bg": "#f4f4f4",
           "--pp-hero-bg": "#D9B2AE",
           "--pp-hero-lead": "#45282A",
         } as CSSProperties
@@ -92,7 +92,7 @@ export function CreamLattePage({ product, assets }: ProductPageProps) {
               <b style={{ color: "#8A3A3E" }}>No fresh cream:</b> no spoilage, no cold chain.
             </>
           }
-          background="#F6E4E2"
+          background="#e8e8e8"
           titleColor="#8A3A3E"
           textColor="#3A2A2B"
         />

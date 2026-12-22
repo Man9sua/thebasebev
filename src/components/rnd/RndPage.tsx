@@ -2,6 +2,7 @@ import Image from "next/image";
 import { PageAnchor } from "@/components/site/PageAnchor";
 import { SiteLink } from "@/components/site/SiteLink";
 import styles from "./RndPage.module.css";
+import { Timeline } from "@/components/site/Timeline";
 
 const HERO_TERMS = [
   { title: "Paid development", body: "Fee credited to your first order" },
@@ -29,20 +30,14 @@ const BASES = [
   {
     title: "Powder bases",
     body: "For vending or the steam wand, dissolving in seconds. Matcha, chai, frappe, milkshake.",
-    image: "/images/tild3335-6562-4638-b361-626264373764__905191c477e5451de329.jpg",
-    alt: "Beverage base powder measured out with a wooden scoop",
   },
   {
     title: "Sauces, syrups and purées",
     body: "Chocolate and caramel sauces, cordials and fruit purées, including sugar-free versions.",
-    image: "/images/tild3239-6265-4237-b866-373233306262__photo-1772986564376-.jpg",
-    alt: "Chocolate and fruit syrup swirled together",
   },
   {
     title: "Signature and seasonal",
     body: "A drink only your brand serves, or a limited run for the season, under your label.",
-    image: "/images/tild6132-3863-4132-a630-386136393833__photo-1725268093455-.jpg",
-    alt: "Four mixed drinks raised in a toast",
   },
 ];
 
@@ -84,15 +79,6 @@ export function RndPage() {
   return (
     <main className={styles.page}>
       <section className={styles.hero} aria-labelledby="rnd-title" data-hero>
-        <Image
-          className={styles.heroMedia}
-          src="/images/tild3065-6636-4439-a430-386130353062__photo-1630959305790-.jpg"
-          alt="Laboratory technician examining a sample through a microscope"
-          width={1680}
-          height={1092}
-          sizes="(max-width: 1023px) 100vw, 75vw"
-          preload
-        />
         <div className={styles.heroInner}>
           <h1 id="rnd-title" className={styles.heroTitle}>
             Your recipe.
@@ -172,10 +158,6 @@ export function RndPage() {
           <div className={styles.baseGrid}>
             {BASES.map((base) => (
               <article key={base.title} className={styles.base}>
-                <span className={styles.baseMedia}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={base.image} alt={base.alt} loading="lazy" decoding="async" />
-                </span>
                 <h3 className={styles.baseTitle}>{base.title}</h3>
                 <p className={styles.baseBody}>{base.body}</p>
               </article>
@@ -193,22 +175,11 @@ export function RndPage() {
               to first shipment
             </h2>
             <p className={styles.sectionLede}>
-              One team runs the whole project: lab, production and export. Approved samples in 14
-              days.
+              One team runs the whole project: lab, production and export. Launch from 15 days.
             </p>
           </div>
 
-          <ol className={styles.processGrid}>
-            {PROCESS.map((step, index) => (
-              <li key={step.title} className={styles.processStep}>
-                <span className={styles.processNumber} aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className={styles.processTitle}>{step.title}</h3>
-                <p className={styles.processBody}>{step.body}</p>
-              </li>
-            ))}
-          </ol>
+          <Timeline items={PROCESS} />
 
           <div className={styles.paidBanner}>
             <div className={styles.paidCopy}>
@@ -227,14 +198,7 @@ export function RndPage() {
 
       <section className={styles.lab} aria-labelledby="rnd-lab">
         <div className={styles.labInner}>
-          <span className={styles.labMedia}>
-            <Image
-              src="/images/tild6261-3964-4535-b037-643166626332__rectangle_1134_1.jpg"
-              alt="the Base branded laboratory room render with tasting workstations"
-              fill
-              sizes="(max-width: 63.9375rem) 92vw, 35rem"
-            />
-          </span>
+          {/* Photo slot: a real photo of our lab goes here (no renders or stock photos). */}
 
           <div className={styles.labCopy}>
             <h2 id="rnd-lab" className={styles.sectionTitle}>
@@ -349,8 +313,8 @@ export function RndPage() {
               <label className={styles.consent}>
                 <input name="privacy-consent" type="checkbox" required />
                 <span>
-                  I consent to the Base processing this inquiry as described in the{" "}
-                  <SiteLink href="/privacy">Privacy Policy</SiteLink>.
+                  I consent to The Base processing this inquiry as described in the{" "}
+                  <SiteLink href="/privacy" className="ds-link">Privacy Policy</SiteLink>.
                 </span>
               </label>
 
@@ -370,7 +334,7 @@ export function RndPage() {
               className={`js-successbox t-form__successbox ${styles.success}`}
               style={{ display: "none" }}
             >
-              Thank you. Your brief has been sent to the Base R&amp;D team.
+              Thank you. Your brief has been sent to The Base R&amp;D team.
             </div>
           </form>
         </div>

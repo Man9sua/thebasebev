@@ -98,7 +98,7 @@ Our pairing card lists **strawberry, watermelon, sea buckthorn, honey, citrus an
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases in its own UAE factory, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including fruit tea, [iced tea](/iced-tea) and [cordial](/cordial), used in 5,000+ outlets in 26 countries. No minimum order, lead time from 15 days, free samples. The team also develops custom flavours and signature drinks for chains.
+THE BASE makes dry beverage bases in its own UAE factory, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including fruit tea, [iced tea](/iced-tea) and [cordial](/cordial), used in 5,000+ outlets in 26 countries. Order from one pack, lead time from 15 days, free samples. The team also develops custom flavours and signature drinks for chains.
 
 ## FAQ
 

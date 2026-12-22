@@ -72,7 +72,7 @@ Only then fix the recipe card, train the remaining outlets and set the reorder q
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The team develops signature drinks and custom bases for chains and helps with menu development. The standard range of 600+ flavours across 24 product lines, including [Raf](/raf-coffee), [cream latte](/cream-latte) and [frappe](/frappe) bases, gives chains a wide starting point for prototypes. There is no minimum order, lead time starts from 15 days, samples are free, and masterclasses for groups of 20+ cover staff training at launch.
+THE BASE makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The team develops signature drinks and custom bases for chains and helps with menu development. The standard range of 600+ flavours across 24 product lines, including [Raf](/raf-coffee), [cream latte](/cream-latte) and [frappe](/frappe) bases, gives chains a wide starting point for prototypes. You can order from one pack, lead time starts from 15 days, samples are free, and masterclasses for groups of 20+ cover staff training at launch.
 
 ## FAQ
 

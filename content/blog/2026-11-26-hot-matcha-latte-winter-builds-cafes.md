@@ -85,7 +85,7 @@ Our flavour pairing card lists **white chocolate, vanilla, coconut, mango, straw
 
 ## Where THE BASE fits
 
-THE BASE makes flavoured [matcha bases](/matcha) and pure powders, including matcha, hojicha and butterfly pea, at its own factory in the UAE. Production is Halal, HACCP and ISO 22000 certified. The range covers 600+ flavours across 24 product lines, from matcha to [chai latte](/chai-latte) and chocolate, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced, so one product covers the hot winter list and the iced summer list. There is no minimum order, lead time starts from 15 days, and samples are free.
+THE BASE makes flavoured [matcha bases](/matcha) and pure powders, including matcha, hojicha and butterfly pea, at its own factory in the UAE. Production is Halal, HACCP and ISO 22000 certified. The range covers 600+ flavours across 24 product lines, from matcha to [chai latte](/chai-latte) and chocolate, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced, so one product covers the hot winter list and the iced summer list. You can order from one pack, lead time starts from 15 days, and samples are free.
 
 ## FAQ
 

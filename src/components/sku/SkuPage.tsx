@@ -1,0 +1,257 @@
+import { FaqAccordion } from "@/components/site/FaqAccordion";
+import { SiteLink } from "@/components/site/SiteLink";
+import { BLOG_POSTS } from "@/data/blog";
+import { SITE_FACTS } from "@/content/site-facts";
+import { formatExclVat, formatInclVat } from "@/lib/shop-payment";
+import { LINE_RECIPES } from "@/data/line-recipes";
+import { madeIn, pairedSkuPages, type SkuPage as SkuPageData } from "@/lib/sku-pages";
+import { SkuBuyBox } from "./SkuBuyBox";
+import { SkuGallery } from "./SkuGallery";
+import { ProductRecipes } from "@/components/recipes/RecipePages";
+import { recipesForProduct } from "@/lib/recipes";
+import { getShopProduct } from "@/data/shop";
+import { LINE_HERO } from "@/data/line-hero";
+import { preload } from "react-dom";
+import { ProductAbout } from "@/components/site/ProductAbout";
+import { LINE_NUTRITION } from "@/data/line-nutrition";
+import { ShopPackImage } from "@/components/shop/ShopPackImage";
+import { HomeAddToCart } from "@/components/home/HomeAddToCart";
+import { PreviewFlag } from "./PreviewFlag";
+import styles from "./SkuPage.module.css";
+
+// Empty values are hidden for visitors; with ?preview=1 editors see what is still missing.
+const SOON = "Coming soon";
+
+// Company facts that hold for every SKU; they fill the FAQ up to four questions.
+const FACT_FAQ = [
+  { q: "Is there a minimum order?", a: `This product ships from one pack, ${SITE_FACTS.leadTime.toLowerCase()}. ${SITE_FACTS.newProductMinimum} developed for your brand.` },
+  { q: "How much is delivery in the UAE?", a: "AED 30 per order, free from AED 500." },
+  { q: "Which certificates do you have?", a: `${SITE_FACTS.certificates.join(", ")}. Made in our own factory in the UAE.` },
+  { q: "Can I get a sample first?", a: "Yes. Samples for cafés are free. Ask on WhatsApp or visit the showroom in Al Quoz, Mon to Sat 9:00 to 18:00." },
+];
+
+const filled = (value: string | number | null | undefined): value is string | number => value !== null && value !== undefined && value !== "";
+
+function Rows({ rows }: { rows: [string, string | number | null | undefined][] }) {
+  return <>{rows.map(([label, value]) => filled(value)
+    ? <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+    : <div key={label} className={styles.previewOnly}><dt>{label}</dt><dd className={styles.soon}>{SOON}</dd></div>)}</>;
+}
+
+function RecipeCard({ title, recipe }: { title: string; recipe: { steps: string[]; yield?: string } }) {
+  return (
+    <div className={styles.recipe}>
+      <h3>{title}</h3>
+      <ol>{recipe.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+      {recipe.yield && <p className={styles.recipeNote}>{recipe.yield}</p>}
+    </div>
+  );
+}
+
+export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: string; href: string; current: boolean }[] }) {
+  const { content } = page;
+  const price = page.unitAmount === null ? null : formatInclVat(page.unitAmount);
+  const priceExcl = page.unitAmount === null ? null : formatExclVat(page.unitAmount);
+  type Recipe = { steps: string[]; yield?: string };
+  const ownRecipes = ([["Hot", content.recipes.hot], ["Iced", content.recipes.iced], ["Frappe", content.recipes.frappe]] as [string, Recipe | null][])
+    .flatMap(([title, recipe]) => recipe ? [[title, recipe] as [string, Recipe]] : []);
+  const hasLineRecipe = Object.values(LINE_RECIPES[content.line] ?? {}).some(Boolean);
+  const lineNutrition = content.nutrition ? null : LINE_NUTRITION[content.line]?.[0] ?? null;
+  const drinkPhoto = LINE_HERO[content.line]?.photo;
+  const drinkSrcSet = drinkPhoto ? `${drinkPhoto.replace(/\.webp$/, "-480.webp")} 480w, ${drinkPhoto} 640w` : undefined;
+  const drinkSizes = "(max-width: 767px) 80vw, 480px";
+  // Frame 1 is the pack front; without it the line's drink photo leads and the other frames follow.
+  const front = page.gallery[0].src ? page.gallery[0] : null;
+  // The nutrition table is on the page, so its picture stays out of the gallery.
+  const hasNutritionTable = Boolean(content.nutrition || LINE_NUTRITION[content.line]?.[0]);
+  const extra = page.gallery.slice(1).filter((frame) => frame.src && !(hasNutritionTable && frame.label === "Nutrition facts"));
+  const drinkLead = !front && Boolean(drinkPhoto);
+  // The hero photo is the LCP element: start it from <head>, before the JS chunks.
+  if (drinkLead && drinkPhoto) preload(drinkPhoto, { as: "image", imageSrcSet: drinkSrcSet, imageSizes: drinkSizes, fetchPriority: "high" });
+  const numbers = ([["Dose", content.numbers.dose], ["Cups per pack", content.numbers.cupsPerPack], ["Prep time", content.numbers.prepTime], ["Shelf life", content.numbers.shelfLife]] as const)
+    .filter(([, value]) => filled(value));
+  // Dose, cups and shelf life already stand in the numbers strip above the text.
+  const description = content.description
+    .filter((line) => !(filled(content.numbers.cupsPerPack) && /cups? from one/i.test(line)))
+    .map((line) => (filled(content.numbers.shelfLife) ? line.replace(/\s*Shelf life[^.]*\./i, "") : line).trim())
+    .filter(Boolean);
+  const specs: [string, string | null][] = [["Ingredients", content.ingredients], ["Allergens", content.allergens], ["Storage", content.storage]];
+  const packaging: [string, string | number | null][] = [["Packs per carton", content.packaging.unitsPerCarton], ["Carton weight", content.packaging.cartonWeight], ["Carton size", content.packaging.cartonSize], ["Pallet", content.packaging.pallet]];
+  const recipes = BLOG_POSTS.filter((post) =>
+    post.products?.some((ref) => ref.slug === content.line && ref.flavor.toLowerCase() === content.flavour.toLowerCase()),
+  ).slice(0, 3);
+  // The certificates answer describes the UAE factory; sauces come from the one in Italy.
+  const factFaq = content.line === "sauce"
+    ? FACT_FAQ.map((item) => item.q === "Which certificates do you have?" ? { q: "Where is it made?", a: `In our own factory in ${madeIn(content.line)}.` } : item)
+    : FACT_FAQ;
+  // Plain answers from this product's own numbers, then the company facts. No sales copy.
+  const { dose, cupsPerPack, shelfLife } = content.numbers;
+  const productFaq = [
+    ...(filled(dose) ? [{ q: "How much do I use per cup?", a: `${dose}.${filled(cupsPerPack) ? ` One pack makes ${cupsPerPack}.` : ""}` }] : []),
+    ...(filled(shelfLife) ? [{ q: "How long does it keep?", a: `${shelfLife} in the closed pack.` }] : []),
+  ];
+  const faq = [...productFaq, ...factFaq].slice(0, 4);
+  const productRecipes = recipesForProduct(page);
+  const paired = pairedSkuPages(page);
+
+  return (
+    <main className={styles.page} data-sku={content.sku ?? content.id} data-sku-name={content.name}>
+      <PreviewFlag />
+      <nav className={styles.crumbs} aria-label="Breadcrumb">
+        <SiteLink href="/">Home</SiteLink>
+        <span aria-hidden="true">/</span>
+        <SiteLink href="/shop">Products</SiteLink>
+        <span aria-hidden="true">/</span>
+        <SiteLink href={content.lineRoute}>{content.lineName}</SiteLink>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{content.name}</span>
+      </nav>
+
+      <section className={`${styles.top} ${drinkLead && extra.length === 0 ? styles.topDrink : ""}`}>
+        <div className={styles.gallery} aria-label="Product photos">
+          {front || drinkLead ? (
+            <SkuGallery
+              key={page.path}
+              lead={front ? { src: front.src!, alt: front.alt } : { src: drinkPhoto!, srcSet: drinkSrcSet, sizes: drinkSizes, alt: `${content.lineName} drink made with The Base`, drink: true }}
+              rest={extra.map((frame) => ({ src: frame.src!, alt: frame.alt }))}
+            />
+          ) : extra.map((frame) => (
+            <figure key={frame.label} className={styles.frame}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export, files ship pre-sized */}
+              <img src={frame.src!} alt={frame.alt} width={1200} height={1200} loading="lazy" />
+            </figure>
+          ))}
+          {page.gallery.filter((frame) => !frame.src).map((frame) => (
+            <figure key={frame.label} className={`${styles.frame} ${styles.previewOnly}`}>
+              <div className={styles.placeholder} role="img" aria-label={`${frame.label}, photo coming soon`}><span>{frame.label}, photo coming soon</span></div>
+            </figure>
+          ))}
+        </div>
+
+        <div className={styles.summary}>
+          <h1 className={styles.title}>{content.name}</h1>
+          <p className={styles.flavour}>Flavour: {content.flavour}</p>
+          {content.sku && <p className={styles.skuCode}>SKU: {content.sku}</p>}
+          <SkuBuyBox
+            line={content.line}
+            flavour={content.flavour}
+            name={content.name}
+            sku={content.sku}
+            price={price}
+            priceExcl={priceExcl}
+            sellable={page.sellable}
+            packs={packs}
+            path={page.path}
+          />
+          <ul className={styles.terms}>
+            <li>UAE delivery AED 30, free from AED 500</li>
+            <li>{SITE_FACTS.minimumOrder}</li>
+            <li>{SITE_FACTS.leadTime}</li>
+          </ul>
+        </div>
+      </section>
+
+      {numbers.length > 0 && (
+        <section className={styles.numbers} aria-label="Key numbers">
+          {numbers.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
+        </section>
+      )}
+
+      {description.length > 0 && (
+        <section className={styles.block}>
+          {description.map((line) => <p key={line}>{line}</p>)}
+        </section>
+      )}
+
+      {ownRecipes.length > 0 ? (
+        <section className={styles.block}>
+          <h2>Recipe</h2>
+          <div className={styles.recipes}>{ownRecipes.map(([title, recipe]) => <RecipeCard key={title} title={title} recipe={recipe} />)}</div>
+        </section>
+      ) : hasLineRecipe && (
+        <p className={styles.recipeLine}>Recipe: see <SiteLink href={`${content.lineRoute}#how-to-prepare`}>{content.lineName} line</SiteLink></p>
+      )}
+
+      <ProductAbout line={content.line} inColumn />
+
+      {(content.nutrition || lineNutrition || specs.some(([, value]) => filled(value))) && (
+        <section className={styles.block}>
+          <h2>Nutrition facts and ingredients</h2>
+          {content.nutrition ? (
+            <table className={styles.table}>
+              <thead><tr><th scope="col">Per 100 g</th><th scope="col">Value</th><th scope="col">Per serving</th></tr></thead>
+              <tbody>
+                {content.nutrition.map((row) => (
+                  <tr key={row.label}><th scope="row">{row.label}</th><td>{row.per100g}</td><td>{row.perServing ?? ""}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          ) : lineNutrition && (
+            <>
+              <p className={styles.lineNote}>{content.lineName} line, {lineNutrition.caption.toLowerCase()}</p>
+              <table className={styles.table}>
+                <thead><tr><th scope="col">Nutrient</th><th scope="col">Per serving</th><th scope="col">Daily value</th></tr></thead>
+                <tbody>{lineNutrition.rows.map((row) => <tr key={row.label}><th scope="row">{row.label}</th><td>{row.value}</td><td>{row.dv ?? ""}</td></tr>)}</tbody>
+              </table>
+            </>
+          )}
+          <dl className={styles.specs}><Rows rows={specs} /></dl>
+        </section>
+      )}
+
+      {packaging.some(([, value]) => filled(value)) ? (
+        <section className={styles.block}>
+          <h2>Packaging</h2>
+          <dl className={styles.specs}>
+            <div><dt>Pack</dt><dd>{content.pack}</dd></div>
+            <Rows rows={packaging} />
+          </dl>
+        </section>
+      ) : null}
+
+      <section className={styles.block}>
+        <h2>{content.line === "sauce" ? "Factory" : "Certificates"}</h2>
+        <p>{content.line === "sauce" ? `Own factory in ${madeIn(content.line)}.` : `${SITE_FACTS.certificates.join(", ")}. ${SITE_FACTS.factory}.`}</p>
+        <div className={styles.docs}>
+          {page.specSheet && <a className={styles.secondaryLink} href={page.specSheet} download>Download spec sheet (PDF)</a>}
+          {content.line !== "sauce" && <SiteLink className={styles.textLink} href="/certificates">See certificates</SiteLink>}
+        </div>
+      </section>
+
+      {(productRecipes.length > 0 || recipes.length > 0) && (
+        <section className={styles.block}>
+          <h2>Recipes with this product</h2>
+          <ProductRecipes recipes={productRecipes} line={content.line} lineName={content.lineName} />
+          {recipes.length > 0 && (
+            <ul className={styles.links}>
+              {recipes.map((post) => <li key={post.path}><SiteLink href={post.path}>{post.title}</SiteLink></li>)}
+            </ul>
+          )}
+        </section>
+      )}
+
+      <FaqAccordion id="sku-faq" items={faq} title="FAQ" tone="white" />
+
+      {paired.length > 0 && (
+        <section className={styles.block}>
+          <h2>Often bought with</h2>
+          <ul className={styles.paired}>
+            {paired.map((item) => {
+              const shop = getShopProduct(item.content.line);
+              return (
+                <li key={item.path} className={styles.pairedCard}>
+                  <SiteLink href={item.path} className={styles.pairedThumb} tabIndex={-1} aria-hidden="true">
+                    {shop && <ShopPackImage product={shop} flavor={item.content.flavour} sizes="72px" thumb />}
+                  </SiteLink>
+                  <SiteLink href={item.path} className={styles.pairedName}>{item.content.name}</SiteLink>
+                  <span className={styles.pairedMeta}>{item.unitAmount === null ? item.content.lineName : formatInclVat(item.unitAmount)}</span>
+                  {item.sellable && <HomeAddToCart line={item.content.line} flavour={item.content.flavour} name={item.content.name} sku={item.content.sku ?? item.content.id} source="sku_often_bought" />}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+    </main>
+  );
+}

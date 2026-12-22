@@ -116,7 +116,7 @@
 }
 
 .settingsLink:hover {
-  color: var(--tbb-rd-red);
+  color: var(--ds-ink);
 }
 
 .banner button:focus-visible,
@@ -246,7 +246,7 @@
   width: 3rem;
   height: 1.75rem;
   border-radius: 999px;
-  background: #cfcbc4;
+  background: #cbcbcb;
   transition: background-color var(--tbb-dur-fast) var(--tbb-ease);
 }
 
@@ -327,4 +327,32 @@
     transition: opacity 1ms linear;
     transform: none;
   }
+}
+
+/* Design system: compact banner, standard buttons, settings as a text link. */
+.primaryAction,
+.secondaryAction { color: var(--tbb-rd-ink); }
+.primaryAction { color: #fff; }
+.settingsLink { display: inline; font-size: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.policy { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .banner {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    max-height: calc(96px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-radius: 16px 16px 0 0;
+  }
+  .banner .title { display: none; }
+  /* One line of text, then the two buttons in a row: 10 + 20 + 8 + 40 + 10 = 88 px. */
+  .banner .text { overflow: hidden; font-size: 14px; line-height: 20px !important; white-space: nowrap; text-overflow: ellipsis; }
+  .longText { display: none; }
+}
+@media (min-width: 768px) {
+  .shortText { display: none; }
 }

@@ -55,7 +55,7 @@ A halal certificate alone does not prove the product is made safely. Ask for:
 
 ## Where THE BASE fits
 
-THE BASE produces dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Because production is local, cafés in the UAE do not handle import clearance for these products. The range covers 600+ flavours across 24 product lines, including [chai latte](/chai-latte) and [chocolate](/chocolate) bases, and is used in 5,000+ outlets in 26 countries. There is no minimum order, lead time starts from 15 days, and samples are free, so a procurement team can review the certificates and test the product before listing it.
+THE BASE produces dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Because production is local, cafés in the UAE do not handle import clearance for these products. The range covers 600+ flavours across 24 product lines, including [chai latte](/chai-latte) and [chocolate](/chocolate) bases, and is used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days, and samples are free, so a procurement team can review the certificates and test the product before listing it.
 
 ## FAQ
 

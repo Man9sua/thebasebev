@@ -1,26 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Exo_2 } from "next/font/google";
-import localFont from "next/font/local";
+import { Exo } from "next/font/google";
 import { Analytics } from "@/components/analytics/Analytics";
+import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { CookieConsent } from "@/components/consent/CookieConsent";
 import { LeadAttributionBridge } from "@/components/forms/LeadAttributionBridge";
 import { MarketPrompt } from "@/components/site/MarketPrompt";
 import { FIRST_TOUCH_SCRIPT } from "@/components/forms/first-touch";
 import "./globals.css";
 
-const exo2 = Exo_2({
+const exo = Exo({
   subsets: ["latin", "latin-ext"],
   weight: ["300", "400", "500", "600", "700", "800", "900"],
-  display: "swap",
+  // optional: the first paint keeps the metric-matched fallback instead of jumping (CLS 0).
+  display: "optional",
   variable: "--tbb-font-exo",
 });
 
-const noodle = localFont({
-  src: "../fonts/big-noodle-titling.ttf",
-  display: "swap",
-  preload: false,
-  variable: "--tbb-font-noodle",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://thebasebev.com"),
@@ -46,7 +41,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${exo2.variable} ${noodle.variable}`} suppressHydrationWarning>
+    <html lang="en" className={exo.variable} suppressHydrationWarning>
       <head>
         <base href="/" />
         <script dangerouslySetInnerHTML={{ __html: FIRST_TOUCH_SCRIPT }} />
@@ -62,6 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <LeadAttributionBridge />
         <MarketPrompt />
+        <FloatingWhatsApp />
         <CookieConsent />
         <Analytics />
       </body>

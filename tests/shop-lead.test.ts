@@ -31,14 +31,18 @@ async function withBrowser(run: (capture: unknown[]) => Promise<void>, status = 
   }
 }
 
-test("sample requests are closed and never sent upstream", async () => {
+test("sample orders stay closed in the shop while sample enquiries reach the lead pipeline", async () => {
   await withBrowser(async capture => {
     assert.equal((await submitShopQuoteRequest({ kind: "products", country: "AE", customer, consent: true,
       items: [{ ...choices[0], kind: "products" }, { ...choices[1], kind: "samples" }] })).ok, false);
-    const validation = validateLeadPayload({ formType: "sample", formName: "Free Sample", name: customer.name,
-      phone: customer.phone, email: customer.email, country: "AE", consent: true });
-    assert.ok(!validation.ok && validation.issues.some(issue => issue.field === "formType"));
     assert.equal(capture.length, 0);
+    const validation = validateLeadPayload({ formType: "sample", formName: "Free Sample", name: customer.name,
+      phone: customer.phone, email: customer.email, country: "AE", consent: true,
+      landingPage: "https://thebasebev.com/ae/request-samples",
+      submissionPage: "https://thebasebev.com/ae/request-samples",
+      clientTimestamp: new Date().toISOString() });
+    assert.ok(validation.ok, JSON.stringify(validation.ok ? [] : validation.issues));
+    assert.equal(validation.data.formType, "sample");
   });
 });
 

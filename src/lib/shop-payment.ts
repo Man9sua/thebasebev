@@ -1,7 +1,9 @@
 import { SAMPLE_PRODUCTS } from "@/data/sample-flavours";
+import { SITE_FACTS } from "@/content/site-facts";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
 import { isShopQuantity, SHOP_MAX_LINES } from "./shop-limits";
 import priceList from "@/data/shop-prices.json";
+import { formatDisplayMoney, type DisplayCurrency } from "./display-currency";
 import availability from "@/data/shop-payment-availability.json";
 
 export type ShopCheckoutKind = "products" | "samples";
@@ -45,7 +47,7 @@ export const SHOP_PAYMENT_PRICING: ShopPaymentPricing = Object.freeze({
 });
 
 export const SHOP_ORDER_PAYMENTS_READY = true;
-export const UAE_DELIVERY_TIMING = "Orders placed on weekdays are delivered the next day. Weekend orders are delivered in 1–2 days.";
+export const UAE_DELIVERY_TIMING = SITE_FACTS.delivery.timing;
 
 const variantsByKey = new Map(priceList.records.map(item => [`${item.slug}::${item.flavor}`, item]));
 const rangesBySlug = new Map<string, { min: number; max: number }>();
@@ -66,7 +68,7 @@ function variantFor(slug: string, flavor: string, pricing: ShopPaymentPricing) {
     : pricing.variants?.find(item => item.slug === slug && item.flavor === flavor);
 }
 
-const formatter = new Intl.NumberFormat("en-AE", { style: "currency", currency: "AED", currencyDisplay: "code" });
+
 const countries = new Set(DISTRIBUTOR_MARKETS.map(({ code }) => code));
 
 export function isShopCountry(country: string) {
@@ -85,7 +87,22 @@ export function getShopUnitAmount(slug: string, pricing: ShopPaymentPricing = SH
 
 export function getShopStartingPriceLabel(slug: string): string {
   const range = getShopPriceRange(slug);
-  return range ? `From ${formatShopMoney(range.min)}` : "-";
+  return range ? `From ${formatShopMoney(withVat(range.min))} incl. VAT` : "-";
+}
+
+// Prices in the price list are excl. VAT. Shown prices lead with the amount incl. 5% VAT,
+// rounded per unit the same way the checkout quote rounds VAT.
+export function withVat(minor: number, pricing: ShopPaymentPricing = SHOP_PAYMENT_PRICING): number {
+  const rate = pricing.vatRateBps ?? 0;
+  return minor + Number((BigInt(minor) * BigInt(rate) + VAT_HALF_SCALE) / VAT_SCALE);
+}
+
+export function formatInclVat(minor: number) {
+  return `${formatShopMoney(withVat(minor))} incl. VAT`;
+}
+
+export function formatExclVat(minor: number) {
+  return `${formatShopMoney(minor)} excl. VAT`;
 }
 
 export function getShopPriceRange(slug: string) {
@@ -101,8 +118,13 @@ export function getShopPackLabel(slug: string, flavor: string) {
   return item?.sku.includes("dp100") ? "100 × 1 g sachets" : item?.packGrams ? `${item.packGrams} g pouch` : null;
 }
 
-export function formatShopMoney(minor: number): string {
-  return formatter.format(minor / 100);
+/**
+ * Amounts are held, quoted and charged in AED fils. The currency argument
+ * changes how the number is shown to a visitor who asked for dollars, never
+ * what is charged: see src/lib/display-currency.ts.
+ */
+export function formatShopMoney(minor: number, currency: DisplayCurrency = "AED"): string {
+  return formatDisplayMoney(minor, currency);
 }
 
 export function getShopQuote(input: ShopQuoteInput, pricing: ShopPaymentPricing = SHOP_PAYMENT_PRICING): ShopQuote {

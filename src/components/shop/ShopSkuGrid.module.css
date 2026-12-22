@@ -1,0 +1,90 @@
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin-bottom: 16px; }
+.types { display: flex; flex-wrap: wrap; gap: 8px; }
+.types button { min-height: 40px; padding: 0 16px; border: 1px solid #dedede; border-radius: 999px; background: #fff; color: #141212; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.types button[aria-pressed="true"] { border-color: #141212; background: #141212; color: #fff; }
+.select { flex: 1 1 140px; display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: #55524c; }
+.select select { min-height: 40px; padding: 0 12px; border: 1px solid #dedede; border-radius: 12px; background: #fff; color: #141212; font: inherit; font-size: 14px; }
+.count { margin: 0 0 12px; color: #55524c; font-size: 14px; }
+.empty { margin: 24px 0; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 16px; margin: 0; padding: 0; list-style: none; }
+.card { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+.image { position: relative; display: block; overflow: hidden; aspect-ratio: 672 / 780; margin-bottom: 8px; border-radius: 16px; }
+.name { color: #141212; font-weight: 700; text-decoration: none; line-height: 1.3; }
+.pack { color: #55524c; font-size: 13px; }
+.price { margin-top: 4px; font-size: 17px; font-weight: 700; }
+.excl { color: #55524c; font-size: 12px; }
+.add,
+.getPrice { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; margin-top: 8px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.add { border: 0; background: var(--tbb-rd-red, #e3242b); color: #fff; }
+.getPrice { border: 0; background: var(--ds-ink); color: #fff; }
+.wholesale { margin-top: 4px; font-size: 14px; font-weight: 700; }
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 719px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .filters { gap: 10px; } }
+/* Design system pass */
+.filters { display: grid; gap: 8px; }
+.types { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.types::-webkit-scrollbar { display: none; }
+.grid { gap: var(--ds-gap); }
+.card { padding: 12px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius); background: var(--ds-white); }
+.image { display: grid; place-items: center; background: var(--ds-paper) !important; border-radius: 12px; }
+.thumb { width: 50%; height: auto; object-fit: contain; }
+.packPhoto { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.name { color: var(--ds-ink); }
+.excl { font-size: 13px; color: var(--ds-muted); }
+.card :is(a, button)[class~="ds-btn-sm"] { align-self: flex-start; margin-top: 8px; color: var(--ds-ink); }
+@media (max-width: 719px) { .card { padding: 8px; } }
+/* Visual audit: two filter rows, pack size as a select, lines grouped by default. */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 4px 0 16px; }
+.bar .count { margin: 0; }
+.packSelect { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ds-muted); }
+.packSelect select { min-height: 40px; padding: 0 36px 0 14px; border: 1px solid var(--ds-line); border-radius: 999px; background: var(--ds-white); color: var(--ds-ink); font: inherit; font-size: 14px; }
+.lineGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-gap, 16px); margin: 0; padding: 0; list-style: none; }
+.lineCard { display: grid; grid-template-rows: auto 1fr; padding: 12px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius, 16px); background: var(--ds-white); }
+.lineImage { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: var(--ds-paper); }
+.lineImage img { max-height: 100%; }
+.lineGlass { width: auto; height: 92%; object-fit: contain; }
+.lineCopy { display: flex; flex-direction: column; gap: 6px; padding: 12px 4px 4px; }
+.lineName { color: var(--ds-ink); font-size: 20px; font-weight: 700; text-decoration: none; }
+@media (max-width: 1100px) { .lineGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 719px) {
+  .lineGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .lineName { font-size: 16px; }
+  .bar { flex-wrap: wrap; }
+}
+
+/* Design V2: cards without frames, photo on the line tint, image zoom 3% on hover. */
+.card, .lineCard { padding: 0; border: 0; background: transparent; }
+.image, .lineImage { background: var(--tint, var(--ds-cream)) !important; }
+.lineCopy { padding: 12px 0 0; }
+
+/* Catalogue look: large packs on white, no tinted plates, centred names. */
+.image, .lineImage { background: var(--ds-white) !important; border-radius: 0; }
+.image { aspect-ratio: 4 / 5; }
+.lineImage { aspect-ratio: 4 / 5; }
+/* The pack shots are square with wide white sides; cover crops only that margin. */
+.image .packPhoto, .lineImage img[src*="/images/products/"] { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; padding: 0; object-fit: cover; }
+.card { text-align: center; }
+.card :is(a, button)[class~="ds-btn-sm"] { align-self: center; }
+.lineCopy { align-items: center; text-align: center; }
+.grid, .lineGrid { row-gap: 48px; }
+@media (max-width: 719px) { .grid { row-gap: 28px; column-gap: 8px; } }
+
+/* Room around the pack, and between one product and the next.
+   The whole square studio photo is shown, so the shadow is never cut. */
+.lineImage { aspect-ratio: 1; }
+.lineImage img[src*="/images/products/"] { object-fit: contain; }
+.lineImage .thumb { width: 58%; height: 100%; }
+.lineGrid { column-gap: 48px; }
+
+/* Hover, mouse only: the pack comes closer and its name steps back. Nothing else moves. */
+.image img, .lineImage img { transition: transform 300ms ease; }
+.name, .lineName { transition: opacity 300ms ease; }
+@media (hover: hover) {
+  .card:hover .image img, .lineCard:hover .lineImage img { transform: scale(1.05); }
+  .card:hover .name, .lineCard:hover .lineName { opacity: 0.6; }
+}
+@media (prefers-reduced-motion: reduce) { .card:hover .image img, .lineCard:hover .lineImage img { transform: none; } }
+
+/* Add and Get price stay on one line across a row. */
+.card { display: flex; flex-direction: column; }
+.card > :last-child { margin-top: auto; }

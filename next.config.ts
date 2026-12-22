@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 import legacyRouteRedirects from "./src/data/legacy-route-redirects.json";
 import publicRoutePaths from "./src/data/public-route-paths.json";
+import legacyPostRedirects from "./src/data/legacy-post-redirects.json";
+import blogRecipeRedirects from "./src/data/blog-recipe-redirects.json";
 import { publicPath } from "./src/lib/site-paths";
-import { COUNTRY_ALIAS_PREFIXES, COUNTRY_DOCUMENT_PATH_PATTERN, RETIRED_ROUTE_REDIRECTS } from "./src/lib/country-paths";
+import { COUNTRY_REWRITE_PREFIXES, COUNTRY_DOCUMENT_PATH_PATTERN, RETIRED_ROUTE_REDIRECTS } from "./src/lib/country-paths";
 
 const retiredLegacyRedirects = legacyRouteRedirects as ReadonlyArray<{
   source: string;
@@ -21,7 +23,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return {
-      beforeFiles: COUNTRY_ALIAS_PREFIXES.flatMap((country) => [
+      beforeFiles: COUNTRY_REWRITE_PREFIXES.flatMap((country) => [
         { source: `/${country}`, destination: "/ae" },
         { source: `/${country}/:path(${COUNTRY_DOCUMENT_PATH_PATTERN})`, destination: "/ae/:path" },
       ]),
@@ -37,6 +39,16 @@ const nextConfig: NextConfig = {
         destination: publicPath(destination),
         statusCode: 301,
       })),
+      // Blog posts and glossary terms left /tpost/<uid>-<slug> for /blog/<slug> and /glossary/<slug>.
+      // Recipe articles moved from the blog to /recipes.
+      ...blogRecipeRedirects.flatMap(({ source, destination }) => [
+        { source, destination: publicPath(destination), statusCode: 301 as const },
+        { source: `/ae${source}`, destination: publicPath(destination), statusCode: 301 as const },
+      ]),
+      ...legacyPostRedirects.flatMap(({ source, destination }) => [
+        { source, destination: publicPath(destination), statusCode: 301 as const },
+        { source: `/ae${source}`, destination: publicPath(destination), statusCode: 301 as const },
+      ]),
       ...RETIRED_ROUTE_REDIRECTS.map(({ source, destination }) => ({ source, destination, statusCode: 301 })),
       { source: "/page65953477.html", destination: publicPath("/"), statusCode: 301 },
       { source: "/page65953593.html", destination: publicPath("/"), statusCode: 301 },
@@ -47,22 +59,22 @@ const nextConfig: NextConfig = {
 
       {
         source: "/tpost/vb9gvbp5m1-the-unmanned-cafe-is-already-here-its-we",
-        destination: publicPath("/tpost/vb9gvbp5m1-unmanned-cafs-have-one-weak-link-ingredi"),
+        destination: publicPath("/blog/unmanned-cafs-have-one-weak-link-ingredi"),
         statusCode: 301,
       },
       {
         source: "/tpost/gflfp1fx41-why-matcha-belongs-on-your-menu-the-numb",
-        destination: publicPath("/tpost/gflfp1fx41-the-numbers-behind-matchas-green-rush"),
+        destination: publicPath("/blog/the-numbers-behind-matchas-green-rush"),
         statusCode: 301,
       },
       {
         source: "/tpost/eljzud0n91-karak-and-masala-are-different-builds-on",
-        destination: publicPath("/tpost/eljzud0n91-one-sku-two-builds-30-seconds"),
+        destination: publicPath("/blog/one-sku-two-builds-30-seconds"),
         statusCode: 301,
       },
 
-      { source: "/tpost/je9sca5h71-brix", destination: publicPath("/tpost/j6bavd35i1-brix"), statusCode: 301 },
-      { source: "/ae/tpost/je9sca5h71-brix", destination: publicPath("/tpost/j6bavd35i1-brix"), statusCode: 301 },
+      { source: "/tpost/je9sca5h71-brix", destination: publicPath("/glossary/brix"), statusCode: 301 },
+      { source: "/ae/tpost/je9sca5h71-brix", destination: publicPath("/glossary/brix"), statusCode: 301 },
     ];
   },
 };

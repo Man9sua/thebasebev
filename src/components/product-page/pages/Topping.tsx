@@ -1,44 +1,22 @@
+import { LINE_NUTRITION } from "@/data/line-nutrition";
 import type { CSSProperties } from "react";
 import {
   Faq,
   Hero,
   Info,
   Inside,
-  Kit,
   Section,
   Shelf,
   Stats,
   Steps,
-  Tiles,
   cx,
-  productImage,
   productPageStyles as styles,
-  type NutritionSet,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
 import local from "./Topping.module.css";
 
-const SLUG = "topping";
 
-const nutrition: NutritionSet[] = [
-  {
-    name: "Classic Cheese Cream",
-    caption: "Per 100 g of dry base",
-    mobileCaption: "Per 100 g of dry base",
-    rows: [
-      { label: "Calories", value: "525 kcal" },
-      { label: "Total fat", value: "34.7 g", dv: "49.6%" },
-      { label: "Saturated fat", value: "31.6 g", dv: "131.6%" },
-      { label: "Sodium", value: "450 mg", dv: "19.6%" },
-      { label: "Total carbohydrates", value: "53.2 g", dv: "17.2%" },
-      { label: "Dietary fibre", value: "4.9 g", dv: "1.6%" },
-      { label: "Total sugar", value: "27.2 g", dv: "30.2%" },
-      { label: "Added sugar", value: "14.6 g", dv: "29.2%" },
-      { label: "Protein", value: "3 g", dv: "6%", desktopOnly: true },
-    ],
-    note: "Dry powder, before whipping. 100 g of base makes 450 g of topping.",
-  },
-];
+const nutrition = LINE_NUTRITION["topping"];
 
 const faq = [
   {
@@ -51,47 +29,39 @@ const faq = [
   },
   {
     q: "Can I freeze it for desserts?",
-    a: "Yes, whipped topping can be frozen for cold desserts. Thaw in the fridge before serving.",
+    a: "Yes, Cold Foam can be frozen for cold desserts. Thaw in the fridge before serving.",
   },
-  { q: "How many serves from one pouch?", a: "Yield depends on the recipe, whipping and final serving size. Ask your distributor for the recipe and specification for your topping." },
-  { q: "How long does whipped topping keep?", a: "Keep it covered in the fridge and use it within the shift." },
+  { q: "How many serves from one pouch?", a: "Yield depends on the recipe, whipping and final serving size. Ask your distributor for the recipe and specification for your flavour." },
+  { q: "How long does Cold Foam keep?", a: "Keep it covered in the fridge and use it within the shift." },
   { q: "Can I use plant milk?", a: "Yes. Oat and almond milk whip well with the base." },
   { q: "Does it contain milk?", a: "Yes, it contains milk protein." },
   { q: "Is it Halal?", a: "Yes. Produced in the UAE under HACCP and ISO 22000:2018, Halal certified." },
   {
     q: "Where can I buy it in my country?",
-    a: "Through our distributors in 17 markets. Find yours on the Distributors page.",
+    a: "Through our distributors in 17 countries. Find yours on the Distributors page.",
   },
 ];
 
 export function ToppingPage({ product, assets }: ProductPageProps) {
-  const hero = productImage(SLUG, "hero", [600, 1000]);
-  const serves = [
-    { ...hero, alt: "Topping serve" },
-    ...Array.from({ length: 5 }, (_, i) => ({
-      ...productImage(SLUG, `serve-${i + 2}`, [640, 1000]),
-      alt: "Topping serve",
-    })),
-  ];
 
   return (
     <main
       className={styles.page}
       style={
         {
-          "--pp-bg": "#F6F4F0",
-          "--pp-hero-bg": "#E6E1D3",
+          "--pp-bg": "#f4f4f4",
+          "--pp-hero-bg": "#e1e1e1",
           "--pp-hero-lead": "#2E2C24",
         } as CSSProperties
       }
     >
       <Hero
         slug={product.slug}
-        title="Toppings"
+        title="Cold Foam"
         lead={{
           desktop:
-            "Whipped toppings and cheese foam without fresh cream. Whisk the base with milk for a stable topping in a minute.",
-          mobile: "Whipped topping and cheese foam without fresh cream. Whisk with milk in a minute.",
+            "Cold Foam and cheese foam without fresh cream. Whisk the base with milk for a stable foam in a minute.",
+          mobile: "Cold Foam and cheese foam without fresh cream. Whisk with milk in a minute.",
         }}
       />
 
@@ -109,20 +79,6 @@ export function ToppingPage({ product, assets }: ProductPageProps) {
         />
       </Section>
 
-      <Section
-        className={styles.menu}
-        title={
-          <>
-            Ready for
-            <br /> your menu
-          </>
-        }
-        side="One topping, every drink: lattes, iced coffee, chocolate, matcha and milkshakes."
-        label="Ready for your menu"
-      >
-        <Tiles items={serves} columns={6} />
-        <Kit href={assets.marketingKit} text="Menu photos, delivery-app formats, descriptions in English and Arabic." />
-      </Section>
 
       <Section title="How to prepare" label="How to prepare">
         <Steps
@@ -130,7 +86,7 @@ export function ToppingPage({ product, assets }: ProductPageProps) {
             { label: "Milk", value: "200 ml" },
             { label: "Base", value: "100 g" },
             { label: "Whisk", value: <span className={local.whisk}>20–30 sec</span> },
-            { label: "Result", value: "Whipped topping", dark: true },
+            { label: "Result", value: "Cold Foam", dark: true },
             { label: "Serve", value: "50 g", dark: true },
           ]}
         />
@@ -147,7 +103,7 @@ export function ToppingPage({ product, assets }: ProductPageProps) {
           <>
             <div className={local.prepared}>
               <span className={local.preparedLabel}>
-                One 50 g serve of whipped topping
+                One 50 g serve of Cold Foam
               </span>
               <span className={local.preparedValue}>≈ 72 kcal</span>
               <span className={local.preparedText}>
@@ -162,7 +118,7 @@ export function ToppingPage({ product, assets }: ProductPageProps) {
                   <b style={{ color: "#A10E13" }}>Allergens:</b> contains milk protein.
                 </>
               }
-              background="#FBE7E7"
+              background="#ebebeb"
               titleColor="#A10E13"
               textColor="#3A2A2A"
             />

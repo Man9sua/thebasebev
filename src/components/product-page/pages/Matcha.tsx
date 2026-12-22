@@ -1,42 +1,20 @@
+import { LINE_NUTRITION } from "@/data/line-nutrition";
 import type { CSSProperties } from "react";
 import {
   Faq,
   Hero,
   Info,
   Inside,
-  Kit,
   Section,
   Shelf,
   Stats,
   Steps,
-  Tiles,
-  productImage,
   productPageStyles as styles,
-  type NutritionSet,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
 
-const SLUG = "matcha";
 
-const nutrition: NutritionSet[] = [
-  {
-    name: "Mango Coconut",
-    caption: "Per serving 20 g",
-    mobileCaption: "Mango Coconut · per serving 20 g",
-    rows: [
-      { label: "Calories", value: "90 kcal" },
-      { label: "Total fat", value: "3.7 g", dv: "5%" },
-      { label: "Saturated fat", value: "3.0 g", dv: "13%" },
-      { label: "Sodium", value: "6 mg", dv: "0.25%" },
-      { label: "Total carbohydrates", value: "13.2 g", dv: "4%" },
-      { label: "Dietary fibre", value: "0.8 g", dv: "3%" },
-      { label: "Total sugar", value: "9.3 g", dv: "10%" },
-      { label: "Added sugar", value: "7.2 g", dv: "14.4%" },
-      { label: "Protein", value: "0.9 g", dv: "2%", desktopOnly: true },
-    ],
-    note: "Base powder only. Daily value based on a 2,000-calorie diet.",
-  },
-];
+const nutrition = LINE_NUTRITION["matcha"];
 
 const faq = [
   { q: "Does it need cold storage?", a: "No. Keep it closed in a dry place below 25 °C. It keeps 18 months." },
@@ -55,22 +33,18 @@ const faq = [
   { q: "Is it Halal?", a: "Yes. Produced in the UAE under HACCP and ISO 22000:2018, Halal certified." },
   {
     q: "Where can I buy it in my country?",
-    a: "Through our distributors in 17 markets. Find yours on the Distributors page.",
+    a: "Through our distributors in 17 countries. Find yours on the Distributors page.",
   },
 ];
 
+
 export function MatchaPage({ product, assets }: ProductPageProps) {
-  const serves = Array.from({ length: 10 }, (_, i) => ({
-    ...productImage(SLUG, `serve-${i + 1}`, [640, 1000]),
-    alt: "Matcha serve",
-  }));
 
   return (
     <main
-      className={styles.page}
+      className={`${styles.page} v2`}
       style={
         {
-          "--pp-bg": "#F6F4F0",
           "--pp-hero-bg": "#7DBB83",
           "--pp-hero-lead": "#18301B",
         } as CSSProperties
@@ -99,22 +73,8 @@ export function MatchaPage({ product, assets }: ProductPageProps) {
         />
       </Section>
 
-      <Section
-        className={styles.menu}
-        title={
-          <>
-            Ready for
-            <br /> your menu
-          </>
-        }
-        side="One base, ten serves. Cream, chocolate, caramel and fruit turn the same cup into a signature drink."
-        label="Ready for your menu"
-      >
-        <Tiles items={serves} />
-        <Kit href={assets.marketingKit} text="Menu photos, delivery-app formats, descriptions in English and Arabic." />
-      </Section>
 
-      <Section title="How to prepare" label="How to prepare">
+      <Section title="How to prepare" label="How to prepare" className={styles.cream}>
         <Steps
           items={[
             { label: "Milk", value: "200 ml" },
@@ -155,7 +115,7 @@ export function MatchaPage({ product, assets }: ProductPageProps) {
                   <b style={{ color: "#A10E13" }}>Allergens:</b> contains milk protein.
                 </>
               }
-              background="#FBE7E7"
+              background="#ebebeb"
               titleColor="#A10E13"
               textColor="#3A2A2A"
             />
@@ -163,7 +123,7 @@ export function MatchaPage({ product, assets }: ProductPageProps) {
               value="18 months"
               text="Store in a cool, dry place below 25 °C, away from direct sunlight."
               mobileText="Below 25 °C, dry place, no direct sun."
-              certifications="HACCP · ISO 22000:2018 · Halal · EAC · Made in the UAE"
+              certifications="HACCP, ISO 22000:2018, Halal, EAC, Made in the UAE"
               specHref={assets.specification}
             />
           </>

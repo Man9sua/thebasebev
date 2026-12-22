@@ -1,3 +1,5 @@
+import { SITE_FACTS } from "@/content/site-facts";
+import { NO_PHOTO_LINES } from "./line-order";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
 import { countryPath } from "@/lib/country-paths";
 
@@ -25,6 +27,7 @@ export const ODOO_ACCOUNT_URL = "https://odoo.thebasebev.com/my";
 
 export const SITE_NAV = [
   { label: "Shop", href: SHOP_URL },
+  { label: "Recipes", href: "/recipes" },
   { label: "Distributors", href: "/distributors" },
   { label: "R&D", href: "/rnd" },
   { label: "About", href: "/about-us" },
@@ -36,6 +39,31 @@ export const SITE_NAV_SECONDARY = [
   { label: "Showroom", href: "/showroom" },
   { label: "Contacts", href: "/contacts" },
 ] as const;
+
+// Mega menu (relaunch spec, point 4). Thumbnails live in public/images/menu-<key>.webp;
+// lines without a drink or pack photo (sauces, purées, add-ons) show a letter until one exists.
+export type MenuItem = { label: string; href: string; thumb?: string };
+export type MenuGroup = { label: string; items: readonly MenuItem[] };
+
+const line = (label: string, slug: string): MenuItem => ({ label, href: `/${slug}`, thumb: NO_PHOTO_LINES.has(slug) ? undefined : `/images/line-${slug}.webp` });
+
+export const MEGA_MENU: readonly MenuGroup[] = [
+  { label: "Hot drinks", items: [line("Matcha", "matcha"), line("Chocolate", "chocolate"), line("Chai Latte", "chai-latte"), line("Raf Coffee", "raf-coffee"), line("Cream Latte", "cream-latte"), line("Tea", "tea")] },
+  { label: "Cold drinks", items: [line("Frappe", "frappe"), line("Milkshake", "milkshake"), line("Iced Tea", "iced-tea"), line("Cordial", "cordial")] },
+  { label: "Syrups, sauces & Cold Foam", items: [line("Sugar Syrup", "sugar-syrup"), line("Sauces", "sauce"), line("Cold Foam", "topping"), line("Garnish", "garnish"), line("Purées", "puree"), line("Jam & Fillings", "jam"), line("Pure Powders", "colour-collection")] },
+  { label: "Special", items: [line("Sugar Free", "sugar-free"), line("Vending", "vending"), line("At Home", "at-home")] },
+  {
+    label: "For your business",
+    items: [
+      { label: "Coffee shops", href: "/contacts?type=samples" },
+      { label: "Chains", href: "/rnd" },
+      { label: "Hotels", href: "/contacts?type=order" },
+      { label: "Distributors", href: "/distributors" },
+      { label: "Private label", href: "/private-labeling" },
+      { label: "R&D", href: "/rnd" },
+    ],
+  },
+];
 
 export const FOOTER_LINKS = {
   products: [
@@ -50,8 +78,10 @@ export const FOOTER_LINKS = {
     { label: "R&D", href: "/rnd" },
     { label: "Showroom & tasting", href: "/showroom" },
     { label: "Contacts", href: "/contacts" },
+    { label: "Careers", href: "/careers" },
   ],
   resources: [
+    { label: "Recipes", href: "/recipes" },
     { label: "Blog", href: "/resources/blog" },
     { label: "Glossary", href: "/resources/glossary" },
     { label: "Tools", href: "/resources/tools" },
@@ -64,14 +94,19 @@ export const FOOTER_LINKS = {
 } as const;
 
 export const COMPANY = {
-  legalName: "The Base Beverage LLC",
-  city: "Dubai",
-  country: "United Arab Emirates",
-  phone: "+971 52 966 0133",
-  phoneHref: "tel:+971529660133",
-  whatsappHref: "https://wa.me/971529660133",
-  email: "info@thebasebev.com",
-  emailHref: "mailto:info@thebasebev.com",
+  legalName: SITE_FACTS.legalName,
+  city: SITE_FACTS.showroom.city,
+  country: SITE_FACTS.showroom.country,
+  phone: SITE_FACTS.phones.sales.label,
+  phoneHref: `tel:${SITE_FACTS.phones.sales.e164}`,
+  whatsappHref: SITE_FACTS.whatsapp.href,
+  exportPhone: SITE_FACTS.phones.export.label,
+  exportPhoneHref: `tel:${SITE_FACTS.phones.export.e164}`,
+  exportWhatsappHref: SITE_FACTS.exportWhatsapp.href,
+  officePhone: SITE_FACTS.phones.office.label,
+  officePhoneHref: `tel:${SITE_FACTS.phones.office.e164}`,
+  email: SITE_FACTS.email,
+  emailHref: `mailto:${SITE_FACTS.email}`,
 } as const;
 
 export const SOCIAL_LINKS = [

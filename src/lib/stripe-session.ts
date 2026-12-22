@@ -3,6 +3,9 @@ import { isAllowedStripeHost, isStripeKey, isStripeSessionId, type StripePolicy 
 import type Stripe from "stripe";
 import type { OrderStore } from "./shop-order";
 import { verifySessionSnapshot } from "./stripe-paid-order";
+import { getShopProduct } from "@/data/shop";
+import { getShopPackLabel } from "./shop-payment";
+import { stripeLineName } from "./checkout-stripe-shape";
 
 export type StripeSessionStatus = Stripe.Checkout.Session;
 export type StripeSessionDependencies = StripePolicy & Readonly<{
@@ -25,9 +28,15 @@ export async function handleStripeSession(request: Request, dependencies: Stripe
     const order = await dependencies.orders.bySession(sessionId);
     if (!order || session.id !== sessionId || !["open", "complete", "expired"].includes(session.status ?? "")) return stripeApiError(502, "STRIPE_SESSION_REJECTED", "The checkout session could not be verified.");
     verifySessionSnapshot(session, order, false, mode);
+    // The order contents for the thank-you page and GA4 purchase. No customer details are disclosed.
+    const items = order.snapshot.lines.filter(line => line.kind !== "delivery").map(line => ({
+      slug: line.slug, flavor: line.flavor, quantity: line.quantity, unitAmount: line.unitAmount, sku: line.sku,
+      name: stripeLineName(getShopProduct(line.slug)?.name ?? line.slug, line.flavor, getShopPackLabel(line.slug, line.flavor)),
+    }));
     return Response.json({ ok: true, checkout: { sessionId, status: session.status, paymentStatus: session.payment_status,
       confirmed: session.status === "complete" && session.payment_status === "paid", kind: order.snapshot.kind, country: order.snapshot.country,
-      currency: "aed", total: session.amount_total, shipping: order.snapshot.amounts.shipping,
+      currency: "aed", total: session.amount_total, shipping: order.snapshot.amounts.shipping, vat: order.snapshot.amounts.vat,
+      discount: session.total_details?.amount_discount ?? 0, items,
       testMode: mode === "test", fulfilled: order.state === "fulfilled", quotation: order.state === "fulfilled" ? order.odooOrderName : null,
     } }, { headers: { "Cache-Control": "no-store" } });
   } catch { return stripeApiError(502, "STRIPE_UNAVAILABLE", "Checkout verification is temporarily unavailable. Please try again."); }

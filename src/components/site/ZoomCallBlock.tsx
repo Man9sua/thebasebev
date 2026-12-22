@@ -19,7 +19,7 @@ export function ZoomCallBlock({ headingLevel = "h2" }: { headingLevel?: "h2" | "
           </p>
           <div className={styles.actions}>
             <a
-              className={styles.button}
+              className={`${styles.zoomCta} ds-btn-primary`}
               href={ZOOM_BOOKING_URL}
               target="_blank"
               rel="noreferrer noopener"

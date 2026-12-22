@@ -105,7 +105,7 @@ Prep fruit before service and keep herbs chilled so a mocktail takes no longer t
 
 ## Where THE BASE fits
 
-THE BASE makes dry cordial, iced tea and jam bases at its own factory in the UAE. Products are Halal, HACCP and ISO 22000 certified, with 600+ flavours across 24 product lines and no minimum order. Lead time starts from 15 days. The team develops signature drinks and helps cafés build a zero proof section around one cordial and one iced tea base. Freeze dried [garnish](/garnish) at 1 to 2 g per drink adds colour when fresh fruit is out of season.
+THE BASE makes dry cordial, iced tea and jam bases at its own factory in the UAE. Products are Halal, HACCP and ISO 22000 certified, with 600+ flavours across 24 product lines and orders from one pack. Lead time starts from 15 days. The team develops signature drinks and helps cafés build a zero proof section around one cordial and one iced tea base. Freeze dried [garnish](/garnish) at 1 to 2 g per drink adds colour when fresh fruit is out of season.
 
 ## FAQ
 

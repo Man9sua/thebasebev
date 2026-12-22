@@ -76,7 +76,7 @@ Yes. Our bases work with plant milk at the same 150 ml, and they can be served i
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The [chai latte range](/chai-latte) includes karak, saffron karak and masala bases, alongside [Raf](/raf-coffee), [chocolate](/chocolate) and 600+ other flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. There is no minimum order, lead time starts from 15 days, and the team helps cafés and chains build signature drinks and menus.
+THE BASE makes dry beverage bases in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The [chai latte range](/chai-latte) includes karak, saffron karak and masala bases, alongside [Raf](/raf-coffee), [chocolate](/chocolate) and 600+ other flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days, and the team helps cafés and chains build signature drinks and menus.
 
 ## FAQ
 

@@ -181,3 +181,8 @@
     font-size: 14px;
   }
 }
+
+/* About on mobile fits in about five screens: a shorter warehouse photo. */
+@media (max-width: 767px) {
+  .media { height: 240px; }
+}

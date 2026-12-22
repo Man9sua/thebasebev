@@ -19,7 +19,7 @@
 }
 
 .badge {
-  color: var(--tbb-rd-red);
+  color: var(--ds-ink);
   font-family: var(--tbb-font-body);
   font-size: 1rem;
   font-weight: 700;
@@ -80,7 +80,7 @@
 
 .nav a:hover {
   border-color: var(--tbb-rd-red);
-  color: var(--tbb-rd-red);
+  color: var(--ds-ink);
 }
 
 .body {
@@ -144,7 +144,7 @@
 }
 
 .list li::marker {
-  color: var(--tbb-rd-red);
+  color: var(--ds-ink);
 }
 
 .cards {
@@ -206,7 +206,7 @@
 .contactRow a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--tbb-rd-red);
+  text-decoration-color: var(--ds-ink);
   text-underline-offset: 0.2em;
 }
 

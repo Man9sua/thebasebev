@@ -99,24 +99,29 @@ test("valid checkout uses server price, AED and staging return URLs", async () =
   assert.equal(capturedParams?.line_items?.[0]?.price_data?.unit_amount, 4538);
   assert.equal(
     capturedParams?.line_items?.[0]?.price_data?.product_data?.name,
-    "Milkshake — Strawberry",
+    "Milkshake Strawberry, 500 g",
   );
+  assert.match(String(capturedParams?.line_items?.[0]?.price_data?.product_data?.images?.[0]), /^https:\/\/the-base-staging\.mansua\.workers\.dev\//);
   assert.equal(
     capturedParams?.success_url,
-    "https://the-base-staging.mansua.workers.dev/checkout?session_id={CHECKOUT_SESSION_ID}&country=AE&kind=products",
+    "https://the-base-staging.mansua.workers.dev/ae/order/thanks?session_id={CHECKOUT_SESSION_ID}",
   );
   assert.equal(
     capturedParams?.cancel_url,
     "https://the-base-staging.mansua.workers.dev/checkout?stripe_checkout=cancelled&country=AE&kind=products",
   );
-  assert.equal(capturedParams?.customer_email, "buyer@example.com");
-  assert.equal(capturedParams?.billing_address_collection, "required");
-  assert.equal(capturedParams?.payment_intent_data?.shipping, undefined, "Stripe forbids prefilled PaymentIntent shipping with Checkout shipping collection");
-  assert.deepEqual(capturedParams?.shipping_address_collection?.allowed_countries, [
-    "AE",
-  ]);
-  assert.equal(capturedParams?.line_items?.[1].price_data?.unit_amount, 1234);
-  assert.equal(capturedParams?.line_items?.length, 2);
+  assert.equal(capturedParams?.customer_email, "buyer@example.com", "The hosted fallback takes the email from our form");
+  assert.equal(capturedParams?.billing_address_collection, "auto");
+  assert.equal(capturedParams?.payment_method_types, undefined, "Wallets and Link follow the Dashboard");
+  assert.equal(capturedParams?.phone_number_collection?.enabled, true);
+  assert.equal(capturedParams?.tax_id_collection?.enabled, true);
+  assert.equal(capturedParams?.allow_promotion_codes, true);
+  assert.equal(capturedParams?.locale, "auto");
+  assert.equal((capturedParams?.custom_text?.submit || undefined)?.message, "Next working day delivery in the UAE. Free from AED 500");
+  assert.equal(capturedParams?.shipping_address_collection, undefined, "The hosted fallback already has the address from our form");
+  assert.equal(capturedParams?.line_items?.length, 1, "Delivery is a shipping option, not a line item");
+  assert.equal(capturedParams?.shipping_options?.[0]?.shipping_rate_data?.fixed_amount?.amount, 1234);
+  assert.equal(capturedParams?.metadata?.tb_protocol, "3");
   assert.equal(capturedParams?.metadata?.tb_request_id, "tb_test_unit-request-id");
   assert.equal(capturedOptions?.idempotencyKey, "tb_test_unit-request-id");
 });
@@ -185,7 +190,7 @@ test("two flavours of one product are two lines at the same server price", async
   );
 
   assert.equal(response.status, 201);
-  assert.equal(capturedParams?.line_items?.length, 3);
+  assert.equal(capturedParams?.line_items?.length, 2);
   assert.deepEqual(
     capturedParams?.line_items?.map((line) => [
       line.price_data?.product_data?.name,
@@ -193,9 +198,8 @@ test("two flavours of one product are two lines at the same server price", async
       line.price_data?.unit_amount,
     ]),
     [
-      ["Milkshake — Strawberry", 1, 4538],
-      ["Milkshake — Mango", 3, 4538],
-      ["Delivery", 1, 1234],
+      ["Milkshake Strawberry, 500 g", 1, 4538],
+      ["Milkshake Mango, 500 g", 3, 4538],
     ],
   );
 });
@@ -552,11 +556,13 @@ test("approved UAE checkout taxes goods and delivery", async () => {
       createSession: async captured => { params = captured; return { id: "cs_test_taxed", url: "https://checkout.stripe.com/c/pay/cs_test_taxed", livemode: false }; } }),
   });
   assert.equal(response.status, 201);
-  assert.deepEqual(params?.line_items?.map(line => line.price_data?.unit_amount), [2800, 3000]);
-  assert.deepEqual(params?.line_items?.map(line => line.tax_rates), [["txr_fixture"], ["txr_fixture"]]);
+  assert.deepEqual(params?.line_items?.map(line => line.price_data?.unit_amount), [2800]);
+  assert.deepEqual(params?.line_items?.map(line => line.tax_rates), [["txr_fixture"]]);
   assert.equal(params?.metadata?.tb_vat, "430");
   assert.equal(params?.metadata?.tb_total, "9030");
-  assert.equal(params?.shipping_options, undefined);
+  // Delivery AED 30 plus its 5% VAT travels as one shipping option, so the Stripe total stays AED 90.30.
+  assert.equal(params?.shipping_options?.[0]?.shipping_rate_data?.fixed_amount?.amount, 3150);
+  assert.equal(params?.metadata?.tb_shipping_vat, "150");
 });
 
 test("consent is required before creating any checkout session", async () => {
@@ -634,7 +640,7 @@ test("several products accept current slug aliases including new ranges", async 
     return { id: "cs_test_many", url: "https://checkout.stripe.com/c/pay/cs_test_many", livemode: false };
   }));
   assert.equal(response.status, 201);
-  assert.equal(count, 3);
+  assert.equal(count, 2);
 });
 
 test("legacy ID and slug cannot duplicate the same product flavour", async () => {

@@ -73,7 +73,7 @@ Track **attach rate**: the share of orders that include at least one add-on, a m
 
 ## Where THE BASE fits
 
-THE BASE makes dry beverage bases, toppings and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including bases, toppings and garnishes. Bases are medium sweet, which leaves room for a sauce or purée without an oversweet result, and they work with plant milk and iced service. There is no minimum order, lead time starts from 15 days and samples are free. The team also helps cafés and chains with menu development and runs masterclasses for groups of 20+.
+THE BASE makes dry beverage bases, toppings and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including bases, toppings and garnishes. Bases are medium sweet, which leaves room for a sauce or purée without an oversweet result, and they work with plant milk and iced service. You can order from one pack, lead time starts from 15 days and samples are free. The team also helps cafés and chains with menu development and runs masterclasses for groups of 20+.
 
 ## FAQ
 

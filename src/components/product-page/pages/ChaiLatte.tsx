@@ -1,46 +1,21 @@
+import { LINE_NUTRITION } from "@/data/line-nutrition";
 import type { CSSProperties } from "react";
 import {
   Faq,
   Hero,
   Info,
   Inside,
-  Kit,
-  MarketingKitAction,
   Section,
   Shelf,
   Stats,
   Steps,
-  cx,
-  productImage,
   productPageStyles as styles,
-  type NutritionSet,
 } from "../blocks";
 import type { ProductPageProps } from "../types";
 import local from "./ChaiLatte.module.css";
 
-const SLUG = "chai-latte";
-const KIT_TEXT = "Menu photos, delivery-app formats, descriptions in English and Arabic.";
 
-const nutrition: NutritionSet[] = [
-  {
-    name: "Karak",
-    caption: "Per serving 25 g · 20 servings per pack",
-    mobileCaption: "Karak · per serving 25 g",
-    rows: [
-      { label: "Calories", value: "109 kcal" },
-      { label: "Total fat", value: "4 g", dv: "6%" },
-      { label: "Saturated fat", value: "2.9 g", dv: "14%" },
-      { label: "Cholesterol", value: "8 mg", dv: "3%" },
-      { label: "Sodium", value: "33.7 mg", dv: "1%" },
-      { label: "Total carbohydrates", value: "16.1 g", dv: "5%" },
-      { label: "Total sugar", value: "13.1 g" },
-      { label: "Added sugar", value: "9 g", dv: "18%" },
-      { label: "Protein", value: "2.63 g", dv: "5%", desktopOnly: true },
-      { label: "Calcium", value: "81.1 mg", dv: "6.2%", desktopOnly: true },
-    ],
-    note: "Base powder only. Daily value based on a 2,000-calorie diet.",
-  },
-];
+const nutrition = LINE_NUTRITION["chai-latte"];
 
 const faq = [
   {
@@ -65,20 +40,18 @@ const faq = [
   { q: "Is it Halal?", a: "Yes. Produced in the UAE under HACCP and ISO 22000:2018, Halal certified." },
   {
     q: "Where can I buy it in my country?",
-    a: "Through our distributors in 17 markets. Find yours on the Distributors page.",
+    a: "Through our distributors in 17 countries. Find yours on the Distributors page.",
   },
 ];
 
 export function ChaiLattePage({ product, assets }: ProductPageProps) {
-  const hero = productImage(SLUG, "hero", [600, 1000]);
-  const serves = [hero, productImage(SLUG, "serve-2", [640, 1000])];
 
   return (
     <main
       className={styles.page}
       style={
         {
-          "--pp-bg": "#F6F4F0",
+          "--pp-bg": "#f4f4f4",
           "--pp-hero-bg": "#C9AE9E",
           "--pp-hero-lead": "#2E241E",
         } as CSSProperties
@@ -107,32 +80,6 @@ export function ChaiLattePage({ product, assets }: ProductPageProps) {
         />
       </Section>
 
-      <section className={cx(styles.section, local.menu)} aria-label="Ready for your menu">
-        <div className={local.menuLead}>
-          <h2 className={styles.title}>
-            Ready for
-            <br /> your menu
-          </h2>
-          <div className={cx(local.kitCard, styles.desktopOnly)}>
-            <span className={local.kitCardTitle}>Marketing kit</span>
-            <span className={local.kitCardText}>{KIT_TEXT}</span>
-            <MarketingKitAction href={assets.marketingKit} className={local.kitCardButton} />
-          </div>
-        </div>
-        {serves.map((tile, i) => (
-          <div key={i} className={local.tile}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              {...tile}
-              sizes="(max-width: 1023px) 171px, calc(340 * min(1px, 0.069444vw))"
-              alt="Chai latte serve"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        ))}
-        <Kit href={assets.marketingKit} className={cx(styles.mobileOnly, local.menuKit)} text={KIT_TEXT} />
-      </section>
 
       <Section title="How to prepare" label="How to prepare">
         <Steps
@@ -163,7 +110,7 @@ export function ChaiLattePage({ product, assets }: ProductPageProps) {
                   <b style={{ color: "#A10E13" }}>Allergens:</b> contains milk.
                 </>
               }
-              background="#FBE7E7"
+              background="#ebebeb"
               titleColor="#A10E13"
               textColor="#3A2A2A"
             />
@@ -171,7 +118,7 @@ export function ChaiLattePage({ product, assets }: ProductPageProps) {
               value="18 months"
               text="Store in a cool, dry place below 25 °C, away from direct sunlight."
               mobileText="Below 25 °C, dry place, no direct sun."
-              certifications="HACCP · ISO 22000:2018 · Halal · EAC · Made in the UAE"
+              certifications="HACCP, ISO 22000:2018, Halal, EAC, Made in the UAE"
               specHref={assets.specification}
             />
           </>

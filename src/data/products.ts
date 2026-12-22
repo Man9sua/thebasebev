@@ -36,22 +36,22 @@ export const PRODUCTS: Product[] = [
     route: "/milkshake",
     name: "Milkshake",
     hyphenatedName: "Milk\u00ADshake",
-    headline: "Milkshake Base Powder — Thick, Creamy & Easy to Blend",
+    headline: "Milkshake Base Powder: Thick, Creamy & Easy to Blend",
     description:
       "Milkshake base powder for cafés and HoReCa: thick, creamy texture from a single scoop, no dairy prep and no waste.",
     image: "/images/tild6133-3232-4764-b264-653138376630__group_903_1.png",
-    price: "45.38 AED",
+    price: "26.78 AED",
     backgroundColor: "#dfa9b5",
   },
   {
     slug: "matcha",
     route: "/matcha",
     name: "Matcha",
-    headline: "Matcha Beverage Base — Perfect for Cafés, Franchises & OEM",
+    headline: "Matcha Beverage Base: Perfect for Cafés, Franchises & OEM",
     description:
       "Matcha beverage base with a clean, balanced profile that holds its colour hot or iced, built for repeatable service.",
     image: "/images/tild3865-3461-4539-a437-323236316538__group_907_2.png",
-    price: "70.42 AED",
+    price: "30.81 AED",
     backgroundColor: "#53a967",
   },
   {
@@ -62,7 +62,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Rich chocolate base that dissolves cleanly in hot or cold milk, for cafés, bars and private-label production.",
     image: "/images/tild6263-6261-4637-a161-336164333433__group_909_1.png",
-    price: "67.88 AED",
+    price: "29.92 AED",
     backgroundColor: "#43201c",
   },
   {
@@ -71,9 +71,9 @@ export const PRODUCTS: Product[] = [
     name: "Iced Tea",
     headline: "Iced Tea Base for Refreshing, Crisp, Ready-to-Mix Beverages",
     description:
-      "Crisp iced tea base that mixes instantly and stays bright over ice — consistent from the first cup to the last.",
+      "Crisp iced tea base that mixes instantly and stays bright over ice, consistent from the first cup to the last.",
     image: "/images/tild3363-6566-4933-b332-643866313131__group_905_1.png",
-    price: "42.81 AED",
+    price: "28.60 AED",
     backgroundColor: "#d7bd64",
   },
   {
@@ -84,29 +84,29 @@ export const PRODUCTS: Product[] = [
     description:
       "Frappe base engineered for blended service: smooth body, stable foam and the same result on every shift.",
     image: "/images/tild3462-3862-4961-a462-633462333961__group_904_1.png",
-    price: "49.40 AED",
+    price: "29.47 AED",
     backgroundColor: "#9b693d",
   },
   {
     slug: "chai-latte",
     route: "/chai-latte",
     name: "Chai Latte",
-    headline: "Chai Latte Base — Authentic, Spiced, and Easy to Prepare",
+    headline: "Chai Latte Base: Authentic, Spiced, and Easy to Prepare",
     description:
-      "Authentic spiced chai latte base — full aromatic profile without brewing, steeping or waste.",
+      "Authentic spiced chai latte base, full aromatic profile without brewing, steeping or waste.",
     image: "/images/tild3862-3533-4437-b961-623838626563__group_902_1.png",
-    price: "52.05 AED",
+    price: "40.26 AED",
     backgroundColor: "#c2a899",
   },
   {
     slug: "cordial",
     route: "/cordial",
     name: "Cordial",
-    headline: "Cordial Drink Powders — Add Bold Fruit & Spice Flavors",
+    headline: "Cordial Drink Powders: Add Bold Fruit & Spice Flavours",
     description:
       "Cordial powders for bold fruit and spice builds across mocktails, sodas and signature menu drinks.",
     image: "/images/tild3266-3831-4662-b132-393566336463__group_906_1.png",
-    price: "50.15 AED",
+    price: "36.55 AED",
     backgroundColor: "#8499b3",
   },
   {
@@ -115,9 +115,9 @@ export const PRODUCTS: Product[] = [
     name: "Sugar Syrup",
     headline: "Sugar Syrup for Cafés, Bars & Beverage Brands",
     description:
-      "Consistent sugar syrup for cafés and bars — stable sweetness with no crystallisation behind the counter.",
+      "Consistent sugar syrup for cafés and bars, stable sweetness with no crystallisation behind the counter.",
     image: "/images/tild3762-6437-4936-b831-353461653538__group_911_1.png",
-    price: "48.82 AED",
+    price: "16.86 AED",
     backgroundColor: "#f1d1b4",
   },
   {
@@ -128,7 +128,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Jams and fruit fillings with real fruit character, bake-stable and ready for beverage, pastry and dessert work.",
     image: "/images/tild6132-6537-4635-a437-613138386635__group_916_1.png",
-    price: "64.94 AED",
+    price: "45.15 AED",
     backgroundColor: "#42080d",
   },
   {
@@ -137,20 +137,20 @@ export const PRODUCTS: Product[] = [
     name: "Raf Coffee",
     headline: "Raf Coffee",
     description:
-      "Raf coffee base — the signature creamy, lightly sweet profile, ready in one step.",
+      "Raf coffee base, the signature creamy, lightly sweet profile, ready in one step.",
     image: "/images/tild3465-3139-4036-b037-343164383039__group_798.png",
-    price: "38.74 AED",
+    price: "26.95 AED",
     backgroundColor: "#c8a887" ,
   },
   {
     slug: "cream-latte",
     route: "/cream-latte",
     name: "Cream Latte",
-    headline: "Cream Latte Base — Rich, Smooth, and Easy to Prepare",
+    headline: "Cream Latte Base: Rich, Smooth, and Easy to Prepare",
     description:
       "Cream latte base with a rounded dairy body that holds through steaming and over ice.",
     image: "/images/tild6532-6131-4765-a162-316663316136__mask_group_96.png",
-    price: "38.76 AED",
+    price: "26.50 AED",
     backgroundColor: "#ceaaa7",
   },
   {
@@ -167,10 +167,10 @@ export const PRODUCTS: Product[] = [
   {
     slug: "topping",
     route: "/topping",
-    name: "Toppings",
-    headline: "Professional Toppings for Drinks and Desserts",
+    name: "Cold Foam",
+    headline: "Cold Foam for Drinks and Desserts",
     description:
-      "Professional toppings that finish drinks and desserts with consistent texture and clean release.",
+      "Cold Foam bases that finish drinks and desserts with consistent texture and clean release.",
     image: "/images/tild3764-3966-4862-a438-323039663536__group_929_1.png",
     price: null,
     backgroundColor: "#eeebe1",
@@ -181,9 +181,9 @@ export const PRODUCTS: Product[] = [
     name: "Garnish",
     headline: "Professional Garnishes for Beverages and Desserts",
     description:
-      "Garnishes built for service speed — consistent size, colour and shelf life across every cover.",
+      "Garnishes built for service speed, consistent size, colour and shelf life across every cover.",
     image: "/images/tild6564-3935-4536-b739-306432633831__group_890_1.png",
-    price: "4.91 AED",
+    price: "7.20 AED",
     backgroundColor: "#ebe2d2",
   },
   {
@@ -194,7 +194,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Sugar-free beverage bases that keep full flavour, for menus that need a no-sugar option without compromise.",
     image: "/images/tild6437-6630-4363-b464-343536313462__group_947.png",
-    price: "14.22 AED",
+    price: "9.97 AED",
     backgroundColor: "#e8f1e9",
   },
   {
@@ -203,7 +203,7 @@ export const PRODUCTS: Product[] = [
     name: "Vending",
     headline: "Vending Machine Drink Powders for Automatic Dispensing",
     description:
-      "Free-flowing powders formulated for automatic dispensing — no bridging, no clogging, consistent dose.",
+      "Free-flowing powders formulated for automatic dispensing, no bridging, no clogging, consistent dose.",
     image: "/images/tild6439-3835-4139-b932-323831386638__group_912_1.png",
     price: null,
     backgroundColor: "#583d35",
@@ -225,7 +225,7 @@ export const PRODUCTS: Product[] = [
     name: "Sauces",
     headline: "Sauces",
     description:
-      "Caramel, chocolate and white chocolate sauces for coffee, cold drinks and desserts.",
+      "Salted caramel, chocolate and white chocolate sauces for coffee, cold drinks and desserts.",
     image: null,
     price: null,
     backgroundColor: "#d3a877",
@@ -233,10 +233,10 @@ export const PRODUCTS: Product[] = [
   {
     slug: "colour-collection",
     route: "/colour-collection",
-    name: "Colour Collection",
-    headline: "Colour Collection",
+    name: "Pure Powders",
+    headline: "100% Pure Powders",
     description:
-      "Five natural powders for beverage menus. One ingredient in every tin, nothing added.",
+      "Five 100% pure powders for beverage menus. One ingredient in every tin, nothing added.",
     image: "/images/products/colour-collection/tin-butterfly-pea-560.webp",
     price: null,
     backgroundColor: "#afbaeb",

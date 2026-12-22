@@ -1,0 +1,42 @@
+.button {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .button {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    display: inline-flex;
+    width: 52px;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--ds-ink);
+    color: #fff;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
+  }
+
+  .button:focus-visible {
+    outline: 3px solid #111;
+    outline-offset: 3px;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Sits above the shop's floating cart bar. */
+  .raised {
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Slides down out of the way while an Add button is under it. */
+@media (max-width: 900px) {
+  .button { transition: transform 0.3s ease, opacity 0.3s ease; }
+  .button[data-hidden] { transform: translateY(calc(100% + 32px)); opacity: 0; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}

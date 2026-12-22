@@ -1,4 +1,5 @@
 import styles from "./AboutQuality.module.css";
+import { SITE_FACTS } from "@/content/site-facts";
 
 const CHECKS = [
   { title: "Raw materials", text: "Every incoming ingredient is inspected." },
@@ -23,12 +24,12 @@ export function AboutQuality() {
             sizes="(max-width: 1023px) max(calc(100vw - 40px), 454px), 1014px"
             width={1400}
             height={1050}
-            alt="the Base warehouse in the UAE"
+            alt="The Base warehouse in the UAE"
             loading="lazy"
             decoding="async"
           />
           <figcaption className={styles.stat}>
-            <span className={styles.statValue}>1,800 tons</span>
+            <span className={styles.statValue}>{SITE_FACTS.annualProductionValue}</span>
             <span className={styles.statLabel}>Annual production</span>
           </figcaption>
         </figure>
