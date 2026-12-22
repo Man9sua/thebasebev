@@ -28,7 +28,12 @@ export const metadata: Metadata = {
     apple: "/images/tild3562-3037-4663-b430-636236313734__symbol_without_backg.png",
   },
   verification: {
-    google: "gw6ZHJAqgrcIapYsvjt5SMRjnp3bR4uutMMrFQKGaUQ",
+    // Two Search Console owners: the original token, and thebasebev@gmail.com,
+    // which had no property of its own. Dropping either unverifies that owner.
+    google: [
+      "gw6ZHJAqgrcIapYsvjt5SMRjnp3bR4uutMMrFQKGaUQ",
+      "ZkXyp-tKUq2-TfeBSdbouLOYwleDSOJQswitQBrr3kM",
+    ],
     other: {
       "msvalidate.01": "A011A869D7E602B7D45AA6063AA4D6BE",
     },

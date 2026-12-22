@@ -241,7 +241,7 @@ function skuMetadata(page: SkuPageData): Metadata {
     description: page.description,
     alternates: { canonical, languages: { "en-AE": canonical, "x-default": canonical } },
     // Pages with any placeholder (photo, price, nutrition facts) stay out of search until filled.
-    robots: { index: page.complete, follow: true },
+    robots: { index: page.listable, follow: true },
     openGraph: { type: "website", url: canonical, title: page.title, description: page.description, images: image ? [{ url: image }] : undefined },
     twitter: { card: "summary_large_image", site: "@thebasebev", title: page.title, description: page.description, images: image ? [image] : undefined },
   };

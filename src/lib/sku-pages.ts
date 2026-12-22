@@ -28,6 +28,7 @@ export type SkuPage = {
   gallery: GalleryFrame[];
   specSheet: string | null;
   missing: string[];
+  listable: boolean;
   complete: boolean;
   title: string;
   description: string;
@@ -92,8 +93,12 @@ function build(raw: SkuContent): SkuPage {
     gallery,
     specSheet,
     missing,
-    // A page goes into search, the sitemap and the Merchant Center feed only when nothing is a placeholder.
-    complete: missing.length === 0,
+    // Search and the sitemap need a page worth landing on: the front pack shot
+    // carries the name, pack and flavour, and the copy below it is already real.
+    listable: Boolean(gallery[0].src),
+    // The Merchant Center feed is stricter — a shopping result without a price
+    // or a back-of-pack shot gets disapproved.
+    complete: missing.filter((item) => item !== "nutrition facts").length === 0,
     title: clip(`${content.name} | The Base`, 60),
     description: clip(`${content.name}, ${content.pack}, made in ${madeIn(content.line)} by The Base.${dose} Order from one pack, lead time from 15 days.`, 155),
   };
