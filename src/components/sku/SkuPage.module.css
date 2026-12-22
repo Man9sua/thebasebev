@@ -141,6 +141,18 @@
   font-size: 0.9375rem;
 }
 
+/* No price yet: the line states a fact at reading size and the button carries
+   the action, instead of a refusal set in the largest type on the page. */
+.priceOnRequest {
+  margin: 0;
+}
+
+.priceOnRequest strong {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
 .stock {
   margin: 0.25rem 0 0;
   color: var(--sku-muted);

@@ -208,7 +208,7 @@ export function HomePage() {
                       : shop && <ShopPackImage product={shop} sizes="(max-width: 719px) 46vw, 280px" />}
                   </SiteLink>
                   <SiteLink href={page.path} className={styles.productName}>{page.content.name}</SiteLink>
-                  <span className={styles.productPrice}><Money minor={inclVat(amount)} /> incl. VAT</span>
+                  <span className={styles.productPrice}><Money minor={inclVat(amount)} /><span className={styles.productVat}> incl. VAT</span></span>
                   <span className={styles.productExcl}><Money minor={amount} /> excl. VAT</span>
                   <HomeAddToCart line={page.content.line} flavour={page.content.flavour} name={page.content.name} sku={page.content.sku ?? page.content.id} />
                 </li>

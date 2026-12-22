@@ -40,7 +40,7 @@ function HelpBlock({ title }: { title: string }) {
     <section className={blogStyles.help} aria-labelledby="recipe-help-title">
       <div>
         <h2 id="recipe-help-title">Need help with your menu?</h2>
-        <p>We develop drinks for cafÃ©s and chains. Taste them at our Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.</p>
+        <p>We develop drinks for cafés and chains. Taste them at our Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.</p>
       </div>
       <div className={blogStyles.helpActions}>
         <a className={blogStyles.helpPrimary} href={whatsAppHref(`Hi, I saw your recipe ${title} and need help with our drinks menu`)} target="_blank" rel="noreferrer noopener">
@@ -76,7 +76,7 @@ export function RecipesIndexPage() {
     <main className={styles.page}>
       <header className={styles.head}>
         <h1>Drink Recipes</h1>
-        <p>CafÃ© drink recipes with exact doses, built on The Base ingredients.</p>
+        <p>Café drink recipes with exact doses, built on The Base ingredients.</p>
       </header>
       <RecipeBrowser cards={recipeCards().filter((card) => card.image)} groups={groups} />
     </main>
@@ -94,7 +94,7 @@ export function RecipeLinePage({ line }: { line: { slug: string; name: string } 
       </nav>
       <header className={styles.head}>
         <h1>{line.name} Drink Recipes</h1>
-        <p>{recipes.length} {recipes.length === 1 ? "recipe" : "recipes"} with The Base {line.name}, with doses for cafÃ© service.</p>
+        <p>{recipes.length} {recipes.length === 1 ? "recipe" : "recipes"} with The Base {line.name}, with doses for café service.</p>
       </header>
       <ul className={styles.grid}>
         {recipeCards(recipes).map((card) => <li key={card.slug}><RecipeCard card={card} /></li>)}

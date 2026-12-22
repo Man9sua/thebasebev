@@ -53,8 +53,10 @@ export function SkuBuyBox(props: Props) {
 
   return (
     <div className={styles.buy}>
-      <p className={styles.price}>
-        <strong>{props.price ?? "Price coming soon"}</strong>
+      <p className={props.price ? styles.price : styles.priceOnRequest}>
+        {/* "Price coming soon" in the largest type on the page read as a refusal.
+            Without a price the line is a plain note and the button does the asking. */}
+        <strong>{props.price ?? "Price on request"}</strong>
         {props.priceExcl && <span className={styles.priceExcl}>{props.priceExcl}</span>}
       </p>
       <p className={styles.stock}>{props.sellable ? "Available to order in the UAE" : "Availability: on request"}</p>
@@ -95,9 +97,11 @@ export function SkuBuyBox(props: Props) {
             {added ? "Added to cart" : "Add to cart"}
           </button>
         ) : (
-          <button type="button" className={styles.primary} onClick={ask}>Get price</button>
+          // One button, because "Get price" and "Ask on WhatsApp" both opened
+          // WhatsApp with the same message and only made the choice look real.
+          <button type="button" className={styles.primary} onClick={ask}>Get price on WhatsApp</button>
         )}
-        <button type="button" className={styles.secondary} onClick={ask}>Ask on WhatsApp</button>
+        {inShop && <button type="button" className={styles.secondary} onClick={ask}>Ask on WhatsApp</button>}
       </div>
       {added && (
         <p className={styles.added} role="status">

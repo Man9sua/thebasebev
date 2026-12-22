@@ -304,6 +304,8 @@
 }
 
 .productPrice { font-size: 17px; font-weight: 700; }
+/* The amount is the number being compared; the tax basis is a footnote on it. */
+.productVat { color: var(--h-muted); font-size: 13px; font-weight: 400; }
 .productExcl { color: var(--h-muted); font-size: 13px; }
 
 .addButton {
