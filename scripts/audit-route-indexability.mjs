@@ -99,14 +99,14 @@ const controlledRoutes = [
     sitemap: true,
     reason: "Recipes section: list, line landing page or recipe",
   })),
-  ...skuPages.map(({ route, complete }) => ({
+  ...skuPages.map(({ route, listable }) => ({
     route: publicPath(route),
     type: "SKU page",
     expectedStatus: 200,
-    indexable: complete,
+    indexable: listable,
     canonical: true,
-    sitemap: complete,
-    reason: complete ? "Complete SKU page for Google Ads and Shopping" : "SKU page with placeholders; noindex until photos, price and nutrition facts are in",
+    sitemap: listable,
+    reason: listable ? "SKU page with the front pack shot" : "SKU page without the front pack shot; noindex until it is in",
   })),
   {
     route: "/checkout",
