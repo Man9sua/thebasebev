@@ -88,7 +88,7 @@ export function OrderThanks() {
       <header className={styles.header}>
         <SiteLink href={`/${country}/shop`} aria-label="The Base, shop" className={styles.logo}><BrandMarkVertical /></SiteLink>
       </header>
-      <main className={styles.main} aria-live="polite">
+      <main id="main" className={styles.main} aria-live="polite">
         {!checked ? <p role="status">Checking your payment…</p> : !confirmed ? (
           <section className={styles.card}>
             <h1 className={styles.title}>Payment not confirmed</h1>

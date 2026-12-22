@@ -519,11 +519,11 @@ async function RouteBody({ params }: RouteProps) {
   }
 
   const supportPage = route === "/find-your-distributor" ? <DistributorFinderPage />
-    : route === "/careers" ? <main><CareersSection standalone /></main>
-    : route === "/showroom" ? <main><ShowroomPage /></main>
+    : route === "/careers" ? <main id="main"><CareersSection standalone /></main>
+    : route === "/showroom" ? <main id="main"><ShowroomPage /></main>
     : route === "/request-samples" ? <RequestSamplesPage />
     : route === "/certificates" ? <CertificatesPage />
-    : route === "/faq" ? <main><AboutFaq standalone /></main>
+    : route === "/faq" ? <main id="main"><AboutFaq standalone /></main>
     : route === "/cookie-policy" ? <CookiePolicyPage /> : null;
   if (supportPage) return <div className="tbb">
     {route === "/faq" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ABOUT_FAQ_SCHEMA }} />}

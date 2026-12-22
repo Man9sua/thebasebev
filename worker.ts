@@ -7,6 +7,7 @@ import blogRecipeRedirects from "./src/data/blog-recipe-redirects.json";
 import { publicPath } from "./src/lib/site-paths";
 import { retiredRouteRedirect, toDefaultCountryPath } from "./src/lib/country-paths";
 import { CONTENT_SECURITY_POLICY_REPORT_ONLY } from "./src/lib/content-security-policy";
+import { cacheControlFor } from "./src/lib/cache-policy";
 
 type WorkerEnvironment = {
   APP_ENV?: "staging" | "production";
@@ -105,11 +106,8 @@ function withDeploymentHeaders(
     headers.delete("X-Robots-Tag");
   }
 
-  if (new URL(request.url).pathname.startsWith("/api/")) {
-    headers.set("Cache-Control", "no-store");
-  } else if (!isApprovedProductionHost) {
-    headers.set("Cache-Control", "no-store");
-  }
+  const cacheControl = cacheControlFor(new URL(request.url).pathname, isApprovedProductionHost, response.status);
+  if (cacheControl) headers.set("Cache-Control", cacheControl);
 
   return new Response(response.body, {
     status: response.status,

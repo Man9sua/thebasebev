@@ -13,7 +13,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
   return (
     <html lang="en">
       <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", color: "#111", background: "#fff" }}>
-        <main style={{ maxWidth: 560, margin: "0 auto", padding: "15vh 24px 24px" }}>
+        <main id="main" style={{ maxWidth: 560, margin: "0 auto", padding: "15vh 24px 24px" }}>
           <h1 style={{ fontSize: 28, margin: "0 0 12px" }}>Something went wrong</h1>
           <p style={{ margin: "0 0 20px", fontSize: 17, lineHeight: 1.6, color: "#555" }}>
             The page did not load. Nothing you entered was sent. Try again, or message us

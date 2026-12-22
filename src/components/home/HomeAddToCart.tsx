@@ -17,6 +17,9 @@ export function HomeAddToCart({ line, flavour, name, source = "home_bestsellers"
       type="button"
       data-cart-add
       className="ds-btn-secondary ds-btn-sm"
+      // A screen reader reads eight of these in a row as "Add, Add, Add" with no
+      // idea what is being added: the product name is only in the card around it.
+      aria-label={added ? `${name} added to cart` : `Add ${name} to cart`}
       onClick={() => {
         if (!addCartItem(line, flavour, 1)) return;
         setAdded(true);

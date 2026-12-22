@@ -58,7 +58,7 @@ function Manufacturing() {
 
 export function AboutPage() {
   return (
-    <main className={styles.page}>
+    <main id="main" className={styles.page}>
       <AboutHero />
       <div id="quality-control"><AboutQuality /></div>
       <Lab />

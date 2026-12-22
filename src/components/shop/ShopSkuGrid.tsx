@@ -15,6 +15,7 @@ import { ShopPackImage } from "./ShopPackImage";
 import { Plus, WhatsAppIcon } from "@/components/site/Icons";
 import { LINE_HERO } from "@/data/line-hero";
 import { HIDDEN_LINES, NO_PHOTO_LINES } from "@/lib/line-order";
+import { matchByWords, searchWords } from "@/lib/search-text";
 import styles from "./ShopSkuGrid.module.css";
 
 
@@ -29,7 +30,7 @@ const TYPES = [
 const skuPaths = skuPathData as Record<string, string>;
 const skuFronts = skuFrontData as Record<string, string>;
 
-type Sku = { key: string; product: ShopProduct; flavor: string; name: string; pack: string; amount: number | null; href: string | null; front: string | null; text: string };
+type Sku = { key: string; product: ShopProduct; flavor: string; name: string; pack: string; amount: number | null; href: string | null; front: string | null; words: readonly string[] };
 
 const LISTED = SHOP_PRODUCTS.filter((product) => !HIDDEN_LINES.has(product.slug));
 
@@ -46,7 +47,7 @@ const SKUS: readonly Sku[] = LISTED.flatMap((product) => {
       amount: getShopUnitAmount(product.slug, undefined, flavor),
       href: skuPaths[`${product.slug}|${flavor}`] ?? null,
       front: skuFronts[`${product.slug}|${flavor}`] ?? null,
-      text: `${name} ${product.slug}`.toLowerCase(),
+      words: searchWords(`${name} ${product.slug}`),
     };
   });
 });
@@ -80,8 +81,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
   const search = query.trim().toLowerCase();
   const visible = useMemo(() => {
     const typeSlugs = TYPES.find((entry) => entry.id === type)?.slugs as readonly string[] | undefined;
-    return SKUS.filter((sku) => (!search || sku.text.includes(search))
-      && (line === "all" || sku.product.slug === line)
+    return matchByWords(SKUS, search, (sku) => sku.words).filter((sku) => (line === "all" || sku.product.slug === line)
       && (!typeSlugs || typeSlugs.includes(sku.product.slug))
       && (pack === "all" || sku.pack === pack));
   }, [search, line, type, pack]);
@@ -113,7 +113,9 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
       </div>
 
       <div className={styles.bar}>
-        <p className={styles.count} role="status">{grouped ? `${lines.length} lines, ${lines.reduce((sum, entry) => sum + entry.skus.length, 0)} flavours in stock online` : `${visible.length} ${visible.length === 1 ? "product" : "products"}`}</p>
+        {/* "218 flavours in stock online" contradicted every one of the 129 SKU
+            pages that say price on request. The count now says what is buyable. */}
+        <p className={styles.count} role="status">{grouped ? `${lines.length} lines, ${lines.reduce((sum, entry) => sum + entry.skus.length, 0)} flavours, ${lines.reduce((sum, entry) => sum + entry.skus.filter((sku) => sku.amount !== null).length, 0)} priced online` : `${visible.length} ${visible.length === 1 ? "product" : "products"}`}</p>
         <label className={styles.packSelect}>
           <span>Pack size</span>
           <select value={pack} onChange={(event) => setPack(event.target.value)}>
@@ -166,6 +168,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
                         type="button"
                         data-cart-add
                         className="ds-btn-secondary ds-btn-sm"
+                        aria-label={count > 0 ? `${sku.name}, ${count} in cart, add another` : `Add ${sku.name} to cart`}
                         onClick={() => {
                           if (!addCartItem(sku.product.slug, sku.flavor, 1)) return;
                           setAdded(sku.key);
@@ -179,7 +182,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
                 ) : (
                   <>
                     <span className={styles.wholesale}>Wholesale only</span>
-                    <a href={whatsappHref(sku.name)} className="ds-btn-secondary ds-btn-sm" target="_blank" rel="noopener noreferrer" data-location="shop_get_price" data-sku={sku.key} data-fab-avoid><WhatsAppIcon size={18} /> Get price</a>
+                    <a href={whatsappHref(sku.name)} className="ds-btn-secondary ds-btn-sm" target="_blank" rel="noopener noreferrer" aria-label={`Ask the price of ${sku.name} on WhatsApp`} data-location="shop_get_price" data-sku={sku.key} data-fab-avoid><WhatsAppIcon size={18} /> Get price</a>
                   </>
                 )}
               </li>

@@ -295,7 +295,7 @@ function replateCatalogCards(source: string, file: string) {
 
   return source.replace(
     /<a class="catg-card" href="\/([a-z-]+)">(\s*<div class="catg-img-wrap">\s*<img\b)([^>]*?)(\/?>)/g,
-    (whole, slug: string, open: string, attributes: string, close: string) => {
+    (_match, slug: string, open: string, attributes: string, close: string) => {
       const alt = attributes.match(/\salt="[^"]*"/)?.[0] ?? "";
       const image = catalogTiles[slug]?.image ?? `/images/pack-${slug}.webp`;
       const tile = getProduct(slug)?.backgroundColor;

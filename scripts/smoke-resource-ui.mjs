@@ -7,8 +7,9 @@ const glossaryTerms = JSON.parse(fs.readFileSync("src/data/glossary-content.json
 
 const baseUrl = (process.argv[2] ?? "http://127.0.0.1:3000").replace(/\/$/, "");
 const captureScreenshots = process.argv.includes("--screenshots");
-const chromePath =
-  process.env.CHROME_PATH ?? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+// No Chrome at a Windows path on a Linux runner: without CHROME_PATH, use the
+// chromium Playwright installs.
+const chromePath = process.env.CHROME_PATH;
 const artifactRoot = path.join(os.tmpdir(), "thebase-resource-ui");
 const viewports = [
   { width: 375, height: 812 },
@@ -147,7 +148,7 @@ async function auditViewport(browser, viewport) {
   await page.close();
 }
 
-const browser = await chromium.launch({ executablePath: chromePath, headless: true });
+const browser = await chromium.launch({ ...(chromePath ? { executablePath: chromePath } : {}), headless: true });
 
 try {
   for (const viewport of viewports) await auditViewport(browser, viewport);

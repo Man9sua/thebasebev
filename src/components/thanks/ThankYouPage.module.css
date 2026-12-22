@@ -61,7 +61,10 @@
   margin-top: 0.5rem;
 }
 
-.button {
+/* Not .button: the global normaliser matches any class containing _button and
+   forces background: transparent !important, which turned "Book a Zoom call"
+   into white text on a light page. This module sizes and colours its own buttons. */
+.action {
   display: inline-flex;
   height: 3.75rem;
   flex: none;
@@ -83,24 +86,24 @@
     color var(--tbb-dur-fast) var(--tbb-ease);
 }
 
-.buttonInk {
+.actionInk {
   background: var(--tbb-rd-ink);
   color: var(--tbb-white);
 }
 
-.buttonInk:hover {
+.actionInk:hover {
   border-color: var(--tbb-rd-red);
   background: var(--tbb-rd-red);
   color: var(--tbb-white);
 }
 
-.buttonOutline {
+.actionOutline {
   padding: 0 2rem;
   background: transparent;
   color: var(--tbb-rd-ink);
 }
 
-.buttonOutline:hover {
+.actionOutline:hover {
   border-color: var(--tbb-rd-red);
   color: var(--ds-ink);
 }
@@ -136,14 +139,14 @@
   margin-left: auto;
 }
 
-.button:focus-visible,
+.action:focus-visible,
 .footLink:focus-visible {
   outline: 2px solid var(--tbb-rd-red);
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button,
+  .action,
   .footLink {
     transition: none;
   }

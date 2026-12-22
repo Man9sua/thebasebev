@@ -9,6 +9,10 @@
     "allowJs": false,
     "skipLibCheck": true,
     "strict": true,
+    // Dead imports and leftover helpers accumulated faster than anyone noticed:
+    // five of them by December. The compiler is cheaper than a reviewer.
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "noEmit": true,
     "esModuleInterop": true,
     "module": "esnext",

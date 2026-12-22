@@ -61,7 +61,7 @@ export function CartAddedPanel() {
             <span className={styles.itemText}>
               <strong>{added.name}</strong>
               {line && <span>{line.name}</span>}
-              {unit !== null && <span className={styles.price}>{formatShopMoney(withVat(unit), currency)} incl. VAT</span>}
+              {unit !== null && <span className={styles.price}>{formatShopMoney(withVat(unit), currency)}<span className={styles.vat}> incl. VAT</span></span>}
             </span>
           </div>
         )}

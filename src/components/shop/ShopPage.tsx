@@ -27,6 +27,7 @@ import { useDisplayCurrency } from "@/components/shop/useDisplayCurrency";
 import styles from "./ShopPage.module.css";
 import { ShopSkuGrid } from "./ShopSkuGrid";
 import { SITE_FACTS } from "@/content/site-facts";
+import { OPEN_CART_EVENT } from "@/lib/cart-events";
 
 function itemCount(items: readonly CartItem[]) {
   return items.reduce((count, item) => count + item.quantity, 0);
@@ -118,7 +119,11 @@ function CartDrawer({ country, countryName, items, onClose }: { country: string;
                 Charged in AED. Your card is debited {formatShopMoney(quote.total)}.
               </p>
             )}
-            <SiteLink className={styles.control} href={checkoutHref}>Checkout</SiteLink>
+            {/* ds-btn-primary, not styles.control: the global normaliser matches any
+                class containing _control and forces background: transparent !important,
+                which left white text on the near-white drawer. The last step of the
+                purchase does not get to depend on winning a specificity race. */}
+            <SiteLink className={`${styles.checkout} ds-btn-primary`} href={checkoutHref}>Checkout</SiteLink>
           </div>
         )}
       </aside>
@@ -138,8 +143,8 @@ export function ShopPage() {
   const openDrawer = useCallback(() => setDrawerOpen(true), []);
 
   useEffect(() => {
-    window.addEventListener("thebase:open-cart", openDrawer);
-    return () => window.removeEventListener("thebase:open-cart", openDrawer);
+    window.addEventListener(OPEN_CART_EVENT, openDrawer);
+    return () => window.removeEventListener(OPEN_CART_EVENT, openDrawer);
   }, [openDrawer]);
 
   useEffect(() => {
@@ -155,7 +160,7 @@ export function ShopPage() {
   const amount = subtotal(country === "AE" ? cart.items : []);
 
   return (
-    <main className={styles.page} data-shop-page>
+    <main id="main" className={styles.page} data-shop-page>
       <div className={styles.content}>
         <section className={styles.intro} aria-labelledby="shop-title">
           <div className={styles.introCopy}>

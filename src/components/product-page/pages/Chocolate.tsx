@@ -42,7 +42,7 @@ const faq = [
 export function ChocolatePage({ product, assets }: ProductPageProps) {
 
   return (
-    <main
+    <main id="main"
       className={styles.page}
       style={
         {

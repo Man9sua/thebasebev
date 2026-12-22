@@ -3,18 +3,24 @@ import { SHOP_PRODUCTS } from "@/data/shop";
 import skuFrontData from "@/data/sku-fronts.json";
 import skuPathData from "@/data/sku-paths.json";
 import { HIDDEN_LINES } from "@/lib/line-order";
+import { matchByWords, searchWords } from "@/lib/search-text";
 import { SITE_NAV, SITE_NAV_SECONDARY } from "@/lib/site-config";
 
 export type SearchHit = { href: string; name: string; kind: "Page" | "Product" | "Flavour"; image: string | null };
-type Entry = { hit: SearchHit; name: string; flavour: string; text: string };
+type Entry = { hit: SearchHit; name: string; flavour: string; text: string; words: readonly string[] };
 
-const MAX_RESULTS = 12;
+export const MAX_RESULTS = 12;
 const skuPaths = skuPathData as Record<string, string>;
 const skuFronts = skuFrontData as Record<string, string>;
-const packImage = (slug: string) => `/images/pack-${slug}.webp`;
+// The 44px thumbnail in the search panel was loading the full pack shot: six of
+// them, 302 KB, on every page of the site, for a panel nobody had opened. The
+// menu variant is the same picture at about 5 KB and already exists for every line.
+const packImage = (slug: string) => `/images/menu-${slug}.webp`;
+
+const plain = (text: string) => searchWords(text).join(" ");
 
 function entry(hit: SearchHit, flavour = "", extra = ""): Entry {
-  return { hit, name: hit.name.toLowerCase(), flavour: flavour.toLowerCase(), text: `${hit.name} ${hit.kind} ${extra}`.toLowerCase() };
+  return { hit, name: plain(hit.name), flavour: plain(flavour), text: plain(`${hit.name} ${hit.kind} ${extra}`), words: searchWords(hit.name) };
 }
 
 const LINES = PRODUCTS.filter((product) => !HIDDEN_LINES.has(product.slug));
@@ -48,15 +54,20 @@ function rank(item: Entry, query: string, words: readonly string[]): number {
   return words.every((word) => item.text.includes(word)) ? 5 : Number.POSITIVE_INFINITY;
 }
 
-export function searchSite(input: string): SearchHit[] {
-  const query = input.trim().toLowerCase().replace(/\s+/g, " ");
+// Every match, best first. The header shows the first MAX_RESULTS and links to the rest.
+export function searchAll(input: string): SearchHit[] {
+  const query = plain(input);
   if (!query) return [];
   const words = query.split(" ");
-  return INDEX.map((item) => ({ hit: item.hit, rank: rank(item, query, words) }))
+  const exact = INDEX.map((item) => ({ hit: item.hit, rank: rank(item, query, words) }))
     .filter((item) => Number.isFinite(item.rank))
     .sort((left, right) => left.rank - right.rank)
-    .slice(0, MAX_RESULTS)
     .map((item) => item.hit);
+  return exact.length ? exact : matchByWords(INDEX, query, (item) => item.words).map((item) => item.hit);
+}
+
+export function searchSite(input: string): SearchHit[] {
+  return searchAll(input).slice(0, MAX_RESULTS);
 }
 
 export function resultLabel(count: number): string {

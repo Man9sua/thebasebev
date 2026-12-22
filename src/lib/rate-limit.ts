@@ -66,3 +66,33 @@ export function checkRateLimit(
 export function resetRateLimits() {
   buckets.clear();
 }
+
+// ---- Shared counter -----------------------------------------------------------
+// The Map above lives in one isolate. Cloudflare runs many isolates per colo and
+// gives each its own copy, so a flood spread across them gets five attempts per
+// isolate, not five in total. The platform's own rate limiter counts in one place;
+// the Map stays as the fallback for local dev and for any build without the binding.
+
+type CloudflareRateLimiter = { limit(options: { key: string }): Promise<{ success: boolean }> };
+
+export function getRateLimiter(environment: unknown, binding: string): CloudflareRateLimiter | undefined {
+  const value = (environment as Record<string, unknown> | undefined)?.[binding];
+  return value && typeof (value as CloudflareRateLimiter).limit === "function" ? value as CloudflareRateLimiter : undefined;
+}
+
+export async function checkSharedRateLimit(
+  key: string,
+  limiter: CloudflareRateLimiter | undefined,
+  now = Date.now(),
+): Promise<RateLimitDecision> {
+  if (!limiter) return checkRateLimit(key, now);
+  try {
+    const { success } = await limiter.limit({ key });
+    // The platform counts in a fixed window it does not expose, so the window
+    // length is the honest thing to tell the client to wait.
+    return success ? { allowed: true, retryAfterSeconds: 0 } : { allowed: false, retryAfterSeconds: WINDOW_MS / 1000 };
+  } catch {
+    // A binding that errors must not take the form down with it.
+    return checkRateLimit(key, now);
+  }
+}

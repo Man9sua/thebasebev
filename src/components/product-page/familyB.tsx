@@ -6,7 +6,7 @@ type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
 export function FamilyPage({ tint, children }: { tint: string; children: ReactNode }) {
   return (
-    <main
+    <main id="main"
       className={cx(styles.page, fb.page)}
       style={{ "--pp-bg": tint, "--pp-hero-lead": "#3A3835", "--fb-tint": tint } as Vars}
     >

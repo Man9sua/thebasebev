@@ -37,7 +37,7 @@ export function LegacyPageShell({
           dangerouslySetInnerHTML={{ __html: page.bodyHtml }}
         />
       ) : (
-        <main
+        <main id="main"
           className={`legacy-document ${styles.shell} ${
             opensPage ? styles.opensPage : ""
           } ${pageKind === "product" ? styles.product : ""}`}

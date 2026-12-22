@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
+import { trackEvent } from "@/lib/tracking";
 
-type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
-
-// GA4 recipe_view through the GTM dataLayer.
+// GA4 recipe_view. It goes through trackEvent like every other event, so it
+// reaches the GA4 property directly and not only Tag Manager's dataLayer.
 export function RecipeView({ slug, line }: { slug: string; line: string }) {
   useEffect(() => {
-    const target = window as DataLayerWindow;
-    target.dataLayer = target.dataLayer ?? [];
-    target.dataLayer.push({ event: "recipe_view", recipe_slug: slug, recipe_line: line });
+    trackEvent("recipe_view", { recipe_slug: slug, recipe_line: line });
   }, [slug, line]);
   return null;
 }

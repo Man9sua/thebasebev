@@ -152,19 +152,23 @@ status codes, the Worker URL, and Odoo are never exposed to the client.
 
 ## Rate limiting
 
-`src/lib/rate-limit.ts` is a best-effort in-process limiter: 5 posts per minute
-per client IP. On Cloudflare each isolate keeps its own counters, so this
-absorbs stuck retry loops rather than guaranteeing a global limit.
+5 posts per minute per client IP, counted in two places.
 
-The real rule still needs configuring in Cloudflare:
+`LEAD_RATE_LIMIT` in `wrangler.jsonc` is Cloudflare's own Rate Limiting binding
+(`REPORT_RATE_LIMIT` does the same for `/api/csp-report`). It counts in one place
+for the whole colo, so a flood spread across isolates is counted once. Changing
+the limit or the window means changing `simple` there; `namespace_id` identifies
+the counter and must not be reused for a different rule.
 
-```text
-Security → WAF → Rate limiting rules
-expression:      (http.request.uri.path eq "/api/leads" and http.request.method eq "POST")
-characteristics: ip.src
-rate:            5 requests / 60 seconds
-action:          managed challenge
-```
+`src/lib/rate-limit.ts` keeps the in-process Map as the fallback, for local dev
+and for any request where the binding is missing or errors. On its own it is
+per-isolate, so it absorbs stuck retry loops rather than guaranteeing a limit —
+which is why it is no longer the only counter. `checkSharedRateLimit` is the
+entry point; call it rather than `checkRateLimit`.
+
+A WAF rate limiting rule (Security → WAF, `ip.src`, 5 requests / 60 seconds,
+managed challenge) would stop a flood before it reaches the Worker at all, and is
+still worth adding; it is not a substitute for either counter above.
 
 ## Logging
 

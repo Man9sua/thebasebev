@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function OrderThanksRoute() {
-  return <Suspense fallback={<main aria-busy="true">Checking your payment…</main>}><OrderThanks /></Suspense>;
+  return <Suspense fallback={<main id="main" aria-busy="true">Checking your payment…</main>}><OrderThanks /></Suspense>;
 }

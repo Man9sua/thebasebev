@@ -33,7 +33,7 @@ const faq = [
 
 export function CreamLattePage({ product, assets }: ProductPageProps) {
   return (
-    <main
+    <main id="main"
       className={styles.page}
       style={
         {

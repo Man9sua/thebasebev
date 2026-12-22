@@ -2,6 +2,7 @@ import { SAMPLE_PRODUCTS } from "@/data/sample-flavours";
 import { SITE_FACTS } from "@/content/site-facts";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
 import { isShopQuantity, SHOP_MAX_LINES } from "./shop-limits";
+import { UAE_DELIVERY_FEE_FILS, UAE_FREE_DELIVERY_FROM_FILS, UAE_VAT_RATE_BPS } from "./uae-terms";
 import priceList from "@/data/shop-prices.json";
 import { formatDisplayMoney, type DisplayCurrency } from "./display-currency";
 import availability from "@/data/shop-payment-availability.json";
@@ -42,8 +43,8 @@ export const SHOP_PAYMENT_PRICING: ShopPaymentPricing = Object.freeze({
   productUnitAmounts: Object.freeze({}),
   shipping: Object.freeze({}),
   variants: priceList.records,
-  vatRateBps: 500,
-  uaeDelivery: Object.freeze({ amount: 3000, freeFromSubtotal: 50_000, maxSampleWeightGrams: 5000 }),
+  vatRateBps: UAE_VAT_RATE_BPS,
+  uaeDelivery: Object.freeze({ amount: UAE_DELIVERY_FEE_FILS, freeFromSubtotal: UAE_FREE_DELIVERY_FROM_FILS, maxSampleWeightGrams: 5000 }),
 });
 
 export const SHOP_ORDER_PAYMENTS_READY = true;

@@ -40,7 +40,7 @@ const faq = [
 export function IcedTeaPage({ product, assets }: ProductPageProps) {
 
   return (
-    <main
+    <main id="main"
       className={styles.page}
       style={
         {

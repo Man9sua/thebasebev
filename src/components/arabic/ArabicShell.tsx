@@ -51,7 +51,7 @@ export function ArabicShell({
         </div>
       </header>
 
-      <main className={`${styles.main} ${styles.container}`}>{children}</main>
+      <main id="main" className={`${styles.main} ${styles.container}`}>{children}</main>
 
       <footer className={styles.footer}>
         <div className={`${styles.footerInner} ${styles.container}`}>

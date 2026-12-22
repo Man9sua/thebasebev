@@ -53,7 +53,7 @@ export function GlossaryPage({ entries }: { entries: readonly GlossaryCard[] }) 
   }
 
   return (
-    <main className={styles.page} data-glossary-page>
+    <main id="main" className={styles.page} data-glossary-page>
       <section className={styles.hero} aria-labelledby="glossary-title">
         <div className={styles.heroInner}>
           <h1 id="glossary-title">Glossary</h1>

@@ -5,9 +5,9 @@ const ODOO_ORIGIN = "https://odoo.";
 
 const baseUrl = (process.argv[2] ?? "http://127.0.0.1:3000").replace(/\/$/, "");
 const baseOrigin = new URL(baseUrl).origin;
-const chromePath =
-  process.env.CHROME_PATH ??
-  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+// No Chrome at a Windows path on a Linux runner: without CHROME_PATH, use the
+// chromium Playwright installs.
+const chromePath = process.env.CHROME_PATH;
 const failures = [];
 const blockedMutations = [];
 let leadAttempts = 0;
@@ -145,7 +145,7 @@ async function shopBaskets(page) {
   check(checkoutAttempts === 0 && leadAttempts === 0, "Mixed basket editing makes no real request or payment");
 }
 
-const browser = await chromium.launch({ executablePath: chromePath, headless: true });
+const browser = await chromium.launch({ ...(chromePath ? { executablePath: chromePath } : {}), headless: true });
 
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });

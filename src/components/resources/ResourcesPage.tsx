@@ -35,7 +35,7 @@ function ArticleCard({ post, featured = false }: { post: Omit<BlogPost, "topic">
 export function ResourcesPage() {
   const [lead, ...rest] = ARTICLES;
   return (
-    <main className={styles.page}>
+    <main id="main" className={styles.page}>
       <div className={styles.inner}>
         <header className={styles.header}>
           <h1>Resources</h1>

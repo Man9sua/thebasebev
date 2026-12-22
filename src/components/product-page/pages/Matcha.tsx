@@ -41,7 +41,7 @@ const faq = [
 export function MatchaPage({ product, assets }: ProductPageProps) {
 
   return (
-    <main
+    <main id="main"
       className={`${styles.page} v2`}
       style={
         {

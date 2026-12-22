@@ -133,7 +133,7 @@ const FAQ = [
 
 export function DistributorsPage() {
   return (
-    <main className={styles.page}>
+    <main id="main" className={styles.page}>
       <section className={styles.hero} aria-labelledby="dist-title" data-hero>
         {/* Photo slot: a real photo of our trucks or warehouse goes here (no stock or AI photos). */}
 
@@ -333,8 +333,8 @@ export function DistributorsPage() {
               </div>
               <div className={styles.formLinks}>
                 <span className={styles.desktopOnly}>Prefer to talk?</span>
-                <a className={styles.formPhone} href="tel:+971586071080">
-                  +971 58 607 1080
+                <a className={styles.formPhone} href={`tel:${SITE_FACTS.phones.export.e164}`}>
+                  {SITE_FACTS.phones.export.label}
                 </a>
                 <a
                   className={styles.formCall}

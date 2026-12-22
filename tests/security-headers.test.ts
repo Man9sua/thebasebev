@@ -4,6 +4,7 @@ import {
   CONTENT_SECURITY_POLICY_REPORT_ONLY,
   CSP_REPORT_PATH,
 } from "../src/lib/content-security-policy";
+import { cacheControlFor, IMMUTABLE_CACHE_CONTROL } from "../src/lib/cache-policy";
 
 function directive(name: string): string[] {
   const found = CONTENT_SECURITY_POLICY_REPORT_ONLY.split("; ").find(
@@ -64,4 +65,18 @@ test("the report endpoint takes a report and answers nothing else", async () => 
   assert.equal(garbage.status, 204);
 
   assert.equal(GET().status, 405);
+});
+
+test("hashed build output is cached for a year, and nothing else is", () => {
+  // Second page views spent 22 round trips asking whether versioned files had
+  // changed. A content hash in the name is the promise that they cannot.
+  assert.equal(cacheControlFor("/_next/static/chunks/main-abc123.js", true), IMMUTABLE_CACHE_CONTROL);
+  assert.equal(cacheControlFor("/_next/static/css/abc123.css", false), IMMUTABLE_CACHE_CONTROL, "A hashed name is safe to pin on staging too");
+  // Images keep their names between releases, so a year would strand a new pack shot.
+  assert.equal(cacheControlFor("/_next/static/chunks/gone.js", true, 404), "no-store", "A missing chunk is never pinned");
+  assert.equal(cacheControlFor("/images/pack-chocolate.webp", true), null);
+  assert.equal(cacheControlFor("/ae/shop", true), null, "Documents keep what the framework set");
+  assert.equal(cacheControlFor("/api/leads", true), "no-store");
+  assert.equal(cacheControlFor("/api/leads", false), "no-store");
+  assert.equal(cacheControlFor("/ae/shop", false), "no-store", "Previews stay uncached");
 });

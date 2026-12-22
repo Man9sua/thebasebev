@@ -11,7 +11,11 @@ export const DESIGN_PAGES = [
   "/ae/recipes", "/ae/recipes/iced-hojicha-cheese-cream", "/ae/contacts", "/ae/showroom",
   "/ae/distributors", "/ae/rnd", "/ae/about-us", "/ae/private-labeling", "/checkout",
 ];
-const WIDTHS = [390, 1440];
+// 390 and 1440 alone let the home page ship with 33px of horizontal overflow at
+// 768: the grid went to four columns and the numbers to 72px at that exact width,
+// and neither audited size crossed it. 320 is the narrowest phone still in use,
+// 768 and 1024 are the two tablet orientations, 1100 is our own column switch.
+const WIDTHS = [320, 390, 768, 1024, 1100, 1440];
 
 function inPage() {
   const problems = [];
@@ -38,6 +42,9 @@ function inPage() {
     const w = el.getBoundingClientRect().width;
     // Cards (tall) and round icon links (square) are not buttons.
     const looksLikeButton = (hasFill || hasBorder) && h >= 30 && h <= 70 && w > h * 1.3 && px(s.borderTopLeftRadius) >= 12;
+    // An element that declares itself outside the button system: the skip link is
+    // off screen until it takes focus and belongs to no visual variant.
+    if (el.closest("[data-not-a-button]")) continue;
     if (!looksLikeButton) {
       if (s.color === "rgb(0, 0, 238)") problems.push(`browser-blue link ${label(el)}`);
       continue;
