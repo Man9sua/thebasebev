@@ -32,6 +32,20 @@
   }
 }
 
+/* The consent bar is 88px of fixed furniture across the bottom and draws over
+   this button, which is z-index 40 against its 120. While it is up, both
+   resting heights move above it; the selector lasts exactly as long as the
+   banner is in the document, with no JavaScript. */
+@media (max-width: 900px) {
+  :global(body):has(> section[aria-label="Cookies"]) .button {
+    bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+
+  :global(body):has(> section[aria-label="Cookies"]) .raised {
+    bottom: calc(184px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* Slides down out of the way while an Add button is under it. */
 @media (max-width: 900px) {
   .button { transition: transform 0.3s ease, opacity 0.3s ease; }

@@ -106,10 +106,12 @@ function CartDrawer({ country, countryName, items, onClose }: { country: string;
         {total > 0 && (
           <div className={styles.drawerFoot}>
             <dl className={styles.summary}>
-              <div><dt>Subtotal, excl. VAT</dt><dd>{quote.subtotal === null ? "-" : formatShopMoney(quote.subtotal, currency)}</dd></div>
-              <div><dt>Delivery to {countryName}</dt><dd>{quote.shipping === null ? "To be confirmed" : quote.shipping === 0 ? "Free" : formatShopMoney(quote.shipping, currency)}</dd></div>
-              <div><dt>VAT (5%)</dt><dd>{quote.vat === null ? "To be confirmed" : formatShopMoney(quote.vat, currency)}</dd></div>
-              <div className={styles.total}><dt>Total incl. VAT</dt><dd>{quote.total === null ? "To be confirmed" : formatShopMoney(quote.total, currency)}</dd></div>
+              <div><dt>Products</dt><dd>{quote.subtotalIncl === null ? "-" : formatShopMoney(quote.subtotalIncl, currency)}</dd></div>
+              <div><dt>Delivery to {countryName}</dt><dd>{quote.shippingIncl === null ? "To be confirmed" : quote.shippingIncl === 0 ? "Free" : formatShopMoney(quote.shippingIncl, currency)}</dd></div>
+              <div className={styles.total}><dt>Total</dt><dd>{quote.total === null ? "To be confirmed" : formatShopMoney(quote.total, currency)}</dd></div>
+              {/* VAT is inside the figures above, as it is on every price on the
+                  site, so it is stated rather than added to them. */}
+              <div className={styles.vatNote}><dt>Includes VAT 5%</dt><dd>{quote.vat === null ? "To be confirmed" : formatShopMoney(quote.vat, currency)}</dd></div>
             </dl>
             {/* Dollars are a reading aid; the card is charged in dirhams. Saying
                 so here, before checkout, is the difference between a conversion

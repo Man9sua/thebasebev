@@ -581,15 +581,15 @@ export function CheckoutPage() {
                 {uae && (
                   <div className={styles.delivery}>
                     <strong>Standard, next working day</strong>
-                    <span>{quote.shipping === null ? "To confirm" : quote.shipping === 0 ? "Free" : `${formatShopMoney(quote.shipping)} excl. VAT`}</span>
+                    <span>{quote.shippingIncl === null ? "To confirm" : quote.shippingIncl === 0 ? "Free" : formatShopMoney(quote.shippingIncl)}</span>
                     <small>Arrives {estimate.label}. Free from {UAE_FREE_DELIVERY_FROM_LABEL}.</small>
                   </div>
                 )}
                 <dl className={styles.totals}>
-                  <div><dt>Products, excl. VAT</dt><dd>{quote.subtotal === null ? "To confirm" : formatShopMoney(quote.subtotal)}</dd></div>
-                  <div><dt>Delivery, excl. VAT</dt><dd>{quote.shipping === null ? "To confirm" : quote.shipping === 0 ? "Free" : formatShopMoney(quote.shipping)}</dd></div>
-                  <div><dt>VAT 5%</dt><dd>{quote.vat === null ? "To confirm" : formatShopMoney(quote.vat)}</dd></div>
+                  <div><dt>Products</dt><dd>{quote.subtotalIncl === null ? "To confirm" : formatShopMoney(quote.subtotalIncl)}</dd></div>
+                  <div><dt>Delivery</dt><dd>{quote.shippingIncl === null ? "To confirm" : quote.shippingIncl === 0 ? "Free" : formatShopMoney(quote.shippingIncl)}</dd></div>
                   <div className={styles.totalLine}><dt>Total</dt><dd>{totalLabel}</dd></div>
+                  <div className={styles.vatNote}><dt>Includes VAT 5%</dt><dd>{quote.vat === null ? "To confirm" : formatShopMoney(quote.vat)}</dd></div>
                 </dl>
                 {!embeddedMode && (
                   <div ref={payTarget} className={styles.payAction}>

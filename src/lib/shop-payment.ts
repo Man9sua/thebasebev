@@ -22,6 +22,13 @@ export type ShopQuote = Readonly<{
   shipping: number | null;
   vat: number | null;
   total: number | null;
+  // The same two figures with their own VAT folded in. Every price the customer
+  // sees on a product card or a cart line includes VAT, so a summary that opens
+  // with an excl. VAT subtotal reads as if something had been taken off. These
+  // are split here, where the per-line rounding happens, so that
+  // subtotalIncl + shippingIncl is exactly total.
+  subtotalIncl: number | null;
+  shippingIncl: number | null;
   reason: string | null;
   currency: "aed";
 }>;
@@ -130,7 +137,7 @@ export function formatShopMoney(minor: number, currency: DisplayCurrency = "AED"
 
 export function getShopQuote(input: ShopQuoteInput, pricing: ShopPaymentPricing = SHOP_PAYMENT_PRICING): ShopQuote {
   const pending = (reason: string, subtotal: number | null = null): ShopQuote =>
-    ({ ready: false, subtotal, shipping: null, vat: null, total: null, reason, currency: "aed" });
+    ({ ready: false, subtotal, shipping: null, vat: null, total: null, subtotalIncl: null, shippingIncl: null, reason, currency: "aed" });
   if (!isShopCountry(input.country) || !["products", "samples"].includes(input.kind)
     || !["standard", "express"].includes(input.shippingMethod)) return pending("Delivery is not available for this selection.");
   if (!input.items.length || input.items.length > SHOP_MAX_LINES) return pending("Please review the items in your bag.");
@@ -173,8 +180,11 @@ export function getShopQuote(input: ShopQuoteInput, pricing: ShopPaymentPricing 
   const rate = pricing.vatRateBps ?? 0;
   if (!Number.isSafeInteger(rate) || rate < 0 || rate > 10_000) return pending("Tax needs to be confirmed before payment.", subtotal);
   const vatRate = BigInt(rate);
-  const vat = [...lineAmounts, shipping].reduce((sum, amount) => sum + Number((BigInt(amount) * vatRate + VAT_HALF_SCALE) / VAT_SCALE), 0);
+  const taxOn = (amount: number) => Number((BigInt(amount) * vatRate + VAT_HALF_SCALE) / VAT_SCALE);
+  const productsVat = lineAmounts.reduce((sum, amount) => sum + taxOn(amount), 0);
+  const shippingVat = taxOn(shipping);
+  const vat = productsVat + shippingVat;
   const total = subtotal + shipping + vat;
   if (!Number.isSafeInteger(total) || total <= 0) return pending("Please contact us for this order.", subtotal);
-  return { ready: true, subtotal, shipping, vat, total, reason: null, currency: "aed" };
+  return { ready: true, subtotal, shipping, vat, total, subtotalIncl: subtotal + productsVat, shippingIncl: shipping + shippingVat, reason: null, currency: "aed" };
 }

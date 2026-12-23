@@ -104,6 +104,8 @@
 .delivery small { grid-column: 1 / -1; color: var(--ds-muted); font-size: 13px; }
 .totals { display: grid; gap: 8px; margin: 0; }
 .totals div { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
+/* The tax already inside the total, stated under it rather than added to it. */
+.totals .vatNote { padding-top: 8px; border-top: 1px solid var(--ds-line, #e6e4e0); color: var(--ds-muted, #6a6a6a); font-size: 13px; }
 .totals dt { color: var(--ds-muted); }
 .totals dd { margin: 0; font-weight: 600; }
 .totalLine { padding-top: 12px; border-top: 1px solid var(--ds-line); }

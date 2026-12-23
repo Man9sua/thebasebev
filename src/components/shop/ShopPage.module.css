@@ -99,6 +99,8 @@
 .summary > div { display: flex; justify-content: space-between; gap: 12px; color: var(--tbb-rd-body); font-size: 15px; line-height: 1.4; }
 .summary dd { margin: 0; text-align: right; }
 .summary .total { color: var(--shop-ink); font-size: 20px; font-weight: var(--tbb-font-weight-subheading); }
+/* The tax already inside the total, stated under it rather than added to it. */
+.summary .vatNote { padding-top: 10px; border-top: 1px solid var(--tbb-rd-line, #e6e4e0); color: var(--tbb-rd-muted, #6a6a6a); font-size: 13px; }
 .drawerFoot .control { width: 100%; min-height: 56px; margin-top: 8px; }
 .drawerFoot .checkout { width: 100%; min-height: 56px !important; margin-top: 8px; }
 .page a:focus-visible, .page button:focus-visible { outline: 2px solid var(--tbb-rd-red) !important; outline-offset: 3px; }
