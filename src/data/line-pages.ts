@@ -91,7 +91,6 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
       { flavour: "Classic", note: "The green matcha latte. Needs only milk" },
       { flavour: "Strawberry", note: "Fruit and matcha in one base" },
     ],
-    ownDose: ["Pure"],
     steps: [MILK, { picture: "base", value: "20 g base", text: "Straight into the pitcher" }, { picture: "steam", value: "65 °C", text: "Steam, froth, pour. Makes one 8\u00a0oz cup" }],
     recipes: [
       { name: "Hot Matcha Latte", serve: "Hot, 8 oz", rows: [["Classic base", "20 g"], ["Milk", "200 ml"]], method: "Steam together to 65 °C and froth." },
@@ -165,7 +164,6 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
       { flavour: "Salty Caramel Sunset", note: "Salted caramel for coffee" },
     ],
     // The site says 25 cups per pouch, the flavour pages say 15 g per cup.
-    cupPrice: false,
     steps: [MILK, { picture: "base", value: "15 g base", text: "Mix it into the milk" }, { picture: "steam", value: "Froth", text: "Until creamy" }, { picture: "espresso", value: "Espresso", text: "From 20 g of coffee. Makes one 8\u00a0oz cup" }],
     recipes: [],
     questions: [
