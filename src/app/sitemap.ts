@@ -43,6 +43,10 @@ const auditedLastModified = {
 
 const UPDATED_LAST_MODIFIED = "2026-10-07T00:00:00+00:00";
 const ARABIC_LAST_MODIFIED = "2026-12-21T00:00:00+00:00";
+// Titles, texts and structure rewritten for UAE searches.
+const SEARCH_UPDATE = "2026-12-23T00:00:00.000Z";
+const searchRoutes = new Set(["/", "/about-us", "/rnd", "/resources", "/resources/tools", "/showroom", "/request-samples", "/certificates", ...PRODUCTS.map((product) => product.route)]);
+const NEW_ROUTES = new Set(["/for-chains", "/factory", "/masterclasses", "/downloads", "/my-menu", "/menu-check", "/chain-calculator", "/base-vs-syrup-vs-scratch"]);
 const updatedRoutes = new Set(["/about-us", "/private-labeling", "/resources", "/sitemap", "/distributors", ...PRODUCTS.map((product) => product.route)]);
 
 /**
@@ -90,14 +94,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return {
       url: `${SITE_ORIGIN}${publicPath(route)}`,
-      lastModified: updatedRoutes.has(route) ? UPDATED_LAST_MODIFIED : lastModified,
+      lastModified: searchRoutes.has(route) ? SEARCH_UPDATE : updatedRoutes.has(route) ? UPDATED_LAST_MODIFIED : lastModified,
       alternates: languages(`${SITE_ORIGIN}${publicPath(route)}`),
     };
   });
 
   const nativePages = nativeSitemapRoutes.map((route) => ({
     url: `${SITE_ORIGIN}${publicPath(route)}`,
-    lastModified: UPDATED_LAST_MODIFIED,
+    lastModified: searchRoutes.has(route) || NEW_ROUTES.has(route) ? SEARCH_UPDATE : UPDATED_LAST_MODIFIED,
     alternates: languages(`${SITE_ORIGIN}${publicPath(route)}`),
   }));
 
@@ -156,5 +160,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   })));
 
   const uae = [...publicPages, ...nativePages, ...skuPages, ...recipePages, ...glossaryArticles, ...blogArticles, ...blogPages];
-  return [...uae, ...marketEntries(uae), ...arabicPages, ...translatedPages];
+  return [...uae, ...marketEntries(uae), ...arabicPages, ...translatedPages].map((entry) => ({ ...entry, lastModified: new Date(entry.lastModified ?? UPDATED_LAST_MODIFIED).toISOString() }));
 }

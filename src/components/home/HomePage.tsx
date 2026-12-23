@@ -184,6 +184,7 @@ export function HomePage() {
             <h2 id="drinks-title" className={styles.title}>Shop products</h2>
             <SiteLink href="/shop" className={styles.more}>Shop all</SiteLink>
           </div>
+          <p className={styles.startLine}>Start with our <SiteLink href="/chocolate">chocolate powder</SiteLink> or <SiteLink href="/matcha">matcha powder</SiteLink>, then add flavours to the same bar.</p>
           <HomeDrinkRow>
             {DRINKS.map((drink) => (
               <li key={drink.slug}>

@@ -1,4 +1,5 @@
 import { FaqAccordion } from "@/components/site/FaqAccordion";
+import { LINE_KEYWORDS } from "@/data/line-keywords";
 import { SiteLink } from "@/components/site/SiteLink";
 import { BLOG_POSTS } from "@/data/blog";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -255,6 +256,8 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
       )}
 
       <FaqAccordion id="sku-faq" items={faq} title="FAQ" tone="white" />
+
+      {LINE_KEYWORDS[content.line] && <p className={styles.recipeLine}>See all flavours: <SiteLink href={content.lineRoute}>{LINE_KEYWORDS[content.line]}</SiteLink></p>}
 
       {paired.length > 0 && (
         <section className={styles.block}>

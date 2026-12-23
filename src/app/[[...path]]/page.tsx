@@ -456,7 +456,7 @@ export default async function SiteRoute({ params }: RouteProps) {
   const crumbs = breadcrumbsFor(route);
   const product = productStructuredData(route);
   const recipeData = findRecipe(route);
-  const needsOrganization = getSitePage(route)?.native || findSkuPage(route) || recipeData || route === "/recipes" || findRecipeLine(route) || findBlogPostByPath(route) || findGlossaryEntryByPath(route) || blogPageFromPath(route);
+  const needsOrganization = getSitePage(route)?.native || getProduct(route.slice(1)) || findSkuPage(route) || recipeData || route === "/recipes" || findRecipeLine(route) || findBlogPostByPath(route) || findGlossaryEntryByPath(route) || blogPageFromPath(route);
 
   return (
     <>

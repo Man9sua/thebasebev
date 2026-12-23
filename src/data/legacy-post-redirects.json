@@ -730,5 +730,193 @@
   {
     "source": "/tpost/tfm5mybkl1-matcha",
     "destination": "/glossary/matcha"
+  },
+  {
+    "source": "/tpost/tb3a7de823-banana-bread-hojicha-latte-recipe",
+    "destination": "/blog/banana-bread-hojicha-latte-recipe"
+  },
+  {
+    "source": "/tpost/tb005d0ebf-cafe-afternoon-slump-drink-sales",
+    "destination": "/blog/cafe-afternoon-slump-drink-sales"
+  },
+  {
+    "source": "/tpost/tb4171262e-import-drink-premix-uzbekistan",
+    "destination": "/blog/import-drink-premix-uzbekistan"
+  },
+  {
+    "source": "/tpost/tbf22fc0d6-coffee-kiosk-drink-menu-small-counter",
+    "destination": "/blog/coffee-kiosk-drink-menu-small-counter"
+  },
+  {
+    "source": "/tpost/tbc903dc07-drink-supplier-menu-development-support",
+    "destination": "/blog/drink-supplier-menu-development-support"
+  },
+  {
+    "source": "/tpost/tbc510f65f-strawberry-hot-chocolate-recipe",
+    "destination": "/blog/strawberry-hot-chocolate-recipe"
+  },
+  {
+    "source": "/tpost/tbd4732891-orange-hot-chocolate-recipe",
+    "destination": "/blog/orange-hot-chocolate-recipe"
+  },
+  {
+    "source": "/tpost/tb2dde3a75-takeaway-drink-cups-uae-plastic-ban",
+    "destination": "/blog/takeaway-drink-cups-uae-plastic-ban"
+  },
+  {
+    "source": "/tpost/tbcb9d88d5-uae-drink-powder-label-requirements",
+    "destination": "/blog/uae-drink-powder-label-requirements"
+  },
+  {
+    "source": "/tpost/tbb3411934-cookie-biscuit-drinks-for-cafes",
+    "destination": "/blog/cookie-biscuit-drinks-for-cafes"
+  },
+  {
+    "source": "/tpost/tb5267734a-cross-utilization-cafe-drinks-fewer-skus",
+    "destination": "/blog/cross-utilization-cafe-drinks-fewer-skus"
+  },
+  {
+    "source": "/tpost/tbd7a9143a-import-drink-premix-bahrain-food-control",
+    "destination": "/blog/import-drink-premix-bahrain-food-control"
+  },
+  {
+    "source": "/tpost/tb4341acd7-hot-chocolate-vs-cocoa-vs-drinking-chocolate",
+    "destination": "/blog/hot-chocolate-vs-cocoa-vs-drinking-chocolate"
+  },
+  {
+    "source": "/tpost/tbc5bf53d4-private-label-drink-powder-cafe-chains",
+    "destination": "/blog/private-label-drink-powder-cafe-chains"
+  },
+  {
+    "source": "/tpost/tbf36d33ae-coconut-drinks-for-cafes-builds",
+    "destination": "/blog/coconut-drinks-for-cafes-builds"
+  },
+  {
+    "source": "/tpost/tb1ea7859c-cafe-drinks-bar-equipment-list",
+    "destination": "/blog/cafe-drinks-bar-equipment-list"
+  },
+  {
+    "source": "/tpost/tbd89f3bc2-pure-matcha-powder-vs-matcha-base-cafes",
+    "destination": "/blog/pure-matcha-powder-vs-matcha-base-cafes"
+  },
+  {
+    "source": "/tpost/tbc97e5218-veganuary-dairy-free-drinks-for-cafes",
+    "destination": "/blog/veganuary-dairy-free-drinks-for-cafes"
+  },
+  {
+    "source": "/tpost/tbdaa68527-cafe-drink-menu-board-layout-descriptions",
+    "destination": "/blog/cafe-drink-menu-board-layout-descriptions"
+  },
+  {
+    "source": "/tpost/tb9c9e89e3-import-drink-premix-oman-fsqc",
+    "destination": "/blog/import-drink-premix-oman-fsqc"
+  },
+  {
+    "source": "/tpost/tb8e461215-salted-caramel-drinks-for-cafes",
+    "destination": "/blog/salted-caramel-drinks-for-cafes"
+  },
+  {
+    "source": "/tpost/tb570818f1-cafe-loyalty-program-free-drink-cost",
+    "destination": "/blog/cafe-loyalty-program-free-drink-cost"
+  },
+  {
+    "source": "/tpost/tb477670df-cherry-chocolate-drinks-for-cafes",
+    "destination": "/blog/cherry-chocolate-drinks-for-cafes"
+  },
+  {
+    "source": "/tpost/tb664e4c1d-import-drink-premix-malaysia-halal-labels",
+    "destination": "/blog/import-drink-premix-malaysia-halal-labels"
+  },
+  {
+    "source": "/tpost/tb3cd15fad-batching-cafe-drinks-prep-hold-times",
+    "destination": "/blog/batching-cafe-drinks-prep-hold-times"
+  },
+  {
+    "source": "/tpost/tbe0b736c7-butterfly-pea-latte-for-cafes",
+    "destination": "/blog/butterfly-pea-latte-for-cafes"
+  },
+  {
+    "source": "/tpost/tb76b0f423-drink-premix-factory-audit-checklist",
+    "destination": "/blog/drink-premix-factory-audit-checklist"
+  },
+  {
+    "source": "/tpost/tb0aedec35-date-latte-drinks-for-cafes",
+    "destination": "/blog/date-latte-drinks-for-cafes"
+  },
+  {
+    "source": "/tpost/tb40c02c1c-import-drink-premix-kazakhstan-eac",
+    "destination": "/blog/import-drink-premix-kazakhstan-eac"
+  },
+  {
+    "source": "/tpost/tb3e6911c0-banana-drinks-for-cafes-builds",
+    "destination": "/blog/banana-drinks-for-cafes-builds"
+  },
+  {
+    "source": "/tpost/tbe1fffd9b-drink-quality-audit-cafe-branches",
+    "destination": "/blog/drink-quality-audit-cafe-branches"
+  },
+  {
+    "source": "/tpost/tb6bf860b4-incoterms-drink-premix-orders-exw-fob-cif",
+    "destination": "/blog/incoterms-drink-premix-orders-exw-fob-cif"
+  },
+  {
+    "source": "/tpost/tbe58710df-barista-labour-cost-per-drink",
+    "destination": "/blog/barista-labour-cost-per-drink"
+  },
+  {
+    "source": "/tpost/tb3e073e35-drink-brand-distribution-agreement-uae-terms",
+    "destination": "/blog/drink-brand-distribution-agreement-uae-terms"
+  },
+  {
+    "source": "/tpost/tb980855ad-pistachio-drinks-for-cafes-builds",
+    "destination": "/blog/pistachio-drinks-for-cafes-builds"
+  },
+  {
+    "source": "/tpost/tb382925ec-cafe-stock-count-actual-vs-theoretical-usage",
+    "destination": "/blog/cafe-stock-count-actual-vs-theoretical-usage"
+  },
+  {
+    "source": "/tpost/tb32213d2c-layered-iced-matcha-latte-cafes",
+    "destination": "/blog/layered-iced-matcha-latte-cafes"
+  },
+  {
+    "source": "/tpost/tb6e34009d-switch-drink-premix-supplier-4-week-plan",
+    "destination": "/blog/switch-drink-premix-supplier-4-week-plan"
+  },
+  {
+    "source": "/tpost/tbe143d5b5-cafe-break-even-drinks-per-day",
+    "destination": "/blog/cafe-break-even-drinks-per-day"
+  },
+  {
+    "source": "/tpost/tb9b6f5cbf-fruit-lattes-for-cafes-balance-builds",
+    "destination": "/blog/fruit-lattes-for-cafes-balance-builds"
+  },
+  {
+    "source": "/tpost/tbb7a7d4a2-import-drink-premix-qatar-kuwait",
+    "destination": "/blog/import-drink-premix-qatar-kuwait"
+  },
+  {
+    "source": "/tpost/tb6a76d5ee-cafe-ice-per-drink-machine-sizing",
+    "destination": "/blog/cafe-ice-per-drink-machine-sizing"
+  },
+  {
+    "source": "/tpost/tb544e7045-dirty-chai-dirty-matcha-cafe-builds",
+    "destination": "/blog/dirty-chai-dirty-matcha-cafe-builds"
+  },
+  {
+    "source": "/tpost/tb3cf8e977-sugar-free-vs-no-added-sugar-cafe-drinks",
+    "destination": "/blog/sugar-free-vs-no-added-sugar-cafe-drinks"
+  },
+  {
+    "source": "/tpost/tb1a7bdf4e-cafe-cup-sizes-scale-recipes-price",
+    "destination": "/blog/cafe-cup-sizes-scale-recipes-price"
+  },
+  {
+    "source": "/tpost/tb03b24de1-cafe-drink-trends-2027-gcc-menus",
+    "destination": "/blog/cafe-drink-trends-2027-gcc-menus"
+  },
+  {
+    "source": "/tpost/tbaa955cae-drink-powder-shelf-life-expiry-dates",
+    "destination": "/blog/drink-powder-shelf-life-expiry-dates"
   }
 ]

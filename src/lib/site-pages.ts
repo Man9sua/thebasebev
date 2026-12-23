@@ -590,12 +590,12 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Cordial powder for lemonades and mocktails: 15 g, sparkling water and ice. No syrup cooking. Mojito, Red Rose Lemon and more. Free samples in the UAE.",
   },
   "/sugar-syrup": {
-    title: "Flavoured Syrup Powder for Coffee, UAE | The Base",
-    description: "Flavoured syrup in powder for coffee and cold drinks. No glass bottles, no pumps, less weight to ship and store. 500 g packs, made in the UAE.",
+    title: "Sugar Syrup Powder for Cafés UAE | The Base",
+    description: "Flavoured sugar syrup in powder for coffee and drinks: 5 g a drink, 100 drinks from a 500 g pack. No bottles, no pumps. Made in the UAE.",
   },
   "/vending": {
-    title: "Vending Machine Drink Powder UAE | The Base",
-    description: "Drink powders for vending machines: chocolate, matcha, karak and more. The powder flows freely and gives the same cup from every machine.",
+    title: "Vending Powders UAE: Hot Chocolate, Tea, Milk | The Base",
+    description: "Hot chocolate, karak and milk drink powders for vending machines in the UAE. 20 g and hot water for a cup, 25 cups from a 500 g pack. Free samples.",
   },
   "/jam": {
     title: "Fruit Tea Base for Cafés, Dry Jam Powder | The Base",
@@ -610,7 +610,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Flavour sachets without sugar for coffee, tea and matcha. One 1 g sachet for one drink. For cafés, hotels and offices in the UAE. Free samples.",
   },
   "/tea": {
-    title: "Tea Powder in Sachets: Black, Green, Jasmine | The Base",
+    title: "Tea Powder for Cafés & Hotels UAE: Sachets | The Base",
     description: "Instant tea powder in 1 g sachets: black, green and jasmine. Pour hot or cold water and stir, no brewing. 100 sachets in a pack. Free samples.",
   },
   "/about-us": {
@@ -646,23 +646,23 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Frappe powder base for cafés and chains in the UAE: blend with milk and ice for a stable, creamy frappe. Many flavours, wholesale prices, free samples.",
   },
   "/matcha": {
-    title: "Matcha Powder UAE | Pure Matcha & Latte Base | The Base",
-    description: "Matcha powder in the UAE: pure matcha, 3 g a cup, or a latte base, 20 g with milk. Strawberry, Pink and Ube too. 500 g packs and free samples.",
+    title: "Matcha Powder UAE for Cafés & Matcha Latte | The Base",
+    description: "Matcha powder for cafés in Dubai and the UAE: pure matcha, 3 g a cup, and 8 latte flavours with ube and hojicha. 500 g packs, free samples.",
   },
   "/chocolate": {
     title: "Chocolate Powder & Hot Chocolate Powder UAE | The Base",
-    description: "Chocolate powder for hot and iced drinks, made in the UAE. Classic or No Added Sugar: 35 g with milk, 14 cups from a 500 g pack. Free samples.",
+    description: "Hot chocolate powder for cafés in the UAE: Classic, No Added Sugar and 16 more flavours. 14 cups from a 500 g pack, from AED 2.24 a cup. Free samples.",
   },
   "/milkshake": {
-    title: "Milkshake Powder UAE for Thick Milk Shakes | The Base",
-    description: "Milkshake powder base for cafés and restaurants in the UAE. Blend with milk and ice, many flavours, wholesale and retail packs, free samples for HoReCa.",
+    title: "Milkshake Powder UAE for Cafés | The Base",
+    description: "Milkshake powder for cafés in Dubai and the UAE: 30 g, milk and ice, no ice cream. Vanilla, strawberry, mango and more. Free samples and 3 recipes.",
   },
   "/iced-tea": {
-    title: "Iced Tea Powder UAE | Instant Iced Tea Base | The Base",
-    description: "Iced tea powder for cafés, restaurants and vending in the UAE. Mix with cold water for a consistent drink in seconds. Wholesale prices, free samples.",
+    title: "Iced Tea Powder UAE for Cafés & Hotels | The Base",
+    description: "Iced tea powder for cafés and hotels in the UAE: 20 g, cold water and ice, ready in 30 seconds. Lemon, peach and green tea. 25 cups from 500 g.",
   },
   "/chai-latte": {
-    title: "Karak Tea Powder & Masala Chai Latte UAE | The Base",
+    title: "Karak Tea Powder & Chai Latte UAE | The Base",
     description: "Karak tea powder and masala chai latte base for cafés in the UAE: 25 g with 150 ml of milk or water, 20 cups from a 500 g pack. Free samples.",
   },
 };

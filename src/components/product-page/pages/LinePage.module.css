@@ -204,3 +204,8 @@ html :global(.tbb) .questions h2, html :global(.tbb) .about h2 { font-weight: 70
   .guide :is(th, td) { padding: 12px 12px 12px 0; }
   .guide thead th { font-size: 16px; }
 }
+html :global(.tbb) .wide { max-width: 760px; font-size: 18px; }
+.reads { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 64px; }
+.reads ul { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 16px 0 0; padding: 0; list-style: none; }
+.reads a { display: inline-block; padding: 8px 0; color: inherit; font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.steps strong { display: block; font-size: 18px; font-weight: 700; line-height: 1.25; }

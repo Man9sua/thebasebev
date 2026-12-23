@@ -201,6 +201,13 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
         )}
       </section>
 
+      {search && (
+        <section className={styles.section} aria-labelledby="intro-title">
+          <h2 id="intro-title" className={styles.title}>{search.intro.title}</h2>
+          <p className={cx(styles.sub, styles.wide)}>{search.intro.text}</p>
+        </section>
+      )}
+
       <section id="flavours" className={styles.section} aria-labelledby="flavours-title">
         <h2 id="flavours-title" className={styles.title}>{search?.flavours ?? t("Choose a flavour")}</h2>
         <p className={styles.sub}>{options.length === 0 ? t("Order on WhatsApp. We confirm the stock and the delivery day.") : options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{options.length > 0 && groups.length > 0 && ` ${t("Ask us for a price on the rest.")}`}</p>
@@ -226,14 +233,14 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
         )}
       </section>
 
-      {search && (
+      {search?.guide && (
         <section className={styles.section} aria-labelledby="guide-title">
           <h2 id="guide-title" className={styles.title}>{search.guide.title}</h2>
           <p className={styles.sub}>{search.guide.text}</p>
           <div className={styles.guide}>
             <table>
-              <thead><tr><td />{search.guide.columns.map((column) => <th key={column.flavour} scope="col"><SiteLink href={skuPageFor(column.line, column.flavour)?.path ?? product.route}>{column.name}</SiteLink></th>)}</tr></thead>
-              <tbody>{search.guide.rows.map(([label, ...cells]) => <tr key={label}><th scope="row">{label}</th>{cells.map((cell, index) => <td key={index} data-label={search.guide.columns[index]!.name}>{cell}</td>)}</tr>)}</tbody>
+              <thead><tr><td />{search.guide.columns.map((column) => <th key={column.name} scope="col">{column.flavour ? <SiteLink href={skuPageFor(line, column.flavour)?.path ?? product.route}>{column.name}</SiteLink> : column.name}</th>)}</tr></thead>
+              <tbody>{search.guide.rows.map(([label, ...cells]) => <tr key={label}><th scope="row">{label}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
             </table>
           </div>
         </section>
@@ -245,15 +252,27 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
           {data.steps.map((step) => (
             <li key={step.picture}>
               <span aria-hidden="true" className={styles.picture} style={{ "--picture": `url("${PICTURES}/shared/prep-${step.picture}.svg")`, aspectRatio: STEP_SIZE[step.picture].join(" / ") } as CSSProperties} />
-              <div><h3>{step.value}</h3><p>{step.text}</p></div>
+              <div><strong>{step.value}</strong><p>{step.text}</p></div>
             </li>
           ))}
         </ol>
       </section>
 
+      {search && (
+        <section className={cx(styles.section, styles.reads)} aria-label="More about the drink">
+          {search.blocks.map((block) => (
+            <div key={block.title}>
+              <h2 className={styles.title}>{block.title}</h2>
+              <p className={styles.sub}>{block.text}</p>
+              <ul>{block.links.map(([href, label]) => <li key={href}><SiteLink href={href}>{label}</SiteLink></li>)}</ul>
+            </div>
+          ))}
+        </section>
+      )}
+
       {data.recipes.length > 0 && (
         <section className={styles.section} aria-labelledby="recipes-title">
-          <h2 id="recipes-title" className={styles.title}>{t(data.onePouch ? "{n} drinks from one pouch" : "{n} drinks from one line", { n: count(data.recipes.length) })}</h2>
+          <h2 id="recipes-title" className={styles.title}>{search?.recipes ?? t(data.onePouch ? "{n} drinks from one pouch" : "{n} drinks from one line", { n: count(data.recipes.length) })}</h2>
           <p className={styles.sub}>{data.onePouch ? t("You stock one base and sell {n} drinks.", { n: count(data.recipes.length).toLowerCase() }) : t("Doses for one drink. Any barista can repeat them.")}</p>
           <div className={styles.recipes}>
             {data.recipes.map((recipe) => (
@@ -301,7 +320,7 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
       </section>
 
       <FaqAccordion
-        id="product-faq" title={t("Before you order")} className={styles.questions} items={lineQuestions(line, t, search)} limit={search ? 9 : undefined}
+        id="product-faq" title={t("Before you order")} className={styles.questions} items={lineQuestions(line, t, search)} limit={search ? 8 : undefined}
         intro={t("Made in our own factory in the UAE. Certified to HACCP, ISO 22000, Halal and BRCGS.")}
         link={(
           <>
