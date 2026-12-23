@@ -12,7 +12,7 @@ export const DESIGN_PAGES = [
   "/ae/distributors", "/ae/rnd", "/ae/about-us", "/ae/private-labeling", "/checkout",
   // A sellable flavour whose pack shot is not taken yet: it is indexable, so its
   // one-column layout has to hold up at every width like any other page.
-  "/ae/at-home/at-home-matcha-mango-coconut-150g",
+  "/ae/at-home/at-home-chocolate-mocha-150g",
 ];
 // 390 and 1440 alone let the home page ship with 33px of horizontal overflow at
 // 768: the grid went to four columns and the numbers to 72px at that exact width,
