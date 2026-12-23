@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { BrandMarkVertical } from "@/components/site/BrandMarkVertical";
@@ -8,9 +9,12 @@ import { SiteMenu } from "@/components/site/SiteMenu";
 import { SiteSearch } from "@/components/site/SiteSearch";
 import { useCart } from "@/components/cart/useCart";
 import { useCountryCode } from "./useCountryCode";
-import { ODOO_ACCOUNT_URL, SHOP_URL } from "@/lib/site-config";
+import { SHOP_URL } from "@/lib/site-config";
 import styles from "./SiteHeader.module.css";
 import { OPEN_CART_EVENT } from "@/lib/cart-events";
+
+// Loaded on the first tap, so it costs nothing to a page nobody opens it on.
+const AccountPanel = dynamic(() => import("./AccountPanel").then((module) => module.AccountPanel), { ssr: false });
 
 function AccountIcon() {
   return (
@@ -55,6 +59,8 @@ export function SiteHeader({
   const [menuClosing, setMenuClosing] = useState(false);
   const [menuSettling, setMenuSettling] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const closeAccount = useCallback(() => setAccountOpen(false), []);
   const solid = productPage || !overHero || pastHero;
   const menuSurface = menuOpen;
 
@@ -137,15 +143,20 @@ export function SiteHeader({
             <CartIcon />
             {basketCount > 0 && <span className={styles.cartCount}>{basketCount}</span>}
           </SiteLink>
-          <a
-            href={ODOO_ACCOUNT_URL}
+          <button
+            type="button"
             className={styles.action}
             aria-label="Your account"
-            target="_blank"
-            rel="noreferrer noopener"
+            aria-haspopup="dialog"
+            aria-expanded={accountOpen}
+            onClick={() => {
+              setSearchOpen(false);
+              if (menuOpen) closeMenu();
+              setAccountOpen(true);
+            }}
           >
             <AccountIcon />
-          </a>
+          </button>
 
           <button
             type="button"
@@ -186,6 +197,7 @@ export function SiteHeader({
       </header>
 
       <SiteMenu open={menuOpen} closing={menuClosing} onClose={closeMenu} onSearch={() => { closeMenu(); setSearchOpen(true); }} />
+      {accountOpen && <AccountPanel onClose={closeAccount} />}
       <SiteSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );

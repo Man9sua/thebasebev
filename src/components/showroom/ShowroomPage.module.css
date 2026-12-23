@@ -65,3 +65,9 @@
 .hint { color: var(--ds-muted, #676767); font-size: 13px; }
 .photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
 .photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+
+/* "optional" beside a legend: quieter than the question it qualifies. */
+.optional {
+  font-weight: 400;
+  color: var(--ds-muted, rgb(0 0 0 / 0.6));
+}

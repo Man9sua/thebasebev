@@ -12,7 +12,7 @@ const MAP_EMBED = "https://www.google.com/maps?q=The+Base+showroom,+Al+Quoz+Indu
 const SHOWROOM_PHOTOS: readonly { src: string; alt: string }[] = [];
 
 const TIMES = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"] as const;
-const INTERESTS = ["Frappe", "Matcha and colour powders", "Chocolate", "Chai and karak", "Milkshake", "Iced tea", "Purées and sauces", "Sugar free", "Private label"] as const;
+const INTERESTS = ["Chocolate", "Matcha and colour powders", "Frappe", "Chai and karak", "Sugar free"] as const;
 
 const VISIT = [
   { title: "Address", text: "Al Quoz Industrial Area 2, Dubai, UAE" },
@@ -40,7 +40,6 @@ export function ShowroomPage() {
   const [time, setTime] = useState<string>(TIMES[1]);
   const [guests, setGuests] = useState("2");
   const [interests, setInterests] = useState<string[]>([]);
-  const [notes, setNotes] = useState("");
   // Built after hydration: the page is prerendered, the dates depend on today.
   const [days, setDays] = useState<{ value: string; label: string }[]>([]);
   useEffect(() => { queueMicrotask(() => setDays(visitDays())); }, []);
@@ -55,7 +54,6 @@ export function ShowroomPage() {
     `Time: ${time}`,
     `Guests: ${guests}`,
     `Interested in: ${interests.length ? interests.join(", ") : "not specified"}`,
-    notes,
   ].filter(Boolean).join("\n");
 
   return (
@@ -88,7 +86,6 @@ export function ShowroomPage() {
           <input type="hidden" name="text" value={message} />
           <div className={`t-form__inputsbox ${styles.fields}`}>
             <label><span>Full name</span><input name="name" type="text" autoComplete="name" required /></label>
-            <label><span>Company</span><input name="company" type="text" autoComplete="organization" /></label>
             <label><span>Email</span><input name="email" type="email" autoComplete="email" required /></label>
             <label><span>Phone / WhatsApp</span><input name="Phone" type="tel" autoComplete="tel" placeholder="+971" required /></label>
             <label>
@@ -113,7 +110,7 @@ export function ShowroomPage() {
             </label>
             <input type="hidden" name="country" value="United Arab Emirates" />
             <fieldset className={styles.full}>
-              <legend>What would you like to taste?</legend>
+              <legend>What would you like to taste? <span className={styles.optional}>optional</span></legend>
               <div className={styles.areas}>
                 {INTERESTS.map((option) => (
                   <label key={option}>
@@ -123,7 +120,6 @@ export function ShowroomPage() {
                 ))}
               </div>
             </fieldset>
-            <label className={styles.full}><span>Anything we should prepare?</span><textarea rows={3} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Your venue, current menu, volumes." /></label>
             <div className={`js-errorbox-all t-form__errorbox-wrapper ${styles.full} ${styles.error}`} style={{ display: "none" }} role="alert"><span className="js-rule-error js-rule-error-all" /></div>
             <label className={`${styles.agreement} ${styles.full}`}><input name="privacy-consent" type="checkbox" value="yes" required /><span>I agree to the <SiteLink href="/privacy" className="ds-link">Privacy Policy</SiteLink>.</span></label>
             <button className={`${styles.submit} ${styles.full}`} type="submit">Book a tasting</button>

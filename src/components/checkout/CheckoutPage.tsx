@@ -14,6 +14,7 @@ import { getCheckoutProductId } from "@/data/catalog";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
 import { getShopProduct, SHOP_MAX_QUANTITY } from "@/data/shop";
 import { addCartItem, removeCartItem, setCartItemQuantity } from "@/lib/cart-store";
+import { rememberOrder } from "@/lib/last-order";
 import { rememberPendingCheckout } from "@/lib/checkout-session";
 import { submitShopQuoteRequest } from "@/lib/shop-lead";
 import { formatShopMoney, withVat, getShopQuote, getShopUnitAmount, getShopPackLabel, hasPayableVariants, SHOP_ORDER_PAYMENTS_READY, SHOP_PAYMENT_PRICING } from "@/lib/shop-payment";
@@ -315,6 +316,7 @@ export function CheckoutPage() {
         const result = await submitShopQuoteRequest({ country, items, customer, consent: true, shippingMethod: "standard", kind,
           ...(invoiceMode ? { paymentMethod: "bank_transfer" as const } : {}) });
         if (!result.ok) throw new Error(result.message || "Your order could not be sent. Please try again.");
+        if (invoiceMode && kind === "products") rememberOrder(`invoice-${crypto.randomUUID()}`, pricedItems);
         setCompleted(invoiceMode ? "invoice" : "quote");
         window.scrollTo({ top: 0 });
         return;
