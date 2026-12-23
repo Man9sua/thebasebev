@@ -1,3 +1,4 @@
+import { pageAlternates } from "@/lib/page-alternates";
 import type { MetadataRoute } from "next";
 import { BLOG_PAGE_COUNT, BLOG_POSTS, blogPagePath } from "@/data/blog";
 import { GLOSSARY_ENTRIES } from "@/data/glossary";
@@ -137,16 +138,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // The Arabic section is six pages of its own, not a copy of the English
   // tree, so it is listed directly rather than repeated per market.
-  const arabicPages = ARABIC_PAGES.map((page) => {
-    const english = `${SITE_ORIGIN}/sa${page.english === "/" ? "" : page.english}`;
-    return {
-      url: arabicUrl(page.slug),
-      lastModified: ARABIC_LAST_MODIFIED,
-      alternates: {
-        languages: { "ar-SA": arabicUrl(page.slug), "en-SA": english, "x-default": english },
-      },
-    };
-  });
+  const arabicPages = ARABIC_PAGES.map((page) => ({
+    url: arabicUrl(page.slug),
+    lastModified: ARABIC_LAST_MODIFIED,
+    alternates: { languages: pageAlternates(page.english) },
+  }));
 
   // The same UAE pages in Arabic, Russian and Malay. Each one names its English original.
   const translatedPages = LANGUAGES.flatMap(({ code }) => TRANSLATED_ROUTES.map((route) => ({
