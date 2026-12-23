@@ -356,6 +356,19 @@ test("the sitemap lists the Arabic pages with both sides of the pair", async () 
   }
 });
 
+test("an Arabic page names every page that names it", async () => {
+  const { ARABIC_PAGES, arabicUrl } = await import("../src/lib/arabic-pages");
+  const { arabicMetadata } = await import("../src/lib/arabic-metadata");
+  const { pageAlternates } = await import("../src/lib/page-alternates");
+
+  for (const page of ARABIC_PAGES) {
+    const own = arabicMetadata(page.slug).alternates?.languages as Record<string, string>;
+    assert.equal(own["ar-SA"], arabicUrl(page.slug));
+    // Google ignores hreflang that is not returned, so both sides print one list.
+    assert.deepEqual(own, pageAlternates(page.english));
+  }
+});
+
 test("a market built as its own site keeps its own documents in the Worker", async () => {
   // This is what broke in production: the Worker mapped every market onto the
   // UAE before looking an asset up, so /sa served Dubai's page and /sa/ar had
