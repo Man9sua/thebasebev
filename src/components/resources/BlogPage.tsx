@@ -96,6 +96,9 @@ export function BlogPage({ page = 1, businessPage, posts, topics }: { page?: num
   const from = isFiltered ? 1 : firstPage;
   const shown = filtered.slice((from - offset) * BLOG_PAGE_SIZE, (lastPage - offset + 1) * BLOG_PAGE_SIZE);
   const hasMore = (lastPage - offset + 1) * BLOG_PAGE_SIZE < filtered.length;
+  // Every page of the section, one click from any other. "Load more" alone put
+  // the oldest articles ten clicks from the home page.
+  const sectionPages = isFiltered ? 0 : Math.ceil(filtered.length / BLOG_PAGE_SIZE);
   const options = section === "drinks"
     ? RECIPE_KINDS.map((id) => ({ id: id as string, label: id as string }))
     : topics.filter((topic) => SHORT_TOPICS[topic.id]).map((topic) => ({ id: topic.id, label: SHORT_TOPICS[topic.id] }));
@@ -222,6 +225,21 @@ export function BlogPage({ page = 1, businessPage, posts, topics }: { page?: num
             </SiteLink>
           )}
         </nav>
+        {sectionPages > 1 && (
+          <nav aria-label="All blog pages">
+            <ol className={styles.pageList}>
+              {Array.from({ length: sectionPages }, (_, index) => {
+                const target = offset + index;
+                const current = target >= firstPage && target <= lastPage;
+                return (
+                  <li key={target}>
+                    <Link href={blogPagePath(target)} prefetch={false} className={styles.pageLink} aria-label={`Page ${index + 1}`} aria-current={current ? "page" : undefined}>{index + 1}</Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+        )}
       </section>
     </main>
   );
