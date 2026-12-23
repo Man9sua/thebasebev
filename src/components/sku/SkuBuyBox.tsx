@@ -6,7 +6,8 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import { useCart } from "@/components/cart/useCart";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
-import { addCartItem, setCartItemQuantity } from "@/lib/cart-store";
+import { CHECKOUT_HREF, readyToBuy } from "@/lib/buy-now";
+import { addCartItem } from "@/lib/cart-store";
 import { CART_ADDED_EVENT } from "@/lib/cart-events";
 import { trackAddToCart, trackEvent } from "@/lib/tracking";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -48,16 +49,8 @@ export function SkuBuyBox(props: Props) {
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const inShop = country === "AE" && props.price !== null && props.sellable;
-  // Straight to payment. A pack already in the cart is not bought twice, and
-  // whatever else is there stays: the checkout lists the whole order.
   const buyNow = () => {
-    const inCart = cart.items.find((item) => item.slug === props.line && item.flavor === props.flavour)?.quantity ?? 0;
-    if (inCart < quantity) {
-      if (inCart) setCartItemQuantity(props.line, props.flavour, quantity);
-      else if (!addCartItem(props.line, props.flavour, quantity)) return;
-      trackAddToCart({ line: props.line, flavour: props.flavour, name: props.name, quantity: quantity - inCart, source: "buy_now" });
-    }
-    router.push("/checkout?country=AE");
+    if (readyToBuy(props, quantity, cart.items)) router.push(CHECKOUT_HREF);
   };
   const ask = () => {
     trackEvent("whatsapp_click", { item_id: props.sku ?? `${props.line}/${props.flavour}`, page_path: props.path });

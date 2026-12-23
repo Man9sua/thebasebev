@@ -23,6 +23,8 @@ export type LinePageData = {
   dark?: true;
   heroAlt: string;
   lead: string;
+  // As in the first fact, short enough to stand as a number.
+  time: string;
   // Clock, cup, leaf and calendar, in this order.
   facts: readonly [LineFact, LineFact, LineFact, LineFact];
   // Two flavours lead the grid. `label` is the name printed on the pack when it differs.
@@ -57,6 +59,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     deep: "#4a322d", glow: "#9f786c", dark: true,
     heroAlt: "The Base Chocolate, 500 g pouch, and a glass of hot chocolate with marshmallows",
     lead: "Add milk, steam and serve. Hot or iced.",
+    time: "40 sec",
     facts: [["Ready in 40 seconds", "Two ingredients: base and milk"], ["Hot or iced", "One pouch for both menus"], ["Works with plant milk", "Oat and almond steam well"], SHELF],
     featured: [
       { flavour: "Hot Chocolate", label: "Classic", note: "Medium sweet. Needs only milk" },
@@ -82,6 +85,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     deep: "#57a966", glow: "#90c89f",
     heroAlt: "The Base Matcha, 500 g pouch, and a glass of matcha latte with milk foam",
     lead: "Add milk, steam and serve. No whisk needed.",
+    time: "30 sec",
     facts: [["Ready in 30 seconds", "No bowl, no sifter, no whisk"], ["Hot or iced", "Steam wand or shaker"], ["Works with plant milk", "Same dose as with dairy"], SHELF],
     featured: [
       { flavour: "Classic", note: "The green matcha latte. Needs only milk" },
@@ -106,6 +110,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     deep: "#d3b19f", glow: "#e9e7e4",
     heroAlt: "The Base Chai Latte, 500 g pouch, and a glass of chai latte with cream and star anise",
     lead: "Add milk, steam and serve. No brewing.",
+    time: "30 sec",
     facts: [["Ready in 30 seconds", "No pot of tea on the stove"], ["Milk or water", "Milk is already in the base"], ["Tea and spice inside", "Black tea and cardamom"], SHELF],
     featured: [
       { flavour: "Karak", note: "Built on black tea and cardamom" },
@@ -129,6 +134,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     deep: "#e8d1a4", glow: "#e9ece8",
     heroAlt: "The Base Raf, 500 g pouch, and a glass of raf coffee with almond flakes",
     lead: "Steam with milk and espresso. No fresh cream.",
+    time: "1 min",
     facts: [["Ready in 1 minute", "The same time as a latte"], ["No fresh cream", "The base replaces it"], ["Any milk", "Dairy, plant or lactose-free"], SHELF],
     featured: [
       { flavour: "Vanilla", note: "The classic raf. Medium sweet" },
@@ -152,6 +158,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     deep: "#daa9a5", glow: "#f2e7e8",
     heroAlt: "The Base Cream Latte, 500 g pouch, and a tall glass of layered iced latte with cream",
     lead: "Froth with milk, add espresso. No fresh cream.",
+    time: "1 min",
     facts: [["Ready in 1 minute", "Mix, froth, add espresso"], ["No fresh cream", "No spoilage, no cold chain"], ["Any milk", "Dairy or plant-based"], SHELF],
     featured: [
       { flavour: "Vanilla Sky", note: "Vanilla for a classic latte" },
@@ -172,6 +179,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     deep: "#9b6a3d", glow: "#e6c0a0",
     heroAlt: "The Base Frappe, 500 g pouch, and a glass of caramel frappe with whipped cream",
     lead: "Add milk, espresso and ice. Blend and serve.",
+    time: "30 sec",
     facts: [["Ready in 30 seconds", "In any standard blender"], ["Holds in the cup", "Does not separate in the heat"], ["Works with plant milk", "Same dose as with dairy"], SHELF],
     featured: [
       { flavour: "Coffee", note: "Carries a coffee taste of its own" },
@@ -196,6 +204,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     deep: "#da9fac", glow: "#ecdae1",
     heroAlt: "The Base Milkshake, 500 g pouch, and a glass of pink milkshake with cream and raspberry",
     lead: "Add milk and ice. Blend and serve. No ice cream.",
+    time: "30 sec",
     facts: [["Ready in 30 seconds", "In any standard blender"], ["No ice cream", "Base, milk and ice"], ["Works with plant milk", "Oat, almond or coconut"], SHELF],
     featured: [
       { flavour: "Vanilla", note: "Takes any syrup, purée or topping" },
@@ -219,6 +228,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     deep: "#d7ba61", glow: "#eddfad",
     heroAlt: "The Base Iced Tea, 500 g pouch, and a glass of iced tea with orange and mint",
     lead: "Add water and ice. No brewing.",
+    time: "30 sec",
     facts: [["Ready in 30 seconds", "Dissolves in cold water"], ["Hot or iced", "One pouch for both menus"], ["No batch waste", "Every cup is made to order"], SHELF],
     featured: [
       { flavour: "Lemon", note: "With natural lemon extract" },
@@ -243,6 +253,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     deep: "#5d82b1", glow: "#95a3b2",
     heroAlt: "The Base Cordial, 500 g pouch, and a glass of cordial with ice, lime and thyme",
     lead: "Add sparkling water and ice. No syrup cooking.",
+    time: "30 sec",
     facts: [["Ready in 30 seconds", "No juicing, no muddling"], ["Still or sparkling", "A lemonade or a soda"], ["For alcohol-free mocktails", "Mix with soda, tonic or iced tea"], SHELF],
     featured: [
       { flavour: "Red Rose Lemon", note: "Rose and lemon in one base" },

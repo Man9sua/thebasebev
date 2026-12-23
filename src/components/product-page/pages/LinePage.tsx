@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { HomeAddToCart } from "@/components/home/HomeAddToCart";
 import { FaqAccordion, type FaqItem } from "@/components/site/FaqAccordion";
 import { Calendar, Clock, Cup, Leaf } from "@/components/site/Icons";
 import { ProductAbout } from "@/components/site/ProductAbout";
@@ -12,7 +11,7 @@ import { getProductPackshot } from "@/data/product-packshots";
 import { formatShopMoney, withVat } from "@/lib/shop-payment";
 import { skuPagesForLine, type SkuPage } from "@/lib/sku-pages";
 import { cx } from "../blocks";
-import { StickyFlavourLink } from "../StickyFlavourLink";
+import { FlavourPicker, type FlavourOption } from "../FlavourPicker";
 import type { ProductPageProps } from "../types";
 import styles from "./LinePage.module.css";
 
@@ -43,10 +42,11 @@ function lineView(line: string) {
     const page = byFlavour.get(item.flavour);
     return page ? [{ ...item, label: item.label ?? item.flavour, page }] : [];
   });
-  const leading = new Set(featured.map((item) => item.page));
-  const rest = pages.filter((page) => !leading.has(page));
+  // Sellable flavours are chosen on the page itself, the two leading ones first.
+  const ready = [...featured.map((item) => item.page), ...pages.filter((page) => !featured.some((item) => item.page === page))].filter((page) => page.sellable);
+  const rest = pages.filter((page) => !ready.includes(page));
 
-  // Without groups of its own a line splits by price. A flavour added to the
+  // A line without groups of its own shows one list. A flavour added to the
   // catalogue but not to a group still gets its row.
   const grouped = new Set(data.groups?.flatMap((group) => group.flavours));
   const groups = (data.groups
@@ -55,8 +55,7 @@ function lineView(line: string) {
       { title: "More", pages: rest.filter((page) => !grouped.has(page.content.flavour)) },
     ]
     : [
-      { title: "Price incl. VAT", pages: rest.filter((page) => page.unitAmount !== null) },
-      { title: "Price on request", pages: rest.filter((page) => page.unitAmount === null) },
+      { title: "Price on request", pages: rest },
     ]).filter((group) => group.pages.length);
 
   const cupsIn = (page: SkuPage) => (
@@ -71,9 +70,32 @@ function lineView(line: string) {
   const cheapest = pages.reduce<SkuPage | null>((best, page) => (
     page.sellable && page.unitAmount !== null && page.unitAmount < (best?.unitAmount ?? Infinity) ? page : best
   ), null);
-  const onlineCount = pages.filter((page) => page.sellable).length;
+  const packshot = getProductPackshot(line);
+  const options = ready.map((page): FlavourOption => {
+    const lead = featured.find((item) => item.page === page);
+    const front = page.gallery[0].src;
+    const cups = cupsIn(page);
+    const perCup = cupPrice(page);
+    return {
+      flavour: page.content.flavour,
+      label: lead?.label ?? page.content.flavour,
+      name: page.content.name,
+      note: lead?.note,
+      href: page.path,
+      image: front
+        ? { src: front, srcSet: `${front.replace(/01\.webp$/, "01-400.webp")} 400w, ${front} 1200w`, pouch: false }
+        : packshot ? { src: packshot.src, srcSet: packshot.srcSet, pouch: true } : null,
+      price: formatShopMoney(withVat(page.unitAmount ?? 0)),
+      perCup,
+      numbers: [
+        cups ? [String(cups), "cups in a pouch"] : ["500 g", "in a pouch"],
+        [data.time, "to make a cup"],
+        perCup ? [perCup, "for one cup"] : ["18 months", "shelf life"],
+      ],
+    };
+  });
 
-  return { data, featured, groups, cupsIn, cupPrice, cheapest, onlineCount, allOnline: onlineCount === pages.length };
+  return { data, options, groups, cupsIn, cupPrice, cheapest };
 }
 
 function lineQuestions(line: string): FaqItem[] {
@@ -93,11 +115,10 @@ function lineQuestions(line: string): FaqItem[] {
 
 export function LinePage({ product }: ProductPageProps) {
   const line = product.slug;
-  const { data, featured, groups, cupsIn, cupPrice, cheapest, onlineCount, allOnline } = lineView(line);
+  const { data, options, groups, cupsIn, cupPrice, cheapest } = lineView(line);
   const shortName = (flavour: string) => (line === "chocolate" ? flavour.replace(/^Hot Chocolate /, "") : flavour);
   const pouchCups = cheapest && cupsIn(cheapest);
   const perCup = cheapest && cupPrice(cheapest);
-  const packshot = getProductPackshot(line);
 
   return (
     <main id="main" className={cx(styles.page, data.dark && styles.onDark)} style={{ "--deep": data.deep, "--glow": data.glow } as CSSProperties}>
@@ -158,47 +179,27 @@ export function LinePage({ product }: ProductPageProps) {
 
       <section id="flavours" className={styles.section} aria-labelledby="flavours-title">
         <h2 id="flavours-title" className={styles.title}>Choose a flavour</h2>
-        <p className={styles.sub}>{allOnline ? "Every flavour comes in a 500 g pouch." : `${NUMBERS[onlineCount] ?? onlineCount} flavours are ready to order. For the rest, open the flavour and ask us for a price.`}</p>
-        <div className={styles.flavours}>
-          {featured.map(({ page, label, note, flavour }) => {
-            const front = page.gallery[0].src;
-            const small = front?.replace(/01\.webp$/, "01-400.webp");
-            const cup = cupPrice(page);
-            return (
-              <article key={flavour} className={styles.card}>
-                <SiteLink href={page.path} className={styles.cardMain}>
-                  {/* eslint-disable @next/next/no-img-element -- the flavour's own pack front, or the line's while it has none */}
-{front
-                    ? <img src={front} srcSet={`${small} 400w, ${front} 1200w`} sizes="(max-width: 767px) 130px, 360px" width={1200} height={1200} alt={`${label}, 500 g pouch`} loading="lazy" decoding="async" />
-                    : packshot && <img className={styles.plain} src={packshot.src} srcSet={packshot.srcSet} sizes="(max-width: 767px) 112px, 240px" width={640} height={1048} alt={`${label}, 500 g pouch`} loading="lazy" decoding="async" />}
-                  {/* eslint-enable @next/next/no-img-element */}
-                  <h3>{label}</h3>
-                  <p>{note}</p>
-                  <strong>{page.unitAmount === null ? "Price on request" : formatShopMoney(withVat(page.unitAmount))}</strong>
-                  {cup && <small>{cup} per cup, incl. VAT</small>}
-                </SiteLink>
-                {page.sellable
-                  ? <HomeAddToCart line={line} flavour={flavour} name={page.content.name} source="line_flavours" className={cx(styles.act, styles.dark)} label="Add to cart" />
-                  : <SiteLink href={page.path} className={cx(styles.act, styles.dark)}>Get price</SiteLink>}
-              </article>
-            );
-          })}
+        <p className={styles.sub}>{options.length === 1 ? "One flavour is" : `${NUMBERS[options.length] ?? options.length} flavours are`} ready to order now.{groups.length > 0 && " Ask us for a price on the rest."}</p>
+        {options.length > 0 && <FlavourPicker line={line} lineName={product.name} options={options} act={styles.act} dark={styles.dark} hero="line-hero" />}
+        {groups.length > 0 && (
           <div className={styles.more}>
             <h3>{groups.reduce((sum, group) => sum + group.pages.length, 0)} more flavours</h3>
-            {groups.map((group) => (
-              <div key={group.title}>
-                <h4>{group.title}</h4>
-                <ul>
-                  {group.pages.map((page) => (
-                    <li key={page.path}>
-                      <SiteLink href={page.path}><span>{shortName(page.content.flavour)}</span><span>{page.unitAmount === null ? "Get price" : formatShopMoney(withVat(page.unitAmount))}</span></SiteLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <div className={styles.moreGroups}>
+              {groups.map((group) => (
+                <div key={group.title}>
+                  {groups.length > 1 && <h4>{group.title}</h4>}
+                  <ul>
+                    {group.pages.map((page) => (
+                      <li key={page.path}>
+                        <SiteLink href={page.path}><span>{shortName(page.content.flavour)}</span><span>{page.unitAmount === null ? "Get price" : formatShopMoney(withVat(page.unitAmount))}</span></SiteLink>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </section>
 
       <section id="how-to-prepare" className={styles.section} aria-labelledby="prepare-title">
@@ -277,7 +278,6 @@ export function LinePage({ product }: ProductPageProps) {
         )}
       />
       <div className={styles.about}><ProductAbout line={line} /></div>
-      <StickyFlavourLink route={product.route} after="line-hero" flavours="flavours" />
     </main>
   );
 }
