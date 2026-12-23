@@ -10,6 +10,7 @@ import { Bolt } from "@/components/site/Icons";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import { SITE_FACTS } from "@/content/site-facts";
+import { cartonFor } from "@/lib/carton";
 import { SHOP_MAX_QUANTITY, SHOP_PRODUCTS, type ShopProduct } from "@/data/shop";
 import skuPathData from "@/data/sku-paths.json";
 import { addCartItem, setCartItemQuantity } from "@/lib/cart-store";
@@ -116,6 +117,7 @@ export function QuickOrderPage() {
               <h2 id={`q-${group.slug}-title`} className={styles.groupTitle}>{group.label}</h2>
               <ul className={styles.rows}>
                 {group.rows.map((row) => {
+                  const box = cartonFor(row.product.slug)?.box;
                   const count = buying ? quantities.get(row.key) ?? 0 : 0;
                   return (
                     <li key={row.key} className={styles.row} data-chosen={count > 0 || undefined}>
@@ -131,6 +133,7 @@ export function QuickOrderPage() {
                             <QuantityInput label={`${row.name} quantity`} value={count} onChange={(next) => change(row, next, count)} />
                           </>}
                           <button type="button" className={styles.more} disabled={!cart.ready || count >= SHOP_MAX_QUANTITY} aria-label={`Add one ${row.name}`} onClick={() => change(row, count + 1, count)}>+</button>
+                          {box && <button type="button" data-not-a-button className={styles.box} disabled={!cart.ready || count + box > SHOP_MAX_QUANTITY} aria-label={`Add a box of ${box}, ${row.name}`} onClick={() => change(row, count + box, count)}>+ box {box}</button>}
                         </div>
                       )}
                     </li>
