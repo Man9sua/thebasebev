@@ -54,9 +54,12 @@ html :global(.tbb) .priceNote { margin: 0 0 14px !important; font-size: 17px; fo
 .plaque dt { font-size: 17px; font-weight: 500; }
 .plaque dd { margin: 0; padding: 9px 8px; border-radius: 8px; background: #fff; font-size: 17px; font-weight: 700; text-align: center; white-space: nowrap; }
 
+/* The site's button system, not a shape of this page's own: 52px tall, pill,
+   15px/600. The old 56px/17px/700 read as a different product next to every
+   other page and failed audit:design on all six widths. */
 html .page .act {
-  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 56px; padding: 0 30px; border-radius: 28px;
-  font: 700 17px/1.2 var(--ds-font); letter-spacing: 0; text-transform: none; text-decoration: none; white-space: nowrap; cursor: pointer; transition: filter 160ms ease;
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; padding: 0 28px; border-radius: 999px;
+  font: 600 15px/1.2 var(--ds-font); letter-spacing: 0; text-transform: none; text-decoration: none; white-space: nowrap; cursor: pointer; transition: filter 160ms ease;
 }
 html .page .act:hover { filter: brightness(1.12); }
 html .page .act:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
