@@ -590,8 +590,8 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Shop 24 lines of The Base drink ingredients for cafés: matcha, chocolate, frappe, chai, iced tea, sauces. Prices incl. VAT, delivery AED 30.",
   },
   "/private-labeling": {
-    title: "Private Label Beverage Ingredients, Made in UAE | The Base",
-    description: "Your brand, our UAE factory: private label powders, purées and sauces across 24 product lines. Custom recipes, HACCP, ISO 22000 and Halal certified production.",
+    title: "Private Label & Drink Development for Cafés | The Base",
+    description: "Drinks for your café, chain or brand, made in our UAE factory. Your pack from 300 pouches per flavour, your own flavour from 500 kg.",
   },
   "/contacts": {
     title: "Contact The Base | Beverage Ingredients Supplier, Dubai",
