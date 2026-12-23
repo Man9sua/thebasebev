@@ -20,7 +20,7 @@
   margin: 0;
   font-family: var(--tbb-font-heading);
   font-size: clamp(3rem, 7vw, 6.5rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.88;
   letter-spacing: -0.02em;
   text-transform: uppercase;

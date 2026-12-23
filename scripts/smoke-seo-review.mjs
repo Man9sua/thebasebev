@@ -111,15 +111,15 @@ async function runViewport(label, viewport) {
       weight: getComputedStyle(element).fontWeight,
     }));
     check(font.family.includes("Exo") && font.weight === String(weight), `${label} ${role}: Exo weight ${weight}`);
-    check(await page.evaluate(() => Array.from(document.fonts).some((face) => face.family.replace(/["']/g, "") === "Exo" && face.status === "loaded")), `${label} ${role}: self-hosted Exo is loaded`);
+    check(await page.evaluate(() => Array.from(document.fonts).some((face) => face.family.replace(/["']/g, "") === "Exo 2" && face.status === "loaded")), `${label} ${role}: self-hosted Exo is loaded`);
   }
 
   async function checkNativeShop() {
     await visit("/shop");
     const cards = page.locator("[data-shop-product]");
     check(await cards.count() === 22, `${label} Shop: all 22 ranges are available`);
-    await checkFont(page.getByRole("heading", { name: "Shop", exact: true }), 900, "Shop heading");
-    await checkFont(cards.first().locator("h2"), 800, "Shop range name");
+    await checkFont(page.getByRole("heading", { name: "Shop", exact: true }), 700, "Shop heading");
+    await checkFont(cards.first().locator("h2"), 700, "Shop range name");
     await checkFont(cards.first().locator("[data-shop-choose]"), 600, "Shop flavour action");
     check(await cards.getByText("-", { exact: true }).count() === 5, label + " Shop: ranges without prices display a dash");
     check(await cards.locator("[data-shop-price]").filter({ hasText: /AED/ }).count() === 17, label + " Shop: approved range prices are visible");
@@ -458,8 +458,8 @@ async function runViewport(label, viewport) {
     await caseOf(`${slug}-faq`, async () => {
       await visit(`/${slug}`);
       const details = page.locator("section[aria-labelledby='product-faq-title'] details");
-      await checkFont(details.first().locator("summary"), 800, `${slug} FAQ question`);
-      if (slug === "jam") await checkFont(page.locator("main").getByText("Strawberry Watermelon", { exact: true }).first(), 800, "Jam flavour name");
+      await checkFont(details.first().locator("summary"), 700, `${slug} FAQ question`);
+      if (slug === "jam") await checkFont(page.locator("main").getByText("Strawberry Watermelon", { exact: true }).first(), 700, "Jam flavour name");
       const visible = await details.evaluateAll((nodes) => nodes.map((node) => ({
         question: node.querySelector("summary")?.textContent?.replace(/\+\s*$/, "") ?? "",
         answer: node.querySelector("p")?.textContent ?? "",
@@ -481,7 +481,7 @@ async function runViewport(label, viewport) {
   for (const [route, title] of [["/about-us", "Develop"], ["/rnd", "Cost per cup"], ["/distributors", "Regional"]]) {
     await caseOf(`typography-${route.slice(1)}`, async () => {
       await visit(route);
-      await checkFont(page.locator("main").getByRole("heading", { name: title, exact: true }).first(), 800, `${route} card heading`);
+      await checkFont(page.locator("main").getByRole("heading", { name: title, exact: true }).first(), 700, `${route} card heading`);
     });
   }
 

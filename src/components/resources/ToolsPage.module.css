@@ -187,7 +187,7 @@
 
 .lineCost {
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -515,7 +515,7 @@
   background: #ffffff;
   padding: 0 18px;
   font-size: 26px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .pair {
@@ -757,7 +757,7 @@
   padding: 0 12px;
   background: var(--calc-wash);
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .cmpInputDark {

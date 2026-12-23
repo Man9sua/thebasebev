@@ -19,6 +19,7 @@ import { recipeCards } from "@/lib/recipes";
 import { formatShopMoney, SHOP_PAYMENT_PRICING, UAE_DELIVERY_TIMING } from "@/lib/shop-payment";
 import { Money } from "@/components/shop/Money";
 import { SKU_PAGES, type SkuPage } from "@/lib/sku-pages";
+import { Timeline } from "@/components/site/Timeline";
 import styles from "./HomeRelaunch.module.css";
 import { ArrowRight, Store, Globe } from "@/components/site/Icons";
 import type { CSSProperties } from "react";
@@ -99,10 +100,10 @@ const BUSINESS = [
 ] as const;
 
 const STEPS = [
-  { title: "Brief", text: "Tell us the drink, the market and the target cost per cup." },
-  { title: "Samples", text: "The lab sends samples to taste on your bar." },
-  { title: "Pilot batch", text: "A small run to test with your team and guests." },
-  { title: "Production", text: "Full production in our factory in the UAE, from 15 days." },
+  { title: "Brief", body: "Tell us the drink, the market and the target cost per cup." },
+  { title: "Samples", body: "The lab sends samples to taste on your bar." },
+  { title: "Pilot batch", body: "A small run to test with your team and guests." },
+  { title: "Production", body: "Full production in our factory in the UAE, from 15 days." },
 ] as const;
 
 const delivery = SHOP_PAYMENT_PRICING.uaeDelivery!;
@@ -239,16 +240,12 @@ export function HomePage() {
           </ul>
         </section>
 
-        <section className={`${styles.section} ${styles.dark}`} aria-labelledby="rnd-title" data-reveal>
+        <section className={`${styles.section} ${styles.dark}`} aria-labelledby="rnd-title" data-reveal data-wave>
           <div className={styles.head}>
             <h2 id="rnd-title" className={styles.title}>R&amp;D and private label</h2>
             <SiteLink href="/rnd#rnd-form" className="ds-btn-primary">Brief our lab</SiteLink>
           </div>
-          <ol className={styles.timeline}>
-            {STEPS.map((step) => (
-              <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>
-            ))}
-          </ol>
+          <Timeline items={STEPS} tone="dark" />
         </section>
 
         {recipes.length >= 3 && (

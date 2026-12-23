@@ -11,12 +11,16 @@ const LINES = ["matcha", "chocolate", "milkshake", "iced-tea"].flatMap((slug) =>
 export default function NotFound() {
   return (
     <div className="tbb">
+      <title>Page not found | The Base</title>
       <SiteHeader />
       <main id="main" className={styles.page}>
-        <section className={styles.content}>
+        <section className={styles.top}>
+          <div className={styles.content}>
           <h1 className={styles.title}>Page not found</h1>
           <p>The page may have moved, or the address may be incorrect. Search the site or start from a product line.</p>
           <NotFoundSearch />
+          </div>
+          <div className={styles.pattern} aria-hidden="true" />
         </section>
         <ul className={styles.lines}>
           {LINES.map((line) => (

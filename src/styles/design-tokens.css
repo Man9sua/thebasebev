@@ -36,18 +36,18 @@
 
   --tbb-card-radius: 20px;
 
-  --tbb-font-family: var(--tbb-font-exo, "Exo"), "Helvetica Neue", Arial, sans-serif;
+  --tbb-font-family: var(--tbb-font-exo, "Exo 2"), "Helvetica Neue", Arial, sans-serif;
   --tbb-font-body: var(--tbb-font-family);
   --tbb-font-heading: var(--tbb-font-family);
   --tbb-font-button: var(--tbb-font-family);
   --tbb-font-weight-body: 400;
   --tbb-font-weight-medium: 500;
-  --tbb-font-weight-heading: 900;
-  --tbb-font-weight-subheading: 800;
+  --tbb-font-weight-heading: 700;
+  --tbb-font-weight-subheading: 700;
   --tbb-font-weight-button: 600;
   --tbb-font-sans: var(--tbb-font-body);
   --tbb-font-display: var(--tbb-font-heading);
-  --tbb-font-slogan: var(--tbb-font-noodle, "Big Noodle Titling"), var(--tbb-font-exo, "Exo"), sans-serif;
+  --tbb-font-slogan: var(--tbb-font-exo, "Exo 2"), sans-serif;
 
   --tbb-text-hero: clamp(3.2rem, 11vw, 11rem);
   --tbb-text-display: clamp(2.4rem, 6.4vw, 6rem);

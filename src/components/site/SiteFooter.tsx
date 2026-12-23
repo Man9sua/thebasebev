@@ -91,7 +91,7 @@ export function SiteFooter() {
 
   return (
     <>
-    <footer data-surface="dark" className={styles.footer}>
+    <footer data-surface="dark" data-wave className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.columns}>
           {COLUMNS.map((column) => (
