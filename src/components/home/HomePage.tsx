@@ -10,6 +10,7 @@ import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteLink } from "@/components/site/SiteLink";
+import { Timeline } from "@/components/site/Timeline";
 import { SITE_FACTS } from "@/content/site-facts";
 import { BESTSELLER_SLUGS } from "@/data/products";
 import skuFronts from "@/data/sku-fronts.json";
