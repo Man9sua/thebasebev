@@ -7,7 +7,7 @@ import { chromium } from "@playwright/test";
 const base = (process.argv[2] || "http://127.0.0.1:3000").replace(/\/$/, "");
 const verbose = process.argv.includes("--verbose");
 export const DESIGN_PAGES = [
-  "/ae", "/ae/shop", "/ae/matcha", "/ae/chocolate", "/ae/matcha/matcha-classic-500g",
+  "/ae", "/ae/shop", "/ae/quick-order", "/ae/matcha", "/ae/chocolate", "/ae/matcha/matcha-classic-500g",
   "/ae/recipes", "/ae/recipes/iced-hojicha-cheese-cream", "/ae/contacts", "/ae/showroom",
   "/ae/distributors", "/ae/rnd", "/ae/about-us", "/ae/private-labeling", "/checkout",
 ];
@@ -93,7 +93,7 @@ function inPage() {
   return problems;
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 let failures = 0;
 for (const width of WIDTHS) {
   const context = await browser.newContext({ viewport: { width, height: width < 800 ? 844 : 900 }, deviceScaleFactor: 1, isMobile: width < 800, hasTouch: width < 800 });

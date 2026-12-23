@@ -8,6 +8,7 @@ import { BrandLogo } from "@/components/site/BrandLogo";
 import { SiteLink } from "@/components/site/SiteLink";
 import { clearCart, clearSampleCart } from "@/lib/cart-store";
 import { consumePendingCheckout } from "@/lib/checkout-session";
+import { rememberOrder } from "@/lib/last-order";
 import { formatShopMoney, isShopCountry } from "@/lib/shop-payment";
 import type { ShopKind } from "@/data/shop";
 import { combineShopBaskets } from "@/lib/shop-basket";
@@ -26,6 +27,7 @@ type VerifiedPayment = {
   testMode: boolean;
   fulfilled: boolean;
   quotation?: string | null;
+  items?: { slug: string; flavor: string; quantity: number }[];
 };
 
 function PaymentReturn({ sessionId, requestedCountry }: { sessionId: string; requestedCountry: string }) {
@@ -75,6 +77,10 @@ function PaymentReturn({ sessionId, requestedCountry }: { sessionId: string; req
       // Storage blocked: still report once for this render.
     }
     trackEvent("purchase", { transaction_id: sessionId, value: payment.total / 100, currency: "AED", order_kind: payment.kind });
+  }, [confirmed, payment, sessionId]);
+
+  useEffect(() => {
+    if (confirmed && payment?.kind === "products" && payment.items) rememberOrder(sessionId, payment.items);
   }, [confirmed, payment, sessionId]);
 
   useEffect(() => {

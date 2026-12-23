@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { trackAddToCart } from "@/lib/tracking";
 import { useCart } from "@/components/cart/useCart";
+import { Bolt } from "@/components/site/Icons";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import { useOverlay } from "@/components/site/useOverlay";
@@ -166,6 +167,7 @@ export function ShopPage() {
           <div className={styles.introCopy}>
             <h1 className={styles.title} id="shop-title">Shop</h1>
             <p className={styles.lede}>{country !== "AE" ? "Explore our range for cafés, restaurants and hotels." : "Order online for your café, restaurant or hotel. Delivery across the UAE."}</p>
+            {country === "AE" && <SiteLink className={`${styles.quick} ds-btn-secondary`} href="/quick-order"><Bolt size={18} /> Quick order on one page</SiteLink>}
           </div>
           <label className={styles.search}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>

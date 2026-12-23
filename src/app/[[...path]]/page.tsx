@@ -11,6 +11,7 @@ import { DistributorFinderPage } from "@/components/distributor-finder/Distribut
 import { PrivateLabelPage } from "@/components/private-label/PrivateLabelPage";
 import { ResourcesPage } from "@/components/resources/ResourcesPage";
 import { CertificatesPage, CookiePolicyPage, RequestSamplesPage } from "@/components/site/SupportPages";
+import { QuickOrderPage } from "@/components/quick-order/QuickOrderPage";
 import { ShopPage } from "@/components/shop/ShopPage";
 import { ShowroomPage } from "@/components/showroom/ShowroomPage";
 import { DistributorsPage } from "@/components/distributors/DistributorsPage";
@@ -321,6 +322,7 @@ const CRUMB_NAMES: Record<string, string> = {
   "/shop": "Shop",
   "/about-us": "About Us",
   "/contacts": "Contacts",
+  "/quick-order": "Quick order",
   "/showroom": "Showroom",
   "/distributors": "Distributors",
   "/rnd": "R&D",
@@ -520,6 +522,7 @@ async function RouteBody({ params }: RouteProps) {
 
   const supportPage = route === "/find-your-distributor" ? <DistributorFinderPage />
     : route === "/careers" ? <main id="main"><CareersSection standalone /></main>
+    : route === "/quick-order" ? <QuickOrderPage />
     : route === "/showroom" ? <main id="main"><ShowroomPage /></main>
     : route === "/request-samples" ? <RequestSamplesPage />
     : route === "/certificates" ? <CertificatesPage />
