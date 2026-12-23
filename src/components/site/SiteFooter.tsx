@@ -54,25 +54,34 @@ function SocialIcon({ label }: { label: string }) {
   );
 }
 
-const COMPANY_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Shop", href: SHOP_URL },
-  { label: "About Us", href: "/about-us" },
-  { label: "Wholesale & Distributors", href: "/distributors" },
-] as const;
-
-const SUPPORT_LINKS = [
-  { label: "Contact Us", href: "/contacts" },
-  { label: "Get a Sample", href: "/request-samples" },
-  { label: "R&D and Private Label", href: "/rnd" },
-  { label: "Recipes", href: "/recipes" },
+// Grouped by what the visitor came to do. Whoever scrolls this far did not find it above.
+const COLUMNS = [
+  { title: "Shop", links: [
+    { label: "All products", href: SHOP_URL },
+    { label: "Quick order", href: "/quick-order" },
+    { label: "Free samples", href: "/request-samples" },
+    { label: "Recipes", href: "/recipes" },
+  ] },
+  { title: "For business", links: [
+    { label: "Distributors", href: "/distributors" },
+    { label: "Private label", href: "/private-labeling" },
+    { label: "R&D", href: "/rnd" },
+    { label: "Showroom", href: "/showroom" },
+  ] },
+  { title: "Company", links: [
+    { label: "About us", href: "/about-us" },
+    { label: "Certificates", href: "/certificates" },
+    { label: "Blog", href: "/resources/blog" },
+    { label: "Careers", href: "/careers" },
+    { label: "FAQ", href: "/faq" },
+  ] },
 ] as const;
 
 const CERTIFICATES = [
-  { src: "/images/certs/haccp.png", alt: "HACCP registered, EIAC", width: 146 },
-  { src: "/images/certs/halal.png", alt: "Halal UAE", width: 86 },
-  { src: "/images/certs/brcgs.png", alt: "BRCGS Food Safety", width: 168 },
-  { src: "/images/certs/iso22000.png", alt: "ISO 22000 registered, EIAC", width: 146 },
+  { src: "/images/certs/haccp.png", width: 146 },
+  { src: "/images/certs/halal.png", width: 86 },
+  { src: "/images/certs/brcgs.png", width: 168 },
+  { src: "/images/certs/iso22000.png", width: 146 },
 ] as const;
 
 export function SiteFooter() {
@@ -82,53 +91,46 @@ export function SiteFooter() {
     <>
     <footer data-surface="dark" className={styles.footer}>
       <div className={styles.inner}>
-        <div className={styles.wordmarkWrap} aria-hidden="true">
-          <BrandMarkStacked className={styles.wordmark} />
+        <div className={styles.columns}>
+          {COLUMNS.map((column) => (
+            <nav key={column.title} className={styles.column} aria-label={column.title}>
+              <span className={styles.title}>{column.title}</span>
+              {column.links.map((item) => <SiteLink key={item.href} href={item.href}>{item.label}</SiteLink>)}
+            </nav>
+          ))}
+          <div className={styles.column}>
+            <span className={styles.title}>Contact</span>
+            <FooterContacts className={styles.contact} />
+          </div>
         </div>
 
-        <div className={styles.body}>
-          <div className={styles.columns}>
-            {[{ title: "Company", links: COMPANY_LINKS }, { title: "Support", links: SUPPORT_LINKS }].map((column) => (
-              <nav key={column.title} className={styles.column} aria-label={column.title}>
-                <span className={styles.title}>{column.title}</span>
-                {column.links.map((item) => (
-                  <SiteLink key={item.href} href={item.href}>{item.label}</SiteLink>
-                ))}
-              </nav>
-            ))}
-            <div className={styles.column}>
-              <span className={styles.title}>Contact Info</span>
-              <FooterContacts className={styles.contact} />
-            </div>
-          </div>
+        <SiteLink href="/certificates" className={styles.certs} aria-label="Our certificates: HACCP, Halal, BRCGS, ISO 22000">
+          {CERTIFICATES.map((item) => (
+            // eslint-disable-next-line @next/next/no-img-element -- small certificate badges
+            <img key={item.src} src={item.src} alt="" width={item.width} height={104} loading="lazy" decoding="async" />
+          ))}
+        </SiteLink>
 
-          <ul className={styles.certs} aria-label="Certificates">
-            {CERTIFICATES.map((item) => (
-              // eslint-disable-next-line @next/next/no-img-element -- small certificate badges
-              <li key={item.src}><img src={item.src} alt={item.alt} width={item.width} height={104} loading="lazy" decoding="async" /></li>
-            ))}
-          </ul>
-
-          <div className={styles.bottom}>
-            <div className={styles.meta}>
-              <span className={styles.copyright}>{year} © All rights reserved by {COMPANY.legalName}</span>
-              <DistributorNote className={styles.copyright} />
-              {FOOTER_LINKS.legal.map((item) => (
-                <SiteLink key={item.href} href={item.href}>{item.label}</SiteLink>
-              ))}
-              <CookieSettingsButton />
-              <ArabicLink />
-              <MarketSwitcher />
-              <CurrencyToggle />
-            </div>
-            <span className={styles.social}>
-              {SOCIAL_LINKS.map((item) => (
-                <a key={item.href} className={styles.socialLink} href={item.href} target="_blank" rel="noreferrer noopener" aria-label={item.label}>
-                  <SocialIcon label={item.label} />
-                </a>
-              ))}
-            </span>
+        <div className={styles.bottom}>
+          <div className={styles.mark} aria-hidden="true"><BrandMarkStacked className={styles.wordmark} /></div>
+          <div className={styles.meta}>
+            <span className={styles.copyright}>{year} © {COMPANY.legalName}. All rights reserved.</span>
+            <DistributorNote className={styles.copyright} />
+            {FOOTER_LINKS.legal.map((item) => <SiteLink key={item.href} href={item.href}>{item.label}</SiteLink>)}
+            <CookieSettingsButton />
+            <ArabicLink />
           </div>
+          <div className={styles.controls}>
+            <MarketSwitcher />
+            <CurrencyToggle />
+          </div>
+          <span className={styles.social}>
+            {SOCIAL_LINKS.map((item) => (
+              <a key={item.href} className={styles.socialLink} href={item.href} target="_blank" rel="noreferrer noopener" aria-label={item.label}>
+                <SocialIcon label={item.label} />
+              </a>
+            ))}
+          </span>
         </div>
       </div>
     </footer>

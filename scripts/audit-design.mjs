@@ -55,7 +55,8 @@ function inPage() {
     if (s.fontWeight !== "600") issues.push(`weight ${s.fontWeight}`);
     if (s.textTransform !== "none") issues.push(s.textTransform);
     if (![40, 48, 52].includes(Math.round(h))) issues.push(`height ${Math.round(h)}`);
-    const primary = s.backgroundColor === RED && s.color === WHITE;
+    // Red is the site-wide action in the header; Ink is the main action inside a page.
+    const primary = [RED, "rgb(0, 0, 0)", "rgb(14, 14, 14)"].includes(s.backgroundColor) && s.color === WHITE;
     // 1.5 px borders compute as 1 px at device pixel ratio 1; text and border are Ink, or white on dark.
     const rgb = (s.color.match(/\d+(\.\d+)?/g) || []).slice(0, 3).map(Number);
     const lum = rgb.length === 3 ? (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 : 0.5;

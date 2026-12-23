@@ -75,7 +75,7 @@
   --tbb-dur: 720ms;
   --tbb-dur-slow: 1200ms;
 
-  --tbb-header-h: clamp(3.25rem, 5.2778vw, 4.75rem);
+  --tbb-header-h: clamp(3.25rem, 5.2778vw, 4rem);
 
   --tbb-measure: 120rem;
 
