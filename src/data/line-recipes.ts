@@ -1,5 +1,5 @@
 // Line recipes copied from the "How to prepare" block of each line page
-// (src/components/product-page/pages/*). A SKU page shows these until the SKU
+// (src/data/line-pages.ts and src/components/product-page/pages). A SKU page shows these until the SKU
 // has its own recipe in src/content/products/<sku>.json. Only what the line
 // page states is here; a missing slot stays "Coming soon".
 
