@@ -140,7 +140,7 @@ export function DistributorsPage() {
           </div>
           <a href={SITE_FACTS.exportWhatsapp.href} target="_blank" rel="noopener noreferrer" className={base.more}>Ask on WhatsApp</a>
           {/* The one place the marketing kit is offered: partners only. */}
-          <p className={styles.kit}>Already a partner? <a href="mailto:sales@thebasebev.com?subject=Marketing%20kit">Ask for the marketing kit</a>: menu photos, delivery app formats and descriptions in English and Arabic.</p>
+          <p className={styles.kit}>Already a partner? <a href={`mailto:${SITE_FACTS.email}?subject=Marketing%20kit`}>Ask for the marketing kit</a>: menu photos, delivery app formats and descriptions in English and Arabic.</p>
         </div>
 
         <form id="form861442702" className="t-form js-form-proccess" data-success-url="/thank-you-form">

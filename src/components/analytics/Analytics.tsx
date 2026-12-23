@@ -3,6 +3,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { consentSnapshot, serverConsentSnapshot, subscribeConsent } from "@/lib/consent";
 import { trackContactClick } from "@/lib/tracking";
+import { whenIdle } from "@/lib/when-idle";
 
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
@@ -27,25 +28,6 @@ function appendScript(src: string, id: string) {
   script.async = true;
   script.src = src;
   document.head.append(script);
-}
-
-// GTM is fetched after the first interaction or 3 s, whichever comes first, so it
-// never competes with the page's own JS. Consent defaults and dataLayer events
-// pushed before that are queued and replayed by GTM when it loads.
-const LOAD_DELAY_MS = 3000;
-const INTERACTION_EVENTS = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
-
-function whenIdle(load: () => void) {
-  let done = false;
-  const run = () => {
-    if (done) return;
-    done = true;
-    window.clearTimeout(timer);
-    INTERACTION_EVENTS.forEach((type) => window.removeEventListener(type, run));
-    load();
-  };
-  const timer = window.setTimeout(run, LOAD_DELAY_MS);
-  INTERACTION_EVENTS.forEach((type) => window.addEventListener(type, run, { once: true, passive: true }));
 }
 
 function gtagFor(window: AnalyticsWindow) {
@@ -81,6 +63,9 @@ function bootstrap(window: AnalyticsWindow) {
   const gtmId = GTM_ID;
   const gaId = GA_ID;
 
+  // GTM is fetched after the first interaction or 3 s (whenIdle). Consent
+  // defaults and dataLayer events pushed before that are queued and replayed by
+  // GTM when it loads.
   if (gtmId && /^GTM-[A-Z0-9]+$/i.test(gtmId)) {
     window.dataLayer?.push({ "gtm.start": Date.now(), event: "gtm.js" });
     whenIdle(() =>

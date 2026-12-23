@@ -67,6 +67,7 @@ const COLUMNS = [
     { label: "Distributors", href: "/distributors" },
     { label: "Private label", href: "/private-labeling" },
     { label: "R&D", href: "/rnd" },
+    { label: "Flavour House", href: "/flavour-house" },
     { label: "Showroom", href: "/showroom" },
   ] },
   { title: "Company", links: [

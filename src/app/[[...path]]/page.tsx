@@ -15,6 +15,7 @@ import { CertificatesPage, CookiePolicyPage, RequestSamplesPage } from "@/compon
 import { QuickOrderPage } from "@/components/quick-order/QuickOrderPage";
 import { ShopPage } from "@/components/shop/ShopPage";
 import { ShowroomPage } from "@/components/showroom/ShowroomPage";
+import { FlavourHousePage } from "@/components/flavour-house/FlavourHousePage";
 import { CUP_EXAMPLE } from "@/lib/cup-example";
 import { DistributorsPage } from "@/components/distributors/DistributorsPage";
 import { RndPage } from "@/components/rnd/RndPage";
@@ -81,6 +82,7 @@ import {
   SITE_ORIGIN,
   withoutLegacyRecords,
 } from "@/lib/site-pages";
+import { SITE_FACTS } from "@/content/site-facts";
 
 type RouteProps = {
   params: Promise<{ path?: string[] }>;
@@ -314,7 +316,7 @@ async function routeMetadata({ params }: RouteProps): Promise<Metadata> {
       "geo.placename": "Dubai, United Arab Emirates",
       "business:contact_data:locality": "Dubai",
       "business:contact_data:country_name": "United Arab Emirates",
-      "business:contact_data:phone_number": "+971529660133",
+      "business:contact_data:phone_number": SITE_FACTS.phones.sales.e164,
     },
   };
 }
@@ -528,6 +530,7 @@ async function RouteBody({ params }: RouteProps) {
   const supportPage = route === "/find-your-distributor" ? <DistributorFinderPage />
     : route === "/careers" ? <main id="main"><CareersSection standalone /></main>
     : route === "/quick-order" ? <QuickOrderPage />
+    : route === "/flavour-house" ? <FlavourHousePage />
     : route === "/showroom" ? <main id="main"><ShowroomPage cupPrice={CUP_EXAMPLE.perCup} /></main>
     : route === "/request-samples" ? <RequestSamplesPage />
     : route === "/certificates" ? <CertificatesPage />
