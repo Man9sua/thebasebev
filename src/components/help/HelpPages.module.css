@@ -1,0 +1,48 @@
+.page { padding: calc(var(--tbb-header-h, 72px) + var(--tbb-market-prompt-height, 0px) + 48px) var(--ds-page-pad) 72px; background: #f8f7f5; color: #111; font-family: var(--ds-font); }
+.inner { max-width: var(--ds-container); margin-inline: auto; }
+html :global(.tbb) .page h1 { margin: 0 !important; font-size: var(--ds-h1, clamp(34px, 3vw, 44px)) !important; font-weight: 700 !important; line-height: 1.08 !important; letter-spacing: 0 !important; text-transform: none !important; }
+html :global(.tbb) .page h2 { margin: 0 !important; font-size: var(--ds-h2, clamp(26px, 2.2vw, 32px)) !important; font-weight: 700 !important; line-height: 1.15 !important; letter-spacing: 0 !important; text-transform: none !important; }
+html :global(.tbb) .page h3 { margin: 28px 0 0 !important; font-size: 19px !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: 0 !important; text-transform: none !important; }
+
+.jumps { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 16px; }
+html :global(.tbb) .jumps a { padding: 8px 0; color: #111; font-size: 16px; font-weight: 600; text-decoration: underline !important; text-underline-offset: 4px; }
+
+/* The topic stays on the left, its answers on the right. */
+.group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px 64px; margin-top: 56px; scroll-margin-top: calc(var(--tbb-header-h, 72px) + 24px); }
+.list { display: grid; gap: 8px; min-width: 0; }
+.list details { padding: 0 24px; border-radius: 16px; background: #fff; }
+.list summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 12px 0; font-size: 17px; font-weight: 600; line-height: 1.35; list-style: none; cursor: pointer; }
+.list summary::-webkit-details-marker { display: none; }
+.list summary:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+.list summary i { position: relative; flex: none; width: 20px; height: 20px; }
+.list summary i::before, .list summary i::after { position: absolute; top: 9px; left: 3px; width: 14px; height: 2px; background: currentColor; content: ""; }
+.list summary i::after { transform: rotate(90deg); }
+.list details[open] summary i::after { transform: none; }
+html :global(.tbb) .list p { max-width: 640px; margin: 0 !important; padding-bottom: 18px; color: #4b4340; font-size: 16px; line-height: 1.55 !important; }
+html :global(.tbb) .list .more { display: inline-flex; align-items: center; gap: 4px; margin: -8px 0 12px; padding: 8px 0; color: #111; font-size: 16px; font-weight: 600; text-decoration: underline !important; text-underline-offset: 4px; }
+
+.facts { margin: 0; }
+.facts > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 24px; padding: 10px 0; font-size: 16px; line-height: 1.5; }
+.facts > div:first-child { padding-top: 4px; }
+.facts dt { color: #4b4340; }
+.facts dd { margin: 0; font-weight: 600; }
+html :global(.tbb) :is(.facts, .text) a { color: #111; text-decoration: underline !important; text-underline-offset: 3px; }
+.text { max-width: 640px; font-size: 16px; line-height: 1.55; }
+html :global(.tbb) .text p { margin: 0 !important; font-size: 16px; line-height: 1.55 !important; }
+html :global(.tbb) .text :is(ul, ol) + p { margin-top: 24px !important; }
+.text :is(ul, ol) { display: grid; gap: 8px; margin: 12px 0 0; padding-left: 22px; }
+.text ul { list-style: disc; }
+.text ol { list-style: decimal; }
+
+.help { display: flex; align-items: center; justify-content: space-between; gap: 20px 48px; margin-top: 64px; padding: 32px 40px; border-radius: 24px; background: #ebe6e0; }
+html :global(.tbb) .help p { margin: 8px 0 0 !important; font-size: 16px; line-height: 1.5 !important; }
+.help > a { flex: none; }
+
+@media (max-width: 767px) {
+  .page { padding-top: calc(var(--tbb-header-h, 72px) + var(--tbb-market-prompt-height, 0px) + 32px); }
+  .group { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+  .list details { padding: 0 18px; }
+  .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .help { flex-direction: column; align-items: stretch; padding: 24px 20px; }
+}
+.text a[href^="tel:"], .text a[href^="https://wa.me"] { white-space: nowrap; }

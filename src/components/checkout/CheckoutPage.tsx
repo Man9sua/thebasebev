@@ -522,7 +522,7 @@ export function CheckoutPage() {
                     : embedded ? <EmbeddedPayment key={embedded.clientSecret} publishableKey={paymentConfig.publishableKey!} clientSecret={embedded.clientSecret}
                       onEvent={onEmbeddedEvent} onError={setEmbeddedError} />
                       : <p className={styles.embeddedLoading} role="status">Loading secure payment…</p>}
-                  <p className={styles.terms}>By placing the order you agree to the <SiteLink href={`/${country.toLowerCase()}/terms`}>Terms</SiteLink> and <SiteLink href={`/${country.toLowerCase()}/privacy`}>Privacy Policy</SiteLink>.</p>
+                  <p className={styles.terms}>By placing the order you agree to the <SiteLink href={`/${country.toLowerCase()}/terms`}>Terms</SiteLink> and <SiteLink href={`/${country.toLowerCase()}/privacy`}>Privacy Policy</SiteLink>. See <SiteLink href={`/${country.toLowerCase()}/delivery-returns`}>delivery and returns</SiteLink>.</p>
                 </section>
               )}
             </div>
@@ -599,7 +599,7 @@ export function CheckoutPage() {
                     {hostedMode && paymentConfig.loaded && !paymentConfig.ready && <p className={styles.note} role="status">Card payment is temporarily unavailable. Your basket has been kept.</p>}
                     {error && <p className={styles.error} role="alert">{error}</p>}
                     <button className="ds-btn-primary" type="submit" disabled={pending || (hostedMode && !paymentConfig.ready)}>{pending ? "Please wait…" : cta}</button>
-                    <p className={styles.terms}>By placing the order you agree to the <SiteLink href={`/${country.toLowerCase()}/terms`}>Terms</SiteLink> and <SiteLink href={`/${country.toLowerCase()}/privacy`}>Privacy Policy</SiteLink>.</p>
+                    <p className={styles.terms}>By placing the order you agree to the <SiteLink href={`/${country.toLowerCase()}/terms`}>Terms</SiteLink> and <SiteLink href={`/${country.toLowerCase()}/privacy`}>Privacy Policy</SiteLink>. See <SiteLink href={`/${country.toLowerCase()}/delivery-returns`}>delivery and returns</SiteLink>.</p>
                   </div>
                 )}
               </section>
