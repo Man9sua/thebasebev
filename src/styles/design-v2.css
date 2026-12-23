@@ -37,7 +37,7 @@ html .tbb h2 { letter-spacing: -0.01em !important; }
 .tbb .v2-measure { max-width: 640px; }
 
 /* Red stays for the logo, the main button and sale prices only. */
-.tbb .v2-num { font-weight: 900; font-size: 48px; line-height: 0.95; text-transform: uppercase; letter-spacing: -0.02em; color: var(--ds-ink); }
+.tbb .v2-num { font-weight: 700; font-size: 48px; line-height: 0.95; text-transform: uppercase; letter-spacing: -0.02em; color: var(--ds-ink); }
 @media (min-width: 768px) { .tbb .v2-num { font-size: 72px; } }
 .tbb .v2-cap { font-size: 15px; line-height: 1.4; color: var(--ds-muted); }
 

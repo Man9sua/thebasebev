@@ -57,6 +57,8 @@ export const SITE_FACTS = {
     city: "Dubai",
     country: "United Arab Emirates",
     hours: "Mon to Sat 9:00 to 18:00, Sunday closed",
+    // The same hours as a phrase, for running text: "... showroom, Monday to Saturday, 9:00 to 18:00."
+    hoursSentence: "Monday to Saturday, 9:00 to 18:00",
     directions: "https://maps.app.goo.gl/Yyp9hxTtiFChTNt3A",
     openingHours: ["Mo-Sa 09:00-18:00"],
   },

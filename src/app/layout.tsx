@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Exo } from "next/font/google";
+import { Exo_2 } from "next/font/google";
 import { Analytics } from "@/components/analytics/Analytics";
 import { LiveChat } from "@/components/site/LiveChat";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
@@ -9,9 +9,9 @@ import { MarketPrompt } from "@/components/site/MarketPrompt";
 import { FIRST_TOUCH_SCRIPT } from "@/components/forms/first-touch";
 import "./globals.css";
 
-const exo = Exo({
+// Brand book: Exo 2.0. One variable file covers every weight.
+const exo = Exo_2({
   subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
   // optional: the first paint keeps the metric-matched fallback instead of jumping (CLS 0).
   display: "optional",
   variable: "--tbb-font-exo",

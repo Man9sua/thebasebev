@@ -4,6 +4,7 @@ import { blogPublicPath, withPublicCanonical } from "@/lib/post-paths";
 import { seoDescription, seoTitle } from "@/lib/seo-text";
 import { BLOG_PAGE_SIZE, blogPagePath } from "@/lib/blog-paging";
 import { blogBrandCase } from "@/lib/brand";
+import { blogLook, type BlogArt, type BlogSection } from "./blog-look";
 
 export { BLOG_PAGE_SIZE, blogPagePath };
 
@@ -138,7 +139,11 @@ export function getRelatedBlogPosts(post: BlogPost, limit = 3) {
     .map(({ candidate }) => candidate);
 }
 
-export const BLOG_PAGE_COUNT = Math.max(1, Math.ceil(posts.length / BLOG_PAGE_SIZE));
+// Drinks fill the first pages, business articles the pages after them, so every
+// article stays reachable through a plain numbered URL.
+const pagesOf = (section: BlogSection) => Math.ceil(posts.filter((post) => blogLook(post).section === section).length / BLOG_PAGE_SIZE);
+export const BLOG_BUSINESS_PAGE = Math.max(1, pagesOf("drinks")) + 1;
+export const BLOG_PAGE_COUNT = Math.max(1, pagesOf("drinks")) + pagesOf("business");
 
 
 export function blogPageFromPath(route: string) {
@@ -168,8 +173,10 @@ export function recipeKinds(post: BlogPost) {
 }
 
 // What the blog list needs on the client: no bodies, a short search text.
-export type BlogCard = Pick<BlogPost, "uid" | "path" | "title" | "excerpt" | "published" | "topic" | "cover" | "card" | "readingMinutes"> & {
-  recipe: boolean;
+export type BlogCard = Pick<BlogPost, "uid" | "path" | "title" | "excerpt" | "published" | "topic" | "readingMinutes"> & {
+  section: BlogSection;
+  label: string;
+  art: BlogArt | null;
   kinds: string[];
   searchText: string;
 };
@@ -181,10 +188,8 @@ export const BLOG_CARDS: readonly BlogCard[] = posts.map((post) => ({
   excerpt: post.excerpt,
   published: post.published,
   topic: post.topic,
-  cover: post.cover,
-  card: post.card,
   readingMinutes: post.readingMinutes,
-  recipe: isRecipePost(post),
+  ...blogLook(post),
   kinds: recipeKinds(post),
   searchText: [post.title, post.excerpt, post.topic.label, post.bodyText.slice(0, 600)].join(" ").toLocaleLowerCase("en"),
 }));

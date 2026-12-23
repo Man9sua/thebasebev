@@ -8,7 +8,7 @@ html :global(.tbb) .title {
   max-width: var(--ds-container);
   margin: 0 auto 12px !important;
   font-size: clamp(1.75rem, 3vw, 2.5rem) !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   text-transform: none !important;
 }
 

@@ -94,27 +94,27 @@ async function typography(page, slug, label) {
     if (slug === "at-home") check(destination.searchParams.get("search") === "at home",
       `${label} At Home: Shop action keeps the At Home search`);
   }
-  await font(main.locator("h1").first(), 900, `${label} ${slug} heading`, { uppercase: true });
-  await font(await firstPainted(main.locator("h2")), 900, `${label} ${slug} section`, { uppercase: true });
+  await font(main.locator("h1").first(), 700, `${label} ${slug} heading`, { uppercase: true });
+  await font(await firstPainted(main.locator("h2")), 700, `${label} ${slug} section`, { uppercase: true });
   await font(await firstPainted(main.locator("p")), [400, 500], `${label} ${slug} body`);
   const actions = main.locator('button, a[class*="button"], a[class*="Button"]')
     .filter({ hasText: /request.*sample|find your distributor|buy online|shop at home|stock it/i });
   await font(await firstPainted(actions), 600, `${label} ${slug} CTA`, { uppercase: true, tracking: true });
-  await font(await firstPainted(main.locator("summary")), 800, `${label} ${slug} FAQ`);
+  await font(await firstPainted(main.locator("summary")), 700, `${label} ${slug} FAQ`);
   const statistic = await firstPainted(main.locator('[class*="statValue"]'));
-  if (statistic) await font(statistic, 900, `${label} ${slug} statistic`);
+  if (statistic) await font(statistic, 700, `${label} ${slug} statistic`);
   for (const subhead of await main.locator("h3").all()) {
-    if (await painted(subhead)) await font(subhead, 800, `${label} ${slug} subheading`);
+    if (await painted(subhead)) await font(subhead, 700, `${label} ${slug} subheading`);
   }
   const cards = main.locator(cardSelector);
   let paintedCards = 0;
   for (const card of await cards.all()) {
     if (!await painted(card)) continue;
-    await font(card, 800, `${label} ${slug} card ${++paintedCards}`);
+    await font(card, 700, `${label} ${slug} card ${++paintedCards}`);
   }
   check(paintedCards > 0, `${label} ${slug}: actual flavour/product card titles checked`);
   check(await page.evaluate(() => Array.from(document.fonts).some((face) =>
-    face.family.replace(/["']/g, "") === "Exo" && face.status === "loaded")), `${label} ${slug}: Exo font face loaded`);
+    face.family.replace(/["']/g, "") === "Exo 2" && face.status === "loaded")), `${label} ${slug}: Exo font face loaded`);
   const geometry = await main.evaluate((element) => {
     const rect = element.getBoundingClientRect();
     return { left: rect.left, right: rect.right, viewport: innerWidth };
@@ -148,8 +148,8 @@ async function critical(page, main, slug, label) {
   const section = (name) => main.getByRole("region", { name, exact: true });
   if (slug === "frappe") {
     const finish = main.locator('[class*="cafeFinish"]');
-    await font(finish.locator("strong"), 800, `${label} Frappe finish heading`);
-    for (const title of await finish.locator("b").all()) await font(title, 800, `${label} Frappe finish subhead`);
+    await font(finish.locator("strong"), 700, `${label} Frappe finish heading`);
+    for (const title of await finish.locator("b").all()) await font(title, 700, `${label} Frappe finish subhead`);
     check(await finish.getByText("Flavour", { exact: true }).count() === 1
       && await finish.getByText("Walls", { exact: true }).count() === 1
       && await finish.getByText("Top", { exact: true }).count() === 1, `${label} Frappe: three café finish instructions`);
@@ -211,7 +211,7 @@ async function critical(page, main, slug, label) {
     const sticks = section("In every stick");
     for (const value of ["1000 mg", "200 mg", "60 mg", "0 g", "5", "Cold"]) {
       const stat = sticks.getByText(value, { exact: true });
-      await font(stat, 900, `${label} Electrolyte statistic ${value}`);
+      await font(stat, 700, `${label} Electrolyte statistic ${value}`);
     }
     const prepare = section("How to prepare");
     check((await prepare.innerText()).includes("300–500 ml"), `${label} Electrolyte: requested dilution range`);
@@ -228,7 +228,7 @@ async function privacyCookies(page, context, label) {
     const element = document.querySelector('[aria-label="Cookies"]');
     return element && Number(getComputedStyle(element).opacity) >= 0.99;
   });
-  await font(banner.locator('[class*="title"]'), 800, `${label} Privacy cookie title`);
+  await font(banner.locator('[class*="title"]'), 700, `${label} Privacy cookie title`);
   await font(banner.locator("p"), 400, `${label} Privacy cookie body`);
   for (const name of ["Accept all", "Reject"]) {
     const button = banner.getByRole("button", { name, exact: true });

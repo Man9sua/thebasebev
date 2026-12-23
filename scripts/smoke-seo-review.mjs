@@ -10,7 +10,7 @@ const failures = [];
 const checks = [];
 const supportRoutes = [
   "/find-your-distributor", "/careers", "/request-samples", "/certificates",
-  "/faq", "/cookie-policy", "/electrolyte",
+  "/faq", "/delivery-returns", "/cookie-policy", "/electrolyte",
 ];
 
 fs.mkdirSync(artifactRoot, { recursive: true });
@@ -111,15 +111,15 @@ async function runViewport(label, viewport) {
       weight: getComputedStyle(element).fontWeight,
     }));
     check(font.family.includes("Exo") && font.weight === String(weight), `${label} ${role}: Exo weight ${weight}`);
-    check(await page.evaluate(() => Array.from(document.fonts).some((face) => face.family.replace(/["']/g, "") === "Exo" && face.status === "loaded")), `${label} ${role}: self-hosted Exo is loaded`);
+    check(await page.evaluate(() => Array.from(document.fonts).some((face) => face.family.replace(/["']/g, "") === "Exo 2" && face.status === "loaded")), `${label} ${role}: self-hosted Exo is loaded`);
   }
 
   async function checkNativeShop() {
     await visit("/shop");
     const cards = page.locator("[data-shop-product]");
     check(await cards.count() === 22, `${label} Shop: all 22 ranges are available`);
-    await checkFont(page.getByRole("heading", { name: "Shop", exact: true }), 900, "Shop heading");
-    await checkFont(cards.first().locator("h2"), 800, "Shop range name");
+    await checkFont(page.getByRole("heading", { name: "Shop", exact: true }), 700, "Shop heading");
+    await checkFont(cards.first().locator("h2"), 700, "Shop range name");
     await checkFont(cards.first().locator("[data-shop-choose]"), 600, "Shop flavour action");
     check(await cards.getByText("-", { exact: true }).count() === 5, label + " Shop: ranges without prices display a dash");
     check(await cards.locator("[data-shop-price]").filter({ hasText: /AED/ }).count() === 17, label + " Shop: approved range prices are visible");
@@ -204,15 +204,15 @@ async function runViewport(label, viewport) {
     await visit("/private-labeling");
     const form = page.locator("#form1855232921");
     await waitForLeadBridge(form);
-    await page.locator("#private-label-formats").getByRole("link").filter({ has: page.getByRole("heading", { name: "Custom product development" }) }).click();
-    await page.waitForFunction(() => document.querySelector('#form1855232921 select[name="product"]')?.value === "Custom product development");
-    check(await form.locator('select[name="product"]').inputValue() === "Custom product development", `${label} private label: chosen format fills brief`);
+    await page.locator("#batch").getByRole("link", { name: "Send these numbers" }).click();
+    check(/^5 outlets, 30 cups a day/.test(await form.locator('textarea[name="text"]').inputValue()), `${label} private label: calculator fills the brief`);
+    await form.locator('select[name="product"]').selectOption("Our own flavour");
     await completeIdentity(form);
     await form.locator('input[name="company"]').fill("THE BASE QA");
-    await form.locator('textarea[name="text"]').fill("Develop a low-sugar cafe beverage in cans.");
+    await form.locator('textarea[name="text"]').fill("Develop a low-sugar cafe beverage.");
     const lead = await failedSubmit(form, "/private-labeling");
     check(lead?.formType === "custom-flavour" && lead?.formName === "Custom flavor for your brand", `${label} private label: preserved Tilda form contract`);
-    check(lead?.product === "Custom product development" && lead?.company === "THE BASE QA" && lead?.message === "Develop a low-sugar cafe beverage in cans.", `${label} private label: selected format, company and brief submitted`);
+    check(lead?.product === "Our own flavour" && lead?.company === "THE BASE QA" && lead?.message === "Develop a low-sugar cafe beverage.", `${label} private label: selected need, company and brief submitted`);
   });
 
   await caseOf("about", async () => {
@@ -458,8 +458,8 @@ async function runViewport(label, viewport) {
     await caseOf(`${slug}-faq`, async () => {
       await visit(`/${slug}`);
       const details = page.locator("section[aria-labelledby='product-faq-title'] details");
-      await checkFont(details.first().locator("summary"), 800, `${slug} FAQ question`);
-      if (slug === "jam") await checkFont(page.locator("main").getByText("Strawberry Watermelon", { exact: true }).first(), 800, "Jam flavour name");
+      await checkFont(details.first().locator("summary"), 700, `${slug} FAQ question`);
+      if (slug === "jam") await checkFont(page.locator("main").getByText("Strawberry Watermelon", { exact: true }).first(), 700, "Jam flavour name");
       const visible = await details.evaluateAll((nodes) => nodes.map((node) => ({
         question: node.querySelector("summary")?.textContent?.replace(/\+\s*$/, "") ?? "",
         answer: node.querySelector("p")?.textContent ?? "",
@@ -481,7 +481,7 @@ async function runViewport(label, viewport) {
   for (const [route, title] of [["/about-us", "Develop"], ["/rnd", "Cost per cup"], ["/distributors", "Regional"]]) {
     await caseOf(`typography-${route.slice(1)}`, async () => {
       await visit(route);
-      await checkFont(page.locator("main").getByRole("heading", { name: title, exact: true }).first(), 800, `${route} card heading`);
+      await checkFont(page.locator("main").getByRole("heading", { name: title, exact: true }).first(), 700, `${route} card heading`);
     });
   }
 

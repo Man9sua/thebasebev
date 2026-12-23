@@ -1,0 +1,418 @@
+{
+  "validateLeadPayload": {
+    "full valid lead": {
+      "ok": true,
+      "data": {
+        "name": "QA Cafe Owner",
+        "email": "qa@example.com",
+        "phone": "+971500000000",
+        "country": "United Arab Emirates",
+        "company": "QA Cafe",
+        "product": "Chocolate",
+        "message": "Samples please",
+        "formType": "contact",
+        "formName": "Contact Us",
+        "consent": true,
+        "honeypotTripped": false,
+        "landingPage": "https://thebasebev.com/ae?utm_source=chatgpt.com",
+        "submissionPage": "https://thebasebev.com/ae/contacts",
+        "referrer": "https://chatgpt.com/",
+        "utm_source": "chatgpt.com",
+        "utm_medium": "referral",
+        "utm_campaign": null,
+        "utm_content": null,
+        "utm_term": null,
+        "clientTimestamp": "2026-12-23T10:00:00.000Z"
+      }
+    },
+    "not an object": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "payload",
+          "message": "payload must be an object"
+        }
+      ]
+    },
+    "array payload": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "payload",
+          "message": "payload must be an object"
+        }
+      ]
+    },
+    "empty object": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "name",
+          "message": "name is required"
+        },
+        {
+          "field": "email",
+          "message": "email is required"
+        },
+        {
+          "field": "formType",
+          "message": "formType is required"
+        },
+        {
+          "field": "landingPage",
+          "message": "landingPage is required"
+        },
+        {
+          "field": "submissionPage",
+          "message": "submissionPage is required"
+        },
+        {
+          "field": "clientTimestamp",
+          "message": "clientTimestamp is required"
+        }
+      ]
+    },
+    "missing name and email": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "name",
+          "message": "name is required"
+        },
+        {
+          "field": "email",
+          "message": "email is required"
+        }
+      ]
+    },
+    "invalid email": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "email",
+          "message": "email is invalid"
+        }
+      ]
+    },
+    "relative landing page": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "landingPage",
+          "message": "landingPage is invalid"
+        }
+      ]
+    },
+    "ftp submission page": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "submissionPage",
+          "message": "submissionPage is invalid"
+        }
+      ]
+    },
+    "unparsable timestamp": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "clientTimestamp",
+          "message": "clientTimestamp is invalid"
+        }
+      ]
+    },
+    "consent as string": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "consent",
+          "message": "consent must be boolean or null"
+        }
+      ]
+    },
+    "consent null": {
+      "ok": true,
+      "data": {
+        "name": "QA Cafe Owner",
+        "email": "qa@example.com",
+        "phone": "+971500000000",
+        "country": "United Arab Emirates",
+        "company": "QA Cafe",
+        "product": "Chocolate",
+        "message": "Samples please",
+        "formType": "contact",
+        "formName": "Contact Us",
+        "consent": null,
+        "honeypotTripped": false,
+        "landingPage": "https://thebasebev.com/ae?utm_source=chatgpt.com",
+        "submissionPage": "https://thebasebev.com/ae/contacts",
+        "referrer": "https://chatgpt.com/",
+        "utm_source": "chatgpt.com",
+        "utm_medium": "referral",
+        "utm_campaign": null,
+        "utm_content": null,
+        "utm_term": null,
+        "clientTimestamp": "2026-12-23T10:00:00.000Z"
+      }
+    },
+    "consent missing": {
+      "ok": true,
+      "data": {
+        "name": "QA Cafe Owner",
+        "email": "qa@example.com",
+        "phone": "+971500000000",
+        "country": "United Arab Emirates",
+        "company": "QA Cafe",
+        "product": "Chocolate",
+        "message": "Samples please",
+        "formType": "contact",
+        "formName": "Contact Us",
+        "consent": null,
+        "honeypotTripped": false,
+        "landingPage": "https://thebasebev.com/ae?utm_source=chatgpt.com",
+        "submissionPage": "https://thebasebev.com/ae/contacts",
+        "referrer": "https://chatgpt.com/",
+        "utm_source": "chatgpt.com",
+        "utm_medium": "referral",
+        "utm_campaign": null,
+        "utm_content": null,
+        "utm_term": null,
+        "clientTimestamp": "2026-12-23T10:00:00.000Z"
+      }
+    },
+    "unknown formType": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "formType",
+          "message": "formType is not allowed"
+        }
+      ]
+    },
+    "formType from legacy form id": {
+      "ok": true,
+      "data": {
+        "name": "QA Cafe Owner",
+        "email": "qa@example.com",
+        "phone": "+971500000000",
+        "country": "United Arab Emirates",
+        "company": "QA Cafe",
+        "product": "Chocolate",
+        "message": "Samples please",
+        "formType": "partner",
+        "formName": "Partner with Us",
+        "consent": true,
+        "honeypotTripped": false,
+        "landingPage": "https://thebasebev.com/ae?utm_source=chatgpt.com",
+        "submissionPage": "https://thebasebev.com/ae/contacts",
+        "referrer": "https://chatgpt.com/",
+        "utm_source": "chatgpt.com",
+        "utm_medium": "referral",
+        "utm_campaign": null,
+        "utm_content": null,
+        "utm_term": null,
+        "clientTimestamp": "2026-12-23T10:00:00.000Z"
+      }
+    },
+    "formType from form name": {
+      "ok": true,
+      "data": {
+        "name": "QA Cafe Owner",
+        "email": "qa@example.com",
+        "phone": "+971500000000",
+        "country": "United Arab Emirates",
+        "company": "QA Cafe",
+        "product": "Chocolate",
+        "message": "Samples please",
+        "formType": "sample",
+        "formName": "Free Sample",
+        "consent": true,
+        "honeypotTripped": false,
+        "landingPage": "https://thebasebev.com/ae?utm_source=chatgpt.com",
+        "submissionPage": "https://thebasebev.com/ae/contacts",
+        "referrer": "https://chatgpt.com/",
+        "utm_source": "chatgpt.com",
+        "utm_medium": "referral",
+        "utm_campaign": null,
+        "utm_content": null,
+        "utm_term": null,
+        "clientTimestamp": "2026-12-23T10:00:00.000Z"
+      }
+    },
+    "formType unresolvable": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "formType",
+          "message": "formType is required"
+        }
+      ]
+    },
+    "honeypot filled": {
+      "ok": true,
+      "data": {
+        "name": "QA Cafe Owner",
+        "email": "qa@example.com",
+        "phone": "+971500000000",
+        "country": "United Arab Emirates",
+        "company": "QA Cafe",
+        "product": "Chocolate",
+        "message": "Samples please",
+        "formType": "contact",
+        "formName": "Contact Us",
+        "consent": true,
+        "honeypotTripped": true,
+        "landingPage": "https://thebasebev.com/ae?utm_source=chatgpt.com",
+        "submissionPage": "https://thebasebev.com/ae/contacts",
+        "referrer": "https://chatgpt.com/",
+        "utm_source": "chatgpt.com",
+        "utm_medium": "referral",
+        "utm_campaign": null,
+        "utm_content": null,
+        "utm_term": null,
+        "clientTimestamp": "2026-12-23T10:00:00.000Z"
+      }
+    },
+    "honeypot blank": {
+      "ok": true,
+      "data": {
+        "name": "QA Cafe Owner",
+        "email": "qa@example.com",
+        "phone": "+971500000000",
+        "country": "United Arab Emirates",
+        "company": "QA Cafe",
+        "product": "Chocolate",
+        "message": "Samples please",
+        "formType": "contact",
+        "formName": "Contact Us",
+        "consent": true,
+        "honeypotTripped": false,
+        "landingPage": "https://thebasebev.com/ae?utm_source=chatgpt.com",
+        "submissionPage": "https://thebasebev.com/ae/contacts",
+        "referrer": "https://chatgpt.com/",
+        "utm_source": "chatgpt.com",
+        "utm_medium": "referral",
+        "utm_campaign": null,
+        "utm_content": null,
+        "utm_term": null,
+        "clientTimestamp": "2026-12-23T10:00:00.000Z"
+      }
+    },
+    "phone not a string": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "phone",
+          "message": "phone must be a string"
+        }
+      ]
+    },
+    "message too long": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "message",
+          "message": "message is too long"
+        }
+      ]
+    },
+    "name too long": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "name",
+          "message": "name is too long"
+        }
+      ]
+    },
+    "utm not a string": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "utm_campaign",
+          "message": "utm_campaign must be a string or null"
+        }
+      ]
+    },
+    "utm too long": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "utm_term",
+          "message": "utm_term is too long"
+        }
+      ]
+    },
+    "order with items": {
+      "ok": true,
+      "data": {
+        "name": "QA Cafe Owner",
+        "email": "qa@example.com",
+        "phone": "+971500000000",
+        "country": "United Arab Emirates",
+        "company": "QA Cafe",
+        "product": "Chocolate",
+        "message": "Samples please",
+        "formType": "order",
+        "formName": "Place order",
+        "consent": true,
+        "honeypotTripped": false,
+        "landingPage": "https://thebasebev.com/ae?utm_source=chatgpt.com",
+        "submissionPage": "https://thebasebev.com/ae/contacts",
+        "referrer": "https://chatgpt.com/",
+        "utm_source": "chatgpt.com",
+        "utm_medium": "referral",
+        "utm_campaign": null,
+        "utm_content": null,
+        "utm_term": null,
+        "order": {
+          "cartId": "c1",
+          "currency": "AED",
+          "total": 120.5,
+          "items": [
+            {
+              "name": "Chocolate 500 g",
+              "sku": "CH-1",
+              "quantity": 2,
+              "unitPrice": 60.25
+            }
+          ]
+        },
+        "clientTimestamp": "2026-12-23T10:00:00.000Z"
+      }
+    },
+    "order not an object": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "order",
+          "message": "order must be an object"
+        }
+      ]
+    },
+    "order item without name": {
+      "ok": false,
+      "issues": [
+        {
+          "field": "order.items.0.name",
+          "message": "name is required"
+        }
+      ]
+    }
+  },
+  "parseFirstTouchAttribution": {
+    "full attribution": {
+      "landingPage": "https://thebasebev.com/ae",
+      "referrer": "https://chatgpt.com/",
+      "utm_source": "chatgpt.com",
+      "utm_medium": null,
+      "utm_campaign": null,
+      "utm_content": null,
+      "utm_term": null
+    },
+    "relative landing page": null,
+    "missing landing page": null,
+    "utm not a string": null,
+    "not an object": null
+  }
+}

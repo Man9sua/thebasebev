@@ -1,20 +1,21 @@
 "use client";
 
 import { blogBrandCase as brandCase } from "@/lib/brand";
-import Image from "next/image";
 import { PublicLink as Link } from "@/components/site/PublicLink";
 import { SiteLink } from "@/components/site/SiteLink";
 import { Fragment, useMemo, useState, type MouseEvent } from "react";
 import type { BlogCard, BlogTopic } from "@/data/blog";
+import type { BlogSection } from "@/data/blog-look";
+import { BlogArt } from "./BlogArt";
 import { BLOG_PAGE_SIZE, blogPagePath } from "@/lib/blog-paging";
 import styles from "./BlogPage.module.css";
 
 const RECIPE_KINDS = ["hot", "iced", "matcha", "chocolate", "tea", "toppings"] as const;
 type RecipeKind = (typeof RECIPE_KINDS)[number];
-const CTA_EVERY = 6;
+// Whole rows: 2 of 4 drink cards, 2 of 3 text cards.
+const CTA_EVERY: Readonly<Record<BlogSection, number>> = { drinks: 8, business: 6 };
 // Short labels keep search and categories on one row.
 const SHORT_TOPICS: Readonly<Record<string, string>> = {
-  product: "Product",
   supply: "Supply",
   economics: "Menu economics",
   operations: "Operations",
@@ -31,25 +32,18 @@ function displayDate(value: string) {
 }
 
 function PostCard({ post, eager }: { post: BlogCard; eager: boolean }) {
-  const art = post.card ?? post.cover;
+  // Business articles are text cards; their old stock photos stay inside the article.
+  const art = post.section === "drinks" ? post.art : null;
   return (
-    <Link className={styles.post} href={post.path} prefetch={false} data-blog-post data-blog-uid={post.uid}>
-      <span className={styles.art}>
-        {art && (
-          <Image
-            src={art.src}
-            alt={post.cover?.alt ?? ""}
-            width={art.width ?? 600}
-            height={art.height ?? 750}
-            sizes="(max-width: 47.9375rem) 92vw, (max-width: 74.9375rem) 44vw, 22rem"
-            loading={eager ? "eager" : "lazy"}
-            fetchPriority={eager ? "high" : undefined}
-          />
-        )}
-      </span>
+    <Link className={styles.post} href={post.path} prefetch={false} data-blog-post data-blog-uid={post.uid} data-blog-section={post.section}>
+      {art && (
+        <span className={styles.art}>
+          <BlogArt art={art} eager={eager} sizes="(max-width: 47.9375rem) 30vw, (max-width: 74.9375rem) 30vw, 16rem" />
+        </span>
+      )}
       <span className={styles.postBody}>
         <span className={styles.postMeta}>
-          <span>{post.recipe ? "Recipes" : post.topic.label}</span>
+          <span>{post.label}</span>
           <time dateTime={post.published}>{displayDate(post.published)}</time>
         </span>
         <h2>{post.title}</h2>
@@ -74,43 +68,48 @@ function SamplesBand() {
   );
 }
 
-export function BlogPage({ page = 1, posts, topics }: { page?: number; posts: readonly BlogCard[]; topics: readonly BlogTopic[] }) {
+const SECTIONS: readonly { id: BlogSection; label: string }[] = [
+  { id: "drinks", label: "Drinks" },
+  { id: "business", label: "Business" },
+];
+
+export function BlogPage({ page = 1, businessPage, posts, topics }: { page?: number; businessPage: number; posts: readonly BlogCard[]; topics: readonly BlogTopic[] }) {
+  const startOf = (id: BlogSection) => (id === "business" ? businessPage : 1);
   const [query, setQuery] = useState("");
-  const [topic, setTopic] = useState<string>("all");
-  const [kind, setKind] = useState<RecipeKind | null>(null);
+  const section: BlogSection = page >= businessPage ? "business" : "drinks";
+  const [filter, setFilter] = useState<string | null>(null);
+  const [firstPage, setFirstPage] = useState(page);
   const [lastPage, setLastPage] = useState(page);
 
-  const filtered = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase("en");
-    return posts.filter((post) => {
-      if (topic === "recipes") {
-        if (!post.recipe) return false;
-        if (kind && !post.kinds.includes(kind)) return false;
-      } else if (topic !== "all" && post.topic.id !== topic) {
-        return false;
-      }
-      if (!normalizedQuery) return true;
-      return post.searchText.includes(normalizedQuery);
-    });
-  }, [posts, query, topic, kind]);
+  const search = query.trim().toLocaleLowerCase("en");
+  const filtered = useMemo(() => posts.filter((post) => {
+    // Search looks through the whole blog, whichever tab is open.
+    if (search) return post.searchText.includes(search);
+    if (post.section !== section) return false;
+    if (!filter) return true;
+    return section === "drinks" ? post.kinds.includes(filter as RecipeKind) : post.topic.id === filter;
+  }), [posts, search, section, filter]);
 
-  const isFiltered = Boolean(query.trim()) || topic !== "all";
-  const totalPages = Math.max(1, Math.ceil(filtered.length / BLOG_PAGE_SIZE));
+  const isFiltered = Boolean(search || filter);
   // Unfiltered, each URL shows its own page of 12; "Load more" appends the next one.
-  const firstPage = isFiltered ? 1 : page;
-  const shown = filtered.slice((firstPage - 1) * BLOG_PAGE_SIZE, lastPage * BLOG_PAGE_SIZE);
-  const hasMore = lastPage < totalPages;
+  const offset = isFiltered ? 1 : startOf(section);
+  const from = isFiltered ? 1 : firstPage;
+  const shown = filtered.slice((from - offset) * BLOG_PAGE_SIZE, (lastPage - offset + 1) * BLOG_PAGE_SIZE);
+  const hasMore = (lastPage - offset + 1) * BLOG_PAGE_SIZE < filtered.length;
+  const options = section === "drinks"
+    ? RECIPE_KINDS.map((id) => ({ id: id as string, label: id as string }))
+    : topics.filter((topic) => SHORT_TOPICS[topic.id]).map((topic) => ({ id: topic.id, label: SHORT_TOPICS[topic.id] }));
 
-  function choose(next: string) {
-    setTopic(next);
-    setKind(null);
-    setLastPage(1);
+  function choose(nextFilter: string | null) {
+    const start = nextFilter ? 1 : startOf(section);
+    setFilter(nextFilter);
+    setFirstPage(start);
+    setLastPage(start);
   }
 
   function loadMore(event: MouseEvent<HTMLAnchorElement>) {
     event.preventDefault();
-    const next = lastPage + 1;
-    setLastPage(next);
+    setLastPage(lastPage + 1);
     if (!isFiltered) window.history.pushState(null, "", event.currentTarget.href);
   }
 
@@ -118,7 +117,7 @@ export function BlogPage({ page = 1, posts, topics }: { page?: number; posts: re
     <main id="main" className={styles.page} data-blog-page>
       <section className={styles.hero} aria-labelledby="blog-title">
         <h1 id="blog-title">Blog</h1>
-        <p>Recipes and supply notes for cafés.</p>
+        <p>Drink recipes and supply notes for cafés.</p>
       </section>
 
       <section className={styles.content} aria-label="Blog articles">
@@ -133,42 +132,44 @@ export function BlogPage({ page = 1, posts, topics }: { page?: number; posts: re
               type="search"
               value={query}
               onChange={(event) => {
-                setQuery(event.target.value);
-                setLastPage(1);
+                const next = event.target.value;
+                setQuery(next);
+                const start = next.trim() || filter ? 1 : startOf(section);
+                setFirstPage(start);
+                setLastPage(start);
               }}
               placeholder="Search articles"
             />
           </label>
 
-          <div className={styles.filterGroup} role="group" aria-label="Article topics">
-            {[{ id: "all", label: "All" }, { id: "recipes", label: "Recipes" }, ...topics.map((t) => ({ id: t.id, label: SHORT_TOPICS[t.id] ?? t.label }))].map((option) => (
+          <nav className={styles.filterGroup} aria-label="Blog sections">
+            {SECTIONS.map((option) => {
+              const active = !search && section === option.id;
+              return (
+                <SiteLink
+                  key={option.id}
+                  href={blogPagePath(startOf(option.id))}
+                  className={active ? styles.filterActive : styles.filter}
+                  aria-current={active ? "true" : undefined}
+                >
+                  {option.label}
+                </SiteLink>
+              );
+            })}
+          </nav>
+        </div>
+
+        {!search && (
+          <div className={styles.subFilters} role="group" aria-label={section === "drinks" ? "Drink type" : "Article topic"}>
+            {options.map((option) => (
               <button
                 key={option.id}
                 type="button"
-                className={topic === option.id ? styles.filterActive : styles.filter}
-                onClick={() => choose(option.id)}
-                aria-pressed={topic === option.id}
+                className={filter === option.id ? styles.subActive : styles.sub}
+                onClick={() => choose(filter === option.id ? null : option.id)}
+                aria-pressed={filter === option.id}
               >
                 {option.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {topic === "recipes" && (
-          <div className={styles.subFilters} role="group" aria-label="Recipe type">
-            {RECIPE_KINDS.map((option) => (
-              <button
-                key={option}
-                type="button"
-                className={kind === option ? styles.subActive : styles.sub}
-                onClick={() => {
-                  setKind(kind === option ? null : option);
-                  setLastPage(1);
-                }}
-                aria-pressed={kind === option}
-              >
-                {option}
               </button>
             ))}
           </div>
@@ -183,7 +184,7 @@ export function BlogPage({ page = 1, posts, topics }: { page?: number; posts: re
               type="button"
               onClick={() => {
                 setQuery("");
-                choose("all");
+                choose(null);
               }}
             >
               Clear filters
@@ -192,10 +193,10 @@ export function BlogPage({ page = 1, posts, topics }: { page?: number; posts: re
         )}
 
         {shown.length > 0 && (
-          <div className={styles.grid} data-blog-grid>
+          <div className={styles.grid} data-blog-grid data-text-only={shown.every((post) => post.section === "business")}>
             {shown.map((post, index) => (
               <Fragment key={post.uid}>
-                {index > 0 && index % CTA_EVERY === 0 && <SamplesBand />}
+                {index > 0 && index % CTA_EVERY[section] === 0 && <SamplesBand />}
                 <PostCard post={post} eager={index < 4} />
               </Fragment>
             ))}
@@ -210,7 +211,7 @@ export function BlogPage({ page = 1, posts, topics }: { page?: number; posts: re
         )}
 
         <nav className={styles.pager} aria-label="Blog pages">
-          {!isFiltered && firstPage > 1 && (
+          {!isFiltered && firstPage > startOf(section) && (
             <Link href={blogPagePath(firstPage - 1)} prefetch={false} className={styles.pagerBack}>
               Newer articles
             </Link>

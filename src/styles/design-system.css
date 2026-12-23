@@ -8,7 +8,7 @@
   --ds-line: #ececec;
   --ds-muted: #676767;
   --ds-whatsapp: var(--ds-ink);
-  --ds-font: var(--tbb-font-exo, "Exo"), "Helvetica Neue", Arial, sans-serif;
+  --ds-font: var(--tbb-font-exo, "Exo 2"), "Helvetica Neue", Arial, sans-serif;
   /* Type scale: phone here, desktop below. Sized for a 13 to 15 inch laptop, where the browser shows about 750 px of height. */
   --ds-h1: 34px;
   --ds-h2: 26px;
@@ -20,6 +20,8 @@
   /* Horizontal padding that keeps every section's content in one centred 1200 px column. */
   --ds-page-pad: max(var(--ds-gutter), calc((100% - var(--ds-container)) / 2));
   --ds-gutter: 16px;
+  /* Top edge of the wave from the logo. */
+  --ds-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 65.74 4.62' preserveAspectRatio='none'%3E%3Cpath d='M0 2.3C24.63-5.92 33.84 11.29 65.74 1.5V4.62H0Z'/%3E%3C/svg%3E");
   --ds-gap: 12px;
   --ds-radius: 16px;
   --ds-btn-h: 48px;
@@ -66,14 +68,14 @@ html .tbb :is(h1, h2, h3) {
 
 html .tbb h1 {
   font-size: var(--ds-h1) !important;
-  font-weight: 900 !important;
-  line-height: 1.05 !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
   text-transform: uppercase !important;
 }
 
 html .tbb h2 {
   font-size: var(--ds-h2) !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   line-height: 1.1 !important;
   text-transform: none !important;
 }
@@ -91,6 +93,22 @@ html .tbb h3 {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ds-muted);
+}
+
+/* The brand wave: the level of the drink in the logo. A dark block marked data-wave starts with
+   it instead of a straight cut. It takes the block's own colour and lies over the section above. */
+[data-wave] { position: relative; }
+[data-wave]::before {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 1px);
+  left: 0;
+  height: clamp(16px, 2.6vw, 40px);
+  background: inherit;
+  content: "";
+  pointer-events: none;
+  -webkit-mask: var(--ds-wave) 0 0 / 100% 100% no-repeat;
+  mask: var(--ds-wave) 0 0 / 100% 100% no-repeat;
 }
 
 /* Links: never browser blue; plain content links are Ink and underlined. */

@@ -143,8 +143,8 @@ export function ShowroomPage({ cupPrice }: { cupPrice: string }) {
       <div className={styles.place}>
         <div>
           <h2>How to find us</h2>
-          <p>Al Quoz Industrial Area 2, Dubai, UAE</p>
-          <p>Monday to Saturday, 9:00 to 18:00. Closed on Sunday.</p>
+          <p>{SITE_FACTS.showroom.address}</p>
+          <p>{SITE_FACTS.showroom.hoursSentence}. Closed on Sunday.</p>
           <a className="ds-btn-secondary ds-btn-sm" href={SITE_FACTS.showroom.directions} target="_blank" rel="noopener">Get directions</a>
         </div>
         <iframe className={styles.map} src={MAP_EMBED} title="Map: The Base showroom, Al Quoz Industrial Area 2, Dubai" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />

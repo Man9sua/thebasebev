@@ -39,7 +39,11 @@ html :global(.tbb) .details { text-decoration: underline !important; }
 .quantity button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: #000; font: inherit; font-size: 22px; cursor: pointer; }
 .quantity button:disabled { opacity: 0.35; cursor: default; }
 .quantity button:focus-visible { outline: 3px solid var(--accent); }
-.quantity output { min-width: 28px; font-size: 18px; font-weight: 700; text-align: center; }
+.quantity input { font-size: 18px; font-weight: 700; }
+.buy > .wide { grid-column: 2 / -1; }
+.amounts:not(:empty) { margin-top: 20px; }
+.amounts + .buy { margin-top: 12px; }
+.buy + .amounts:not(:empty) { margin-top: 12px; }
 html .picker .now { border: 1.5px solid #000; background: transparent; color: #000; }
 
 .bar { position: fixed; z-index: 39; inset: auto 0 0; display: flex; align-items: center; justify-content: flex-end; gap: 28px; padding: 12px var(--ds-page-pad) calc(12px + env(safe-area-inset-bottom, 0px)); background: #fff; box-shadow: 0 -6px 24px rgb(0 0 0 / 0.1); visibility: hidden; transform: translateY(100%); transition: transform 220ms ease, visibility 220ms; }

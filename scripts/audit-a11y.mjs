@@ -19,6 +19,7 @@ const PAGES = [
   "/ae/chocolate",
   "/ae/contacts",
   "/ae/distributors",
+  "/ae/flavour-house",
   "/ae/recipes",
   "/ae/resources",
   "/sa/contacts",

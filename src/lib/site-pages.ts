@@ -590,8 +590,8 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Shop 24 lines of The Base drink ingredients for cafés: matcha, chocolate, frappe, chai, iced tea, sauces. Prices incl. VAT, delivery AED 30.",
   },
   "/private-labeling": {
-    title: "Private Label Beverage Ingredients, Made in UAE | The Base",
-    description: "Your brand, our UAE factory: private label powders, purées and sauces across 24 product lines. Custom recipes, HACCP, ISO 22000 and Halal certified production.",
+    title: "Private Label & Drink Development for Cafés | The Base",
+    description: "Drinks for your café, chain or brand, made in our UAE factory. Your pack from 300 pouches per flavour, your own flavour from 500 kg.",
   },
   "/contacts": {
     title: "Contact The Base | Beverage Ingredients Supplier, Dubai",
@@ -633,11 +633,13 @@ const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/electrolyte", title: "Electrolyte Drink Mix for HoReCa & Retail | The Base", description: "Electrolyte drink mixes for hydration menus, hospitality and retail. Explore the range and request specifications or samples from The Base in UAE." },
   { route: "/find-your-distributor", title: "Find Your Distributor | The Base", description: "Find The Base beverage supply contacts across 26 countries. Contact our UAE team, request samples or enquire about distribution in your country." },
   { route: "/quick-order", title: "Quick Order: All Products and Prices | The Base", description: "Order The Base drink ingredients from one page: every product with a price, quantities next to it. UAE delivery AED 30, free from AED 500." },
+  { route: "/flavour-house", title: "Flavour House: Flavours & Plant Extracts for Drinks | The Base", description: "Flavours and 50+ plant extracts for syrups, premixes and drinks: spices, citrus, herbs, hops, berry powders. Samples and specifications from The Base." },
   { route: "/showroom", title: "Showroom & Tasting in Al Quoz, Dubai | The Base", description: "Book a free tasting at The Base showroom in Al Quoz Industrial Area 2, Dubai. Try our beverage ingredients on a working bar, Monday to Saturday 9:00 to 18:00." },
   { route: "/careers", title: "Careers at The Base | UAE Beverage Manufacturing", description: "Join The Base in UAE. Tell us about your experience in production, quality, logistics, sales, marketing or beverage development." },
   { route: "/request-samples", title: "Free Beverage Samples in UAE | The Base", description: "Request free samples of The Base beverage bases for your café, hotel or chain. Dosage and recipe cards included, delivered in the UAE in two to three working days." },
   { route: "/certificates", title: "Quality & Certificates | The Base", description: "Learn about The Base quality standards, HACCP and Halal documentation. Request product-specific certificates and specifications from our team." },
-  { route: "/faq", title: "Frequently Asked Questions | The Base", description: "Answers about The Base beverage production, private label, custom R&D, samples, storage and distribution." },
+  { route: "/faq", title: "Frequently Asked Questions | The Base", description: "How to pay, get a tax invoice and return a product. UAE delivery AED 30, free from AED 500. Plus allergens, samples and private label." },
+  { route: "/delivery-returns", title: "Delivery and Returns in the UAE | The Base", description: "UAE delivery AED 30, free from AED 500, next day for most orders. Return a defective product within 7 days. How to report a problem with your order." },
   { route: "/cookie-policy", title: "Cookie Policy | The Base", description: "How The Base uses necessary storage, analytics and marketing consent. Manage your cookie preferences at any time." },
   {
     route: "/puree",

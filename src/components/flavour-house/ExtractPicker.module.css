@@ -1,0 +1,46 @@
+.picker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 40px; align-items: start; margin-top: 32px; }
+
+/* The chosen group stays in view while the options scroll. */
+.show { position: sticky; top: calc(var(--tbb-header-h, 72px) + 24px); overflow: hidden; border-radius: 24px; color: #fff; transition: background-color 260ms ease; }
+.swatch { min-height: min(440px, 48vh); box-sizing: border-box; padding: 36px 32px 8px; animation: arrive 260ms ease; }
+@keyframes arrive { from { opacity: 0; } }
+html :global(.tbb) .big { margin: 0 !important; font-size: clamp(34px, 3.4vw, 52px); font-weight: 700; line-height: 1.05 !important; }
+.items { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.items li { padding: 6px 12px; border-radius: 999px; background: rgb(255 255 255 / 0.16); font-size: 15px; line-height: 1.3; }
+.numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 20px 28px 28px; background: #fff; color: #111; }
+.numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
+.numbers dt { color: var(--soft); font-size: 16px; line-height: 1.3; }
+.numbers dd { margin: 0; font-size: clamp(18px, 1.7vw, 26px); font-weight: 700; line-height: 1.1; }
+
+html :global(.tbb) .choose h3 { font-size: clamp(28px, 2.8vw, 38px) !important; }
+html :global(.tbb) .choose p { margin: 8px 0 0 !important; font-size: 17px; line-height: 1.45 !important; }
+html :global(.tbb) .choose .note, html :global(.tbb) .choose .small { color: var(--soft); }
+html :global(.tbb) .choose .delivery { font-weight: 600; }
+html :global(.tbb) .choose .small { font-size: 15px; }
+
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; min-width: 0; margin: 24px 0 0; padding: 0; border: 0; }
+.option { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 18px 12px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px #8b8683; }
+.option[data-chosen] { box-shadow: inset 0 0 0 3px #000; }
+.option label { display: contents; cursor: pointer; }
+/* The whole card is the radio. */
+.option label::after { position: absolute; inset: 0; border-radius: inherit; content: ""; }
+.option input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; pointer-events: none; }
+.option:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.label, .count { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.label { overflow-wrap: anywhere; }
+.formats { color: var(--soft); font-size: 15px; }
+
+.buy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 24px; }
+html .picker .ghost { border: 1.5px solid #000; background: transparent; color: #000; }
+
+@media (max-width: 1099px) { .options { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) {
+  .picker { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+  .show { position: static; }
+  .swatch { min-height: 0; padding: 24px 20px 8px; }
+  .numbers { padding: 12px 18px 20px; }
+  .numbers dt { font-size: 14px; }
+  .numbers dd { font-size: 18px; }
+  .buy { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .swatch { animation: none; } .show { transition: none; } }

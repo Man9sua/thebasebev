@@ -6,7 +6,9 @@ import Image from "next/image";
 import { PublicLink as Link } from "@/components/site/PublicLink";
 import { Fragment } from "react";
 import { resolveBlogHref, type BlogBlock, type BlogInline, type BlogPost } from "@/data/blog";
+import { blogLook } from "@/data/blog-look";
 import { blogProductCard } from "@/data/blog-products";
+import { BlogArt } from "./BlogArt";
 import { BlogProductCard } from "./BlogProductCard";
 import { BlogShare, BlogStickySamples } from "./BlogArticleClient";
 import { whatsAppHref } from "./blog-contact";
@@ -14,6 +16,7 @@ import type { BlogProductCardData } from "./BlogProductCard";
 import styles from "./BlogArticlePage.module.css";
 import { ChevronLeft } from "@/components/site/Icons";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
+import { SITE_FACTS } from "@/content/site-facts";
 
 export const BLOG_AUTHOR = {
   name: "The Base R&D Lab",
@@ -224,7 +227,7 @@ function HelpBlock({ title }: { title: string }) {
     <section className={styles.help} aria-labelledby="menu-help-title">
       <div>
         <h2 id="menu-help-title">Need help with your menu?</h2>
-        <p>We develop drinks for cafés and chains. Taste them at our Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.</p>
+        <p>We develop drinks for cafés and chains. Taste them at our Al Quoz showroom, {SITE_FACTS.showroom.hoursSentence}.</p>
       </div>
       <div className={styles.helpActions}>
         <a className={styles.helpPrimary} href={whatsAppHref(`Hi, I read your article ${title} and need help with our drinks menu`)} target="_blank" rel="noreferrer noopener">
@@ -239,6 +242,7 @@ function HelpBlock({ title }: { title: string }) {
 }
 
 export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relatedPosts: BlogPost[] }) {
+  const look = blogLook(post);
   const url = publicUrl(post.seo.canonical || `${SITE_ORIGIN}${post.path}`);
   const products = (post.products ?? []).map(blogProductCard).filter((card) => card !== null);
   const fullBody = isClosingCta(post.body.at(-1)) ? post.body.slice(0, -1) : post.body;
@@ -294,16 +298,9 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
 
         <div className={styles.layout} data-has-products={products.length > 0}>
           <div className={styles.main}>
-            {post.cover && (
-              <div className={styles.cover}>
-                <Image
-                  src={post.cover.src}
-                  alt={post.cover.alt}
-                  width={post.cover.width ?? 1200}
-                  height={post.cover.height ?? 1500}
-                  sizes="(max-width: 47.9375rem) 92vw, 40rem"
-                  priority
-                />
+            {look.art && (
+              <div className={look.art.kind === "drink" ? styles.coverDrink : styles.cover}>
+                <BlogArt art={look.art} eager sizes="(max-width: 47.9375rem) 92vw, 40rem" />
               </div>
             )}
             <div className={styles.body} data-blog-article-body>
@@ -344,16 +341,16 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
               <h2 id="related-articles-title" className={styles.relatedHeading}>Related articles</h2>
               <div className={styles.relatedGrid}>
                 {relatedPosts.map((related) => {
-                  const art = related.card ?? related.cover;
+                  const { section, label, art } = blogLook(related);
                   return (
                     <Link key={related.uid} className={styles.relatedLink} href={related.path} prefetch={false}>
-                      {art && (
+                      {art && section === "drinks" && (
                         <span className={styles.relatedArt}>
-                          <Image src={art.src} alt="" width={art.width ?? 600} height={art.height ?? 750} sizes="(max-width: 47.9375rem) 92vw, 20rem" loading="lazy" />
+                          <BlogArt art={art} sizes="(max-width: 47.9375rem) 92vw, 20rem" />
                         </span>
                       )}
                       <span className={styles.relatedCopy}>
-                        <span className={styles.relatedTopic}>{related.topic.label}</span>
+                        <span className={styles.relatedTopic}>{label}</span>
                         <span className={styles.relatedTitle}>{related.title}</span>
                       </span>
                     </Link>

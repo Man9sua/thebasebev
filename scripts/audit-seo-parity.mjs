@@ -19,7 +19,7 @@ function publicUrl(value) {
 }
 const expectedSitemapRoutes =
   28 + readNativeRoutes().length + glossaryContent.entries.length + blogContent.posts.length;
-const addedRoutes = new Set(["/electrolyte", "/find-your-distributor", "/careers", "/request-samples", "/certificates", "/faq", "/cookie-policy"]);
+const addedRoutes = new Set(["/electrolyte", "/find-your-distributor", "/careers", "/request-samples", "/certificates", "/faq", "/delivery-returns", "/cookie-policy"]);
 
 function decodeHtml(value = "") {
   return value

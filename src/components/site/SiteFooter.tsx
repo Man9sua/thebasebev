@@ -61,11 +61,13 @@ const COLUMNS = [
     { label: "Quick order", href: "/quick-order" },
     { label: "Free samples", href: "/request-samples" },
     { label: "Recipes", href: "/recipes" },
+    { label: "Delivery and returns", href: "/delivery-returns" },
   ] },
   { title: "For business", links: [
     { label: "Distributors", href: "/distributors" },
     { label: "Private label", href: "/private-labeling" },
     { label: "R&D", href: "/rnd" },
+    { label: "Flavour House", href: "/flavour-house" },
     { label: "Showroom", href: "/showroom" },
   ] },
   { title: "Company", links: [
@@ -89,7 +91,7 @@ export function SiteFooter() {
 
   return (
     <>
-    <footer data-surface="dark" className={styles.footer}>
+    <footer data-surface="dark" data-wave className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.columns}>
           {COLUMNS.map((column) => (

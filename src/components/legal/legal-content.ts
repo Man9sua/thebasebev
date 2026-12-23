@@ -1,3 +1,6 @@
+import { SITE_FACTS } from "@/content/site-facts";
+import { UAE_DELIVERY_FEE_LABEL, UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-terms";
+
 export type LegalText = { strong?: string; text: string };
 
 export type LegalBlock =
@@ -194,7 +197,7 @@ const TERMS_SECTIONS: { heading: string; paragraphs: string[] }[] = [
       "Notwithstanding Clause 4 with regards to Availability of Products, and except in case of Force Majeure event or extraordinary circumstances, we shall endeavor to process all orders at the earliest. All orders, except in case of a Force Majeure event, shall be delivered within (1) to (3) working days once the order has been processed.",
       "The delivery shall be made to the shipping address specified in your order.",
       "A valid tracking number is provided for all shipped orders. You shall receive an email to their chosen email address which shall contain the tracking information for your order.",
-      "All orders above AED 99 shall be eligible for free delivery. All orders under AED 99 shall have a delivery charge applicable at the rate of AED 15 per order.",
+      `Product orders of ${UAE_FREE_DELIVERY_FROM_LABEL} or more shall be eligible for free delivery. Orders below ${UAE_FREE_DELIVERY_FROM_LABEL} shall have a delivery charge applicable at the rate of ${UAE_DELIVERY_FEE_LABEL} per order.`,
     ],
   },
   {
@@ -238,7 +241,7 @@ const TERMS_SECTIONS: { heading: string; paragraphs: string[] }[] = [
   {
     heading: "12. SUGGESTIONS/COMPLAINTS",
     paragraphs: [
-      "In the event You would like to submit any suggestion and/or complaint, You can contact our Customer Service at 042-873451. Our representative shall get in touch with you within 24 hours or the earliest working day.",
+      `In the event You would like to submit any suggestion and/or complaint, You can contact our Customer Service at ${SITE_FACTS.phones.office.label}. Our representative shall get in touch with you within 24 hours or the earliest working day.`,
     ],
   },
   {
@@ -281,7 +284,7 @@ const TERMS_SECTIONS: { heading: string; paragraphs: string[] }[] = [
   {
     heading: "18. RETURN AND REFUND POLICY",
     paragraphs: [
-      "If a product purchased is defective and/or of low quality, You can return the product in its original condition and packing within (07) days of receipt by contacting the Customer Service at 042-873451. Any claim brought to the Company:",
+      `If a product purchased is defective and/or of low quality, You can return the product in its original condition and packing within (07) days of receipt by contacting the Customer Service at ${SITE_FACTS.phones.office.label}. Any claim brought to the Company:`,
       "• upon the completion of limitation period of (07) days of receipt,",
       "• for partially used or opened packages, shall not be eligible for Return or Refund.",
       "This Clause 18 sets forth your sole and exclusive right to refund.",

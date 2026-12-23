@@ -12,6 +12,7 @@ import { useCountryCode } from "@/components/site/useCountryCode";
 import { ChevronLeft, Lock, Plus, Trash } from "@/components/site/Icons";
 import { getCheckoutProductId } from "@/data/catalog";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
+import { wholeBoxes } from "@/lib/carton";
 import { getShopProduct, SHOP_MAX_QUANTITY } from "@/data/shop";
 import { addCartItem, removeCartItem, setCartItemQuantity } from "@/lib/cart-store";
 import { rememberOrder } from "@/lib/last-order";
@@ -522,7 +523,7 @@ export function CheckoutPage() {
                     : embedded ? <EmbeddedPayment key={embedded.clientSecret} publishableKey={paymentConfig.publishableKey!} clientSecret={embedded.clientSecret}
                       onEvent={onEmbeddedEvent} onError={setEmbeddedError} />
                       : <p className={styles.embeddedLoading} role="status">Loading secure payment…</p>}
-                  <p className={styles.terms}>By placing the order you agree to the <SiteLink href={`/${country.toLowerCase()}/terms`}>Terms</SiteLink> and <SiteLink href={`/${country.toLowerCase()}/privacy`}>Privacy Policy</SiteLink>.</p>
+                  <p className={styles.terms}>By placing the order you agree to the <SiteLink href={`/${country.toLowerCase()}/terms`}>Terms</SiteLink> and <SiteLink href={`/${country.toLowerCase()}/privacy`}>Privacy Policy</SiteLink>. See <SiteLink href={`/${country.toLowerCase()}/delivery-returns`}>delivery and returns</SiteLink>.</p>
                 </section>
               )}
             </div>
@@ -538,7 +539,7 @@ export function CheckoutPage() {
                         <div className={styles.thumb}><ShopPackImage product={line.product} flavor={line.flavor} sizes="64px" /></div>
                         <div className={styles.lineCopy}>
                           <h3 className={styles.lineName}>{lineTitle(line.product.name, line.flavor)}</h3>
-                          <p className={styles.lineMeta}>{getShopPackLabel(line.slug, line.flavor) ?? line.product.format}</p>
+                          <p className={styles.lineMeta}>{[getShopPackLabel(line.slug, line.flavor) ?? line.product.format, wholeBoxes(line.slug, line.quantity)].filter(Boolean).join(", ")}</p>
                           <div className={styles.lineControls}>
                             <div className={styles.quantity} role="group" aria-label={`${label} quantity`}>
                               <button type="button" disabled={pending} aria-label={`Decrease ${label} quantity`} onClick={() => setCartItemQuantity(line.slug, line.flavor, line.quantity - 1)}>−</button>
@@ -599,7 +600,7 @@ export function CheckoutPage() {
                     {hostedMode && paymentConfig.loaded && !paymentConfig.ready && <p className={styles.note} role="status">Card payment is temporarily unavailable. Your basket has been kept.</p>}
                     {error && <p className={styles.error} role="alert">{error}</p>}
                     <button className="ds-btn-primary" type="submit" disabled={pending || (hostedMode && !paymentConfig.ready)}>{pending ? "Please wait…" : cta}</button>
-                    <p className={styles.terms}>By placing the order you agree to the <SiteLink href={`/${country.toLowerCase()}/terms`}>Terms</SiteLink> and <SiteLink href={`/${country.toLowerCase()}/privacy`}>Privacy Policy</SiteLink>.</p>
+                    <p className={styles.terms}>By placing the order you agree to the <SiteLink href={`/${country.toLowerCase()}/terms`}>Terms</SiteLink> and <SiteLink href={`/${country.toLowerCase()}/privacy`}>Privacy Policy</SiteLink>. See <SiteLink href={`/${country.toLowerCase()}/delivery-returns`}>delivery and returns</SiteLink>.</p>
                   </div>
                 )}
               </section>
