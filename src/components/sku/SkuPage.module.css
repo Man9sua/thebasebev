@@ -548,6 +548,13 @@
 
 /* Phones, drink photo only: H1 first, a smaller drink right under it, then the buy box. */
 .topDrink { }
+
+/* No photo yet: one column, so the summary does not sit beside an empty half. */
+.topTextOnly { grid-template-columns: minmax(0, 1fr); max-width: 44rem; margin-inline: 0 auto; }
+.topTextOnly .gallery { display: none; }
+/* Editors still need to see which frames are missing, so ?preview=1 keeps the column. */
+:global(html[data-preview]) .topTextOnly { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); max-width: none; }
+:global(html[data-preview]) .topTextOnly .gallery { display: grid; }
 @media (max-width: 52rem) {
   .topDrink { row-gap: 12px; }
   .topDrink .summary { display: contents; }

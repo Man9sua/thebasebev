@@ -95,7 +95,11 @@ function build(raw: SkuContent): SkuPage {
     missing,
     // Search and the sitemap need a page worth landing on: the front pack shot
     // carries the name, pack and flavour, and the copy below it is already real.
-    listable: Boolean(gallery[0].src),
+    // A product someone can actually buy qualifies on its own. Twenty-nine of
+    // them had a price and a working buy box and were still kept out of the
+    // sitemap and marked noindex, because their pack shot has not been taken
+    // yet. A product that cannot be found is worse than one photographed later.
+    listable: Boolean(gallery[0].src) || sellable,
     // The Merchant Center feed is stricter — a shopping result without a price
     // or a back-of-pack shot gets disapproved.
     complete: missing.filter((item) => item !== "nutrition facts").length === 0,

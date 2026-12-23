@@ -67,6 +67,11 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
   const hasNutritionTable = Boolean(content.nutrition || LINE_NUTRITION[content.line]?.[0]);
   const extra = page.gallery.slice(1).filter((frame) => frame.src && !(hasNutritionTable && frame.label === "Nutrition facts"));
   const drinkLead = !front && Boolean(drinkPhoto);
+  // A flavour whose own pack shot is not taken yet, on a line with no drink
+  // photo either: the gallery column would be blank, so the text takes the full
+  // width instead. The line's pouch is not borrowed here, because it carries
+  // another flavour's name and this page has a Buy now button under it.
+  const noPhotos = !front && !drinkLead && extra.length === 0;
   // The hero photo is the LCP element: start it from <head>, before the JS chunks.
   if (drinkLead && drinkPhoto) preload(drinkPhoto, { as: "image", imageSrcSet: drinkSrcSet, imageSizes: drinkSizes, fetchPriority: "high" });
   const numbers = ([["Dose", content.numbers.dose], ["Cups per pack", content.numbers.cupsPerPack], ["Prep time", content.numbers.prepTime], ["Shelf life", content.numbers.shelfLife]] as const)
@@ -108,7 +113,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
         <span aria-current="page">{content.name}</span>
       </nav>
 
-      <section className={`${styles.top} ${drinkLead && extra.length === 0 ? styles.topDrink : ""}`}>
+      <section className={`${styles.top} ${drinkLead && extra.length === 0 ? styles.topDrink : ""} ${noPhotos ? styles.topTextOnly : ""}`}>
         <div className={styles.gallery} aria-label="Product photos">
           {front || drinkLead ? (
             <SkuGallery
