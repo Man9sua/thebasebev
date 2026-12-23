@@ -29,10 +29,12 @@ export function SampleRequestFields({ lines }: { lines: readonly SampleLine[] })
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const asked = params.get("line");
+    const flavours = params.get("flavours")?.split(",").map((item) => item.trim().slice(0, 40)).filter(Boolean).slice(0, 3);
     const code = countryCodeFromPath(window.location.pathname);
     const market = MARKETS.find((entry) => entry.code === code.toUpperCase());
     /* eslint-disable react-hooks/set-state-in-effect -- reading the query string once after hydration */
     if (asked && lines.some((line) => line.slug === asked)) setPicked([asked]);
+    if (flavours?.length) setNote(`Flavours: ${flavours.join(", ")}`);
     if (market) setCountry(market.name);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [lines]);

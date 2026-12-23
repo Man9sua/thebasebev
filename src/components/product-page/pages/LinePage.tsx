@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { FaqAccordion, type FaqItem } from "@/components/site/FaqAccordion";
 import { Calendar, Clock, Cup, Leaf } from "@/components/site/Icons";
+import { TasteThree } from "@/components/shop/TasteThree";
 import { ProductAbout } from "@/components/site/ProductAbout";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -199,11 +200,11 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
 
       <section id="flavours" className={styles.section} aria-labelledby="flavours-title">
         <h2 id="flavours-title" className={styles.title}>{t("Choose a flavour")}</h2>
-        <p className={styles.sub}>{options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{groups.length > 0 && ` ${t("Ask us for a price on the rest.")}`}</p>
+        <p className={styles.sub}>{options.length === 0 ? t("Order on WhatsApp. We confirm the stock and the delivery day.") : options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{options.length > 0 && groups.length > 0 && ` ${t("Ask us for a price on the rest.")}`}</p>
         {options.length > 0 && <FlavourPicker line={line} lineName={name} options={options} pack={pack.size} portion={portion} act={styles.act} dark={styles.dark} hero="line-hero" text={lang === "en" ? undefined : pickerText(t, portion)} locale={t.locale} />}
         {groups.length > 0 && (
           <div className={styles.more}>
-            <h3>{t(restCount === 1 ? "{n} more flavour" : "{n} more flavours", { n: restCount })}</h3>
+            <h3>{options.length === 0 ? t("{n} flavours", { n: restCount }) : t(restCount === 1 ? "{n} more flavour" : "{n} more flavours", { n: restCount })}</h3>
             <div className={styles.moreGroups}>
               {groups.map((group) => (
                 <div key={group.title}>
@@ -250,6 +251,8 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
           </div>
         </section>
       )}
+
+      {lang === "en" && <TasteThree line={line} name={name} flavours={options.map((option) => option.flavour)} />}
 
       {CLIENT_REVIEW && (
         <section className={styles.section} aria-label={t("What a client says")}>

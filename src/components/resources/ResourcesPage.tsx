@@ -59,6 +59,7 @@ export function ResourcesPage() {
           <SiteLink href="/resources/tools"><h2>Tools</h2><span>HoReCa cost calculator and menu tools</span></SiteLink>
           <SiteLink href="/knowledge-recipes"><h2>Recipe base</h2><span>Preparation and serving guidance</span></SiteLink>
           <SiteLink href="/downloads"><h2>Catalogue and specifications</h2><span>Product catalogue, ingredients, allergens and nutrition in PDF</span></SiteLink>
+          <SiteLink href="/my-menu"><h2>Recipe cards for your bar</h2><span>Choose your drinks and print the cards or save them as a PDF</span></SiteLink>
           <SiteLink href="/masterclasses"><h2>Masterclasses</h2><span>Free sessions for baristas in Dubai</span></SiteLink>
           <a href="/files/barista-guide.pdf" download><h2>Chef Barista Guide</h2><span>Preparation, dosage and flavour pairing standards. PDF, 6 pages.</span></a>
         </nav>

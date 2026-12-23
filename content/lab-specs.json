@@ -790,6 +790,55 @@
    ],
    "colour_warning": false
   },
+  "GR-016-f100": {
+   "ingredients": "Freeze-dried strawberry (100%)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": null,
+   "nutrition": null,
+   "colour_warning": false
+  },
+  "GR-018-f100": {
+   "ingredients": "Freeze-dried banana (100%)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": null,
+   "nutrition": null,
+   "colour_warning": false
+  },
+  "GR-019-f100": {
+   "ingredients": "Freeze-dried dragon fruit (100%)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": null,
+   "nutrition": null,
+   "colour_warning": false
+  },
+  "GR-020-f100": {
+   "ingredients": "Freeze-dried kiwi (100%)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": null,
+   "nutrition": null,
+   "colour_warning": false
+  },
+  "GR-021-f100": {
+   "ingredients": "Freeze-dried mango (100%)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": null,
+   "nutrition": null,
+   "colour_warning": false
+  },
+  "GR-024-f100": {
+   "ingredients": "Freeze-dried raspberry (100%)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": null,
+   "nutrition": null,
+   "colour_warning": false
+  },
+  "GR-025-f100": {
+   "ingredients": "Freeze-dried honey peach (100%)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": null,
+   "nutrition": null,
+   "colour_warning": false
+  },
   "IT-001-f500": {
    "ingredients": "Sugar, fructose, instant black tea powder, natural lemon extract, acidity regulator (trisodium citrate E331), acid (citric acid E330), antioxidant (ascorbic acid E300), anticaking agent (silicon dioxide E551), nature-identical peach flavouring, colour (sunset yellow E110)",
    "allergens": "May contain traces of milk.",

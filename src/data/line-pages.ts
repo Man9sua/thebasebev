@@ -404,11 +404,11 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
       { flavour: "Strawberry Cubes", label: "Strawberry", note: "For shakes, matcha and chocolate" },
       { flavour: "Mango Cubes", label: "Mango", note: "For iced tea and coconut drinks" },
     ],
-    pack: { size: "50 g pouch", noun: "pouch" },
+    pack: { size: "100 g pouch", noun: "pouch" },
     portion: "drink",
     // One or two grams, so there is no single price for a drink.
     cupPrice: false,
-    numbers: [["25 to 50", "drinks from a pouch"], ["1 to 2 g", "on one drink"], ["18 months", "shelf life"]],
+    numbers: [["50 to 100", "drinks from a pouch"], ["1 to 2 g", "on one drink"], ["18 months", "shelf life"]],
     plainPack: true,
     howTo: "How to finish one drink",
     steps: [{ picture: "blend", value: "Your drink", text: "Make it as usual" }, { picture: "base", value: "1 to 2 g cubes", text: "On foam, cream or ice" }],

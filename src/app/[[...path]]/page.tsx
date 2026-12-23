@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { MarketProvider } from "@/components/site/MarketProvider";
 import { marketPath, pageAlternates } from "@/lib/page-alternates";
 import { SELF_RENDERED_MARKETS } from "@/lib/market-contacts";
@@ -8,19 +9,21 @@ import { DeliveryReturnsPage, FaqPage } from "@/components/help/HelpPages";
 import { HELP_QUESTIONS, PRICE_FAQ } from "@/components/help/help-faq";
 import { CareersSection } from "@/components/about/CareersSection";
 import { ABOUT_FAQS } from "@/components/about/about-faqs";
+import { SITE_FACTS } from "@/content/site-facts";
+import { FlavourHousePage } from "@/components/flavour-house/FlavourHousePage";
 import { DistributorFinderPage } from "@/components/distributor-finder/DistributorFinderPage";
 import { ComparePage } from "@/components/business/ComparePage";
 import { ChainsPage } from "@/components/business/ChainsPage";
 import { DownloadsPage } from "@/components/business/DownloadsPage";
 import { FactoryPage } from "@/components/business/FactoryPage";
 import { MasterclassesPage } from "@/components/business/MasterclassesPage";
+import { MyMenuPage } from "@/components/business/MyMenuPage";
 import { PrivateLabelPage } from "@/components/private-label/PrivateLabelPage";
 import { ResourcesPage } from "@/components/resources/ResourcesPage";
 import { CertificatesPage, CookiePolicyPage, RequestSamplesPage } from "@/components/site/SupportPages";
 import { QuickOrderPage } from "@/components/quick-order/QuickOrderPage";
 import { ShopPage } from "@/components/shop/ShopPage";
 import { ShowroomPage } from "@/components/showroom/ShowroomPage";
-import { FlavourHousePage } from "@/components/flavour-house/FlavourHousePage";
 import { CUP_EXAMPLE } from "@/lib/cup-example";
 import { DistributorsPage } from "@/components/distributors/DistributorsPage";
 import { RndPage } from "@/components/rnd/RndPage";
@@ -87,7 +90,6 @@ import {
   SITE_ORIGIN,
   withoutLegacyRecords,
 } from "@/lib/site-pages";
-import { SITE_FACTS } from "@/content/site-facts";
 
 type RouteProps = {
   params: Promise<{ path?: string[] }>;
@@ -337,6 +339,7 @@ const CRUMB_NAMES: Record<string, string> = {
   "/showroom": "Showroom",
   "/for-chains": "For chains",
   "/factory": "Factory",
+  "/my-menu": "Recipe cards",
   "/base-vs-syrup-vs-scratch": "Base, syrup or scratch",
   "/masterclasses": "Masterclasses",
   "/downloads": "Catalogue and specifications",
@@ -466,13 +469,50 @@ export default async function SiteRoute({ params }: RouteProps) {
   );
 }
 
+// Pages with a component of their own. A new page is one line here and one in NATIVE_ROUTES.
+type OwnPage = { body: () => ReactNode; schema?: (file: string) => readonly string[] };
+const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
+  "/private-labeling": { body: () => <PrivateLabelPage />, schema: getLegacyStructuredData },
+  "/resources": { body: () => <ResourcesPage />, schema: getLegacyStructuredData },
+  // The visible FAQ replaced the Tilda one, so its markup comes from ABOUT_FAQS too.
+  "/about-us": { body: () => <AboutPage />, schema: (file) => [...getLegacyStructuredData(file, { omitFaq: true }), ABOUT_FAQ_SCHEMA] },
+  "/faq": { body: () => <FaqPage />, schema: () => [HELP_FAQ_SCHEMA] },
+  "/find-your-distributor": { body: () => <DistributorFinderPage /> },
+  "/careers": { body: () => <main id="main"><CareersSection standalone /></main> },
+  "/flavour-house": { body: () => <FlavourHousePage /> },
+  "/quick-order": { body: () => <QuickOrderPage /> },
+  "/showroom": { body: () => <main id="main"><ShowroomPage cupPrice={CUP_EXAMPLE.perCup} /></main> },
+  "/for-chains": { body: () => <ChainsPage /> },
+  "/base-vs-syrup-vs-scratch": { body: () => <ComparePage /> },
+  "/factory": { body: () => <FactoryPage /> },
+  "/masterclasses": { body: () => <MasterclassesPage /> },
+  "/my-menu": { body: () => <MyMenuPage /> },
+  "/downloads": { body: () => <DownloadsPage /> },
+  "/request-samples": { body: () => <RequestSamplesPage /> },
+  "/certificates": { body: () => <CertificatesPage /> },
+  "/delivery-returns": { body: () => <DeliveryReturnsPage /> },
+  "/cookie-policy": { body: () => <CookiePolicyPage /> },
+};
+
+/** Header, footer and structured data around a page. */
+function Shell({ schema = [], children }: { schema?: readonly string[]; children: ReactNode }) {
+  return (
+    <div className="tbb">
+      {schema.map((block, index) => <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: block }} />)}
+      <SiteHeader />
+      {children}
+      <SiteFooter />
+    </div>
+  );
+}
+
 async function RouteBody({ params }: RouteProps) {
   const route = normalizeSitePath((await params).path);
-  if (route === "/recipes") return <div className="tbb"><SiteHeader /><RecipesIndexPage /><SiteFooter /></div>;
+  if (route === "/recipes") return <Shell><RecipesIndexPage /></Shell>;
   const recipePage = findRecipe(route);
-  if (recipePage) return <div className="tbb"><SiteHeader /><RecipePage recipe={recipePage} /><SiteFooter /></div>;
+  if (recipePage) return <Shell><RecipePage recipe={recipePage} /></Shell>;
   const recipeLinePage = findRecipeLine(route);
-  if (recipeLinePage) return <div className="tbb"><SiteHeader /><RecipeLinePage line={recipeLinePage} /><SiteFooter /></div>;
+  if (recipeLinePage) return <Shell><RecipeLinePage line={recipeLinePage} /></Shell>;
 
   const skuPage = findSkuPage(route);
   if (skuPage) {
@@ -489,36 +529,30 @@ async function RouteBody({ params }: RouteProps) {
 
   if (glossaryEntry) {
     return (
-      <div className="tbb">
-        <SiteHeader />
+      <Shell>
         <GlossaryArticlePage
           entry={glossaryEntry}
           relatedEntries={getRelatedGlossaryEntries(glossaryEntry)}
         />
-        <SiteFooter />
-      </div>
+      </Shell>
     );
   }
 
   const blogPost = findBlogPostByPath(route);
   if (blogPost) {
     return (
-      <div className="tbb">
-        <SiteHeader />
+      <Shell>
         <BlogArticlePage post={blogPost} relatedPosts={getRelatedBlogPosts(blogPost)} />
-        <SiteFooter />
-      </div>
+      </Shell>
     );
   }
 
   const blogPage = blogPageFromPath(route);
   if (blogPage && blogPage > 1) {
     return (
-      <div className="tbb">
-        <SiteHeader />
+      <Shell>
         <BlogPage key={blogPage} page={blogPage} businessPage={BLOG_BUSINESS_PAGE} posts={BLOG_CARDS} topics={BLOG_TOPICS} />
-        <SiteFooter />
-      </div>
+      </Shell>
     );
   }
 
@@ -527,54 +561,8 @@ async function RouteBody({ params }: RouteProps) {
 
   if (route === "/") return <HomePage />;
 
-  if (route === "/private-labeling" || route === "/resources") {
-    const structuredData = getLegacyStructuredData(page.file);
-    return <div className="tbb">
-      {structuredData.map((block, index) => <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: block }} />)}
-      <SiteHeader />
-      {route === "/private-labeling" ? <PrivateLabelPage /> : <ResourcesPage />}
-      <SiteFooter />
-    </div>;
-  }
-
-  const supportPage = route === "/find-your-distributor" ? <DistributorFinderPage />
-    : route === "/careers" ? <main id="main"><CareersSection standalone /></main>
-    : route === "/quick-order" ? <QuickOrderPage />
-    : route === "/flavour-house" ? <FlavourHousePage />
-    : route === "/showroom" ? <main id="main"><ShowroomPage cupPrice={CUP_EXAMPLE.perCup} /></main>
-    : route === "/for-chains" ? <ChainsPage />
-    : route === "/base-vs-syrup-vs-scratch" ? <ComparePage />
-    : route === "/factory" ? <FactoryPage />
-    : route === "/masterclasses" ? <MasterclassesPage />
-    : route === "/downloads" ? <DownloadsPage />
-    : route === "/request-samples" ? <RequestSamplesPage />
-    : route === "/certificates" ? <CertificatesPage />
-    : route === "/faq" ? <FaqPage />
-    : route === "/delivery-returns" ? <DeliveryReturnsPage />
-    : route === "/cookie-policy" ? <CookiePolicyPage /> : null;
-  if (supportPage) return <div className="tbb">
-    {route === "/faq" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: HELP_FAQ_SCHEMA }} />}
-    <SiteHeader />{supportPage}<SiteFooter />
-  </div>;
-
-  if (route === "/about-us") {
-    // The visible FAQ replaced the Tilda one, so its markup comes from ABOUT_FAQS too.
-    const structuredData = [...getLegacyStructuredData(page.file, { omitFaq: true }), ABOUT_FAQ_SCHEMA];
-    return (
-      <div className="tbb">
-        {structuredData.map((block, index) => (
-          <script
-            key={index}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: block }}
-          />
-        ))}
-        <SiteHeader />
-        <AboutPage />
-        <SiteFooter />
-      </div>
-    );
-  }
+  const ownPage = OWN_PAGES[route];
+  if (ownPage) return <Shell schema={ownPage.schema?.(page.file)}>{ownPage.body()}</Shell>;
 
   if (!page.usesSharedShell) return <LegacyDocument page={page} />;
 
@@ -615,64 +603,37 @@ async function RouteBody({ params }: RouteProps) {
   }
 
   if (route === "/thank-you-form") {
-    const structuredData = getLegacyStructuredData(page.file);
     return (
-      <div className="tbb">
-        {structuredData.map((block, index) => (
-          <script
-            key={index}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: block }}
-          />
-        ))}
-        <SiteHeader />
+      <Shell schema={getLegacyStructuredData(page.file)}>
         <ThankYouPage />
-        <SiteFooter />
-      </div>
+      </Shell>
     );
   }
 
   if (route === "/resources/tools") {
     const runtimePage = withoutLegacyRecords(page, ["rec2429369331", "rec2430603261", ZOOM_CALL_RECORD]);
     return (
-      <div className="tbb">
-        <SiteHeader />
+      <Shell>
         <ToolsPage />
         <LegacyPageShell page={runtimePage} runtimeOnly />
         <ZoomCallBlock />
-        <SiteFooter />
-      </div>
+      </Shell>
     );
   }
 
   if (route === "/resources/glossary" || route === "/resources/blog") {
-    const structuredData = getLegacyStructuredData(page.file);
     return (
-      <div className="tbb">
-        {structuredData.map((block, index) => (
-          <script
-            key={index}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: block }}
-          />
-        ))}
-        <SiteHeader />
+      <Shell schema={getLegacyStructuredData(page.file)}>
         {route === "/resources/blog" ? <BlogPage businessPage={BLOG_BUSINESS_PAGE} posts={BLOG_CARDS} topics={BLOG_TOPICS} /> : <GlossaryPage entries={GLOSSARY_CARDS} />}
-        <SiteFooter />
-      </div>
+      </Shell>
     );
   }
 
   if (route === "/sitemap") {
     return (
-      <div className="tbb">
-        {getLegacyStructuredData(page.file).map((json, index) => (
-          <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />
-        ))}
-        <SiteHeader />
+      <Shell schema={getLegacyStructuredData(page.file)}>
         <SitemapPage />
-        <SiteFooter />
-      </div>
+      </Shell>
     );
   }
 
@@ -680,12 +641,10 @@ async function RouteBody({ params }: RouteProps) {
     const legalRecord = route === "/privacy" ? "rec2430715951" : "rec2546753201";
     const runtimePage = withoutLegacyRecords(page, [legalRecord, ZOOM_CALL_RECORD]);
     return (
-      <div className="tbb">
-        <SiteHeader />
+      <Shell>
         <LegalDocumentPage content={route === "/privacy" ? PRIVACY_POLICY : TERMS_AND_CONDITIONS} />
         <LegacyPageShell page={runtimePage} runtimeOnly />
-        <SiteFooter />
-      </div>
+      </Shell>
     );
   }
 

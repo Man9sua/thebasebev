@@ -4,6 +4,7 @@ import { DistributorsPage } from "@/components/distributors/DistributorsPage";
 import { DeliveryReturnsPage, FaqPage } from "@/components/help/HelpPages";
 import { HELP_QUESTIONS } from "@/components/help/help-faq";
 import { LinePage } from "@/components/product-page/pages/LinePage";
+import { PrivateLabelPage } from "@/components/private-label/PrivateLabelPage";
 import { LINE_HERO } from "@/data/line-hero";
 import { LINE_PAGES } from "@/data/line-pages";
 import { getProduct } from "@/data/products";
@@ -12,7 +13,7 @@ import { translator, type Translator, type TranslatedLanguage } from "@/i18n/tra
 import { pageAlternates } from "@/lib/page-alternates";
 import { SITE_ORIGIN } from "@/lib/site-paths";
 import { breadcrumbList, faqPage } from "@/lib/structured-data";
-import { LanguageContacts, LanguageHome, LanguagePrivateLabel, LanguageSamples, LanguageShop } from "./LanguagePages";
+import { LanguageContacts, LanguageHome, LanguageSamples, LanguageShop } from "./LanguagePages";
 import { LanguageShell } from "./LanguageShell";
 
 type RouteProps = { params: Promise<{ slug?: string[] }> };
@@ -52,7 +53,7 @@ function content(t: Translator, lang: TranslatedLanguage, route: string) {
     case "/": return <LanguageHome t={t} />;
     case "/shop": return <LanguageShop t={t} />;
     case "/distributors": return <DistributorsPage lang={lang} />;
-    case "/private-labeling": return <LanguagePrivateLabel t={t} />;
+    case "/private-labeling": return <PrivateLabelPage lang={lang} />;
     case "/request-samples": return <LanguageSamples t={t} />;
     case "/contacts": return <LanguageContacts t={t} />;
     case "/faq": return <FaqPage lang={lang} />;

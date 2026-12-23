@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ContactFields } from "@/components/forms/ContactFields";
 import base from "@/components/about/AboutPage.module.css";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { PageAnchor } from "@/components/site/PageAnchor";
@@ -150,10 +151,7 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
         <form id="form861442702" className="t-form js-form-proccess" data-success-url={lang === "en" ? "/thank-you-form" : undefined}>
           <input type="hidden" name="tildaspec-formname" value="Partner with Us" />
           <div className={`t-form__inputsbox ${styles.fields}`}>
-            <label><span>{t("Full name")}</span><input name="name" type="text" autoComplete="name" required /></label>
-            <label><span>{t("Company")}</span><input name="company" type="text" autoComplete="organization" required /></label>
-            <label><span>{t("Email")}</span><input name="email" type="email" autoComplete="email" required /></label>
-            <label><span>{t("Phone / WhatsApp")}</span><input name="Phone" type="tel" autoComplete="tel" required /></label>
+            <ContactFields company="required" t={t} />
             <label className={styles.full}><span>{t("Country or territory")}</span><input name="country" type="text" autoComplete="country-name" required /></label>
             <details className={styles.full}>
               <summary>{t("Add details (optional)")}</summary>

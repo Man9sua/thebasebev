@@ -21,6 +21,34 @@
  "at-home|Cordial Dates Cola": [
   "no-milk"
  ],
+ "garnish|Strawberry Cubes": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "garnish|Banana Cubes": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "garnish|Dragon Fruit Cubes": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "garnish|Kiwi Cubes": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "garnish|Mango Cubes": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "garnish|Raspberry Cubes": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "garnish|Honey Peach Cubes": [
+  "no-added-sugar",
+  "no-milk"
+ ],
  "iced-tea|Peach": [
   "no-milk"
  ],

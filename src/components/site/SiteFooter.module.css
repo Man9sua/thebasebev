@@ -48,3 +48,7 @@
   .mark { width: 44px; }
   .meta { flex-basis: 200px; }
 }
+
+/* Long words in Russian and Malay must not push the page sideways on small phones. */
+.column { min-width: 0; }
+.column a { overflow-wrap: anywhere; }

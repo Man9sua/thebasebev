@@ -13,7 +13,7 @@ const CARTONS: Readonly<Record<string, Carton>> = {
   ].map((line) => [line, POUCH_500])),
   tea: { unit: "pack", box: 10 },
   "sugar-free": { unit: "pack", box: 10 },
-  garnish: { unit: "pouch", box: 10 },
+  garnish: { unit: "pouch", box: 8 },
   "at-home": { unit: "pouch", box: 50 },
 };
 

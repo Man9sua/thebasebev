@@ -26,4 +26,8 @@ export function batchFor(outlets: number, cupsPerDay: number, doseGrams: number)
   return { perDay, pack, flavour, advice } as const;
 }
 
-export const duration = ({ days, months }: { days: number; months: number }) => (days < 60 ? `${days} ${days === 1 ? "day" : "days"}` : `${Math.round(months)} months`);
+const IN_ENGLISH = { day: "{n} day", days: "{n} days", months: "{n} months" };
+export function duration({ days, months }: { days: number; months: number }, words: typeof IN_ENGLISH = IN_ENGLISH) {
+  const [text, value] = days < 60 ? [days === 1 ? words.day : words.days, days] : [words.months, Math.round(months)];
+  return text.replace("{n}", String(value));
+}

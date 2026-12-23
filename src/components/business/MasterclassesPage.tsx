@@ -1,5 +1,6 @@
 import base from "@/components/about/AboutPage.module.css";
 import shared from "@/components/private-label/PrivateLabelPage.module.css";
+import { ContactFields } from "@/components/forms/ContactFields";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { PageAnchor } from "@/components/site/PageAnchor";
 import { SiteLink } from "@/components/site/SiteLink";
@@ -61,10 +62,7 @@ export function MasterclassesPage() {
         <form id="form-masterclass" className="t-form js-form-proccess" data-success-url={publicPath("/thank-you-form")}>
           <input type="hidden" name="tildaspec-formname" value="Contact Us" />
           <div className={`t-form__inputsbox ${shared.fields}`}>
-            <label><span>Full name</span><input name="name" type="text" autoComplete="name" required /></label>
-            <label><span>Phone / WhatsApp</span><input name="Phone" type="tel" autoComplete="tel" required /></label>
-            <label><span>Email</span><input name="email" type="email" autoComplete="email" required /></label>
-            <label><span>Café or company</span><input name="company" type="text" autoComplete="organization" /></label>
+            <ContactFields />
             <label className={shared.full}><span>Topic</span><select name="product">{[...TOPICS.map((topic) => topic.title), "Training for my team"].map((item) => <option key={item} value={`Masterclass: ${item}`}>{item}</option>)}</select></label>
             <label className={shared.full}><span>City, number of people, questions</span><textarea name="text" rows={3} /></label>
             <label className={`${shared.consent} ${shared.full}`}><input name="privacy-consent" type="checkbox" value="yes" required /><span>I agree to the <SiteLink href="/privacy" className="ds-link">Privacy Policy</SiteLink>.</span></label>
