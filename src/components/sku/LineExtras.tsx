@@ -1,44 +1,50 @@
+import { ProductPackshot } from "@/components/product/ProductPackshot";
 import { SiteLink } from "@/components/site/SiteLink";
+import { getProductPackshot } from "@/data/product-packshots";
 import { PRODUCTS } from "@/data/products";
-import { LINE_GROUPS, NO_PHOTO_LINES } from "@/lib/line-order";
+import { HIDDEN_LINES, LINE_GROUPS } from "@/lib/line-order";
+import { getShopStartingPriceLabel } from "@/lib/shop-payment";
+import { skuPagesForLine } from "@/lib/sku-pages";
 import styles from "./LineExtras.module.css";
-import type { CSSProperties } from "react";
 
-// Shared lower blocks of every line page (relaunch spec, point 5): matcha base vs
-// pure matcha, ingredients and certificates, custom flavour, related lines.
+// Shared lower blocks of every line page: custom flavour, then four more lines.
 
 function related(line: string) {
   const group = LINE_GROUPS.find((items) => items.includes(line)) ?? [];
   const others = [...group.filter((slug) => slug !== line), ...LINE_GROUPS.flat().filter((slug) => !group.includes(slug))];
-  return others.slice(0, 4).flatMap((slug) => PRODUCTS.filter((product) => product.slug === slug));
+  return others.filter((slug) => !HIDDEN_LINES.has(slug)).slice(0, 4).flatMap((slug) => PRODUCTS.filter((product) => product.slug === slug));
 }
 
-
-
-export function LineExtras({ line, name }: { line: string; name: string }) {
-
+export function LineExtras({ line, name, customFlavour = true }: { line: string; name: string; customFlavour?: boolean }) {
   return (
     <div className={styles.wrap}>
-      <section className={`${styles.section} ${styles.custom}`} aria-labelledby={`custom-${line}`}>
+      {customFlavour && <section className={`${styles.section} ${styles.custom}`} aria-labelledby={`custom-${line}`}>
         <div>
           <h2 id={`custom-${line}`} className={styles.title}>Need your own {name.toLowerCase()} flavour?</h2>
           <p>Our lab develops a custom flavour for your menu or your brand, then our factory makes it. Launch from 15 days, minimum order 500 kg per new product.</p>
         </div>
         <SiteLink href="/rnd#rnd-form" className="ds-btn-primary">Brief our lab</SiteLink>
-      </section>
+      </section>}
 
-      <section className={styles.section} aria-labelledby={`related-${line}`}>
-        <h2 id={`related-${line}`} className={styles.title}>Related lines</h2>
+      <section className={`${styles.section} ${styles.menu}`} aria-labelledby={`related-${line}`}>
+        <h2 id={`related-${line}`} className={styles.title}>More for your menu</h2>
         <ul className={styles.related}>
-          {related(line).map((product) => (
-            <li key={product.slug}>
-              <SiteLink href={product.route}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- 128 px thumbnails ship pre-sized */}
-                <span className={styles.relatedThumb} style={{ "--tint": `var(--line-${product.slug}-tint, var(--ds-cream))` } as CSSProperties}>{!NO_PHOTO_LINES.has(product.slug) ? <img src={`/images/menu-${product.slug}.webp`} alt="" width={72} height={72} loading="lazy" decoding="async" /> : <span className={styles.letter} aria-hidden="true">{product.name.slice(0, 1)}</span>}</span>
-                <span>{product.name}</span>
-              </SiteLink>
-            </li>
-          ))}
+          {related(line).map((product) => {
+            const price = getShopStartingPriceLabel(product.slug);
+            const front = skuPagesForLine(product.slug)[0]?.gallery[0].src?.replace(/01\.webp$/, "01-400.webp");
+            return (
+              <li key={product.slug}>
+                <SiteLink href={product.route}>
+                  {getProductPackshot(product.slug)
+                    ? <ProductPackshot slug={product.slug} sizes="(max-width: 767px) 44vw, 270px" alt="" />
+                    // eslint-disable-next-line @next/next/no-img-element -- pre-sized front photo of the line's first flavour
+                    : front && <img src={front} alt="" width={400} height={400} loading="lazy" decoding="async" />}
+                  <h3>{product.name}</h3>
+                  <span>{price === "-" ? "Price on request" : price}</span>
+                </SiteLink>
+              </li>
+            );
+          })}
         </ul>
       </section>
     </div>

@@ -32,7 +32,7 @@ import { GlossaryPage } from "@/components/resources/GlossaryPage";
 import { ToolsPage } from "@/components/resources/ToolsPage";
 import { ProductDetails } from "@/components/product/ProductDetails";
 import { ProductHero } from "@/components/product/ProductHero";
-import { PRODUCT_PAGE_ASSETS, PRODUCT_PAGES } from "@/components/product-page/registry";
+import { OWN_FLAVOUR_BLOCK, PRODUCT_PAGE_ASSETS, PRODUCT_PAGES } from "@/components/product-page/registry";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { PageIntro } from "@/components/site/PageIntro";
 import { PageOffers } from "@/components/site/PageOffers";
@@ -690,7 +690,7 @@ async function RouteBody({ params }: RouteProps) {
           </>
         )
       )}
-      {product && (RedesignedProduct ? <LineExtras line={product.slug} name={product.name} /> : <SkuList line={product.slug} name={product.name} />)}
+      {product && (RedesignedProduct ? <LineExtras line={product.slug} name={product.name} customFlavour={!OWN_FLAVOUR_BLOCK.has(product.slug)} /> : <SkuList line={product.slug} name={product.name} />)}
       {!page.native && <LegacyPageShell page={shellPage} opensPage={!intro && !product} />}
       {zoomCall && <ZoomCallBlock />}
       <SiteFooter />
