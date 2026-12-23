@@ -627,7 +627,28 @@ test("a mixed order or a sample checkout is rejected before calling Stripe", asy
 test("product quote sums several products and shipping as separate integer amounts", () => {
   const quote = getShopQuote({ kind: "products", country: "AE", shippingMethod: "standard",
     items: [{ slug: "milkshake", flavor: "Vanilla", quantity: 2 }, { slug: "chocolate", flavor: "Hot Chocolate", quantity: 1 }] }, PRICING);
-  assert.deepEqual(quote, { ready: true, subtotal: 15864, shipping: 1234, vat: 0, total: 17098, reason: null, currency: "aed" });
+  assert.deepEqual(quote, { ready: true, subtotal: 15864, shipping: 1234, vat: 0, total: 17098,
+    subtotalIncl: 15864, shippingIncl: 1234, reason: null, currency: "aed" });
+});
+
+// The cart and checkout summaries now print subtotalIncl and shippingIncl above
+// the total, because every price on the site includes VAT. If those two stopped
+// adding up to the total, the customer would be reading an arithmetic error.
+test("the VAT-inclusive figures always add up to the total", () => {
+  const baskets = [
+    [{ slug: "milkshake", flavor: "Vanilla", quantity: 1 }],
+    [{ slug: "milkshake", flavor: "Vanilla", quantity: 3 }, { slug: "chocolate", flavor: "Hot Chocolate", quantity: 2 }],
+    [{ slug: "chocolate", flavor: "Hot Chocolate", quantity: 7 }],
+  ] as const;
+  for (const items of baskets) {
+    for (const rate of [0, 500, 750]) {
+      const quote = getShopQuote({ kind: "products", country: "AE", shippingMethod: "standard", items: [...items] },
+        { ...PRICING, vatRateBps: rate });
+      assert.equal(quote.ready, true);
+      assert.equal(quote.subtotalIncl! + quote.shippingIncl!, quote.total, `rate ${rate}, ${items.length} lines`);
+      assert.equal(quote.subtotalIncl! - quote.subtotal!, quote.vat! - (quote.shippingIncl! - quote.shipping!));
+    }
+  }
 });
 
 test("several products accept current slug aliases including new ranges", async () => {

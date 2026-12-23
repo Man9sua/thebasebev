@@ -11,6 +11,7 @@ import {
   aed,
   calculate,
   lineCost,
+  isAmount,
   newRowId,
   num,
   presetRows,
@@ -21,12 +22,13 @@ import {
 } from "./calculator/calc-model";
 import { pageMarket } from "@/lib/market-preference";
 import { PrintSummary, PRINT_CSS } from "./calculator/PrintSummary";
+import { trackEvent } from "@/lib/tracking";
 import styles from "./ToolsPage.module.css";
 
 const subscribeNoop = () => () => {};
 
 function printSummary() {
-  ((window as { dataLayer?: unknown[] }).dataLayer ??= []).push({ event: "calculator_pdf", ...pageMarket(window.location.pathname) });
+  trackEvent("calculator_pdf", pageMarket(window.location.pathname));
   window.print();
 }
 
@@ -89,7 +91,7 @@ export function ToolsPage() {
   const saveTime = signed(result.saveHours, `${result.saveHours.toFixed(1)} ${T.hours}`);
 
   return (
-    <main className={styles.page} data-tools-page>
+    <main id="main" className={styles.page} data-tools-page>
       <div className={styles.inner}>
         <div className={styles.intro}>
           <h1 className={styles.title}>{T.title}</h1>
@@ -242,6 +244,7 @@ export function ToolsPage() {
                 type="text"
                 inputMode="decimal"
                 autoComplete="off"
+                aria-invalid={!isAmount(price)}
                 value={price}
                 onChange={(event) => setPrice(event.target.value)}
               />
@@ -298,6 +301,7 @@ export function ToolsPage() {
                   type="text"
                   inputMode="numeric"
                   autoComplete="off"
+                  aria-invalid={!isAmount(perDay)}
                   value={perDay}
                   onChange={(event) => setPerDay(event.target.value)}
                 />
@@ -409,6 +413,7 @@ function NumberCell({
           inputMode="decimal"
           autoComplete="off"
           aria-label={a11yLabel}
+          aria-invalid={!isAmount(value)}
           value={value}
           onChange={(event) => onChange(event.target.value)}
         />
@@ -441,6 +446,7 @@ function PercentBox({
         inputMode="decimal"
         autoComplete="off"
         aria-label={ariaLabel}
+        aria-invalid={!isAmount(value)}
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />
@@ -472,6 +478,7 @@ function CmpInput({
         type="text"
         inputMode={numeric ? "numeric" : "decimal"}
         autoComplete="off"
+        aria-invalid={!isAmount(value)}
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />

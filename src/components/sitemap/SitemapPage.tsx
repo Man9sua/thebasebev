@@ -89,7 +89,7 @@ function SitemapLinkList({ links }: { links: readonly SitemapLink[] }) {
 
 export function SitemapPage() {
   return (
-    <main className={styles.page}>
+    <main id="main" className={styles.page}>
       <div className={styles.container}>
         <header className={styles.intro}>
           <h1>Sitemap</h1>

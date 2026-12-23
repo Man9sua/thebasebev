@@ -96,6 +96,13 @@
   gap: clamp(0.75rem, 2vw, 1.5rem);
 }
 
+/* The link to the rest of the matches is not one of the results: as a plain grid
+   child it took a single card-width cell and read like a product. */
+.seeAll {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
 .result {
   display: flex;
   align-items: center;

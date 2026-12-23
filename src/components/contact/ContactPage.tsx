@@ -27,7 +27,7 @@ const FACTS = [
 
 export function ContactPage() {
   return (
-    <main className={styles.page}>
+    <main id="main" className={styles.page}>
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h1 className={styles.title}>

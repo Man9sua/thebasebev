@@ -132,7 +132,7 @@ const faq: Question[] = [
 export function JamPage({ product }: ProductPageProps) {
 
   return (
-    <main
+    <main id="main"
       className={styles.page}
       style={
         {

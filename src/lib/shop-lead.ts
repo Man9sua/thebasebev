@@ -2,6 +2,7 @@ import { getFirstTouchAttribution } from "@/components/forms/first-touch";
 import { getShopProduct, type ShopKind } from "@/data/shop";
 import { isShopQuantity, SHOP_MAX_LINES } from "./shop-limits";
 import type { CartItem } from "./cart-store";
+import { isTimeout, LEAD_TIMEOUT_MS, timeoutSignal } from "./fetch-timeout";
 import { defaultFormName } from "./lead-forms";
 import { MAX_MESSAGE_LENGTH, MAX_SHORT_TEXT_LENGTH, validateLeadPayload } from "./leads";
 import { trackEvent } from "./tracking";
@@ -72,6 +73,7 @@ export async function submitShopQuoteRequest(input: ShopQuoteRequest): Promise<{
   try {
     const response = await fetch("/api/leads", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(validation.data),
+      signal: timeoutSignal(LEAD_TIMEOUT_MS),
     });
     const result = await response.json().catch(() => null) as { ok?: boolean } | null;
     if (response.ok && result?.ok === true) {
@@ -79,7 +81,10 @@ export async function submitShopQuoteRequest(input: ShopQuoteRequest): Promise<{
       return { ok: true };
     }
     return { ok: false, message: "Your request could not be delivered. Please try again or contact sales@thebasebev.com." };
-  } catch {
+  } catch (reason) {
+    // After a timeout the request may still have landed, so we do not invite a
+    // second one: a duplicate enquiry wastes the manager's morning.
+    if (isTimeout(reason)) return { ok: false, message: "The network is slow and we lost the connection. Your request may still have reached us, so message us on WhatsApp instead of sending it twice." };
     return { ok: false, message: "Your request could not be delivered. Please check your connection and try again." };
   }
 }

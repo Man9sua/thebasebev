@@ -123,26 +123,64 @@
 .heroNav {
   position: absolute;
   left: 50%;
-  bottom: 16px;
+  bottom: 8px;
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 2px;
   transform: translateX(-50%);
 }
 
+/* The dot stays 10px, but the thing a finger has to hit is 24px: the button is
+   transparent and the dot is drawn inside it. */
 .heroDot {
-  width: 10px;
-  height: 10px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.45);
+  background: none;
   cursor: pointer;
 }
 
+.heroDot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.45);
+  transition: width var(--tbb-dur-fast, 180ms) var(--tbb-ease, ease);
+}
+
 .heroDot[data-active] {
+  width: 42px;
+}
+
+.heroDot[data-active]::before {
   width: 28px;
   border-radius: 5px;
   background: #fff;
+}
+
+/* Slides move on their own, so there has to be a way to stop them. */
+.heroPause {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.2);
+  color: inherit;
+  cursor: pointer;
+}
+
+.heroPause svg {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
 }
 
 /* Buttons */
@@ -304,6 +342,8 @@
 }
 
 .productPrice { font-size: 17px; font-weight: 700; }
+/* The amount is the number being compared; the tax basis is a footnote on it. */
+.productVat { color: var(--h-muted); font-size: 13px; font-weight: 400; }
 .productExcl { color: var(--h-muted); font-size: 13px; }
 
 .addButton {
@@ -540,8 +580,8 @@
 .heroTitle { color: var(--slide-ink, #fff) !important; font-weight: 900 !important; }
 .heroGlass { filter: drop-shadow(0 24px 28px rgb(0 0 0 / 0.18)); }
 .heroSlide .heroActions :global(.ds-btn-secondary) { color: inherit; }
-.heroDot { background: color-mix(in srgb, currentColor 35%, transparent); }
-.heroDot[data-active] { background: currentColor; }
+.heroDot::before { background: color-mix(in srgb, currentColor 35%, transparent); }
+.heroDot[data-active]::before { background: currentColor; }
 .heroNav { color: #fff; }
 
 
@@ -559,7 +599,16 @@
 /* Why a manufacturer: four huge numbers. */
 .numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 32px auto 0; padding: 0; list-style: none; }
 .numbers li { display: grid; gap: 12px; align-content: start; }
-.numbers :global(.v2-num) { white-space: nowrap; }
+@media (max-width: 1100px) { .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; } }
+
+/* These four are the only numbers carrying a word, and the pair stays on one
+   line, so the pair — not the digits — has to fit the column. At 768px the grid
+   went to four columns and the number to 72px at the same moment: "26 countries"
+   needs 237px and the column was 152px, which is what pushed the page sideways.
+   Two columns now hold to 1100px, and the size follows the column from there.
+   The .home prefix outranks .tbb .v2-num, which otherwise ties on specificity. */
+.home .numbers :global(.v2-num) { white-space: nowrap; font-size: clamp(34px, 9vw, 72px); }
+@media (min-width: 1101px) { .home .numbers :global(.v2-num) { font-size: clamp(56px, 5.6vw, 72px); } }
 .unit { margin-left: 8px; font-size: 0.4em; font-weight: 800; text-transform: none; letter-spacing: 0; }
 
 /* For your business: full-width link rows with 1 px dividers. */
@@ -581,7 +630,6 @@
 
 @media (max-width: 767px) {
   .heroSlide { grid-template-columns: minmax(0, 1fr); padding-block: 32px 56px; }
-  .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
   .row { grid-template-columns: 1fr 24px; gap: 6px 16px; padding: 20px 0; }
   .rowTitle { grid-column: 1; }
   .rowText { grid-column: 1; grid-row: 2; }

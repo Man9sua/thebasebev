@@ -17,6 +17,19 @@ body.t-body {
   font-weight: var(--tbb-font-weight-body);
 }
 
+/* On a phone the consent banner is a fixed bar across the bottom, so while it is
+   up it covers the last 88px of the page: at the foot of the home page that was
+   two product links, the WhatsApp button and Get a quote, with no way to scroll
+   them clear. The padding lasts exactly as long as the banner is in the document,
+   with no JavaScript, because the banner is on screen before hydration. Its 88px
+   is set in CookieConsent.module.css; the two have to agree. */
+@media (max-width: 767px) {
+  body:has(> section[aria-label="Cookies"]) {
+    padding-bottom: 88px;
+    scroll-padding-bottom: 88px;
+  }
+}
+
 button {
   font-family: var(--tbb-font-button);
   font-weight: var(--tbb-font-weight-button);

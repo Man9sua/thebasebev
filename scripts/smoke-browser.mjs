@@ -5,9 +5,10 @@ import { mockAnalyticsCollection } from "./mock-analytics-collection.mjs";
 
 const baseUrl = (process.argv[2] ?? "http://127.0.0.1:3000").replace(/\/$/, "");
 const baseOrigin = new URL(baseUrl).origin;
-const chromePath =
-  process.env.CHROME_PATH ??
-  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+// Written against a Windows dev machine, which is part of why this script was
+// never wired into CI: there is no Chrome at that path on a Linux runner, so
+// without CHROME_PATH we use the chromium Playwright installs.
+const chromePath = process.env.CHROME_PATH;
 const artifactRoot = path.resolve(".visual-artifacts");
 const firstTouchStorageKey = "thebase:first-touch-attribution:v1";
 const BESTSELLERS = "#bestsellers";
@@ -133,7 +134,7 @@ async function checkDistributorFinder(page, label, countryName, countryCode) {
 }
 
 const browser = await chromium.launch({
-  executablePath: chromePath,
+  ...(chromePath ? { executablePath: chromePath } : {}),
   headless: true,
 });
 

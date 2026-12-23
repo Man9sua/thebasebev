@@ -1,6 +1,7 @@
 // Single source of company facts for the site. Change a number here, not in
 // components. Anything not confirmed by the company stays out of this file.
 
+import { UAE_DELIVERY_FEE_LABEL, UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-terms";
 export const SITE_FACTS = {
   brand: "The Base",
   legalName: "The Base Beverage LLC",
@@ -26,6 +27,10 @@ export const SITE_FACTS = {
   annualProductionValue: "3,000 tons",
   launchTime: "Launch from 15 days",
   leadTime: "Lead time from 15 days",
+  // Stocked packs ship next day; the 15 days are production, and printing both
+  // beside each other told a buyer to expect a fortnight for something checkout
+  // promises tomorrow.
+  stockDelivery: "Next-day UAE delivery, Monday to Saturday",
   factory: "Own factory in the UAE",
   certificates: ["HACCP", "ISO 22000", "Halal"] as const,
 
@@ -41,7 +46,7 @@ export const SITE_FACTS = {
   // One delivery text for the whole site (shop, product pages, FAQ).
   delivery: {
     timing: "Orders placed on weekdays are delivered the next day. Weekend orders are delivered in 1–2 days.",
-    uae: "UAE delivery AED 30, free on product orders from AED 500. Orders placed on weekdays are delivered the next day, weekend orders in 1–2 days.",
+    uae: `UAE delivery ${UAE_DELIVERY_FEE_LABEL}, free on product orders from ${UAE_FREE_DELIVERY_FROM_LABEL}. Orders placed on weekdays are delivered the next day, weekend orders in 1–2 days.`,
   },
 
   showroom: {

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { PageAnchor } from "@/components/site/PageAnchor";
 import { SiteLink } from "@/components/site/SiteLink";
 import styles from "./RndPage.module.css";
@@ -77,7 +76,7 @@ const PROJECT_TYPES = ["Custom formula", "Private label", "Reformulation"];
 
 export function RndPage() {
   return (
-    <main className={styles.page}>
+    <main id="main" className={styles.page}>
       <section className={styles.hero} aria-labelledby="rnd-title" data-hero>
         <div className={styles.heroInner}>
           <h1 id="rnd-title" className={styles.heroTitle}>

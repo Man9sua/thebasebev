@@ -9,6 +9,9 @@ const EXTENSIONS = /\.(tsx|ts|json|md)$/;
 const ALLOW = new Set(["src/lib/seo-text.ts"]);
 const BANNED = [
   { re: /·/, name: "middle dot (use a comma or a new line)" },
+  // "cafÃ©" sat on the live site for weeks: UTF-8 bytes read once as Latin-1.
+  // The giveaway is Ã, Â or Ð before a punctuation or symbol character.
+  { re: /[ÃÂÐ][\u0080-\u00bf\u2014\u2019\u00a9\u00ae]/, name: "mojibake (text decoded as Latin-1; retype the character in UTF-8)" },
 ];
 
 function* walk(dir) {

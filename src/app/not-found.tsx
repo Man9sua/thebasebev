@@ -12,7 +12,7 @@ export default function NotFound() {
   return (
     <div className="tbb">
       <SiteHeader />
-      <main className={styles.page}>
+      <main id="main" className={styles.page}>
         <section className={styles.content}>
           <h1 className={styles.title}>Page not found</h1>
           <p>The page may have moved, or the address may be incorrect. Search the site or start from a product line.</p>

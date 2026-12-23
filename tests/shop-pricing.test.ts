@@ -24,7 +24,7 @@ test("approved Excel prices preserve variant, pack size and two-decimal AED amou
 });
 
 test("UAE free delivery starts at exactly AED 500 before VAT", () => {
-  assert.deepEqual(quote(48_000), { ready: true, subtotal: 48_000, shipping: 3000, vat: 2550, total: 53_550, reason: null, currency: "aed" });
+  assert.deepEqual(quote(48_000), { ready: true, subtotal: 48_000, shipping: 3000, vat: 2550, total: 53_550, subtotalIncl: 50_400, shippingIncl: 3150, reason: null, currency: "aed" });
   assert.equal(quote(49_999).shipping, 3000);
   assert.equal(quote(50_000).shipping, 0);
   assert.equal(quote(50_000).total, 52_500);
@@ -41,7 +41,7 @@ test("goods and samples share one delivery; samples never qualify an order for f
 
 test("sample-only flat delivery includes VAT and applies through 5 kg, not beyond", () => {
   const input = { kind: "samples" as const, country: "AE", shippingMethod: "standard" as const, items: [{ ...sample, quantity: 100 }] };
-  assert.deepEqual(getShopQuote(input, pricing(2800)), { ready: true, subtotal: 0, shipping: 3000, vat: 150, total: 3150, reason: null, currency: "aed" });
+  assert.deepEqual(getShopQuote(input, pricing(2800)), { ready: true, subtotal: 0, shipping: 3000, vat: 150, total: 3150, subtotalIncl: 0, shippingIncl: 3150, reason: null, currency: "aed" });
   const tooHeavy = getShopQuote({ ...input, items: [{ ...sample, quantity: 101 }] }, pricing(2800));
   assert.equal(tooHeavy.ready, false);
   assert.equal(tooHeavy.shipping, null);

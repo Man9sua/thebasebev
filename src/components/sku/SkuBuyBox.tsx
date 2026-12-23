@@ -7,7 +7,7 @@ import { useCart } from "@/components/cart/useCart";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
 import { addCartItem } from "@/lib/cart-store";
 import { CART_ADDED_EVENT } from "@/lib/cart-events";
-import { trackAddToCart } from "@/lib/tracking";
+import { trackAddToCart, trackEvent } from "@/lib/tracking";
 import { SITE_FACTS } from "@/content/site-facts";
 import styles from "./SkuPage.module.css";
 
@@ -24,14 +24,6 @@ type Props = {
   packs: Pack[];
   path: string;
 };
-
-type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
-
-function track(event: string, data: Record<string, unknown>) {
-  const target = window as DataLayerWindow;
-  target.dataLayer = target.dataLayer ?? [];
-  target.dataLayer.push({ event, ...data });
-}
 
 // The WhatsApp message carries product, SKU, page and ad source, so sales sees where the lead came from.
 function whatsAppText({ name, sku, path }: Props, quantity: number) {
@@ -55,14 +47,16 @@ export function SkuBuyBox(props: Props) {
   const [added, setAdded] = useState(false);
   const inShop = country === "AE" && props.price !== null && props.sellable;
   const ask = () => {
-    track("whatsapp_click", { item_id: props.sku ?? `${props.line}/${props.flavour}`, page_path: props.path });
+    trackEvent("whatsapp_click", { item_id: props.sku ?? `${props.line}/${props.flavour}`, page_path: props.path });
     window.open(`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(whatsAppText(props, quantity))}`, "_blank", "noopener,noreferrer");
   };
 
   return (
     <div className={styles.buy}>
-      <p className={styles.price}>
-        <strong>{props.price ?? "Price coming soon"}</strong>
+      <p className={props.price ? styles.price : styles.priceOnRequest}>
+        {/* "Price coming soon" in the largest type on the page read as a refusal.
+            Without a price the line is a plain note and the button does the asking. */}
+        <strong>{props.price ?? "Price on request"}</strong>
         {props.priceExcl && <span className={styles.priceExcl}>{props.priceExcl}</span>}
       </p>
       <p className={styles.stock}>{props.sellable ? "Available to order in the UAE" : "Availability: on request"}</p>
@@ -103,9 +97,11 @@ export function SkuBuyBox(props: Props) {
             {added ? "Added to cart" : "Add to cart"}
           </button>
         ) : (
-          <button type="button" className={styles.primary} onClick={ask}>Get price</button>
+          // One button, because "Get price" and "Ask on WhatsApp" both opened
+          // WhatsApp with the same message and only made the choice look real.
+          <button type="button" className={styles.primary} onClick={ask}>Get price on WhatsApp</button>
         )}
-        <button type="button" className={styles.secondary} onClick={ask}>Ask on WhatsApp</button>
+        {inShop && <button type="button" className={styles.secondary} onClick={ask}>Ask on WhatsApp</button>}
       </div>
       {added && (
         <p className={styles.added} role="status">

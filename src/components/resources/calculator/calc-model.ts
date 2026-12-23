@@ -1,3 +1,6 @@
+import { parseAmount } from "@/lib/digits";
+import { UAE_VAT_MULTIPLIER } from "@/lib/uae-terms";
+
 export type Unit = "g" | "ml" | "pc";
 
 export type Row = {
@@ -106,9 +109,16 @@ export const T = {
   remove: "Remove",
 } as const;
 
+// A number the calculator can work with. Garbage counts as zero so the sheet
+// still renders; isAmount tells the field to mark itself, so nobody reads a
+// cost built on a value we quietly dropped.
 export function num(value: string | number): number {
-  const parsed = Number.parseFloat(String(value).replace(",", "."));
-  return Number.isFinite(parsed) ? parsed : 0;
+  if (typeof value === "number") return Number.isFinite(value) ? value : 0;
+  return parseAmount(value) ?? 0;
+}
+
+export function isAmount(value: string) {
+  return value.trim() === "" || parseAmount(value) !== null;
 }
 
 export const aed = (value: number) => `${value.toFixed(2)} AED`;
@@ -133,11 +143,11 @@ export type CalcInput = {
 export function calculate(s: CalcInput) {
   const raw = s.rows.reduce((sum, row) => sum + lineCost(row), 0);
   const cost = raw * (1 + num(s.waste) / 100);
-  const exVat = num(s.price) / 1.05;
+  const exVat = num(s.price) / UAE_VAT_MULTIPLIER;
   const cm = s.delivery ? num(s.commission) / 100 : 0;
   const pct = exVat ? (cost / exVat) * 100 : 0;
   const profit = exVat * (1 - cm) - cost;
-  const suggested = Math.ceil((cost / (s.target / 100) / (1 - cm)) * 1.05 * 2) / 2;
+  const suggested = Math.ceil((cost / (s.target / 100) / (1 - cm)) * UAE_VAT_MULTIPLIER * 2) / 2;
   const verdict: "ok" | "mid" | "bad" = pct <= 30 ? "ok" : pct <= 35 ? "mid" : "bad";
   const days = num(s.perDay) * 30;
   const saveMoney = (num(s.altCost) - cost) * days;

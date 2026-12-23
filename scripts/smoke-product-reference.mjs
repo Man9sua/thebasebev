@@ -31,7 +31,7 @@ function check(ok, message, detail) {
 
 const browser = await chromium.launch({
   headless: true,
-  executablePath: process.env.CHROME_PATH ?? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
 });
 
 async function painted(locator) {

@@ -63,7 +63,7 @@ const COMPANY_LINKS = [
 
 const SUPPORT_LINKS = [
   { label: "Contact Us", href: "/contacts" },
-  { label: "Get a Sample", href: "/contacts?type=samples" },
+  { label: "Get a Sample", href: "/request-samples" },
   { label: "R&D and Private Label", href: "/rnd" },
   { label: "Recipes", href: "/recipes" },
 ] as const;

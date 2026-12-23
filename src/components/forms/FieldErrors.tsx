@@ -7,10 +7,34 @@ import { useEffect } from "react";
 // browser's one-at-a-time tooltip; how and where forms submit is unchanged.
 const CLASS = "ds-field-error";
 
+// An empty contact form said "Please fill in this field." five times over, which
+// tells a screen reader nothing about which field it is on. The label is already
+// the field's name in the visitor's own words, so the message borrows it.
+function fieldName(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): string | null {
+  const label = field.closest("label");
+  const text = [...(label?.childNodes ?? [])]
+    .filter((node) => !(node instanceof HTMLElement && (node.classList.contains(CLASS) || node.matches("input, select, textarea"))))
+    .map((node) => node.textContent ?? "")
+    .join(" ")
+    .replace(/[*:•]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const name = text || field.getAttribute("placeholder") || "";
+  // A long label is a sentence, not a name, and reads worse than the generic line.
+  return name && name.length <= 30 ? name.toLowerCase() : null;
+}
+
+function missingMessage(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) {
+  const name = fieldName(field);
+  if (!name) return "Please fill in this field.";
+  if (field instanceof HTMLSelectElement) return `Choose ${name}.`;
+  return `Enter your ${name}.`;
+}
+
 function message(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) {
   const v = field.validity;
   if (field instanceof HTMLInputElement && field.type === "checkbox") return "Please tick this box to continue.";
-  if (v.valueMissing) return "Please fill in this field.";
+  if (v.valueMissing) return missingMessage(field);
   if (v.typeMismatch && field.type === "email") return "Enter a valid email address.";
   if (v.patternMismatch || v.typeMismatch) return "Please check the format.";
   if (v.tooShort) return "This is too short.";

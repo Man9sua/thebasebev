@@ -25,6 +25,10 @@
           "migrations_dir": "migrations"
         }
       ],
+      "ratelimits": [
+        { "name": "LEAD_RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+        { "name": "REPORT_RATE_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
+      ],
       "vars": {
         "APP_ENV": "staging"
       }
@@ -40,6 +44,10 @@
           "database_id": "359415ea-a600-4a7c-b02a-83b7ee2b454f",
           "migrations_dir": "migrations"
         }
+      ],
+      "ratelimits": [
+        { "name": "LEAD_RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+        { "name": "REPORT_RATE_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
       ],
       "vars": {
         "APP_ENV": "production"

@@ -20,12 +20,10 @@ import { formatShopMoney, SHOP_PAYMENT_PRICING, UAE_DELIVERY_TIMING } from "@/li
 import { Money } from "@/components/shop/Money";
 import { SKU_PAGES, type SkuPage } from "@/lib/sku-pages";
 import styles from "./HomeRelaunch.module.css";
-import { ArrowRight, ShieldCheck, ClipboardCheck, BadgeCheck, Store, Globe } from "@/components/site/Icons";
+import { ArrowRight, Store, Globe } from "@/components/site/Icons";
 import type { CSSProperties } from "react";
 
 const tint = (line: string) => ({ "--tint": `var(--line-${line}-tint, var(--ds-cream))` }) as CSSProperties;
-
-const glass = (line: string, alt: string, width: number, height: number) => ({ src: `/images/glass-${line}.webp`, alt, width, height });
 
 // Drink photos only (no packs) until the new hero shots arrive.
 const SLIDES: readonly HeroSlide[] = [
@@ -94,7 +92,7 @@ const NUMBERS = [
 ] as const;
 
 const BUSINESS = [
-  { title: "Coffee shops", text: "Menu development, free samples and recipes for your bar", href: "/contacts?type=samples" },
+  { title: "Coffee shops", text: "Menu development, free samples and recipes for your bar", href: "/request-samples" },
   { title: "Chains", text: "Signature drinks that taste the same in every branch", href: "/rnd" },
   { title: "Hotels", text: "One supplier for hot and cold drinks, syrups and Cold Foam", href: "/contacts?type=order" },
   { title: "Distributors", text: `Supply in ${SITE_FACTS.countriesLabel}, up to 40% margin`, href: "/distributors" },
@@ -149,7 +147,7 @@ export function HomePage() {
       ))}
 
       <SiteHeader />
-      <main className={`${styles.home} v2`}>
+      <main id="main" className={`${styles.home} v2`}>
         <HomeHero slides={SLIDES} />
 
         <section className={styles.trust} aria-label="Who trusts us">
@@ -210,7 +208,7 @@ export function HomePage() {
                       : shop && <ShopPackImage product={shop} sizes="(max-width: 719px) 46vw, 280px" />}
                   </SiteLink>
                   <SiteLink href={page.path} className={styles.productName}>{page.content.name}</SiteLink>
-                  <span className={styles.productPrice}><Money minor={inclVat(amount)} /> incl. VAT</span>
+                  <span className={styles.productPrice}><Money minor={inclVat(amount)} /><span className={styles.productVat}> incl. VAT</span></span>
                   <span className={styles.productExcl}><Money minor={amount} /> excl. VAT</span>
                   <HomeAddToCart line={page.content.line} flavour={page.content.flavour} name={page.content.name} sku={page.content.sku ?? page.content.id} />
                 </li>

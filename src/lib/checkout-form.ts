@@ -3,6 +3,9 @@
 import { getShopProduct, type ShopProduct } from "@/data/shop";
 import { getShopPackLabel, getShopUnitAmount } from "./shop-payment";
 import type { CartItem } from "./cart-store";
+// A UAE customer typing their own number on an Arabic keyboard would otherwise be
+// told it is not a number at all.
+import { asciiDigits } from "./digits";
 
 export const BUSINESS_TYPES = ["Café", "Restaurant", "Hotel", "Office", "Home", "Other"] as const;
 export const EMIRATES = ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain"] as const;
@@ -11,17 +14,6 @@ export const EMIRATES = ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaim
 
 const UAE_MOBILE = /^5[0-9]\d{7}$/;
 const UAE_MOBILE_PREFIXES = new Set(["50", "52", "53", "54", "55", "56", "57", "58"]);
-
-// An Arabic or Persian keyboard sends ٠١٢ or ۰۱۲, which \d does not match. A UAE
-// customer typing their own number that way would be told it is not a number at all.
-const ARABIC_DIGITS = /[\u0660-\u0669\u06F0-\u06F9]/g;
-
-export function asciiDigits(value: string) {
-  return value.replace(ARABIC_DIGITS, char => {
-    const code = char.charCodeAt(0);
-    return String(code - (code < 0x06f0 ? 0x0660 : 0x06f0));
-  });
-}
 
 // Accepts what people paste: "+971 50…", "00971…", "050…" or "50…". One digit past
 // the nine is kept, not trimmed: a mistyped number has to show, or the customer
