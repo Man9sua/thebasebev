@@ -6,6 +6,10 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import { useCart } from "@/components/cart/useCart";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
+import { AmountTotal, PackAmounts, palletMessage } from "@/components/product/PackAmounts";
+import { QuantityInput } from "@/components/shop/QuantityInput";
+import { isPallet } from "@/lib/carton";
+import { SHOP_MAX_QUANTITY } from "@/lib/shop-limits";
 import { CHECKOUT_HREF, readyToBuy } from "@/lib/buy-now";
 import { addCartItem } from "@/lib/cart-store";
 import { CART_ADDED_EVENT } from "@/lib/cart-events";
@@ -49,12 +53,13 @@ export function SkuBuyBox(props: Props) {
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const inShop = country === "AE" && props.price !== null && props.sellable;
+  const pallet = isPallet(props.line, quantity);
   const buyNow = () => {
     if (readyToBuy(props, quantity, cart.items)) router.push(CHECKOUT_HREF);
   };
   const ask = () => {
     trackEvent("whatsapp_click", { item_id: props.sku ?? `${props.line}/${props.flavour}`, page_path: props.path });
-    window.open(`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(whatsAppText(props, quantity))}`, "_blank", "noopener,noreferrer");
+    window.open(`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(pallet ? palletMessage(props.name, quantity, `/ae${props.path}`) : whatsAppText(props, quantity))}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -78,15 +83,17 @@ export function SkuBuyBox(props: Props) {
 
       <div className={styles.field}>
         <span className={styles.fieldLabel} id="sku-qty">Quantity</span>
+        <PackAmounts line={props.line} quantity={quantity} onChange={setQuantity} />
         <div className={styles.qty} role="group" aria-labelledby="sku-qty">
           <button type="button" aria-label="Decrease quantity" onClick={() => setQuantity((value) => Math.max(1, value - 1))}>−</button>
-          <output aria-live="polite">{quantity}</output>
-          <button type="button" aria-label="Increase quantity" onClick={() => setQuantity((value) => Math.min(99, value + 1))}>+</button>
+          <QuantityInput label="Number of packs" min={1} value={quantity} onChange={setQuantity} />
+          <button type="button" aria-label="Increase quantity" onClick={() => setQuantity((value) => Math.min(SHOP_MAX_QUANTITY, value + 1))}>+</button>
         </div>
+        {inShop && <AmountTotal line={props.line} flavour={props.flavour} quantity={quantity} />}
       </div>
 
       <div className={styles.actions}>
-        {inShop ? (
+        {inShop && !pallet ? (
           <button
             type="button"
             className={styles.primary}
@@ -105,10 +112,10 @@ export function SkuBuyBox(props: Props) {
         ) : (
           // One button, because "Get price" and "Ask on WhatsApp" both opened
           // WhatsApp with the same message and only made the choice look real.
-          <button type="button" className={styles.primary} onClick={ask}>Get price on WhatsApp</button>
+          <button type="button" className={styles.primary} onClick={ask}>{pallet ? "Get a pallet price" : "Get price on WhatsApp"}</button>
         )}
-        {inShop && <button type="button" className={styles.secondary} disabled={!cart.ready} onClick={buyNow}>Buy now</button>}
-        {inShop && <button type="button" className={styles.ask} onClick={ask}>Ask on WhatsApp</button>}
+        {inShop && !pallet && <button type="button" className={styles.secondary} disabled={!cart.ready} onClick={buyNow}>Buy now</button>}
+        {inShop && !pallet && <button type="button" className={styles.ask} onClick={ask}>Ask on WhatsApp</button>}
       </div>
       {added && (
         <p className={styles.added} role="status">
