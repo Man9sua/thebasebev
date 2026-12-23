@@ -727,3 +727,12 @@
 /* Shop products sits close to its neighbours. */
 .home section[aria-labelledby="drinks-title"] { padding-block: 32px; }
 @media (max-width: 760px) { .home section[aria-labelledby="drinks-title"] { padding-block: 24px; } }
+
+/* One button per screen: the second action is a link. */
+.home .heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.home .heroActions > * { width: auto; }
+.home .heroActions .heroLink { padding: 10px 0 !important; color: inherit; font-size: 16px; font-weight: 600; text-decoration: underline !important; text-underline-offset: 4px; }
+
+/* The site button padding squeezed the pause icon to zero width. */
+.home .heroNav .heroPause { box-sizing: border-box; width: 32px !important; min-width: 0 !important; height: 32px !important; min-height: 0 !important; padding: 0 !important; display: grid !important; place-content: center !important; place-items: center !important; }
+.home .heroPause svg { flex: none; width: 10px; min-width: 10px; }

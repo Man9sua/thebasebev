@@ -11,12 +11,12 @@
   "packGrams": 500,
   "gtin": null,
   "description": [
-    "Matcha Hojicha: 20 g matcha base + 200 ml milk, 25 cups from one 500 g pouch.",
+    "Matcha Hojicha: 5 g hojicha base, 20 ml hot water and 180 ml milk, 100 cups from one 500 g pouch.",
     "Steam or shake it with milk, no whisk needed. Shelf life 18 months."
   ],
   "numbers": {
-    "dose": "20 g matcha base + 200 ml milk",
-    "cupsPerPack": "25 cups",
+    "dose": "5 g hojicha base + 20 ml hot water + 180 ml milk",
+    "cupsPerPack": "100 cups",
     "prepTime": "30 sec",
     "shelfLife": "18 months"
   },
@@ -26,16 +26,16 @@
     "frappe": null
   },
   "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "ingredients": "Natural hojicha powder, maltodextrin, stabiliser (guar gum E412).",
+  "allergens": "Contains milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
-    "unitsPerCarton": null,
-    "cartonWeight": null,
-    "cartonSize": null,
-    "pallet": null
+    "unitsPerCarton": 20,
+    "cartonWeight": "10.85 kg",
+    "cartonSize": "357 × 257 × 275 mm",
+    "pallet": "54 cartons, 1,080 packs"
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/matcha-hojicha-500g.pdf",
   "faq": [
     {
       "q": "Does your commercial matcha require specialized cold storage?",

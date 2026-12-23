@@ -16,11 +16,13 @@ for (const [id, lab] of Object.entries(items)) {
   sku.ingredients = `${lab.ingredients}.${lab.colour_warning ? ` ${COLOUR_WARNING}` : ""}`;
   sku.allergens = lab.allergens;
   sku.storage = STORAGE;
-  sku.nutrition = lab.nutrition.map(([label, value, unit]) => ({
+  sku.nutrition = lab.nutrition && lab.nutrition.map(([label, value, unit]) => ({
     label,
     per100g: `${number(value)} ${unit}`,
     ...(lab.serving_g ? { perServing: `${number((value * lab.serving_g) / 100)} ${unit}` } : {}),
   }));
+  // Dose and cups from the lab, only where the site had none or had them wrong.
+  if (lab.numbers) sku.numbers = lab.numbers;
   if (sku.packGrams === 500) sku.packaging = CARTON;
   sku.specSheet = `/files/specs/${sku.slug}.pdf`;
   fs.writeFileSync(file, `${JSON.stringify(sku, null, 2)}\n`);

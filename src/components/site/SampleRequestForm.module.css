@@ -41,7 +41,7 @@
   color: var(--tbb-rd-body);
 }
 
-.field input,
+.field input, .field select,
 .field textarea {
   width: 100%;
   min-height: 3rem;
@@ -57,7 +57,7 @@
   resize: vertical;
 }
 
-.field input:focus-visible,
+.field input:focus-visible, .field select:focus-visible,
 .field textarea:focus-visible {
   outline: 2px solid var(--tbb-rd-ink);
   outline-offset: 1px;

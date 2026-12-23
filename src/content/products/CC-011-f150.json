@@ -14,26 +14,62 @@
     "The same café recipes in 150 g pouches, for guests to make the drink at home."
   ],
   "numbers": {
-    "dose": null,
-    "cupsPerPack": null,
+    "dose": "25 g chocolate base + 150 ml steamed milk",
+    "cupsPerPack": "6 cups",
     "prepTime": null,
-    "shelfLife": null
+    "shelfLife": "18 months"
   },
   "recipes": {
     "hot": null,
     "iced": null,
     "frappe": null
   },
-  "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "nutrition": [
+    {
+      "label": "Energy",
+      "per100g": "358.2 kcal",
+      "perServing": "89.5 kcal"
+    },
+    {
+      "label": "Fat",
+      "per100g": "3.4 g",
+      "perServing": "0.9 g"
+    },
+    {
+      "label": "Saturated fat",
+      "per100g": "2.1 g",
+      "perServing": "0.5 g"
+    },
+    {
+      "label": "Carbohydrates",
+      "per100g": "83.4 g",
+      "perServing": "20.9 g"
+    },
+    {
+      "label": "Sugars",
+      "per100g": "57.5 g",
+      "perServing": "14.4 g"
+    },
+    {
+      "label": "Protein",
+      "per100g": "4.2 g",
+      "perServing": "1.1 g"
+    },
+    {
+      "label": "Sodium",
+      "per100g": "16.7 mg",
+      "perServing": "4.2 mg"
+    }
+  ],
+  "ingredients": "Sugar, maltodextrin, cocoa powder, natural and nature-identical flavourings.",
+  "allergens": "May contain traces of milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
     "unitsPerCarton": null,
     "cartonWeight": null,
     "cartonSize": null,
     "pallet": null
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/at-home-chocolate-strawberry-150g.pdf",
   "faq": []
 }

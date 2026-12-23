@@ -14,26 +14,62 @@
     "The same café recipes in 150 g pouches, for guests to make the drink at home."
   ],
   "numbers": {
-    "dose": null,
-    "cupsPerPack": null,
-    "prepTime": null,
-    "shelfLife": null
+    "dose": "30 g milkshake base + 150 ml milk + 80 g ice",
+    "cupsPerPack": "5 cups",
+    "prepTime": "30 sec",
+    "shelfLife": "18 months"
   },
   "recipes": {
     "hot": null,
     "iced": null,
     "frappe": null
   },
-  "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "nutrition": [
+    {
+      "label": "Energy",
+      "per100g": "411 kcal",
+      "perServing": "123.3 kcal"
+    },
+    {
+      "label": "Fat",
+      "per100g": "11 g",
+      "perServing": "3.3 g"
+    },
+    {
+      "label": "Saturated fat",
+      "per100g": "7.2 g",
+      "perServing": "2.2 g"
+    },
+    {
+      "label": "Carbohydrates",
+      "per100g": "73.7 g",
+      "perServing": "22.1 g"
+    },
+    {
+      "label": "Sugars",
+      "per100g": "59.5 g",
+      "perServing": "17.8 g"
+    },
+    {
+      "label": "Protein",
+      "per100g": "3.3 g",
+      "perServing": "1 g"
+    },
+    {
+      "label": "Sodium",
+      "per100g": "52.5 mg",
+      "perServing": "15.7 mg"
+    }
+  ],
+  "ingredients": "Sugar, cookie crumbs (wheat flour, sugar, glucose syrup, hydrogenated vegetable oil (palm), cocoa powder, cocoa paste, emulsifier (soy lecithin), raising agents (ammonium and sodium bicarbonate), salt), non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), whey powder (milk), alkalised cocoa powder, stabiliser (xanthan gum E415), natural and nature-identical flavourings, anticaking agent (silicon dioxide E551), sweetener (sucralose E955, 0.02%).",
+  "allergens": "Contains milk, wheat and soy.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
     "unitsPerCarton": null,
     "cartonWeight": null,
     "cartonSize": null,
     "pallet": null
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/at-home-milkshake-cookies-cream-150g.pdf",
   "faq": []
 }

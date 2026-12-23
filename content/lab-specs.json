@@ -1,6 +1,131 @@
 {
- "source": "R&D lab: Amazon Product Data Request 08.12.26 and THE BASE SPECIFICATIONS (Partner Kit). Read 23 December 2026.",
+ "source": "R&D lab: Amazon Product Data Request 08.12.26, THE BASE SPECIFICATIONS (Partner Kit) and the PRODUCT SPECIFICATION folders. Read 23 December 2026. Where a milk ingredient is listed but the lab sheet says only \"traces\", the product is declared as containing milk.",
  "items": {
+  "CC-001-f500": {
+   "ingredients": "Maltodextrin, cocoa powder",
+   "allergens": "May contain traces of milk.",
+   "serving_g": null,
+   "nutrition": null,
+   "colour_warning": false
+  },
+  "CC-006-f500": {
+   "ingredients": "Sugar, cocoa powder, maltodextrin, natural and nature-identical flavourings, stabiliser (carboxymethylcellulose E466)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": null,
+   "nutrition": null,
+   "colour_warning": false
+  },
+  "CC-010-f150": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), maltodextrin, skimmed milk powder, cocoa powder, instant coffee powder, natural and nature-identical flavourings, salt, anticaking agent (silicon dioxide E551), stabilisers (carrageenan E407, dipotassium phosphate E340)",
+   "allergens": "Contains milk.",
+   "serving_g": null,
+   "nutrition": null,
+   "colour_warning": false,
+   "numbers": {
+    "dose": "25 g chocolate base + 150 ml steamed milk",
+    "cupsPerPack": "6 cups",
+    "prepTime": null,
+    "shelfLife": "18 months"
+   }
+  },
+  "CC-011-f150": {
+   "ingredients": "Sugar, maltodextrin, cocoa powder, natural and nature-identical flavourings",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 25,
+   "nutrition": [
+    [
+     "Energy",
+     358.15,
+     "kcal"
+    ],
+    [
+     "Fat",
+     3.43,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     2.11,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     83.42,
+     "g"
+    ],
+    [
+     "Sugars",
+     57.45,
+     "g"
+    ],
+    [
+     "Protein",
+     4.23,
+     "g"
+    ],
+    [
+     "Sodium",
+     16.69,
+     "mg"
+    ]
+   ],
+   "colour_warning": false,
+   "numbers": {
+    "dose": "25 g chocolate base + 150 ml steamed milk",
+    "cupsPerPack": "6 cups",
+    "prepTime": null,
+    "shelfLife": "18 months"
+   }
+  },
+  "CC-012-f150": {
+   "ingredients": "Sugar, maltodextrin, cocoa powder, natural and nature-identical flavourings",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 25,
+   "nutrition": [
+    [
+     "Energy",
+     361.42,
+     "kcal"
+    ],
+    [
+     "Fat",
+     3.43,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     2.11,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     84.24,
+     "g"
+    ],
+    [
+     "Sugars",
+     57.45,
+     "g"
+    ],
+    [
+     "Protein",
+     4.23,
+     "g"
+    ],
+    [
+     "Sodium",
+     16.86,
+     "mg"
+    ]
+   ],
+   "colour_warning": false,
+   "numbers": {
+    "dose": "25 g chocolate base + 150 ml steamed milk",
+    "cupsPerPack": "6 cups",
+    "prepTime": null,
+    "shelfLife": "18 months"
+   }
+  },
   "CL-001-f500": {
    "ingredients": "Sugar, whole milk powder, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), instant black tea powder, natural extract (cardamom), sweetener (sucralose E955, 0.02%), colour (sunset yellow E110)",
    "allergens": "Contains milk.",
@@ -87,6 +212,19 @@
    ],
    "colour_warning": true
   },
+  "CL-006-f150": {
+   "ingredients": "Sugar, whole milk powder, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), instant black tea powder, natural spice extract, sweetener (sucralose E955)",
+   "allergens": "Contains milk.",
+   "serving_g": null,
+   "nutrition": null,
+   "colour_warning": false,
+   "numbers": {
+    "dose": "25 g chai base + 150 ml hot water or milk",
+    "cupsPerPack": "6 cups",
+    "prepTime": null,
+    "shelfLife": "18 months"
+   }
+  },
   "CR-006-f500": {
    "ingredients": "Sugar, fructose, acidity regulator (citric acid E330, trisodium citrate E331), antioxidant (ascorbic acid E300), natural extracts (lemon peel, mint), dietary fibre (citrus), nature-identical flavourings, anticaking agent (silicon dioxide E551), sweetener (sucralose E955, 0.05%)",
    "allergens": "May contain traces of milk.",
@@ -172,6 +310,55 @@
     ]
    ],
    "colour_warning": false
+  },
+  "CR-024-F150": {
+   "ingredients": "Sugar, dates powder, acidity regulator (citric acid E330, trisodium citrate E331), natural extracts (lemon peel, mint), natural cola flavouring, antioxidant (ascorbic acid E300), anticaking agent (silicon dioxide E551), beetroot juice powder, colour (caramel E150d)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 15,
+   "nutrition": [
+    [
+     "Energy",
+     351.19,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.16,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.02,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     88.6,
+     "g"
+    ],
+    [
+     "Sugars",
+     87.03,
+     "g"
+    ],
+    [
+     "Protein",
+     0.63,
+     "g"
+    ],
+    [
+     "Sodium",
+     166.86,
+     "mg"
+    ]
+   ],
+   "colour_warning": false,
+   "numbers": {
+    "dose": "15 g cordial base + 100 ml sparkling water + 80 g ice",
+    "cupsPerPack": "10 cups",
+    "prepTime": null,
+    "shelfLife": "18 months"
+   }
   },
   "CRL-001-f500": {
    "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (guar gum E412), nature-identical flavourings, sweetener (sucralose E955, 0.02%)",
@@ -732,6 +919,104 @@
    ],
    "colour_warning": false
   },
+  "IT-021-F150": {
+   "ingredients": "Sugar, fructose, instant black tea powder, natural lemon extract, acidity regulator (citric acid E330, trisodium citrate E331), antioxidant (ascorbic acid E300), anticaking agent (silicon dioxide E551)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 15,
+   "nutrition": [
+    [
+     "Energy",
+     351.99,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     90.25,
+     "g"
+    ],
+    [
+     "Sugars",
+     87.75,
+     "g"
+    ],
+    [
+     "Protein",
+     0.71,
+     "g"
+    ],
+    [
+     "Sodium",
+     166.88,
+     "mg"
+    ]
+   ],
+   "colour_warning": false,
+   "numbers": {
+    "dose": "15 g iced tea base + 100 ml water + 80 g ice",
+    "cupsPerPack": "10 cups",
+    "prepTime": null,
+    "shelfLife": "18 months"
+   }
+  },
+  "IT-022-f150": {
+   "ingredients": "Sugar, fructose, instant black tea powder, natural lemon extract, acidity regulator (trisodium citrate E331), acid (citric acid E330), antioxidant (ascorbic acid E300), anticaking agent (silicon dioxide E551), nature-identical peach flavouring",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 15,
+   "nutrition": [
+    [
+     "Energy",
+     354.86,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     90.99,
+     "g"
+    ],
+    [
+     "Sugars",
+     88.49,
+     "g"
+    ],
+    [
+     "Protein",
+     0.71,
+     "g"
+    ],
+    [
+     "Sodium",
+     166.88,
+     "mg"
+    ]
+   ],
+   "colour_warning": false,
+   "numbers": {
+    "dose": "15 g iced tea base + 100 ml water + 80 g ice",
+    "cupsPerPack": "10 cups",
+    "prepTime": null,
+    "shelfLife": "18 months"
+   }
+  },
   "JM-002-f500": {
    "ingredients": "Sugar, strawberry concentrated juice powder, maltodextrin, dextrose, natural black tea powder, dietary fibre (citrus), nature-identical flavourings, stabiliser (carboxymethylcellulose E466), anticaking agent (silicon dioxide E551), acidity regulator (citric acid E330, trisodium citrate E331), sweetener (sucralose E955, 0.05%), colour (allura red E129)",
    "allergens": "May contain traces of milk.",
@@ -1076,6 +1361,55 @@
    ],
    "colour_warning": false
   },
+  "MS-023-f150": {
+   "ingredients": "Sugar, cookie crumbs (wheat flour, sugar, glucose syrup, hydrogenated vegetable oil (palm), cocoa powder, cocoa paste, emulsifier (soy lecithin), raising agents (ammonium and sodium bicarbonate), salt), non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), whey powder (milk), alkalised cocoa powder, stabiliser (xanthan gum E415), natural and nature-identical flavourings, anticaking agent (silicon dioxide E551), sweetener (sucralose E955, 0.02%)",
+   "allergens": "Contains milk, wheat and soy.",
+   "serving_g": 30,
+   "nutrition": [
+    [
+     "Energy",
+     410.96,
+     "kcal"
+    ],
+    [
+     "Fat",
+     11.03,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     7.17,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     73.72,
+     "g"
+    ],
+    [
+     "Sugars",
+     59.49,
+     "g"
+    ],
+    [
+     "Protein",
+     3.31,
+     "g"
+    ],
+    [
+     "Sodium",
+     52.46,
+     "mg"
+    ]
+   ],
+   "colour_warning": false,
+   "numbers": {
+    "dose": "30 g milkshake base + 150 ml milk + 80 g ice",
+    "cupsPerPack": "5 cups",
+    "prepTime": "30 sec",
+    "shelfLife": "18 months"
+   }
+  },
   "MS-023-f500": {
    "ingredients": "Sugar, cookie crumbs (wheat flour, sugar, glucose syrup, hydrogenated vegetable oil (palm), cocoa powder, cocoa paste, emulsifier (soy lecithin), raising agents (ammonium and sodium bicarbonate), salt), non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), whey powder (milk), alkalised cocoa powder, stabiliser (xanthan gum E415), natural and nature-identical flavourings, anticaking agent (silicon dioxide E551), sweetener (sucralose E955, 0.02%)",
    "allergens": "Contains milk, wheat and soy.",
@@ -1334,6 +1668,55 @@
    ],
    "colour_warning": false
   },
+  "MT-008-f150": {
+   "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, natural matcha powder, nature-identical flavourings, stabiliser (guar gum E412), sweetener (sucralose E955, 0.02%)",
+   "allergens": "Contains milk.",
+   "serving_g": 15,
+   "nutrition": [
+    [
+     "Energy",
+     446.32,
+     "kcal"
+    ],
+    [
+     "Fat",
+     18.62,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     15.52,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     65.32,
+     "g"
+    ],
+    [
+     "Sugars",
+     45.53,
+     "g"
+    ],
+    [
+     "Protein",
+     3.82,
+     "g"
+    ],
+    [
+     "Sodium",
+     29.28,
+     "mg"
+    ]
+   ],
+   "colour_warning": false,
+   "numbers": {
+    "dose": "15 g matcha base + 150 ml steamed milk",
+    "cupsPerPack": "10 cups",
+    "prepTime": null,
+    "shelfLife": "18 months"
+   }
+  },
   "MT-008-f500": {
    "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, natural matcha powder, nature-identical flavourings, stabiliser (guar gum E412), sweetener (sucralose E955, 0.02%)",
    "allergens": "Contains milk.",
@@ -1419,6 +1802,258 @@
     ]
    ],
    "colour_warning": false
+  },
+  "MT-012-f500": {
+   "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, purple yam (ube) powder, nature-identical flavourings, stabiliser (guar gum E412), salt, colour (carmoisine E122, brilliant blue E133)",
+   "allergens": "Contains milk.",
+   "serving_g": 20,
+   "nutrition": [
+    [
+     "Energy",
+     437.39,
+     "kcal"
+    ],
+    [
+     "Fat",
+     16.79,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     14.39,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     70.12,
+     "g"
+    ],
+    [
+     "Sugars",
+     45.65,
+     "g"
+    ],
+    [
+     "Protein",
+     0.49,
+     "g"
+    ],
+    [
+     "Sodium",
+     121.36,
+     "mg"
+    ]
+   ],
+   "colour_warning": true
+  },
+  "MT-015-f150": {
+   "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, natural matcha powder, nature-identical flavourings, stabiliser (guar gum E412), sweetener (sucralose E955, 0.02%)",
+   "allergens": "Contains milk.",
+   "serving_g": 15,
+   "nutrition": [
+    [
+     "Energy",
+     451.11,
+     "kcal"
+    ],
+    [
+     "Fat",
+     18.62,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     15.52,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     66.56,
+     "g"
+    ],
+    [
+     "Sugars",
+     46.77,
+     "g"
+    ],
+    [
+     "Protein",
+     3.82,
+     "g"
+    ],
+    [
+     "Sodium",
+     29.29,
+     "mg"
+    ]
+   ],
+   "colour_warning": false,
+   "numbers": {
+    "dose": "15 g matcha base + 150 ml steamed milk",
+    "cupsPerPack": "10 cups",
+    "prepTime": null,
+    "shelfLife": "18 months"
+   }
+  },
+  "MT-016-f150": {
+   "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, natural butterfly pea powder, natural lemongrass extract, nature-identical flavourings, stabiliser (guar gum E412), sweetener (sucralose E955, 0.02%)",
+   "allergens": "Contains milk.",
+   "serving_g": 15,
+   "nutrition": [
+    [
+     "Energy",
+     440.37,
+     "kcal"
+    ],
+    [
+     "Fat",
+     19.86,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     17.03,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     63.05,
+     "g"
+    ],
+    [
+     "Sugars",
+     45.82,
+     "g"
+    ],
+    [
+     "Protein",
+     0.58,
+     "g"
+    ],
+    [
+     "Sodium",
+     28.84,
+     "mg"
+    ]
+   ],
+   "colour_warning": false,
+   "numbers": {
+    "dose": "15 g matcha base + 150 ml steamed milk",
+    "cupsPerPack": "10 cups",
+    "prepTime": null,
+    "shelfLife": "18 months"
+   }
+  },
+  "MT-017-f150": {
+   "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, natural dragon fruit extract, natural beetroot concentrated juice powder, nature-identical flavourings, stabiliser (guar gum E412), sweetener (sucralose E955, 0.01%)",
+   "allergens": "Contains milk.",
+   "serving_g": 15,
+   "nutrition": [
+    [
+     "Energy",
+     464.32,
+     "kcal"
+    ],
+    [
+     "Fat",
+     19.72,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     16.82,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     68.27,
+     "g"
+    ],
+    [
+     "Sugars",
+     50.07,
+     "g"
+    ],
+    [
+     "Protein",
+     1.05,
+     "g"
+    ],
+    [
+     "Sodium",
+     29.27,
+     "mg"
+    ]
+   ],
+   "colour_warning": false,
+   "numbers": {
+    "dose": "15 g matcha base + 150 ml steamed milk",
+    "cupsPerPack": "10 cups",
+    "prepTime": null,
+    "shelfLife": "18 months"
+   }
+  },
+  "MT-023-f150": {
+   "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, natural matcha powder, nature-identical flavourings, stabiliser (guar gum E412), sweetener (sucralose E955, 0.02%)",
+   "allergens": "Contains milk.",
+   "serving_g": 15,
+   "nutrition": [
+    [
+     "Energy",
+     442.45,
+     "kcal"
+    ],
+    [
+     "Fat",
+     18.62,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     15.52,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     64.32,
+     "g"
+    ],
+    [
+     "Sugars",
+     44.53,
+     "g"
+    ],
+    [
+     "Protein",
+     3.82,
+     "g"
+    ],
+    [
+     "Sodium",
+     29.27,
+     "mg"
+    ]
+   ],
+   "colour_warning": false,
+   "numbers": {
+    "dose": "15 g matcha base + 150 ml steamed milk",
+    "cupsPerPack": "10 cups",
+    "prepTime": null,
+    "shelfLife": "18 months"
+   }
+  },
+  "MT-028-f500": {
+   "ingredients": "Natural hojicha powder, maltodextrin, stabiliser (guar gum E412)",
+   "allergens": "Contains milk.",
+   "serving_g": null,
+   "nutrition": null,
+   "colour_warning": false,
+   "numbers": {
+    "dose": "5 g hojicha base + 20 ml hot water + 180 ml milk",
+    "cupsPerPack": "100 cups",
+    "prepTime": "30 sec",
+    "shelfLife": "18 months"
+   }
   },
   "RF-004-f500": {
    "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (carboxymethylcellulose E466), salt, natural and nature-identical flavourings, sweetener (sucralose E955, 0.015%)",
@@ -2493,6 +3128,13 @@
      "mg"
     ]
    ],
+   "colour_warning": false
+  },
+  "TP-009-f500": {
+   "ingredients": "Whipping powder (fully hydrogenated vegetable fat, glucose syrup solids, emulsifiers, sugar, milk protein, stabilisers), non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), maltodextrin, polydextrose, icing sugar, instant coffee powder, stabilisers (guar gum E412, xanthan gum E415), emulsifier (mono- and diglycerides of fatty acids E471), salt, nature-identical flavourings, anticaking agent (silicon dioxide E551), colour (burnt sugar)",
+   "allergens": "Contains milk.",
+   "serving_g": null,
+   "nutrition": null,
    "colour_warning": false
   },
   "VD-000-f500": {

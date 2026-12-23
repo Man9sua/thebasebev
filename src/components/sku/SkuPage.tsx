@@ -8,7 +8,9 @@ import { madeIn, pairedSkuPages, type SkuPage as SkuPageData } from "@/lib/sku-p
 import { SkuBuyBox } from "./SkuBuyBox";
 import { SkuGallery } from "./SkuGallery";
 import { ProductRecipes } from "@/components/recipes/RecipePages";
+import { cupCost } from "@/lib/cup-cost";
 import { recipesForProduct } from "@/lib/recipes";
+import { LINE_PAGES } from "@/data/line-pages";
 import { getShopProduct } from "@/data/shop";
 import { LINE_HERO } from "@/data/line-hero";
 import { preload } from "react-dom";
@@ -74,7 +76,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
   const noPhotos = !front && !drinkLead && extra.length === 0;
   // The hero photo is the LCP element: start it from <head>, before the JS chunks.
   if (drinkLead && drinkPhoto) preload(drinkPhoto, { as: "image", imageSrcSet: drinkSrcSet, imageSizes: drinkSizes, fetchPriority: "high" });
-  const numbers = ([["Dose", content.numbers.dose], ["Cups per pack", content.numbers.cupsPerPack], ["Prep time", content.numbers.prepTime], ["Shelf life", content.numbers.shelfLife]] as const)
+  const numbers = ([["Base for one cup", cupCost(page)], ["Dose", content.numbers.dose], ["Cups per pack", content.numbers.cupsPerPack], ["Prep time", content.numbers.prepTime], ["Shelf life", content.numbers.shelfLife]] as const)
     .filter(([, value]) => filled(value));
   // Dose, cups and shelf life already stand in the numbers strip above the text.
   const description = content.description
@@ -98,6 +100,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
   ];
   const faq = [...productFaq, ...factFaq].slice(0, 4);
   const productRecipes = recipesForProduct(page);
+  const lineDrinks = productRecipes.length === 0 ? (LINE_PAGES[content.line]?.recipes ?? []).slice(0, 2) : [];
   const paired = pairedSkuPages(page);
 
   return (
@@ -173,6 +176,21 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
         <section className={styles.block}>
           <h2>Recipe</h2>
           <div className={styles.recipes}>{ownRecipes.map(([title, recipe]) => <RecipeCard key={title} title={title} recipe={recipe} />)}</div>
+        </section>
+      ) : lineDrinks.length > 0 ? (
+        <section className={styles.block}>
+          <h2>Drinks from this line</h2>
+          <div className={styles.recipes}>
+            {lineDrinks.map((drink) => (
+              <div key={drink.name} className={styles.recipe}>
+                <h3>{drink.name}</h3>
+                <p className={styles.recipeNote}>{drink.serve}</p>
+                <ul>{drink.rows.map(([name, amount]) => <li key={name}>{name}, {amount}</li>)}</ul>
+                <p>{drink.method}</p>
+              </div>
+            ))}
+          </div>
+          <SiteLink className={styles.textLink} href="/recipes">All recipes</SiteLink>
         </section>
       ) : hasLineRecipe && (
         <p className={styles.recipeLine}>Recipe: see <SiteLink href={`${content.lineRoute}#how-to-prepare`}>{content.lineName} line</SiteLink></p>

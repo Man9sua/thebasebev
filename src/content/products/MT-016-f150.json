@@ -14,26 +14,62 @@
     "The same café recipes in 150 g pouches, for guests to make the drink at home."
   ],
   "numbers": {
-    "dose": null,
-    "cupsPerPack": null,
+    "dose": "15 g matcha base + 150 ml steamed milk",
+    "cupsPerPack": "10 cups",
     "prepTime": null,
-    "shelfLife": null
+    "shelfLife": "18 months"
   },
   "recipes": {
     "hot": null,
     "iced": null,
     "frappe": null
   },
-  "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "nutrition": [
+    {
+      "label": "Energy",
+      "per100g": "440.4 kcal",
+      "perServing": "66.1 kcal"
+    },
+    {
+      "label": "Fat",
+      "per100g": "19.9 g",
+      "perServing": "3 g"
+    },
+    {
+      "label": "Saturated fat",
+      "per100g": "17 g",
+      "perServing": "2.6 g"
+    },
+    {
+      "label": "Carbohydrates",
+      "per100g": "63.1 g",
+      "perServing": "9.5 g"
+    },
+    {
+      "label": "Sugars",
+      "per100g": "45.8 g",
+      "perServing": "6.9 g"
+    },
+    {
+      "label": "Protein",
+      "per100g": "0.6 g",
+      "perServing": "0.1 g"
+    },
+    {
+      "label": "Sodium",
+      "per100g": "28.8 mg",
+      "perServing": "4.3 mg"
+    }
+  ],
+  "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, natural butterfly pea powder, natural lemongrass extract, nature-identical flavourings, stabiliser (guar gum E412), sweetener (sucralose E955, 0.02%).",
+  "allergens": "Contains milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
     "unitsPerCarton": null,
     "cartonWeight": null,
     "cartonSize": null,
     "pallet": null
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/at-home-matcha-blue-150g.pdf",
   "faq": []
 }

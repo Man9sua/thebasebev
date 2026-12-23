@@ -1,11 +1,24 @@
 {
  "chocolate|Hot Chocolate No Sugar": [
-  "no-added-sugar"
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "chocolate|Hot Chocolate": [
+  "no-milk"
+ ],
+ "at-home|Chocolate Strawberry": [
+  "no-milk"
+ ],
+ "at-home|Chocolate Orange": [
+  "no-milk"
  ],
  "cordial|Classic Mojito": [
   "no-milk"
  ],
  "cordial|Red Rose Lemon": [
+  "no-milk"
+ ],
+ "at-home|Cordial Dates Cola": [
   "no-milk"
  ],
  "iced-tea|Peach": [
@@ -17,12 +30,21 @@
  "iced-tea|Green": [
   "no-milk"
  ],
+ "at-home|Iced Tea Lemon": [
+  "no-milk"
+ ],
+ "at-home|Iced Tea Peach": [
+  "no-milk"
+ ],
  "jam|Strawberry Watermelon": [
   "no-milk"
  ],
  "matcha|Pure": [
   "no-added-sugar",
   "no-milk"
+ ],
+ "matcha|Hojicha": [
+  "no-added-sugar"
  ],
  "sugar-free|Amaretto": [
   "no-added-sugar",
