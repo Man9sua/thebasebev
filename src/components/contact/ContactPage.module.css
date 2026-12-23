@@ -471,3 +471,12 @@
 .fact h3 { color: var(--ds-ink, #0e0e0e) !important; }
 .factsTitle { color: var(--ds-ink, #0e0e0e) !important; }
 .facts { max-width: var(--ds-container); }
+
+/* Shown when a legacy ?type= names a request that moved to its own page. */
+.moved {
+  margin: 0;
+  padding: 0.875rem 1rem;
+  border-radius: 12px;
+  background: var(--ds-tint, rgb(0 0 0 / 0.04));
+  font-size: 0.9375rem;
+}

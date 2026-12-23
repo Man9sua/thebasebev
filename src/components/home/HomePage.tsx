@@ -92,7 +92,7 @@ const NUMBERS = [
 ] as const;
 
 const BUSINESS = [
-  { title: "Coffee shops", text: "Menu development, free samples and recipes for your bar", href: "/contacts?type=samples" },
+  { title: "Coffee shops", text: "Menu development, free samples and recipes for your bar", href: "/request-samples" },
   { title: "Chains", text: "Signature drinks that taste the same in every branch", href: "/rnd" },
   { title: "Hotels", text: "One supplier for hot and cold drinks, syrups and Cold Foam", href: "/contacts?type=order" },
   { title: "Distributors", text: `Supply in ${SITE_FACTS.countriesLabel}, up to 40% margin`, href: "/distributors" },
