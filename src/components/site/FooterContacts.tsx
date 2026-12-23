@@ -15,20 +15,20 @@ import { marketContacts } from "@/lib/market-contacts";
  * and would have to hand the call back, which is worse for the customer than
  * no number at all.
  */
-export function FooterContacts({ className }: { className?: string }) {
+export function FooterContacts({ className, text }: { className?: string; text?: { place: string; export: string } }) {
   const country = useCountryCode();
   const contacts = marketContacts(country);
   const local = contacts.company !== null;
 
   const place = local
     ? contacts.address
-    : `${SITE_FACTS.showroom.address}\n${SITE_FACTS.showroom.hours}`;
+    : text?.place ?? `${SITE_FACTS.showroom.address}\n${SITE_FACTS.showroom.hours}`;
 
   const phones = local
     ? [{ href: `tel:${contacts.phone.e164}`, label: contacts.phone.label }]
     : [
         { href: COMPANY.phoneHref, label: SITE_FACTS.phones.sales.label },
-        { href: COMPANY.exportPhoneHref, label: `Export ${SITE_FACTS.phones.export.label}` },
+        { href: COMPANY.exportPhoneHref, label: text ? `${text.export} \u2066${SITE_FACTS.phones.export.label}\u2069` : `Export ${SITE_FACTS.phones.export.label}` },
       ];
 
   return (

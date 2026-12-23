@@ -1,0 +1,35 @@
+{
+  "codes": [
+    "ar",
+    "ru",
+    "ms"
+  ],
+  "lines": [
+    "matcha",
+    "chocolate",
+    "chai-latte",
+    "raf-coffee",
+    "cream-latte",
+    "frappe",
+    "milkshake",
+    "iced-tea",
+    "cordial",
+    "topping",
+    "tea",
+    "sugar-syrup",
+    "sugar-free",
+    "jam",
+    "garnish",
+    "vending"
+  ],
+  "pages": [
+    "/",
+    "/shop",
+    "/distributors",
+    "/private-labeling",
+    "/request-samples",
+    "/contacts",
+    "/faq",
+    "/delivery-returns"
+  ]
+}

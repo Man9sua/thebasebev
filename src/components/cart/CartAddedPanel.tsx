@@ -6,6 +6,7 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { getShopProduct } from "@/data/shop";
 import { formatShopMoney, getShopUnitAmount, SHOP_PAYMENT_PRICING, withVat } from "@/lib/shop-payment";
+import { CART_PANEL_TEXT } from "@/i18n/client-text";
 import { CART_ADDED_EVENT, type CartAddedDetail } from "@/lib/cart-events";
 import { useOverlay } from "@/components/site/useOverlay";
 import { useDisplayCurrency } from "@/components/shop/useDisplayCurrency";
@@ -15,7 +16,7 @@ import styles from "./CartAddedPanel.module.css";
 // After "Add to cart" a side panel slides in with the item, the cart total and Checkout.
 const FREE_FROM = SHOP_PAYMENT_PRICING.uaeDelivery?.freeFromSubtotal ?? 0;
 
-export function CartAddedPanel() {
+export function CartAddedPanel({ text = CART_PANEL_TEXT }: { text?: typeof CART_PANEL_TEXT }) {
   const currency = useDisplayCurrency();
   const cart = useCart();
   const [added, setAdded] = useState<CartAddedDetail | null>(null);
@@ -47,11 +48,11 @@ export function CartAddedPanel() {
 
   return (
     <div className={styles.root} data-open={open || undefined} aria-hidden={!open}>
-      <button type="button" className={styles.scrim} tabIndex={-1} aria-label="Close" onClick={() => setOpen(false)} />
+      <button type="button" className={styles.scrim} tabIndex={-1} aria-label={text.close} onClick={() => setOpen(false)} />
       <aside ref={panelRef} className={styles.panel} role="dialog" aria-modal="true" aria-labelledby="cart-added-title" inert={!open}>
         <div className={styles.head}>
-          <h2 id="cart-added-title" className={styles.title}>Added to cart</h2>
-          <button ref={closeRef} type="button" className={styles.close} aria-label="Close" onClick={() => setOpen(false)}>×</button>
+          <h2 id="cart-added-title" className={styles.title}>{text.title}</h2>
+          <button ref={closeRef} type="button" className={styles.close} aria-label={text.close} onClick={() => setOpen(false)}>×</button>
         </div>
         {added && (
           <div className={styles.item}>
@@ -61,24 +62,24 @@ export function CartAddedPanel() {
             <span className={styles.itemText}>
               <strong>{added.name}</strong>
               {line && <span>{line.name}</span>}
-              {unit !== null && <span className={styles.price}>{formatShopMoney(withVat(unit), currency)}<span className={styles.vat}> incl. VAT</span></span>}
+              {unit !== null && <span className={styles.price}>{formatShopMoney(withVat(unit), currency)}<span className={styles.vat}> {text.vat}</span></span>}
             </span>
           </div>
         )}
         <dl className={styles.total}>
-          <dt>{count} {count === 1 ? "item" : "items"} in cart</dt>
-          <dd>{formatShopMoney(subtotal, currency)} <span>incl. VAT</span></dd>
+          <dt>{(count === 1 ? text.item : text.items).replace("{n}", String(count))}</dt>
+          <dd>{formatShopMoney(subtotal, currency)} <span>{text.vat}</span></dd>
         </dl>
         {FREE_FROM > 0 && (
           <div className={styles.delivery}>
-            <p>{left > 0 ? <><strong>{formatShopMoney(left, currency)}</strong> to free delivery</> : "Free delivery on this order"}</p>
-            <div className={styles.track} role="progressbar" aria-label="Towards free delivery" aria-valuemin={0} aria-valuemax={FREE_FROM / 100} aria-valuenow={Math.min(net, FREE_FROM) / 100}>
+            <p>{left > 0 ? <>{text.left.split("{sum}")[0]}<strong>{formatShopMoney(left, currency)}</strong>{text.left.split("{sum}")[1]}</> : text.free}</p>
+            <div className={styles.track} role="progressbar" aria-label={text.progress} aria-valuemin={0} aria-valuemax={FREE_FROM / 100} aria-valuenow={Math.min(net, FREE_FROM) / 100}>
               <span style={{ width: `${Math.min(100, (net / FREE_FROM) * 100)}%` }} />
             </div>
           </div>
         )}
-        <SiteLink href="/checkout" className={`ds-btn-primary ${styles.checkout}`}>Checkout</SiteLink>
-        <button type="button" className={styles.continue} onClick={() => setOpen(false)}>Continue shopping</button>
+        <SiteLink href="/checkout" className={`ds-btn-primary ${styles.checkout}`}>{text.checkout}</SiteLink>
+        <button type="button" className={styles.continue} onClick={() => setOpen(false)}>{text.more}</button>
       </aside>
     </div>
   );

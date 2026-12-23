@@ -1,3 +1,4 @@
+import { readLanguagePath } from "@/i18n/languages";
 import { COUNTRY_CODES, countryCodeFromPath } from "@/lib/country-paths";
 
 export const MARKET_COOKIE = "tb_market";
@@ -19,5 +20,5 @@ export function saveMarketPreference(code: string) {
 }
 
 export function pageMarket(pathname: string) {
-  return { market: countryCodeFromPath(pathname), language: "en" };
+  return { market: countryCodeFromPath(pathname), language: readLanguagePath(pathname).language };
 }

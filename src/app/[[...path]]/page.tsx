@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MarketProvider } from "@/components/site/MarketProvider";
-import { arabicPageForEnglish, arabicUrl } from "@/lib/arabic-pages";
+import { marketPath, pageAlternates } from "@/lib/page-alternates";
 import { SELF_RENDERED_MARKETS } from "@/lib/market-contacts";
 import { notFound } from "next/navigation";
 import { AboutPage } from "@/components/about/AboutPage";
@@ -722,30 +722,6 @@ async function RouteBody({ params }: RouteProps) {
  * is offered the Saudi page and a search anywhere else is offered the UAE one.
  */
 /** The path of a route inside a market: /sa/contacts, /sa for the home page. */
-function marketPath(code: string, route: string) {
-  const prefix = `/${code.toLowerCase()}`;
-  return route === "/" ? prefix : `${prefix}${route}`;
-}
-
-function marketAlternates(route: string) {
-  const languages: Record<string, string> = {
-    "en-AE": `${SITE_ORIGIN}${publicPath(route)}`,
-  };
-  for (const code of SELF_RENDERED_MARKETS) {
-    languages[`en-${code}`] = `${SITE_ORIGIN}${marketPath(code, route)}`;
-  }
-
-  // The six pages that also exist in Arabic. Without the pair, Google has an
-  // Arabic page and an English page covering the same thing on one site and
-  // picks whichever it likes.
-  const arabic = arabicPageForEnglish(route);
-  if (arabic) {
-    languages["ar-SA"] = arabicUrl(arabic.slug);
-  }
-
-  languages["x-default"] = languages["en-AE"];
-  return languages;
-}
 
 export async function generateMetadata(props: RouteProps): Promise<Metadata> {
   const parts = (await props.params).path;
@@ -763,7 +739,7 @@ export async function generateMetadata(props: RouteProps): Promise<Metadata> {
       canonical: owns
         ? `${SITE_ORIGIN}${marketPath(market, route)}`
         : metadata.alternates?.canonical,
-      languages: marketAlternates(route),
+      languages: pageAlternates(route),
     },
   };
 }

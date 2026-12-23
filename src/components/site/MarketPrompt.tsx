@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
-import { countryCodeFromPath, switchCountryPath } from "@/lib/country-paths";
+import { languageOf, languagesIn, readLanguagePath, switchLanguage, switchMarket, type TranslatedLanguage } from "@/i18n/languages";
+import { preferredLanguage, readLanguagePreference, saveLanguagePreference } from "@/i18n/preference";
+import { countryCodeFromPath } from "@/lib/country-paths";
 import { pageMarket, readMarketPreference, saveMarketPreference } from "@/lib/market-preference";
 import styles from "./MarketPrompt.module.css";
 
@@ -10,12 +12,20 @@ const SESSION_KEY = "tb_market_session";
 const marketName = (code: string) => DISTRIBUTOR_MARKETS.find((market) => market.code === code)?.name ?? code;
 const here = () => `${window.location.pathname}${window.location.search}${window.location.hash}`;
 
+// Asked in the language it offers: the visitor may not read English at all.
+const LANGUAGE_OFFER: Record<TranslatedLanguage, { text: string; yes: string; stay: string }> = {
+  ar: { text: "الموقع متوفر بالعربية. هل تريد المتابعة بالعربية؟", yes: "نعم، بالعربية", stay: "English" },
+  ru: { text: "Сайт есть на русском. Перейти на русскую версию?", yes: "Да, на русском", stay: "English" },
+  ms: { text: "Laman ini ada dalam Bahasa Melayu. Tukar bahasa?", yes: "Ya, Bahasa Melayu", stay: "English" },
+};
+
 export function MarketPrompt() {
   const [suggested, setSuggested] = useState<string | null>(null);
+  const [language, setLanguage] = useState<TranslatedLanguage | null>(null);
   const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!suggested || !bar.current) return;
+    if (!(suggested || language) || !bar.current) return;
     const root = document.documentElement;
     const header = document.querySelector<HTMLElement>("header[data-header-theme]");
     const measure = () => {
@@ -33,7 +43,7 @@ export function MarketPrompt() {
       root.style.removeProperty("--tbb-market-prompt-height");
       root.style.removeProperty("--tbb-market-prompt-top");
     };
-  }, [suggested]);
+  }, [suggested, language]);
 
   useEffect(() => {
     const layer = ((window as { dataLayer?: unknown[] }).dataLayer ??= []);
@@ -58,10 +68,25 @@ export function MarketPrompt() {
     } catch {
     }
 
-    if (preferred) {
-      if (firstPage && preferred !== current) window.location.replace(switchCountryPath(here(), preferred));
+    const page = readLanguagePath(window.location.pathname);
+    const chosen = readLanguagePreference();
+    if (preferred && firstPage && preferred !== current) {
+      window.location.replace(switchMarket(here(), preferred));
       return;
     }
+    const offered = languagesIn(page.country);
+    // A visitor who chose a language comes back to it from the home page. A link to a page is never switched.
+    if (chosen && chosen !== "en" && firstPage && page.language === "en" && page.route === "/" && offered.some(({ code }) => code === chosen)) {
+      window.location.replace(switchLanguage(window.location.pathname, chosen));
+      return;
+    }
+    const wanted = chosen || page.language !== "en" ? null : preferredLanguage(navigator.languages);
+    if (wanted && offered.some(({ code }) => code === wanted)) {
+      const frame = window.requestAnimationFrame(() => setLanguage(wanted));
+      return () => window.cancelAnimationFrame(frame);
+    }
+    // The country strip is in English, so it stays off the translated pages. The footer has the country list.
+    if (preferred || page.language !== "en") return;
 
     const controller = new AbortController();
     fetch("/api/geo", { signal: controller.signal, cache: "no-store" })
@@ -76,11 +101,29 @@ export function MarketPrompt() {
     return () => controller.abort();
   }, []);
 
+  if (language) {
+    const offer = LANGUAGE_OFFER[language];
+    const choose = (code: TranslatedLanguage | "en") => {
+      saveLanguagePreference(code);
+      if (code === "en") setLanguage(null);
+      else window.location.assign(switchLanguage(window.location.pathname, code));
+    };
+    return (
+      <div className={styles.bar} ref={bar} role="region" aria-label="Language" lang={language} dir={languageOf(language)?.dir}>
+        <p className={styles.text}>{offer.text}</p>
+        <div className={styles.actions}>
+          <button type="button" className={styles.yes} onClick={() => choose(language)}>{offer.yes}</button>
+          <button type="button" className={styles.stay} lang="en" dir="ltr" onClick={() => choose("en")}>{offer.stay}</button>
+        </div>
+      </div>
+    );
+  }
+
   if (!suggested) return null;
 
   const go = () => {
     saveMarketPreference(suggested);
-    window.location.assign(switchCountryPath(here(), suggested));
+    window.location.assign(switchMarket(here(), suggested));
   };
   const stay = () => {
     saveMarketPreference(countryCodeFromPath(window.location.pathname));
