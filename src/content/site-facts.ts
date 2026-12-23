@@ -26,6 +26,8 @@ export const SITE_FACTS = {
   annualProduction: "3,000 tons annual production",
   annualProductionValue: "3,000 tons",
   launchTime: "Launch from 15 days",
+  // 500 g pouches: 20 in a carton, 10.85 kg with the box, 54 cartons on a pallet.
+  pallet: { cartons: 54, pouchesPerCarton: 20, cartonKg: 10.85 },
   leadTime: "Lead time from 15 days",
   // Stocked packs ship next day; the 15 days are production, and printing both
   // beside each other told a buyer to expect a fortnight for something checkout
@@ -55,6 +57,7 @@ export const SITE_FACTS = {
     city: "Dubai",
     country: "United Arab Emirates",
     hours: "Mon to Sat 9:00 to 18:00, Sunday closed",
+    directions: "https://maps.app.goo.gl/Yyp9hxTtiFChTNt3A",
     openingHours: ["Mo-Sa 09:00-18:00"],
   },
 } as const;

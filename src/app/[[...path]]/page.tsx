@@ -14,6 +14,7 @@ import { CertificatesPage, CookiePolicyPage, RequestSamplesPage } from "@/compon
 import { QuickOrderPage } from "@/components/quick-order/QuickOrderPage";
 import { ShopPage } from "@/components/shop/ShopPage";
 import { ShowroomPage } from "@/components/showroom/ShowroomPage";
+import { CUP_EXAMPLE } from "@/lib/cup-example";
 import { DistributorsPage } from "@/components/distributors/DistributorsPage";
 import { RndPage } from "@/components/rnd/RndPage";
 import { ContactPage } from "@/components/contact/ContactPage";
@@ -523,7 +524,7 @@ async function RouteBody({ params }: RouteProps) {
   const supportPage = route === "/find-your-distributor" ? <DistributorFinderPage />
     : route === "/careers" ? <main id="main"><CareersSection standalone /></main>
     : route === "/quick-order" ? <QuickOrderPage />
-    : route === "/showroom" ? <main id="main"><ShowroomPage /></main>
+    : route === "/showroom" ? <main id="main"><ShowroomPage cupPrice={CUP_EXAMPLE.perCup} /></main>
     : route === "/request-samples" ? <RequestSamplesPage />
     : route === "/certificates" ? <CertificatesPage />
     : route === "/faq" ? <main id="main"><AboutFaq standalone /></main>
@@ -561,7 +562,7 @@ async function RouteBody({ params }: RouteProps) {
     route === "/distributors"
   ) {
     const structuredData = getLegacyStructuredData(page.file);
-    const overHero = route === "/distributors" || route === "/rnd";
+    const overHero = route === "/rnd";
     return (
       <div className="tbb">
         {structuredData.map((block, index) => (
@@ -574,7 +575,7 @@ async function RouteBody({ params }: RouteProps) {
         <SiteHeader
           overHero={overHero}
           noHeroScrim={overHero}
-          darkHero={route === "/rnd" || route === "/distributors"}
+          darkHero={route === "/rnd"}
         />
         {route === "/shop" ? (
           <ShopPage />

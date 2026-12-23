@@ -26,10 +26,6 @@
 .agreement input { flex-shrink: 0; accent-color: var(--ds-ink); }
 .cvNote { margin: 0; color: #55524c; font-size: 12px; line-height: 1.5; }
 .upload:focus-within .uploadButton { outline: 2px solid #e3141b; outline-offset: 2px; }
-.submit { min-height: 58px; border: 0; border-radius: 999px; background: #e3141b; color: #fff; font: inherit; font-size: 13px; font-weight: var(--tbb-font-weight-button); letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
-  font-family: var(--tbb-font-button);
-}
-.submit:hover { background: #bc1016; }
 .error { color: #bb1720; font-size: 14px; }
 .success { color: #0e0e0e; font-size: 18px; line-height: 1.55; }
 @media(max-width:1023px) { .inner { gap: 40px; } .form { padding: 32px; } }
@@ -63,11 +59,41 @@
 .form { background: var(--ds-white, #fff); border: 1px solid var(--ds-line, #dedede); }
 .fields select { width: 100%; min-height: 54px; padding: 0 18px; border: 1px solid #dbdbdb; border-radius: 16px; background: #eeeeee; color: #0e0e0e; font: inherit; }
 .hint { color: var(--ds-muted, #676767); font-size: 13px; }
-.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
-.photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
-
-/* "optional" beside a legend: quieter than the question it qualifies. */
-.optional {
-  font-weight: 400;
-  color: var(--ds-muted, rgb(0 0 0 / 0.6));
+/* Same heading as About and the drink lines. */
+html :global(.tbb) .copy h1 { font-size: var(--ds-h1) !important; font-weight: 700 !important; line-height: 1.06 !important; letter-spacing: 0 !important; text-transform: none !important; }
+.fields label { align-content: start; }
+.photo { display: block; width: 100%; height: auto; margin-top: 28px; border-radius: 24px; }
+.form { scroll-margin-top: 96px; }
+.bar { display: none; }
+@media (max-width: 767px) {
+  .bar { position: fixed; z-index: 39; inset: auto 0 0; display: block; padding: 12px var(--ds-page-pad) calc(12px + env(safe-area-inset-bottom, 0px)); background: #fff; box-shadow: 0 -6px 24px rgb(0 0 0 / 0.1); visibility: hidden; transform: translateY(100%); transition: transform 220ms ease, visibility 220ms; }
+  .bar[data-visible] { visibility: visible; transform: none; }
+  .bar button { width: 100%; }
 }
+@media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+
+/* Form: four questions and a day. Everything else is optional and folded. */
+.extra > summary { padding: 10px 0; font-size: 17px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.extra > .fields { margin-top: 14px; }
+
+.visit, .place { max-width: var(--ds-container); margin: clamp(64px, 7vw, 96px) auto 0; }
+html :global(.tbb) .section h2 { margin: 0 !important; font-size: var(--ds-h2) !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: 0 !important; text-transform: none !important; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 36px 0 0; padding: 0; list-style: none; }
+html :global(.tbb) .steps h3 { margin: 0 !important; font-size: var(--ds-h3) !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: 0 !important; text-transform: none !important; }
+html :global(.tbb) .steps p { margin: 10px 0 0 !important; color: #4b4340; font-size: 16px; line-height: 1.5 !important; }
+html :global(.tbb) .leave { margin: 40px 0 0 !important; padding: 28px 32px; border-radius: 24px; background: #111; color: #fff; font-size: 18px; font-weight: 600; line-height: 1.45 !important; }
+.place { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px 64px; align-items: center; }
+html :global(.tbb) .place p { margin: 12px 0 0 !important; font-size: 16px; line-height: 1.5 !important; }
+.place a { margin-top: 24px; }
+.place .map { margin-top: 0; }
+@media (max-width: 1023px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .steps, .place { grid-template-columns: minmax(0, 1fr); gap: 24px; } html :global(.tbb) .leave { padding: 24px 20px; font-size: 18px; } }
+html :global(.tbb) .proof { margin: 0 !important; font-size: 17px; font-weight: 600; line-height: 1.4 !important; }
+/* The same black button as on About and Distributors. Not named "submit" or "primary":
+   the design system paints those names red. */
+html :global(.tbb) .section :is(.book, .bar button) { min-height: 52px; border: 0; border-radius: 999px; background: #000; color: #fff; font: 600 15px/1.2 var(--ds-font); letter-spacing: 0; text-transform: none; cursor: pointer; }
+html :global(.tbb) .section :is(.book, .bar button):hover { background: #2b2b2b; }
+html :global(.tbb) .section :is(.book, .bar button):focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+.section.standalone { padding-top: calc(var(--tbb-header-h) + 48px); }
+.copy > p { margin-top: 16px; font-size: var(--ds-lead); line-height: 1.5; }
+@media (min-width: 768px) { .fields :is(input:not([type="radio"]):not([type="checkbox"]), select) { min-height: 48px; padding-block: 11px; } .form { padding: 36px; } }

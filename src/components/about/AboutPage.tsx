@@ -1,68 +1,130 @@
-import Image from "next/image";
-import { AboutHero } from "@/components/about/AboutHero";
-import { AboutQuality } from "@/components/about/AboutQuality";
 import { AboutFaq } from "@/components/about/AboutFaq";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
+import { CUP_EXAMPLE } from "@/lib/cup-example";
 import styles from "./AboutPage.module.css";
-import { ChevronRight } from "@/components/site/Icons";
 
-const LAB_CHECKS = [
-  { title: "Develop", body: "New recipes and custom formulas built around your menu, your equipment and your price per cup." },
-  { title: "Test", body: "Every formula is tested for taste, texture, stability and shelf life before it reaches production." },
-  { title: "Certify", body: "Raw materials from the world’s leading manufacturers. HACCP and Halal certified production." },
-] as const;
+const SAMPLES = "/contacts?type=samples";
 
-const PACK_SLUGS = ["milkshake", "sugar-syrup", "chocolate", "cordial", "matcha", "raf-coffee", "chai-latte", "iced-tea", "frappe", "cream-latte", "jam", "vending"] as const;
+// The order a recipe really moves in. The ids keep the links from the site map working.
+const PATH = [
+  { title: "Brief", text: "You tell us the drink, the equipment you have and the price per cup you need." },
+  { id: "laboratory", title: "Lab", text: "Technologists with 20 years in drinks write the recipe and test its taste, texture and shelf life." },
+  { title: "Bar", text: "We make the drink on a working bar in our Dubai showroom. You taste it and ask for changes." },
+  { id: "manufacturing", title: "Factory", text: "The approved recipe goes to our own factory in the UAE. Every batch is matched to the sample you tasted." },
+  { title: "Your bar", text: "Your team gets the pouch, the dose and the recipe. Catalogue products reach you the next day in the UAE." },
+];
 
-function Lab() {
-  return (
-    <section id="laboratory" className={`${styles.section} ${styles.lab}`} aria-labelledby="about-lab-title" data-surface="dark">
-      <div className={styles.inner}>
-        <div className={styles.labIntro}>
-          <h2 id="about-lab-title">The lab behind every cup</h2>
-          <p>Every product The Base makes starts here, in our own laboratory in Dubai. Our technologists develop the recipe, test it and sign it off before a single batch is produced.</p>
-        </div>
-        <div className={styles.checks}>
-          {LAB_CHECKS.map((item) => <div key={item.title}><h3>{item.title}</h3><p>{item.body}</p></div>)}
-        </div>
-        <div className={styles.actions}>
-          <SiteLink className={styles.primaryButton} href="/rnd#rnd-form">Start a project with our lab</SiteLink>
-          <SiteLink className={styles.textLink} href="/rnd">How R&amp;D works <ChevronRight className="ds-chevron" /></SiteLink>
-        </div>
-      </div>
-    </section>
-  );
-}
+const MADE = [
+  { title: "Drink bases", text: "Matcha, chocolate, chai, frappe, milkshake, iced tea and more. Add milk or water.", href: "/shop", link: "See all drinks", packs: ["/images/pack-matcha.webp", "/images/pack-chocolate.webp", "/images/pack-chai-latte.webp"] },
+  { title: "Purées and sauces", text: "Fruit purées, chocolate and caramel sauces for drinks and desserts.", href: "/puree", link: "See our purées", packs: ["/images/products/purees-strawberry-950ml/01-400.webp", "/images/products/purees-passion-fruit-950ml/01-400.webp", "/images/products/sauces-caramel-1-89l/01-400.webp"] },
+  { title: "Your own product", text: `We develop a recipe for you and pack it under your brand. ${SITE_FACTS.newProductMinimum}.`, href: "/private-labeling", link: "How private label works", packs: ["/images/line-pages/chocolate/pouch-blank.webp"] },
+];
 
-function Manufacturing() {
-  return (
-    <section id="manufacturing" className={`${styles.section} ${styles.manufacturing}`} aria-labelledby="about-manufacturing-title">
-      <div className={styles.inner}>
-        <h2 id="about-manufacturing-title">Every pouch.<br />One standard.</h2>
-        <p className={styles.manufacturingLead}>{SITE_FACTS.productLinesLabel}, one factory, one quality bar. Every product leaves the line made, checked and packed the same way.</p>
-        <div className={styles.packs} aria-label="The Base beverage base range">
-          {PACK_SLUGS.map((slug) => <Image key={slug} src={`/images/pack-${slug}.webp`} alt={`The Base ${slug.replaceAll("-", " ")} pouch`} width={400} height={540} sizes="(max-width: 767px) 26vw, 13vw" />)}
-        </div>
-        <div className={styles.manufacturingDetails}>
-          <div className={styles.brandImage}>
-            <Image src="/images/tild6663-3864-4961-b139-316164363938__mask_group_1.jpg" alt="The Base branded shipping carton" width={906} height={993} sizes="(max-width: 767px) 90vw, 30vw" />
-          </div>
-          <div><h3>One recipe, every batch</h3><p>Each batch is made to the approved reference sample, so a drink tastes the same in Dubai, Riyadh or Almaty.</p></div>
-          <div><h3>Branded to the last detail</h3><p>Pouch, carton and tape carry The Base identity, so every delivery is recognised the moment it arrives.</p></div>
-        </div>
-      </div>
-    </section>
-  );
-}
+const CHECKS = ["Raw materials, before they enter the factory", "The process, on the production line", "The finished product, against the approved sample", "The box, before it ships"];
+
+const CERTS = [
+  { file: "haccp", alt: "HACCP certified" },
+  { file: "iso22000", alt: "ISO 22000 certified" },
+  { file: "halal", alt: "Halal certified" },
+];
 
 export function AboutPage() {
   return (
     <main id="main" className={styles.page}>
-      <AboutHero />
-      <div id="quality-control"><AboutQuality /></div>
-      <Lab />
-      <Manufacturing />
+      <section className={styles.hero} aria-labelledby="about-title">
+        <div className={styles.intro}>
+          <h1 id="about-title">A drink should taste the same at 8 am and 8 pm</h1>
+          <p className={styles.lead}>Whoever is behind the bar. That is why The Base makes beverage ingredients for cafés, restaurants and hotels.</p>
+          <div className={styles.acts}>
+            <SiteLink href="/showroom" className={`${styles.act} ${styles.dark}`} data-location="about_hero">Book a tasting</SiteLink>
+            <SiteLink href={SAMPLES} className={`${styles.act} ${styles.light}`} data-location="about_hero">Get a free sample</SiteLink>
+          </div>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized photo */}
+        <img src="/images/about/showroom-1312.webp" srcSet="/images/about/showroom-750.webp 750w, /images/about/showroom-1312.webp 1312w, /images/about/showroom-1920.webp 1920w"
+          sizes="(max-width: 899px) 100vw, 56vw" width={1312} height={984} alt="The Base showroom in Dubai with a working bar" fetchPriority="high" decoding="async" />
+      </section>
+
+      <section className={styles.story} aria-labelledby="about-founder">
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized photo */}
+        <img src="/images/about/founder-team-1424.webp" srcSet="/images/about/founder-team-800.webp 800w, /images/about/founder-team-1424.webp 1424w" sizes="(max-width: 899px) 100vw, 54vw"
+          width={1424} height={977} alt="Azamat Zhumagul, founder of The Base, with the team in the Dubai showroom" loading="lazy" decoding="async" />
+        <div>
+          <h2 id="about-founder">Our founder started as a barista</h2>
+          <p>I know the bar from the inside. At a busy hour the same drink, made by three people, can come out three different ways.</p>
+          <p>So we moved the recipe from the barista&apos;s memory into the pouch. Matcha is 20 g of base, 200 ml of milk and 30 seconds.</p>
+          <p>Today The Base is in {SITE_FACTS.countries} countries and {SITE_FACTS.pointsOfSale.toLocaleString("en-US")}+ points of sale.</p>
+          <p className={styles.signed}><strong>Azamat Zhumagul</strong><span>Founder, The Base Beverage</span></p>
+        </div>
+      </section>
+
+      <section className={styles.band} aria-labelledby="about-path">
+        <h2 id="about-path">From your idea to your bar</h2>
+        <ol className={styles.path}>
+          {PATH.map((step) => <li key={step.title} id={step.id}><h3>{step.title}</h3><p>{step.text}</p></li>)}
+        </ol>
+      </section>
+
+      <section className={styles.chains} aria-labelledby="about-chains">
+        <div>
+          <h2 id="about-chains">12+ large chains in the Middle East built their menu with us</h2>
+          <p>We work on two things at once: what the guest orders and what each cup costs the chain. The recipe, the dose and the price per cup are agreed before the first delivery.</p>
+          <p>Running one café? Order from one pouch. The recipe and the dose are the same.</p>
+          <SiteLink href="/contacts" className={styles.more}>Discuss your menu</SiteLink>
+        </div>
+        <div className={styles.sum}>
+          <h3>Example: {CUP_EXAMPLE.cupsADay} matcha lattes a day</h3>
+          <dl>
+            <div><dt>Matcha Classic pouches</dt><dd>{CUP_EXAMPLE.pouches}</dd></div>
+            <div><dt>Base for one cup</dt><dd>{CUP_EXAMPLE.perCup}</dd></div>
+            <div><dt>Base for the day</dt><dd>{CUP_EXAMPLE.perDay}</dd></div>
+          </dl>
+          <p>Shop prices including VAT, before milk.</p>
+        </div>
+      </section>
+
+      <section id="quality-control" className={styles.quality} aria-labelledby="about-quality">
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized photo */}
+        <img src="/images/about/warehouse-1400.webp" srcSet="/images/about/warehouse-960.webp 960w, /images/about/warehouse-1400.webp 1400w" sizes="(max-width: 899px) 100vw, 50vw"
+          width={1400} height={1050} alt="The Base cartons in our UAE warehouse" loading="lazy" decoding="async" />
+        <div>
+          <h2 id="about-quality">Every batch is checked four times</h2>
+          <ol>{CHECKS.map((check) => <li key={check}>{check}</li>)}</ol>
+          <p className={styles.certs}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- small pre-sized marks */}
+            {CERTS.map((cert) => <img key={cert.file} src={`/images/line-pages/shared/cert-${cert.file}.webp`} alt={cert.alt} loading="lazy" decoding="async" />)}
+          </p>
+          <SiteLink href="/certificates" className={styles.more}>See the certificates</SiteLink>
+        </div>
+      </section>
+
+      <section className={styles.made} aria-labelledby="about-made">
+        <h2 id="about-made">What we make</h2>
+        <p className={styles.sub}>{SITE_FACTS.flavoursLabel} in {SITE_FACTS.productLinesLabel}. One pouch of Matcha Classic makes {CUP_EXAMPLE.cups} cups.</p>
+        <div className={styles.cards}>
+          {MADE.map((item) => (
+            <article key={item.title}>
+              <div className={styles.packs}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- small pre-sized packs */}
+                {item.packs.map((src) => <img key={src} src={src} alt="" loading="lazy" decoding="async" />)}
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <SiteLink href={item.href} className={styles.more}>{item.link}</SiteLink>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.visit} aria-labelledby="about-visit">
+        <div>
+          <h2 id="about-visit">Come and make one yourself</h2>
+          <p>Our showroom is in {SITE_FACTS.showroom.area}, {SITE_FACTS.showroom.city}. {SITE_FACTS.showroom.hours}.</p>
+        </div>
+        <SiteLink href="/showroom" className={`${styles.act} ${styles.light}`} data-location="about_visit">Book a tasting</SiteLink>
+      </section>
+
       <AboutFaq />
     </main>
   );

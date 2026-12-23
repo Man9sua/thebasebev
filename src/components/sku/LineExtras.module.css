@@ -1,6 +1,6 @@
 .wrap { font-family: var(--ds-font); }
 .section { padding: var(--ds-section) var(--ds-page-pad); }
-html :global(.tbb) .title { margin: 0 0 24px !important; font-size: clamp(30px, 3.2vw, 42px) !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: 0 !important; text-transform: none !important; }
+html :global(.tbb) .title { margin: 0 0 24px !important; font-size: var(--ds-h2) !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: 0 !important; text-transform: none !important; }
 
 .custom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; background: #161616; color: #fff; }
 .custom .title { margin-bottom: 10px !important; color: #fff !important; }
