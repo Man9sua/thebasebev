@@ -188,7 +188,8 @@ function blogIndexMetadata(pageNumber: number): Metadata {
   const index = getSitePage("/resources/blog");
   const canonical = `${SITE_ORIGIN}${publicPath(blogPagePath(pageNumber))}`;
   const title = `Blog, page ${pageNumber} | The Base`;
-  const description = index?.description || "Recipes, menu economics and supply notes for cafés from The Base R&D lab.";
+  // Eleven pages shared one description word for word; the page number tells them apart.
+  const description = `${index?.description || "Recipes, menu economics and supply notes for cafés from The Base R&D lab."} Page ${pageNumber}.`;
   return {
     title,
     description,

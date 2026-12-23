@@ -63,6 +63,7 @@
 
 .lineLinks a,
 .allLink a,
+.lineLinks a,
 .crumbs a {
   color: var(--rc-ink);
 }
@@ -484,3 +485,7 @@
   .recipeTop { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .recipeTop .recipeCard { position: static; margin-top: 1.5rem; }
 }
+
+.lineLinks { display: block; margin-top: clamp(2.5rem, 5vw, 4rem); }
+html :global(.tbb) .lineLinks h2 { margin: 0 0 0.75rem !important; font-size: 1.25rem !important; line-height: 1.3 !important; }
+.lineLinks ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; }

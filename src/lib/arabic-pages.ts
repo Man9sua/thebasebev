@@ -1,3 +1,4 @@
+import { pageAlternates } from "@/lib/page-alternates";
 import arabicPages from "@/data/arabic-pages.json";
 import { SITE_ORIGIN } from "@/lib/site-paths";
 
@@ -56,18 +57,15 @@ export function arabicMetadata(slug: ArabicPage["slug"]) {
   const page = ARABIC_PAGES.find((entry) => entry.slug === slug);
   if (!page) throw new Error(`No Arabic page for slug "${slug}"`);
 
-  const english = `${SITE_ORIGIN}/sa${page.english === "/" ? "" : page.english}`;
-
   return {
     title: page.title,
     description: page.description,
     alternates: {
       canonical: arabicUrl(slug),
-      languages: {
-        "ar-SA": arabicUrl(slug),
-        "en-SA": english,
-        "x-default": english,
-      },
+      // The same list its English page prints. A shorter list of its own left the
+      // pair one-sided: the English, Russian and Malay pages named this one, it
+      // named only two of them back, and Google drops a link that is not returned.
+      languages: pageAlternates(page.english),
     },
   };
 }
