@@ -7,6 +7,7 @@ import { BrandMarkStacked } from "@/components/site/BrandMarkStacked";
 import { BrandMarkVertical } from "@/components/site/BrandMarkVertical";
 import { FooterContacts } from "@/components/site/FooterContacts";
 import { MarketSwitcher } from "@/components/site/MarketSwitcher";
+import { PaymentMethods } from "@/components/site/PaymentMethods";
 import footer from "@/components/site/SiteFooter.module.css";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -76,6 +77,7 @@ export function LanguageShell({ lang, route, children }: { lang: TranslatedLangu
               <FooterContacts className={footer.contact} text={{ place: `${t(SITE_FACTS.showroom.address)}\n${t(SITE_FACTS.showroom.hours)}`, export: t("Export") }} />
             </div>
           </div>
+          <PaymentMethods text={{ title: t("Payment methods"), note: t("Secure card payments via Stripe. Bank transfer available for invoices.") }} />
           <div className={footer.bottom}>
             <div className={footer.mark} aria-hidden="true"><BrandMarkStacked className={footer.wordmark} /></div>
             <div className={footer.meta}>

@@ -5,6 +5,7 @@ import { FooterContacts } from "@/components/site/FooterContacts";
 import { LanguageLinks } from "@/components/lang/LanguageLinks";
 import { MarketSwitcher } from "@/components/site/MarketSwitcher";
 import { BrandMarkStacked } from "@/components/site/BrandMarkStacked";
+import { PaymentMethods } from "@/components/site/PaymentMethods";
 import { SiteLink } from "@/components/site/SiteLink";
 import { COMPANY, FOOTER_LINKS, SHOP_URL, SOCIAL_LINKS } from "@/lib/site-config";
 import styles from "./SiteFooter.module.css";
@@ -112,6 +113,8 @@ export function SiteFooter() {
             <img key={item.src} src={item.src} alt="" width={item.width} height={104} loading="lazy" decoding="async" />
           ))}
         </SiteLink>
+
+        <PaymentMethods />
 
         <div className={styles.bottom}>
           <div className={styles.mark} aria-hidden="true"><BrandMarkStacked className={styles.wordmark} /></div>

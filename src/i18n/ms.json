@@ -1008,6 +1008,8 @@
   "Contains: {x}.": "Mengandungi: {x}.",
   "May contain traces of: {x}.": "Mungkin mengandungi kesan: {x}.",
   "Ingredients and allergens": "Bahan dan alergen",
-  "What a client says": "Kata pelanggan kami"
+  "What a client says": "Kata pelanggan kami",
+  "Payment methods": "Kaedah pembayaran",
+  "Secure card payments via Stripe. Bank transfer available for invoices.": "Pembayaran kad yang selamat melalui Stripe. Pindahan bank tersedia untuk invois."
  }
 }
