@@ -11,11 +11,11 @@
   "packGrams": 500,
   "gtin": null,
   "description": [
-    "Vending Chocolate No Added Sugar: 20 g vending base + 15 ml water, 25 cups from one 500 g pouch.",
+    "Vending Chocolate No Added Sugar: 20 g vending base + 200 ml hot water, 25 cups from one 500 g pouch.",
     "Made for hopper machines: it flows freely and dissolves in the machine's hot water. Shelf life 18 months, preservative-free."
   ],
   "numbers": {
-    "dose": "20 g vending base + 15 ml water",
+    "dose": "20 g vending base + 200 ml hot water",
     "cupsPerPack": "25 cups",
     "prepTime": "30 sec",
     "shelfLife": "18 months, preservative-free"

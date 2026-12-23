@@ -22,6 +22,8 @@ const PICTURES = "/images/line-pages";
 const FACT_ICONS = [Clock, Cup, Leaf, Calendar] as const;
 const NUMBERS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
+const POUCH = { size: "500 g pouch", noun: "pouch" };
+
 const STEP_SIZE: Record<StepPicture, readonly [number, number]> = {
   milk: [65, 133], base: [63, 110], steam: [111, 139], espresso: [104, 96], ice: [104, 106],
   water: [64, 134], sparkling: [64, 134], blend: [86, 136], stir: [70, 134],
@@ -36,6 +38,7 @@ const certificates = [
 
 function lineView(line: string) {
   const data = LINE_PAGES[line];
+  const { pack = POUCH, portion = "cup" } = data;
   const pages = skuPagesForLine(line);
   const byFlavour = new Map(pages.map((page) => [page.content.flavour, page]));
   const featured = data.featured.flatMap((item) => {
@@ -78,7 +81,7 @@ function lineView(line: string) {
     const perCup = cupPrice(page);
     return {
       flavour: page.content.flavour,
-      label: lead?.label ?? page.content.flavour,
+      label: lead?.label ?? page.content.flavour.replace(/ Cubes$/, ""),
       name: page.content.name,
       note: lead?.note,
       href: page.path,
@@ -87,15 +90,15 @@ function lineView(line: string) {
         : packshot ? { src: packshot.src, srcSet: packshot.srcSet, pouch: true } : null,
       price: formatShopMoney(withVat(page.unitAmount ?? 0)),
       perCup,
-      numbers: [
-        cups ? [String(cups), "cups in a pouch"] : ["500 g", "in a pouch"],
-        [data.time, "to make a cup"],
-        perCup ? [perCup, "for one cup"] : ["18 months", "shelf life"],
+      numbers: data.numbers ?? [
+        cups ? [String(cups), `${portion}s in a ${pack.noun}`] : ["500 g", "in a pouch"],
+        [data.time, portion === "cup" ? "to make a cup" : "to prepare"],
+        perCup ? [perCup, `for one ${portion}`] : ["18 months", "shelf life"],
       ],
     };
   });
 
-  return { data, options, groups, cupsIn, cupPrice, cheapest };
+  return { data, pack, portion, options, groups, cupsIn, cupPrice, cheapest };
 }
 
 function lineQuestions(line: string): FaqItem[] {
@@ -115,10 +118,11 @@ function lineQuestions(line: string): FaqItem[] {
 
 export function LinePage({ product }: ProductPageProps) {
   const line = product.slug;
-  const { data, options, groups, cupsIn, cupPrice, cheapest } = lineView(line);
+  const { data, pack, portion, options, groups, cupsIn, cupPrice, cheapest } = lineView(line);
   const shortName = (flavour: string) => (line === "chocolate" ? flavour.replace(/^Hot Chocolate /, "") : flavour);
   const pouchCups = cheapest && cupsIn(cheapest);
   const perCup = cheapest && cupPrice(cheapest);
+  const restCount = groups.reduce((sum, group) => sum + group.pages.length, 0);
 
   return (
     <main id="main" className={cx(styles.page, data.dark && styles.onDark)} style={{ "--deep": data.deep, "--glow": data.glow } as CSSProperties}>
@@ -144,8 +148,8 @@ export function LinePage({ product }: ProductPageProps) {
             <div className={styles.price}>
               <p className={styles.priceNote}>Price from, incl. VAT</p>
               <dl className={styles.plaque}>
-                <div><dt>{pouchCups ? `Pouch, ${pouchCups} cups` : "500 g pouch"}</dt><dd>{formatShopMoney(withVat(cheapest.unitAmount))}</dd></div>
-                {perCup && <div><dt>One cup</dt><dd>{perCup}</dd></div>}
+                <div><dt>{pouchCups ? `${pack.noun[0].toUpperCase()}${pack.noun.slice(1)}, ${pouchCups} ${portion}s` : pack.size}</dt><dd>{formatShopMoney(withVat(cheapest.unitAmount))}</dd></div>
+                {perCup && <div><dt>One {portion}</dt><dd>{perCup}</dd></div>}
               </dl>
             </div>
           )}
@@ -180,10 +184,10 @@ export function LinePage({ product }: ProductPageProps) {
       <section id="flavours" className={styles.section} aria-labelledby="flavours-title">
         <h2 id="flavours-title" className={styles.title}>Choose a flavour</h2>
         <p className={styles.sub}>{options.length === 1 ? "One flavour is" : `${NUMBERS[options.length] ?? options.length} flavours are`} ready to order now.{groups.length > 0 && " Ask us for a price on the rest."}</p>
-        {options.length > 0 && <FlavourPicker line={line} lineName={product.name} options={options} act={styles.act} dark={styles.dark} hero="line-hero" />}
+        {options.length > 0 && <FlavourPicker line={line} lineName={product.name} options={options} pack={pack.size} portion={portion} act={styles.act} dark={styles.dark} hero="line-hero" />}
         {groups.length > 0 && (
           <div className={styles.more}>
-            <h3>{groups.reduce((sum, group) => sum + group.pages.length, 0)} more flavours</h3>
+            <h3>{restCount} more {restCount === 1 ? "flavour" : "flavours"}</h3>
             <div className={styles.moreGroups}>
               {groups.map((group) => (
                 <div key={group.title}>
@@ -203,7 +207,7 @@ export function LinePage({ product }: ProductPageProps) {
       </section>
 
       <section id="how-to-prepare" className={styles.section} aria-labelledby="prepare-title">
-        <h2 id="prepare-title" className={styles.title}>How to make one cup</h2>
+        <h2 id="prepare-title" className={styles.title}>{data.howTo ?? "How to make one cup"}</h2>
         <ol className={styles.steps} data-steps={data.steps.length}>
           {data.steps.map((step) => (
             <li key={step.picture}>
@@ -217,7 +221,7 @@ export function LinePage({ product }: ProductPageProps) {
       {data.recipes.length > 0 && (
         <section className={styles.section} aria-labelledby="recipes-title">
           <h2 id="recipes-title" className={styles.title}>{NUMBERS[data.recipes.length]} drinks from one {data.onePouch ? "pouch" : "line"}</h2>
-          <p className={styles.sub}>{data.onePouch ? `You stock one base and sell ${NUMBERS[data.recipes.length].toLowerCase()} drinks.` : "Doses for one cup. Any barista can repeat them."}</p>
+          <p className={styles.sub}>{data.onePouch ? `You stock one base and sell ${NUMBERS[data.recipes.length].toLowerCase()} drinks.` : "Doses for one drink. Any barista can repeat them."}</p>
           <div className={styles.recipes}>
             {data.recipes.map((recipe) => (
               <article key={recipe.name} className={styles.recipe}>
@@ -251,11 +255,11 @@ export function LinePage({ product }: ProductPageProps) {
             <p>Describe the drink. Our technologists develop the base, you taste it, and our UAE factory makes it. {SITE_FACTS.newProductMinimum}.</p>
             <SiteLink href="/rnd#rnd-form" className={cx(styles.act, styles.glass)}>Describe your flavour</SiteLink>
           </div>
-          <div className={styles.blank} aria-hidden="true">
+          <div className={cx(styles.blank, data.plainPack && styles.plain)} aria-hidden="true">
             <div>
               {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized cutout */}
-              <img src={`${PICTURES}/${line}/pouch-blank.webp`} alt="" width={524} height={857} loading="lazy" decoding="async" />
-              <span>Your flavour</span>
+              <img src={`${PICTURES}/${line}/pouch-blank.webp`} alt="" width={524} height={data.plainPack ? 437 : 857} loading="lazy" decoding="async" />
+              {!data.plainPack && <span>Your flavour</span>}
             </div>
           </div>
         </div>

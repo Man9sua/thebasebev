@@ -8,7 +8,7 @@ const base = (process.argv[2] || "http://127.0.0.1:3000").replace(/\/$/, "");
 const verbose = process.argv.includes("--verbose");
 export const DESIGN_PAGES = [
   "/ae", "/ae/shop", "/ae/quick-order", "/ae/matcha", "/ae/chocolate", "/ae/matcha/matcha-classic-500g",
-  "/ae/recipes", "/ae/recipes/iced-hojicha-cheese-cream", "/ae/contacts", "/ae/showroom",
+  "/ae/tea", "/ae/recipes", "/ae/recipes/iced-hojicha-cheese-cream", "/ae/contacts", "/ae/showroom",
   "/ae/distributors", "/ae/rnd", "/ae/about-us", "/ae/private-labeling", "/checkout",
 ];
 // 390 and 1440 alone let the home page ship with 33px of horizontal overflow at

@@ -11,12 +11,12 @@
   "packGrams": 500,
   "gtin": null,
   "description": [
-    "Syrup Blueberry: 6 g sugar syrup base + 150 ml milk, 83 cups from one 500 g pouch.",
+    "Syrup Blueberry: 5 g sugar syrup base + 150 ml milk, 100 cups from one 500 g pouch.",
     "Dissolves in hot and cold drinks. Shelf life 18 months."
   ],
   "numbers": {
-    "dose": "6 g sugar syrup base + 150 ml milk",
-    "cupsPerPack": "83 cups",
+    "dose": "5 g sugar syrup base + 150 ml milk",
+    "cupsPerPack": "100 cups",
     "prepTime": "30 sec",
     "shelfLife": "18 months"
   },
