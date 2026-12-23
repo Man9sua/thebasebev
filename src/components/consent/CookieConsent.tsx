@@ -1,7 +1,10 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
+import { CONSENT_TEXT } from "@/i18n/consent-text";
+import { languageOf, readLanguagePath } from "@/i18n/languages";
 import {
   CONSENT_DENIED,
   CONSENT_GRANTED,
@@ -16,20 +19,12 @@ import styles from "./CookieConsent.module.css";
 
 const REVEAL_DELAY = 1_000;
 
-const CATEGORIES = [
-  {
-    key: "analytics",
-    title: "Analytics",
-    body: "Anonymous traffic data to improve the site.",
-  },
-  {
-    key: "marketing",
-    title: "Marketing",
-    body: "Ads on Meta and Google based on your visit.",
-  },
-] as const;
+const CATEGORIES = ["analytics", "marketing"] as const;
 
 export function CookieConsent() {
+  const { language } = readLanguagePath(usePathname() ?? "/ae");
+  const text = CONSENT_TEXT[language];
+  const locale = { lang: language, dir: languageOf(language)?.dir ?? "ltr" };
   const consent = useSyncExternalStore(
     subscribeConsent,
     consentSnapshot,
@@ -83,29 +78,30 @@ export function CookieConsent() {
       {undecided && !settingsOpen && (
         <section
           className={`${styles.banner} ${visible ? styles.bannerIn : ""}`}
-          aria-label="Cookies"
+          aria-label={text.cookies}
+          {...locale}
         >
           <div className={styles.copy}>
-            <span className={styles.title}>Cookies</span>
+            <span className={styles.title}>{text.cookies}</span>
             <p className={styles.text}>
-              <span className={styles.longText}>We use cookies to run the site and, with your consent, to measure traffic.</span>
-              <span className={styles.shortText}>We use cookies.</span>{" "}
+              <span className={styles.longText}>{text.long}</span>
+              <span className={styles.shortText}>{text.short}</span>{" "}
               <SiteLink href="/cookie-policy" className={`${styles.policy} ds-link`}>
-                Cookie policy
+                {text.policy}
               </SiteLink>
-              {" or "}
+              {` ${text.or} `}
               <button type="button" className={styles.settingsLink} onClick={openSettings}>
-                Settings
+                {text.settings}
               </button>
             </p>
           </div>
 
           <div className={styles.buttons}>
             <button type="button" className={`${styles.primaryAction} ds-btn-primary ds-btn-sm`} onClick={() => store(CONSENT_GRANTED)}>
-              Accept
+              {text.accept}
             </button>
             <button type="button" className={`${styles.secondaryAction} ds-btn-secondary ds-btn-sm`} onClick={() => store(CONSENT_DENIED)}>
-              Reject
+              {text.reject}
             </button>
           </div>
         </section>
@@ -117,19 +113,20 @@ export function CookieConsent() {
             ref={dialogRef}
             className={styles.dialog}
             role="dialog"
+            {...locale}
             aria-modal="true"
             aria-labelledby="cookie-settings-title"
             tabIndex={-1}
           >
             <div className={styles.dialogHead}>
               <h2 id="cookie-settings-title" className={styles.dialogTitle}>
-                Cookie settings
+                {text.title}
               </h2>
               <button
                 type="button"
                 className={styles.close}
                 onClick={() => setSettingsOpen(false)}
-                aria-label="Close cookie settings"
+                aria-label={text.close}
               >
                 <span aria-hidden="true">×</span>
               </button>
@@ -138,25 +135,25 @@ export function CookieConsent() {
             <div className={styles.rows}>
               <div className={styles.row}>
                 <div className={styles.rowCopy}>
-                  <span className={styles.rowTitle}>Necessary</span>
-                  <span className={styles.rowBody}>Cart, checkout and security. Always on.</span>
+                  <span className={styles.rowTitle}>{text.necessary}</span>
+                  <span className={styles.rowBody}>{text.necessaryText}</span>
                 </div>
-                <span className={styles.always}>Always on</span>
+                <span className={styles.always}>{text.always}</span>
               </div>
 
               {CATEGORIES.map((category) => (
-                <label key={category.key} className={styles.row}>
+                <label key={category} className={styles.row}>
                   <span className={styles.rowCopy}>
-                    <span className={styles.rowTitle}>{category.title}</span>
-                    <span className={styles.rowBody}>{category.body}</span>
+                    <span className={styles.rowTitle}>{text[category]}</span>
+                    <span className={styles.rowBody}>{text[`${category}Text`]}</span>
                   </span>
                   <span className={styles.switch}>
                     <input
                       type="checkbox"
-                      checked={draft[category.key]}
+                      checked={draft[category]}
                       onChange={(event) => {
                         const { checked } = event.currentTarget;
-                        setDraft((current) => ({ ...current, [category.key]: checked }));
+                        setDraft((current) => ({ ...current, [category]: checked }));
                       }}
                     />
                     <span className={styles.knob} aria-hidden="true" />
@@ -167,14 +164,14 @@ export function CookieConsent() {
 
             <div className={styles.dialogButtons}>
               <button type="button" className={styles.primaryAction} onClick={() => store(draft)}>
-                Save choices
+                {text.save}
               </button>
               <button
                 type="button"
                 className={styles.secondaryAction}
                 onClick={() => store(CONSENT_GRANTED)}
               >
-                Accept all
+                {text.acceptAll}
               </button>
             </div>
           </div>

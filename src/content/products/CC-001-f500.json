@@ -26,16 +26,16 @@
     "frappe": null
   },
   "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "ingredients": "Maltodextrin, cocoa powder.",
+  "allergens": "May contain traces of milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
-    "unitsPerCarton": null,
-    "cartonWeight": null,
-    "cartonSize": null,
-    "pallet": null
+    "unitsPerCarton": 20,
+    "cartonWeight": "10.85 kg",
+    "cartonSize": "357 × 257 × 275 mm",
+    "pallet": "54 cartons, 1,080 packs"
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/hot-chocolate-no-sugar-500g.pdf",
   "faq": [
     {
       "q": "Is the commercial chocolate powder compatible with automated vending machines?",

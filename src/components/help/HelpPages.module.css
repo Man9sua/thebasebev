@@ -30,7 +30,7 @@ html :global(.tbb) :is(.facts, .text) a { color: #111; text-decoration: underlin
 .text { max-width: 640px; font-size: 16px; line-height: 1.55; }
 html :global(.tbb) .text p { margin: 0 !important; font-size: 16px; line-height: 1.55 !important; }
 html :global(.tbb) .text :is(ul, ol) + p { margin-top: 24px !important; }
-.text :is(ul, ol) { display: grid; gap: 8px; margin: 12px 0 0; padding-left: 22px; }
+.text :is(ul, ol) { display: grid; gap: 8px; margin: 12px 0 0; padding-inline-start: 22px; }
 .text ul { list-style: disc; }
 .text ol { list-style: decimal; }
 

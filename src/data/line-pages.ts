@@ -34,6 +34,15 @@ export type LinePageData = {
   cupPrice?: false;
   // Flavours with their own dose, so the line's cup count does not apply.
   ownDose?: readonly string[];
+  // What the line is sold in and what one portion is called. A 500 g pouch and a cup unless set.
+  pack?: { size: string; noun: string };
+  portion?: string;
+  // "How to make one cup" unless the line is not a cup of something.
+  howTo?: string;
+  // Shown for every flavour instead of the counted cups, when the dose is a range.
+  numbers?: readonly (readonly [value: string, label: string])[];
+  // The printed flavour field of the pouch; sachets and cubes have none.
+  plainPack?: true;
   steps: readonly LineStep[];
   recipes: readonly LineRecipeCard[];
   // Every recipe here uses the same flavour, so the heading may say "one pouch".
@@ -267,6 +276,167 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
       { q: "Why switch from house-made syrups?", a: "No prep hours and no stove. Every cup has the same sweetness, so the bar team only builds the drink." },
       { q: "Can I use it in a draft cocktail system?", a: "Yes. Dissolve it in water at the same ratio and fill the keg. Check the dilution with your equipment supplier." },
       { q: "Does it need a fridge after opening?", a: "No. Close the pouch and keep it in a dry place below 25 °C." },
+    ],
+  },
+
+  // Doses of the lines below: "Barista Standard" in the recipe sheet.
+  topping: {
+    deep: "#8e3b2e", glow: "#c98a78", dark: true,
+    heroAlt: "The Base Cold Foam, 500 g pouch, and an iced latte with caramel and a tall foam crown",
+    lead: "Foam for hot and iced drinks. Blend with cold milk, no fresh cream.",
+    time: "1 min",
+    facts: [["Ready in 1 minute", "Hand mixer, frother or blender"], ["No fresh cream", "No cream chargers either"], ["Hot and iced drinks", "Holds its shape on both"], SHELF],
+    featured: [
+      { flavour: "Classic Cheese Cream", label: "Classic", note: "Cheese cream taste, for tea, matcha and coffee" },
+      { flavour: "Coffee Crème", note: "Coffee taste, for lattes and chocolate" },
+    ],
+    groups: [
+      { title: "Creamy", flavours: ["Vanilla", "Sea Salt Cream", "Yogurt", "Crème Brûlée", "Salted Caramel", "Cookies & Cream", "Chocolate", "Coconut"] },
+      { title: "Fruit", flavours: ["Strawberry", "Cherry", "Blueberry", "Mango"] },
+      { title: "Floral and tea", flavours: ["Rose", "Hibiscus", "Saffron", "Matcha Bliss"] },
+    ],
+    portion: "serving",
+    howTo: "How to make Cold Foam",
+    steps: [{ picture: "milk", value: "250 ml milk", text: "Very cold. Oat and almond milk work too" }, { picture: "base", value: "50 g base", text: "One part base, five parts milk" }, { picture: "blend", value: "Up to 1 minute", text: "Blend until smooth. Makes 6 servings of 50 g" }],
+    recipes: [
+      { name: "Pink Dragon Cloud", serve: "Iced, 12 oz", rows: [["Dragon fruit powder", "4 g"], ["Water", "170 ml"], ["Ice", "80 g"], ["Classic Cold Foam", "50 g"]], method: "Dissolve the powder in water, pour over ice, add the foam." },
+      { name: "Persian Blue", serve: "Iced, 12 oz", rows: [["Butterfly pea powder", "4 g"], ["Water", "170 ml"], ["Ice", "80 g"], ["Saffron Cold Foam", "50 g"]], method: "Dissolve the powder in water, pour over ice, add the foam." },
+      { name: "Spiced Saffron Hot Choco", serve: "Hot, 8 oz", rows: [["Classic chocolate base", "20 g"], ["Karak Saffron base", "20 g"], ["Milk", "180 ml"], ["Saffron Cold Foam", "20 g"]], method: "Steam to 65 °C, pour, add the foam and a dusting of cinnamon." },
+    ],
+    questions: [
+      { q: "Does it contain milk?", a: "Yes, it contains milk protein." },
+      { q: "Does it hold on hot drinks?", a: "Yes. It stays on top of a hot latte or chocolate instead of melting straight in." },
+      { q: "How long does ready foam keep?", a: "Keep it covered in the fridge and use it within the shift." },
+      { q: "Can I use a whipped cream dispenser?", a: "Yes. Once whipped, it holds its shape and comes out cleanly from a dispenser or a piping bag." },
+    ],
+  },
+
+  jam: {
+    deep: "#8c2f45", glow: "#cf8d9b", dark: true,
+    heroAlt: "The Base Jam, 500 g pouch, and a glass of dark fruit tea with star anise",
+    lead: "Fruit tea from a dry base. Add hot water and stir.",
+    time: "15 sec",
+    facts: [["Ready in 15 seconds", "Dissolves in hot water"], ["Hot or iced", "One pouch for both menus"], ["Real fruit and tea", "Fruit juice powder and black tea"], ["18 months shelf life", "No open jars, no fridge"]],
+    featured: [{ flavour: "Strawberry Watermelon", note: "Sweet summer fruit, hot or over ice" }],
+    howTo: "How to make one fruit tea",
+    steps: [{ picture: "water", value: "150 ml water", text: "Hot" }, { picture: "base", value: "15 g base", text: "Straight into the glass or teapot" }, { picture: "stir", value: "15 seconds", text: "Stir and serve. Add fresh fruit or herbs" }],
+    recipes: [],
+    questions: [
+      { q: "Does it work iced?", a: "Yes. Use 20 g of base for 150 ml of water, then add ice." },
+      { q: "How is it different from a liquid concentrate?", a: "It is dry. The pouch stays on the shelf, so there are no open bottles and nothing to keep cold." },
+      { q: "How many calories are in one cup?", a: "About 50 kcal and 12.7 g of sugar in 15 g of base." },
+      { q: "Can we add our own fruit and herbs?", a: "Yes. Fresh fruit, purée, mint, rosemary or thyme make the tea your own." },
+    ],
+  },
+
+  "sugar-syrup": {
+    deep: "#e58fa0", glow: "#f7d3da",
+    heroAlt: "The Base Sugar Syrup, 500 g pouch, and a pink iced drink with dried apple",
+    lead: "Flavoured syrup in powder. No bottles, no pumps, no sticky counter.",
+    time: "30 sec",
+    facts: [["Ready in 30 seconds", "Stir it in or steam it with milk"], ["Hot or iced", "Dissolves in both"], ["No glass", "Nothing breaks or leaks"], SHELF],
+    featured: [
+      { flavour: "Vanilla", note: "For lattes and iced coffee" },
+      { flavour: "Salted Caramel", note: "For coffee and chocolate" },
+    ],
+    portion: "drink",
+    howTo: "How to flavour one drink",
+    steps: [{ picture: "milk", value: "150 ml milk", text: "Any fat content, or plant milk" }, { picture: "base", value: "5 g base", text: "Straight into the pitcher" }, { picture: "steam", value: "Steam", text: "Add to coffee or tea. For one 6\u00a0oz cup" }],
+    recipes: [],
+    questions: [
+      { q: "Does it contain milk?", a: "It may contain traces of milk." },
+      { q: "Does it dissolve in cold drinks?", a: "Yes. Stir or shake it into cold milk, iced coffee or lemonade." },
+      { q: "How much sugar is in one drink?", a: "4 g of sugar and 17 kcal in 5 g of powder." },
+    ],
+  },
+
+  "sugar-free": {
+    deep: "#9bb7a0", glow: "#dfeae1",
+    heroAlt: "The Base Sugar Free sachets and a layered latte with a pistachio rim",
+    lead: "Flavour without sugar. One sachet, one drink.",
+    time: "30 sec",
+    facts: [["Ready in 30 seconds", "One sachet, nothing to measure"], ["Coffee, tea, milk", "Hot or cold"], ["0 g sugar", "1 kcal, no sweeteners"], ["18 months shelf life", "Every sachet is sealed"]],
+    featured: [
+      { flavour: "Hazelnut", note: "For lattes and cappuccino" },
+      { flavour: "Coconut", note: "For iced coffee and matcha" },
+    ],
+    pack: { size: "100 sachets of 1 g", noun: "pack" },
+    portion: "drink",
+    plainPack: true,
+    howTo: "How to flavour one drink",
+    steps: [{ picture: "milk", value: "150 ml milk", text: "Or water. Coffee and tea work too" }, { picture: "base", value: "1 sachet", text: "1 g, already measured" }, { picture: "stir", value: "Stir or steam", text: "For one 6\u00a0oz cup" }],
+    recipes: [],
+    questions: [
+      { q: "Does it contain milk?", a: "It may contain traces of milk." },
+      { q: "Is there a sweetener aftertaste?", a: "No. There are no sweeteners inside. The sachet adds flavour only, so guests sweeten the drink to taste." },
+      { q: "Does it change our recipes?", a: "No. Add one 1 g sachet to a 150 ml drink. The rest of the recipe stays the same." },
+    ],
+  },
+
+  tea: {
+    deep: "#4e6b47", glow: "#94ab8d", dark: true,
+    heroAlt: "The Base Tea sachets: green, black and jasmine, and a glass of iced tea with orange",
+    lead: "Instant tea in sachets. Pour water and stir, no brewing.",
+    time: "30 sec",
+    facts: [["Ready in 30 seconds", "No brewing, no tea bags"], ["Hot or iced", "Dissolves in both"], ["Only tea inside", "No sugar, 3 kcal in a cup"], ["18 months shelf life", "Every sachet is sealed"]],
+    featured: [
+      { flavour: "Black", note: "For classic tea and tea with milk" },
+      { flavour: "Green", note: "For hot tea and iced tea" },
+    ],
+    pack: { size: "100 sachets of 1 g", noun: "pack" },
+    plainPack: true,
+    steps: [{ picture: "water", value: "250 to 300 ml", text: "Hot water" }, { picture: "base", value: "1 sachet", text: "1 g, already measured" }, { picture: "stir", value: "Stir", text: "Until it dissolves. Serve hot or pour over ice" }],
+    recipes: [],
+    questions: [
+      { q: "Can I use it for iced tea?", a: "Yes. It also dissolves in cold water, so it works for iced tea and jugs." },
+      { q: "Can I make tea with milk?", a: "Yes. Dissolve the sachet in a little hot water, then add steamed milk." },
+      { q: "Is there sugar inside?", a: "No. Add sugar, honey or syrup to taste." },
+    ],
+  },
+
+  garnish: {
+    deep: "#c7a77a", glow: "#ecdcc4",
+    heroAlt: "The Base freeze-dried strawberry cubes and a layered drink with whipped cream",
+    lead: "Freeze-dried fruit cubes. Sprinkle on top and serve.",
+    time: "10 sec",
+    facts: [["Ready in 10 seconds", "No washing, no slicing"], ["Any drink", "Shakes, frappes, matcha, iced tea"], ["Real fruit", "Colour and taste from the fruit"], ["18 months shelf life", "No preservatives"]],
+    featured: [
+      { flavour: "Strawberry Cubes", label: "Strawberry", note: "For shakes, matcha and chocolate" },
+      { flavour: "Mango Cubes", label: "Mango", note: "For iced tea and coconut drinks" },
+    ],
+    pack: { size: "100 g pouch", noun: "pouch" },
+    portion: "drink",
+    // One or two grams, so there is no single price for a drink.
+    cupPrice: false,
+    numbers: [["50 to 100", "drinks from a pouch"], ["1 to 2 g", "on one drink"], ["18 months", "shelf life"]],
+    plainPack: true,
+    howTo: "How to finish one drink",
+    steps: [{ picture: "blend", value: "Your drink", text: "Make it as usual" }, { picture: "base", value: "1 to 2 g cubes", text: "On foam, cream or ice" }],
+    recipes: [],
+    questions: [
+      { q: "Will the cubes sink or dissolve?", a: "They sit on foam, cream and ice long enough to serve. In hot liquid they soften and release flavour." },
+      { q: "How do I store an open pouch?", a: "Close it tightly right after use and keep it dry. Moisture softens the cubes." },
+      { q: "What are the cubes made of?", a: "Real fruit, freeze-dried and cut into small cubes." },
+    ],
+  },
+
+  vending: {
+    deep: "#7b6a5a", glow: "#b8a897", dark: true,
+    heroAlt: "The Base Vending, 500 g pouch, and a glass of milky coffee drink with mint",
+    lead: "Drink bases for vending machines. The same cup from every machine.",
+    time: "30 sec",
+    facts: [["Ready in 30 seconds", "Hot water is all it needs"], ["Flows freely", "Does not clump in the hopper"], ["No stirring", "Dissolves at 1 to 10 with water"], SHELF],
+    featured: [
+      { flavour: "Chocolate", note: "The classic for any location" },
+      { flavour: "Chocolate No Added Sugar", label: "No Added Sugar", note: "Chocolate without added sugar" },
+    ],
+    howTo: "One cup from the machine",
+    steps: [{ picture: "base", value: "20 g base", text: "The machine doses it from the hopper" }, { picture: "water", value: "200 ml water", text: "Hot. Makes one 8\u00a0oz cup" }],
+    recipes: [],
+    questions: [
+      { q: "Will it work in our machine?", a: "The powder flows freely through hoppers and dosing augers. Tell us the model and we will help you set the dose." },
+      { q: "Does it dissolve without lumps?", a: "Yes, in hot water straight from the machine, without stirring." },
+      { q: "Can you make a flavour for our machines?", a: "Yes. Our lab in Dubai develops flavours and adapts the dose to your machine." },
     ],
   },
 };

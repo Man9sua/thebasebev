@@ -13,7 +13,7 @@ test("every 500 g pouch line ships 20 in a box and 1,080 on a pallet", () => {
 test("small packs have their own box and no pallet until the number is known", () => {
   assert.equal(cartonFor("tea")?.box, 10);
   assert.equal(cartonFor("sugar-free")?.box, 10);
-  assert.equal(cartonFor("garnish")?.box, 10);
+  assert.equal(cartonFor("garnish")?.box, 8);
   assert.equal(cartonFor("at-home")?.box, 50);
   assert.equal(isPallet("tea", 5000), false);
   assert.equal(cartonFor("puree"), null);

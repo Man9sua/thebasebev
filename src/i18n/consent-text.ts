@@ -1,0 +1,35 @@
+import type { LanguageCode } from "./languages";
+
+// The banner lives in the root layout, outside the translated pages, so it carries its own words.
+const en = {
+  cookies: "Cookies", long: "We use cookies to run the site and, with your consent, to measure traffic.", short: "We use cookies.",
+  policy: "Cookie policy", or: "or", settings: "Settings", accept: "Accept", reject: "Reject", title: "Cookie settings", close: "Close cookie settings",
+  necessary: "Necessary", necessaryText: "Cart, checkout and security. Always on.", always: "Always on",
+  analytics: "Analytics", analyticsText: "Anonymous traffic data to improve the site.", marketing: "Marketing", marketingText: "Ads on Meta and Google based on your visit.",
+  save: "Save choices", acceptAll: "Accept all",
+};
+
+export const CONSENT_TEXT: Readonly<Record<LanguageCode, typeof en>> = {
+  en,
+  ar: {
+    cookies: "ملفات تعريف الارتباط", long: "نستخدم ملفات تعريف الارتباط لتشغيل الموقع، ولقياس الزيارات بموافقتك.", short: "نستخدم ملفات تعريف الارتباط.",
+    policy: "سياسة ملفات الارتباط", or: "أو", settings: "الإعدادات", accept: "موافق", reject: "رفض", title: "إعدادات ملفات الارتباط", close: "إغلاق الإعدادات",
+    necessary: "ضرورية", necessaryText: "السلة وإتمام الطلب والأمان. مفعّلة دائماً.", always: "مفعّلة دائماً",
+    analytics: "التحليلات", analyticsText: "بيانات زيارات مجهولة الهوية لتحسين الموقع.", marketing: "التسويق", marketingText: "إعلانات على Meta وGoogle بناءً على زيارتك.",
+    save: "حفظ الاختيارات", acceptAll: "قبول الكل",
+  },
+  ru: {
+    cookies: "Файлы cookie", long: "Мы используем cookie для работы сайта и, с вашего согласия, для подсчёта посещений.", short: "Мы используем cookie.",
+    policy: "Политика cookie", or: "или", settings: "Настройки", accept: "Принять", reject: "Отклонить", title: "Настройки cookie", close: "Закрыть настройки cookie",
+    necessary: "Необходимые", necessaryText: "Корзина, оформление заказа и безопасность. Всегда включены.", always: "Всегда включены",
+    analytics: "Аналитика", analyticsText: "Анонимные данные о посещениях, чтобы улучшать сайт.", marketing: "Реклама", marketingText: "Реклама в Meta и Google на основе вашего визита.",
+    save: "Сохранить выбор", acceptAll: "Принять все",
+  },
+  ms: {
+    cookies: "Kuki", long: "Kami menggunakan kuki untuk menjalankan laman ini dan, dengan persetujuan anda, untuk mengukur trafik.", short: "Kami menggunakan kuki.",
+    policy: "Dasar kuki", or: "atau", settings: "Tetapan", accept: "Terima", reject: "Tolak", title: "Tetapan kuki", close: "Tutup tetapan kuki",
+    necessary: "Perlu", necessaryText: "Troli, daftar keluar dan keselamatan. Sentiasa aktif.", always: "Sentiasa aktif",
+    analytics: "Analitik", analyticsText: "Data trafik tanpa nama untuk menambah baik laman ini.", marketing: "Pemasaran", marketingText: "Iklan di Meta dan Google berdasarkan lawatan anda.",
+    save: "Simpan pilihan", acceptAll: "Terima semua",
+  },
+};

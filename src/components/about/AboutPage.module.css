@@ -5,7 +5,7 @@ html :global(.tbb) .page h2 { margin: 0 !important; font-size: var(--ds-h2) !imp
 html :global(.tbb) .page h3 { margin: 0 !important; font-size: var(--ds-h3) !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: 0 !important; text-transform: none !important; }
 html :global(.tbb) :where(.page > section:not(:last-child)) p { margin: 0 !important; font-size: 16px; line-height: 1.55 !important; }
 
-.hero { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); align-items: stretch; padding-left: var(--ds-page-pad); }
+.hero { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); align-items: stretch; padding-inline-start: var(--ds-page-pad); }
 .hero > img { display: block; width: 100%; height: min(520px, calc(100vh - 150px)); min-height: 380px; object-fit: cover; object-position: 30% 50%; }
 .intro { align-self: center; padding: 48px 48px 48px 0; }
 html :global(.tbb) .intro h1 { margin: 0 !important; font-size: var(--ds-h1) !important; font-weight: 700 !important; line-height: 1.06 !important; letter-spacing: 0 !important; text-transform: none !important; text-wrap: balance; }
@@ -41,7 +41,7 @@ html :global(.tbb) .sum p { color: var(--soft); font-size: 16px; }
 
 .quality { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; align-items: center; padding: var(--gap) var(--ds-page-pad); }
 .quality > img { display: block; width: 100%; height: auto; border-radius: 24px; }
-.quality ol { display: grid; gap: 12px; margin: 24px 0 0; padding-left: 24px; list-style: decimal; font-size: 16px; line-height: 1.5; }
+.quality ol { display: grid; gap: 12px; margin: 24px 0 0; padding-inline-start: 24px; list-style: decimal; font-size: 16px; line-height: 1.5; }
 .quality li::marker { font-weight: 700; }
 html :global(.tbb) .page > .quality .certs { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin: 32px 0 12px !important; }
 .certs img { width: auto; height: 64px; mix-blend-mode: multiply; }

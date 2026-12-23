@@ -8,7 +8,9 @@ import { madeIn, pairedSkuPages, type SkuPage as SkuPageData } from "@/lib/sku-p
 import { SkuBuyBox } from "./SkuBuyBox";
 import { SkuGallery } from "./SkuGallery";
 import { ProductRecipes } from "@/components/recipes/RecipePages";
+import { cupCost } from "@/lib/cup-cost";
 import { recipesForProduct } from "@/lib/recipes";
+import { LINE_PAGES } from "@/data/line-pages";
 import { getShopProduct } from "@/data/shop";
 import { LINE_HERO } from "@/data/line-hero";
 import { preload } from "react-dom";
@@ -74,7 +76,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
   const noPhotos = !front && !drinkLead && extra.length === 0;
   // The hero photo is the LCP element: start it from <head>, before the JS chunks.
   if (drinkLead && drinkPhoto) preload(drinkPhoto, { as: "image", imageSrcSet: drinkSrcSet, imageSizes: drinkSizes, fetchPriority: "high" });
-  const numbers = ([["Dose", content.numbers.dose], ["Cups per pack", content.numbers.cupsPerPack], ["Prep time", content.numbers.prepTime], ["Shelf life", content.numbers.shelfLife]] as const)
+  const numbers = ([["Base for one cup", cupCost(page)], ["Dose", content.numbers.dose], ["Cups per pack", content.numbers.cupsPerPack], ["Prep time", content.numbers.prepTime], ["Shelf life", content.numbers.shelfLife]] as const)
     .filter(([, value]) => filled(value));
   // Dose, cups and shelf life already stand in the numbers strip above the text.
   const description = content.description
@@ -98,6 +100,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
   ];
   const faq = [...productFaq, ...factFaq].slice(0, 4);
   const productRecipes = recipesForProduct(page);
+  const lineDrinks = productRecipes.length === 0 ? (LINE_PAGES[content.line]?.recipes ?? []).slice(0, 2) : [];
   const paired = pairedSkuPages(page);
 
   return (
@@ -174,6 +177,21 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
           <h2>Recipe</h2>
           <div className={styles.recipes}>{ownRecipes.map(([title, recipe]) => <RecipeCard key={title} title={title} recipe={recipe} />)}</div>
         </section>
+      ) : lineDrinks.length > 0 ? (
+        <section className={styles.block}>
+          <h2>Drinks from this line</h2>
+          <div className={styles.recipes}>
+            {lineDrinks.map((drink) => (
+              <div key={drink.name} className={styles.recipe}>
+                <h3>{drink.name}</h3>
+                <p className={styles.recipeNote}>{drink.serve}</p>
+                <ul>{drink.rows.map(([name, amount]) => <li key={name}>{name}, {amount}</li>)}</ul>
+                <p>{drink.method}</p>
+              </div>
+            ))}
+          </div>
+          <SiteLink className={styles.textLink} href="/recipes">All recipes</SiteLink>
+        </section>
       ) : hasLineRecipe && (
         <p className={styles.recipeLine}>Recipe: see <SiteLink href={`${content.lineRoute}#how-to-prepare`}>{content.lineName} line</SiteLink></p>
       )}
@@ -185,10 +203,10 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
           <h2>Nutrition facts and ingredients</h2>
           {content.nutrition ? (
             <table className={styles.table}>
-              <thead><tr><th scope="col">Per 100 g</th><th scope="col">Value</th><th scope="col">Per serving</th></tr></thead>
+              <thead><tr><th scope="col">Nutrient</th><th scope="col">Per 100 g</th>{content.nutrition.some((row) => row.perServing) && <th scope="col">Per serving of base</th>}</tr></thead>
               <tbody>
                 {content.nutrition.map((row) => (
-                  <tr key={row.label}><th scope="row">{row.label}</th><td>{row.per100g}</td><td>{row.perServing ?? ""}</td></tr>
+                  <tr key={row.label}><th scope="row">{row.label}</th><td>{row.per100g}</td>{row.perServing && <td>{row.perServing}</td>}</tr>
                 ))}
               </tbody>
             </table>
@@ -201,7 +219,8 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
               </table>
             </>
           )}
-          <dl className={styles.specs}><Rows rows={specs} /></dl>
+          <dl className={styles.facts}><Rows rows={specs} /></dl>
+          {page.specSheet && <a className={`${styles.specFile} ds-btn-secondary`} href={page.specSheet} download>Download the specification (PDF)</a>}
         </section>
       )}
 
@@ -219,7 +238,6 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
         <h2>{content.line === "sauce" ? "Factory" : "Certificates"}</h2>
         <p>{content.line === "sauce" ? `Own factory in ${madeIn(content.line)}.` : `${SITE_FACTS.certificates.join(", ")}. ${SITE_FACTS.factory}.`}</p>
         <div className={styles.docs}>
-          {page.specSheet && <a className={styles.secondaryLink} href={page.specSheet} download>Download spec sheet (PDF)</a>}
           {content.line !== "sauce" && <SiteLink className={styles.textLink} href="/certificates">See certificates</SiteLink>}
         </div>
       </section>

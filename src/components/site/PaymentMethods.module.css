@@ -1,0 +1,12 @@
+.payments { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.title { color: #fff; font-size: 15px; font-weight: 600; }
+.logos { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.logos li { display: flex; }
+/* Every logo keeps its own proportions; only the height is set. */
+.logos img { display: block; width: auto; height: 24px; border-radius: 4px; background: #fff; }
+.note { color: rgba(255, 255, 255, 0.8); font-size: 13px; line-height: 1.5; }
+
+@media (max-width: 599px) {
+  .title, .note { flex-basis: 100%; }
+  .logos img { height: 20px; }
+}

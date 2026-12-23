@@ -15,7 +15,7 @@ export const SAMPLE_FLAVOURS: Readonly<Record<string, readonly string[]>> = {
   jam: ["Strawberry Watermelon", "Lemon Ginger Honey", "Pomegranate Rose", "Mango Passion Fruit", "Sea Buckthorn Orange", "Apple Cinnamon Cardamom"],
   "sugar-free": ["Amaretto", "Cherry", "Mango", "Mint", "Black Currant", "Coconut", "Melon", "Peach", "Raspberry", "Hazelnut", "Banana", "Blueberry", "Caramel", "Grapefruit", "Green Apple", "Pear", "Peppermint", "Pistachio", "Strawberry"],
   "sugar-syrup": ["Vanilla", "Salted Caramel", "Hazelnut", "Raspberry", "Mango", "Blueberry"],
-  garnish: ["Strawberry Cubes", "Banana Cubes", "Dragon Fruit Cubes", "Kiwi Cubes", "Mango Cubes", "Blueberry Cubes", "Cherry Cubes", "Raspberry Cubes"],
+  garnish: ["Strawberry Cubes", "Banana Cubes", "Dragon Fruit Cubes", "Kiwi Cubes", "Mango Cubes", "Raspberry Cubes", "Honey Peach Cubes"],
   vending: ["Chocolate", "Chocolate No Added Sugar", "Karak", "Matcha", "Banana Ice Cream Salted Caramel"],
   puree: ["Raspberry", "Peach", "Strawberry", "Blueberry", "Passion fruit", "Mango", "Coconut"],
   sauce: ["Salted Caramel", "Chocolate", "White chocolate"],

@@ -32,8 +32,8 @@ const SLIDES: readonly HeroSlide[] = [
     key: "hot",
     eyebrow: "Hot drinks",
     heading: "Beverage Ingredients Manufacturer in the UAE",
-    text: "Chocolate, matcha and chai bases for cafés, chains and hotels.",
-    shopHref: "/shop",
+    text: "Drink bases, purées, sauces and Cold Foam for cafés, chains and hotels. Free samples and help with your menu.",
+    link: { label: "Shop all products", href: "/shop" },
     background: "linear-gradient(#6d8995, #b3c1ca 50%, #e9edf0)",
     ink: "var(--ds-ink)",
     photo: { src: "/images/hero/hot.webp", phone: "/images/hero/hot-phone.webp", floor: "#e8ecef", alt: "The Base chocolate, matcha and chai latte pouches" },
@@ -43,8 +43,8 @@ const SLIDES: readonly HeroSlide[] = [
     key: "cold",
     eyebrow: "Cold drinks",
     heading: "Frappe, iced tea and milkshakes",
-    text: "Blended and iced drinks from powder bases. Add milk or water and ice.",
-    shopHref: "/shop",
+    text: "Blended and iced drinks from one base. Add milk or water and ice.",
+    link: { label: "See frappe", href: "/frappe" },
     background: "linear-gradient(#77897b, #afbbb1 50%, #d8dfd7)",
     ink: "var(--ds-ink)",
     photo: { src: "/images/hero/cold.webp", phone: "/images/hero/cold-phone.webp", floor: "#d8dfd8", alt: "The Base iced tea, frappe and milkshake pouches" },
@@ -55,7 +55,7 @@ const SLIDES: readonly HeroSlide[] = [
     eyebrow: "Syrups, sauces & Cold Foam",
     heading: "Syrups, sauces and Cold Foam",
     text: "Powder syrups, Cold Foam and fruit purees for drinks and desserts.",
-    shopHref: "/shop",
+    link: { label: "See Cold Foam", href: "/topping" },
     background: "linear-gradient(#ae9a99, #b09b98 40%, #e7dddb)",
     ink: "var(--ds-ink)",
     photo: { src: "/images/hero/syrups.webp", phone: "/images/hero/syrups-phone.webp", floor: "#eae0df", alt: "The Base passion fruit puree, Cold Foam pouch and salted caramel sauce" },
@@ -66,7 +66,7 @@ const SLIDES: readonly HeroSlide[] = [
     eyebrow: "Your own drink",
     heading: "Your own drink, R&D and private label",
     text: "Our lab develops a signature drink for your menu or your brand, then our factory makes it.",
-    shopHref: "/rnd",
+    link: { label: "How private label works", href: "/private-labeling" },
     background: "#e9eae9",
     ink: "var(--ds-ink)",
     photo: { src: "/images/hero/own.webp", phone: "/images/hero/own-phone.webp", floor: "#e4e4e3", wash: true, alt: "The Base cordial, cream latte and raf coffee pouches in a beverage laboratory" },
@@ -94,7 +94,7 @@ const NUMBERS = [
 
 const BUSINESS = [
   { title: "Coffee shops", text: "Menu development, free samples and recipes for your bar", href: "/request-samples" },
-  { title: "Chains", text: "Signature drinks that taste the same in every branch", href: "/rnd" },
+  { title: "Chains", text: "Signature drinks that taste the same in every branch", href: "/for-chains" },
   { title: "Hotels", text: "One supplier for hot and cold drinks, syrups and Cold Foam", href: "/contacts?type=order" },
   { title: "Distributors", text: `Supply in ${SITE_FACTS.countriesLabel}, up to 40% margin`, href: "/distributors" },
 ] as const;
@@ -104,6 +104,13 @@ const STEPS = [
   { title: "Samples", body: "The lab sends samples to taste on your bar." },
   { title: "Pilot batch", body: "A small run to test with your team and guests." },
   { title: "Production", body: "Full production in our factory in the UAE, from 15 days." },
+] as const;
+
+// The path of the main client. The other STEPS describe the lab, which a single café does not need.
+const CAFE_STEPS = [
+  { title: "Get free samples", body: "Choose the drinks you want to taste. We send the bases with recipe cards." },
+  { title: "Try them on your bar", body: "Your milk, your cups, your team. We help with doses and with the menu." },
+  { title: "Order from one pack", body: `${SITE_FACTS.stockDelivery}. No contract.` },
 ] as const;
 
 const delivery = SHOP_PAYMENT_PRICING.uaeDelivery!;
@@ -163,6 +170,13 @@ export function HomePage() {
           <ul className={styles.trustList}>
             {TRUST.map(({ label, Icon }) => <li key={label}><Icon size={20} />{label}</li>)}
           </ul>
+        </section>
+
+        <section className={styles.section} aria-labelledby="start-title" data-reveal>
+          <div className={styles.head}>
+            <h2 id="start-title" className={styles.title}>How a café starts with us</h2>
+          </div>
+          <Timeline items={CAFE_STEPS} />
         </section>
 
         <section className={styles.section} aria-labelledby="drinks-title" data-reveal>

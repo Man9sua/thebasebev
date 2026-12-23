@@ -2,33 +2,38 @@
 
 import { getShopUnitAmount, formatShopMoney, SHOP_PAYMENT_PRICING, withVat } from "@/lib/shop-payment";
 import { amountsFor, cartonFor, isPallet } from "@/lib/carton";
+import { PACK_AMOUNT_TEXT } from "@/i18n/client-text";
 import styles from "./PackAmounts.module.css";
 
 const FREE_FROM = SHOP_PAYMENT_PRICING.uaeDelivery?.freeFromSubtotal ?? Infinity;
 
+type Text = typeof PACK_AMOUNT_TEXT;
+const count = (value: number) => value.toLocaleString("en-US");
+
 /** One tap for the amounts the warehouse ships: a pack, half a box, a box, a pallet. */
-export function PackAmounts({ line, quantity, onChange }: { line: string; quantity: number; onChange: (quantity: number) => void }) {
+export function PackAmounts({ line, quantity, onChange, text = PACK_AMOUNT_TEXT }: { line: string; quantity: number; onChange: (quantity: number) => void; text?: Text }) {
   const amounts = amountsFor(line);
   if (!amounts.length) return null;
   return (
-    <div className={styles.amounts} role="group" aria-label="Ready amounts">
-      {amounts.map(({ value, label }) => (
-        <button key={value} type="button" aria-pressed={quantity === value} onClick={() => onChange(value)}>{label}</button>
+    <div className={styles.amounts} role="group" aria-label={text.title}>
+      {amounts.map(({ value, kind }) => (
+        <button key={value} type="button" aria-pressed={quantity === value} onClick={() => onChange(value)}>{text[kind].replace("{n}", count(value))}</button>
       ))}
     </div>
   );
 }
 
 /** What the chosen amount costs, so nobody multiplies 20 packs in their head. */
-export function AmountTotal({ line, flavour, quantity }: { line: string; flavour: string; quantity: number }) {
+export function AmountTotal({ line, flavour, quantity, text = PACK_AMOUNT_TEXT }: { line: string; flavour: string; quantity: number; text?: Text }) {
   const unit = getShopUnitAmount(line, undefined, flavour);
   if (quantity < 2 || unit === null) return null;
-  const packs = `${quantity.toLocaleString("en-US")} ${cartonFor(line)?.unit === "pouch" ? "pouches" : "packs"}`;
+  const packs = (cartonFor(line)?.unit === "pouch" ? text.pouches : text.packs).replace("{n}", count(quantity));
+  const [before, after] = text.total.replace("{packs}", packs).split("{sum}");
   return (
     <p className={styles.total} role="status">
       {isPallet(line, quantity)
-        ? `${packs}. We count a pallet together with delivery and send you the price.`
-        : <>{packs}: <strong>{formatShopMoney(withVat(unit) * quantity)}</strong> incl. VAT{unit * quantity >= FREE_FROM && ", free delivery"}</>}
+        ? text.quote.replace("{packs}", packs)
+        : <>{before}<strong>{formatShopMoney(withVat(unit) * quantity)}</strong>{after}{unit * quantity >= FREE_FROM && `, ${text.free}`}</>}
     </p>
   );
 }

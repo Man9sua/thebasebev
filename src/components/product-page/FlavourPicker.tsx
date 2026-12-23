@@ -10,6 +10,7 @@ import { AmountTotal, PackAmounts, palletMessage } from "@/components/product/Pa
 import { QuantityInput } from "@/components/shop/QuantityInput";
 import { isPallet } from "@/lib/carton";
 import { SHOP_MAX_QUANTITY } from "@/lib/shop-limits";
+import { PACK_AMOUNT_TEXT } from "@/i18n/client-text";
 import { CHECKOUT_HREF, readyToBuy } from "@/lib/buy-now";
 import { CART_ADDED_EVENT } from "@/lib/cart-events";
 import { addCartItem } from "@/lib/cart-store";
@@ -29,19 +30,32 @@ export type FlavourOption = {
   numbers: readonly (readonly [value: string, label: string])[];
 };
 
-type Props = { line: string; lineName: string; options: readonly FlavourOption[]; act: string; dark: string; hero: string };
+// The words around the choice. The English page uses the defaults, a translated page passes its own.
+export type PickerText = Record<"arrives" | "stock" | "elsewhere" | "flavour" | "per" | "details" | "packs" | "less" | "more" | "add" | "buy" | "distributor" | "vat", string> & { amounts?: typeof PACK_AMOUNT_TEXT };
+
+type Props = { text?: PickerText; locale?: string; line: string; lineName: string; options: readonly FlavourOption[]; pack: string; portion: string; act: string; dark: string; hero: string };
 
 const never = () => () => {};
 // The page is built ahead of time, so the date is worked out in the browser.
 const arrival = () => `Arrives ${deliveryEstimate().label}`;
+const localArrival = (text: PickerText, locale: string) => text.arrives.replace("{date}",
+  new Intl.DateTimeFormat(locale, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(deliveryEstimate().date));
+const english = (portion: string): PickerText => ({
+  arrives: "", stock: SITE_FACTS.stockDelivery, elsewhere: "UAE price. Other countries order through a distributor",
+  flavour: "Flavour", per: `{price} per ${portion}`, details: "Details", packs: "Number of packs", less: "One pack less", more: "One pack more",
+  add: "Add to cart", buy: "Buy now", distributor: "Find your distributor",
+  vat: `Prices include VAT. ${SITE_FACTS.delivery.uae.split(". ")[0].replace(/\.$/, "")}.`,
+});
 
 // Choose, see the price, buy: one block, no page change between flavours.
-export function FlavourPicker({ line, lineName, options, act, dark, hero }: Props) {
+export function FlavourPicker({ line, lineName, options, pack, portion, act, dark, hero, text, locale = "en" }: Props) {
+  const words = text ?? english(portion);
+  const amountText = text?.amounts ?? PACK_AMOUNT_TEXT;
   const group = useId();
   const router = useRouter();
   const cart = useCart();
   const buying = useCountryCode() === "AE";
-  const delivery = useSyncExternalStore(never, arrival, () => SITE_FACTS.stockDelivery);
+  const delivery = useSyncExternalStore(never, () => (text ? localArrival(text, locale) : arrival()), () => words.stock);
   const [chosen, setChosen] = useState(options[0].flavour);
   const [quantity, setQuantity] = useState(1);
   const [bar, setBar] = useState(false);
@@ -77,7 +91,7 @@ export function FlavourPicker({ line, lineName, options, act, dark, hero }: Prop
         {option.image && (
           // eslint-disable-next-line @next/next/no-img-element -- pre-sized pack front
           <img key={option.image.src} src={option.image.src} srcSet={option.image.srcSet} sizes="(max-width: 767px) 80vw, 44vw" width={1200} height={1200}
-            alt={`${title}, 500 g pouch`} className={option.image.pouch ? styles.pouch : undefined} loading="lazy" decoding="async" />
+            alt={`${title}, ${pack}`} className={option.image.pouch ? styles.pouch : undefined} loading="lazy" decoding="async" />
         )}
         <dl className={styles.numbers}>
           {option.numbers.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
@@ -87,10 +101,10 @@ export function FlavourPicker({ line, lineName, options, act, dark, hero }: Prop
       <div className={styles.choose}>
         <h3>{title}</h3>
         {option.note && <p className={styles.note}>{option.note}</p>}
-        <p className={styles.delivery}>{buying ? delivery : "UAE price. Other countries order through a distributor"}</p>
+        <p className={styles.delivery}>{buying ? delivery : words.elsewhere}</p>
 
         <fieldset className={styles.options}>
-          <legend className="tbb-visually-hidden">Flavour</legend>
+          <legend className="tbb-visually-hidden">{words.flavour}</legend>
           {options.map((item) => (
             <div key={item.flavour} className={styles.option} data-chosen={item.flavour === chosen || undefined}>
               <label>
@@ -98,40 +112,40 @@ export function FlavourPicker({ line, lineName, options, act, dark, hero }: Prop
                 <span className={styles.label}>{item.label}</span>
                 <span className={styles.price}>{item.price}</span>
               </label>
-              <span className={styles.cup}>{item.perCup ? `${item.perCup} per cup` : "500 g pouch"}</span>
-              <SiteLink href={item.href} className={styles.details} aria-label={`Details: ${item.name}`}>Details</SiteLink>
+              <span className={styles.cup}>{item.perCup ? words.per.replace("{price}", item.perCup) : pack}</span>
+              <SiteLink href={item.href} className={styles.details} aria-label={`${words.details}: ${item.name}`}>{words.details}</SiteLink>
             </div>
           ))}
         </fieldset>
 
-        {buying && <div className={styles.amounts}><PackAmounts line={line} quantity={quantity} onChange={setQuantity} /></div>}
+        {buying && <div className={styles.amounts}><PackAmounts line={line} quantity={quantity} onChange={setQuantity} text={amountText} /></div>}
         <div ref={buttons} className={styles.buy}>
           {buying ? (
             <>
-              <div className={styles.quantity} role="group" aria-label="Number of packs">
-                <button type="button" aria-label="One pack less" disabled={quantity === 1} onClick={() => setQuantity((value) => Math.max(1, value - 1))}>−</button>
-                <QuantityInput label="Number of packs" min={1} value={quantity} onChange={setQuantity} />
-                <button type="button" aria-label="One pack more" onClick={() => setQuantity((value) => Math.min(SHOP_MAX_QUANTITY, value + 1))}>+</button>
+              <div className={styles.quantity} role="group" aria-label={words.packs}>
+                <button type="button" aria-label={words.less} disabled={quantity === 1} onClick={() => setQuantity((value) => Math.max(1, value - 1))}>−</button>
+                <QuantityInput label={words.packs} min={1} value={quantity} onChange={setQuantity} />
+                <button type="button" aria-label={words.more} onClick={() => setQuantity((value) => Math.min(SHOP_MAX_QUANTITY, value + 1))}>+</button>
               </div>
               {pallet ? (
                 <a className={`${act} ${dark} ${styles.main} ${styles.wide}`} target="_blank" rel="noopener noreferrer" data-track="whatsapp"
-                  href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(palletMessage(option.name, quantity, option.href.startsWith("/ae") ? option.href : `/ae${option.href}`))}`}>Get a pallet price</a>
+                  href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(palletMessage(option.name, quantity, option.href.startsWith("/ae") ? option.href : `/ae${option.href}`))}`}>{amountText.ask}</a>
               ) : <>
-              <button type="button" data-cart-add className={`${act} ${dark} ${styles.main}`} disabled={!cart.ready} onClick={() => add("line_picker")}>Add to cart</button>
+              <button type="button" data-cart-add className={`${act} ${dark} ${styles.main}`} disabled={!cart.ready} onClick={() => add("line_picker")}>{words.add}</button>
               <button type="button" className={`${act} ${styles.now}`} disabled={!cart.ready} data-fab-avoid
-                onClick={() => { if (readyToBuy({ line, flavour: option.flavour, name: option.name }, quantity, cart.items)) router.push(CHECKOUT_HREF); }}>Buy now</button>
+                onClick={() => { if (readyToBuy({ line, flavour: option.flavour, name: option.name }, quantity, cart.items)) router.push(CHECKOUT_HREF); }}>{words.buy}</button>
               </>}
             </>
-          ) : <SiteLink href="/find-your-distributor" className={`${act} ${dark} ${styles.main}`}>Find your distributor</SiteLink>}
+          ) : <SiteLink href="/find-your-distributor" className={`${act} ${dark} ${styles.main}`}>{words.distributor}</SiteLink>}
         </div>
-        {buying && <div className={styles.amounts}><AmountTotal line={line} flavour={option.flavour} quantity={quantity} /></div>}
-        <p className={styles.vat}>Prices include VAT. {SITE_FACTS.delivery.uae.split(". ")[0].replace(/\.$/, "")}.</p>
+        {buying && <div className={styles.amounts}><AmountTotal line={line} flavour={option.flavour} quantity={quantity} text={amountText} /></div>}
+        <p className={styles.vat}>{words.vat}</p>
       </div>
 
       {buying && !pallet && (
         <div className={styles.bar} data-visible={bar || undefined} inert={!bar} data-fab-avoid>
           <p><strong>{title}</strong><span>{option.price}{quantity > 1 && ` × ${quantity}`}</span></p>
-          <button type="button" data-cart-add className={`${act} ${dark}`} disabled={!cart.ready} onClick={() => add("line_bar")}>Add to cart</button>
+          <button type="button" data-cart-add className={`${act} ${dark}`} disabled={!cart.ready} onClick={() => add("line_bar")}>{words.add}</button>
         </div>
       )}
     </div>

@@ -11,11 +11,11 @@
   "packGrams": 500,
   "gtin": null,
   "description": [
-    "Vending Karak: 20 g vending base + 15 ml water, 25 cups from one 500 g pouch.",
+    "Vending Karak: 20 g vending base + 200 ml hot water, 25 cups from one 500 g pouch.",
     "Made for hopper machines: it flows freely and dissolves in the machine's hot water. Shelf life 18 months, preservative-free."
   ],
   "numbers": {
-    "dose": "20 g vending base + 15 ml water",
+    "dose": "20 g vending base + 200 ml hot water",
     "cupsPerPack": "25 cups",
     "prepTime": "30 sec",
     "shelfLife": "18 months, preservative-free"
@@ -25,17 +25,53 @@
     "iced": null,
     "frappe": null
   },
-  "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "nutrition": [
+    {
+      "label": "Energy",
+      "per100g": "437.6 kcal",
+      "perServing": "87.5 kcal"
+    },
+    {
+      "label": "Fat",
+      "per100g": "15.4 g",
+      "perServing": "3.1 g"
+    },
+    {
+      "label": "Saturated fat",
+      "per100g": "10.5 g",
+      "perServing": "2.1 g"
+    },
+    {
+      "label": "Carbohydrates",
+      "per100g": "63.1 g",
+      "perServing": "12.6 g"
+    },
+    {
+      "label": "Sugars",
+      "per100g": "53.9 g",
+      "perServing": "10.8 g"
+    },
+    {
+      "label": "Protein",
+      "per100g": "13 g",
+      "perServing": "2.6 g"
+    },
+    {
+      "label": "Sodium",
+      "per100g": "175.2 mg",
+      "perServing": "35 mg"
+    }
+  ],
+  "ingredients": "Sugar, whole milk powder, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), instant black tea powder, maltodextrin, natural extract (cardamom), sweetener (sucralose E955, 0.02%).",
+  "allergens": "Contains milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
-    "unitsPerCarton": null,
-    "cartonWeight": null,
-    "cartonSize": null,
-    "pallet": null
+    "unitsPerCarton": 20,
+    "cartonWeight": "10.85 kg",
+    "cartonSize": "357 × 257 × 275 mm",
+    "pallet": "54 cartons, 1,080 packs"
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/vending-karak-500g.pdf",
   "faq": [
     {
       "q": "Is the vending base compatible with fully automated dispensing machines?",

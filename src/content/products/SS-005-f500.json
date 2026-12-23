@@ -11,12 +11,12 @@
   "packGrams": 500,
   "gtin": null,
   "description": [
-    "Syrup Mango: 6 g sugar syrup base + 150 ml milk, 83 cups from one 500 g pouch.",
+    "Syrup Mango: 5 g sugar syrup base + 150 ml milk, 100 cups from one 500 g pouch.",
     "Dissolves in hot and cold drinks. Shelf life 18 months."
   ],
   "numbers": {
-    "dose": "6 g sugar syrup base + 150 ml milk",
-    "cupsPerPack": "83 cups",
+    "dose": "5 g sugar syrup base + 150 ml milk",
+    "cupsPerPack": "100 cups",
     "prepTime": "30 sec",
     "shelfLife": "18 months"
   },
@@ -25,17 +25,46 @@
     "iced": null,
     "frappe": null
   },
-  "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "nutrition": [
+    {
+      "label": "Energy",
+      "per100g": "356.7 kcal"
+    },
+    {
+      "label": "Fat",
+      "per100g": "0 g"
+    },
+    {
+      "label": "Saturated fat",
+      "per100g": "0 g"
+    },
+    {
+      "label": "Carbohydrates",
+      "per100g": "92.2 g"
+    },
+    {
+      "label": "Sugars",
+      "per100g": "85.4 g"
+    },
+    {
+      "label": "Protein",
+      "per100g": "0.1 g"
+    },
+    {
+      "label": "Sodium",
+      "per100g": "2.6 mg"
+    }
+  ],
+  "ingredients": "Sugar, maltodextrin, nature-identical flavourings, sweetener (sucralose E955, 0.07%), stabiliser (guar gum E412, carboxymethylcellulose E466), colour (sunset yellow E110). This product contains colours that may have an adverse effect on activity and attention in children.",
+  "allergens": "May contain traces of milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
-    "unitsPerCarton": null,
-    "cartonWeight": null,
-    "cartonSize": null,
-    "pallet": null
+    "unitsPerCarton": 20,
+    "cartonWeight": "10.85 kg",
+    "cartonSize": "357 × 257 × 275 mm",
+    "pallet": "54 cartons, 1,080 packs"
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/syrup-mango-500g.pdf",
   "faq": [
     {
       "q": "Why should a high - volume bar switch to your commercial syrup solutions?",

@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { readLanguagePath } from "@/i18n/languages";
 import { SITE_FACTS } from "@/content/site-facts";
 import { marketContacts } from "@/lib/market-contacts";
 import { SITE_ORIGIN } from "@/lib/site-paths";
@@ -14,10 +15,8 @@ const HIDDEN_ROUTES = /^\/(?:checkout|order)(?:\/|$)/;
 
 function route(pathname: string) {
   const match = /^\/([a-z]{2})(?=\/|$)/.exec(pathname);
-  return {
-    country: match ? match[1] : "ae",
-    rest: match ? pathname.slice(match[0].length) || "/" : pathname,
-  };
+  const { route: rest } = readLanguagePath(match ? pathname : `/ae${pathname}`);
+  return { country: match ? match[1] : "ae", rest };
 }
 
 export function whatsappTarget(pathname: string) {
