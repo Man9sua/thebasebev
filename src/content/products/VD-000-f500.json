@@ -25,17 +25,53 @@
     "iced": null,
     "frappe": null
   },
-  "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "nutrition": [
+    {
+      "label": "Energy",
+      "per100g": "363.5 kcal",
+      "perServing": "72.7 kcal"
+    },
+    {
+      "label": "Fat",
+      "per100g": "3.5 g",
+      "perServing": "0.7 g"
+    },
+    {
+      "label": "Saturated fat",
+      "per100g": "2.1 g",
+      "perServing": "0.4 g"
+    },
+    {
+      "label": "Carbohydrates",
+      "per100g": "82.6 g",
+      "perServing": "16.5 g"
+    },
+    {
+      "label": "Sugars",
+      "per100g": "0.3 g",
+      "perServing": "0.1 g"
+    },
+    {
+      "label": "Protein",
+      "per100g": "4.2 g",
+      "perServing": "0.8 g"
+    },
+    {
+      "label": "Sodium",
+      "per100g": "27.9 mg",
+      "perServing": "5.6 mg"
+    }
+  ],
+  "ingredients": "Maltodextrin, cocoa powder.",
+  "allergens": "May contain traces of milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
-    "unitsPerCarton": null,
-    "cartonWeight": null,
-    "cartonSize": null,
-    "pallet": null
+    "unitsPerCarton": 20,
+    "cartonWeight": "10.85 kg",
+    "cartonSize": "357 × 257 × 275 mm",
+    "pallet": "54 cartons, 1,080 packs"
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/vending-chocolate-no-added-sugar-500g.pdf",
   "faq": [
     {
       "q": "Is the vending base compatible with fully automated dispensing machines?",

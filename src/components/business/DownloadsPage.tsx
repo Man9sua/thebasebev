@@ -1,0 +1,43 @@
+import base from "@/components/about/AboutPage.module.css";
+import shared from "@/components/private-label/PrivateLabelPage.module.css";
+import { SiteLink } from "@/components/site/SiteLink";
+import { SITE_FACTS } from "@/content/site-facts";
+import { CATALOGUE_FILE, SPEC_COUNT, SPEC_LINES } from "@/lib/spec-sheets";
+import styles from "./Business.module.css";
+
+const ASK = `${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent("Hello The Base, please send me the specification for: ")}`;
+
+export function DownloadsPage() {
+  return (
+    <main id="main" className={`${base.page} ${shared.page} ${styles.downloads}`}>
+      <section className={styles.top} aria-labelledby="dl-title">
+        <h1 id="dl-title">Catalogue and specifications</h1>
+        <p>PDF files for your bar, purchasing and quality team. No registration.</p>
+      </section>
+
+      <section className={`${shared.section} ${styles.main}`} aria-label="Main files">
+        <div className={`${base.cards} ${styles.files}`}>
+          <article><h2>Product catalogue</h2><p>All products you can order now: flavours, codes, packs and cups from one pack.</p><a href={CATALOGUE_FILE} download className={`${base.act} ${base.dark}`}>Download, PDF, 1 MB</a></article>
+          <article><h2>Barista guide</h2><p>Preparation, doses and flavour pairing for the people behind the bar.</p><a href="/files/barista-guide.pdf" download className={`${base.act} ${base.light}`}>Download, PDF, 4 MB</a></article>
+          <article><h2>Certificates</h2><p>{SITE_FACTS.certificates.join(", ")}. We send current copies for your country.</p><SiteLink href="/certificates" className={`${base.act} ${base.light}`}>Ask for a copy</SiteLink></article>
+        </div>
+      </section>
+
+      <section className={`${shared.section} ${styles.last}`} aria-labelledby="dl-specs">
+        <div className={shared.head}>
+          <h2 id="dl-specs">{SPEC_COUNT} product specifications</h2>
+          <p>Ingredients, allergens, nutrition, dose, storage and packing on one page.</p>
+        </div>
+        <div className={styles.lines}>
+          {SPEC_LINES.map((line) => (
+            <section key={line.name} aria-label={line.name}>
+              <h3>{line.name}</h3>
+              <ul>{line.sheets.map((sheet) => <li key={sheet.file}><a href={sheet.file} download aria-label={`${line.name} ${sheet.name}, ${sheet.pack}, specification, PDF`}>{sheet.name}</a></li>)}</ul>
+            </section>
+          ))}
+        </div>
+        <p className={styles.ask}>Not on the list? <a href={ASK} target="_blank" rel="noopener noreferrer" className="ds-link" data-track="whatsapp">Ask us on WhatsApp</a> and the lab will send it.</p>
+      </section>
+    </main>
+  );
+}

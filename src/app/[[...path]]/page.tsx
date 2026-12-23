@@ -9,6 +9,10 @@ import { HELP_QUESTIONS } from "@/components/help/help-faq";
 import { CareersSection } from "@/components/about/CareersSection";
 import { ABOUT_FAQS } from "@/components/about/about-faqs";
 import { DistributorFinderPage } from "@/components/distributor-finder/DistributorFinderPage";
+import { ChainsPage } from "@/components/business/ChainsPage";
+import { DownloadsPage } from "@/components/business/DownloadsPage";
+import { FactoryPage } from "@/components/business/FactoryPage";
+import { MasterclassesPage } from "@/components/business/MasterclassesPage";
 import { PrivateLabelPage } from "@/components/private-label/PrivateLabelPage";
 import { ResourcesPage } from "@/components/resources/ResourcesPage";
 import { CertificatesPage, CookiePolicyPage, RequestSamplesPage } from "@/components/site/SupportPages";
@@ -330,6 +334,10 @@ const CRUMB_NAMES: Record<string, string> = {
   "/quick-order": "Quick order",
   "/delivery-returns": "Delivery and returns",
   "/showroom": "Showroom",
+  "/for-chains": "For chains",
+  "/factory": "Factory",
+  "/masterclasses": "Masterclasses",
+  "/downloads": "Catalogue and specifications",
   "/distributors": "Distributors",
   "/rnd": "R&D",
   "/private-labeling": "Private Labeling",
@@ -532,6 +540,10 @@ async function RouteBody({ params }: RouteProps) {
     : route === "/quick-order" ? <QuickOrderPage />
     : route === "/flavour-house" ? <FlavourHousePage />
     : route === "/showroom" ? <main id="main"><ShowroomPage cupPrice={CUP_EXAMPLE.perCup} /></main>
+    : route === "/for-chains" ? <ChainsPage />
+    : route === "/factory" ? <FactoryPage />
+    : route === "/masterclasses" ? <MasterclassesPage />
+    : route === "/downloads" ? <DownloadsPage />
     : route === "/request-samples" ? <RequestSamplesPage />
     : route === "/certificates" ? <CertificatesPage />
     : route === "/faq" ? <FaqPage />

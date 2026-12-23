@@ -1,0 +1,149 @@
+{
+ "chocolate|Hot Chocolate No Sugar": [
+  "no-added-sugar"
+ ],
+ "cordial|Classic Mojito": [
+  "no-milk"
+ ],
+ "cordial|Red Rose Lemon": [
+  "no-milk"
+ ],
+ "iced-tea|Peach": [
+  "no-milk"
+ ],
+ "iced-tea|Lemon": [
+  "no-milk"
+ ],
+ "iced-tea|Green": [
+  "no-milk"
+ ],
+ "jam|Strawberry Watermelon": [
+  "no-milk"
+ ],
+ "matcha|Pure": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "sugar-free|Amaretto": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "sugar-free|Hazelnut": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "sugar-free|Cherry": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "sugar-free|Mango": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "sugar-free|Mint": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "sugar-free|Black Currant": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "sugar-free|Coconut": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "sugar-free|Melon": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "sugar-free|Peach": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "sugar-free|Raspberry": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "sugar-syrup|Blueberry": [
+  "no-milk"
+ ],
+ "sugar-syrup|Raspberry": [
+  "no-milk"
+ ],
+ "sugar-syrup|Salted Caramel": [
+  "no-milk"
+ ],
+ "sugar-syrup|Mango": [
+  "no-milk"
+ ],
+ "sugar-syrup|Vanilla": [
+  "no-milk"
+ ],
+ "sugar-syrup|Hazelnut": [
+  "no-milk"
+ ],
+ "tea|Jasmine": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "tea|Black": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "tea|Green": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "vending|Chocolate No Added Sugar": [
+  "no-added-sugar",
+  "no-milk"
+ ],
+ "chai-latte|Karak No Added Sugar": [
+  "no-added-sugar"
+ ],
+ "chai-latte|Masala No Added Sugar": [
+  "no-added-sugar"
+ ],
+ "frappe|No Added Sugar": [
+  "no-added-sugar"
+ ],
+ "iced-tea|No Added Sugar": [
+  "no-added-sugar"
+ ],
+ "matcha|No Added Sugar": [
+  "no-added-sugar"
+ ],
+ "milkshake|No Added Sugar": [
+  "no-added-sugar"
+ ],
+ "raf-coffee|No Added Sugar": [
+  "no-added-sugar"
+ ],
+ "sugar-free|Banana": [
+  "no-added-sugar"
+ ],
+ "sugar-free|Blueberry": [
+  "no-added-sugar"
+ ],
+ "sugar-free|Caramel": [
+  "no-added-sugar"
+ ],
+ "sugar-free|Grapefruit": [
+  "no-added-sugar"
+ ],
+ "sugar-free|Green Apple": [
+  "no-added-sugar"
+ ],
+ "sugar-free|Pear": [
+  "no-added-sugar"
+ ],
+ "sugar-free|Peppermint": [
+  "no-added-sugar"
+ ],
+ "sugar-free|Pistachio": [
+  "no-added-sugar"
+ ],
+ "sugar-free|Strawberry": [
+  "no-added-sugar"
+ ]
+}

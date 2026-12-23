@@ -185,10 +185,10 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
           <h2>Nutrition facts and ingredients</h2>
           {content.nutrition ? (
             <table className={styles.table}>
-              <thead><tr><th scope="col">Per 100 g</th><th scope="col">Value</th><th scope="col">Per serving</th></tr></thead>
+              <thead><tr><th scope="col">Nutrient</th><th scope="col">Per 100 g</th>{content.nutrition.some((row) => row.perServing) && <th scope="col">Per serving of base</th>}</tr></thead>
               <tbody>
                 {content.nutrition.map((row) => (
-                  <tr key={row.label}><th scope="row">{row.label}</th><td>{row.per100g}</td><td>{row.perServing ?? ""}</td></tr>
+                  <tr key={row.label}><th scope="row">{row.label}</th><td>{row.per100g}</td>{row.perServing && <td>{row.perServing}</td>}</tr>
                 ))}
               </tbody>
             </table>
@@ -201,7 +201,8 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
               </table>
             </>
           )}
-          <dl className={styles.specs}><Rows rows={specs} /></dl>
+          <dl className={styles.facts}><Rows rows={specs} /></dl>
+          {page.specSheet && <a className={`${styles.specFile} ds-btn-secondary`} href={page.specSheet} download>Download the specification (PDF)</a>}
         </section>
       )}
 
@@ -219,7 +220,6 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
         <h2>{content.line === "sauce" ? "Factory" : "Certificates"}</h2>
         <p>{content.line === "sauce" ? `Own factory in ${madeIn(content.line)}.` : `${SITE_FACTS.certificates.join(", ")}. ${SITE_FACTS.factory}.`}</p>
         <div className={styles.docs}>
-          {page.specSheet && <a className={styles.secondaryLink} href={page.specSheet} download>Download spec sheet (PDF)</a>}
           {content.line !== "sauce" && <SiteLink className={styles.textLink} href="/certificates">See certificates</SiteLink>}
         </div>
       </section>
