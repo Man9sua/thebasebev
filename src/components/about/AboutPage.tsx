@@ -31,7 +31,7 @@ const CERTS = [
 
 export function AboutPage() {
   return (
-    <main className={styles.page}>
+    <main id="main" className={styles.page}>
       <section className={styles.hero} aria-labelledby="about-title">
         <div className={styles.intro}>
           <h1 id="about-title">A drink should taste the same at 8 am and 8 pm</h1>

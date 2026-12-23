@@ -60,7 +60,7 @@ const BRIEF = [
 
 export function DistributorsPage() {
   return (
-    <main className={`${base.page} ${styles.page}`}>
+    <main id="main" className={`${base.page} ${styles.page}`}>
       <section className={base.hero} aria-labelledby="dist-title">
         <div className={base.intro}>
           <h1 id="dist-title">Become a distributor of The Base</h1>
