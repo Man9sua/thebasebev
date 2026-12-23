@@ -2,13 +2,9 @@
 
 No real secret belongs in this repository. The following items are genuinely unavailable or unconfirmed.
 
-## GitHub Cloudflare deployment — NEEDS CREDENTIALS
+## GitHub Cloudflare deployment — CONFIGURED
 
-- target-account-scoped `CLOUDFLARE_API_TOKEN` for GitHub environments `staging` and `production`
-- `CLOUDFLARE_ACCOUNT_ID` GitHub environment variable confirming the isolated `mansua` account
-- optional human approval/reviewer rules for the `production` GitHub environment
-
-The manual workflow refuses any account ID other than the pinned THE BASE target. Do not reuse a personal `indukok667` credential. Local Wrangler OAuth credentials are user-level only and were not copied into GitHub or Git.
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set as GitHub secrets, and `deploy.yml` has deployed `main` to production and `develop` to staging since November 2026 (see `AUTO_DEPLOY.md`). The workflow refuses any account ID other than the pinned THE BASE `mansua` account. Do not reuse a personal `indukok667` credential. Local Wrangler OAuth credentials are user-level only and were not copied into GitHub or Git.
 
 ## Lead delivery — STAGING READY / PRODUCTION NEEDS APPROVAL
 
