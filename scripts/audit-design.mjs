@@ -82,7 +82,10 @@ function inPage() {
     const rgb = (s.color.match(/\d+(\.\d+)?/g) || []).slice(0, 3).map(Number);
     const lum = rgb.length === 3 ? (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 : 0.5;
     const secondary = !hasFill && hasBorder && px(s.borderTopWidth) >= 1 && px(s.borderTopWidth) <= 2 && (lum < 0.12 || lum > 0.9);
-    if (!primary && !secondary) issues.push(`variant bg ${s.backgroundColor} color ${s.color} border ${s.borderTopWidth}`);
+    // A disabled control is meant to look muted, so it is held to the shape of a
+    // button, not to the palette of one.
+    const off = el.matches(":disabled, [aria-disabled='true']");
+    if (!off && !primary && !secondary) issues.push(`variant bg ${s.backgroundColor} color ${s.color} border ${s.borderTopWidth}`);
     if (issues.length) problems.push(`button ${label(el)}: ${issues.join(", ")}`);
   }
 
