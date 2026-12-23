@@ -12,6 +12,7 @@ import { PrivateLabelPage } from "@/components/private-label/PrivateLabelPage";
 import { ResourcesPage } from "@/components/resources/ResourcesPage";
 import { CertificatesPage, CookiePolicyPage, RequestSamplesPage } from "@/components/site/SupportPages";
 import { QuickOrderPage } from "@/components/quick-order/QuickOrderPage";
+import { CUP_EXAMPLE } from "@/lib/cup-example";
 import { ShopPage } from "@/components/shop/ShopPage";
 import { ShowroomPage } from "@/components/showroom/ShowroomPage";
 import { DistributorsPage } from "@/components/distributors/DistributorsPage";
@@ -523,7 +524,7 @@ async function RouteBody({ params }: RouteProps) {
   const supportPage = route === "/find-your-distributor" ? <DistributorFinderPage />
     : route === "/careers" ? <main id="main"><CareersSection standalone /></main>
     : route === "/quick-order" ? <QuickOrderPage />
-    : route === "/showroom" ? <main id="main"><ShowroomPage /></main>
+    : route === "/showroom" ? <main id="main"><ShowroomPage cupPrice={CUP_EXAMPLE.perCup} /></main>
     : route === "/request-samples" ? <RequestSamplesPage />
     : route === "/certificates" ? <CertificatesPage />
     : route === "/faq" ? <main id="main"><AboutFaq standalone /></main>

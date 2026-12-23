@@ -23,6 +23,8 @@ export type MarketContacts = {
   whatsapp: { digits: string; href: string };
   email: string;
   address: string | null;
+  /** The city that desk sits in, named on the contact page. */
+  city: string | null;
   /** Local trade registration, shown where the law of that market expects it. */
   registration: string | null;
 };
@@ -33,6 +35,7 @@ const UAE: MarketContacts = {
   whatsapp: SITE_FACTS.whatsapp,
   email: SITE_FACTS.email,
   address: SITE_FACTS.showroom.address,
+  city: SITE_FACTS.showroom.city,
   registration: null,
 };
 
@@ -43,6 +46,7 @@ const EXPORT: MarketContacts = {
   whatsapp: SITE_FACTS.exportWhatsapp,
   email: SITE_FACTS.email,
   address: null,
+  city: null,
   registration: null,
 };
 
@@ -52,6 +56,7 @@ const SAUDI_ARABIA: MarketContacts = {
   whatsapp: { digits: "966535333386", href: "https://wa.me/966535333386" },
   email: "eyad@sourcesa.co",
   address: "Al Olaya Street RHOAB730, Building 8730, Riyadh, Saudi Arabia",
+  city: "Riyadh",
   registration: "CR 7052444614, TRN 314374298500003",
 };
 
