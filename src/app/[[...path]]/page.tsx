@@ -55,6 +55,7 @@ import {
   type GlossaryEntry,
 } from "@/data/glossary";
 import {
+  BLOG_BUSINESS_PAGE,
   BLOG_CARDS,
   BLOG_PAGE_COUNT,
   BLOG_POSTS,
@@ -503,7 +504,7 @@ async function RouteBody({ params }: RouteProps) {
     return (
       <div className="tbb">
         <SiteHeader />
-        <BlogPage page={blogPage} posts={BLOG_CARDS} topics={BLOG_TOPICS} />
+        <BlogPage key={blogPage} page={blogPage} businessPage={BLOG_BUSINESS_PAGE} posts={BLOG_CARDS} topics={BLOG_TOPICS} />
         <SiteFooter />
       </div>
     );
@@ -638,7 +639,7 @@ async function RouteBody({ params }: RouteProps) {
           />
         ))}
         <SiteHeader />
-        {route === "/resources/blog" ? <BlogPage posts={BLOG_CARDS} topics={BLOG_TOPICS} /> : <GlossaryPage entries={GLOSSARY_CARDS} />}
+        {route === "/resources/blog" ? <BlogPage businessPage={BLOG_BUSINESS_PAGE} posts={BLOG_CARDS} topics={BLOG_TOPICS} /> : <GlossaryPage entries={GLOSSARY_CARDS} />}
         <SiteFooter />
       </div>
     );
