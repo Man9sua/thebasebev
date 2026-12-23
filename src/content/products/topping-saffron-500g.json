@@ -1,10 +1,10 @@
 {
   "id": "topping-saffron-500g",
   "sku": null,
-  "slug": "topping-saffron-500g",
+  "slug": "cold-foam-saffron-500g",
   "line": "topping",
   "lineName": "Cold Foam",
-  "lineRoute": "/topping",
+  "lineRoute": "/cold-foam",
   "flavour": "Saffron",
   "name": "Cold Foam Saffron 500 g",
   "pack": "500 g pouch",

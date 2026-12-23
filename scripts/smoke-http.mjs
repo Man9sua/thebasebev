@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { readSkuRoutes } from "./sku-routes.mjs";
+import { readMarketRoutes, readSkuRoutes } from "./sku-routes.mjs";
 import { readRecipeRoutes } from "./recipe-routes.mjs";
 import { readNativeRoutes } from "./native-routes.mjs";
 
@@ -18,15 +18,18 @@ const nativeRoutes = readNativeRoutes();
 // The Blog index is paged by 12: /resources/blog/page/2 and on are in the sitemap too.
 const blogIndexPages = Math.max(0, Math.ceil(blogContent.posts.length / 12) - 1);
 const skuPageCount = readSkuRoutes().filter(({ listable }) => listable).length;
-// Markets built as their own site repeat the whole UAE set under their own
+// Markets built as their own site repeat the UAE pages they have a version of under their own
 // prefix, so the sitemap carries one copy per market, not one in total.
 const selfRenderedMarkets = JSON.parse(fs.readFileSync("src/data/self-rendered-markets.json", "utf8"));
 const expectedUaeSitemapUrls = 28  + nativeRoutes.length + glossaryContent.entries.length + blogContent.posts.length + blogIndexPages + skuPageCount + readRecipeRoutes().length;
-// The Arabic section is six pages of its own, not a copy of the English tree.
+// The Arabic section for Saudi Arabia has pages of its own, not a copy of the English tree.
 const arabicPageCount = JSON.parse(fs.readFileSync("src/data/arabic-pages.json", "utf8")).length;
 const translated = JSON.parse(fs.readFileSync("src/data/translated-pages.json", "utf8"));
 const translatedPageCount = translated.codes.length * (translated.pages.length + translated.lines.length);
-const expectedSitemapUrls = expectedUaeSitemapUrls * (1 + selfRenderedMarkets.length) + arabicPageCount + translatedPageCount;
+// A country lists only what it has in its own version: the pages and product lines written for it
+// and the products of those lines. Everything else is listed once, under /ae.
+const ownSitemapUrls = readMarketRoutes().length;
+const expectedSitemapUrls = expectedUaeSitemapUrls + selfRenderedMarkets.length * ownSitemapUrls + arabicPageCount + translatedPageCount;
 
 const publicRoutes = [
   "/",
@@ -48,7 +51,7 @@ const publicRoutes = [
   "/frappe",
   "/iced-tea",
   "/cordial",
-  "/topping",
+  "/cold-foam",
   "/matcha",
   "/chocolate",
   "/sugar-syrup",

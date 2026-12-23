@@ -20,7 +20,7 @@
       "name": "Hojicha powder",
       "amount": 3,
       "unit": "g",
-      "product_slug": "colour-collection-hojicha-100g"
+      "product_slug": "hojicha-powder-100g"
     },
     {
       "name": "Water at 70°C",
@@ -40,7 +40,7 @@
     "Leave 10 to 20 ml headroom in the cup."
   ],
   "products": [
-    "colour-collection-hojicha-100g"
+    "hojicha-powder-100g"
   ],
   "tags": [],
   "published_at": "2026-12-13",

@@ -1,5 +1,8 @@
 "use client";
 
+import { useUaePrices } from "@/components/site/UaePrice";
+import { useCountryCode } from "@/components/site/useCountryCode";
+import { marketContacts } from "@/lib/market-contacts";
 import type { CSSProperties } from "react";
 
 import { useMemo, useState } from "react";
@@ -8,7 +11,6 @@ import { trackAddToCart } from "@/lib/tracking";
 import skuFrontData from "@/data/sku-fronts.json";
 import skuTraitData from "@/data/sku-traits.json";
 import { SiteLink } from "@/components/site/SiteLink";
-import { SITE_FACTS } from "@/content/site-facts";
 import { SHOP_PRODUCTS, type ShopProduct } from "@/data/shop";
 import { addCartItem, type CartItem } from "@/lib/cart-store";
 import { formatExclVat, formatInclVat, getShopPackLabel, getShopUnitAmount } from "@/lib/shop-payment";
@@ -73,12 +75,14 @@ function LineImage({ product, index, flavor }: { product: ShopProduct; index: nu
   return <ShopPackImage product={product} flavor={flavor} sizes="(max-width: 719px) 46vw, 240px" eager={index < 4} />;
 }
 
-function whatsappHref(name: string) {
+function whatsappHref(name: string, whatsapp: string) {
   const text = `Hello The Base, please send the wholesale price for ${name}.\nhttps://thebasebev.com/ae/shop?utm_source=whatsapp&utm_medium=shop_get_price`;
-  return `${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(text)}`;
+  return `${whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
 export function ShopSkuGrid({ query, purchasable, items }: { query: string; purchasable: boolean; items: readonly CartItem[] }) {
+  const uaePrices = useUaePrices();
+  const contacts = marketContacts(useCountryCode());
   const [line, setLine] = useState("all");
   const [type, setType] = useState("all");
   const [pack, setPack] = useState("all");
@@ -125,7 +129,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
       <div className={styles.bar}>
         {/* "218 flavours in stock online" contradicted every one of the 129 SKU
             pages that say price on request. The count now says what is buyable. */}
-        <p className={styles.count} role="status">{grouped ? `${lines.length} lines, ${lines.reduce((sum, entry) => sum + entry.skus.length, 0)} flavours, ${lines.reduce((sum, entry) => sum + entry.skus.filter((sku) => sku.amount !== null).length, 0)} priced online` : `${visible.length} ${visible.length === 1 ? "product" : "products"}`}</p>
+        <p className={styles.count} role="status">{grouped ? `${lines.length} lines, ${lines.reduce((sum, entry) => sum + entry.skus.length, 0)} flavours, ${uaePrices ? `${lines.reduce((sum, entry) => sum + entry.skus.filter((sku) => sku.amount !== null).length, 0)} priced online` : "prices from our distributor"}` : `${visible.length} ${visible.length === 1 ? "product" : "products"}`}</p>
         <div className={styles.selects}>
         <label className={styles.packSelect}>
           <span>Show</span>
@@ -152,7 +156,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
               <SiteLink href={product.route} className={styles.lineImage} tabIndex={-1} aria-hidden="true"><LineImage product={product} index={index} flavor={skus.find((sku) => sku.front)?.flavor} /></SiteLink>
               <div className={styles.lineCopy}>
                 <SiteLink href={product.route} className={styles.lineName}>{product.name}</SiteLink>
-                <span className={styles.pack}>{skus.length} {skus.length === 1 ? "flavour" : "flavours"}{from !== null ? `, from ${formatInclVat(from)}` : ", wholesale price on request"}</span>
+                <span className={styles.pack}>{skus.length} {skus.length === 1 ? "flavour" : "flavours"}{!uaePrices ? ", price from our distributor" : from !== null ? `, from ${formatInclVat(from)}` : ", wholesale price on request"}</span>
               </div>
             </li>
           ))}
@@ -165,7 +169,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
         <ul className={styles.grid}>
           {visible.map((sku, index) => {
             const count = inCart(sku);
-            const priced = sku.amount !== null;
+            const priced = uaePrices && sku.amount !== null;
             return (
               <li key={sku.key} className={styles.card} style={{ "--tint": `var(--line-${sku.product.slug}-tint, var(--ds-cream))` } as CSSProperties}>
                 <SiteLink href={sku.href ?? sku.product.route} className={styles.image} tabIndex={-1} aria-hidden="true">
@@ -201,8 +205,8 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
                   </>
                 ) : (
                   <>
-                    <span className={styles.wholesale}>Wholesale only</span>
-                    <a href={whatsappHref(sku.name)} className="ds-btn-secondary ds-btn-sm" target="_blank" rel="noopener noreferrer" aria-label={`Ask the price of ${sku.name} on WhatsApp`} data-location="shop_get_price" data-sku={sku.key} data-fab-avoid><WhatsAppIcon size={18} /> Get price</a>
+                    <span className={styles.wholesale}>{uaePrices ? "Wholesale only" : "Price from our distributor"}</span>
+                    <a href={whatsappHref(sku.name, contacts.whatsapp.href)} className="ds-btn-secondary ds-btn-sm" target="_blank" rel="noopener noreferrer" aria-label={`Ask the price of ${sku.name} on WhatsApp`} data-location="shop_get_price" data-sku={sku.key} data-fab-avoid><WhatsAppIcon size={18} /> Get price</a>
                   </>
                 )}
               </li>

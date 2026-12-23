@@ -1,10 +1,10 @@
 {
   "id": "TP-001-f500",
   "sku": "TP-001-f500",
-  "slug": "topping-classic-cheese-cream-500g",
+  "slug": "cold-foam-classic-cheese-cream-500g",
   "line": "topping",
   "lineName": "Cold Foam",
-  "lineRoute": "/topping",
+  "lineRoute": "/cold-foam",
   "flavour": "Classic Cheese Cream",
   "name": "Cold Foam Classic Cheese Cream 500 g",
   "pack": "500 g pouch",

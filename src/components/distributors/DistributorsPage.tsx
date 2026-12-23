@@ -1,3 +1,4 @@
+import { lineRoute } from "@/lib/line-routes";
 import Image from "next/image";
 import { ContactFields } from "@/components/forms/ContactFields";
 import base from "@/components/about/AboutPage.module.css";
@@ -129,7 +130,7 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
         <h2 id="dist-lines">{t("Lines you can start with")}</h2>
         <ul>
           {LINES.map((line) => (
-            <li key={line.slug}><SiteLink href={t.href(`/${line.slug}`)}><Image src={`/images/pack-${line.slug}.webp`} alt={`${t(line.name)}, The Base`} aria-hidden width={400} height={540} sizes="(max-width: 599px) 44vw, 180px" /><span>{t(line.name)}</span></SiteLink></li>
+            <li key={line.slug}><SiteLink href={t.href(lineRoute(line.slug))}><Image src={`/images/pack-${line.slug}.webp`} alt={`${t(line.name)}, The Base`} aria-hidden width={400} height={540} sizes="(max-width: 599px) 44vw, 180px" /><span>{t(line.name)}</span></SiteLink></li>
           ))}
         </ul>
         <SiteLink href={t.href("/shop")} className={base.more}>{t(`See all ${SITE_FACTS.productLines} product lines`)}</SiteLink>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { MarketProvider } from "@/components/site/MarketProvider";
-import { marketPath, pageAlternates } from "@/lib/page-alternates";
+import { isSharedAcrossMarkets, marketPath, pageAlternates } from "@/lib/page-alternates";
 import { SELF_RENDERED_MARKETS } from "@/lib/market-contacts";
 import { notFound } from "next/navigation";
 import { AboutPage } from "@/components/about/AboutPage";
@@ -37,7 +37,7 @@ import { SkuList } from "@/components/sku/SkuList";
 import { LineExtras } from "@/components/sku/LineExtras";
 import { RecipeLinePage, RecipePage, RecipesIndexPage } from "@/components/recipes/RecipePages";
 import { amountText, findRecipe, findRecipeLine, LABELS, RECIPE_LINES, RECIPES, type Recipe } from "@/lib/recipes";
-import { findSkuPage, SKU_PAGES, type SkuPage as SkuPageData } from "@/lib/sku-pages";
+import { findSkuPage, SKU_PAGES, skuSearchTitle, type SkuPage as SkuPageData } from "@/lib/sku-pages";
 import { LegacyPageShell } from "@/components/legacy/LegacyPageShell";
 import { BlogArticlePage } from "@/components/resources/BlogArticlePage";
 import { BlogPage } from "@/components/resources/BlogPage";
@@ -77,6 +77,9 @@ import {
   getRelatedBlogPosts,
   type BlogPost,
 } from "@/data/blog";
+import { lineSlug } from "@/lib/line-routes";
+import { saudiLine, saudiPage } from "@/data/saudi-search";
+import { marketContacts } from "@/lib/market-contacts";
 import catalogTiles from "@/data/catalog-tiles.json";
 import { getLegacyStructuredData, getOrganizationStructuredData } from "@/lib/legacy-structured-data";
 import { breadcrumbList, faqPage, productSchema, type Crumb } from "@/lib/structured-data";
@@ -405,7 +408,7 @@ function breadcrumbsFor(route: string): Crumb[] | null {
     ];
   }
 
-  const product = getProduct(route.slice(1));
+  const product = getProduct(lineSlug(route));
   if (product) {
     return [HOME, { name: crumbName("/shop"), path: "/shop" }, { name: product.name, path: route }];
   }
@@ -418,7 +421,7 @@ function breadcrumbsFor(route: string): Crumb[] | null {
 const HELP_FAQ_SCHEMA = faqPage([...PRICE_FAQ.items, ...HELP_QUESTIONS].map(({ question, answer }) => ({ q: question, a: answer })));
 const ABOUT_FAQ_SCHEMA = faqPage(ABOUT_FAQS.map(({ question, answer }) => ({ q: question, a: answer })));
 
-function productStructuredData(route: string) {
+function productStructuredData(route: string, priced = true) {
   const skuPage = findSkuPage(route);
   if (skuPage) {
     return productSchema({
@@ -428,10 +431,10 @@ function productStructuredData(route: string) {
       image: skuPage.gallery[0].src ?? undefined,
       sku: skuPage.content.sku ?? undefined,
       gtin: skuPage.content.gtin ?? undefined,
-      price: skuPage.unitAmount === null ? null : { min: skuPage.unitAmount, max: skuPage.unitAmount },
+      price: !priced || skuPage.unitAmount === null ? null : { min: skuPage.unitAmount, max: skuPage.unitAmount },
     });
   }
-  const product = getProduct(route.slice(1));
+  const product = getProduct(lineSlug(route));
   if (!product || !PRODUCT_PAGES[product.slug]) return null;
   const tile = (catalogTiles as Record<string, { image?: string; source?: string }>)[product.slug];
   const image = tile?.source === "illustration" ? product.image : tile?.image ?? product.image;
@@ -441,8 +444,14 @@ function productStructuredData(route: string) {
     path: product.route,
     image: image && fs.existsSync(path.join(process.cwd(), "public", image)) ? image : undefined,
     sku: product.slug,
-    price: getShopPriceRange(product.slug),
+    price: priced ? getShopPriceRange(product.slug) : null,
   });
+}
+
+/** A country built as its own site hands its code down. The UAE document also serves the other countries, so there it is null. */
+function ownMarketOf(parts?: string[]) {
+  const market = marketFromParams(parts);
+  return SELF_RENDERED_MARKETS.includes(market) ? market : null;
 }
 
 export default async function SiteRoute({ params }: RouteProps) {
@@ -451,20 +460,22 @@ export default async function SiteRoute({ params }: RouteProps) {
   // Only a market built as its own site hands its code down. The UAE document
   // is also served under the other markets' URLs, so there the components read
   // the address bar instead.
-  const market = marketFromParams(parts);
-  const ownMarket = SELF_RENDERED_MARKETS.includes(market) ? market : null;
+  const ownMarket = ownMarketOf(parts);
   const crumbs = breadcrumbsFor(route);
-  const product = productStructuredData(route);
+  // A page the country shows as a copy keeps the UAE addresses in its data, as its canonical does.
+  const localSite = ownMarket && !isSharedAcrossMarkets(route) ? `${SITE_ORIGIN}/${ownMarket.toLowerCase()}` : null;
+  const local = (json: string) => (localSite ? json.replaceAll(`${SITE_ORIGIN}/ae`, localSite) : json);
+  const product = productStructuredData(route, !ownMarket);
   const recipeData = findRecipe(route);
-  const needsOrganization = getSitePage(route)?.native || getProduct(route.slice(1)) || findSkuPage(route) || recipeData || route === "/recipes" || findRecipeLine(route) || findBlogPostByPath(route) || findGlossaryEntryByPath(route) || blogPageFromPath(route);
+  const needsOrganization = getSitePage(route)?.native || getProduct(lineSlug(route)) || findSkuPage(route) || recipeData || route === "/recipes" || findRecipeLine(route) || findBlogPostByPath(route) || findGlossaryEntryByPath(route) || blogPageFromPath(route);
 
   return (
     <>
       {needsOrganization && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: getOrganizationStructuredData() }} />}
       {crumbs && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbList(crumbs) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: local(breadcrumbList(crumbs)) }} />
       )}
-      {product && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: product }} />}
+      {product && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: local(product) }} />}
       {recipeData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: recipeSchema(recipeData) }} />}
       <MarketProvider value={ownMarket}>
         <RouteBody params={params} />
@@ -477,7 +488,8 @@ export default async function SiteRoute({ params }: RouteProps) {
 // Three pop-up forms of the old site. Its script opened them; without it they lay open at the end of the page.
 const POPUP_RECORDS = ["rec1855213141", "rec1855223381", "rec1855232921"];
 
-type OwnPage = { body: () => ReactNode; schema?: (file: string) => readonly string[] };
+/** market: the country built as its own site, null on the UAE document. Only a page that reads differently there takes it. */
+type OwnPage = { body: (market: string | null) => ReactNode; schema?: (file: string) => readonly string[] };
 const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/private-labeling": { body: () => <PrivateLabelPage />, schema: getLegacyStructuredData },
   "/resources": { body: () => <ResourcesPage />, schema: getLegacyStructuredData },
@@ -497,7 +509,7 @@ const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/menu-check": { body: () => <MenuCheckPage /> },
   "/chain-calculator": { body: () => <ChainPlannerPage /> },
   "/downloads": { body: () => <DownloadsPage /> },
-  "/request-samples": { body: () => <RequestSamplesPage /> },
+  "/request-samples": { body: (market) => <RequestSamplesPage market={market} /> },
   "/certificates": { body: () => <CertificatesPage /> },
   "/delivery-returns": { body: () => <DeliveryReturnsPage /> },
   "/cookie-policy": { body: () => <CookiePolicyPage /> },
@@ -528,7 +540,7 @@ async function RouteBody({ params }: RouteProps) {
     return (
       <div className="tbb">
         <SiteHeader productPage />
-        <SkuPage page={skuPage} packs={[{ label: skuPage.content.pack, href: skuPage.path, current: true }]} />
+        <SkuPage page={skuPage} packs={[{ label: skuPage.content.pack, href: skuPage.path, current: true }]} market={ownMarketOf((await params).path)} />
         <SiteFooter />
       </div>
     );
@@ -568,10 +580,10 @@ async function RouteBody({ params }: RouteProps) {
   const page = getSitePage(route);
   if (!page) notFound();
 
-  if (route === "/") return <HomePage />;
+  if (route === "/") return <HomePage market={ownMarketOf((await params).path)} />;
 
   const ownPage = OWN_PAGES[route];
-  if (ownPage) return <Shell schema={ownPage.schema?.(page.file)}>{ownPage.body()}</Shell>;
+  if (ownPage) return <Shell schema={ownPage.schema?.(page.file)}>{ownPage.body(ownMarketOf((await params).path))}</Shell>;
 
   if (!page.usesSharedShell) return <LegacyDocument page={page} />;
 
@@ -643,7 +655,7 @@ async function RouteBody({ params }: RouteProps) {
     return <Shell><LegalDocumentPage content={route === "/privacy" ? PRIVACY_POLICY : TERMS_AND_CONDITIONS} /></Shell>;
   }
 
-  const product = getProduct(route.slice(1));
+  const product = getProduct(lineSlug(route));
 
   const intro = getPageIntro(route);
   const offers = getPageOffers(route);
@@ -662,6 +674,7 @@ async function RouteBody({ params }: RouteProps) {
         <RedesignedProduct
           product={product}
           assets={PRODUCT_PAGE_ASSETS[product.slug] ?? {}}
+          market={ownMarketOf((await params).path)}
         />
       ) : (
         product && (
@@ -698,17 +711,32 @@ export async function generateMetadata(props: RouteProps): Promise<Metadata> {
   if (!metadata.title && !metadata.description) return metadata;
 
   const route = normalizeSitePath(parts);
-  const market = marketFromParams(parts);
-  const owns = SELF_RENDERED_MARKETS.includes(market);
+  const market = ownMarketOf(parts);
+  const languages = pageAlternates(route);
+  // A copy of a UAE article keeps the UAE address as its canonical: one page in search, not two.
+  if (!market || isSharedAcrossMarkets(route)) return { ...metadata, alternates: { ...metadata.alternates, languages } };
 
+  const canonical = `${SITE_ORIGIN}${marketPath(market, route)}`;
+  const saudi = saudiLine(market, lineSlug(route)) ?? saudiPage(market, route);
+  const contacts = marketContacts(market);
+  // Titles of the product pages say UAE. In Saudi Arabia people type KSA.
+  const own = typeof metadata.title === "string" ? metadata.title : (metadata.title as { absolute?: string } | undefined)?.absolute ?? "";
+  const sku = findSkuPage(route);
+  const title = saudi?.title ?? (sku ? skuSearchTitle(sku.content, "KSA") : own);
+  const description = saudi?.description ?? metadata.description ?? "";
   return {
     ...metadata,
-    alternates: {
-      ...metadata.alternates,
-      canonical: owns
-        ? `${SITE_ORIGIN}${marketPath(market, route)}`
-        : metadata.alternates?.canonical,
-      languages: pageAlternates(route),
+    title: { absolute: title },
+    description,
+    alternates: { ...metadata.alternates, canonical, languages },
+    openGraph: { ...metadata.openGraph, url: canonical, title, description },
+    twitter: { ...metadata.twitter, title, description },
+    other: {
+      "geo.region": "SA-01",
+      "geo.placename": "Riyadh, Saudi Arabia",
+      "business:contact_data:locality": "Riyadh",
+      "business:contact_data:country_name": "Saudi Arabia",
+      "business:contact_data:phone_number": contacts.phone.e164,
     },
   };
 }

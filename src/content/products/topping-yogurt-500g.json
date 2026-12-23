@@ -1,10 +1,10 @@
 {
   "id": "topping-yogurt-500g",
   "sku": null,
-  "slug": "topping-yogurt-500g",
+  "slug": "cold-foam-yogurt-500g",
   "line": "topping",
   "lineName": "Cold Foam",
-  "lineRoute": "/topping",
+  "lineRoute": "/cold-foam",
   "flavour": "Yogurt",
   "name": "Cold Foam Yogurt 500 g",
   "pack": "500 g pouch",

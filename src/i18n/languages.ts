@@ -1,6 +1,7 @@
 import translatedPages from "@/data/translated-pages.json";
 import { ARABIC_PAGES, arabicPageForEnglish, arabicPath } from "@/lib/arabic-pages";
 import { switchCountryPath } from "@/lib/country-paths";
+import { lineRoute } from "@/lib/line-routes";
 
 // The languages the site speaks besides English. A language is a folder inside a country:
 // /ae/ru is the UAE in Russian, /kz/ru is Kazakhstan in Russian. Country decides prices,
@@ -19,7 +20,7 @@ export const languageOf = (code: string) => LANGUAGES.find((language) => languag
 // English routes that exist in every language. Everything else stays in English.
 // The list is JSON because the deploy audits, which are plain .mjs, count the same pages.
 export const TRANSLATED_LINES: readonly string[] = translatedPages.lines;
-export const TRANSLATED_ROUTES: readonly string[] = [...translatedPages.pages, ...TRANSLATED_LINES.map((line) => `/${line}`)];
+export const TRANSLATED_ROUTES: readonly string[] = [...translatedPages.pages, ...TRANSLATED_LINES.map(lineRoute)];
 const translated = new Set(TRANSLATED_ROUTES);
 
 export const isTranslated = (route: string) => translated.has(route);

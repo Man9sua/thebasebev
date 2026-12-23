@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { ArabicShell, SAUDI, arabicStyles as s } from "@/components/arabic/ArabicShell";
 import { ArabicSampleForm } from "@/components/arabic/ArabicSampleForm";
-import { arabicMetadata } from "@/lib/arabic-pages";
+import { arabicMetadata } from "@/lib/arabic-metadata";
 
 export const metadata: Metadata = arabicMetadata("samples");
 

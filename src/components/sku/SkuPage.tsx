@@ -5,6 +5,7 @@ import { BLOG_POSTS } from "@/data/blog";
 import { SITE_FACTS } from "@/content/site-facts";
 import { formatExclVat, formatInclVat } from "@/lib/shop-payment";
 import { LINE_RECIPES } from "@/data/line-recipes";
+import { marketContacts } from "@/lib/market-contacts";
 import { madeIn, pairedSkuPages, type SkuPage as SkuPageData } from "@/lib/sku-pages";
 import { SkuBuyBox } from "./SkuBuyBox";
 import { SkuGallery } from "./SkuGallery";
@@ -24,7 +25,7 @@ import styles from "./SkuPage.module.css";
 import { UAE_DELIVERY_FEE_LABEL, UAE_DELIVERY_TERMS, UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-terms";
 
 // Empty values are hidden for visitors; with ?preview=1 editors see what is still missing.
-const SOON = "Coming soon";
+// The words "Coming soon" come from the style sheet (.soon), so they are not in the text of the page.
 
 // Company facts that hold for every SKU; they fill the FAQ up to four questions.
 const FACT_FAQ = [
@@ -39,7 +40,7 @@ const filled = (value: string | number | null | undefined): value is string | nu
 function Rows({ rows }: { rows: [string, string | number | null | undefined][] }) {
   return <>{rows.map(([label, value]) => filled(value)
     ? <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-    : <div key={label} className={styles.previewOnly}><dt>{label}</dt><dd className={styles.soon}>{SOON}</dd></div>)}</>;
+    : <div key={label} className={styles.previewOnly}><dt>{label}</dt><dd className={styles.soon} /></div>)}</>;
 }
 
 function RecipeCard({ title, recipe }: { title: string; recipe: { steps: string[]; yield?: string } }) {
@@ -52,10 +53,13 @@ function RecipeCard({ title, recipe }: { title: string; recipe: { steps: string[
   );
 }
 
-export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: string; href: string; current: boolean }[] }) {
+export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { label: string; href: string; current: boolean }[]; market?: string | null }) {
   const { content } = page;
-  const price = page.unitAmount === null ? null : formatInclVat(page.unitAmount);
-  const priceExcl = page.unitAmount === null ? null : formatExclVat(page.unitAmount);
+  // A country with its own distributor: the distributor names the price and delivers, so no UAE price or terms.
+  const seller = market ? marketContacts(market) : null;
+  const distributor = seller?.company ? seller : null;
+  const price = distributor || page.unitAmount === null ? null : formatInclVat(page.unitAmount);
+  const priceExcl = distributor || page.unitAmount === null ? null : formatExclVat(page.unitAmount);
   type Recipe = { steps: string[]; yield?: string };
   const ownRecipes = ([["Hot", content.recipes.hot], ["Iced", content.recipes.iced], ["Frappe", content.recipes.frappe]] as [string, Recipe | null][])
     .flatMap(([title, recipe]) => recipe ? [[title, recipe] as [string, Recipe]] : []);
@@ -77,7 +81,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
   const noPhotos = !front && !drinkLead && extra.length === 0;
   // The hero photo is the LCP element: start it from <head>, before the JS chunks.
   if (drinkLead && drinkPhoto) preload(drinkPhoto, { as: "image", imageSrcSet: drinkSrcSet, imageSizes: drinkSizes, fetchPriority: "high" });
-  const numbers = ([["Base for one cup", cupCost(page)], ["Dose", content.numbers.dose], ["Cups per pack", content.numbers.cupsPerPack], ["Prep time", content.numbers.prepTime], ["Shelf life", content.numbers.shelfLife]] as const)
+  const numbers = ([["Base for one cup", distributor ? null : cupCost(page)], ["Dose", content.numbers.dose], ["Cups per pack", content.numbers.cupsPerPack], ["Prep time", content.numbers.prepTime], ["Shelf life", content.numbers.shelfLife]] as const)
     .filter(([, value]) => filled(value));
   // Dose, cups and shelf life already stand in the numbers strip above the text.
   const description = content.description
@@ -93,13 +97,16 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
   const factFaq = content.line === "sauce"
     ? FACT_FAQ.map((item) => item.q === "Which certificates do you have?" ? { q: "Where is it made?", a: `In our own factory in ${madeIn(content.line)}.` } : item)
     : FACT_FAQ;
+  const sellerFaq = distributor && { q: `Who sells it in ${distributor.country}?`, a: `Our distributor, ${distributor.company} in ${distributor.city}. Ask them for the price, the stock and the delivery day in your city.` };
   // Plain answers from this product's own numbers, then the company facts. No sales copy.
   const { dose, cupsPerPack, shelfLife } = content.numbers;
   const productFaq = [
     ...(filled(dose) ? [{ q: "How much do I use per cup?", a: `${dose}.${filled(cupsPerPack) ? ` One pack makes ${cupsPerPack}.` : ""}` }] : []),
     ...(filled(shelfLife) ? [{ q: "How long does it keep?", a: `${shelfLife} in the closed pack.` }] : []),
   ];
-  const faq = [...productFaq, ...factFaq].slice(0, 4);
+  const faq = sellerFaq
+    ? [...productFaq, sellerFaq, ...factFaq.filter((item) => !/minimum order|delivery in the UAE|sample first/.test(item.q))].slice(0, 4)
+    : [...productFaq, ...factFaq].slice(0, 4);
   const productRecipes = recipesForProduct(page);
   const lineDrinks = productRecipes.length === 0 ? (LINE_PAGES[content.line]?.recipes ?? []).slice(0, 2) : [];
   const paired = pairedSkuPages(page);
@@ -149,15 +156,21 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
             sku={content.sku}
             price={price}
             priceExcl={priceExcl}
-            sellable={page.sellable}
+            sellable={!distributor && page.sellable}
             packs={packs}
             path={page.path}
           />
-          <ul className={styles.terms}>
-            <li><SiteLink href="/delivery-returns">{UAE_DELIVERY_TERMS}</SiteLink></li>
-            <li>{SITE_FACTS.minimumOrder}</li>
-            <li>{page.sellable ? SITE_FACTS.stockDelivery : SITE_FACTS.leadTime}</li>
-          </ul>
+          {distributor ? (
+            <ul className={styles.terms}>
+              <li><SiteLink href="/contacts">Sold and delivered in {distributor.country} by {distributor.company}, {distributor.city}</SiteLink></li>
+            </ul>
+          ) : (
+            <ul className={styles.terms}>
+              <li><SiteLink href="/delivery-returns">{UAE_DELIVERY_TERMS}</SiteLink></li>
+              <li>{SITE_FACTS.minimumOrder}</li>
+              <li>{page.sellable ? SITE_FACTS.stockDelivery : SITE_FACTS.leadTime}</li>
+            </ul>
+          )}
         </div>
       </section>
 
@@ -271,8 +284,8 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
                     {shop && <ShopPackImage product={shop} flavor={item.content.flavour} sizes="72px" thumb />}
                   </SiteLink>
                   <SiteLink href={item.path} className={styles.pairedName}>{item.content.name}</SiteLink>
-                  <span className={styles.pairedMeta}>{item.unitAmount === null ? item.content.lineName : formatInclVat(item.unitAmount)}</span>
-                  {item.sellable && <HomeAddToCart line={item.content.line} flavour={item.content.flavour} name={item.content.name} sku={item.content.sku ?? item.content.id} source="sku_often_bought" />}
+                  <span className={styles.pairedMeta}>{distributor || item.unitAmount === null ? item.content.lineName : formatInclVat(item.unitAmount)}</span>
+                  {!distributor && item.sellable && <HomeAddToCart line={item.content.line} flavour={item.content.flavour} name={item.content.name} sku={item.content.sku ?? item.content.id} source="sku_often_bought" />}
                 </li>
               );
             })}

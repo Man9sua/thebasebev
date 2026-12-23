@@ -1,10 +1,10 @@
 {
   "id": "topping-creme-brulee-500g",
   "sku": null,
-  "slug": "topping-creme-brulee-500g",
+  "slug": "cold-foam-creme-brulee-500g",
   "line": "topping",
   "lineName": "Cold Foam",
-  "lineRoute": "/topping",
+  "lineRoute": "/cold-foam",
   "flavour": "Crème Brûlée",
   "name": "Cold Foam Crème Brûlée 500 g",
   "pack": "500 g pouch",

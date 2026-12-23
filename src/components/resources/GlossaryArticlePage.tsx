@@ -5,11 +5,14 @@ import { PublicLink as Link } from "@/components/site/PublicLink";
 import { Fragment } from "react";
 import {
   categoryLabel,
+  glossaryReference,
   resolveGlossaryHref,
   type GlossaryEntry,
   type GlossaryInline,
 } from "@/data/glossary";
+import { GLOSSARY_EXTRAS } from "@/data/glossary-extras";
 import { glossaryProduct } from "@/data/reading-links";
+import { faqPage } from "@/lib/structured-data";
 import styles from "./GlossaryArticlePage.module.css";
 
 function displayDate(value: string) {
@@ -47,6 +50,23 @@ function GlossaryInlineContent({ content }: { content: GlossaryInline[] }) {
   });
 }
 
+/** A paragraph of the term. "Read more: X" and "Related terms: A, B" get links to the pages that exist. */
+function GlossaryParagraph({ content }: { content: GlossaryInline[] }) {
+  const reference = content.length === 1 && content[0].type === "text" ? glossaryReference(content[0].text) : null;
+  if (!reference) return <GlossaryInlineContent content={content} />;
+  return (
+    <>
+      {reference.lead}:{" "}
+      {reference.items.map((item, index) => (
+        <Fragment key={item.text}>
+          {index > 0 && ", "}
+          {item.href ? <Link href={item.href} prefetch={false}>{brandCase(item.text)}</Link> : brandCase(item.text)}
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
 type GlossaryArticlePageProps = {
   entry: GlossaryEntry;
   relatedEntries: GlossaryEntry[];
@@ -54,6 +74,7 @@ type GlossaryArticlePageProps = {
 
 export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePageProps) {
   const product = glossaryProduct(entry.path);
+  const extra = GLOSSARY_EXTRAS[entry.path.split("/").at(-1) ?? ""];
 
   return (
     <main id="main" className={styles.page} data-glossary-article>
@@ -90,11 +111,28 @@ export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePa
           ) : (
             entry.body.map((paragraph, index) => (
               <p key={`${entry.uid}-paragraph-${index}`}>
-                <GlossaryInlineContent content={paragraph.content} />
+                <GlossaryParagraph content={paragraph.content} />
               </p>
             ))
           )}
           {product && <p>From our factory in the UAE: <Link href={product.href} prefetch={false}>{product.label}</Link></p>}
+          {/* One way from a definition to a tasting, on every term. */}
+          {product?.href !== "/request-samples" && <p><Link href="/request-samples" prefetch={false}>Get free samples for your café</Link></p>}
+          {extra && (
+            <>
+              <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqPage(extra.questions) }} />
+              <h2>{extra.recipe.heading}</h2>
+              <p>{extra.recipe.note}</p>
+              <div className={styles.recipe}>
+                <table>
+                  <thead><tr><td />{extra.recipe.columns.map((name) => <th key={name} scope="col">{name}</th>)}</tr></thead>
+                  <tbody>{extra.recipe.rows.map(([label, ...cells]) => <tr key={label}><th scope="row">{label}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
+                </table>
+              </div>
+              <ul className={styles.reads}>{extra.links.map(([href, label]) => <li key={href}><Link href={href} prefetch={false}>{label}</Link></li>)}</ul>
+              {extra.questions.map(({ q, a }) => <Fragment key={q}><h3>{q}</h3><p>{a}</p></Fragment>)}
+            </>
+          )}
         </div>
 
         <footer className={styles.articleFooter}>

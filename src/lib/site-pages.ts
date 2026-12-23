@@ -2,6 +2,7 @@ import { applyCurrentFacts } from "@/lib/current-facts";
 import shopPrices from "@/data/shop-prices.json";
 import { brandCaseHtml } from "@/lib/brand";
 import { COUNTRY_CODES, DEFAULT_COUNTRY_CODE } from "@/lib/country-paths";
+import { lineSlug } from "@/lib/line-routes";
 import { publicPath, publicUrl, SITE_ORIGIN } from "@/lib/site-paths";
 import { seoDescription, seoTitle } from "@/lib/seo-text";
 import fs from "node:fs";
@@ -43,7 +44,7 @@ const friendlyRoutes: RouteDefinition[] = [
   { route: "/frappe", file: "page62510271.html", indexable: true },
   { route: "/iced-tea", file: "page62515411.html", indexable: true },
   { route: "/cordial", file: "page62539863.html", indexable: true },
-  { route: "/topping", file: "page62541199.html", indexable: true },
+  { route: "/cold-foam", file: "page62541199.html", indexable: true },
   { route: "/matcha", file: "page62544887.html", indexable: true },
   { route: "/chocolate", file: "page62565397.html", indexable: true },
   { route: "/sugar-syrup", file: "page62566191.html", indexable: true },
@@ -95,8 +96,8 @@ const catalogTiles = catalogTilesJson as Record<string, { image: string }>;
 
 const PRODUCT_PAGE_FILES: Record<string, string> = Object.fromEntries(
   friendlyRoutes
-    .filter((definition) => productDetails[definition.route.slice(1)])
-    .map((definition) => [definition.route.slice(1), definition.file]),
+    .filter((definition) => productDetails[lineSlug(definition.route)])
+    .map((definition) => [lineSlug(definition.route), definition.file]),
 );
 
 const exportRoot = path.join(process.cwd(), "tilda_export", "project12027355");
@@ -578,48 +579,48 @@ export function marketFromParams(parts?: string[]): string {
 // export values: The Base is positioned as a beverage ingredients manufacturer.
 const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: string }>> = {
   "/raf-coffee": {
-    title: "Raf Coffee Powder UAE | Raf Base for Cafés | The Base",
-    description: "Raf coffee base for cafés in the UAE: add milk and espresso, steam and serve. No fresh cream. 25 cups from a 500 g pack. Free samples.",
+    title: "Raf Coffee Powder for Cafés UAE | The Base",
+    description: "Raf coffee powder for cafés: 20 g, 200 ml of milk and your espresso, no fresh cream. 25 cups from a 500 g pack, from AED 1.13 a cup. Free samples.",
   },
   "/cream-latte": {
-    title: "Cream Latte Powder Base for Cafés, UAE | The Base",
-    description: "Cream latte powder base for cafés: froth with milk, add espresso. No fresh cream to store. Dessert and fruit flavours in 500 g packs, made in the UAE.",
+    title: "Cream Latte Powder for Cafés UAE | The Base",
+    description: "Cream latte powder for cafés in the UAE: 9 flavours, no fresh cream, 20 g a cup, from AED 1.11 a cup. Free samples.",
   },
   "/cordial": {
-    title: "Cordial Powder for Lemonades and Mocktails | The Base",
-    description: "Cordial powder for lemonades and mocktails: 15 g, sparkling water and ice. No syrup cooking. Mojito, Red Rose Lemon and more. Free samples in the UAE.",
+    title: "Cordial & Mocktail Powder for Cafés UAE | The Base",
+    description: "Cordial powder for lemonades and mocktails: 10 flavours with Mojito and Red Rose Lemon, 15 g a glass, from AED 1.16. Free samples.",
   },
   "/sugar-syrup": {
     title: "Sugar Syrup Powder for Cafés UAE | The Base",
-    description: "Flavoured sugar syrup in powder for coffee and drinks: 5 g a drink, 100 drinks from a 500 g pack. No bottles, no pumps. Made in the UAE.",
+    description: "Flavoured sugar syrup in powder: 6 flavours with vanilla and hazelnut, 5 g a drink, 100 drinks from a 500 g pack, from AED 0.18 a drink.",
   },
   "/vending": {
-    title: "Vending Powders UAE: Hot Chocolate, Tea, Milk | The Base",
-    description: "Hot chocolate, karak and milk drink powders for vending machines in the UAE. 20 g and hot water for a cup, 25 cups from a 500 g pack. Free samples.",
+    title: "Vending Machine Powders: Chocolate, Karak | The Base",
+    description: "Powders for hot drink vending machines: chocolate, No Added Sugar, karak and matcha. 20 g a cup, from AED 1.12 a cup. Free samples.",
   },
   "/jam": {
-    title: "Fruit Tea Base for Cafés, Dry Jam Powder | The Base",
-    description: "Dry fruit base for fruit teas and desserts: 15 g with 200 ml of hot water, stir and serve. Made in the UAE for cafés and hotels. Free samples.",
+    title: "Fruit Jam Base for Fruit Tea & Desserts UAE | The Base",
+    description: "Dry fruit jam base for hot and iced fruit tea: 6 flavours, 15 g and 150 ml of water, 33 cups from a 500 g pack, from AED 1.44 a cup.",
   },
   "/garnish": {
-    title: "Freeze-Dried Fruit Garnish for Drinks, UAE | The Base",
-    description: "Freeze-dried fruit cubes for drinks and desserts: strawberry, mango, kiwi, dragon fruit and more. Real fruit, 100 g packs, 18 months shelf life.",
+    title: "Freeze Dried Fruit Garnish for Drinks UAE | The Base",
+    description: "Freeze dried fruit cubes for drinks and desserts: 7 fruits, nothing added, 1 to 2 g a drink. A 100 g pack makes 50 to 100 drinks. Halal.",
   },
   "/sugar-free": {
-    title: "Sugar Free Coffee Flavour Sachets, UAE | The Base",
-    description: "Flavour sachets without sugar for coffee, tea and matcha. One 1 g sachet for one drink. For cafés, hotels and offices in the UAE. Free samples.",
+    title: "Sugar Free Flavour Sachets for Coffee UAE | The Base",
+    description: "Sugar free flavour sachets for coffee and tea: 19 flavours, 1 g a drink, 0 g sugar, no sweeteners. 100 sachets from AED 10.47. Free samples.",
   },
   "/tea": {
-    title: "Tea Powder for Cafés & Hotels UAE: Sachets | The Base",
-    description: "Instant tea powder in 1 g sachets: black, green and jasmine. Pour hot or cold water and stir, no brewing. 100 sachets in a pack. Free samples.",
+    title: "Instant Tea Sachets for Cafés & Hotels UAE | The Base",
+    description: "Instant black, green and jasmine tea powder in 1 g sachets. No brewing, hot or iced, 100 sachets from AED 14.57. Free samples.",
   },
   "/about-us": {
     title: "About The Base | Beverage Ingredients Manufacturer, Dubai",
     description: "Dubai manufacturer of drink ingredients with its own factory in the UAE: 600+ flavours, clients in 26 countries. HACCP, ISO 22000 and Halal.",
   },
-  "/topping": {
-    title: "Cold Foam Powder for Drinks and Desserts | The Base",
-    description: "Cold Foam and cheese foam powder for cafés: no fresh cream, whisk with milk in a minute. Halal, made in the UAE.",
+  "/cold-foam": {
+    title: "Cold Foam & Cheese Foam Powder UAE | The Base",
+    description: "Cold foam and cheese foam powder for cafés: 18 flavours, 50 g and 250 ml of cold milk make 6 servings, from AED 0.60 each. Free samples.",
   },
   "/": {
     title: "Beverage Ingredients Manufacturer in UAE | The Base",
@@ -627,11 +628,12 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
   },
   "/shop": {
     title: "Beverage Ingredients Catalog: Frappe, Matcha, Purées | The Base",
-    description: "Shop 24 lines of The Base drink ingredients for cafés: matcha, chocolate, frappe, chai, iced tea, sauces. Prices incl. VAT, delivery AED 30.",
+    description: "Shop The Base drink ingredients for cafés: matcha, chocolate, frappe, chai, iced tea, purées and sauces. Prices incl. VAT, UAE delivery AED 30.",
   },
+  // Search Console, December 2026: "private label beverage manufacturers", 1,857 impressions at position 4.4 and no clicks.
   "/private-labeling": {
-    title: "Private Label & Drink Development for Cafés | The Base",
-    description: "Drinks for your café, chain or brand, made in our UAE factory. Your pack from 300 pouches per flavour, your own flavour from 500 kg.",
+    title: "Private Label Beverage Manufacturer in the UAE | The Base",
+    description: "Private label beverage manufacturer in the UAE: drink powders under your brand. From 300 pouches a flavour, your own recipe from 500 kg, from 15 days.",
   },
   "/contacts": {
     title: "Contact The Base | Beverage Ingredients Supplier, Dubai",
@@ -642,8 +644,8 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Distribute The Base beverage ingredients in your market. 5,000+ points of sale in 26 countries, factory prices, marketing support and free samples from Dubai.",
   },
   "/frappe": {
-    title: "Frappe Powder UAE | Frappe Base for Cafés | The Base",
-    description: "Frappe powder base for cafés and chains in the UAE: blend with milk and ice for a stable, creamy frappe. Many flavours, wholesale prices, free samples.",
+    title: "Frappe Powder UAE for Cafés & Chains | The Base",
+    description: "Frappe powder for cafés in the UAE: 19 flavours with Dubai Chocolate and No Added Sugar, 35 g a cup, from AED 2.21 a cup. Free samples.",
   },
   "/matcha": {
     title: "Matcha Powder UAE for Cafés & Matcha Latte | The Base",
@@ -655,15 +657,15 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
   },
   "/milkshake": {
     title: "Milkshake Powder UAE for Cafés | The Base",
-    description: "Milkshake powder for cafés in Dubai and the UAE: 30 g, milk and ice, no ice cream. Vanilla, strawberry, mango and more. Free samples and 3 recipes.",
+    description: "Milkshake powder for cafés in the UAE: 16 flavours with Date and Cookies & Cream, 30 g for a 12 oz cup, no ice cream. Packs from AED 28.12.",
   },
   "/iced-tea": {
     title: "Iced Tea Powder UAE for Cafés & Hotels | The Base",
-    description: "Iced tea powder for cafés and hotels in the UAE: 20 g, cold water and ice, ready in 30 seconds. Lemon, peach and green tea. 25 cups from 500 g.",
+    description: "Iced tea powder for cafés in the UAE: 14 flavours with lemon and peach, 20 g a cup, no brewing, from AED 1.20 a cup. Free samples.",
   },
   "/chai-latte": {
     title: "Karak Tea Powder & Chai Latte UAE | The Base",
-    description: "Karak tea powder and masala chai latte base for cafés in the UAE: 25 g with 150 ml of milk or water, 20 cups from a 500 g pack. Free samples.",
+    description: "Karak and masala chai latte powder for cafés: 7 flavours with Saffron and No Added Sugar, 25 g a cup, from AED 2.11 a cup. Free samples.",
   },
 };
 
@@ -691,21 +693,21 @@ const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/cookie-policy", title: "Cookie Policy | The Base", description: "How The Base uses necessary storage, analytics and marketing consent. Manage your cookie preferences at any time." },
   {
     route: "/puree",
-    title: "Fruit Purées for Cafés, Bars & HoReCa | The Base",
+    title: "Fruit Purée for Smoothies & Cafés UAE | The Base",
     description:
-      "Six fruit purées for smoothies, lemonades, iced teas, cocktails and desserts. Real fruit texture, ready to pour. Private label available.",
+      "Seven fruit purées in 950 ml bottles for smoothies, lemonades and desserts: mango, strawberry, passion fruit and more. 30 ml for a smoothie.",
   },
   {
     route: "/sauce",
-    title: "Caramel & Chocolate Sauces for Coffee and Desserts | The Base",
+    title: "Caramel & Chocolate Sauce for Coffee UAE | The Base",
     description:
-      "Caramel, chocolate and white chocolate sauces in 1.89 L squeeze bottles for coffee, cold drinks and desserts. Private label available.",
+      "Salted caramel, chocolate and white chocolate sauces for coffee and desserts in 1.89 L squeeze bottles. Private label available.",
   },
   {
-    route: "/colour-collection",
-    title: "100% Pure Powders: Matcha, Hojicha, Ube for Drinks | The Base",
+    route: "/pure-powders",
+    title: "Pure Matcha, Ube & Butterfly Pea Powder UAE | The Base",
     description:
-      "Five 100% pure powders for beverage menus: matcha, hojicha, butterfly pea, dragon fruit and ube. One ingredient in every tin, nothing added.",
+      "Pure hojicha, ube, butterfly pea, dragon fruit and matcha powders for cafés. One ingredient in a 100 g tin, 2 g a drink, 50 drinks.",
   },
   {
     route: "/add-ons",
@@ -725,8 +727,8 @@ const nativeByPath = new Map(NATIVE_ROUTES.map((definition) => [definition.route
 
 function nativePage({ route, title, description }: NativeRoute): SitePage {
   const canonical = publicUrl(`${SITE_ORIGIN}${route}`);
-  const card = `/images/og-${route.slice(1)}.jpg`;
-  const image = fs.existsSync(path.join(process.cwd(), "public", card)) ? card : getProduct(route.slice(1))?.image ?? "/images/tild3435-6364-4232-a539-303363373037__frame_1413375666_1.jpg";
+  const card = `/images/og-${lineSlug(route)}.jpg`;
+  const image = fs.existsSync(path.join(process.cwd(), "public", card)) ? card : getProduct(lineSlug(route))?.image ?? "/images/tild3435-6364-4232-a539-303363373037__frame_1413375666_1.jpg";
   return {
     route,
     file: "",
@@ -749,7 +751,7 @@ function useCurrentSalesPhone(source: string) {
 
 // Each product line has its own 1200x630 drink photo for social cards.
 function lineOgImage(route: string) {
-  const file = `/images/og-${route.slice(1)}.jpg`;
+  const file = `/images/og-${lineSlug(route)}.jpg`;
   return /^\/[a-z-]+$/.test(route) && fs.existsSync(path.join(process.cwd(), "public", file)) ? `${SITE_ORIGIN}${file}` : null;
 }
 
@@ -791,7 +793,7 @@ export function getSitePage(route: string): SitePage | undefined {
     promoteCriticalImages,
     scopeLegacyImagePasses,
     localizePageLinks,
-    (value) => rewriteLegacyStructuredData(value, Boolean(getProduct(route.slice(1)))),
+    (value) => rewriteLegacyStructuredData(value, Boolean(getProduct(lineSlug(route)))),
     brandCaseHtml,
     useCurrentSalesPhone,
     cleanLegacyCopy,

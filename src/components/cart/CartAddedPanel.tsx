@@ -49,9 +49,10 @@ export function CartAddedPanel({ text = CART_PANEL_TEXT }: { text?: typeof CART_
   return (
     <div className={styles.root} data-open={open || undefined} aria-hidden={!open}>
       <button type="button" className={styles.scrim} tabIndex={-1} aria-label={text.close} onClick={() => setOpen(false)} />
-      <aside ref={panelRef} className={styles.panel} role="dialog" aria-modal="true" aria-labelledby="cart-added-title" inert={!open}>
+      {/* The title is written once something is in the panel: before that every page would carry the heading "Added to cart". */}
+      <aside ref={panelRef} className={styles.panel} role="dialog" aria-modal="true" aria-labelledby={added ? "cart-added-title" : undefined} aria-label={added ? undefined : text.title} inert={!open}>
         <div className={styles.head}>
-          <h2 id="cart-added-title" className={styles.title}>{text.title}</h2>
+          {added ? <h2 id="cart-added-title" className={styles.title}>{text.title}</h2> : <span />}
           <button ref={closeRef} type="button" className={styles.close} aria-label={text.close} onClick={() => setOpen(false)}>×</button>
         </div>
         {added && (

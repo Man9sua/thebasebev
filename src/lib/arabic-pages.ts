@@ -4,7 +4,7 @@ import { SITE_ORIGIN } from "@/lib/site-paths";
 /**
  * The Arabic section, for the Saudi market.
  *
- * Six pages, not the whole site: these are the ones a Saudi buyer opens
+ * A few pages, not the whole site: these are the ones a Saudi buyer opens
  * before deciding to write to us, and translating 475 pages to prove a point
  * would leave most of them untouched for a year. The rest of the site stays
  * English and is linked from here.
@@ -43,31 +43,4 @@ export function arabicUrl(slug: string): string {
 /** The Arabic page that translates an English route, if there is one. */
 export function arabicPageForEnglish(route: string): ArabicPage | undefined {
   return ARABIC_PAGES.find((page) => page.english === route);
-}
-
-/**
- * Title, description, canonical and the hreflang pair for one Arabic page.
- *
- * The pair is the point: without it Google sees an Arabic page and an English
- * page covering the same thing on the same site and picks one. x-default
- * stays on the English page, which is the whole catalogue.
- */
-export function arabicMetadata(slug: ArabicPage["slug"]) {
-  const page = ARABIC_PAGES.find((entry) => entry.slug === slug);
-  if (!page) throw new Error(`No Arabic page for slug "${slug}"`);
-
-  const english = `${SITE_ORIGIN}/sa${page.english === "/" ? "" : page.english}`;
-
-  return {
-    title: page.title,
-    description: page.description,
-    alternates: {
-      canonical: arabicUrl(slug),
-      languages: {
-        "ar-SA": arabicUrl(slug),
-        "en-SA": english,
-        "x-default": english,
-      },
-    },
-  };
 }

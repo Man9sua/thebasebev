@@ -1,10 +1,10 @@
 {
   "id": "TP-009-f500",
   "sku": "TP-009-f500",
-  "slug": "topping-coffee-creme-500g",
+  "slug": "cold-foam-coffee-creme-500g",
   "line": "topping",
   "lineName": "Cold Foam",
-  "lineRoute": "/topping",
+  "lineRoute": "/cold-foam",
   "flavour": "Coffee Crème",
   "name": "Cold Foam Coffee Crème 500 g",
   "pack": "500 g pouch",

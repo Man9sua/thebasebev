@@ -18,14 +18,15 @@ B2B only. Showroom: Warehouse 50, Aba Avenue, 26th Street, Al Quoz Industrial Ar
 ## Products
 - [Frappe base](https://thebasebev.com/ae/frappe)
 - [Chai latte, karak and masala](https://thebasebev.com/ae/chai-latte)
-- [Matcha and colour line](https://thebasebev.com/ae/matcha)
+- [Matcha powder and matcha latte powder](https://thebasebev.com/ae/matcha)
+- [Pure powders in tins: matcha, hojicha, ube, butterfly pea, dragon fruit](https://thebasebev.com/ae/pure-powders)
 - [Hot chocolate](https://thebasebev.com/ae/chocolate)
 - [Milkshake base](https://thebasebev.com/ae/milkshake)
 - [Iced tea](https://thebasebev.com/ae/iced-tea)
 - [Raf coffee base](https://thebasebev.com/ae/raf-coffee): no coffee inside, the barista adds espresso
 - [Cream latte base](https://thebasebev.com/ae/cream-latte): no coffee inside, the barista adds espresso
 - [Cordials](https://thebasebev.com/ae/cordial)
-- [Toppings and cold foam](https://thebasebev.com/ae/topping)
+- [Cold foam and cheese foam powder](https://thebasebev.com/ae/cold-foam)
 - [Jams](https://thebasebev.com/ae/jam)
 - [Freeze-dried garnish](https://thebasebev.com/ae/garnish)
 - [Sugar syrup powder](https://thebasebev.com/ae/sugar-syrup)

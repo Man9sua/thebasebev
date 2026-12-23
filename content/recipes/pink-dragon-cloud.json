@@ -20,7 +20,7 @@
       "name": "Dragon fruit powder",
       "amount": 4,
       "unit": "g",
-      "product_slug": "colour-collection-dragon-fruit-100g"
+      "product_slug": "dragon-fruit-powder-100g"
     },
     {
       "name": "Water",
@@ -45,7 +45,7 @@
     "Top with 50 g cream cheese cold foam, leaving about 10 ml headroom."
   ],
   "products": [
-    "colour-collection-dragon-fruit-100g"
+    "dragon-fruit-powder-100g"
   ],
   "tags": [],
   "published_at": "2026-12-13",

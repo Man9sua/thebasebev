@@ -1,0 +1,7 @@
+.table { overflow-x: auto; }
+.table table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 14px 12px; border-bottom: 1px solid #ddd; text-align: start; vertical-align: top; line-height: 1.6; }
+.table th { font-weight: 600; }
+.steps { margin: 0; padding-inline-start: 24px; line-height: 1.8; }
+.steps li + li { margin-top: 8px; }
+.question + .question { margin-top: 24px; }

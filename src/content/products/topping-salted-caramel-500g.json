@@ -1,10 +1,10 @@
 {
   "id": "topping-salted-caramel-500g",
   "sku": null,
-  "slug": "topping-salted-caramel-500g",
+  "slug": "cold-foam-salted-caramel-500g",
   "line": "topping",
   "lineName": "Cold Foam",
-  "lineRoute": "/topping",
+  "lineRoute": "/cold-foam",
   "flavour": "Salted Caramel",
   "name": "Cold Foam Salted Caramel 500 g",
   "pack": "500 g pouch",

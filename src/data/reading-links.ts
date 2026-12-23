@@ -7,7 +7,7 @@ const LINES: readonly (readonly [RegExp, string, string])[] = [
   [/^(frappe|karak-frappe)$/, "/frappe", "Frappe powder"],
   [/^(lead-time|ambient-storage|ambient-shelf-life|cold-chain|moq|landed-cost|exw|fob|cif|incoterms|hs-code)$/, "/distributors", "Drink ingredients for distributors"],
   [/^(water-activity|hygroscopicity|solubility|dispersibility|instantization|agglomeration|anti-caking-agent|mouthfeel|sensory-panel)$/, "/request-samples", "Free samples of drink powders"],
-  [/^cheese-foam$/, "/topping", "Cold Foam powder"],
+  [/^cheese-foam$/, "/cold-foam", "Cold Foam powder"],
   [/^(premix|cup-cost|beverage-cost|net-margin-per-cup|menu-engineering)$/, "/resources/tools", "Drink cost calculator"],
   [/^(private-label|white-label|oem|odm|contract-manufacturing)$/, "/private-labeling", "Private label in the UAE"],
 ];
@@ -21,7 +21,13 @@ const TITLES: readonly (readonly [RegExp, string, string])[] = [
   [/milkshake/i, "/milkshake", "Milkshake powder"],
   [/frappe/i, "/frappe", "Frappe powder"],
   [/iced tea/i, "/iced-tea", "Iced tea powder"],
-  [/cold foam|cheese foam/i, "/topping", "Cold Foam powder"],
+  [/vending|unmanned/i, "/vending", "Vending machine powders"],
+  [/fruit tea/i, "/jam", "Fruit tea base"],
+  [/mocktail|mojito|lemonade/i, "/cordial", "Lemonade and mocktail powder"],
+  [/sugar.free/i, "/sugar-free", "Sugar free flavour sachets"],
+  [/syrup/i, "/sugar-syrup", "Sugar syrup powder"],
+  [/cream latte|spanish latte|pistachio latte/i, "/cream-latte", "Cream latte powder"],
+  [/cold foam|cheese foam/i, "/cold-foam", "Cold Foam powder"],
 ];
 
 export function articleProduct(title: string) {

@@ -20,7 +20,7 @@
       "name": "Butterfly pea powder",
       "amount": 4,
       "unit": "g",
-      "product_slug": "colour-collection-butterfly-pea-100g"
+      "product_slug": "butterfly-pea-powder-100g"
     },
     {
       "name": "Water",
@@ -45,7 +45,7 @@
     "Top with saffron cold foam, leaving about 10 ml headroom."
   ],
   "products": [
-    "colour-collection-butterfly-pea-100g"
+    "butterfly-pea-powder-100g"
   ],
   "tags": [],
   "published_at": "2026-12-13",

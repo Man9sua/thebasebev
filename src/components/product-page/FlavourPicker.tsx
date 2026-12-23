@@ -103,7 +103,7 @@ export function FlavourPicker({ line, lineName, options, pack, portion, act, dar
       <div className={styles.choose}>
         <h3>{title}</h3>
         {option.note && <p className={styles.note}>{option.note}</p>}
-        <p className={styles.delivery}>{buying ? delivery : words.elsewhere}</p>
+        <p className={styles.delivery}>{buying ? delivery : option.price ? words.elsewhere : "Sold by our distributor in your country"}</p>
 
         <fieldset className={styles.options}>
           <legend className="tbb-visually-hidden">{words.flavour}</legend>
@@ -141,7 +141,7 @@ export function FlavourPicker({ line, lineName, options, pack, portion, act, dar
           ) : <SiteLink href="/find-your-distributor" className={`${act} ${dark} ${styles.main}`}>{words.distributor}</SiteLink>}
         </div>
         {buying && <div className={styles.amounts}><AmountTotal line={line} flavour={option.flavour} quantity={quantity} text={amountText} /></div>}
-        <p className={styles.vat}>{words.vat}</p>
+        {option.price && <p className={styles.vat}>{words.vat}</p>}
       </div>
 
       {buying && !pallet && (

@@ -14,7 +14,7 @@ import { CHECKOUT_HREF, readyToBuy } from "@/lib/buy-now";
 import { addCartItem } from "@/lib/cart-store";
 import { CART_ADDED_EVENT } from "@/lib/cart-events";
 import { trackAddToCart, trackEvent } from "@/lib/tracking";
-import { SITE_FACTS } from "@/content/site-facts";
+import { marketContacts } from "@/lib/market-contacts";
 import styles from "./SkuPage.module.css";
 
 type Pack = { label: string; href: string; current: boolean };
@@ -32,7 +32,7 @@ type Props = {
 };
 
 // The WhatsApp message carries product, SKU, page and ad source, so sales sees where the lead came from.
-function whatsAppText({ name, sku, path }: Props, quantity: number) {
+function whatsAppText({ name, sku, path }: Props, quantity: number, country: string) {
   let source = "";
   try {
     const touch = getFirstTouchAttribution();
@@ -43,7 +43,7 @@ function whatsAppText({ name, sku, path }: Props, quantity: number) {
   }
   const code = sku ? `, SKU ${sku}` : "";
   const qty = quantity > 1 ? `, ${quantity} packs` : "";
-  return `Hi, I'm interested in ${name}${code}${qty}. Page: https://thebasebev.com/ae${path}${source}`;
+  return `Hi, I'm interested in ${name}${code}${qty}. Page: https://thebasebev.com/${country.toLowerCase()}${path}${source}`;
 }
 
 export function SkuBuyBox(props: Props) {
@@ -53,13 +53,15 @@ export function SkuBuyBox(props: Props) {
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const inShop = country === "AE" && props.price !== null && props.sellable;
+  // The desk that answers this country: ours in Dubai, the export desk, or the local distributor.
+  const desk = marketContacts(country);
   const pallet = isPallet(props.line, quantity);
   const buyNow = () => {
     if (readyToBuy(props, quantity, cart.items)) router.push(CHECKOUT_HREF);
   };
   const ask = () => {
     trackEvent("whatsapp_click", { item_id: props.sku ?? `${props.line}/${props.flavour}`, page_path: props.path });
-    window.open(`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(pallet ? palletMessage(props.name, quantity, `/ae${props.path}`) : whatsAppText(props, quantity))}`, "_blank", "noopener,noreferrer");
+    window.open(`${desk.whatsapp.href}?text=${encodeURIComponent(pallet ? palletMessage(props.name, quantity, `/${country.toLowerCase()}${props.path}`) : whatsAppText(props, quantity, country))}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -67,10 +69,10 @@ export function SkuBuyBox(props: Props) {
       <p className={props.price ? styles.price : styles.priceOnRequest}>
         {/* "Price coming soon" in the largest type on the page read as a refusal.
             Without a price the line is a plain note and the button does the asking. */}
-        <strong>{props.price ?? "Price on request"}</strong>
+        <strong>{props.price ?? (desk.company ? "Price from our distributor" : "Price on request")}</strong>
         {props.priceExcl && <span className={styles.priceExcl}>{props.priceExcl}</span>}
       </p>
-      <p className={styles.stock}>{props.sellable ? "Available to order in the UAE" : "Availability: on request"}</p>
+      <p className={styles.stock}>{desk.company ? `Sold in ${desk.country} by our distributor in ${desk.city}` : props.sellable ? "Available to order in the UAE" : "Availability: on request"}</p>
 
       <div className={styles.field}>
         <span className={styles.fieldLabel}>Pack</span>

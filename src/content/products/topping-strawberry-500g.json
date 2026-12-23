@@ -1,10 +1,10 @@
 {
   "id": "topping-strawberry-500g",
   "sku": null,
-  "slug": "topping-strawberry-500g",
+  "slug": "cold-foam-strawberry-500g",
   "line": "topping",
   "lineName": "Cold Foam",
-  "lineRoute": "/topping",
+  "lineRoute": "/cold-foam",
   "flavour": "Strawberry",
   "name": "Cold Foam Strawberry 500 g",
   "pack": "500 g pouch",

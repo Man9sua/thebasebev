@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ArabicShell, arabicStyles as s } from "@/components/arabic/ArabicShell";
-import { arabicMetadata, arabicPath } from "@/lib/arabic-pages";
+import { arabicMetadata } from "@/lib/arabic-metadata";
+import { arabicPath } from "@/lib/arabic-pages";
 
 export const metadata: Metadata = arabicMetadata("products");
 
@@ -13,9 +14,9 @@ export const metadata: Metadata = arabicMetadata("products");
  * pack and written on an order: a buyer who asks for "فرابيه" and receives a
  * box labelled Frappe should not have to wonder whether it is the same thing.
  */
-const LINES = [
-  { ar: "ماتشا", en: "Matcha" },
-  { ar: "شوكولاتة", en: "Chocolate" },
+const LINES: readonly { ar: string; en: string; slug?: string }[] = [
+  { ar: "ماتشا", en: "Matcha", slug: "matcha" },
+  { ar: "شوكولاتة", en: "Chocolate", slug: "chocolate" },
   { ar: "فرابيه", en: "Frappe" },
   { ar: "ميلك شيك", en: "Milkshake" },
   { ar: "شاي مثلج", en: "Iced Tea" },
@@ -54,7 +55,7 @@ export default function ArabicProducts() {
         <ul className={s.lines}>
           {LINES.map((line) => (
             <li key={line.en}>
-              {line.ar}
+              {line.slug ? <Link href={arabicPath(line.slug)}>{line.ar}</Link> : line.ar}
               <span className={s.lineLatin}>{line.en}</span>
             </li>
           ))}

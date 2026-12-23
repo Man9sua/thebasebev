@@ -61,7 +61,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
     },
     blocks: [
       { title: "Pure powders in 100 g tins", text: "For a small bar or a retail shelf there are pure powders in 100 g tins: matcha, hojicha, ube, butterfly pea and dragon fruit. There is one ingredient in each tin and nothing is added. Take 2 g for a drink, so one tin makes 50. Whisk the powder with a little water first, then add milk, lemonade or ice.",
-        links: [["/colour-collection", "Pure powders in tins"], ["/blog/pure-matcha-powder-vs-matcha-base-cafes", "Pure powder or matcha base"]] },
+        links: [["/pure-powders", "Pure powders in tins"], ["/blog/pure-matcha-powder-vs-matcha-base-cafes", "Pure powder or matcha base"]] },
       { title: "Pink matcha and ube", text: "Pink and Purple Yum Ube are latte powders for guests who choose a drink by its colour. Pink takes its colour from dragon fruit extract and beetroot powder. Ube is made with purple yam. There is no green tea in these two. The dose is the same as for the Classic: 20 g and 200 ml of milk, hot or over ice. For a layered iced drink pour the milk first and the green matcha on top.",
         links: [["/blog/ube-latte-explained-for-cafe-owners", "Ube latte recipe"], ["/blog/flavoured-matcha-iced-drinks-for-cafes", "Flavoured iced matcha recipes"], ["/blog/layered-iced-matcha-latte-cafes", "Layered iced matcha latte"]] },
     ],
@@ -91,9 +91,9 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
 
   milkshake: {
     intro: { title: "Milk shakes in 30 seconds", text: "Thick milk shakes without ice cream and without a freezer. Blend 30 g of powder with milk and ice for 30 seconds. Vanilla takes any purée or sauce, and fruit flavours need only milk and ice." },
-    flavours: "Choose your milkshake powder",
+    flavours: "Milkshake powder flavours",
     prepare: "How to make a milkshake from powder",
-    recipes: "Three milkshake recipes",
+    recipes: "Milkshake recipes",
     blocks: [
       { title: "Milk shakes with your own fruit", text: "One pack of Vanilla can hold a whole milkshake menu. Add 60 g of banana purée for a banana milkshake, or 20 g of pistachio sauce for a pistachio one. Milk, powder and ice stay the same: 200 ml, 30 g and 100 g. The barista remembers one dose, and the shelf stays short.",
         links: [["/blog/milkshake-recipes-for-cafes-2027-trends", "More milkshake recipes"], ["/puree", "Fruit purées"], ["/sauce", "Chocolate and caramel sauces"]] },
@@ -174,5 +174,146 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
         links: [["/iced-tea", "Iced tea powder"], ["/chai-latte", "Karak tea powder"]] },
     ],
     questions: [{ q: "Is tea powder the same as a tea bag?", a: "No. A tea bag has leaves and needs a few minutes. Tea powder is brewed tea that has been dried, so it dissolves in seconds and nothing is left in the cup." }],
+  },
+
+  "raf-coffee": {
+    intro: { title: "Raf coffee without fresh cream", text: "Raf is an espresso steamed together with cream and vanilla sugar. Our raf powder replaces the cream and the sugar, so you need only milk and coffee. The base has no coffee inside: the barista adds a fresh espresso to every cup." },
+    flavours: "Choose your raf coffee flavour",
+    prepare: "How to make raf coffee with the base",
+    recipes: "Three raf coffee recipes",
+    guide: {
+      title: "Raf coffee dose, hot and iced",
+      text: "Ice makes the drink weaker, so the iced cup takes more powder.",
+      columns: [{ name: "Hot, 8 oz" }, { name: "Iced, 12 oz" }],
+      rows: [["Raf powder", "20 g", "30 g"], ["Milk", "200 ml", "250 ml"], ["Espresso", "20 ml", "20 ml"], ["Ice", "None", "150 g"], ["Cups from 500 g", "25", "16"]],
+    },
+    blocks: [
+      { title: "Raf or cream latte", text: "Both take 20 g of powder, 200 ml of milk and an espresso. The order is different. For a raf you steam everything together, so the coffee becomes part of the foam and the drink is silky. For a cream latte you froth the milk with the base and pour the espresso in, so the layers stay. Take raf if guests ask for it by name, and cream latte if your bar already works with latte.",
+        links: [["/blog/what-is-raf-coffee-cafe-guide", "What raf coffee is"], ["/cream-latte", "Cream latte powder"], ["/glossary/raf-coffee", "Raf coffee in the glossary"]] },
+    ],
+    questions: [{ q: "Is there coffee in the raf powder?", a: "No. Add 20 ml of your own espresso to each cup. Without espresso the same powder makes a sweet hot milk drink." }],
+  },
+
+  "cream-latte": {
+    intro: { title: "Cream latte powder for cafés", text: "One powder gives a latte the body of cream and a dessert flavour. Mix 20 g into 200 ml of milk, froth it and add an espresso. There is no fresh cream to keep cold and no opened carton to throw away in the evening." },
+    flavours: "Choose your cream latte flavour",
+    prepare: "How to make a cream latte",
+    guide: {
+      title: "What the powder replaces at the bar",
+      text: "For one 8 oz cup with 20 ml of espresso.",
+      columns: [{ name: "With the powder" }, { name: "With cream and syrup" }],
+      rows: [["You weigh or pour", "20 g of powder and milk", "Cream, syrup and milk"], ["Kept in the fridge", "Milk", "Milk and opened cream"], ["Shelf life", "18 months, closed pack", "As on the cream carton"], ["Flavours on the shelf", "One pack for each", "One bottle for each"]],
+    },
+    blocks: [
+      { title: "When cream latte is not the best choice", text: "The powder already has sugar and flavour inside, so the drink is medium sweet from the start. For guests who drink a plain latte leave it out. If you need flavour without sugar, take a 1 g sachet instead. The base also contains milk protein, so it does not suit a guest with a milk allergy, even in a cup with oat milk.",
+        links: [["/sugar-free", "Sugar free flavour sachets"], ["/raf-coffee", "Raf coffee base"], ["/blog/powder-premix-vs-syrup-for-cafes", "Powder or syrup for a café"]] },
+    ],
+    questions: [{ q: "How much cream latte powder do I need for one cup?", a: "20 g for 200 ml of milk and 20 ml of espresso, one 8 oz cup. One 500 g pack makes 25 cups." }],
+  },
+
+  frappe: {
+    intro: { title: "Frappe powder for cafés and chains", text: "The powder holds milk, coffee and ice together, so a frappe does not separate in the heat. Blend 35 g with milk, espresso and ice for 30 seconds. Any standard blender is enough." },
+    flavours: "Choose your frappe powder",
+    prepare: "How to make a frappe",
+    recipes: "Three frappe recipes",
+    guide: {
+      title: "Frappe or milkshake powder",
+      text: "Both are blended with ice. Frappe is a coffee drink, milkshake is not.",
+      columns: [{ name: "Frappe" }, { name: "Milkshake" }],
+      rows: [["Powder", "35 g", "30 g"], ["Milk", "200 ml", "200 ml"], ["Ice", "150 g", "100 g"], ["Espresso", "30 ml", "None"], ["Cup", "14 oz", "12 oz"], ["Cups from 500 g", "14", "16"]],
+    },
+    blocks: [
+      { title: "Cold coffee without a coffee machine", text: "The Coffee flavour has instant coffee inside, so a kiosk or a pool bar can sell a cold coffee frappe with a blender and a freezer for ice. With a machine at hand add 30 ml of espresso for a stronger cup. The other flavours have no coffee inside. Vanilla is the one to start with: it takes any syrup, sauce or purée you already have.",
+        links: [["/blog/frappe-cost-per-cup-base-vs-scratch", "Frappe cost per cup"], ["/blog/tiramisu-frappe-dessert-builds-cafes", "Tiramisu frappe recipe"], ["/milkshake", "Milkshake powder"]] },
+    ],
+    questions: [{ q: "How much frappe powder do I need for one cup?", a: "35 g for 200 ml of milk, 30 ml of espresso and 150 g of ice. One 500 g pack makes 14 cups of 14 oz." }],
+  },
+
+  topping: {
+    intro: { title: "Cheese foam and cold foam powder for cafés", text: "Cold foam is a thick, cool layer on top of iced coffee, matcha or tea. Whip our powder with cold milk and the foam is ready in a minute, without fresh cream and gas chargers. Classic tastes of cheese cream, for a cheese foam tea." },
+    flavours: "Choose your cold foam flavour",
+    prepare: "How to make cold foam from powder",
+    guide: {
+      title: "Cold foam for one hour and for a shift",
+      text: "One part of powder, five parts of cold milk. One serving is 50 g of foam.",
+      columns: [{ name: "Powder" }, { name: "Cold milk" }],
+      rows: [["6 drinks", "50 g", "250 ml"], ["12 drinks", "100 g", "500 ml"], ["24 drinks", "200 g", "1 litre"], ["60 drinks", "500 g, one pack", "2.5 litres"]],
+    },
+    blocks: [
+      { title: "If the foam is too thin", text: "Check the milk first. It must come straight from the fridge: warm milk does not hold air. Then weigh the powder, because too little of it makes a sauce instead of a foam. Whip for up to a minute and stop when the whisk leaves a line. Keep ready foam covered in the fridge and use it within the shift. On hot drinks add it last, just before you serve.",
+        links: [["/blog/cold-foam-went-viral-labor-didnt-keep-up", "Cold foam without extra work at the bar"], ["/glossary/cheese-foam", "What cheese foam is"], ["/iced-tea", "Iced tea powder for a cheese foam tea"]] },
+    ],
+    questions: [{ q: "Is cheese foam the same as cold foam?", a: "Cheese foam is a cold foam with a salty cream cheese taste. It started on iced tea. Our Classic flavour is a cheese foam, and Coffee Crème is a sweet cold foam for coffee." }],
+  },
+
+  cordial: {
+    intro: { title: "Cordial and mocktail powder for cafés and bars", text: "One powder replaces the squeezed lemon, the sugar and the syrup you cook in the morning. Stir 15 g into sparkling water, pour it over ice and the lemonade is ready in 30 seconds. All the drinks are without alcohol." },
+    flavours: "Choose your lemonade or mocktail powder",
+    prepare: "How to make lemonade from powder",
+    recipes: "Three lemonade and mocktail recipes",
+    guide: {
+      title: "Lemonade dose for a glass and for a jug",
+      text: "The proportion is always the same: 10 g of powder for 100 ml of water.",
+      columns: [{ name: "One 12 oz glass" }, { name: "Jug, 1 litre of water" }],
+      rows: [["Cordial powder", "15 g", "100 g"], ["Still or sparkling water", "150 ml", "1 litre"], ["Ice", "150 g", "1 kg"]],
+    },
+    blocks: [
+      { title: "One powder, many lemonades", text: "Sweet and Sour Mix is the neutral one. Add 20 to 25 ml of any purée or syrup and it becomes a new lemonade, so one pack covers a whole summer list. Classic Mojito needs only fresh mint. Red Rose Lemon goes with lychee and raspberry.",
+        links: [["/blog/cafe-mocktails-mojito-iced-tea-builds", "Mojito and mocktail recipes"], ["/puree", "Fruit purées for lemonade"], ["/iced-tea", "Iced tea powder"]] },
+    ],
+    questions: [{ q: "Is there real fruit in the lemonade powder?", a: "Red Rose Lemon and Classic Mojito have a natural lemon peel extract and citric acid, not fresh juice. For pulp and colour add 20 to 25 ml of purée." }],
+  },
+
+  "sugar-free": {
+    intro: { title: "Sugar free flavouring for coffee, one sachet for one cup", text: "A sachet gives the coffee a taste of hazelnut, coconut or mint and adds no sugar. There are no sweeteners inside either, so the drink does not become sweet. The guest decides how sweet the coffee is." },
+    flavours: "Choose your sugar free flavour",
+    prepare: "How to flavour a coffee without sugar",
+    guide: {
+      title: "Sugar free sachet or syrup powder",
+      text: "For one 6 oz cup with 150 ml of milk or water.",
+      columns: [{ name: "Sugar free sachet" }, { name: "Sugar syrup powder" }],
+      rows: [["Dose", "One 1 g sachet", "5 g, you weigh it"], ["Sugar", "0 g", "4 g"], ["Energy", "1 kcal", "17 kcal"], ["Is it sweet", "No, only flavour", "Yes"]],
+    },
+    blocks: [
+      { title: "Sugar free or no added sugar", text: "These are two different promises. A sugar free sachet has 0 g of sugar. A drink with no added sugar has no sugar in the recipe, but the milk brings its own. So a hot chocolate with our No Added Sugar powder and dairy milk is not a sugar free drink, and it is better to write it honestly on the menu.",
+        links: [["/blog/sugar-free-vs-no-added-sugar-cafe-drinks", "Sugar free and no added sugar drinks"], ["/sugar-syrup", "Sugar syrup powder"]] },
+      { title: "Powders with no added sugar", text: "A sachet takes the sugar out of the flavour. For the whole drink take a powder made without sugar. Chocolate No Added Sugar is our best seller: cocoa powder and maltodextrin, nothing else. Matcha, karak, masala chai, raf, frappe, milkshake and iced tea have a No Added Sugar flavour too.",
+        links: [["/chocolate/hot-chocolate-no-sugar-500g", "Chocolate No Added Sugar"], ["/matcha/matcha-no-added-sugar-500g", "Matcha No Added Sugar"], ["/chai-latte/chai-latte-karak-no-added-sugar-500g", "Karak No Added Sugar"], ["/raf-coffee/raf-coffee-no-added-sugar-500g", "Raf No Added Sugar"], ["/frappe/frappe-no-added-sugar-500g", "Frappe No Added Sugar"], ["/milkshake/milkshake-no-added-sugar-500g", "Milkshake No Added Sugar"], ["/iced-tea/iced-tea-no-added-sugar-500g", "Iced Tea No Added Sugar"]] },
+    ],
+    questions: [{ q: "Can I use the sachet instead of a sugar free syrup?", a: "Yes, for flavour. A sugar free syrup is usually sweet, because it has a sweetener. The sachet is not, so add your own sweetener if the guest wants it." }],
+  },
+
+  jam: {
+    intro: { title: "Fruit tea base for cafés", text: "A fruit tea with berries usually starts with an open jar of jam in the fridge. Our jam base is dry: fruit juice powder, black tea and sugar in one pack. Add 15 g to hot water, stir for 15 seconds and serve." },
+    flavours: "Choose your fruit tea flavour",
+    prepare: "How to make a fruit tea",
+    guide: {
+      title: "Fruit tea dose, hot and iced",
+      text: "For one cup. For a teapot multiply both numbers.",
+      columns: [{ name: "Hot" }, { name: "Iced" }],
+      rows: [["Jam base", "15 g", "20 g"], ["Water", "150 ml, hot", "150 ml, then ice"], ["Cups from 500 g", "33", "25"]],
+    },
+    blocks: [
+      { title: "Make the teapot look full", text: "The base gives the taste and the colour. What the guest sees is the fruit, so put a few slices of orange, a sprig of rosemary or freeze-dried strawberry cubes into a glass teapot. There is black tea in the base, so say it to a guest who avoids caffeine.",
+        links: [["/blog/hot-fruit-tea-for-cafes-builds", "Hot fruit tea recipes"], ["/garnish", "Freeze-dried fruit cubes"], ["/tea", "Instant tea powder"]] },
+    ],
+    questions: [{ q: "Is it a jam in a jar?", a: "No. It is a dry powder that makes a fruit tea. For a thick fruit layer on a dessert take a purée." }],
+  },
+
+  garnish: {
+    intro: { title: "Freeze dried fruit for drinks and desserts", text: "Each pack has one ingredient: fruit, dried by cold and cut into small cubes. The colour stays bright, there is nothing to wash or slice and nothing turns brown by the evening. One 100 g pack is enough for 50 to 100 drinks." },
+    flavours: "Choose your freeze dried fruit",
+    prepare: "How to garnish a drink",
+    guide: {
+      title: "Which fruit goes with which drink",
+      text: "Take 1 to 2 g for a cup. Put the cubes on foam or cream, not into the liquid.",
+      columns: [{ name: "Drink" }, { name: "Where to put it" }],
+      rows: [["Strawberry", "Milkshake, matcha, hot chocolate", "On whipped cream or foam"], ["Raspberry", "Chocolate, raf coffee", "On the foam, before serving"], ["Mango", "Iced tea, coconut drinks", "On ice"], ["Kiwi", "Lemonade, mojito", "On ice"], ["Dragon fruit", "Pink matcha, lemonade", "On cold foam"], ["Banana", "Frappe, milkshake", "On whipped cream"]],
+    },
+    blocks: [
+      { title: "Three drinks to try first", text: "Strawberry matcha: an iced matcha latte, 50 g of cold foam and 2 g of strawberry cubes on top. Chocolate and raspberry: a hot chocolate with whipped cream and 1 g of raspberry. Mango iced tea: a peach iced tea over ice with 2 g of mango. The cubes take water from the air, so close the pack at once and keep it dry. In a hot drink they soften and give their taste to the foam.",
+        links: [["/matcha", "Matcha powder"], ["/chocolate", "Hot chocolate powder"], ["/cold-foam", "Cold foam powder"], ["/iced-tea", "Iced tea powder"]] },
+    ],
+    questions: [{ q: "Is there sugar in the freeze dried fruit?", a: "We add none. The only ingredient is fruit, so there is only its own sugar." }],
   },
 };

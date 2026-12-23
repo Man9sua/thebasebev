@@ -166,7 +166,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "topping",
-    route: "/topping",
+    route: "/cold-foam",
     name: "Cold Foam",
     headline: "Cold Foam for Drinks and Desserts",
     description:
@@ -214,7 +214,7 @@ export const PRODUCTS: Product[] = [
     name: "Purées",
     headline: "Purées",
     description:
-      "Six fruit purées for smoothies, lemonades, iced teas, cocktails and desserts. Real fruit texture, ready to pour.",
+      "Seven fruit purées for smoothies, lemonades, iced teas, cocktails and desserts. Real fruit texture, ready to pour.",
     image: null,
     price: null,
     backgroundColor: "#edb48c",
@@ -232,7 +232,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "colour-collection",
-    route: "/colour-collection",
+    route: "/pure-powders",
     name: "Pure Powders",
     headline: "100% Pure Powders",
     description:

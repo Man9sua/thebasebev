@@ -11,6 +11,7 @@ import { getProduct } from "@/data/products";
 import { languagePath, TRANSLATED_ROUTES } from "@/i18n/languages";
 import { translator, type Translator, type TranslatedLanguage } from "@/i18n/translate";
 import { pageAlternates } from "@/lib/page-alternates";
+import { lineSlug } from "@/lib/line-routes";
 import { SITE_ORIGIN } from "@/lib/site-paths";
 import { breadcrumbList, faqPage } from "@/lib/structured-data";
 import { LanguageContacts, LanguageHome, LanguageSamples, LanguageShop } from "./LanguagePages";
@@ -30,7 +31,7 @@ export const PAGE_META: Readonly<Record<string, readonly [title: string, descrip
   "/delivery-returns": ["Delivery and returns", "Next-day delivery in the UAE, free from AED 500. How to return a product within 7 days."],
 };
 
-const lineOf = (route: string) => (LINE_PAGES[route.slice(1)] ? route.slice(1) : null);
+const lineOf = (route: string) => (LINE_PAGES[lineSlug(route)] ? lineSlug(route) : null);
 
 function metadataFor(t: Translator, lang: TranslatedLanguage, route: string): Metadata {
   const line = lineOf(route);
