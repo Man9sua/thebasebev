@@ -52,7 +52,7 @@ export function PreparedOrder({ items, skipped, cart, ready }: { items: readonly
       <ul className={styles.items}>
         {items.map((item) => (
           <li key={`${item.slug}|${item.flavor}`}>
-            <span className={styles.pack}><ShopPackImage product={{ slug: item.slug }} flavor={item.slug === "garnish" ? undefined : item.flavor} sizes="44px" thumb /></span>
+            <span className={styles.pack}><ShopPackImage product={{ slug: item.slug }} flavor={item.flavor} sizes="44px" thumb /></span>
             <span className={styles.words}><strong>{title(item)}</strong><span>{item.quantity} × {getShopPackLabel(item.slug, item.flavor)}</span></span>
             <Money minor={withVat(getShopUnitAmount(item.slug, undefined, item.flavor) ?? 0) * item.quantity} />
           </li>
