@@ -163,8 +163,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
       { flavour: "Vanilla Sky", note: "Vanilla for a classic latte" },
       { flavour: "Salty Caramel Sunset", note: "Salted caramel for coffee" },
     ],
-    // The site says 25 cups per pouch, the flavour pages say 15 g per cup.
-    steps: [MILK, { picture: "base", value: "15 g base", text: "Mix it into the milk" }, { picture: "steam", value: "Froth", text: "Until creamy" }, { picture: "espresso", value: "Espresso", text: "From 20 g of coffee. Makes one 8\u00a0oz cup" }],
+    steps: [MILK, { picture: "base", value: "20 g base", text: "Mix it into the milk" }, { picture: "steam", value: "Froth", text: "Until creamy" }, { picture: "espresso", value: "Espresso", text: "20 ml. Makes one 8\u00a0oz cup" }],
     recipes: [],
     questions: [
       { q: "Can it replace fresh cream?", a: "Yes. It gives a creamy, velvety body without fresh cream, so there is no spoilage or cold chain to manage." },
@@ -185,7 +184,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     ],
     steps: [MILK, { picture: "base", value: "35 g base", text: "Into the blender jug" }, { picture: "ice", value: "150 g ice", text: "And 30 ml of espresso" }, { picture: "blend", value: "30 seconds", text: "Blend until smooth and pour" }],
     recipes: [
-      { name: "Classic Frappe", serve: "Blended, 16 oz", rows: [["Frappe base", "35 g"], ["Milk", "200 ml"], ["Espresso", "30 ml"], ["Ice", "150 g"]], method: "Blend for 30 seconds until smooth." },
+      { name: "Classic Frappe", serve: "Blended, 14 oz", rows: [["Frappe base", "35 g"], ["Milk", "200 ml"], ["Espresso", "30 ml"], ["Ice", "150 g"]], method: "Blend for 30 seconds until smooth." },
       { name: "Tiramisu Frappe", serve: "Blended, 12 oz", rows: [["Vanilla base", "25 g"], ["Milk", "150 ml"], ["Espresso", "30 ml"], ["Mascarpone", "30 g"], ["Cocoa powder", "4 g"], ["Ice", "120 g"]], method: "Blend until creamy. Crushed ladyfinger on top." },
       { name: "Bonbon Frappe", serve: "Blended, 12 oz", rows: [["Vanilla base", "25 g"], ["Milk", "100 ml"], ["Espresso", "30 ml"], ["Condensed milk", "40 g"], ["Chocolate sauce", "10 g"], ["Ice", "130 g"]], method: "Blend until creamy. Finish with 30 g of cream cheese topping." },
     ],

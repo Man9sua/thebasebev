@@ -1,38 +1,50 @@
-/* Footer as drawn in the Figma file: watermark mark, three columns, one rule, one bottom line. */
-.footer { background: #121212; color: #fff; padding: 128px 0 96px; }
-.inner { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); align-items: center; gap: 88px; width: 100%; padding: 0 var(--ds-page-pad); box-sizing: border-box; }
-/* At 1024px the sales address was 2px wider than its column and moved the page sideways. */
-@media (max-width: 1100px) { .inner { gap: 48px; } }
-.wordmark { display: block; width: 100%; height: auto; color: #292929; user-select: none; }
-.body { display: flex; flex-direction: column; gap: 56px; min-width: 0; }
-.columns { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 32px; }
-.column { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; min-width: 0; }
+/* A second site map for whoever reached the end: four columns, certificates, one line of controls. */
+.footer { padding: 48px 0 32px; background: #121212; color: #fff; }
+.inner { display: grid; gap: 32px; width: 100%; box-sizing: border-box; padding: 0 var(--ds-page-pad); }
+
+.columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.6fr); gap: 32px; }
+.column { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
 .column address { display: contents; font-style: normal; }
-.title { margin-bottom: 12px; font-size: 22px; font-weight: 600; }
-.column a, .column span:not(.title) { color: rgba(255, 255, 255, 0.8); font-size: 17px; font-weight: 400; line-height: 1.5; text-decoration: none; }
-.column a:hover, .column a:focus-visible { color: #fff; }
+.title { margin-bottom: 6px; font-size: 17px; font-weight: 600; }
+.column a, .column span:not(.title) { color: rgba(255, 255, 255, 0.8); font-size: 15px; font-weight: 400; line-height: 1.45; text-decoration: none; }
+.column a { padding: 4px 0; }
+.column a:hover, .column a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .contact { display: flex; align-items: flex-start; gap: 10px; }
+.column span.contact { padding: 4px 0; }
 .contact svg { flex: none; width: 18px; height: 18px; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 28px; border-top: 1px solid #3d3d3d; }
-.meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: #9a9a9a; }
-.meta a, .meta button { appearance: none; padding: 0; border: 0; background: none; color: #9a9a9a; font: inherit; text-decoration: none; cursor: pointer; }
+
+.certs { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; justify-self: start; }
+.certs img { display: block; width: auto; height: 56px; opacity: 0.9; }
+.certs:hover img { opacity: 1; }
+.certs:focus-visible { outline: 2px solid #fff; outline-offset: 8px; }
+
+.bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding-top: 24px; border-top: 1px solid #3d3d3d; }
+.mark { flex: none; width: 52px; }
+.wordmark { display: block; width: 100%; height: auto; color: #fff; user-select: none; }
+.meta { display: flex; flex: 1 1 300px; flex-wrap: wrap; align-items: center; gap: 4px 20px; color: #a8a8a8; font-size: 13px; }
+.meta a, .meta button { appearance: none; min-height: 28px; padding: 4px 0; border: 0; background: none; color: #a8a8a8; font: inherit; line-height: 20px; text-decoration: none; cursor: pointer; }
 .meta a:hover, .meta button:hover { color: #fff; }
 .copyright { flex-basis: 100%; color: rgba(255, 255, 255, 0.8); }
+.controls { display: flex; align-items: center; gap: 16px; }
 .social { display: flex; gap: 12px; }
 .socialLink { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #4a4a4a; border-radius: 50%; color: #fff; }
 .socialLink:hover, .socialLink:focus-visible { border-color: #fff; background: #fff; color: #121212; }
 .socialLink svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
 
-.certs { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 56px; margin: 0; padding: 0; list-style: none; }
-.certs img { display: block; width: auto; height: 88px; opacity: 0.9; }
-
-@media (max-width: 63.9375rem) {
-  .certs { gap: 20px 32px; }
-  .certs img { height: 56px; }
-  .body { gap: 40px; }
-  .footer { padding: 72px 0 40px; }
-  .inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .wordmarkWrap { order: 2; justify-self: end; width: min(100%, 260px); }
-  .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .columns > :last-child { grid-column: 1 / -1; }
+@media (max-width: 899px) {
+  .footer { padding-top: 40px; }
+  .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+  /* Fingers need more than the 30px a mouse is happy with. */
+  .column a { padding: 8px 0; }
+  .column { gap: 0; }
+}
+@media (max-width: 599px) {
+  /* Contacts first and full width: on a phone the footer is mostly a way to write or call. */
+  .columns > :last-child { grid-column: 1 / -1; order: -1; }
+  .columns > :nth-child(3) { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .columns > :nth-child(3) .title { grid-column: 1 / -1; }
+  .certs { justify-content: space-between; gap: 12px; justify-self: stretch; }
+  .certs img { height: 36px; }
+  .mark { width: 44px; }
+  .meta { flex-basis: 200px; }
 }

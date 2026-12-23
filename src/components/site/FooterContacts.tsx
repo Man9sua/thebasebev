@@ -2,6 +2,7 @@
 
 import { SITE_FACTS } from "@/content/site-facts";
 import { COMPANY } from "@/lib/site-config";
+import { WhatsAppIcon } from "@/components/site/Icons";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import { marketContacts } from "@/lib/market-contacts";
 
@@ -32,6 +33,12 @@ export function FooterContacts({ className }: { className?: string }) {
 
   return (
     <>
+      {/* First, because it is how most buyers write to us. */}
+      <a className={className} href={contacts.whatsapp.href} target="_blank" rel="noopener noreferrer" data-track="whatsapp">
+        <WhatsAppIcon style={{ stroke: "none" }} />
+        WhatsApp
+      </a>
+
       {place && (
         <span className={className}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
