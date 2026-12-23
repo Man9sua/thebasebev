@@ -93,7 +93,11 @@ function inPage() {
   return problems;
 }
 
-const browser = await chromium.launch();
+// Same as the other browser scripts: without CHROME_PATH use the chromium
+// Playwright installs, so a runner with its own Chrome can point at it.
+const browser = await chromium.launch(
+  process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {},
+);
 let failures = 0;
 for (const width of WIDTHS) {
   const context = await browser.newContext({ viewport: { width, height: width < 800 ? 844 : 900 }, deviceScaleFactor: 1, isMobile: width < 800, hasTouch: width < 800 });

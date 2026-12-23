@@ -94,3 +94,66 @@
   font-size: 1rem;
   color: var(--tbb-rd-ink);
 }
+
+.lines {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.linesLegend {
+  padding: 0 0 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: var(--tbb-font-weight-ui-strong, 600);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Chips, not site buttons: the design audit reads anything with "button" in the
+   class as a CTA, and these are a multi-select. */
+.chip {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ds-hairline, rgb(0 0 0 / 0.18));
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: inherit;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--ds-ink);
+  background: var(--ds-ink);
+  color: #fff;
+}
+
+.chip:focus-visible {
+  outline: 3px solid var(--ds-ink);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.whatsapp {
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.next {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 0.9375rem;
+  color: var(--ds-muted, rgb(0 0 0 / 0.62));
+}

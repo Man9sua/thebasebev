@@ -1,4 +1,7 @@
 import { SiteLink } from "@/components/site/SiteLink";
+import { SampleRequestFields } from "@/components/site/SampleRequestFields";
+import { SAMPLE_LINES } from "@/lib/sample-request";
+import { COMPANY } from "@/lib/site-config";
 import styles from "./SampleRequestForm.module.css";
 
 /**
@@ -23,21 +26,12 @@ export function SampleRequestForm() {
       <h2 className={styles.title}>Which lines do you want to taste?</h2>
 
       <div className={`t-form__inputsbox ${styles.inputs}`}>
+        <SampleRequestFields lines={SAMPLE_LINES} />
+
         <div className={styles.twoColumns}>
           <label className={styles.field}>
             <span>Full name</span>
             <input name="name" type="text" autoComplete="name" required />
-          </label>
-          <label className={styles.field}>
-            <span>Company</span>
-            <input name="company" type="text" autoComplete="organization" />
-          </label>
-        </div>
-
-        <div className={styles.twoColumns}>
-          <label className={styles.field}>
-            <span>Email</span>
-            <input name="email" type="email" autoComplete="email" required />
           </label>
           <label className={styles.field}>
             <span>Phone / WhatsApp</span>
@@ -46,17 +40,8 @@ export function SampleRequestForm() {
         </div>
 
         <label className={styles.field}>
-          <span>Country</span>
-          <input name="country" type="text" autoComplete="country-name" required />
-        </label>
-
-        <label className={styles.field}>
-          <span>What to send</span>
-          <textarea
-            name="text"
-            rows={4}
-            placeholder="City, the lines or flavours you are interested in, the type of venue and how many outlets you run."
-          />
+          <span>Email</span>
+          <input name="email" type="email" autoComplete="email" required />
         </label>
 
         <label className={styles.consent}>
@@ -71,7 +56,17 @@ export function SampleRequestForm() {
           <span className="js-rule-error js-rule-error-all" />
         </div>
 
-        <button type="submit" className={`${styles.submit} ds-btn-primary`}>Request samples</button>
+        <div className={styles.actions}>
+          <button type="submit" className={`${styles.submit} ds-btn-primary`}>Request samples</button>
+          <a href={COMPANY.whatsappHref} className={styles.whatsapp} data-track="whatsapp" data-not-a-button>
+            Or ask on WhatsApp
+          </a>
+        </div>
+
+        <p className={styles.next}>
+          A product specialist replies within one business day on WhatsApp, and confirms what is in the
+          box and when it ships.
+        </p>
       </div>
 
       <div className={`js-successbox t-form__successbox ${styles.success}`} style={{ display: "none" }}>
