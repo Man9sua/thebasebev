@@ -15,6 +15,7 @@ import { CertificatesPage, CookiePolicyPage, RequestSamplesPage } from "@/compon
 import { QuickOrderPage } from "@/components/quick-order/QuickOrderPage";
 import { ShopPage } from "@/components/shop/ShopPage";
 import { ShowroomPage } from "@/components/showroom/ShowroomPage";
+import { FlavourHousePage } from "@/components/flavour-house/FlavourHousePage";
 import { CUP_EXAMPLE } from "@/lib/cup-example";
 import { DistributorsPage } from "@/components/distributors/DistributorsPage";
 import { RndPage } from "@/components/rnd/RndPage";
@@ -528,6 +529,7 @@ async function RouteBody({ params }: RouteProps) {
   const supportPage = route === "/find-your-distributor" ? <DistributorFinderPage />
     : route === "/careers" ? <main id="main"><CareersSection standalone /></main>
     : route === "/quick-order" ? <QuickOrderPage />
+    : route === "/flavour-house" ? <FlavourHousePage />
     : route === "/showroom" ? <main id="main"><ShowroomPage cupPrice={CUP_EXAMPLE.perCup} /></main>
     : route === "/request-samples" ? <RequestSamplesPage />
     : route === "/certificates" ? <CertificatesPage />

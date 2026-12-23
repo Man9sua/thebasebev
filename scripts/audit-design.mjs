@@ -9,7 +9,7 @@ const verbose = process.argv.includes("--verbose");
 export const DESIGN_PAGES = [
   "/ae", "/ae/shop", "/ae/quick-order", "/ae/matcha", "/ae/chocolate", "/ae/matcha/matcha-classic-500g",
   "/ae/recipes", "/ae/recipes/iced-hojicha-cheese-cream", "/ae/contacts", "/ae/faq", "/ae/delivery-returns", "/ae/showroom",
-  "/ae/distributors", "/ae/rnd", "/ae/about-us", "/ae/private-labeling", "/checkout",
+  "/ae/distributors", "/ae/rnd", "/ae/about-us", "/ae/private-labeling", "/ae/flavour-house", "/checkout",
   // A sellable flavour whose pack shot is not taken yet: it is indexable, so its
   // one-column layout has to hold up at every width like any other page.
   "/ae/at-home/at-home-chocolate-mocha-150g",
@@ -58,8 +58,26 @@ function inPage() {
     if (s.fontWeight !== "600") issues.push(`weight ${s.fontWeight}`);
     if (s.textTransform !== "none") issues.push(s.textTransform);
     if (![40, 48, 52].includes(Math.round(h))) issues.push(`height ${Math.round(h)}`);
-    // Red is the site-wide action in the header; Ink is the main action inside a page.
-    const primary = [RED, "rgb(0, 0, 0)", "rgb(14, 14, 14)"].includes(s.backgroundColor) && s.color === WHITE;
+    // The nearest painted ancestor, to tell a dark band from the page itself.
+    const lumOf = (colour) => {
+      const parts = (colour.match(/\d+(\.\d+)?/g) || []).slice(0, 3).map(Number);
+      return parts.length === 3 ? (0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]) / 255 : 0.5;
+    };
+    // A dark band paints itself and writes on itself in white, so its own text
+    // colour tells us the surface is dark even when the paint is a gradient and
+    // backgroundColor reads as transparent.
+    let behind = el.parentElement, onDark = false;
+    while (behind) {
+      const ground = getComputedStyle(behind);
+      if (!transparent(ground.backgroundColor)) { onDark = lumOf(ground.backgroundColor) < 0.3; break; }
+      if (ground.backgroundImage !== "none") { onDark = lumOf(ground.color) > 0.7; break; }
+      behind = behind.parentElement;
+    }
+    // Red is the site-wide action in the header; Ink is the main action inside a
+    // page. On a dark band the same button is inverted, because an ink fill on
+    // near-black is a button nobody can see.
+    const primary = ([RED, "rgb(0, 0, 0)", "rgb(14, 14, 14)"].includes(s.backgroundColor) && s.color === WHITE)
+      || (onDark && s.backgroundColor === WHITE && lumOf(s.color) < 0.12);
     // 1.5 px borders compute as 1 px at device pixel ratio 1; text and border are Ink, or white on dark.
     const rgb = (s.color.match(/\d+(\.\d+)?/g) || []).slice(0, 3).map(Number);
     const lum = rgb.length === 3 ? (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 : 0.5;
