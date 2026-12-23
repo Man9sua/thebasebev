@@ -1,6 +1,7 @@
 import { SiteLink } from "@/components/site/SiteLink";
 import { ThankYouLead } from "@/components/thanks/ThankYouLead";
 import { ZOOM_BOOKING_URL } from "@/components/site/ZoomCallBlock";
+import { TastingRecipe } from "./TastingRecipe";
 import styles from "./ThankYouPage.module.css";
 
 export function ThankYouPage() {
@@ -30,6 +31,8 @@ export function ThankYouPage() {
             </SiteLink>
           </div>
         </section>
+
+        <TastingRecipe />
 
         <div className={styles.foot}>
           <span className={styles.footLabel}>Need it sooner?</span>
