@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { BLOG_PAGE_COUNT, BLOG_POSTS, blogPagePath } from "@/data/blog";
 import { GLOSSARY_ENTRIES } from "@/data/glossary";
 import { PRODUCTS } from "@/data/products";
+import { LANGUAGES, languageAlternates, languagePath, TRANSLATED_ROUTES } from "@/i18n/languages";
 import { ARABIC_PAGES, arabicUrl } from "@/lib/arabic-pages";
 import { SELF_RENDERED_MARKETS } from "@/lib/markets";
 import { nativeSitemapRoutes, SITE_ORIGIN, sitemapRoutes } from "@/lib/site-pages";
@@ -60,7 +61,7 @@ function languages(url: string) {
       entries[`en-${code}`] = route === "/" ? prefix : `${prefix}${route}`;
     }
   }
-  return { languages: entries };
+  return { languages: { ...entries, ...(route ? languageAlternates(route, SITE_ORIGIN) : {}) } };
 }
 
 /** Every UAE entry, repeated under each market that is built as its own site. */
@@ -147,6 +148,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
+  // The same UAE pages in Arabic, Russian and Malay. Each one names its English original.
+  const translatedPages = LANGUAGES.flatMap(({ code }) => TRANSLATED_ROUTES.map((route) => ({
+    url: `${SITE_ORIGIN}${languagePath(route, code)}`,
+    lastModified: "2026-12-23T00:00:00.000Z",
+    alternates: languages(`${SITE_ORIGIN}${publicPath(route)}`),
+  })));
+
   const uae = [...publicPages, ...nativePages, ...skuPages, ...recipePages, ...glossaryArticles, ...blogArticles, ...blogPages];
-  return [...uae, ...marketEntries(uae), ...arabicPages];
+  return [...uae, ...marketEntries(uae), ...arabicPages, ...translatedPages];
 }

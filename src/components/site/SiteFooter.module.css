@@ -25,7 +25,7 @@
 .meta a, .meta button { appearance: none; min-height: 28px; padding: 4px 0; border: 0; background: none; color: #a8a8a8; font: inherit; line-height: 20px; text-decoration: none; cursor: pointer; }
 .meta a:hover, .meta button:hover { color: #fff; }
 .copyright { flex-basis: 100%; color: rgba(255, 255, 255, 0.8); }
-.controls { display: flex; align-items: center; gap: 16px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
 .social { display: flex; gap: 12px; }
 .socialLink { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #4a4a4a; border-radius: 50%; color: #fff; }
 .socialLink:hover, .socialLink:focus-visible { border-color: #fff; background: #fff; color: #121212; }

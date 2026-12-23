@@ -24,7 +24,9 @@ const selfRenderedMarkets = JSON.parse(fs.readFileSync("src/data/self-rendered-m
 const expectedUaeSitemapUrls = 28  + nativeRoutes.length + glossaryContent.entries.length + blogContent.posts.length + blogIndexPages + skuPageCount + readRecipeRoutes().length;
 // The Arabic section is six pages of its own, not a copy of the English tree.
 const arabicPageCount = JSON.parse(fs.readFileSync("src/data/arabic-pages.json", "utf8")).length;
-const expectedSitemapUrls = expectedUaeSitemapUrls * (1 + selfRenderedMarkets.length) + arabicPageCount;
+const translated = JSON.parse(fs.readFileSync("src/data/translated-pages.json", "utf8"));
+const translatedPageCount = translated.codes.length * (translated.pages.length + translated.lines.length);
+const expectedSitemapUrls = expectedUaeSitemapUrls * (1 + selfRenderedMarkets.length) + arabicPageCount + translatedPageCount;
 
 const publicRoutes = [
   "/",

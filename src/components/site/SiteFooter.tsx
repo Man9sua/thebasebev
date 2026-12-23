@@ -2,7 +2,7 @@ import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton"
 import { DistributorNote } from "@/components/site/DistributorNote";
 import { CurrencyToggle } from "@/components/shop/CurrencyToggle";
 import { FooterContacts } from "@/components/site/FooterContacts";
-import { ArabicLink } from "@/components/site/ArabicLink";
+import { LanguageLinks } from "@/components/lang/LanguageLinks";
 import { MarketSwitcher } from "@/components/site/MarketSwitcher";
 import { BrandMarkStacked } from "@/components/site/BrandMarkStacked";
 import { SiteLink } from "@/components/site/SiteLink";
@@ -120,9 +120,9 @@ export function SiteFooter() {
             <DistributorNote className={styles.copyright} />
             {FOOTER_LINKS.legal.map((item) => <SiteLink key={item.href} href={item.href}>{item.label}</SiteLink>)}
             <CookieSettingsButton />
-            <ArabicLink />
           </div>
           <div className={styles.controls}>
+            <LanguageLinks />
             <MarketSwitcher />
             <CurrencyToggle />
           </div>

@@ -1,0 +1,67 @@
+import translatedPages from "@/data/translated-pages.json";
+import { ARABIC_PAGES, arabicPageForEnglish, arabicPath } from "@/lib/arabic-pages";
+import { switchCountryPath } from "@/lib/country-paths";
+
+// The languages the site speaks besides English. A language is a folder inside a country:
+// /ae/ru is the UAE in Russian, /kz/ru is Kazakhstan in Russian. Country decides prices,
+// contacts and delivery; language decides only the words.
+export const LANGUAGES = [
+  { code: "ar", name: "العربية", dir: "rtl", locale: "ar-AE-u-nu-latn" },
+  { code: "ru", name: "Русский", dir: "ltr", locale: "ru-RU" },
+  { code: "ms", name: "Bahasa Melayu", dir: "ltr", locale: "ms-MY" },
+] as const;
+
+export type TranslatedLanguage = (typeof LANGUAGES)[number]["code"];
+export type LanguageCode = "en" | TranslatedLanguage;
+
+export const languageOf = (code: string) => LANGUAGES.find((language) => language.code === code);
+
+// English routes that exist in every language. Everything else stays in English.
+// The list is JSON because the deploy audits, which are plain .mjs, count the same pages.
+export const TRANSLATED_LINES: readonly string[] = translatedPages.lines;
+export const TRANSLATED_ROUTES: readonly string[] = [...translatedPages.pages, ...TRANSLATED_LINES.map((line) => `/${line}`)];
+const translated = new Set(TRANSLATED_ROUTES);
+
+export const isTranslated = (route: string) => translated.has(route);
+
+/** /matcha in Arabic, for the UAE. SiteLink moves it to the visitor's country. */
+export const languagePath = (route: string, code: TranslatedLanguage) => `/ae/${code}${route === "/" ? "" : route}`;
+
+/** Splits /kz/ru/matcha into country, language and the English route it translates. */
+export function readLanguagePath(pathname: string): { country: string; language: LanguageCode; route: string } {
+  const [, country = "ae", second = "", ...rest] = pathname.replace(/\/+$/, "").split("/");
+  const language = languageOf(second)?.code;
+  const parts = language ? rest : [second, ...rest];
+  const route = `/${parts.filter(Boolean).join("/")}`;
+  // The Saudi Arabic pages have slugs of their own: /sa/ar/products translates /shop.
+  const saudi = country === "sa" && language ? ARABIC_PAGES.find((page) => `/${page.slug}` === route)?.english : undefined;
+  return { country: country.toLowerCase(), language: language ?? "en", route: saudi ?? route };
+}
+
+/** Languages a country offers. Saudi Arabia has English and its own Arabic section. */
+export const languagesIn = (country: string) => (country === "sa" ? LANGUAGES.filter(({ code }) => code === "ar") : LANGUAGES);
+
+/** Another country, same page, same language where that country has it. */
+export function switchMarket(href: string, code: string): string {
+  const [, pathname, suffix] = /^([^?#]*)(.*)$/.exec(href)!;
+  const { language, route } = readLanguagePath(pathname);
+  const english = `${switchCountryPath(`/ae${route === "/" ? "" : route}`, code)}`;
+  const available = languagesIn(code.toLowerCase()).some((item) => item.code === language);
+  return `${language === "en" || !available ? english : switchLanguage(english, language)}${suffix}`;
+}
+
+/** The same page in another language, or that language's home when the page is not translated. */
+export function switchLanguage(pathname: string, target: LanguageCode): string {
+  const { country, route } = readLanguagePath(pathname);
+  if (target === "en") return `/${country}${route === "/" ? "" : route}`;
+  const twin = isTranslated(route) ? route : "/";
+  // Saudi Arabia keeps its own Arabic pages with the local distributor's contacts.
+  if (country === "sa") return arabicPath(arabicPageForEnglish(route)?.slug ?? "");
+  return `/${country}/${target}${twin === "/" ? "" : twin}`;
+}
+
+/** hreflang entries of one English route: every language that has it. */
+export function languageAlternates(route: string, origin: string): Record<string, string> {
+  if (!isTranslated(route)) return {};
+  return Object.fromEntries(LANGUAGES.map(({ code }) => [code, `${origin}${languagePath(route, code)}`]));
+}

@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
+import { FIELD_ERROR_TEXT } from "@/i18n/client-text";
 
 // Every site form: when a submit is blocked, each required field that is empty or wrong
 // gets a 13 px red line under it, and the page scrolls to the first one. Replaces the
 // browser's one-at-a-time tooltip; how and where forms submit is unchanged.
 const CLASS = "ds-field-error";
+
+type FieldErrorText = typeof FIELD_ERROR_TEXT;
 
 // An empty contact form said "Please fill in this field." five times over, which
 // tells a screen reader nothing about which field it is on. The label is already
@@ -24,21 +27,21 @@ function fieldName(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaEle
   return name && name.length <= 30 ? name.toLowerCase() : null;
 }
 
-function missingMessage(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) {
+function missingMessage(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, text: FieldErrorText) {
   const name = fieldName(field);
-  if (!name) return "Please fill in this field.";
-  if (field instanceof HTMLSelectElement) return `Choose ${name}.`;
-  return `Enter your ${name}.`;
+  if (!name) return text.empty;
+  if (field instanceof HTMLSelectElement) return text.choose.replace("{name}", name);
+  return text.enter.replace("{name}", name);
 }
 
-function message(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) {
+function message(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, text: FieldErrorText) {
   const v = field.validity;
-  if (field instanceof HTMLInputElement && field.type === "checkbox") return "Please tick this box to continue.";
-  if (v.valueMissing) return missingMessage(field);
-  if (v.typeMismatch && field.type === "email") return "Enter a valid email address.";
-  if (v.patternMismatch || v.typeMismatch) return "Please check the format.";
-  if (v.tooShort) return "This is too short.";
-  return field.validationMessage || "Please check this field.";
+  if (field instanceof HTMLInputElement && field.type === "checkbox") return text.tick;
+  if (v.valueMissing) return missingMessage(field, text);
+  if (v.typeMismatch && field.type === "email") return text.email;
+  if (v.patternMismatch || v.typeMismatch) return text.format;
+  if (v.tooShort) return text.short;
+  return (text === FIELD_ERROR_TEXT && field.validationMessage) || text.other;
 }
 
 // The note goes inside the field's label, right under the input (checkboxes: after the label).
@@ -57,7 +60,7 @@ function noteFor(field: HTMLElement, create: boolean): HTMLElement | null {
   return note;
 }
 
-export function FieldErrors() {
+export function FieldErrors({ text = FIELD_ERROR_TEXT }: { text?: FieldErrorText }) {
   useEffect(() => {
     let first: HTMLElement | null = null;
     let scheduled = false;
@@ -67,7 +70,7 @@ export function FieldErrors() {
       event.preventDefault();
       field.setAttribute("aria-invalid", "true");
       const note = noteFor(field, true);
-      if (note) note.textContent = message(field);
+      if (note) note.textContent = message(field, text);
       if (!first) first = field;
       if (!scheduled) {
         scheduled = true;
@@ -94,6 +97,6 @@ export function FieldErrors() {
       document.removeEventListener("input", onInput, true);
       document.removeEventListener("change", onInput, true);
     };
-  }, []);
+  }, [text]);
   return null;
 }

@@ -34,13 +34,13 @@ export function wholeBoxes(line: string, quantity: number): string | null {
 }
 
 /** Ready amounts to pick from: one pack, half a box, a box, a pallet. */
-export function amountsFor(line: string): { value: number; label: string }[] {
+export function amountsFor(line: string): { value: number; kind: "pouch" | "pack" | "half" | "box" | "pallet" }[] {
   const carton = cartonFor(line);
   if (!carton) return [];
   return [
-    { value: 1, label: `1 ${carton.unit}` },
-    ...(carton.half ? [{ value: carton.half, label: `Half box, ${carton.half}` }] : []),
-    { value: carton.box, label: `Box, ${carton.box}` },
-    ...(carton.pallet ? [{ value: carton.pallet, label: `Pallet, ${carton.pallet.toLocaleString("en-US")}` }] : []),
+    { value: 1, kind: carton.unit },
+    ...(carton.half ? [{ value: carton.half, kind: "half" as const }] : []),
+    { value: carton.box, kind: "box" },
+    ...(carton.pallet ? [{ value: carton.pallet, kind: "pallet" as const }] : []),
   ];
 }

@@ -8,10 +8,12 @@ import { CLIENT_LOGOS, CLIENT_REVIEW, LINE_PAGES, type StepPicture } from "@/dat
 import { LINE_HERO } from "@/data/line-hero";
 import { LINE_NUTRITION } from "@/data/line-nutrition";
 import { getProductPackshot } from "@/data/product-packshots";
+import { PACK_AMOUNT_TEXT } from "@/i18n/client-text";
+import { translator, type LanguageCode, type Translator } from "@/i18n/translate";
 import { formatShopMoney, withVat } from "@/lib/shop-payment";
 import { skuPagesForLine, type SkuPage } from "@/lib/sku-pages";
 import { cx } from "../blocks";
-import { FlavourPicker, type FlavourOption } from "../FlavourPicker";
+import { FlavourPicker, type FlavourOption, type PickerText } from "../FlavourPicker";
 import type { ProductPageProps } from "../types";
 import styles from "./LinePage.module.css";
 
@@ -21,6 +23,14 @@ const SAMPLES = "/request-samples";
 const PICTURES = "/images/line-pages";
 const FACT_ICONS = [Clock, Cup, Leaf, Calendar] as const;
 const NUMBERS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+
+const pickerText = (t: Translator, portion: string): PickerText => ({
+  amounts: Object.fromEntries(Object.entries(PACK_AMOUNT_TEXT).map(([key, value]) => [key, t(value)])) as typeof PACK_AMOUNT_TEXT,
+  arrives: t("Arrives {date}"), stock: t(SITE_FACTS.stockDelivery), elsewhere: t("UAE price. Other countries order through a distributor"),
+  flavour: t("Flavour"), per: t(`{price} per ${portion}`), details: t("Details"), packs: t("Number of packs"), less: t("One pack less"), more: t("One pack more"),
+  add: t("Add to cart"), buy: t("Buy now"), distributor: t("Find your distributor"),
+  vat: `${t("Prices include VAT.")} ${t(`${SITE_FACTS.delivery.uae.split(". ")[0].replace(/\.$/, "")}.`)}`,
+});
 
 const POUCH = { size: "500 g pouch", noun: "pouch" };
 
@@ -36,14 +46,17 @@ const certificates = [
   { file: "brcgs", alt: "BRCGS Food Safety", width: 346, height: 82 },
 ];
 
-function lineView(line: string) {
-  const data = LINE_PAGES[line];
-  const { pack = POUCH, portion = "cup" } = data;
+function lineView(line: string, t: Translator) {
+  const data = t.deep(LINE_PAGES[line]);
+  const source = LINE_PAGES[line];
+  const { portion = "cup" } = source;
+  const pack = t.deep(source.pack ?? POUCH);
+  const noun = (source.pack ?? POUCH).noun;
   const pages = skuPagesForLine(line);
   const byFlavour = new Map(pages.map((page) => [page.content.flavour, page]));
-  const featured = data.featured.flatMap((item) => {
+  const featured = source.featured.flatMap((item) => {
     const page = byFlavour.get(item.flavour);
-    return page ? [{ ...item, label: item.label ?? item.flavour, page }] : [];
+    return page ? [{ ...item, note: t(item.note), label: t.flavour(item.label ?? item.flavour), page }] : [];
   });
   // Sellable flavours are chosen on the page itself, the two leading ones first.
   const ready = [...featured.map((item) => item.page), ...pages.filter((page) => !featured.some((item) => item.page === page))].filter((page) => page.sellable);
@@ -51,18 +64,18 @@ function lineView(line: string) {
 
   // A line without groups of its own shows one list. A flavour added to the
   // catalogue but not to a group still gets its row.
-  const grouped = new Set(data.groups?.flatMap((group) => group.flavours));
-  const groups = (data.groups
+  const grouped = new Set(source.groups?.flatMap((group) => group.flavours));
+  const groups = (source.groups
     ? [
-      ...data.groups.map((group) => ({ title: group.title, pages: group.flavours.flatMap((flavour) => byFlavour.get(flavour) ?? []) })),
-      { title: "More", pages: rest.filter((page) => !grouped.has(page.content.flavour)) },
+      ...source.groups.map((group) => ({ title: t(group.title), pages: group.flavours.flatMap((flavour) => byFlavour.get(flavour) ?? []) })),
+      { title: t("More"), pages: rest.filter((page) => !grouped.has(page.content.flavour)) },
     ]
     : [
-      { title: "Price on request", pages: rest },
+      { title: t("Price on request"), pages: rest },
     ]).filter((group) => group.pages.length);
 
   const cupsIn = (page: SkuPage) => (
-    data.cupPrice === false || data.ownDose?.includes(page.content.flavour)
+    data.cupPrice === false || source.ownDose?.includes(page.content.flavour)
       ? null
       : Number.parseInt(page.content.numbers.cupsPerPack ?? "", 10) || null
   );
@@ -81,7 +94,7 @@ function lineView(line: string) {
     const perCup = cupPrice(page);
     return {
       flavour: page.content.flavour,
-      label: lead?.label ?? page.content.flavour.replace(/ Cubes$/, ""),
+      label: lead?.label ?? t.flavour(page.content.flavour.replace(/ Cubes$/, "")),
       name: page.content.name,
       note: lead?.note,
       href: page.path,
@@ -91,35 +104,38 @@ function lineView(line: string) {
       price: formatShopMoney(withVat(page.unitAmount ?? 0)),
       perCup,
       numbers: data.numbers ?? [
-        cups ? [String(cups), `${portion}s in a ${pack.noun}`] : ["500 g", "in a pouch"],
-        [data.time, portion === "cup" ? "to make a cup" : "to prepare"],
-        perCup ? [perCup, `for one ${portion}`] : ["18 months", "shelf life"],
+        cups ? [String(cups), t(`${portion}s in a ${noun}`)] : [t("500 g"), t("in a pouch")],
+        [data.time, t(portion === "cup" ? "to make a cup" : "to prepare")],
+        perCup ? [perCup, t(`for one ${portion}`)] : [t("18 months"), t("shelf life")],
       ],
     };
   });
 
-  return { data, pack, portion, options, groups, cupsIn, cupPrice, cheapest };
+  return { data, pack, noun, portion, options, groups, cupsIn, cupPrice, cheapest };
 }
 
-function lineQuestions(line: string): FaqItem[] {
-  const { lab, serving, questions } = LINE_PAGES[line];
+function lineQuestions(line: string, t: Translator): FaqItem[] {
+  const { lab, serving, questions } = t.deep(LINE_PAGES[line]);
   const nutrition = LINE_NUTRITION[line]?.[0];
-  const labText = lab && [`Ingredients: ${lab.ingredients}.`, `Contains: ${lab.contains}.`, lab.traces && `May contain traces of: ${lab.traces}.`].filter(Boolean).join(" ");
+  const labText = lab && [t("Ingredients: {x}.", { x: lab.ingredients }), t("Contains: {x}.", { x: lab.contains }), lab.traces && t("May contain traces of: {x}.", { x: lab.traces })].filter(Boolean).join(" ");
   return [
-    { q: "How fast is delivery?", a: SITE_FACTS.delivery.uae },
-    ...(labText ? [{ q: "Ingredients and allergens", a: labText }] : []),
-    { q: "Can I taste it first?", a: `Yes. Samples are free. Or come to our showroom in ${SITE_FACTS.showroom.area}, ${SITE_FACTS.showroom.city}: ${SITE_FACTS.showroom.hours}.` },
+    { q: t("How fast is delivery?"), a: t(SITE_FACTS.delivery.uae) },
+    ...(labText ? [{ q: t("Ingredients and allergens"), a: labText }] : []),
+    { q: t("Can I taste it first?"), a: t(`Yes. Samples are free. Or come to our showroom in ${SITE_FACTS.showroom.area}, ${SITE_FACTS.showroom.city}: ${SITE_FACTS.showroom.hours}.`) },
     ...questions,
-    ...(nutrition && serving ? [{ q: "What is in one serving?", a: `${nutrition.rows.map((row) => `${row.label}: ${row.value}`).join(", ")}. ${serving}.` }] : []),
-    { q: "How do I store it?", a: "In a cool, dry place below 25 °C, away from direct sunlight. Shelf life is 18 months." },
-    { q: "Where can I buy it in my country?", a: `Through our distributors in ${SITE_FACTS.distributorCountries} countries. Find yours on the Distributors page.` },
+    ...(nutrition && serving ? [{ q: t("What is in one serving?"), a: `${nutrition.rows.map((row) => `${t(row.label)}: ${t(row.value)}`).join(", ")}. ${serving}.` }] : []),
+    { q: t("How do I store it?"), a: t("In a cool, dry place below 25 °C, away from direct sunlight. Shelf life is 18 months.") },
+    { q: t("Where can I buy it in my country?"), a: t(`Through our distributors in ${SITE_FACTS.distributorCountries} countries. Find yours on the Distributors page.`) },
   ];
 }
 
-export function LinePage({ product }: ProductPageProps) {
+export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "product"> & { lang?: LanguageCode }) {
+  const t = translator(lang);
   const line = product.slug;
-  const { data, pack, portion, options, groups, cupsIn, cupPrice, cheapest } = lineView(line);
-  const shortName = (flavour: string) => (line === "chocolate" ? flavour.replace(/^Hot Chocolate /, "") : flavour);
+  const name = t(product.name);
+  const { data, pack, noun, portion, options, groups, cupsIn, cupPrice, cheapest } = lineView(line, t);
+  const count = (value: number) => (lang === "en" ? NUMBERS[value] ?? String(value) : String(value));
+  const shortName = (flavour: string) => t.flavour(line === "chocolate" ? flavour.replace(/^Hot Chocolate /, "") : flavour);
   const pouchCups = cheapest && cupsIn(cheapest);
   const perCup = cheapest && cupPrice(cheapest);
   const restCount = groups.reduce((sum, group) => sum + group.pages.length, 0);
@@ -127,10 +143,10 @@ export function LinePage({ product }: ProductPageProps) {
   return (
     <main id="main" className={cx(styles.page, data.dark && styles.onDark)} style={{ "--deep": data.deep, "--glow": data.glow } as CSSProperties}>
       <section id="line-hero" className={styles.hero} aria-labelledby="product-title" data-product-shop-hero={line}>
-        <nav className={styles.crumbs} aria-label="Breadcrumb">
-          <SiteLink href="/">Home</SiteLink><span aria-hidden="true">›</span>
-          <SiteLink href="/shop">Products</SiteLink><span aria-hidden="true">›</span>
-          <SiteLink href={product.route} aria-current="page">{product.name}</SiteLink>
+        <nav className={styles.crumbs} aria-label={t("Breadcrumb")}>
+          <SiteLink href={t.href("/")}>{t("Home")}</SiteLink><span aria-hidden="true">›</span>
+          <SiteLink href={t.href("/shop")}>{t("Products")}</SiteLink><span aria-hidden="true">›</span>
+          <SiteLink href={t.href(product.route)} aria-current="page">{name}</SiteLink>
         </nav>
         <div className={styles.scene}>
           <span className={styles.markThe} aria-hidden="true" />
@@ -141,26 +157,26 @@ export function LinePage({ product }: ProductPageProps) {
             alt={data.heroAlt} />
         </div>
         <div className={styles.intro}>
-          <p className={styles.name}>{product.name}</p>
-          <h1 className={styles.keyword} id="product-title">{LINE_HERO[line].h1}</h1>
+          <p className={styles.name}>{name}</p>
+          <h1 className={styles.keyword} id="product-title">{t(LINE_HERO[line].h1)}</h1>
           <p className={styles.lead}>{data.lead}</p>
           {cheapest?.unitAmount && (
             <div className={styles.price}>
-              <p className={styles.priceNote}>Price from, incl. VAT</p>
+              <p className={styles.priceNote}>{t("Price from, incl. VAT")}</p>
               <dl className={styles.plaque}>
-                <div><dt>{pouchCups ? `${pack.noun[0].toUpperCase()}${pack.noun.slice(1)}, ${pouchCups} ${portion}s` : pack.size}</dt><dd>{formatShopMoney(withVat(cheapest.unitAmount))}</dd></div>
-                {perCup && <div><dt>One {portion}</dt><dd>{perCup}</dd></div>}
+                <div><dt>{pouchCups ? t(`${noun[0].toUpperCase()}${noun.slice(1)}, {n} ${portion}s`, { n: pouchCups }) : pack.size}</dt><dd>{formatShopMoney(withVat(cheapest.unitAmount))}</dd></div>
+                {perCup && <div><dt>{t(`One ${portion}`)}</dt><dd>{perCup}</dd></div>}
               </dl>
             </div>
           )}
           <div className={styles.acts}>
-            <SiteLink href={`${product.route}#flavours`} className={cx(styles.act, styles.dark)} data-location="line_hero">Choose a flavour</SiteLink>
-            <SiteLink href={SAMPLES} className={cx(styles.act, styles.glass)} data-location="line_hero">Get a free sample</SiteLink>
+            <SiteLink href={`${t.href(product.route)}#flavours`} className={cx(styles.act, styles.dark)} data-location="line_hero">{t("Choose a flavour")}</SiteLink>
+            <SiteLink href={t.href(SAMPLES)} className={cx(styles.act, styles.glass)} data-location="line_hero">{t("Get a free sample")}</SiteLink>
           </div>
         </div>
       </section>
 
-      <section className={styles.facts} aria-label="Made for service">
+      <section className={styles.facts} aria-label={t("Made for service")}>
         <ul>
           {data.facts.map(([title, text], i) => {
             const Icon = FACT_ICONS[i];
@@ -169,8 +185,8 @@ export function LinePage({ product }: ProductPageProps) {
         </ul>
       </section>
 
-      <section className={styles.trusted} aria-label="Who uses The Base">
-        <p>{SITE_FACTS.pointsOfSaleLabel} in {SITE_FACTS.countriesLabel} make drinks with {SITE_FACTS.brand}</p>
+      <section className={styles.trusted} aria-label={t("Who uses The Base")}>
+        <p>{t(`${SITE_FACTS.pointsOfSaleLabel} in ${SITE_FACTS.countriesLabel} make drinks with ${SITE_FACTS.brand}`)}</p>
         {CLIENT_LOGOS.length > 0 && (
           <ul>
             {CLIENT_LOGOS.map((logo) => (
@@ -182,12 +198,12 @@ export function LinePage({ product }: ProductPageProps) {
       </section>
 
       <section id="flavours" className={styles.section} aria-labelledby="flavours-title">
-        <h2 id="flavours-title" className={styles.title}>Choose a flavour</h2>
-        <p className={styles.sub}>{options.length === 1 ? "One flavour is" : `${NUMBERS[options.length] ?? options.length} flavours are`} ready to order now.{groups.length > 0 && " Ask us for a price on the rest."}</p>
-        {options.length > 0 && <FlavourPicker line={line} lineName={product.name} options={options} pack={pack.size} portion={portion} act={styles.act} dark={styles.dark} hero="line-hero" />}
+        <h2 id="flavours-title" className={styles.title}>{t("Choose a flavour")}</h2>
+        <p className={styles.sub}>{options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{groups.length > 0 && ` ${t("Ask us for a price on the rest.")}`}</p>
+        {options.length > 0 && <FlavourPicker line={line} lineName={name} options={options} pack={pack.size} portion={portion} act={styles.act} dark={styles.dark} hero="line-hero" text={lang === "en" ? undefined : pickerText(t, portion)} locale={t.locale} />}
         {groups.length > 0 && (
           <div className={styles.more}>
-            <h3>{restCount} more {restCount === 1 ? "flavour" : "flavours"}</h3>
+            <h3>{t(restCount === 1 ? "{n} more flavour" : "{n} more flavours", { n: restCount })}</h3>
             <div className={styles.moreGroups}>
               {groups.map((group) => (
                 <div key={group.title}>
@@ -195,7 +211,7 @@ export function LinePage({ product }: ProductPageProps) {
                   <ul>
                     {group.pages.map((page) => (
                       <li key={page.path}>
-                        <SiteLink href={page.path}><span>{shortName(page.content.flavour)}</span><span>{page.unitAmount === null ? "Get price" : formatShopMoney(withVat(page.unitAmount))}</span></SiteLink>
+                        <SiteLink href={page.path}><span>{shortName(page.content.flavour)}</span><span>{page.unitAmount === null ? t("Get price") : formatShopMoney(withVat(page.unitAmount))}</span></SiteLink>
                       </li>
                     ))}
                   </ul>
@@ -207,7 +223,7 @@ export function LinePage({ product }: ProductPageProps) {
       </section>
 
       <section id="how-to-prepare" className={styles.section} aria-labelledby="prepare-title">
-        <h2 id="prepare-title" className={styles.title}>{data.howTo ?? "How to make one cup"}</h2>
+        <h2 id="prepare-title" className={styles.title}>{data.howTo ?? t("How to make one cup")}</h2>
         <ol className={styles.steps} data-steps={data.steps.length}>
           {data.steps.map((step) => (
             <li key={step.picture}>
@@ -220,8 +236,8 @@ export function LinePage({ product }: ProductPageProps) {
 
       {data.recipes.length > 0 && (
         <section className={styles.section} aria-labelledby="recipes-title">
-          <h2 id="recipes-title" className={styles.title}>{NUMBERS[data.recipes.length]} drinks from one {data.onePouch ? "pouch" : "line"}</h2>
-          <p className={styles.sub}>{data.onePouch ? `You stock one base and sell ${NUMBERS[data.recipes.length].toLowerCase()} drinks.` : "Doses for one drink. Any barista can repeat them."}</p>
+          <h2 id="recipes-title" className={styles.title}>{t(data.onePouch ? "{n} drinks from one pouch" : "{n} drinks from one line", { n: count(data.recipes.length) })}</h2>
+          <p className={styles.sub}>{data.onePouch ? t("You stock one base and sell {n} drinks.", { n: count(data.recipes.length).toLowerCase() }) : t("Doses for one drink. Any barista can repeat them.")}</p>
           <div className={styles.recipes}>
             {data.recipes.map((recipe) => (
               <article key={recipe.name} className={styles.recipe}>
@@ -236,7 +252,7 @@ export function LinePage({ product }: ProductPageProps) {
       )}
 
       {CLIENT_REVIEW && (
-        <section className={styles.section} aria-label="What a client says">
+        <section className={styles.section} aria-label={t("What a client says")}>
           <figure className={styles.review}>
             {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized portrait */}
             {CLIENT_REVIEW.photo && <img src={CLIENT_REVIEW.photo} alt="" width={144} height={144} loading="lazy" decoding="async" />}
@@ -251,23 +267,23 @@ export function LinePage({ product }: ProductPageProps) {
       <section className={styles.section} aria-labelledby="own-title">
         <div className={styles.own}>
           <div>
-            <h2 id="own-title" className={styles.title}>Your own flavour</h2>
-            <p>Describe the drink. Our technologists develop the base, you taste it, and our UAE factory makes it. {SITE_FACTS.newProductMinimum}.</p>
-            <SiteLink href="/rnd#rnd-form" className={cx(styles.act, styles.glass)}>Describe your flavour</SiteLink>
+            <h2 id="own-title" className={styles.title}>{t("Your own flavour")}</h2>
+            <p>{t(`Describe the drink. Our technologists develop the base, you taste it, and our UAE factory makes it. ${SITE_FACTS.newProductMinimum}.`)}</p>
+            <SiteLink href={lang === "en" ? "/rnd#rnd-form" : `${t.href("/private-labeling")}#brief`} className={cx(styles.act, styles.glass)}>{t("Describe your flavour")}</SiteLink>
           </div>
           <div className={cx(styles.blank, data.plainPack && styles.plain)} aria-hidden="true">
             <div>
               {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized cutout */}
               <img src={`${PICTURES}/${line}/pouch-blank.webp`} alt="" width={524} height={data.plainPack ? 437 : 857} loading="lazy" decoding="async" />
-              {!data.plainPack && <span>Your flavour</span>}
+              {!data.plainPack && <span>{t("Your flavour")}</span>}
             </div>
           </div>
         </div>
       </section>
 
       <FaqAccordion
-        id="product-faq" title="Before you order" className={styles.questions} items={lineQuestions(line)}
-        intro="Made in our own factory in the UAE. Certified to HACCP, ISO 22000, Halal and BRCGS."
+        id="product-faq" title={t("Before you order")} className={styles.questions} items={lineQuestions(line, t)}
+        intro={t("Made in our own factory in the UAE. Certified to HACCP, ISO 22000, Halal and BRCGS.")}
         link={(
           <>
             <span className={styles.certs}>
@@ -277,11 +293,11 @@ export function LinePage({ product }: ProductPageProps) {
               ))}
             </span>
             <a href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I have a question about ${product.name}.\nhttps://thebasebev.com/ae${product.route}?utm_source=whatsapp&utm_medium=line_questions`)}`}
-              className={cx(styles.act, styles.dark)} target="_blank" rel="noopener noreferrer" data-location="line_questions">Ask on WhatsApp</a>
+              className={cx(styles.act, styles.dark)} target="_blank" rel="noopener noreferrer" data-location="line_questions">{t("Ask on WhatsApp")}</a>
           </>
         )}
       />
-      <div className={styles.about}><ProductAbout line={line} /></div>
+      <div className={styles.about}><ProductAbout line={line} lang={lang} /></div>
     </main>
   );
 }
