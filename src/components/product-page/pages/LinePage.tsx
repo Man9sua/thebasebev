@@ -17,7 +17,7 @@ import styles from "./LinePage.module.css";
 
 // The one page every drink line shares. What differs per line is in src/data/line-pages.ts.
 
-const SAMPLES = "/contacts?type=samples";
+const SAMPLES = "/request-samples";
 const PICTURES = "/images/line-pages";
 const FACT_ICONS = [Clock, Cup, Leaf, Calendar] as const;
 const NUMBERS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
