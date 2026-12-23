@@ -105,8 +105,6 @@ const STRIP_PRODUCTS = STRIP_SLUGS.map((slug) => CATALOG_PRODUCTS.find((product)
       : tiles[product.slug]?.image ?? product.image,
   }));
 
-const FORM_TIERS = ["Starter", "Regional", "Strategic"];
-const DEFAULT_TIER = "Regional";
 
 const FAQ = [
   {
@@ -366,7 +364,7 @@ export function DistributorsPage() {
                 </label>
                 <label className={styles.field}>
                   <span>Company</span>
-                  <input name="company" type="text" autoComplete="organization" />
+                  <input name="company" type="text" autoComplete="organization" required />
                 </label>
               </div>
 
@@ -392,22 +390,7 @@ export function DistributorsPage() {
                 <input name="country" type="text" autoComplete="country-name" required />
               </label>
 
-              <fieldset className={styles.chips}>
-                <legend>Tier you are interested in</legend>
-                <div className={styles.chipRow}>
-                  {FORM_TIERS.map((tier) => (
-                    <label key={tier} className={styles.chip}>
-                      <input
-                        type="radio"
-                        name="product"
-                        value={tier}
-                        defaultChecked={tier === DEFAULT_TIER}
-                      />
-                      <span>{tier}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
+              <input type="hidden" name="product" value="Distribution" />
 
               <label className={styles.field}>
                 <span>Lines and expected volume</span>
