@@ -637,7 +637,8 @@ const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/careers", title: "Careers at The Base | UAE Beverage Manufacturing", description: "Join The Base in UAE. Tell us about your experience in production, quality, logistics, sales, marketing or beverage development." },
   { route: "/request-samples", title: "Free Beverage Samples in UAE | The Base", description: "Request free samples of The Base beverage bases for your café, hotel or chain. Dosage and recipe cards included, delivered in the UAE in two to three working days." },
   { route: "/certificates", title: "Quality & Certificates | The Base", description: "Learn about The Base quality standards, HACCP and Halal documentation. Request product-specific certificates and specifications from our team." },
-  { route: "/faq", title: "Frequently Asked Questions | The Base", description: "Answers about The Base beverage production, private label, custom R&D, samples, storage and distribution." },
+  { route: "/faq", title: "Frequently Asked Questions | The Base", description: "How to pay, get a tax invoice and return a product. UAE delivery AED 30, free from AED 500. Plus allergens, samples and private label." },
+  { route: "/delivery-returns", title: "Delivery and Returns in the UAE | The Base", description: "UAE delivery AED 30, free from AED 500, next day for most orders. Return a defective product within 7 days. How to report a problem with your order." },
   { route: "/cookie-policy", title: "Cookie Policy | The Base", description: "How The Base uses necessary storage, analytics and marketing consent. Manage your cookie preferences at any time." },
   {
     route: "/puree",

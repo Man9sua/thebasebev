@@ -145,7 +145,7 @@ export function SkuPage({ page, packs }: { page: SkuPageData; packs: { label: st
             path={page.path}
           />
           <ul className={styles.terms}>
-            <li>{UAE_DELIVERY_TERMS}</li>
+            <li><SiteLink href="/delivery-returns">{UAE_DELIVERY_TERMS}</SiteLink></li>
             <li>{SITE_FACTS.minimumOrder}</li>
             <li>{page.sellable ? SITE_FACTS.stockDelivery : SITE_FACTS.leadTime}</li>
           </ul>

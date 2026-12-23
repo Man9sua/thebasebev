@@ -119,7 +119,7 @@ export function OrderThanks() {
               ))}
             </ul>
             {receipt?.kind === "products" && <p className={styles.note}>Need the same again? Open <SiteLink href={`/${country}/quick-order`}>Quick order</SiteLink> on this device and press Repeat last order.</p>}
-            <p className={styles.note}>Questions about delivery or the invoice? Message us on WhatsApp with your order number.</p>
+            <p className={styles.note}>Questions about delivery or the invoice? Message us on WhatsApp with your order number. <SiteLink href={`/${country}/delivery-returns`}>Delivery and returns</SiteLink></p>
             <div className={styles.actions}>
               <a className="ds-btn-primary" href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(whatsappText)}`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> WhatsApp us about this order</a>
               <SiteLink href={`/${country}/shop`} className="ds-btn-secondary">Back to shop</SiteLink>

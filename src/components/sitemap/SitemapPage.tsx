@@ -51,6 +51,7 @@ const SECTIONS: readonly SitemapSection[] = [
       { href: "/resources/tools", label: "Cost calculator and tools" },
       { href: "/knowledge-recipes", label: "Recipe base" },
       { href: "/faq", label: "FAQ" },
+      { href: "/delivery-returns", label: "Delivery and returns" },
     ],
   },
 ];

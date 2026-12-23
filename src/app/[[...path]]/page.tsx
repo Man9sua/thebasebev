@@ -4,7 +4,8 @@ import { arabicPageForEnglish, arabicUrl } from "@/lib/arabic-pages";
 import { SELF_RENDERED_MARKETS } from "@/lib/market-contacts";
 import { notFound } from "next/navigation";
 import { AboutPage } from "@/components/about/AboutPage";
-import { AboutFaq } from "@/components/about/AboutFaq";
+import { DeliveryReturnsPage, FaqPage } from "@/components/help/HelpPages";
+import { HELP_QUESTIONS } from "@/components/help/help-faq";
 import { CareersSection } from "@/components/about/CareersSection";
 import { ABOUT_FAQS } from "@/components/about/about-faqs";
 import { DistributorFinderPage } from "@/components/distributor-finder/DistributorFinderPage";
@@ -324,6 +325,7 @@ const CRUMB_NAMES: Record<string, string> = {
   "/about-us": "About Us",
   "/contacts": "Contacts",
   "/quick-order": "Quick order",
+  "/delivery-returns": "Delivery and returns",
   "/showroom": "Showroom",
   "/distributors": "Distributors",
   "/rnd": "R&D",
@@ -393,6 +395,7 @@ function breadcrumbsFor(route: string): Crumb[] | null {
   return [HOME, ...parent, { name: crumbName(route), path: route }];
 }
 
+const HELP_FAQ_SCHEMA = faqPage(HELP_QUESTIONS.map(({ question, answer }) => ({ q: question, a: answer })));
 const ABOUT_FAQ_SCHEMA = faqPage(ABOUT_FAQS.map(({ question, answer }) => ({ q: question, a: answer })));
 
 function productStructuredData(route: string) {
@@ -527,10 +530,11 @@ async function RouteBody({ params }: RouteProps) {
     : route === "/showroom" ? <main id="main"><ShowroomPage cupPrice={CUP_EXAMPLE.perCup} /></main>
     : route === "/request-samples" ? <RequestSamplesPage />
     : route === "/certificates" ? <CertificatesPage />
-    : route === "/faq" ? <main id="main"><AboutFaq standalone /></main>
+    : route === "/faq" ? <FaqPage />
+    : route === "/delivery-returns" ? <DeliveryReturnsPage />
     : route === "/cookie-policy" ? <CookiePolicyPage /> : null;
   if (supportPage) return <div className="tbb">
-    {route === "/faq" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ABOUT_FAQ_SCHEMA }} />}
+    {route === "/faq" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: HELP_FAQ_SCHEMA }} />}
     <SiteHeader />{supportPage}<SiteFooter />
   </div>;
 

@@ -10,7 +10,7 @@ const failures = [];
 const checks = [];
 const supportRoutes = [
   "/find-your-distributor", "/careers", "/request-samples", "/certificates",
-  "/faq", "/cookie-policy", "/electrolyte",
+  "/faq", "/delivery-returns", "/cookie-policy", "/electrolyte",
 ];
 
 fs.mkdirSync(artifactRoot, { recursive: true });
