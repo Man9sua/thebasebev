@@ -55,7 +55,7 @@ export const MEGA_MENU: readonly MenuGroup[] = [
   {
     label: "For your business",
     items: [
-      { label: "Coffee shops", href: "/contacts?type=samples" },
+      { label: "Coffee shops", href: "/request-samples" },
       { label: "Chains", href: "/rnd" },
       { label: "Hotels", href: "/contacts?type=order" },
       { label: "Distributors", href: "/distributors" },

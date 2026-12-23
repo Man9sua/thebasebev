@@ -1,37 +1,38 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SiteLink } from "@/components/site/SiteLink";
 import styles from "./ContactPage.module.css";
 
 // One lead form for the whole site. The request type goes to the lead API as
 // "product" (same field the old Tilda popups used), so leads keep their routing.
 export const REQUEST_TYPES = [
   { key: "order", label: "Order" },
-  { key: "samples", label: "Samples" },
-  { key: "rnd", label: "R&D" },
-  { key: "private-label", label: "Private label" },
-  { key: "distribution", label: "Distribution" },
-  { key: "showroom", label: "Showroom" },
   { key: "existing-order", label: "Existing order" },
+  { key: "other", label: "Other" },
 ] as const;
 
 type RequestKey = (typeof REQUEST_TYPES)[number]["key"];
 
-const SLOTS = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"] as const;
+/**
+ * Types this form used to carry, each of which now has a page that asks the
+ * right questions. Links around the site point at those pages directly, but an
+ * old bookmark or a legacy redirect can still arrive with ?type= set to one, so
+ * we send the visitor on rather than dropping them on a form that cannot help.
+ */
+const MOVED: Readonly<Record<string, { href: string; label: string }>> = {
+  samples: { href: "/request-samples", label: "Request free samples" },
+  rnd: { href: "/rnd", label: "Develop a flavour with our lab" },
+  "private-label": { href: "/private-labeling", label: "Private label" },
+  distribution: { href: "/distributors", label: "Become a distributor" },
+  showroom: { href: "/showroom", label: "Book a showroom tasting" },
+};
 
 const PLACEHOLDERS: Record<RequestKey, string> = {
   order: "Products, packs and quantities, delivery address.",
-  samples: "Which lines or flavours you want to try, and your venue type.",
-  rnd: "The drink you want, target cost per cup and timing.",
-  "private-label": "Product, pack, monthly volume and your brand market.",
-  distribution: "Country, channels you cover and current brands.",
-  showroom: "What you would like to taste, number of guests.",
-  "existing-order": "Order number and your question.",
+  "existing-order": "What you would like to know about the order.",
+  other: "Tell us what you need.",
 };
-
-function tomorrow() {
-  return new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-}
 
 function isRequestKey(value: string | null): value is RequestKey {
   return REQUEST_TYPES.some((type) => type.key === value);
@@ -40,11 +41,10 @@ function isRequestKey(value: string | null): value is RequestKey {
 export function ContactRequestFields() {
   const [type, setType] = useState<RequestKey>("order");
   const [request, setRequest] = useState("");
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState<string>(SLOTS[1]);
-  const [dateError, setDateError] = useState("");
+  const [orderNumber, setOrderNumber] = useState("");
+  const [moved, setMoved] = useState<(typeof MOVED)[string] | null>(null);
 
-  // /contacts?type=samples preselects the request type; blog links pass ?topic=.
+  // /contacts?type=order preselects the request type; blog links pass ?topic=.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const requested = params.get("type");
@@ -52,21 +52,16 @@ export function ContactRequestFields() {
     const sku = params.get("sku")?.trim().slice(0, 80);
     /* eslint-disable react-hooks/set-state-in-effect -- reading the query string once after hydration */
     if (isRequestKey(requested)) setType(requested);
+    else if (requested && MOVED[requested]) setMoved(MOVED[requested]);
     if (topic || sku) setRequest([topic && `About: ${topic}`, sku && `SKU: ${sku}`].filter(Boolean).join("\n") + "\n");
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
   const label = REQUEST_TYPES.find((item) => item.key === type)?.label ?? "Order";
-  const showroom = type === "showroom";
-
-  const pickDate = (value: string) => {
-    const sunday = Boolean(value) && new Date(`${value}T12:00:00`).getDay() === 0;
-    setDateError(sunday ? "The showroom is closed on Sunday. Please choose another day." : "");
-    setDate(sunday ? "" : value);
-  };
+  const existing = type === "existing-order";
 
   const message = [
-    showroom ? `Showroom tasting slot: ${date || "date not chosen"} at ${time}` : "",
+    existing && orderNumber.trim() ? `Order number: ${orderNumber.trim()}` : "",
     request.trim(),
   ].filter(Boolean).join("\n");
 
@@ -93,20 +88,26 @@ export function ContactRequestFields() {
         </div>
       </fieldset>
 
-      {showroom && (
-        <div className={styles.twoColumns}>
-          <label className={styles.field}>
-            <span>Tasting date (Mon to Sat)</span>
-            <input name="visit-date" type="date" min={tomorrow()} value={date} onChange={(event) => pickDate(event.target.value)} required />
-            {dateError && <span role="alert">{dateError}</span>}
-          </label>
-          <label className={styles.field}>
-            <span>Time, Dubai</span>
-            <select name="visit-time" value={time} onChange={(event) => setTime(event.target.value)}>
-              {SLOTS.map((slot) => <option key={slot} value={slot}>{slot}</option>)}
-            </select>
-          </label>
-        </div>
+      {moved && (
+        <p className={styles.moved} role="status">
+          That request has a page of its own now:{" "}
+          <SiteLink href={moved.href} className="ds-link">{moved.label}</SiteLink>.
+        </p>
+      )}
+
+      {existing && (
+        <label className={styles.field}>
+          <span>Order number</span>
+          <input
+            name="order-number"
+            type="text"
+            autoComplete="off"
+            required
+            value={orderNumber}
+            onChange={(event) => setOrderNumber(event.target.value)}
+            placeholder="From your confirmation email or invoice"
+          />
+        </label>
       )}
 
       <label className={styles.field}>
