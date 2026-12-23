@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "the-base-production-leads",
+  "account_id": "678720af4dded7d23aad4a859b6e5f3a",
+  "main": "workers/production-lead-relay/worker.mjs",
+  "compatibility_date": "2026-08-21",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
+}

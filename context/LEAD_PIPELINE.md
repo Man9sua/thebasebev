@@ -2,7 +2,7 @@
 
 How a THE BASE enquiry reaches Odoo, before and after the Next.js migration.
 
-## Current — production Tilda
+## Legacy Tilda
 
 ```text
 Tilda form
@@ -16,17 +16,17 @@ flattens it, and forwards it as JSON to the Odoo webhook. It always answers
 delivery error. That Worker is live production infrastructure and is **not**
 modified, redeployed, or deleted by this migration.
 
-## Migration — the Next.js clone
+## Next.js site
 
 ```text
 Next.js form
 → POST /api/leads            (same-origin, server-side proxy)
-→ POST $LEAD_API_URL         (the existing tilda-odoo Worker)
+→ POST $LEAD_API_URL         (authenticated relay for the current environment)
 → Odoo webhook
 ```
 
-The browser never talks to the Worker, and the Worker's URL never appears in
-HTML, JS, or the repository. `/api/leads` is the only client-facing endpoint.
+The browser only submits leads to `/api/leads`. Server-generated checkout
+leads use the same relay, Bearer key and field mapping.
 
 ## Future — direct integration
 
@@ -182,12 +182,23 @@ bodies, the upstream URL, and secrets are never logged.
 pipeline to every visitor. Set it as a Cloudflare environment variable/secret
 per environment; never commit the value.
 
-`LEAD_API_KEY` is optional. The current Worker accepts unauthenticated posts, so
-it stays empty until an authenticated upstream replaces it.
+Each site Worker uses a separate pair of secrets, `LEAD_API_URL` and `LEAD_API_KEY`.
+Update both in one bulk secrets operation when switching relays.
+
+| Site | Receiver | Matching receiver secret |
+| --- | --- | --- |
+| the-base-production | the-base-production-leads | LEAD_API_KEY |
+| the-base-staging | the-base-staging-leads | LEAD_RELAY_AUTH_TOKEN |
+
+Only the receivers need the `ODOO_WEBHOOK` secret. The production receiver has
+its own `wrangler.production-leads.jsonc` and deploys separately from the site.
+Verify rejected requests with an empty JSON array. Expect 401 without a key
+and 400 with the correct key. Neither request reaches Odoo.
 
 ## Tests
 
 ```bash
+node scripts/audit-production-lead-relay.mjs
 npm run audit:leads
 ```
 
