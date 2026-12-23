@@ -4,17 +4,20 @@ import { productSchema } from "../src/lib/structured-data";
 import { getLegacyStructuredData, rewriteLegacyStructuredData } from "../src/lib/legacy-structured-data";
 import { ABOUT_FAQS } from "../src/components/about/about-faqs";
 
-test("quotation products do not publish fabricated images or prices", () => {
-  const schema = JSON.parse(productSchema({ name: "Electrolyte", description: "Drink mix", path: "/electrolyte", price: null }));
-  assert.equal(schema.url, "https://thebasebev.com/ae/electrolyte");
-  assert.equal(schema.manufacturer["@id"], "https://thebasebev.com/#organization");
-  assert.equal(schema.offers, undefined);
-  assert.equal(schema.image, undefined);
-  const single = JSON.parse(productSchema({ name: "Milkshake", description: "Drink mix", path: "/milkshake", price: { min: 4538, max: 4538 } }));
+test("a product without a price publishes no Product markup at all", () => {
+  // Google needs a price, a review or a rating to draw a product card. With none
+  // of them the markup only reports a missing field, so it is not written.
+  assert.equal(productSchema({ name: "Electrolyte", description: "Drink mix", path: "/electrolyte", price: null }), null);
+});
+
+test("priced products publish the price the page shows, VAT included", () => {
+  const single = JSON.parse(productSchema({ name: "Milkshake", description: "Drink mix", path: "/milkshake", price: { min: 4538, max: 4538 } })!);
   assert.equal(single.offers["@type"], "Offer");
   assert.equal(single.offers.price, "47.65");
   assert.equal(single.offers.priceSpecification.valueAddedTaxIncluded, true);
-  const range = JSON.parse(productSchema({ name: "Matcha", description: "Drink mix", path: "/matcha", sku: "matcha", price: { min: 3081, max: 4538 } }));
+  const range = JSON.parse(productSchema({ name: "Matcha", description: "Drink mix", path: "/matcha", sku: "matcha", price: { min: 3081, max: 4538 } })!);
+  assert.equal(range.manufacturer["@id"], "https://thebasebev.com/#organization");
+  assert.equal(range.url, "https://thebasebev.com/ae/matcha");
   assert.equal(range.offers["@type"], "AggregateOffer");
   assert.equal(range.offers.lowPrice, "32.35");
   assert.equal(range.offers.highPrice, "47.65");

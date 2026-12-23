@@ -28,6 +28,11 @@ const aed = (minor: number) => (minor / 100).toFixed(2);
 
 // `price` is the approved shop price range in AED fils, the same source the
 // home page and the product page read, so search engines see the visible price.
+// Without one there is no Product markup at all: Google draws a product card
+// only from a price, a review or a rating, so a Product with none of them earns
+// nothing and only tells Search Console that a required field is missing. We do
+// not have review data and will not invent a rating, so the page keeps its
+// breadcrumbs and its text and drops the empty claim to be a product listing.
 export function productSchema({
   name,
   description,
@@ -45,6 +50,7 @@ export function productSchema({
   gtin?: string;
   price: PriceRange | null;
 }) {
+  if (!price) return null;
   // UAE prices are published incl. 5% VAT, as on the page and in the Merchant Center feed.
   const vat = (minor: number) => minor + Math.round(minor * 0.05);
   const offer = {
@@ -64,11 +70,9 @@ export function productSchema({
     ...(image && { image: `${SITE_ORIGIN}${image}` }),
     brand: { "@type": "Brand", name: "The Base" },
     manufacturer: { "@id": ORGANIZATION_ID },
-    ...(price && {
-      offers: price.min === price.max
-        ? { "@type": "Offer", price: aed(vat(price.min)), ...offer, priceSpecification: { "@type": "UnitPriceSpecification", price: aed(vat(price.min)), priceCurrency: "AED", valueAddedTaxIncluded: true } }
-        : { "@type": "AggregateOffer", lowPrice: aed(vat(price.min)), highPrice: aed(vat(price.max)), ...offer },
-    }),
+    offers: price.min === price.max
+      ? { "@type": "Offer", price: aed(vat(price.min)), ...offer, priceSpecification: { "@type": "UnitPriceSpecification", price: aed(vat(price.min)), priceCurrency: "AED", valueAddedTaxIncluded: true } }
+      : { "@type": "AggregateOffer", lowPrice: aed(vat(price.min)), highPrice: aed(vat(price.max)), ...offer },
   });
 }
 
