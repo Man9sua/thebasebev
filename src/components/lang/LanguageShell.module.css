@@ -32,7 +32,7 @@
 .contacts a[href^="tel:"], .contacts a[href^="mailto:"] { direction: ltr; }
 .shell[dir="rtl"] .contacts a[href^="tel:"], .shell[dir="rtl"] .contacts a[href^="mailto:"] { flex-direction: row-reverse; }
 
-@media (max-width: 1239px) {
+@media (max-width: 1365px) {
   .nav, .languages { display: none; }
   .menu { display: block; }
   .actions { gap: 8px; }

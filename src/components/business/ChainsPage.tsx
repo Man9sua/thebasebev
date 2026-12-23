@@ -1,11 +1,13 @@
 import base from "@/components/about/AboutPage.module.css";
 import { MenuBrief } from "@/components/private-label/MenuBrief";
+import { briefText } from "@/components/private-label/client-text";
 import shared from "@/components/private-label/PrivateLabelPage.module.css";
 import { SHELF, SHELF_DRINKS } from "@/components/private-label/shelf";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { PageAnchor } from "@/components/site/PageAnchor";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
+import { translator } from "@/i18n/translate";
 import { CUP_EXAMPLE } from "@/lib/cup-example";
 import { CATALOGUE_FILE, SPEC_COUNT } from "@/lib/spec-sheets";
 import styles from "./Business.module.css";
@@ -29,7 +31,7 @@ const PROBLEMS = [
 const TEAM = [
   { title: "Purchasing and quality", gets: [`${SPEC_COUNT} specifications with allergens`, `${SITE_FACTS.certificates.join(", ")} certificates`, "One factory, from one pack to a full pallet"], link: { label: "Open the specifications", href: "/downloads" } },
   { title: "Finance", gets: ["Dose and price per cup in writing", `Example: matcha base for a cup, ${CUP_EXAMPLE.perCup}`, "Fewer different products to buy and store"], link: { label: "Compare with syrup and scratch", href: "/base-vs-syrup-vs-scratch" } },
-  { title: "Operations", gets: ["Recipe card for each drink", "Training for your bar team", "The same taste in every outlet"], link: { label: "See the masterclasses", href: "/masterclasses" } },
+  { title: "Operations", gets: ["Recipe cards you can print now", "Training for your bar team", "The same taste in every outlet"], link: { label: "Print recipe cards", href: "/my-menu" } },
 ] as const;
 
 const START = [
@@ -108,7 +110,7 @@ export function ChainsPage() {
           <p>A few lines are enough. We will ask for the details ourselves.</p>
           <a href={SITE_FACTS.whatsapp.href} target="_blank" rel="noopener noreferrer" className={base.more} data-track="whatsapp">Or send your menu on WhatsApp</a>
         </div>
-        <MenuBrief />
+        <MenuBrief text={briefText(translator("en"))} />
       </section>
 
       <FaqAccordion id="ch-faq" items={FAQ} title="Before you write" />

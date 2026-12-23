@@ -386,49 +386,43 @@
   {
     "slug": "garnish",
     "flavor": "Strawberry Cubes",
-    "products": true,
+    "products": false,
     "samples": false
   },
   {
     "slug": "garnish",
     "flavor": "Banana Cubes",
-    "products": true,
+    "products": false,
     "samples": false
   },
   {
     "slug": "garnish",
     "flavor": "Dragon Fruit Cubes",
-    "products": true,
+    "products": false,
     "samples": false
   },
   {
     "slug": "garnish",
     "flavor": "Kiwi Cubes",
-    "products": true,
+    "products": false,
     "samples": false
   },
   {
     "slug": "garnish",
     "flavor": "Mango Cubes",
-    "products": true,
-    "samples": false
-  },
-  {
-    "slug": "garnish",
-    "flavor": "Blueberry Cubes",
-    "products": true,
-    "samples": false
-  },
-  {
-    "slug": "garnish",
-    "flavor": "Cherry Cubes",
-    "products": true,
+    "products": false,
     "samples": false
   },
   {
     "slug": "garnish",
     "flavor": "Raspberry Cubes",
-    "products": true,
+    "products": false,
+    "samples": false
+  },
+  {
+    "slug": "garnish",
+    "flavor": "Honey Peach Cubes",
+    "products": false,
     "samples": false
   },
   {

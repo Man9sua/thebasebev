@@ -584,74 +584,65 @@
     {
       "slug": "garnish",
       "flavor": "Strawberry Cubes",
-      "sku": "GR-003-f50",
-      "unitAmount": 883,
-      "packGrams": 50,
+      "sku": "GR-016-f100",
+      "unitAmount": 2080,
+      "packGrams": 100,
       "sampleWeightGrams": null,
-      "sourceRow": 202
+      "sourceRow": null
     },
     {
       "slug": "garnish",
       "flavor": "Banana Cubes",
-      "sku": "GR-012-f50",
-      "unitAmount": 842,
-      "packGrams": 50,
+      "sku": "GR-018-f100",
+      "unitAmount": 2080,
+      "packGrams": 100,
       "sampleWeightGrams": null,
-      "sourceRow": 208
+      "sourceRow": null
     },
     {
       "slug": "garnish",
       "flavor": "Dragon Fruit Cubes",
-      "sku": "GR-015-f50",
-      "unitAmount": 720,
-      "packGrams": 50,
+      "sku": "GR-019-f100",
+      "unitAmount": 2080,
+      "packGrams": 100,
       "sampleWeightGrams": null,
-      "sourceRow": 211
+      "sourceRow": null
     },
     {
       "slug": "garnish",
       "flavor": "Kiwi Cubes",
-      "sku": "GR-014-f50",
-      "unitAmount": 783,
-      "packGrams": 50,
+      "sku": "GR-020-f100",
+      "unitAmount": 2080,
+      "packGrams": 100,
       "sampleWeightGrams": null,
-      "sourceRow": 210
+      "sourceRow": null
     },
     {
       "slug": "garnish",
       "flavor": "Mango Cubes",
-      "sku": "GR-009-f50",
-      "unitAmount": 1056,
-      "packGrams": 50,
+      "sku": "GR-021-f100",
+      "unitAmount": 2080,
+      "packGrams": 100,
       "sampleWeightGrams": null,
-      "sourceRow": 205
-    },
-    {
-      "slug": "garnish",
-      "flavor": "Blueberry Cubes",
-      "sku": "GR-013-f50",
-      "unitAmount": 1290,
-      "packGrams": 50,
-      "sampleWeightGrams": null,
-      "sourceRow": 209
-    },
-    {
-      "slug": "garnish",
-      "flavor": "Cherry Cubes",
-      "sku": "GR-006-f50",
-      "unitAmount": 1256,
-      "packGrams": 50,
-      "sampleWeightGrams": null,
-      "sourceRow": 204
+      "sourceRow": null
     },
     {
       "slug": "garnish",
       "flavor": "Raspberry Cubes",
-      "sku": "GR-010-f50",
-      "unitAmount": 1199,
-      "packGrams": 50,
+      "sku": "GR-024-f100",
+      "unitAmount": 2080,
+      "packGrams": 100,
       "sampleWeightGrams": null,
-      "sourceRow": 206
+      "sourceRow": null
+    },
+    {
+      "slug": "garnish",
+      "flavor": "Honey Peach Cubes",
+      "sku": "GR-025-f100",
+      "unitAmount": 2080,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
     },
     {
       "slug": "vending",

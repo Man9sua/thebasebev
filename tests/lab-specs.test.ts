@@ -8,7 +8,7 @@ import traits from "../src/data/sku-traits.json";
 const withLab = SKU_PAGES.filter((page) => page.content.ingredients);
 
 test("a product with milk, wheat or soy in its ingredients declares it", () => {
-  assert.ok(withLab.length >= 80);
+  assert.ok(withLab.length >= 87);
   for (const { content } of withLab) {
     const text = content.ingredients!.toLowerCase();
     for (const [pattern, name] of [[/milk|casein|whey/, "milk"], [/wheat/, "wheat"], [/soy/, "soy"]] as const) {

@@ -112,7 +112,7 @@ export function SkuBuyBox(props: Props) {
         ) : (
           // One button, because "Get price" and "Ask on WhatsApp" both opened
           // WhatsApp with the same message and only made the choice look real.
-          <button type="button" className={styles.primary} onClick={ask}>{pallet ? "Get a pallet price" : "Get price on WhatsApp"}</button>
+          <button type="button" className={styles.primary} onClick={ask}>{pallet ? "Get a pallet price" : props.price ? "Order on WhatsApp" : "Get price on WhatsApp"}</button>
         )}
         {inShop && !pallet && <button type="button" className={styles.secondary} disabled={!cart.ready} onClick={buyNow}>Buy now</button>}
         {inShop && !pallet && <button type="button" className={styles.ask} onClick={ask}>Ask on WhatsApp</button>}

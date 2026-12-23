@@ -2,5 +2,13 @@
   "/catalog": "/shop",
   "/wholesale-strategy": "/distributors",
   "/blog": "/resources/blog",
-  "/glossary": "/resources/glossary"
+  "/glossary": "/resources/glossary",
+  "/garnish/garnish-strawberry-cubes-50g": "/garnish/garnish-strawberry-cubes-100g",
+  "/garnish/garnish-banana-cubes-50g": "/garnish/garnish-banana-cubes-100g",
+  "/garnish/garnish-dragon-fruit-cubes-50g": "/garnish/garnish-dragon-fruit-cubes-100g",
+  "/garnish/garnish-kiwi-cubes-50g": "/garnish/garnish-kiwi-cubes-100g",
+  "/garnish/garnish-mango-cubes-50g": "/garnish/garnish-mango-cubes-100g",
+  "/garnish/garnish-raspberry-cubes-50g": "/garnish/garnish-raspberry-cubes-100g",
+  "/garnish/garnish-blueberry-cubes-50g": "/garnish",
+  "/garnish/garnish-cherry-cubes-50g": "/garnish"
 }

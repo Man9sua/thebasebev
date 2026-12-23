@@ -12,6 +12,8 @@ import translatedPages from "../src/data/translated-pages.json";
 import { CART_PANEL_TEXT, FIELD_ERROR_TEXT, PACK_AMOUNT_TEXT } from "../src/i18n/client-text";
 import { LANGUAGES, languagePath, languagesIn, readLanguagePath, switchLanguage, switchMarket } from "../src/i18n/languages";
 import { preferredLanguage } from "../src/i18n/preference";
+import { batchText, briefText } from "../src/components/private-label/client-text";
+import { PRIVATE_LABEL_TEXT } from "../src/components/private-label/page-text";
 import { missingTexts, translator } from "../src/i18n/translate";
 
 const books = Object.fromEntries(LANGUAGES.map(({ code }) => [code, JSON.parse(fs.readFileSync(`src/i18n/${code}.json`, "utf8"))]));
@@ -41,6 +43,7 @@ test("every text a translated page shows has a translation", () => {
     const t = translator(code);
     literals.forEach((text) => t(text));
     [CART_PANEL_TEXT, FIELD_ERROR_TEXT, PACK_AMOUNT_TEXT].forEach((text) => Object.values(text).forEach((value) => t(value)));
+    batchText(t); briefText(t); t.deep(PRIVATE_LABEL_TEXT);
     HELP_FAQ.forEach((group) => t(group.title));
     HELP_QUESTIONS.forEach((item) => { t(item.question); t(item.answer); if (item.link) t(item.link.label); });
     for (const line of translatedPages.lines) {

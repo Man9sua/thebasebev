@@ -62,6 +62,7 @@ const COLUMNS = [
     { label: "Quick order", href: "/quick-order" },
     { label: "Free samples", href: "/request-samples" },
     { label: "Recipes", href: "/recipes" },
+    { label: "Recipe cards for the bar", href: "/my-menu" },
     { label: "Delivery and returns", href: "/delivery-returns" },
   ] },
   { title: "For business", links: [

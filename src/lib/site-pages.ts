@@ -638,8 +638,9 @@ const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/for-chains", title: "Drink Bases for Café Chains | The Base", description: "The same drink in every outlet: bases with one dose, a fixed cost per cup, recipe cards, training and specifications. Made in our UAE factory." },
   { route: "/factory", title: "Drink Ingredients Factory in the UAE | The Base", description: "Our own UAE factory makes 3,000 tons of drink bases a year. Four checks per batch, HACCP, ISO 22000 and Halal, pallet and carton data." },
   { route: "/base-vs-syrup-vs-scratch", title: "Drink Base vs Syrup vs Scratch for Cafés | The Base", description: "Which is better for your bar: a ready base, syrup or a drink from scratch? Steps, storage, consistency and cost of one cup, with a test to run yourself." },
+  { route: "/my-menu", title: "Recipe Cards for Your Café Bar, Free PDF | The Base", description: "Choose the drinks on your menu and print recipe cards for your baristas: doses, cup size and method. Free, no registration, save as PDF." },
   { route: "/masterclasses", title: "Free Barista Masterclasses in Dubai | The Base", description: "Free masterclasses in Dubai: Cold Foam, seasonal drinks and barista basics. Taste every drink and take the recipes. Team training from 20 people." },
-  { route: "/downloads", title: "Product Catalogue and Specifications (PDF) | The Base", description: "Download The Base catalogue and 80 product specifications: ingredients, allergens, nutrition, doses, storage and packing. Free PDF, no registration." },
+  { route: "/downloads", title: "Product Catalogue and Specifications (PDF) | The Base", description: "Download The Base catalogue and 87 product specifications: ingredients, allergens, nutrition, doses, storage and packing. Free PDF, no registration." },
   { route: "/careers", title: "Careers at The Base | UAE Beverage Manufacturing", description: "Join The Base in UAE. Tell us about your experience in production, quality, logistics, sales, marketing or beverage development." },
   { route: "/request-samples", title: "Free Beverage Samples in UAE | The Base", description: "Request free samples of The Base beverage bases for your café, hotel or chain. Dosage and recipe cards included, delivered in the UAE in two to three working days." },
   { route: "/certificates", title: "Quality & Certificates | The Base", description: "Learn about The Base quality standards, HACCP and Halal documentation. Request product-specific certificates and specifications from our team." },
@@ -682,7 +683,8 @@ const nativeByPath = new Map(NATIVE_ROUTES.map((definition) => [definition.route
 
 function nativePage({ route, title, description }: NativeRoute): SitePage {
   const canonical = publicUrl(`${SITE_ORIGIN}${route}`);
-  const image = getProduct(route.slice(1))?.image ?? "/images/tild3435-6364-4232-a539-303363373037__frame_1413375666_1.jpg";
+  const card = `/images/og-${route.slice(1)}.jpg`;
+  const image = fs.existsSync(path.join(process.cwd(), "public", card)) ? card : getProduct(route.slice(1))?.image ?? "/images/tild3435-6364-4232-a539-303363373037__frame_1413375666_1.jpg";
   return {
     route,
     file: "",

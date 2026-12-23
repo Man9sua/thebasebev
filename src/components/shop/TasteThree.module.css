@@ -1,0 +1,9 @@
+.taste { display: grid; justify-items: start; gap: 24px; margin: 0 var(--ds-page-pad) 72px; padding: 40px; border-radius: 24px; background: #ebe6e0; color: #111; }
+html :global(.tbb) .taste h2 { margin: 0 !important; font-size: var(--ds-h2) !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: 0 !important; text-transform: none !important; }
+html :global(.tbb) .taste p { margin: 10px 0 0 !important; font-size: 16px; line-height: 1.5; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+html :global(.tbb) .chips button { min-height: 44px; padding: 0 18px; border: 1px solid #8b8683; border-radius: 999px; background: #fff; color: #111; font: 500 16px/1.2 var(--ds-font); letter-spacing: 0; text-transform: none; cursor: pointer; }
+html :global(.tbb) .chips button[aria-pressed="true"] { border-color: #000; background: #000; color: #fff; }
+html :global(.tbb) .chips button:disabled { border-color: #d3cdc6; color: #6f6863; cursor: not-allowed; }
+.chips button:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+@media (max-width: 599px) { .taste { gap: 20px; margin-bottom: 56px; padding: 24px 20px; } .go { width: 100%; } }

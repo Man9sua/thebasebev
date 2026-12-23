@@ -1,3 +1,4 @@
+import { ContactFields } from "@/components/forms/ContactFields";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -120,17 +121,6 @@ function Agree({ t }: PageProps) {
 
 // Field names and the hidden form name are what /api/leads expects; only the labels are translated.
 // The form ids are the English ones, so a lead lands in the same place.
-function Contact({ t }: PageProps) {
-  return (
-    <>
-      <label><span>{t("Full name")}</span><input name="name" type="text" autoComplete="name" required /></label>
-      <label><span>{t("Company")}</span><input name="company" type="text" autoComplete="organization" /></label>
-      <label><span>{t("Email")}</span><input name="email" type="email" autoComplete="email" dir="ltr" required /></label>
-      <label><span>{t("Phone / WhatsApp")}</span><input name="Phone" type="tel" autoComplete="tel" dir="ltr" placeholder="+971" required /></label>
-    </>
-  );
-}
-
 export function LanguageSamples({ t }: PageProps) {
   return (
     <main id="main" className={`${styles.page} ${styles.plain}`}>
@@ -145,7 +135,7 @@ export function LanguageSamples({ t }: PageProps) {
           <input type="hidden" name="product" value="samples" />
           <input type="hidden" name="language" value={t.lang} />
           <div className="t-form__inputsbox">
-            <Contact t={t} />
+            <ContactFields t={t} />
             <label><span>{t("Country")}</span><input name="country" type="text" autoComplete="country-name" required /></label>
             <label><span>{t("What would you like to taste?")}</span><textarea name="text" rows={4} placeholder={t("For example: matcha, chocolate, iced tea.")} /></label>
             <Agree t={t} />
@@ -158,49 +148,6 @@ export function LanguageSamples({ t }: PageProps) {
   );
 }
 
-const FORMATS = [
-  { value: "Private label premixes", title: "Our bases under your brand", text: "Choose from 24 product lines. From 300 pouches per flavour with your sticker." },
-  { value: "Custom product development", title: "A new drink from scratch", text: "Our lab develops the recipe. You taste pilot samples before production." },
-  { value: "Canned milk drinks", title: "Canned milk drinks", text: "Ready-to-drink matcha, chocolate and coffee with oat, coconut or dairy milk." },
-  { value: "R&D and contract manufacturing", title: "Contract manufacturing", text: "Exclusive formulas and production in the UAE with export documents." },
-];
-const STEPS = [
-  { title: "Brief", text: "Tell us the drink, the market and the target cost per cup." },
-  { title: "Samples", text: "The lab sends samples to taste on your bar." },
-  { title: "Pilot batch", text: "A small run to test with your team and guests." },
-  { title: "Production", text: "Full production in our factory in the UAE, from 15 days." },
-];
-
-export function LanguagePrivateLabel({ t }: PageProps) {
-  return (
-    <main id="main" className={`${styles.page} ${styles.plain}`}>
-      <section className={styles.section}>
-        <h1>{t("Drinks under your brand")}</h1>
-        <p className={styles.lead}>{t("We develop and make drink bases for your brand, from the first idea to the packed product. Minimum order 500 kg per new product, launch from 15 days.")}</p>
-        <ul className={styles.business}>{FORMATS.map((item) => <li key={item.value}><h2>{t(item.title)}</h2><p>{t(item.text)}</p></li>)}</ul>
-      </section>
-      <section className={styles.section}>
-        <h2>{t("How it works")}</h2>
-        <ol className={styles.steps}>{STEPS.map((step) => <li key={step.title}><h3>{t(step.title)}</h3><p>{t(step.text)}</p></li>)}</ol>
-      </section>
-      <section id="brief" className={`${styles.section} ${styles.split}`}>
-        <div><h2>{t("Tell us about your drink")}</h2><p>{t("A few lines are enough. We will ask for the details ourselves.")}</p></div>
-        <form id="form1855232921" className={`t-form js-form-proccess ${styles.form}`}>
-          <input type="hidden" name="tildaspec-formname" value="Custom flavor for your brand" />
-          <input type="hidden" name="language" value={t.lang} />
-          <div className="t-form__inputsbox">
-            <Contact t={t} />
-            <label><span>{t("Format")}</span><select name="product">{FORMATS.map((item) => <option key={item.value} value={item.value}>{t(item.title)}</option>)}</select></label>
-            <label><span>{t("Your drink, market and volume")}</span><textarea name="text" rows={5} /></label>
-            <Agree t={t} />
-            <button type="submit" className="ds-btn-primary">{t("Send the request")}</button>
-          </div>
-          <div className={`js-successbox t-form__successbox ${styles.success}`} style={{ display: "none" }} role="status">{t("Thank you. We have your request and will write to you.")}</div>
-        </form>
-      </section>
-    </main>
-  );
-}
 
 export function LanguageContacts({ t }: PageProps) {
   const { sales, export: exportDesk, office } = SITE_FACTS.phones;
