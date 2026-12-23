@@ -204,15 +204,15 @@ async function runViewport(label, viewport) {
     await visit("/private-labeling");
     const form = page.locator("#form1855232921");
     await waitForLeadBridge(form);
-    await page.locator("#private-label-formats").getByRole("link").filter({ has: page.getByRole("heading", { name: "Custom product development" }) }).click();
-    await page.waitForFunction(() => document.querySelector('#form1855232921 select[name="product"]')?.value === "Custom product development");
-    check(await form.locator('select[name="product"]').inputValue() === "Custom product development", `${label} private label: chosen format fills brief`);
+    await page.locator("#batch").getByRole("link", { name: "Send these numbers" }).click();
+    check(/^5 outlets, 30 cups a day/.test(await form.locator('textarea[name="text"]').inputValue()), `${label} private label: calculator fills the brief`);
+    await form.locator('select[name="product"]').selectOption("Our own flavour");
     await completeIdentity(form);
     await form.locator('input[name="company"]').fill("THE BASE QA");
-    await form.locator('textarea[name="text"]').fill("Develop a low-sugar cafe beverage in cans.");
+    await form.locator('textarea[name="text"]').fill("Develop a low-sugar cafe beverage.");
     const lead = await failedSubmit(form, "/private-labeling");
     check(lead?.formType === "custom-flavour" && lead?.formName === "Custom flavor for your brand", `${label} private label: preserved Tilda form contract`);
-    check(lead?.product === "Custom product development" && lead?.company === "THE BASE QA" && lead?.message === "Develop a low-sugar cafe beverage in cans.", `${label} private label: selected format, company and brief submitted`);
+    check(lead?.product === "Our own flavour" && lead?.company === "THE BASE QA" && lead?.message === "Develop a low-sugar cafe beverage.", `${label} private label: selected need, company and brief submitted`);
   });
 
   await caseOf("about", async () => {
