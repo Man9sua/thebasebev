@@ -13,6 +13,7 @@ import styles from "./SiteMenu.module.css";
 import { WhatsAppIcon } from "./Icons";
 
 const SECONDARY = [
+  { label: "Quick order", href: "/quick-order" },
   { label: "Shop all", href: SHOP_URL },
   { label: "Recipes", href: "/recipes" },
   { label: "Showroom", href: "/showroom" },

@@ -564,3 +564,6 @@
 .gallery .frame:not(.frameMain) { border: 1px solid var(--ds-line); border-radius: 8px; }
 .gallery .currentThumb { border-color: var(--sku-ink); }
 .pairedThumb { background: var(--ds-white); }
+
+/* A question, not a third way to buy: quieter than the two buttons above it. */
+.actions .ask { grid-column: 1 / -1; width: 100%; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--ds-ink); font: inherit; font-size: 16px; text-align: center; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

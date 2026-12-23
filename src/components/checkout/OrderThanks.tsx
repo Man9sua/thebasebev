@@ -9,6 +9,7 @@ import { WhatsAppIcon } from "@/components/site/Icons";
 import { SITE_FACTS } from "@/content/site-facts";
 import { clearCart } from "@/lib/cart-store";
 import { consumePendingCheckout } from "@/lib/checkout-session";
+import { rememberOrder } from "@/lib/last-order";
 import { deliveryEstimate } from "@/lib/checkout-form";
 import { formatShopMoney, withVat } from "@/lib/shop-payment";
 import { combineShopBaskets } from "@/lib/shop-basket";
@@ -73,6 +74,11 @@ export function OrderThanks() {
     });
   }, [confirmed, receipt, sessionId]);
 
+  // Paid: kept on this device so the café can repeat it from Quick order.
+  useEffect(() => {
+    if (confirmed && receipt?.kind === "products") rememberOrder(sessionId, receipt.items);
+  }, [confirmed, receipt, sessionId]);
+
   // Paid: the basket that was checked out is emptied.
   useEffect(() => {
     if (!confirmed || !receipt || !cart.ready || !sampleCart.ready) return;
@@ -112,6 +118,7 @@ export function OrderThanks() {
                 <li key={`${item.slug}-${item.flavor}`}><span>{item.name}</span><span>x {item.quantity}</span></li>
               ))}
             </ul>
+            {receipt?.kind === "products" && <p className={styles.note}>Need the same again? Open <SiteLink href={`/${country}/quick-order`}>Quick order</SiteLink> on this device and press Repeat last order.</p>}
             <p className={styles.note}>Questions about delivery or the invoice? Message us on WhatsApp with your order number.</p>
             <div className={styles.actions}>
               <a className="ds-btn-primary" href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(whatsappText)}`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> WhatsApp us about this order</a>
