@@ -11,11 +11,11 @@
   "packGrams": 100,
   "gtin": null,
   "description": [
-    "Tea Green 100 × 1 g: 1 g tea base, 100 cups from one 100 × 1 g sachets.",
+    "Tea Green 100 × 1 g: 1 g sachet + 250 to 300 ml hot water, 100 cups from one 100 × 1 g sachets.",
     "Shelf life 18 months."
   ],
   "numbers": {
-    "dose": "1 g tea base",
+    "dose": "1 g sachet + 250 to 300 ml hot water",
     "cupsPerPack": "100 cups",
     "prepTime": "30 sec",
     "shelfLife": "18 months"

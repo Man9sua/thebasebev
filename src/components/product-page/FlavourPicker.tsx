@@ -25,14 +25,14 @@ export type FlavourOption = {
   numbers: readonly (readonly [value: string, label: string])[];
 };
 
-type Props = { line: string; lineName: string; options: readonly FlavourOption[]; act: string; dark: string; hero: string };
+type Props = { line: string; lineName: string; options: readonly FlavourOption[]; pack: string; portion: string; act: string; dark: string; hero: string };
 
 const never = () => () => {};
 // The page is built ahead of time, so the date is worked out in the browser.
 const arrival = () => `Arrives ${deliveryEstimate().label}`;
 
 // Choose, see the price, buy: one block, no page change between flavours.
-export function FlavourPicker({ line, lineName, options, act, dark, hero }: Props) {
+export function FlavourPicker({ line, lineName, options, pack, portion, act, dark, hero }: Props) {
   const group = useId();
   const router = useRouter();
   const cart = useCart();
@@ -72,7 +72,7 @@ export function FlavourPicker({ line, lineName, options, act, dark, hero }: Prop
         {option.image && (
           // eslint-disable-next-line @next/next/no-img-element -- pre-sized pack front
           <img key={option.image.src} src={option.image.src} srcSet={option.image.srcSet} sizes="(max-width: 767px) 80vw, 44vw" width={1200} height={1200}
-            alt={`${title}, 500 g pouch`} className={option.image.pouch ? styles.pouch : undefined} loading="lazy" decoding="async" />
+            alt={`${title}, ${pack}`} className={option.image.pouch ? styles.pouch : undefined} loading="lazy" decoding="async" />
         )}
         <dl className={styles.numbers}>
           {option.numbers.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
@@ -93,7 +93,7 @@ export function FlavourPicker({ line, lineName, options, act, dark, hero }: Prop
                 <span className={styles.label}>{item.label}</span>
                 <span className={styles.price}>{item.price}</span>
               </label>
-              <span className={styles.cup}>{item.perCup ? `${item.perCup} per cup` : "500 g pouch"}</span>
+              <span className={styles.cup}>{item.perCup ? `${item.perCup} per ${portion}` : pack}</span>
               <SiteLink href={item.href} className={styles.details} aria-label={`Details: ${item.name}`}>Details</SiteLink>
             </div>
           ))}

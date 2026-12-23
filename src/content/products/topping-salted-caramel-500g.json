@@ -12,8 +12,8 @@
   "gtin": null,
   "description": [],
   "numbers": {
-    "dose": "100 g toppings base + 200 ml milk",
-    "cupsPerPack": "45 cups",
+    "dose": "50 g topping base + 250 ml milk",
+    "cupsPerPack": "60 servings",
     "prepTime": "1 min",
     "shelfLife": "18 months"
   },
