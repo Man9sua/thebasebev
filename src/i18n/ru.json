@@ -1008,6 +1008,8 @@
   "Contains: {x}.": "Содержит: {x}.",
   "May contain traces of: {x}.": "Может содержать следы: {x}.",
   "Ingredients and allergens": "Состав и аллергены",
-  "What a client says": "Что говорит клиент"
+  "What a client says": "Что говорит клиент",
+  "Payment methods": "Способы оплаты",
+  "Secure card payments via Stripe. Bank transfer available for invoices.": "Безопасная оплата картой через Stripe. По счёту можно оплатить банковским переводом."
  }
 }

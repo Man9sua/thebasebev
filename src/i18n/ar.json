@@ -1008,6 +1008,8 @@
   "Contains: {x}.": "يحتوي على: {x}.",
   "May contain traces of: {x}.": "قد يحتوي على آثار من: {x}.",
   "Ingredients and allergens": "المكوّنات ومسببات الحساسية",
-  "What a client says": "ماذا يقول عميلنا"
+  "What a client says": "ماذا يقول عميلنا",
+  "Payment methods": "طرق الدفع",
+  "Secure card payments via Stripe. Bank transfer available for invoices.": "دفع آمن بالبطاقة عبر Stripe. التحويل البنكي متاح للفواتير."
  }
 }
