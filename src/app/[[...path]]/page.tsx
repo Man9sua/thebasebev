@@ -82,6 +82,7 @@ import {
   SITE_ORIGIN,
   withoutLegacyRecords,
 } from "@/lib/site-pages";
+import { SITE_FACTS } from "@/content/site-facts";
 
 type RouteProps = {
   params: Promise<{ path?: string[] }>;
@@ -315,7 +316,7 @@ async function routeMetadata({ params }: RouteProps): Promise<Metadata> {
       "geo.placename": "Dubai, United Arab Emirates",
       "business:contact_data:locality": "Dubai",
       "business:contact_data:country_name": "United Arab Emirates",
-      "business:contact_data:phone_number": "+971529660133",
+      "business:contact_data:phone_number": SITE_FACTS.phones.sales.e164,
     },
   };
 }

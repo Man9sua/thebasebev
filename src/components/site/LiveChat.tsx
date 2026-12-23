@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 
+import { whenIdle } from "@/lib/when-idle";
+
 /**
  * The Odoo live chat bubble.
  *
@@ -20,8 +22,6 @@ const LIVE_CHAT_SCRIPTS = [
   `${ODOO_ORIGIN}/im_livechat/assets_embed.js`,
 ];
 const PRODUCTION_HOSTS = new Set(["thebasebev.com", "www.thebasebev.com"]);
-const LOAD_DELAY_MS = 3000;
-const INTERACTION_EVENTS = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
 
 function appendScript(src: string) {
   return new Promise<void>((resolve, reject) => {
@@ -36,24 +36,6 @@ function appendScript(src: string) {
     script.addEventListener("error", () => reject(new Error(src)), { once: true });
     document.head.append(script);
   });
-}
-
-function whenIdle(load: () => void) {
-  let done = false;
-  const run = () => {
-    if (done) return;
-    done = true;
-    window.clearTimeout(timer);
-    INTERACTION_EVENTS.forEach((type) => window.removeEventListener(type, run));
-    load();
-  };
-  const timer = window.setTimeout(run, LOAD_DELAY_MS);
-  INTERACTION_EVENTS.forEach((type) => window.addEventListener(type, run, { once: true, passive: true }));
-  return () => {
-    done = true;
-    window.clearTimeout(timer);
-    INTERACTION_EVENTS.forEach((type) => window.removeEventListener(type, run));
-  };
 }
 
 export function LiveChat() {

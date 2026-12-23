@@ -3,6 +3,7 @@ import { ThankYouLead } from "@/components/thanks/ThankYouLead";
 import { ZOOM_BOOKING_URL } from "@/components/site/ZoomCallBlock";
 import { TastingRecipe } from "./TastingRecipe";
 import styles from "./ThankYouPage.module.css";
+import { SITE_FACTS } from "@/content/site-facts";
 
 export function ThankYouPage() {
   return (
@@ -36,11 +37,11 @@ export function ThankYouPage() {
 
         <div className={styles.foot}>
           <span className={styles.footLabel}>Need it sooner?</span>
-          <a className={styles.footLink} href="mailto:sales@thebasebev.com">
-            sales@thebasebev.com
+          <a className={styles.footLink} href={`mailto:${SITE_FACTS.email}`}>
+            {SITE_FACTS.email}
           </a>
-          <a className={styles.footLink} href="tel:+971529660133">
-            +971 52 966 0133
+          <a className={styles.footLink} href={`tel:${SITE_FACTS.phones.sales.e164}`}>
+            {SITE_FACTS.phones.sales.label}
           </a>
           <SiteLink href="/" className={`${styles.footLink} ${styles.home}`}>
             Back to home

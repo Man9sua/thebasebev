@@ -43,7 +43,7 @@ export function ContactPlaces() {
             <>
               <p>Taste the bases, see the packs and work on your menu with our team.</p>
               <p className={styles.address}>{SITE_FACTS.showroom.address}</p>
-              <p className={styles.address}>Monday to Saturday, 9:00 to 18:00. Closed on Sunday.</p>
+              <p className={styles.address}>{SITE_FACTS.showroom.hoursSentence}. Closed on Sunday.</p>
               <div className={styles.actions}>
                 <SiteLink href="/showroom" className="ds-btn ds-btn-primary">Book a tasting</SiteLink>
                 <a

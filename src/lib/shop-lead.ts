@@ -7,6 +7,7 @@ import { defaultFormName } from "./lead-forms";
 import { MAX_MESSAGE_LENGTH, MAX_SHORT_TEXT_LENGTH, validateLeadPayload } from "./leads";
 import { trackEvent } from "./tracking";
 import { formatShopMoney, getShopQuote, getShopUnitAmount, shopItemKind } from "./shop-payment";
+import { SITE_FACTS } from "@/content/site-facts";
 
 export type ShopCustomer = {
   name: string; email: string; phone: string;
@@ -80,7 +81,7 @@ export async function submitShopQuoteRequest(input: ShopQuoteRequest): Promise<{
       trackEvent("generate_lead", { form_type: formType, product: payload.product, country: input.country, page_path: window.location.pathname });
       return { ok: true };
     }
-    return { ok: false, message: "Your request could not be delivered. Please try again or contact sales@thebasebev.com." };
+    return { ok: false, message: `Your request could not be delivered. Please try again or contact ${SITE_FACTS.email}.` };
   } catch (reason) {
     // After a timeout the request may still have landed, so we do not invite a
     // second one: a duplicate enquiry wastes the manager's morning.
