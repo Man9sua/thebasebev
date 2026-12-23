@@ -59,7 +59,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className={styles.band} aria-labelledby="about-path">
+      <section className={styles.band} data-wave aria-labelledby="about-path">
         <h2 id="about-path">From your idea to your bar</h2>
         <ol className={styles.path}>
           {PATH.map((step) => <li key={step.title} id={step.id}><h3>{step.title}</h3><p>{step.text}</p></li>)}

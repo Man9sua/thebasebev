@@ -14,7 +14,7 @@ export function CareersSection({ standalone = false }: { standalone?: boolean })
   const Heading = standalone ? "h1" : "h2";
 
   return (
-    <section id="careers" className={`${styles.section} ${standalone ? styles.standalone : ""}`} aria-labelledby="careers-title" data-surface="dark">
+    <section id="careers" className={`${styles.section} ${standalone ? styles.standalone : ""}`} aria-labelledby="careers-title" data-surface="dark" data-wave={standalone ? undefined : ""}>
       <div className={styles.inner}>
         <div className={styles.copy}>
           <Heading id="careers-title">Build The Base with us</Heading>
