@@ -343,8 +343,8 @@ const REMOVED_BODY_RECORDS: Record<string, readonly string[]> = {
 // triggers link to /contacts with the matching request type.
 const POPUP_TARGETS: Readonly<Record<string, string>> = {
   "#form": "/contacts?type=order",
-  "#flavor": "/contacts?type=private-label",
-  "#brand-flavor": "/contacts?type=private-label",
+  "#flavor": "/private-labeling",
+  "#brand-flavor": "/private-labeling",
 };
 
 function retireLegacyPopups(source: string) {
@@ -595,7 +595,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
   },
   "/contacts": {
     title: "Contact The Base | Beverage Ingredients Supplier, Dubai",
-    description: "Wholesale orders, free samples, private label and distribution. Contact The Base in Dubai or book a tasting at our Al Quoz showroom, Mon to Sat 9:00 to 18:00.",
+    description: "Message The Base in Dubai on WhatsApp, call or send a request. Al Quoz showroom open Mon to Sat, 9:00 to 18:00.",
   },
   "/distributors": {
     title: "Become a Distributor of Beverage Ingredients | The Base",

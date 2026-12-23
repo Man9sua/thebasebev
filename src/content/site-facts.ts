@@ -57,6 +57,7 @@ export const SITE_FACTS = {
     city: "Dubai",
     country: "United Arab Emirates",
     hours: "Mon to Sat 9:00 to 18:00, Sunday closed",
+    directions: "https://maps.app.goo.gl/Yyp9hxTtiFChTNt3A",
     openingHours: ["Mo-Sa 09:00-18:00"],
   },
 } as const;

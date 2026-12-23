@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SITE_FACTS } from "@/content/site-facts";
 import { COMPANY } from "@/lib/site-config";
 import { publicPath } from "@/lib/site-paths";
 import { SiteLink } from "@/components/site/SiteLink";
 import styles from "./ShowroomPage.module.css";
 
-const DIRECTIONS_HREF = "https://maps.app.goo.gl/Yyp9hxTtiFChTNt3A";
 const MAP_EMBED = "https://www.google.com/maps?q=The+Base+showroom,+Al+Quoz+Industrial+Area+2,+Dubai&ll=25.1244211,55.2445616&z=14&hl=en&output=embed";
 
 const TIMES = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"] as const;
@@ -145,7 +145,7 @@ export function ShowroomPage({ cupPrice }: { cupPrice: string }) {
           <h2>How to find us</h2>
           <p>Al Quoz Industrial Area 2, Dubai, UAE</p>
           <p>Monday to Saturday, 9:00 to 18:00. Closed on Sunday.</p>
-          <a className="ds-btn-secondary ds-btn-sm" href={DIRECTIONS_HREF} target="_blank" rel="noopener">Get directions</a>
+          <a className="ds-btn-secondary ds-btn-sm" href={SITE_FACTS.showroom.directions} target="_blank" rel="noopener">Get directions</a>
         </div>
         <iframe className={styles.map} src={MAP_EMBED} title="Map: The Base showroom, Al Quoz Industrial Area 2, Dubai" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
       </div>

@@ -1,4 +1,5 @@
 import { SiteLink } from "@/components/site/SiteLink";
+import { ThankYouLead } from "@/components/thanks/ThankYouLead";
 import { ZOOM_BOOKING_URL } from "@/components/site/ZoomCallBlock";
 import { TastingRecipe } from "./TastingRecipe";
 import styles from "./ThankYouPage.module.css";
@@ -14,9 +15,7 @@ export function ThankYouPage() {
             Thank you
           </h1>
 
-          <p className={styles.lead}>
-            Your request is with our team. We reply within one business day by email or WhatsApp.
-          </p>
+          <ThankYouLead className={styles.lead} />
 
           <div className={styles.actions}>
             <a

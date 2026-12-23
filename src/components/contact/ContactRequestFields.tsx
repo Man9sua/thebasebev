@@ -1,18 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
+import { CONTACT_TYPE_EVENT, type ContactTypeKey } from "./contact-type-event";
 import styles from "./ContactPage.module.css";
 
 // One lead form for the whole site. The request type goes to the lead API as
 // "product" (same field the old Tilda popups used), so leads keep their routing.
 export const REQUEST_TYPES = [
-  { key: "order", label: "Order" },
-  { key: "existing-order", label: "Existing order" },
-  { key: "other", label: "Other" },
+  { key: "order", label: "Wholesale quote", product: "Order" },
+  { key: "existing-order", label: "Existing order", product: "Existing order" },
+  { key: "other", label: "Something else", product: "Other" },
 ] as const;
 
-type RequestKey = (typeof REQUEST_TYPES)[number]["key"];
+type RequestKey = ContactTypeKey;
 
 /**
  * Types this form used to carry, each of which now has a page that asks the
@@ -29,8 +30,8 @@ const MOVED: Readonly<Record<string, { href: string; label: string }>> = {
 };
 
 const PLACEHOLDERS: Record<RequestKey, string> = {
-  order: "Products, packs and quantities, delivery address.",
-  "existing-order": "What you would like to know about the order.",
+  order: "Products, quantities and delivery city.",
+  "existing-order": "What would you like to know or change?",
   other: "Tell us what you need.",
 };
 
@@ -43,6 +44,20 @@ export function ContactRequestFields() {
   const [request, setRequest] = useState("");
   const [orderNumber, setOrderNumber] = useState("");
   const [moved, setMoved] = useState<(typeof MOVED)[string] | null>(null);
+  const messageField = useRef<HTMLTextAreaElement>(null);
+
+  // A row of the reason list above chooses the type and hands over the cursor;
+  // the anchor it carries does the scrolling.
+  useEffect(() => {
+    const choose = (event: Event) => {
+      const picked = (event as CustomEvent<RequestKey>).detail;
+      if (!isRequestKey(picked)) return;
+      setType(picked);
+      messageField.current?.focus({ preventScroll: true });
+    };
+    window.addEventListener(CONTACT_TYPE_EVENT, choose);
+    return () => window.removeEventListener(CONTACT_TYPE_EVENT, choose);
+  }, []);
 
   // /contacts?type=order preselects the request type; blog links pass ?topic=.
   useEffect(() => {
@@ -57,7 +72,7 @@ export function ContactRequestFields() {
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
-  const label = REQUEST_TYPES.find((item) => item.key === type)?.label ?? "Order";
+  const product = REQUEST_TYPES.find((item) => item.key === type)?.product ?? "Order";
   const existing = type === "existing-order";
 
   const message = [
@@ -67,7 +82,7 @@ export function ContactRequestFields() {
 
   return (
     <>
-      <input type="hidden" name="product" value={label} />
+      <input type="hidden" name="product" value={product} />
       <input type="hidden" name="text" value={message} />
 
       <fieldset className={styles.chips}>
@@ -97,22 +112,25 @@ export function ContactRequestFields() {
 
       {existing && (
         <label className={styles.field}>
-          <span>Order number</span>
+          <span>Order number (optional)</span>
           <input
             name="order-number"
             type="text"
             autoComplete="off"
-            required
             value={orderNumber}
             onChange={(event) => setOrderNumber(event.target.value)}
-            placeholder="From your confirmation email or invoice"
+            aria-describedby="order-number-hint"
           />
+          <span id="order-number-hint" className={styles.hint}>
+            It is in your confirmation email or invoice. If you do not have it, leave this empty.
+          </span>
         </label>
       )}
 
       <label className={styles.field}>
-        <span>Your request</span>
+        <span>Your message</span>
         <textarea
+          ref={messageField}
           name="request"
           rows={4}
           required
