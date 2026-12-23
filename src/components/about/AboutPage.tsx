@@ -71,7 +71,7 @@ export function AboutPage() {
           <h2 id="about-chains">12+ large chains in the Middle East built their menu with us</h2>
           <p>We work on two things at once: what the guest orders and what each cup costs the chain. The recipe, the dose and the price per cup are agreed before the first delivery.</p>
           <p>Running one café? Order from one pouch. The recipe and the dose are the same.</p>
-          <SiteLink href="/contacts" className={styles.more}>Discuss your menu</SiteLink>
+          <SiteLink href="/for-chains" className={styles.more}>How we work with chains</SiteLink>
         </div>
         <div className={styles.sum}>
           <h3>Example: {CUP_EXAMPLE.cupsADay} matcha lattes a day</h3>
@@ -95,7 +95,7 @@ export function AboutPage() {
             {/* eslint-disable-next-line @next/next/no-img-element -- small pre-sized marks */}
             {CERTS.map((cert) => <img key={cert.file} src={`/images/line-pages/shared/cert-${cert.file}.webp`} alt={cert.alt} loading="lazy" decoding="async" />)}
           </p>
-          <SiteLink href="/certificates" className={styles.more}>See the certificates</SiteLink>
+          <SiteLink href="/factory" className={styles.more}>See how the factory works</SiteLink>
         </div>
       </section>
 

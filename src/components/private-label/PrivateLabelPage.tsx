@@ -3,9 +3,9 @@ import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { PageAnchor } from "@/components/site/PageAnchor";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
-import { LINE_PAGES } from "@/data/line-pages";
 import { BatchCheck } from "./BatchCheck";
 import { MenuBrief } from "./MenuBrief";
+import { SHELF, SHELF_DRINKS } from "./shelf";
 import styles from "./PrivateLabelPage.module.css";
 
 const ROUTE = "/private-labeling";
@@ -45,15 +45,6 @@ const STEPS = [
   { title: "We produce", text: "The factory makes and packs the batch. Launch from 15 days after you approve the sample.", give: "Your logo and label texts" },
   { title: "Your team learns", text: "Recipe cards for the bar and training for baristas, so the drink tastes the same on every shift.", give: "A date before the launch" },
 ] as const;
-
-// Real recipes from the line pages, made from one flavour of each base.
-const drinks = (line: string, count = 3) => LINE_PAGES[line].recipes.slice(0, count).map((recipe) => recipe.name);
-const SHELF = [
-  { pack: "Chocolate Classic", line: "chocolate", drinks: drinks("chocolate") },
-  { pack: "Matcha Classic", line: "matcha", drinks: drinks("matcha", 2) },
-  { pack: "Iced Tea Lemon", line: "iced-tea", drinks: drinks("iced-tea") },
-] as const;
-const SHELF_DRINKS = SHELF.reduce((sum, item) => sum + item.drinks.length, 0);
 
 const RESULT = [
   { title: "A tasted and approved drink", text: "You sign off the sample made on your own equipment." },

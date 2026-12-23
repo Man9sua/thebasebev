@@ -25,17 +25,53 @@
     "iced": null,
     "frappe": null
   },
-  "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "nutrition": [
+    {
+      "label": "Energy",
+      "per100g": "413.3 kcal",
+      "perServing": "124 kcal"
+    },
+    {
+      "label": "Fat",
+      "per100g": "10.7 g",
+      "perServing": "3.2 g"
+    },
+    {
+      "label": "Saturated fat",
+      "per100g": "9.1 g",
+      "perServing": "2.7 g"
+    },
+    {
+      "label": "Carbohydrates",
+      "per100g": "75.1 g",
+      "perServing": "22.5 g"
+    },
+    {
+      "label": "Sugars",
+      "per100g": "63.7 g",
+      "perServing": "19.1 g"
+    },
+    {
+      "label": "Protein",
+      "per100g": "2.9 g",
+      "perServing": "0.9 g"
+    },
+    {
+      "label": "Sodium",
+      "per100g": "90.2 mg",
+      "perServing": "27.1 mg"
+    }
+  ],
+  "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, milk protein), whey powder (milk), stabiliser (xanthan gum E415), acidity regulator (citric acid E330), natural and nature-identical flavourings, anticaking agent (silicon dioxide E551), sweetener (sucralose E955, 0.03%), colour (tartrazine E102, brilliant blue E133). This product contains colours that may have an adverse effect on activity and attention in children.",
+  "allergens": "Contains milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
-    "unitsPerCarton": null,
-    "cartonWeight": null,
-    "cartonSize": null,
-    "pallet": null
+    "unitsPerCarton": 20,
+    "cartonWeight": "10.85 kg",
+    "cartonSize": "357 × 257 × 275 mm",
+    "pallet": "54 cartons, 1,080 packs"
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/milkshake-honey-dew-500g.pdf",
   "faq": [
     {
       "q": "Can your milkshake base replace soft serve ice cream machines?",

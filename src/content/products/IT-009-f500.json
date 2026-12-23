@@ -25,17 +25,53 @@
     "iced": null,
     "frappe": null
   },
-  "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "nutrition": [
+    {
+      "label": "Energy",
+      "per100g": "350.6 kcal",
+      "perServing": "70.1 kcal"
+    },
+    {
+      "label": "Fat",
+      "per100g": "0 g",
+      "perServing": "0 g"
+    },
+    {
+      "label": "Saturated fat",
+      "per100g": "0 g",
+      "perServing": "0 g"
+    },
+    {
+      "label": "Carbohydrates",
+      "per100g": "89.6 g",
+      "perServing": "17.9 g"
+    },
+    {
+      "label": "Sugars",
+      "per100g": "87.3 g",
+      "perServing": "17.5 g"
+    },
+    {
+      "label": "Protein",
+      "per100g": "0.9 g",
+      "perServing": "0.2 g"
+    },
+    {
+      "label": "Sodium",
+      "per100g": "167.2 mg",
+      "perServing": "33.4 mg"
+    }
+  ],
+  "ingredients": "Sugar, fructose, instant green tea powder, natural extracts (lemon, mint), acidity regulator (citric acid E330, trisodium citrate E331), antioxidant (ascorbic acid E300), anticaking agent (silicon dioxide E551).",
+  "allergens": "May contain traces of milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
-    "unitsPerCarton": null,
-    "cartonWeight": null,
-    "cartonSize": null,
-    "pallet": null
+    "unitsPerCarton": 20,
+    "cartonWeight": "10.85 kg",
+    "cartonSize": "357 × 257 × 275 mm",
+    "pallet": "54 cartons, 1,080 packs"
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/iced-tea-green-500g.pdf",
   "faq": [
     {
       "q": "How does this solution solve the batch brewing spoilage problem?",

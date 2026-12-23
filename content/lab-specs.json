@@ -1,0 +1,2671 @@
+{
+ "source": "R&D lab: Amazon Product Data Request 08.12.26 and THE BASE SPECIFICATIONS (Partner Kit). Read 23 December 2026.",
+ "items": {
+  "CL-001-f500": {
+   "ingredients": "Sugar, whole milk powder, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), instant black tea powder, natural extract (cardamom), sweetener (sucralose E955, 0.02%), colour (sunset yellow E110)",
+   "allergens": "Contains milk.",
+   "serving_g": 25.0,
+   "nutrition": [
+    [
+     "Energy",
+     437.24,
+     "kcal"
+    ],
+    [
+     "Fat",
+     15.64,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     11.44,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     64.47,
+     "g"
+    ],
+    [
+     "Sugars",
+     52.46,
+     "g"
+    ],
+    [
+     "Protein",
+     10.52,
+     "g"
+    ],
+    [
+     "Sodium",
+     134.96,
+     "mg"
+    ]
+   ],
+   "colour_warning": true
+  },
+  "CL-002-f500": {
+   "ingredients": "Sugar, whole milk powder, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), instant black tea powder, natural extract (cardamom, ginger, cinnamon, cloves), sweetener (sucralose E955, 0.02%), colour (sunset yellow E110)",
+   "allergens": "Contains milk.",
+   "serving_g": 25.0,
+   "nutrition": [
+    [
+     "Energy",
+     436.46,
+     "kcal"
+    ],
+    [
+     "Fat",
+     15.64,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     11.44,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     64.27,
+     "g"
+    ],
+    [
+     "Sugars",
+     52.26,
+     "g"
+    ],
+    [
+     "Protein",
+     10.52,
+     "g"
+    ],
+    [
+     "Sodium",
+     134.96,
+     "mg"
+    ]
+   ],
+   "colour_warning": true
+  },
+  "CR-006-f500": {
+   "ingredients": "Sugar, fructose, acidity regulator (citric acid E330, trisodium citrate E331), antioxidant (ascorbic acid E300), natural extracts (lemon peel, mint), dietary fibre (citrus), nature-identical flavourings, anticaking agent (silicon dioxide E551), sweetener (sucralose E955, 0.05%)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 15.0,
+   "nutrition": [
+    [
+     "Energy",
+     330.16,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     85.17,
+     "g"
+    ],
+    [
+     "Sugars",
+     84.65,
+     "g"
+    ],
+    [
+     "Protein",
+     0.01,
+     "g"
+    ],
+    [
+     "Sodium",
+     215.28,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "CR-019-f500": {
+   "ingredients": "Sugar, fructose, acidity regulator (citric acid E330, trisodium citrate E331), natural extracts (lemon peel, rose, oregano), dietary fibre (citrus), anticaking agent (silicon dioxide E551), antioxidant (ascorbic acid E300), colour (beetroot extract E162), sweetener (sucralose E955, 0.05%)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 15.0,
+   "nutrition": [
+    [
+     "Energy",
+     345.86,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.03,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     88.83,
+     "g"
+    ],
+    [
+     "Sugars",
+     87.99,
+     "g"
+    ],
+    [
+     "Protein",
+     0.13,
+     "g"
+    ],
+    [
+     "Sodium",
+     222.1,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "CRL-001-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (guar gum E412), nature-identical flavourings, sweetener (sucralose E955, 0.02%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     433.19,
+     "kcal"
+    ],
+    [
+     "Fat",
+     17.5,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     15.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     67.25,
+     "g"
+    ],
+    [
+     "Sugars",
+     52.01,
+     "g"
+    ],
+    [
+     "Protein",
+     0.52,
+     "g"
+    ],
+    [
+     "Sodium",
+     25.57,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "CRL-003-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (carboxymethylcellulose E466), natural and nature-identical flavourings, sweetener (sucralose E955, 0.015%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     445.1,
+     "kcal"
+    ],
+    [
+     "Fat",
+     16.01,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     13.73,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     74.05,
+     "g"
+    ],
+    [
+     "Sugars",
+     60.32,
+     "g"
+    ],
+    [
+     "Protein",
+     0.46,
+     "g"
+    ],
+    [
+     "Sodium",
+     23.39,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "CRL-004-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (carboxymethylcellulose E466), natural and nature-identical flavourings, sweetener (sucralose E955, 0.015%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     442.27,
+     "kcal"
+    ],
+    [
+     "Fat",
+     16.03,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     13.74,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     73.27,
+     "g"
+    ],
+    [
+     "Sugars",
+     59.53,
+     "g"
+    ],
+    [
+     "Protein",
+     0.46,
+     "g"
+    ],
+    [
+     "Sodium",
+     23.4,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "CRL-005-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (carboxymethylcellulose E466), salt, natural and nature-identical flavourings, sweetener (sucralose E955, 0.015%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     437.43,
+     "kcal"
+    ],
+    [
+     "Fat",
+     16.03,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     13.74,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     72.02,
+     "g"
+    ],
+    [
+     "Sugars",
+     58.28,
+     "g"
+    ],
+    [
+     "Protein",
+     0.46,
+     "g"
+    ],
+    [
+     "Sodium",
+     507.87,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "CRL-006-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (carboxymethylcellulose E466), salt, natural and nature-identical flavourings, sweetener (sucralose E955, 0.015%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     435.42,
+     "kcal"
+    ],
+    [
+     "Fat",
+     16.01,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     13.73,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     71.55,
+     "g"
+    ],
+    [
+     "Sugars",
+     57.82,
+     "g"
+    ],
+    [
+     "Protein",
+     0.46,
+     "g"
+    ],
+    [
+     "Sodium",
+     604.73,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "CRL-007-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (carboxymethylcellulose E466), natural and nature-identical flavourings, sweetener (sucralose E955, 0.015%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     448.7,
+     "kcal"
+    ],
+    [
+     "Fat",
+     16.03,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     13.74,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     74.94,
+     "g"
+    ],
+    [
+     "Sugars",
+     61.2,
+     "g"
+    ],
+    [
+     "Protein",
+     0.46,
+     "g"
+    ],
+    [
+     "Sodium",
+     23.42,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "CRL-008-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (carboxymethylcellulose E466), natural and nature-identical flavourings, sweetener (sucralose E955, 0.015%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     447.88,
+     "kcal"
+    ],
+    [
+     "Fat",
+     16.03,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     13.74,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     74.72,
+     "g"
+    ],
+    [
+     "Sugars",
+     60.98,
+     "g"
+    ],
+    [
+     "Protein",
+     0.46,
+     "g"
+    ],
+    [
+     "Sodium",
+     23.42,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "FR-008-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (xanthan gum E415), maltodextrin, salt, natural and nature-identical flavourings, sweetener (sucralose E955, 0.025%)",
+   "allergens": "Contains milk.",
+   "serving_g": 35.0,
+   "nutrition": [
+    [
+     "Energy",
+     407.83,
+     "kcal"
+    ],
+    [
+     "Fat",
+     12.52,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     10.73,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     73.07,
+     "g"
+    ],
+    [
+     "Sugars",
+     58.69,
+     "g"
+    ],
+    [
+     "Protein",
+     0.56,
+     "g"
+    ],
+    [
+     "Sodium",
+     466.28,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "FR-009-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (xanthan gum E415), maltodextrin, natural and nature-identical flavourings, sweetener (sucralose E955, 0.03%)",
+   "allergens": "Contains milk.",
+   "serving_g": 35.0,
+   "nutrition": [
+    [
+     "Energy",
+     430.45,
+     "kcal"
+    ],
+    [
+     "Fat",
+     14.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     12.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     75.23,
+     "g"
+    ],
+    [
+     "Sugars",
+     60.67,
+     "g"
+    ],
+    [
+     "Protein",
+     0.52,
+     "g"
+    ],
+    [
+     "Sodium",
+     23.51,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "FR-018-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), spray-dried instant coffee powder, stabiliser (xanthan gum E415), maltodextrin, natural and nature-identical flavourings, sweetener (sucralose E955, 0.02%)",
+   "allergens": "Contains milk.",
+   "serving_g": 35.0,
+   "nutrition": [
+    [
+     "Energy",
+     406.14,
+     "kcal"
+    ],
+    [
+     "Fat",
+     14.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     12.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     68.95,
+     "g"
+    ],
+    [
+     "Sugars",
+     54.39,
+     "g"
+    ],
+    [
+     "Protein",
+     0.52,
+     "g"
+    ],
+    [
+     "Sodium",
+     23.46,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "IT-001-f500": {
+   "ingredients": "Sugar, fructose, instant black tea powder, natural lemon extract, acidity regulator (trisodium citrate E331), acid (citric acid E330), antioxidant (ascorbic acid E300), anticaking agent (silicon dioxide E551), nature-identical peach flavouring, colour (sunset yellow E110)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     354.86,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     90.99,
+     "g"
+    ],
+    [
+     "Sugars",
+     88.49,
+     "g"
+    ],
+    [
+     "Protein",
+     0.71,
+     "g"
+    ],
+    [
+     "Sodium",
+     166.88,
+     "mg"
+    ]
+   ],
+   "colour_warning": true
+  },
+  "IT-002-f500": {
+   "ingredients": "Sugar, fructose, instant black tea powder, natural lemon extract, acidity regulator (citric acid E330, trisodium citrate E331), antioxidant (ascorbic acid E300), anticaking agent (silicon dioxide E551)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     351.99,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     90.25,
+     "g"
+    ],
+    [
+     "Sugars",
+     87.75,
+     "g"
+    ],
+    [
+     "Protein",
+     0.71,
+     "g"
+    ],
+    [
+     "Sodium",
+     166.88,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "IT-009-f500": {
+   "ingredients": "Sugar, fructose, instant green tea powder, natural extracts (lemon, mint), acidity regulator (citric acid E330, trisodium citrate E331), antioxidant (ascorbic acid E300), anticaking agent (silicon dioxide E551)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     350.58,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     89.58,
+     "g"
+    ],
+    [
+     "Sugars",
+     87.25,
+     "g"
+    ],
+    [
+     "Protein",
+     0.89,
+     "g"
+    ],
+    [
+     "Sodium",
+     167.22,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "JM-002-f500": {
+   "ingredients": "Sugar, strawberry concentrated juice powder, maltodextrin, dextrose, natural black tea powder, dietary fibre (citrus), nature-identical flavourings, stabiliser (carboxymethylcellulose E466), anticaking agent (silicon dioxide E551), acidity regulator (citric acid E330, trisodium citrate E331), sweetener (sucralose E955, 0.05%), colour (allura red E129)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 15.0,
+   "nutrition": [
+    [
+     "Energy",
+     350.08,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.1,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.01,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     88.57,
+     "g"
+    ],
+    [
+     "Sugars",
+     81.14,
+     "g"
+    ],
+    [
+     "Protein",
+     1.08,
+     "g"
+    ],
+    [
+     "Sodium",
+     224.39,
+     "mg"
+    ]
+   ],
+   "colour_warning": true
+  },
+  "MS-001-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), whey powder (milk), stabiliser (xanthan gum E415), natural and nature-identical flavourings, anticaking agent (silicon dioxide E551), sweetener (sucralose E955, 0.03%)",
+   "allergens": "Contains milk.",
+   "serving_g": 30.0,
+   "nutrition": [
+    [
+     "Energy",
+     414.83,
+     "kcal"
+    ],
+    [
+     "Fat",
+     10.86,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     9.24,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     75.06,
+     "g"
+    ],
+    [
+     "Sugars",
+     63.57,
+     "g"
+    ],
+    [
+     "Protein",
+     2.91,
+     "g"
+    ],
+    [
+     "Sodium",
+     90.47,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "MS-002-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), whey powder (milk), stabiliser (xanthan gum E415), acidity regulator (citric acid E330), natural and nature-identical flavourings, anticaking agent (silicon dioxide E551), sweetener (sucralose E955, 0.03%), colour (allura red E129)",
+   "allergens": "Contains milk.",
+   "serving_g": 30.0,
+   "nutrition": [
+    [
+     "Energy",
+     410.47,
+     "kcal"
+    ],
+    [
+     "Fat",
+     10.58,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     9.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     74.65,
+     "g"
+    ],
+    [
+     "Sugars",
+     63.4,
+     "g"
+    ],
+    [
+     "Protein",
+     2.91,
+     "g"
+    ],
+    [
+     "Sodium",
+     90.07,
+     "mg"
+    ]
+   ],
+   "colour_warning": true
+  },
+  "MS-005-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), whey powder (milk), stabiliser (xanthan gum E415), acidity regulator (citric acid E330), natural and nature-identical flavourings, anticaking agent (silicon dioxide E551), sweetener (sucralose E955, 0.03%), colour (tartrazine E102, sunset yellow E110)",
+   "allergens": "Contains milk.",
+   "serving_g": 30.0,
+   "nutrition": [
+    [
+     "Energy",
+     413.3,
+     "kcal"
+    ],
+    [
+     "Fat",
+     10.7,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     9.1,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     75.08,
+     "g"
+    ],
+    [
+     "Sugars",
+     63.73,
+     "g"
+    ],
+    [
+     "Protein",
+     2.91,
+     "g"
+    ],
+    [
+     "Sodium",
+     90.24,
+     "mg"
+    ]
+   ],
+   "colour_warning": true
+  },
+  "MS-006-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, milk protein), whey powder (milk), stabiliser (xanthan gum E415), acidity regulator (citric acid E330), natural and nature-identical flavourings, anticaking agent (silicon dioxide E551), sweetener (sucralose E955, 0.03%), colour (tartrazine E102, brilliant blue E133)",
+   "allergens": "Contains milk.",
+   "serving_g": 30.0,
+   "nutrition": [
+    [
+     "Energy",
+     413.27,
+     "kcal"
+    ],
+    [
+     "Fat",
+     10.7,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     9.1,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     75.08,
+     "g"
+    ],
+    [
+     "Sugars",
+     63.73,
+     "g"
+    ],
+    [
+     "Protein",
+     2.91,
+     "g"
+    ],
+    [
+     "Sodium",
+     90.24,
+     "mg"
+    ]
+   ],
+   "colour_warning": true
+  },
+  "MS-007-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), whey powder (milk), stabiliser (xanthan gum E415), acidity regulator (citric acid E330), natural and nature-identical flavourings, anticaking agent (silicon dioxide E551), sweetener (sucralose E955, 0.03%), colour (tartrazine E102, caramel E150d)",
+   "allergens": "Contains milk.",
+   "serving_g": 30.0,
+   "nutrition": [
+    [
+     "Energy",
+     407.76,
+     "kcal"
+    ],
+    [
+     "Fat",
+     10.11,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     8.59,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     75.2,
+     "g"
+    ],
+    [
+     "Sugars",
+     64.6,
+     "g"
+    ],
+    [
+     "Protein",
+     2.87,
+     "g"
+    ],
+    [
+     "Sodium",
+     88.92,
+     "mg"
+    ]
+   ],
+   "colour_warning": true
+  },
+  "MS-010-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), whey powder (milk), stabiliser (xanthan gum E415), acidity regulator (citric acid E330), natural and nature-identical flavourings, anticaking agent (silicon dioxide E551), sweetener (sucralose E955, 0.03%)",
+   "allergens": "Contains milk.",
+   "serving_g": 30.0,
+   "nutrition": [
+    [
+     "Energy",
+     391.68,
+     "kcal"
+    ],
+    [
+     "Fat",
+     10.11,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     8.59,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     71.05,
+     "g"
+    ],
+    [
+     "Sugars",
+     60.47,
+     "g"
+    ],
+    [
+     "Protein",
+     2.87,
+     "g"
+    ],
+    [
+     "Sodium",
+     418.83,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "MS-014-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), whey powder (milk), dates powder, stabiliser (xanthan gum E415), acidity regulator (citric acid E330), natural and nature-identical flavourings, anticaking agent (silicon dioxide E551), sweetener (sucralose E955, 0.03%)",
+   "allergens": "Contains milk.",
+   "serving_g": 30.0,
+   "nutrition": [
+    [
+     "Energy",
+     384.32,
+     "kcal"
+    ],
+    [
+     "Fat",
+     7.15,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     5.65,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     71.05,
+     "g"
+    ],
+    [
+     "Sugars",
+     58.71,
+     "g"
+    ],
+    [
+     "Protein",
+     4.3,
+     "g"
+    ],
+    [
+     "Sodium",
+     171.63,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "MS-023-f500": {
+   "ingredients": "Sugar, cookie crumbs (wheat flour, sugar, glucose syrup, hydrogenated vegetable oil (palm), cocoa powder, cocoa paste, emulsifier (soy lecithin), raising agents (ammonium and sodium bicarbonate), salt), non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), whey powder (milk), alkalised cocoa powder, stabiliser (xanthan gum E415), natural and nature-identical flavourings, anticaking agent (silicon dioxide E551), sweetener (sucralose E955, 0.02%)",
+   "allergens": "Contains milk, wheat and soy.",
+   "serving_g": null,
+   "nutrition": [
+    [
+     "Energy",
+     410.96,
+     "kcal"
+    ],
+    [
+     "Fat",
+     11.03,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     7.17,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     73.72,
+     "g"
+    ],
+    [
+     "Sugars",
+     59.49,
+     "g"
+    ],
+    [
+     "Protein",
+     3.31,
+     "g"
+    ],
+    [
+     "Sodium",
+     52.46,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "MT-001-f500": {
+   "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, natural butterfly pea powder, natural lemongrass extract, nature-identical flavourings, stabiliser (guar gum E412), sweetener (sucralose E955, 0.02%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     440.37,
+     "kcal"
+    ],
+    [
+     "Fat",
+     19.86,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     17.03,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     63.05,
+     "g"
+    ],
+    [
+     "Sugars",
+     45.82,
+     "g"
+    ],
+    [
+     "Protein",
+     0.58,
+     "g"
+    ],
+    [
+     "Sodium",
+     28.84,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "MT-002-f500": {
+   "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, natural matcha powder, nature-identical flavourings, stabiliser (guar gum E412), sweetener (sucralose E955, 0.02%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     451.37,
+     "kcal"
+    ],
+    [
+     "Fat",
+     18.38,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     15.25,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     66.92,
+     "g"
+    ],
+    [
+     "Sugars",
+     46.85,
+     "g"
+    ],
+    [
+     "Protein",
+     4.26,
+     "g"
+    ],
+    [
+     "Sodium",
+     29.24,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "MT-003-f500": {
+   "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, natural matcha powder, nature-identical flavourings, stabiliser (guar gum E412), sweetener (sucralose E955, 0.02%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     442.45,
+     "kcal"
+    ],
+    [
+     "Fat",
+     18.62,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     15.52,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     64.32,
+     "g"
+    ],
+    [
+     "Sugars",
+     44.53,
+     "g"
+    ],
+    [
+     "Protein",
+     3.82,
+     "g"
+    ],
+    [
+     "Sodium",
+     29.27,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "MT-004-f500": {
+   "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, natural dragon fruit extract, natural beetroot concentrated juice powder, nature-identical flavourings, stabiliser (guar gum E412), sweetener (sucralose E955, 0.01%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     464.32,
+     "kcal"
+    ],
+    [
+     "Fat",
+     19.72,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     16.82,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     68.27,
+     "g"
+    ],
+    [
+     "Sugars",
+     50.07,
+     "g"
+    ],
+    [
+     "Protein",
+     1.05,
+     "g"
+    ],
+    [
+     "Sodium",
+     29.27,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "MT-007-f500": {
+   "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, natural matcha powder, nature-identical flavourings, stabiliser (guar gum E412), sweetener (sucralose E955, 0.02%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     451.11,
+     "kcal"
+    ],
+    [
+     "Fat",
+     18.62,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     15.52,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     66.56,
+     "g"
+    ],
+    [
+     "Sugars",
+     46.77,
+     "g"
+    ],
+    [
+     "Protein",
+     3.82,
+     "g"
+    ],
+    [
+     "Sodium",
+     29.29,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "MT-008-f500": {
+   "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, natural matcha powder, nature-identical flavourings, stabiliser (guar gum E412), sweetener (sucralose E955, 0.02%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     446.32,
+     "kcal"
+    ],
+    [
+     "Fat",
+     18.62,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     15.52,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     65.32,
+     "g"
+    ],
+    [
+     "Sugars",
+     45.53,
+     "g"
+    ],
+    [
+     "Protein",
+     3.82,
+     "g"
+    ],
+    [
+     "Sodium",
+     29.28,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "MT-011-f500": {
+   "ingredients": "Natural matcha powder",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 3,
+   "nutrition": [
+    [
+     "Energy",
+     310,
+     "kcal"
+    ],
+    [
+     "Fat",
+     7,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     2,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     40,
+     "g"
+    ],
+    [
+     "Sugars",
+     1,
+     "g"
+    ],
+    [
+     "Protein",
+     30,
+     "g"
+    ],
+    [
+     "Sodium",
+     30,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "RF-004-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (carboxymethylcellulose E466), salt, natural and nature-identical flavourings, sweetener (sucralose E955, 0.015%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     437.43,
+     "kcal"
+    ],
+    [
+     "Fat",
+     16.03,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     13.74,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     72.02,
+     "g"
+    ],
+    [
+     "Sugars",
+     58.28,
+     "g"
+    ],
+    [
+     "Protein",
+     0.46,
+     "g"
+    ],
+    [
+     "Sodium",
+     507.87,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "RF-005-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (carboxymethylcellulose E466), natural and nature-identical flavourings, sweetener (sucralose E955, 0.015%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     442.27,
+     "kcal"
+    ],
+    [
+     "Fat",
+     16.03,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     13.74,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     73.27,
+     "g"
+    ],
+    [
+     "Sugars",
+     59.53,
+     "g"
+    ],
+    [
+     "Protein",
+     0.46,
+     "g"
+    ],
+    [
+     "Sodium",
+     23.4,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "RF-009-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (carboxymethylcellulose E466), natural and nature-identical flavourings, sweetener (sucralose E955, 0.015%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     437.56,
+     "kcal"
+    ],
+    [
+     "Fat",
+     15.75,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     13.5,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     72.77,
+     "g"
+    ],
+    [
+     "Sugars",
+     59.27,
+     "g"
+    ],
+    [
+     "Protein",
+     0.45,
+     "g"
+    ],
+    [
+     "Sodium",
+     23.0,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "RF-011-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (carboxymethylcellulose E466), natural and nature-identical flavourings, sweetener (sucralose E955, 0.015%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     448.7,
+     "kcal"
+    ],
+    [
+     "Fat",
+     16.03,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     13.74,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     74.94,
+     "g"
+    ],
+    [
+     "Sugars",
+     61.2,
+     "g"
+    ],
+    [
+     "Protein",
+     0.46,
+     "g"
+    ],
+    [
+     "Sodium",
+     23.42,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "RF-015-f500": {
+   "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), stabiliser (guar gum E412), natural and nature-identical flavourings, sweetener (sucralose E955, 0.071%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     405.97,
+     "kcal"
+    ],
+    [
+     "Fat",
+     14.72,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     12.62,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     67.32,
+     "g"
+    ],
+    [
+     "Sugars",
+     54.41,
+     "g"
+    ],
+    [
+     "Protein",
+     0.44,
+     "g"
+    ],
+    [
+     "Sodium",
+     21.67,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "SF-001-s1-dp100": {
+   "ingredients": "Polydextrose, maltodextrin, nature-identical flavourings, anticaking agent (silicon dioxide E551)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 1.0,
+   "nutrition": [
+    [
+     "Energy",
+     200.0,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     100.0,
+     "g"
+    ],
+    [
+     "Sugars",
+     0.0,
+     "g"
+    ],
+    [
+     "Protein",
+     0.0,
+     "g"
+    ],
+    [
+     "Sodium",
+     1.0,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "SF-004-s1-dp100": {
+   "ingredients": "Polydextrose, maltodextrin, nature-identical flavourings, anticaking agent (silicon dioxide E551)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 1.0,
+   "nutrition": [
+    [
+     "Energy",
+     200.0,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     100.0,
+     "g"
+    ],
+    [
+     "Sugars",
+     0.0,
+     "g"
+    ],
+    [
+     "Protein",
+     0.0,
+     "g"
+    ],
+    [
+     "Sodium",
+     1.0,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "SF-007-s1-dp100": {
+   "ingredients": "Polydextrose, maltodextrin, nature-identical flavourings, anticaking agent (silicon dioxide E551)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 1.0,
+   "nutrition": [
+    [
+     "Energy",
+     200.0,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     100.0,
+     "g"
+    ],
+    [
+     "Sugars",
+     0.0,
+     "g"
+    ],
+    [
+     "Protein",
+     0.0,
+     "g"
+    ],
+    [
+     "Sodium",
+     1.0,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "SF-009-s1-dp100": {
+   "ingredients": "Polydextrose, maltodextrin, nature-identical flavourings, anticaking agent (silicon dioxide E551)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 1.0,
+   "nutrition": [
+    [
+     "Energy",
+     200.0,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     100.0,
+     "g"
+    ],
+    [
+     "Sugars",
+     0.0,
+     "g"
+    ],
+    [
+     "Protein",
+     0.0,
+     "g"
+    ],
+    [
+     "Sodium",
+     1.0,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "SF-010-s1-dp100": {
+   "ingredients": "Polydextrose, maltodextrin, nature-identical flavourings, anticaking agent (silicon dioxide E551)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 1.0,
+   "nutrition": [
+    [
+     "Energy",
+     200.0,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     100.0,
+     "g"
+    ],
+    [
+     "Sugars",
+     0.0,
+     "g"
+    ],
+    [
+     "Protein",
+     0.0,
+     "g"
+    ],
+    [
+     "Sodium",
+     1.0,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "SF-011-s1-dp100": {
+   "ingredients": "Polydextrose, maltodextrin, nature-identical flavourings, anticaking agent (silicon dioxide E551)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 1.0,
+   "nutrition": [
+    [
+     "Energy",
+     200.0,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     100.0,
+     "g"
+    ],
+    [
+     "Sugars",
+     0.0,
+     "g"
+    ],
+    [
+     "Protein",
+     0.0,
+     "g"
+    ],
+    [
+     "Sodium",
+     1.0,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "SF-012-s1-dp100": {
+   "ingredients": "Polydextrose, maltodextrin, nature-identical flavourings, anticaking agent (silicon dioxide E551)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 1.0,
+   "nutrition": [
+    [
+     "Energy",
+     200.0,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     100.0,
+     "g"
+    ],
+    [
+     "Sugars",
+     0.0,
+     "g"
+    ],
+    [
+     "Protein",
+     0.0,
+     "g"
+    ],
+    [
+     "Sodium",
+     1.0,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "SF-013-s1-dp100": {
+   "ingredients": "Polydextrose, maltodextrin, nature-identical flavourings, anticaking agent (silicon dioxide E551)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 1.0,
+   "nutrition": [
+    [
+     "Energy",
+     200.0,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     100.0,
+     "g"
+    ],
+    [
+     "Sugars",
+     0.0,
+     "g"
+    ],
+    [
+     "Protein",
+     0.0,
+     "g"
+    ],
+    [
+     "Sodium",
+     1.0,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "SF-014-s1-dp100": {
+   "ingredients": "Polydextrose, maltodextrin, nature-identical flavourings, anticaking agent (silicon dioxide E551)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 1.0,
+   "nutrition": [
+    [
+     "Energy",
+     200.0,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     100.0,
+     "g"
+    ],
+    [
+     "Sugars",
+     0.0,
+     "g"
+    ],
+    [
+     "Protein",
+     0.0,
+     "g"
+    ],
+    [
+     "Sodium",
+     1.0,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "SF-015-s1-dp100": {
+   "ingredients": "Polydextrose, maltodextrin, nature-identical flavourings, anticaking agent (silicon dioxide E551)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 1.0,
+   "nutrition": [
+    [
+     "Energy",
+     200.0,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     100.0,
+     "g"
+    ],
+    [
+     "Sugars",
+     0.0,
+     "g"
+    ],
+    [
+     "Protein",
+     0.0,
+     "g"
+    ],
+    [
+     "Sodium",
+     1.0,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "SS-001-f500": {
+   "ingredients": "Sugar, maltodextrin, nature-identical flavourings, sweetener (sucralose E955, 0.07%), stabiliser (guar gum E412, carboxymethylcellulose E466), colour (carmoisine E122, brilliant blue E133)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": null,
+   "nutrition": [
+    [
+     "Energy",
+     341.74,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     88.5,
+     "g"
+    ],
+    [
+     "Sugars",
+     85.35,
+     "g"
+    ],
+    [
+     "Protein",
+     0.05,
+     "g"
+    ],
+    [
+     "Sodium",
+     1.84,
+     "mg"
+    ]
+   ],
+   "colour_warning": true
+  },
+  "SS-002-f500": {
+   "ingredients": "Sugar, maltodextrin, nature-identical flavourings, sweetener (sucralose E955, 0.07%), stabiliser (guar gum E412, carboxymethylcellulose E466), colour (allura red E129)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": null,
+   "nutrition": [
+    [
+     "Energy",
+     356.33,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     92.15,
+     "g"
+    ],
+    [
+     "Sugars",
+     85.35,
+     "g"
+    ],
+    [
+     "Protein",
+     0.05,
+     "g"
+    ],
+    [
+     "Sodium",
+     2.61,
+     "mg"
+    ]
+   ],
+   "colour_warning": true
+  },
+  "SS-004-f500": {
+   "ingredients": "Sugar, maltodextrin, salt, nature-identical flavourings, sweetener (sucralose E955, 0.07%), stabiliser (guar gum E412, carboxymethylcellulose E466), colour (caramel E150d)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": null,
+   "nutrition": [
+    [
+     "Energy",
+     337.71,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     87.49,
+     "g"
+    ],
+    [
+     "Sugars",
+     85.35,
+     "g"
+    ],
+    [
+     "Protein",
+     0.05,
+     "g"
+    ],
+    [
+     "Sodium",
+     1551.95,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "SS-005-f500": {
+   "ingredients": "Sugar, maltodextrin, nature-identical flavourings, sweetener (sucralose E955, 0.07%), stabiliser (guar gum E412, carboxymethylcellulose E466), colour (sunset yellow E110)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": null,
+   "nutrition": [
+    [
+     "Energy",
+     356.71,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     92.24,
+     "g"
+    ],
+    [
+     "Sugars",
+     85.35,
+     "g"
+    ],
+    [
+     "Protein",
+     0.05,
+     "g"
+    ],
+    [
+     "Sodium",
+     2.63,
+     "mg"
+    ]
+   ],
+   "colour_warning": true
+  },
+  "SS-007-f500": {
+   "ingredients": "Sugar, maltodextrin, nature-identical flavourings, sweetener (sucralose E955, 0.07%), stabiliser (guar gum E412, carboxymethylcellulose E466)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": null,
+   "nutrition": [
+    [
+     "Energy",
+     353.29,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     91.39,
+     "g"
+    ],
+    [
+     "Sugars",
+     85.35,
+     "g"
+    ],
+    [
+     "Protein",
+     0.05,
+     "g"
+    ],
+    [
+     "Sodium",
+     2.45,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "SS-008-f500": {
+   "ingredients": "Sugar, maltodextrin, salt, nature-identical flavourings, sweetener (sucralose E955, 0.07%), stabiliser (guar gum E412, carboxymethylcellulose E466)",
+   "allergens": "May contain traces of milk.",
+   "serving_g": null,
+   "nutrition": [
+    [
+     "Energy",
+     364.69,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     94.24,
+     "g"
+    ],
+    [
+     "Sugars",
+     85.35,
+     "g"
+    ],
+    [
+     "Protein",
+     0.05,
+     "g"
+    ],
+    [
+     "Sodium",
+     2.63,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "TE-001-s1-dp100": {
+   "ingredients": "Instant jasmine tea",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 1.0,
+   "nutrition": [
+    [
+     "Energy",
+     300.0,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     60.0,
+     "g"
+    ],
+    [
+     "Sugars",
+     0.0,
+     "g"
+    ],
+    [
+     "Protein",
+     20.0,
+     "g"
+    ],
+    [
+     "Sodium",
+     30.0,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "TE-002-s1-dp100": {
+   "ingredients": "Instant black tea",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 1.0,
+   "nutrition": [
+    [
+     "Energy",
+     300.0,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     60.0,
+     "g"
+    ],
+    [
+     "Sugars",
+     0.0,
+     "g"
+    ],
+    [
+     "Protein",
+     20.0,
+     "g"
+    ],
+    [
+     "Sodium",
+     30.0,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "TE-003-s1-dp100": {
+   "ingredients": "Instant green tea",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 1.0,
+   "nutrition": [
+    [
+     "Energy",
+     300.0,
+     "kcal"
+    ],
+    [
+     "Fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     0.0,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     60.0,
+     "g"
+    ],
+    [
+     "Sugars",
+     0.0,
+     "g"
+    ],
+    [
+     "Protein",
+     20.0,
+     "g"
+    ],
+    [
+     "Sodium",
+     40.0,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "TP-001-f500": {
+   "ingredients": "Whipping powder (fully hydrogenated vegetable fat, glucose syrup solids, emulsifiers (mono- and diglycerides of fatty acids E471, acetic acid esters of mono- and diglycerides, propylene glycol esters of fatty acids), sugar, milk protein, stabilisers (carboxymethylcellulose E466, xanthan gum E415, guar gum E412)), non-dairy creamer (glucose syrup, fully hydrogenated vegetable oil, sodium caseinate from milk), maltodextrin, polydextrose, icing sugar, emulsifier (mono- and diglycerides of fatty acids E471), salt, nature-identical flavourings, anticaking agent (silicon dioxide E551)",
+   "allergens": "Contains milk.",
+   "serving_g": null,
+   "nutrition": [
+    [
+     "Energy",
+     525.0,
+     "kcal"
+    ],
+    [
+     "Fat",
+     34.7,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     31.6,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     53.2,
+     "g"
+    ],
+    [
+     "Sugars",
+     27.2,
+     "g"
+    ],
+    [
+     "Protein",
+     3.0,
+     "g"
+    ],
+    [
+     "Sodium",
+     450.0,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "VD-000-f500": {
+   "ingredients": "Maltodextrin, cocoa powder",
+   "allergens": "May contain traces of milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     363.5,
+     "kcal"
+    ],
+    [
+     "Fat",
+     3.48,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     2.14,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     82.58,
+     "g"
+    ],
+    [
+     "Sugars",
+     0.31,
+     "g"
+    ],
+    [
+     "Protein",
+     4.22,
+     "g"
+    ],
+    [
+     "Sodium",
+     27.85,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "VD-002-f500": {
+   "ingredients": "Whole milk powder, sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), cocoa powder, sweetener (sucralose E955, 0.04%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     427.22,
+     "kcal"
+    ],
+    [
+     "Fat",
+     16.48,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     11.03,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     60.38,
+     "g"
+    ],
+    [
+     "Sugars",
+     52.34,
+     "g"
+    ],
+    [
+     "Protein",
+     13.94,
+     "g"
+    ],
+    [
+     "Sodium",
+     166.6,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "VD-004-f500": {
+   "ingredients": "Sugar, whole milk powder, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), instant black tea powder, maltodextrin, natural extract (cardamom), sweetener (sucralose E955, 0.02%)",
+   "allergens": "Contains milk.",
+   "serving_g": 20.0,
+   "nutrition": [
+    [
+     "Energy",
+     437.61,
+     "kcal"
+    ],
+    [
+     "Fat",
+     15.38,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     10.48,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     63.07,
+     "g"
+    ],
+    [
+     "Sugars",
+     53.86,
+     "g"
+    ],
+    [
+     "Protein",
+     13.04,
+     "g"
+    ],
+    [
+     "Sodium",
+     175.16,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  },
+  "VD-006-f500": {
+   "ingredients": "Whole milk powder, sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), spray-dried coffee powder, stabiliser (carrageenan E407), nature-identical flavourings, salt, sweetener (sucralose E955, 0.08%)",
+   "allergens": "Contains milk.",
+   "serving_g": null,
+   "nutrition": [
+    [
+     "Energy",
+     425.18,
+     "kcal"
+    ],
+    [
+     "Fat",
+     15.73,
+     "g"
+    ],
+    [
+     "Saturated fat",
+     11.23,
+     "g"
+    ],
+    [
+     "Carbohydrates",
+     61.88,
+     "g"
+    ],
+    [
+     "Sugars",
+     56.88,
+     "g"
+    ],
+    [
+     "Protein",
+     9.7,
+     "g"
+    ],
+    [
+     "Sodium",
+     535.64,
+     "mg"
+    ]
+   ],
+   "colour_warning": false
+  }
+ }
+}

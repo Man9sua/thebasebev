@@ -571,3 +571,9 @@
 
 /* A question, not a third way to buy: quieter than the two buttons above it. */
 .actions .ask { grid-column: 1 / -1; width: 100%; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--ds-ink); font: inherit; font-size: 16px; text-align: center; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Ingredients are a sentence to read, so they take the text column instead of a narrow cell. */
+.facts { display: grid; gap: 16px; max-width: 760px; margin: 24px 0 0; }
+.facts dt { font-size: 16px; font-weight: 700; }
+.facts dd { margin: 4px 0 0; font-size: 16px; font-weight: 400; line-height: 1.55; }
+.specFile { margin-top: 24px; }
