@@ -13,6 +13,7 @@ import { RecipeBrowser } from "./RecipeBrowser";
 import { RecipeCard } from "./RecipeCard";
 import { RecipeView } from "./RecipeView";
 import styles from "./Recipes.module.css";
+import { SITE_FACTS } from "@/content/site-facts";
 
 // Photo order: the SKU's own pack shot, then the exact product photo from the blog
 // cards, then the line pack. A line pack of another flavour is never used.
@@ -40,7 +41,7 @@ function HelpBlock({ title }: { title: string }) {
     <section className={blogStyles.help} aria-labelledby="recipe-help-title">
       <div>
         <h2 id="recipe-help-title">Need help with your menu?</h2>
-        <p>We develop drinks for cafés and chains. Taste them at our Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.</p>
+        <p>We develop drinks for cafés and chains. Taste them at our Al Quoz showroom, {SITE_FACTS.showroom.hoursSentence}.</p>
       </div>
       <div className={blogStyles.helpActions}>
         <a className={blogStyles.helpPrimary} href={whatsAppHref(`Hi, I saw your recipe ${title} and need help with our drinks menu`)} target="_blank" rel="noreferrer noopener">

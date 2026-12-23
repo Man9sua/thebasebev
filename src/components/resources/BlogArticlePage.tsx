@@ -16,6 +16,7 @@ import type { BlogProductCardData } from "./BlogProductCard";
 import styles from "./BlogArticlePage.module.css";
 import { ChevronLeft } from "@/components/site/Icons";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
+import { SITE_FACTS } from "@/content/site-facts";
 
 export const BLOG_AUTHOR = {
   name: "The Base R&D Lab",
@@ -226,7 +227,7 @@ function HelpBlock({ title }: { title: string }) {
     <section className={styles.help} aria-labelledby="menu-help-title">
       <div>
         <h2 id="menu-help-title">Need help with your menu?</h2>
-        <p>We develop drinks for cafés and chains. Taste them at our Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.</p>
+        <p>We develop drinks for cafés and chains. Taste them at our Al Quoz showroom, {SITE_FACTS.showroom.hoursSentence}.</p>
       </div>
       <div className={styles.helpActions}>
         <a className={styles.helpPrimary} href={whatsAppHref(`Hi, I read your article ${title} and need help with our drinks menu`)} target="_blank" rel="noreferrer noopener">

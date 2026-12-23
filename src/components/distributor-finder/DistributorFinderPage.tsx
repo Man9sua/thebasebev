@@ -97,7 +97,7 @@ export function DistributorFinderPage() {
               <div><dt>Address</dt><dd>{uae ? "Showroom, Dubai, UAE" : "Details pending"}</dd></div>
               <div><dt>Working hours</dt><dd>{uae ? "Mon–Sat, 09:00–18:00 GST" : "Details pending"}</dd></div>
               <div><dt>Phone</dt><dd>{uae ? <a className={styles.contactLink} href={COMPANY.phoneHref}>{COMPANY.phone}</a> : "Contact the UAE team"}</dd></div>
-              <div><dt>Email</dt><dd>{uae ? <a className={styles.contactLink} href="mailto:sales@thebasebev.com">sales@thebasebev.com</a> : "Contact the UAE team"}</dd></div>
+              <div><dt>Email</dt><dd>{uae ? <a className={styles.contactLink} href={COMPANY.emailHref}>{COMPANY.email}</a> : "Contact the UAE team"}</dd></div>
             </dl>
             <div className={styles.actions}>
               <a

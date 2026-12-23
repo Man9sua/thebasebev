@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useCountryCode } from "@/components/site/useCountryCode";
+import { SITE_FACTS } from "@/content/site-facts";
 
 const DEFAULT = "Your request is with our team. We reply within one business day by email or WhatsApp.";
-const CONTACT_UAE = "Your message is with our team. We reply within an hour, Monday to Saturday, 9:00 to 18:00 Dubai time.";
+const CONTACT_UAE = `Your message is with our team. We reply within an hour, ${SITE_FACTS.showroom.hoursSentence} Dubai time.`;
 
 /**
  * What we promise after a form, matched to the form that was sent.

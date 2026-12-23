@@ -244,6 +244,20 @@ function readOrder(
   return { cartId, currency, total, items };
 }
 
+type LeadUtmFields = Pick<FirstTouchAttribution, LeadUtmKey>;
+
+/** The five utm_* fields, read in LEAD_UTM_KEYS order so issues keep their order. */
+function readUtmFields(
+  source: Record<string, unknown>,
+  issues: LeadValidationIssue[],
+): LeadUtmFields {
+  const fields = {} as LeadUtmFields;
+  for (const key of LEAD_UTM_KEYS) {
+    fields[key] = readNullableUtm(source, key, issues);
+  }
+  return fields;
+}
+
 export function createFirstTouchAttribution(
   landingPage: string,
   referrer: string,
@@ -257,15 +271,11 @@ export function createFirstTouchAttribution(
     }
   });
 
-  return {
-    landingPage,
-    referrer,
-    utm_source: query.get("utm_source") || null,
-    utm_medium: query.get("utm_medium") || null,
-    utm_campaign: query.get("utm_campaign") || null,
-    utm_content: query.get("utm_content") || null,
-    utm_term: query.get("utm_term") || null,
-  };
+  const utm = {} as LeadUtmFields;
+  for (const key of LEAD_UTM_KEYS) {
+    utm[key] = query.get(key) || null;
+  }
+  return { landingPage, referrer, ...utm };
 }
 
 export function parseFirstTouchAttribution(
@@ -276,29 +286,75 @@ export function parseFirstTouchAttribution(
   }
 
   const issues: LeadValidationIssue[] = [];
-  const landingPage = readRequiredString(
-    value,
-    "landingPage",
-    MAX_URL_LENGTH,
-    issues,
-  );
-  const referrer = readOptionalString(
-    value,
-    "referrer",
-    MAX_URL_LENGTH,
-    issues,
-  );
+  const landingPage = readRequiredString(value, "landingPage", MAX_URL_LENGTH, issues);
+  const referrer = readOptionalString(value, "referrer", MAX_URL_LENGTH, issues);
   const attribution: FirstTouchAttribution = {
     landingPage,
     referrer: referrer ?? "",
-    utm_source: readNullableUtm(value, "utm_source", issues),
-    utm_medium: readNullableUtm(value, "utm_medium", issues),
-    utm_campaign: readNullableUtm(value, "utm_campaign", issues),
-    utm_content: readNullableUtm(value, "utm_content", issues),
-    utm_term: readNullableUtm(value, "utm_term", issues),
+    ...readUtmFields(value, issues),
   };
 
   return issues.length === 0 && isHttpUrl(landingPage) ? attribution : null;
+}
+
+/**
+ * The form type comes from formType when the client sends one; legacy Tilda
+ * forms send only a form id or name, which resolve through lead-forms.
+ */
+function readFormType(
+  input: Record<string, unknown>,
+  formId: string | undefined,
+  formName: string | undefined,
+  issues: LeadValidationIssue[],
+): LeadFormType | null {
+  const requested = input.formType;
+  if (requested === undefined || requested === null || requested === "") {
+    const resolved = resolveLeadFormType(formId, formName);
+    if (!resolved) {
+      issues.push({ field: "formType", message: "formType is required" });
+    }
+    return resolved;
+  }
+  if (isLeadFormType(requested)) {
+    return requested;
+  }
+  issues.push({ field: "formType", message: "formType is not allowed" });
+  return null;
+}
+
+/** consent is optional, but when present it must be a real boolean. */
+function readConsent(
+  input: Record<string, unknown>,
+  issues: LeadValidationIssue[],
+): boolean | null {
+  const value = input.consent;
+  if (value === null || value === undefined) {
+    return null;
+  }
+  if (typeof value === "boolean") {
+    return value;
+  }
+  issues.push({ field: "consent", message: "consent must be boolean or null" });
+  return null;
+}
+
+/** Format checks for fields that are present; a missing field is reported by its reader. */
+function checkFormats(
+  fields: { email: string; landingPage: string; submissionPage: string; clientTimestamp: string },
+  issues: LeadValidationIssue[],
+): void {
+  if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
+    issues.push({ field: "email", message: "email is invalid" });
+  }
+  if (fields.landingPage && !isHttpUrl(fields.landingPage)) {
+    issues.push({ field: "landingPage", message: "landingPage is invalid" });
+  }
+  if (fields.submissionPage && !isHttpUrl(fields.submissionPage)) {
+    issues.push({ field: "submissionPage", message: "submissionPage is invalid" });
+  }
+  if (fields.clientTimestamp && !Number.isFinite(Date.parse(fields.clientTimestamp))) {
+    issues.push({ field: "clientTimestamp", message: "clientTimestamp is invalid" });
+  }
 }
 
 export function validateLeadPayload(input: unknown): LeadValidationResult {
@@ -310,91 +366,21 @@ export function validateLeadPayload(input: unknown): LeadValidationResult {
   }
 
   const issues: LeadValidationIssue[] = [];
-  const name = readRequiredString(
-    input,
-    "name",
-    MAX_SHORT_TEXT_LENGTH,
-    issues,
-  );
-  const email = readRequiredString(
-    input,
-    "email",
-    MAX_SHORT_TEXT_LENGTH,
-    issues,
-  ).toLowerCase();
-  const requestedType = input.formType;
+  const name = readRequiredString(input, "name", MAX_SHORT_TEXT_LENGTH, issues);
+  const email = readRequiredString(input, "email", MAX_SHORT_TEXT_LENGTH, issues).toLowerCase();
   const formId = readOptionalString(input, "formId", MAX_SHORT_TEXT_LENGTH, issues);
-  const requestedName = readOptionalString(
-    input,
-    "formName",
-    MAX_SHORT_TEXT_LENGTH,
-    issues,
-  );
-
-  let formType: LeadFormType | null = null;
-  if (requestedType === undefined || requestedType === null || requestedType === "") {
-    formType = resolveLeadFormType(formId, requestedName);
-    if (!formType) {
-      issues.push({ field: "formType", message: "formType is required" });
-    }
-  } else if (isLeadFormType(requestedType)) {
-    formType = requestedType;
-  } else {
-    issues.push({ field: "formType", message: "formType is not allowed" });
-  }
-
+  const requestedName = readOptionalString(input, "formName", MAX_SHORT_TEXT_LENGTH, issues);
+  const formType = readFormType(input, formId, requestedName, issues);
   const formName = requestedName ?? (formType ? defaultFormName(formType) : "");
-  const landingPage = readRequiredString(
-    input,
-    "landingPage",
-    MAX_URL_LENGTH,
-    issues,
-  );
-  const submissionPage = readRequiredString(
-    input,
-    "submissionPage",
-    MAX_URL_LENGTH,
-    issues,
-  );
-  const clientTimestamp = readRequiredString(
-    input,
-    "clientTimestamp",
-    64,
-    issues,
-  );
+  const landingPage = readRequiredString(input, "landingPage", MAX_URL_LENGTH, issues);
+  const submissionPage = readRequiredString(input, "submissionPage", MAX_URL_LENGTH, issues);
+  const clientTimestamp = readRequiredString(input, "clientTimestamp", 64, issues);
 
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    issues.push({ field: "email", message: "email is invalid" });
-  }
-  if (landingPage && !isHttpUrl(landingPage)) {
-    issues.push({ field: "landingPage", message: "landingPage is invalid" });
-  }
-  if (submissionPage && !isHttpUrl(submissionPage)) {
-    issues.push({
-      field: "submissionPage",
-      message: "submissionPage is invalid",
-    });
-  }
-  if (clientTimestamp && !Number.isFinite(Date.parse(clientTimestamp))) {
-    issues.push({
-      field: "clientTimestamp",
-      message: "clientTimestamp is invalid",
-    });
-  }
-
-  const consentValue = input.consent;
-  let consent: boolean | null = null;
-  if (consentValue === null || consentValue === undefined) {
-    consent = null;
-  } else if (typeof consentValue === "boolean") {
-    consent = consentValue;
-  } else {
-    issues.push({ field: "consent", message: "consent must be boolean or null" });
-  }
+  checkFormats({ email, landingPage, submissionPage, clientTimestamp }, issues);
+  const consent = readConsent(input, issues);
 
   const honeypotValue = input[LEAD_HONEYPOT_FIELD];
-  const honeypotTripped =
-    typeof honeypotValue === "string" && honeypotValue.trim() !== "";
+  const honeypotTripped = typeof honeypotValue === "string" && honeypotValue.trim() !== "";
 
   if (!formType) {
     return { ok: false, issues };
@@ -403,12 +389,7 @@ export function validateLeadPayload(input: unknown): LeadValidationResult {
   const data: LeadPayload = {
     name,
     email,
-    phone: readOptionalString(
-      input,
-      "phone",
-      MAX_SHORT_TEXT_LENGTH,
-      issues,
-    ),
+    phone: readOptionalString(input, "phone", MAX_SHORT_TEXT_LENGTH, issues),
     country: readOptionalString(input, "country", 128, issues),
     company: readOptionalString(input, "company", MAX_SHORT_TEXT_LENGTH, issues),
     product: readOptionalString(input, "product", MAX_SHORT_TEXT_LENGTH, issues),
@@ -419,13 +400,8 @@ export function validateLeadPayload(input: unknown): LeadValidationResult {
     honeypotTripped,
     landingPage,
     submissionPage,
-    referrer:
-      readOptionalString(input, "referrer", MAX_URL_LENGTH, issues) ?? "",
-    utm_source: readNullableUtm(input, "utm_source", issues),
-    utm_medium: readNullableUtm(input, "utm_medium", issues),
-    utm_campaign: readNullableUtm(input, "utm_campaign", issues),
-    utm_content: readNullableUtm(input, "utm_content", issues),
-    utm_term: readNullableUtm(input, "utm_term", issues),
+    referrer: readOptionalString(input, "referrer", MAX_URL_LENGTH, issues) ?? "",
+    ...readUtmFields(input, issues),
     order: readOrder(input.order, issues),
     clientTimestamp,
   };

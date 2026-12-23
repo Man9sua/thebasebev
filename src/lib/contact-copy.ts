@@ -1,4 +1,5 @@
 import type { MarketContacts } from "@/lib/market-contacts";
+import { SITE_FACTS } from "@/content/site-facts";
 
 /**
  * What the contact page says at the top, by market.
@@ -14,8 +15,8 @@ export function contactLede(country: string, contacts: MarketContacts, marketNam
   }
 
   return country === "AE"
-    ? "Message us on WhatsApp or call. We reply within an hour, Monday to Saturday, 9:00 to 18:00 Dubai time."
-    : "Message our export team on WhatsApp or call. Monday to Saturday, 9:00 to 18:00 Dubai time.";
+    ? `Message us on WhatsApp or call. We reply within an hour, ${SITE_FACTS.showroom.hoursSentence} Dubai time.`
+    : `Message our export team on WhatsApp or call. ${SITE_FACTS.showroom.hoursSentence} Dubai time.`;
 }
 
 /** Paying online works in the UAE only, so that row is offered there only. */

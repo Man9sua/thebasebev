@@ -267,7 +267,7 @@ export function HomePage() {
           <div className={styles.showroom}>
             <div>
               <h2 id="showroom-title" className={styles.title}>Book a tasting in Al Quoz</h2>
-              <p>Taste the bases on a working bar and leave with recipes for your menu. {SITE_FACTS.showroom.address}. Monday to Saturday, 9:00 to 18:00.</p>
+              <p>Taste the bases on a working bar and leave with recipes for your menu. {SITE_FACTS.showroom.address}. {SITE_FACTS.showroom.hoursSentence}.</p>
             </div>
             <SiteLink href="/showroom" className="ds-btn-primary">Book a tasting</SiteLink>
           </div>
