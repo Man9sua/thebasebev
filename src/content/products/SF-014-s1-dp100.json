@@ -11,11 +11,11 @@
   "packGrams": 100,
   "gtin": null,
   "description": [
-    "Sugar Free Peach 100 × 1 g: 1 g sugar free base + 200 ml milk, 100 cups from one 100 × 1 g sachets.",
+    "Sugar Free Peach 100 × 1 g: 1 g sachet + 150 ml milk or water, 100 cups from one 100 × 1 g sachets.",
     "No added sugar. Shelf life 18 months."
   ],
   "numbers": {
-    "dose": "1 g sugar free base + 200 ml milk",
+    "dose": "1 g sachet + 150 ml milk or water",
     "cupsPerPack": "100 cups",
     "prepTime": "30 sec",
     "shelfLife": "18 months"
