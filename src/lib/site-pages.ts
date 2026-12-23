@@ -677,6 +677,8 @@ const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/quick-order", title: "Quick Order: All Products and Prices | The Base", description: "Order The Base drink ingredients from one page: every product with a price, quantities next to it. UAE delivery AED 30, free from AED 500." },
   { route: "/flavour-house", title: "Flavour House: Flavours & Plant Extracts for Drinks | The Base", description: "Flavours and 50+ plant extracts for syrups, premixes and drinks: spices, citrus, herbs, hops, berry powders. Samples and specifications from The Base." },
   { route: "/showroom", title: "Showroom & Tasting in Al Quoz, Dubai | The Base", description: "Book a free tasting at The Base showroom in Al Quoz Industrial Area 2, Dubai. Try our ingredients at a working bar. Mon to Sat, 9:00 to 18:00." },
+  { route: "/for-coffee-shops", title: "Drink Ingredients for Coffee Shops in the UAE | The Base", description: "Matcha, chocolate, frappe, karak and iced tea bases for coffee shops in the UAE. Order from one pack, free samples, recipes and the cost of each cup." },
+  { route: "/for-hotels", title: "Drink Ingredients for Hotels in the UAE | The Base", description: "One supplier for hotel breakfast, lobby café, pool bar and rooms: vending powders, tea sachets, matcha, iced tea. HACCP, ISO 22000, Halal." },
   { route: "/for-chains", title: "Drink Bases for Café Chains | The Base", description: "The same drink in every outlet: bases with one dose, a fixed cost per cup, recipe cards, training and specifications. Made in our UAE factory." },
   { route: "/factory", title: "Drink Ingredients Factory in the UAE | The Base", description: "Our own UAE factory makes 3,000 tons of drink bases a year. Four checks per batch, HACCP, ISO 22000 and Halal, pallet and carton data." },
   { route: "/base-vs-syrup-vs-scratch", title: "Drink Base vs Syrup vs Scratch for Cafés | The Base", description: "Which is better for your bar: a ready base, syrup or a drink from scratch? Steps, storage, consistency and cost of one cup, with a test to run yourself." },
@@ -753,6 +755,19 @@ function useCurrentSalesPhone(source: string) {
 function lineOgImage(route: string) {
   const file = `/images/og-${lineSlug(route)}.jpg`;
   return /^\/[a-z-]+$/.test(route) && fs.existsSync(path.join(process.cwd(), "public", file)) ? `${SITE_ORIGIN}${file}` : null;
+}
+
+const DEFAULT_SHARE_IMAGE = "/images/tild3435-6364-4232-a539-303363373037__frame_1413375666_1.jpg";
+
+/**
+ * The picture a link shows in WhatsApp or LinkedIn when the page has none of its own:
+ * the drink photo of its product line (a product, a recipe list of a line), else the picture of the home page.
+ */
+export function shareImage(route: string) {
+  const [first, second, third] = route.slice(1).split("/");
+  const line = first === "recipes" && second === "line" ? third : first;
+  const card = `/images/og-${lineSlug(`/${line}`)}.jpg`;
+  return `${SITE_ORIGIN}${line && fs.existsSync(path.join(process.cwd(), "public", card)) ? card : DEFAULT_SHARE_IMAGE}`;
 }
 
 export function getSitePage(route: string): SitePage | undefined {

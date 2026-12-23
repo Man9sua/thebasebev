@@ -62,3 +62,21 @@ test("a product has another search title in Saudi Arabia than in the UAE, and Go
     assert.ok(saudi.includes("KSA") && saudi !== page.title, saudi);
   }
 });
+
+test("a page for one kind of buyer shows lines that exist, with numbers from the products, and links that open", async () => {
+  const { SEGMENTS } = await import("../src/components/business/segments");
+  const { getSitePage } = await import("../src/lib/site-pages");
+  const { getProduct } = await import("../src/data/products");
+  for (const segment of SEGMENTS) {
+    const page = getSitePage(segment.route);
+    assert.ok(page, segment.route);
+    assert.ok(page.title.length <= 60, `${page.title} is ${page.title.length} characters`);
+    assert.ok(page.description.length <= 155, `${segment.route} description is ${page.description.length} characters`);
+    for (const { line } of segment.lines) {
+      assert.ok(getProduct(line), `${segment.route}: no line ${line}`);
+      const example = skuPagesForLine(line).find((sku) => sku.sellable && sku.unitAmount !== null);
+      assert.ok(example?.content.numbers.dose, `${segment.route}: ${line} has no product with a dose and a price`);
+    }
+    for (const card of segment.cards) assert.ok(getSitePage(card.link.href), `${segment.route}: ${card.link.href} does not open`);
+  }
+});

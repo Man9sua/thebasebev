@@ -14,6 +14,8 @@ import { FlavourHousePage } from "@/components/flavour-house/FlavourHousePage";
 import { DistributorFinderPage } from "@/components/distributor-finder/DistributorFinderPage";
 import { ComparePage } from "@/components/business/ComparePage";
 import { ChainsPage } from "@/components/business/ChainsPage";
+import { SegmentPage } from "@/components/business/SegmentPage";
+import { SEGMENTS } from "@/components/business/segments";
 import { DownloadsPage } from "@/components/business/DownloadsPage";
 import { FactoryPage } from "@/components/business/FactoryPage";
 import { MasterclassesPage } from "@/components/business/MasterclassesPage";
@@ -92,6 +94,7 @@ import {
   getStaticSiteParams,
   marketFromParams,
   normalizeSitePath,
+  shareImage,
   SITE_ORIGIN,
   withoutLegacyRecords,
 } from "@/lib/site-pages";
@@ -343,6 +346,7 @@ const CRUMB_NAMES: Record<string, string> = {
   "/delivery-returns": "Delivery and returns",
   "/showroom": "Showroom",
   "/for-chains": "For chains",
+  ...Object.fromEntries(SEGMENTS.map((segment) => [segment.route, segment.crumb])),
   "/factory": "Factory",
   "/my-menu": "Recipe cards",
   "/menu-check": "Menu check",
@@ -502,6 +506,7 @@ const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/quick-order": { body: () => <QuickOrderPage /> },
   "/showroom": { body: () => <main id="main"><ShowroomPage cupPrice={CUP_EXAMPLE.perCup} /></main> },
   "/for-chains": { body: () => <ChainsPage /> },
+  ...Object.fromEntries(SEGMENTS.map((segment) => [segment.route, { body: () => <SegmentPage segment={segment} /> }])),
   "/base-vs-syrup-vs-scratch": { body: () => <ComparePage /> },
   "/factory": { body: () => <FactoryPage /> },
   "/masterclasses": { body: () => <MasterclassesPage /> },
@@ -705,12 +710,25 @@ async function RouteBody({ params }: RouteProps) {
  */
 /** The path of a route inside a market: /sa/contacts, /sa for the home page. */
 
+/** A page shared in a messenger always shows a picture: its own, or the one shareImage() finds for it. */
+function withShareImage(route: string, metadata: Metadata): Metadata {
+  const has = (images: unknown) => (Array.isArray(images) ? images.length > 0 : Boolean(images));
+  if (!metadata.openGraph || has(metadata.openGraph.images)) return metadata;
+  const image = shareImage(route);
+  return {
+    ...metadata,
+    openGraph: { ...metadata.openGraph, images: [{ url: image }] },
+    twitter: { ...metadata.twitter, card: "summary_large_image", images: [image] },
+  };
+}
+
 export async function generateMetadata(props: RouteProps): Promise<Metadata> {
   const parts = (await props.params).path;
-  const metadata = await routeMetadata(props);
-  if (!metadata.title && !metadata.description) return metadata;
+  const found = await routeMetadata(props);
+  if (!found.title && !found.description) return found;
 
   const route = normalizeSitePath(parts);
+  const metadata = withShareImage(route, found);
   const market = ownMarketOf(parts);
   const languages = pageAlternates(route);
   // A copy of a UAE article keeps the UAE address as its canonical: one page in search, not two.
