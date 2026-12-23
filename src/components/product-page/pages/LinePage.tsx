@@ -5,6 +5,7 @@ import { TasteThree } from "@/components/shop/TasteThree";
 import { ProductAbout } from "@/components/site/ProductAbout";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
+import { LINE_SEARCH, type LineSearch } from "@/data/line-search";
 import { CLIENT_LOGOS, CLIENT_REVIEW, LINE_PAGES, type StepPicture } from "@/data/line-pages";
 import { LINE_HERO } from "@/data/line-hero";
 import { LINE_NUTRITION } from "@/data/line-nutrition";
@@ -12,7 +13,7 @@ import { getProductPackshot } from "@/data/product-packshots";
 import { PACK_AMOUNT_TEXT } from "@/i18n/client-text";
 import { translator, type LanguageCode, type Translator } from "@/i18n/translate";
 import { formatShopMoney, withVat } from "@/lib/shop-payment";
-import { skuPagesForLine, type SkuPage } from "@/lib/sku-pages";
+import { skuPageFor, skuPagesForLine, type SkuPage } from "@/lib/sku-pages";
 import { cx } from "../blocks";
 import { FlavourPicker, type FlavourOption, type PickerText } from "../FlavourPicker";
 import type { ProductPageProps } from "../types";
@@ -115,11 +116,12 @@ function lineView(line: string, t: Translator) {
   return { data, pack, noun, portion, options, groups, cupsIn, cupPrice, cheapest };
 }
 
-function lineQuestions(line: string, t: Translator): FaqItem[] {
+function lineQuestions(line: string, t: Translator, search?: LineSearch): FaqItem[] {
   const { lab, serving, questions } = t.deep(LINE_PAGES[line]);
   const nutrition = LINE_NUTRITION[line]?.[0];
   const labText = lab && [t("Ingredients: {x}.", { x: lab.ingredients }), t("Contains: {x}.", { x: lab.contains }), lab.traces && t("May contain traces of: {x}.", { x: lab.traces })].filter(Boolean).join(" ");
   return [
+    ...(search?.questions ?? []),
     { q: t("How fast is delivery?"), a: t(SITE_FACTS.delivery.uae) },
     ...(labText ? [{ q: t("Ingredients and allergens"), a: labText }] : []),
     { q: t("Can I taste it first?"), a: t(`Yes. Samples are free. Or come to our showroom in ${SITE_FACTS.showroom.area}, ${SITE_FACTS.showroom.city}: ${SITE_FACTS.showroom.hours}.`) },
@@ -134,6 +136,7 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
   const t = translator(lang);
   const line = product.slug;
   const name = t(product.name);
+  const search = lang === "en" ? LINE_SEARCH[line] : undefined;
   const { data, pack, noun, portion, options, groups, cupsIn, cupPrice, cheapest } = lineView(line, t);
   const count = (value: number) => (lang === "en" ? NUMBERS[value] ?? String(value) : String(value));
   const shortName = (flavour: string) => t.flavour(line === "chocolate" ? flavour.replace(/^Hot Chocolate /, "") : flavour);
@@ -181,7 +184,7 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
         <ul>
           {data.facts.map(([title, text], i) => {
             const Icon = FACT_ICONS[i];
-            return <li key={title}><span className={styles.icon}><Icon size={30} /></span><h2>{title}</h2><p>{text}</p></li>;
+            return <li key={title}><span className={styles.icon}><Icon size={30} /></span><strong>{title}</strong><p>{text}</p></li>;
           })}
         </ul>
       </section>
@@ -199,7 +202,7 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
       </section>
 
       <section id="flavours" className={styles.section} aria-labelledby="flavours-title">
-        <h2 id="flavours-title" className={styles.title}>{t("Choose a flavour")}</h2>
+        <h2 id="flavours-title" className={styles.title}>{search?.flavours ?? t("Choose a flavour")}</h2>
         <p className={styles.sub}>{options.length === 0 ? t("Order on WhatsApp. We confirm the stock and the delivery day.") : options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{options.length > 0 && groups.length > 0 && ` ${t("Ask us for a price on the rest.")}`}</p>
         {options.length > 0 && <FlavourPicker line={line} lineName={name} options={options} pack={pack.size} portion={portion} act={styles.act} dark={styles.dark} hero="line-hero" text={lang === "en" ? undefined : pickerText(t, portion)} locale={t.locale} />}
         {groups.length > 0 && (
@@ -223,8 +226,21 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
         )}
       </section>
 
+      {search && (
+        <section className={styles.section} aria-labelledby="guide-title">
+          <h2 id="guide-title" className={styles.title}>{search.guide.title}</h2>
+          <p className={styles.sub}>{search.guide.text}</p>
+          <div className={styles.guide}>
+            <table>
+              <thead><tr><td />{search.guide.columns.map((column) => <th key={column.flavour} scope="col"><SiteLink href={skuPageFor(column.line, column.flavour)?.path ?? product.route}>{column.name}</SiteLink></th>)}</tr></thead>
+              <tbody>{search.guide.rows.map(([label, ...cells]) => <tr key={label}><th scope="row">{label}</th>{cells.map((cell, index) => <td key={index} data-label={search.guide.columns[index]!.name}>{cell}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       <section id="how-to-prepare" className={styles.section} aria-labelledby="prepare-title">
-        <h2 id="prepare-title" className={styles.title}>{data.howTo ?? t("How to make one cup")}</h2>
+        <h2 id="prepare-title" className={styles.title}>{search?.prepare ?? data.howTo ?? t("How to make one cup")}</h2>
         <ol className={styles.steps} data-steps={data.steps.length}>
           {data.steps.map((step) => (
             <li key={step.picture}>
@@ -285,7 +301,7 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
       </section>
 
       <FaqAccordion
-        id="product-faq" title={t("Before you order")} className={styles.questions} items={lineQuestions(line, t)}
+        id="product-faq" title={t("Before you order")} className={styles.questions} items={lineQuestions(line, t, search)} limit={search ? 9 : undefined}
         intro={t("Made in our own factory in the UAE. Certified to HACCP, ISO 22000, Halal and BRCGS.")}
         link={(
           <>

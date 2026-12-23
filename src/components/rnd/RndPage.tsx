@@ -80,9 +80,7 @@ export function RndPage() {
       <section className={styles.hero} aria-labelledby="rnd-title" data-hero>
         <div className={styles.heroInner}>
           <h1 id="rnd-title" className={styles.heroTitle}>
-            Your recipe.
-            <br />
-            Our lab.
+            Drink development lab in Dubai
           </h1>
           <p className={styles.heroLede}>
             Custom beverage development for chains, brands and private label. Our Dubai lab takes

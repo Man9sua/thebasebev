@@ -577,6 +577,46 @@ export function marketFromParams(parts?: string[]): string {
 // Owner-approved (Dec 2026) titles and descriptions that replace the Tilda
 // export values: The Base is positioned as a beverage ingredients manufacturer.
 const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: string }>> = {
+  "/raf-coffee": {
+    title: "Raf Coffee Powder UAE | Raf Base for Cafés | The Base",
+    description: "Raf coffee base for cafés in the UAE: add milk and espresso, steam and serve. No fresh cream. 25 cups from a 500 g pack. Free samples.",
+  },
+  "/cream-latte": {
+    title: "Cream Latte Powder Base for Cafés, UAE | The Base",
+    description: "Cream latte powder base for cafés: froth with milk, add espresso. No fresh cream to store. Dessert and fruit flavours in 500 g packs, made in the UAE.",
+  },
+  "/cordial": {
+    title: "Cordial Powder for Lemonades and Mocktails | The Base",
+    description: "Cordial powder for lemonades and mocktails: 15 g, sparkling water and ice. No syrup cooking. Mojito, Red Rose Lemon and more. Free samples in the UAE.",
+  },
+  "/sugar-syrup": {
+    title: "Flavoured Syrup Powder for Coffee, UAE | The Base",
+    description: "Flavoured syrup in powder for coffee and cold drinks. No glass bottles, no pumps, less weight to ship and store. 500 g packs, made in the UAE.",
+  },
+  "/vending": {
+    title: "Vending Machine Drink Powder UAE | The Base",
+    description: "Drink powders for vending machines: chocolate, matcha, karak and more. The powder flows freely and gives the same cup from every machine.",
+  },
+  "/jam": {
+    title: "Fruit Tea Base for Cafés, Dry Jam Powder | The Base",
+    description: "Dry fruit base for fruit teas and desserts: 15 g with 200 ml of hot water, stir and serve. Made in the UAE for cafés and hotels. Free samples.",
+  },
+  "/garnish": {
+    title: "Freeze-Dried Fruit Garnish for Drinks, UAE | The Base",
+    description: "Freeze-dried fruit cubes for drinks and desserts: strawberry, mango, kiwi, dragon fruit and more. Real fruit, 100 g packs, 18 months shelf life.",
+  },
+  "/sugar-free": {
+    title: "Sugar Free Coffee Flavour Sachets, UAE | The Base",
+    description: "Flavour sachets without sugar for coffee, tea and matcha. One 1 g sachet for one drink. For cafés, hotels and offices in the UAE. Free samples.",
+  },
+  "/tea": {
+    title: "Tea Powder in Sachets: Black, Green, Jasmine | The Base",
+    description: "Instant tea powder in 1 g sachets: black, green and jasmine. Pour hot or cold water and stir, no brewing. 100 sachets in a pack. Free samples.",
+  },
+  "/about-us": {
+    title: "About The Base | Beverage Ingredients Manufacturer, Dubai",
+    description: "Dubai manufacturer of drink ingredients with its own factory in the UAE: 600+ flavours, clients in 26 countries. HACCP, ISO 22000 and Halal.",
+  },
   "/topping": {
     title: "Cold Foam Powder for Drinks and Desserts | The Base",
     description: "Cold Foam and cheese foam powder for cafés: no fresh cream, whisk with milk in a minute. Halal, made in the UAE.",
@@ -602,28 +642,28 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Distribute The Base beverage ingredients in your market. 5,000+ points of sale in 26 countries, factory prices, marketing support and free samples from Dubai.",
   },
   "/frappe": {
-    title: "Frappe Powder Wholesale UAE | Frappe Base for Cafés | The Base",
+    title: "Frappe Powder UAE | Frappe Base for Cafés | The Base",
     description: "Frappe powder base for cafés and chains in the UAE: blend with milk and ice for a stable, creamy frappe. Many flavours, wholesale prices, free samples.",
   },
   "/matcha": {
-    title: "Matcha Powder Wholesale Dubai | Matcha Latte Base | The Base",
-    description: "Matcha powder and matcha latte bases for cafés in Dubai and the UAE. Consistent colour and taste, wholesale and retail packs, free samples for HoReCa.",
+    title: "Matcha Powder UAE | Pure Matcha & Latte Base | The Base",
+    description: "Matcha powder in the UAE: pure matcha, 3 g a cup, or a latte base, 20 g with milk. Strawberry, Pink and Ube too. 500 g packs and free samples.",
   },
   "/chocolate": {
-    title: "Hot Chocolate Powder Wholesale UAE | Chocolate Base | The Base",
-    description: "Hot chocolate bases for cafés, hotels and vending in the UAE, including No Added Sugar. Rich cup with milk or plant milk. Wholesale prices, free samples.",
+    title: "Chocolate Powder & Hot Chocolate Powder UAE | The Base",
+    description: "Chocolate powder for hot and iced drinks, made in the UAE. Classic or No Added Sugar: 35 g with milk, 14 cups from a 500 g pack. Free samples.",
   },
   "/milkshake": {
-    title: "Milkshake Powder Wholesale UAE | Milkshake Base | The Base",
+    title: "Milkshake Powder UAE for Thick Milk Shakes | The Base",
     description: "Milkshake powder base for cafés and restaurants in the UAE. Blend with milk and ice, many flavours, wholesale and retail packs, free samples for HoReCa.",
   },
   "/iced-tea": {
-    title: "Iced Tea Powder Wholesale UAE | Iced Tea Base | The Base",
+    title: "Iced Tea Powder UAE | Instant Iced Tea Base | The Base",
     description: "Iced tea powder for cafés, restaurants and vending in the UAE. Mix with cold water for a consistent drink in seconds. Wholesale prices, free samples.",
   },
   "/chai-latte": {
-    title: "Chai Latte & Karak Powder Wholesale UAE | The Base",
-    description: "Chai latte and karak powder bases for cafés in the UAE: warm spices, consistent cup, works hot or iced. Wholesale and retail packs, free samples for HoReCa.",
+    title: "Karak Tea Powder & Masala Chai Latte UAE | The Base",
+    description: "Karak tea powder and masala chai latte base for cafés in the UAE: 25 g with 150 ml of milk or water, 20 cups from a 500 g pack. Free samples.",
   },
 };
 
@@ -634,7 +674,7 @@ const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/find-your-distributor", title: "Find Your Distributor | The Base", description: "Find The Base beverage supply contacts across 26 countries. Contact our UAE team, request samples or enquire about distribution in your country." },
   { route: "/quick-order", title: "Quick Order: All Products and Prices | The Base", description: "Order The Base drink ingredients from one page: every product with a price, quantities next to it. UAE delivery AED 30, free from AED 500." },
   { route: "/flavour-house", title: "Flavour House: Flavours & Plant Extracts for Drinks | The Base", description: "Flavours and 50+ plant extracts for syrups, premixes and drinks: spices, citrus, herbs, hops, berry powders. Samples and specifications from The Base." },
-  { route: "/showroom", title: "Showroom & Tasting in Al Quoz, Dubai | The Base", description: "Book a free tasting at The Base showroom in Al Quoz Industrial Area 2, Dubai. Try our beverage ingredients on a working bar, Monday to Saturday 9:00 to 18:00." },
+  { route: "/showroom", title: "Showroom & Tasting in Al Quoz, Dubai | The Base", description: "Book a free tasting at The Base showroom in Al Quoz Industrial Area 2, Dubai. Try our ingredients at a working bar. Mon to Sat, 9:00 to 18:00." },
   { route: "/for-chains", title: "Drink Bases for Café Chains | The Base", description: "The same drink in every outlet: bases with one dose, a fixed cost per cup, recipe cards, training and specifications. Made in our UAE factory." },
   { route: "/factory", title: "Drink Ingredients Factory in the UAE | The Base", description: "Our own UAE factory makes 3,000 tons of drink bases a year. Four checks per batch, HACCP, ISO 22000 and Halal, pallet and carton data." },
   { route: "/base-vs-syrup-vs-scratch", title: "Drink Base vs Syrup vs Scratch for Cafés | The Base", description: "Which is better for your bar: a ready base, syrup or a drink from scratch? Steps, storage, consistency and cost of one cup, with a test to run yourself." },
@@ -644,7 +684,7 @@ const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/masterclasses", title: "Free Barista Masterclasses in Dubai | The Base", description: "Free masterclasses in Dubai: Cold Foam, seasonal drinks and barista basics. Taste every drink and take the recipes. Team training from 20 people." },
   { route: "/downloads", title: "Product Catalogue and Specifications (PDF) | The Base", description: "Download The Base catalogue and 87 product specifications: ingredients, allergens, nutrition, doses, storage and packing. Free PDF, no registration." },
   { route: "/careers", title: "Careers at The Base | UAE Beverage Manufacturing", description: "Join The Base in UAE. Tell us about your experience in production, quality, logistics, sales, marketing or beverage development." },
-  { route: "/request-samples", title: "Free Beverage Samples in UAE | The Base", description: "Request free samples of The Base beverage bases for your café, hotel or chain. Dosage and recipe cards included, delivered in the UAE in two to three working days." },
+  { route: "/request-samples", title: "Free Beverage Samples in UAE | The Base", description: "Request free samples of The Base drink bases for your café, hotel or chain. Doses and recipe cards included. UAE delivery in 2 to 3 working days." },
   { route: "/certificates", title: "Quality & Certificates | The Base", description: "Learn about The Base quality standards, HACCP and Halal documentation. Request product-specific certificates and specifications from our team." },
   { route: "/faq", title: "Frequently Asked Questions | The Base", description: "How to pay, get a tax invoice and return a product. UAE delivery AED 30, free from AED 500. Plus allergens, samples and private label." },
   { route: "/delivery-returns", title: "Delivery and Returns in the UAE | The Base", description: "UAE delivery AED 30, free from AED 500, next day for most orders. Return a defective product within 7 days. How to report a problem with your order." },

@@ -19,7 +19,7 @@ function Lines({ t }: PageProps) {
           <SiteLink href={t.href(`/${slug}`)}>
             <span className={styles.photo} data-pack={PACK_ONLY.has(slug) || undefined} style={{ background: `var(--line-${slug}-tint, var(--ds-cream))` }}>
               {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized cutout */}
-              <img src={PACK_ONLY.has(slug) ? `/images/pack-${slug}.webp` : `/images/glass-${slug}-480.webp`} alt="" loading="lazy" decoding="async" />
+              <img src={PACK_ONLY.has(slug) ? `/images/pack-${slug}.webp` : `/images/glass-${slug}-480.webp`} alt={`${t(getProduct(slug)!.name)}, The Base`} aria-hidden loading="lazy" decoding="async" />
             </span>
             <span className={styles.lineName}>{t(getProduct(slug)!.name)}</span>
           </SiteLink>

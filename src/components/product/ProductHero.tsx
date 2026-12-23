@@ -293,7 +293,7 @@ export function ProductHero({ product }: { product: Product }) {
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={glass.image} alt="" loading="eager" decoding="sync" />
+            <img src={glass.image} alt={`${product.name} drink`} loading="eager" decoding="sync" />
           </div>
         )}
       </div>

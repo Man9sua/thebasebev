@@ -37,7 +37,7 @@ const QUALITY_ITEMS = [
 
 export function CertificatesPage() {
   return <main id="main" className={styles.page}>
-    <h1>Quality, documented.</h1>
+    <h1>Quality and certificates</h1>
     <p className={styles.intro}>The right documentation for your product, your business and your market. Contact The Base for current certificates and product specifications.</p>
     <div className={styles.cards}>{QUALITY_ITEMS.map(({ title, text }) => <section key={title} className={styles.card}><h2>{title}</h2><p>{text}</p></section>)}</div>
     <div className={styles.copy}>
@@ -54,7 +54,7 @@ export function CertificatesPage() {
 
 export function CookiePolicyPage() {
   return <main id="main" className={styles.page}>
-    <h1>Cookie policy.</h1>
+    <h1>Cookie policy</h1>
     <div className={styles.copy}>
       <p>This page describes storage used by The Base website. Your browser can also control or remove cookies and website data.</p>
       <h2>Necessary storage</h2>

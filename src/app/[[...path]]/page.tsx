@@ -190,7 +190,7 @@ function blogIndexMetadata(pageNumber: number): Metadata {
   const index = getSitePage("/resources/blog");
   const canonical = `${SITE_ORIGIN}${publicPath(blogPagePath(pageNumber))}`;
   const title = `Blog, page ${pageNumber} | The Base`;
-  const description = index?.description || "Recipes, menu economics and supply notes for cafés from The Base R&D lab.";
+  const description = `Page ${pageNumber}. ${index?.description || "Recipes, menu economics and supply notes for cafés from The Base R&D lab."}`;
   return {
     title,
     description,

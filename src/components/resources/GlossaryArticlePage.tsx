@@ -9,6 +9,7 @@ import {
   type GlossaryEntry,
   type GlossaryInline,
 } from "@/data/glossary";
+import { glossaryProduct } from "@/data/reading-links";
 import styles from "./GlossaryArticlePage.module.css";
 
 function displayDate(value: string) {
@@ -52,6 +53,8 @@ type GlossaryArticlePageProps = {
 };
 
 export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePageProps) {
+  const product = glossaryProduct(entry.path);
+
   return (
     <main id="main" className={styles.page} data-glossary-article>
       <article
@@ -91,6 +94,7 @@ export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePa
               </p>
             ))
           )}
+          {product && <p>From our factory in the UAE: <Link href={product.href} prefetch={false}>{product.label}</Link></p>}
         </div>
 
         <footer className={styles.articleFooter}>

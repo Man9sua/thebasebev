@@ -193,7 +193,7 @@ export function HomePage() {
                       drink.name.slice(0, 1)
                     ) : (
                       // eslint-disable-next-line @next/next/no-img-element -- 128 px thumbnails ship pre-sized
-                      <img src={`/images/line-${drink.slug}.webp`} alt="" width={160} height={160} loading="lazy" decoding="async" />
+                      <img src={`/images/line-${drink.slug}.webp`} alt={`${drink.name} drink`} width={160} height={160} loading="lazy" decoding="async" />
                     )}
                   </span>
                   <span>{SHORT_LINE_NAMES[drink.slug] ?? drink.name}</span>
@@ -219,7 +219,7 @@ export function HomePage() {
                   <SiteLink href={page.path} className={`${styles.productImage} v2-zoom`} style={tint(page.content.line)} tabIndex={-1} aria-hidden="true">
                     {front
                       // eslint-disable-next-line @next/next/no-img-element -- pack fronts ship pre-sized
-                      ? <img src={front.replace("-400", "")} srcSet={`${front} 400w, ${front.replace("-400", "")} 1200w`} sizes="(max-width: 719px) 46vw, 280px" alt="" width={1200} height={1200} loading="lazy" decoding="async" className={styles.packPhoto} />
+                      ? <img src={front.replace("-400", "")} srcSet={`${front} 400w, ${front.replace("-400", "")} 1200w`} sizes="(max-width: 719px) 46vw, 280px" alt={`${page.content.name} by The Base`} width={1200} height={1200} loading="lazy" decoding="async" className={styles.packPhoto} />
                       : shop && <ShopPackImage product={shop} sizes="(max-width: 719px) 46vw, 280px" />}
                   </SiteLink>
                   <SiteLink href={page.path} className={styles.productName}>{page.content.name}</SiteLink>

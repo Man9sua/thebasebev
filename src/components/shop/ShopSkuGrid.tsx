@@ -67,9 +67,9 @@ function LineImage({ product, index, flavor }: { product: ShopProduct; index: nu
   if (flavor && product.slug !== "colour-collection") return <ShopPackImage product={product} flavor={flavor} sizes="(max-width: 719px) 90vw, 400px" eager={index < 4} />;
   const hero = LINE_HERO[product.slug]?.photo;
   // eslint-disable-next-line @next/next/no-img-element -- pre-sized drink cutouts
-  if (hero) return <img src={hero} alt="" width={420} height={560} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={styles.lineGlass} />;
+  if (hero) return <img src={hero} alt={`${product.name} drink`} width={420} height={560} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={styles.lineGlass} />;
   // eslint-disable-next-line @next/next/no-img-element -- 128 px drink thumbnail
-  if (!NO_PHOTO_LINES.has(product.slug)) return <img src={`/images/line-${product.slug}.webp`} alt="" width={128} height={128} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={styles.thumb} />;
+  if (!NO_PHOTO_LINES.has(product.slug)) return <img src={`/images/line-${product.slug}.webp`} alt={`${product.name} drink`} width={128} height={128} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={styles.thumb} />;
   return <ShopPackImage product={product} flavor={flavor} sizes="(max-width: 719px) 46vw, 240px" eager={index < 4} />;
 }
 
@@ -171,10 +171,10 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
                 <SiteLink href={sku.href ?? sku.product.route} className={styles.image} tabIndex={-1} aria-hidden="true">
                   {sku.front
                     // eslint-disable-next-line @next/next/no-img-element -- 400 px pack front, pre-sized
-                    ? <img src={sku.front} srcSet={`${sku.front} 400w, ${sku.front.replace("-400", "")} 1200w`} sizes="(max-width: 719px) 46vw, 300px" alt="" width={400} height={400} loading={index < 8 ? "eager" : "lazy"} decoding="async" className={styles.packPhoto} />
+                    ? <img src={sku.front} srcSet={`${sku.front} 400w, ${sku.front.replace("-400", "")} 1200w`} sizes="(max-width: 719px) 46vw, 300px" alt={`${sku.name}, ${sku.pack}, The Base`} width={400} height={400} loading={index < 8 ? "eager" : "lazy"} decoding="async" className={styles.packPhoto} />
                     : sku.product.slug !== "garnish" && !NO_PHOTO_LINES.has(sku.product.slug)
                     // eslint-disable-next-line @next/next/no-img-element -- 128 px drink thumbnail as the placeholder until SKU photos exist
-                    ? <img src={`/images/line-${sku.product.slug}.webp`} alt="" width={128} height={128} loading={index < 8 ? "eager" : "lazy"} decoding="async" className={styles.thumb} />
+                    ? <img src={`/images/line-${sku.product.slug}.webp`} alt={`${sku.product.name} drink`} width={128} height={128} loading={index < 8 ? "eager" : "lazy"} decoding="async" className={styles.thumb} />
                     : <ShopPackImage product={sku.product} flavor={sku.flavor} sizes="(max-width: 719px) 46vw, 240px" eager={index < 4} />}
                 </SiteLink>
                 <SiteLink href={sku.href ?? sku.product.route} className={styles.name}>{sku.name}</SiteLink>
