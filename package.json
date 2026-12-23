@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test:stripe": "tsx --test tests/stripe-checkout.test.ts tests/checkout-protocol3.test.ts tests/paid-order.test.ts tests/stripe-mode.test.ts tests/cloudflare-env.test.ts",
-    "test:shop": "tsx --test tests/checkout-form.test.ts tests/shop-cart.test.ts tests/checkout-pending.test.ts tests/shop-lead.test.ts tests/shop-pricing.test.ts tests/site-search.test.ts tests/amounts.test.ts tests/sample-request.test.ts tests/contact-copy.test.ts tests/carton.test.ts tests/private-label.test.ts tests/languages.test.ts tests/payment-methods.test.ts tests/lab-specs.test.ts tests/order-link.test.ts tests/last-order.test.ts",
+    "test:shop": "tsx --test tests/checkout-form.test.ts tests/shop-cart.test.ts tests/checkout-pending.test.ts tests/shop-lead.test.ts tests/shop-pricing.test.ts tests/site-search.test.ts tests/amounts.test.ts tests/sample-request.test.ts tests/contact-copy.test.ts tests/carton.test.ts tests/private-label.test.ts tests/languages.test.ts tests/payment-methods.test.ts tests/lab-specs.test.ts tests/line-search.test.ts tests/planners.test.ts tests/order-link.test.ts tests/last-order.test.ts",
     "test:country-routing": "tsx --test tests/country-routing.test.ts",
     "test:leads": "tsx --test tests/lead-validation.test.ts",
     "test:security-headers": "tsx --test tests/security-headers.test.ts tests/rate-limit.test.ts",
