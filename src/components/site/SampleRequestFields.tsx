@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { countryCodeFromPath } from "@/lib/country-paths";
-import { composeSampleMessage, type SampleLine } from "@/lib/sample-request";
+import { BUSINESS_TYPES, composeSampleMessage, CUPS_A_DAY, sampleBusinessNote, type SampleLine } from "@/lib/sample-request";
 import { MARKETS } from "@/lib/site-config";
 import styles from "./SampleRequestForm.module.css";
 
@@ -23,21 +23,25 @@ export function SampleRequestFields({ lines }: { lines: readonly SampleLine[] })
   const [picked, setPicked] = useState<readonly string[]>([]);
   const [note, setNote] = useState("");
   const [country, setCountry] = useState("");
+  const [business, setBusiness] = useState("");
+  const [cups, setCups] = useState("");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const asked = params.get("line");
+    const flavours = params.get("flavours")?.split(",").map((item) => item.trim().slice(0, 40)).filter(Boolean).slice(0, 3);
     const code = countryCodeFromPath(window.location.pathname);
     const market = MARKETS.find((entry) => entry.code === code.toUpperCase());
     /* eslint-disable react-hooks/set-state-in-effect -- reading the query string once after hydration */
     if (asked && lines.some((line) => line.slug === asked)) setPicked([asked]);
+    if (flavours?.length) setNote(`Flavours: ${flavours.join(", ")}`);
     if (market) setCountry(market.name);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [lines]);
 
   const message = useMemo(
-    () => composeSampleMessage(lines, picked, note),
-    [lines, picked, note],
+    () => composeSampleMessage(lines, picked, [sampleBusinessNote(business, cups), note.trim()].filter(Boolean).join("\n")),
+    [lines, picked, note, business, cups],
   );
 
   const toggle = (slug: string) =>
@@ -64,18 +68,35 @@ export function SampleRequestFields({ lines }: { lines: readonly SampleLine[] })
         </div>
       </fieldset>
 
+      <div className={styles.twoColumns}>
+        <label className={styles.field}>
+          <span>Your business</span>
+          <select name="business-type" value={business} onChange={(event) => setBusiness(event.target.value)} required>
+            <option value="" disabled>Choose</option>
+            {BUSINESS_TYPES.map((item) => <option key={item}>{item}</option>)}
+          </select>
+        </label>
+        <label className={styles.field}>
+          <span>Cups a day (optional)</span>
+          <select name="cups-a-day" value={cups} onChange={(event) => setCups(event.target.value)}>
+            <option value="">Choose</option>
+            {CUPS_A_DAY.map((item) => <option key={item}>{item}</option>)}
+          </select>
+        </label>
+      </div>
+
       <label className={styles.field}>
-        <span>Anything else</span>
+        <span>Anything else (optional)</span>
         <textarea
           rows={3}
           value={note}
           onChange={(event) => setNote(event.target.value)}
-          placeholder="Flavours, your city, the kind of venue, how many outlets."
+          placeholder="Flavours, your city, how many outlets."
         />
       </label>
 
       <label className={styles.field}>
-        <span>Country</span>
+        <span>Country (optional)</span>
         <input
           name="country"
           type="text"

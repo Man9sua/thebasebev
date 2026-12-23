@@ -12,8 +12,8 @@
   "gtin": null,
   "description": [],
   "numbers": {
-    "dose": "100 g toppings base + 200 ml milk",
-    "cupsPerPack": "45 cups",
+    "dose": "50 g topping base + 250 ml milk",
+    "cupsPerPack": "60 servings",
     "prepTime": "1 min",
     "shelfLife": "18 months"
   },
@@ -22,17 +22,46 @@
     "iced": null,
     "frappe": null
   },
-  "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "nutrition": [
+    {
+      "label": "Energy",
+      "per100g": "525 kcal"
+    },
+    {
+      "label": "Fat",
+      "per100g": "34.7 g"
+    },
+    {
+      "label": "Saturated fat",
+      "per100g": "31.6 g"
+    },
+    {
+      "label": "Carbohydrates",
+      "per100g": "53.2 g"
+    },
+    {
+      "label": "Sugars",
+      "per100g": "27.2 g"
+    },
+    {
+      "label": "Protein",
+      "per100g": "3 g"
+    },
+    {
+      "label": "Sodium",
+      "per100g": "450 mg"
+    }
+  ],
+  "ingredients": "Whipping powder (fully hydrogenated vegetable fat, glucose syrup solids, emulsifiers (mono- and diglycerides of fatty acids E471, acetic acid esters of mono- and diglycerides, propylene glycol esters of fatty acids), sugar, milk protein, stabilisers (carboxymethylcellulose E466, xanthan gum E415, guar gum E412)), non-dairy creamer (glucose syrup, fully hydrogenated vegetable oil, sodium caseinate from milk), maltodextrin, polydextrose, icing sugar, emulsifier (mono- and diglycerides of fatty acids E471), salt, nature-identical flavourings, anticaking agent (silicon dioxide E551).",
+  "allergens": "Contains milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
-    "unitsPerCarton": null,
-    "cartonWeight": null,
-    "cartonSize": null,
-    "pallet": null
+    "unitsPerCarton": 20,
+    "cartonWeight": "10.85 kg",
+    "cartonSize": "357 × 257 × 275 mm",
+    "pallet": "54 cartons, 1,080 packs"
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/topping-classic-cheese-cream-500g.pdf",
   "faq": [
     {
       "q": "Will the topping sauces clog standard commercial dispensing pumps?",

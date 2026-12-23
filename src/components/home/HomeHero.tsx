@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
-import { WhatsAppIcon } from "@/components/site/Icons";
 import styles from "./HomeRelaunch.module.css";
 
 type Glass = { src: string; width: number; height: number; alt: string };
@@ -12,7 +11,8 @@ export type HeroSlide = {
   eyebrow: string;
   heading: string;
   text: string;
-  shopHref: string;
+  /** One quiet link to what the slide shows. The main button is the same on every slide. */
+  link: { label: string; href: string };
   background: string;
   /** Text colour on the slide: white or Ink, by contrast with the line colour. */
   ink?: string;
@@ -23,11 +23,6 @@ export type HeroSlide = {
 
 const INTERVAL = 6000;
 const FACTS_LINE = `${SITE_FACTS.flavoursLabel}, ${SITE_FACTS.productLines} lines, ${SITE_FACTS.minimumOrder.toLowerCase()}`;
-
-function whatsappHref(topic: string) {
-  const text = `Hello The Base, I would like to know more about ${topic.toLowerCase()}.\nhttps://thebasebev.com/ae?utm_source=whatsapp&utm_medium=home_hero`;
-  return `${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(text)}`;
-}
 
 export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
   const [index, setIndex] = useState(0);
@@ -97,10 +92,8 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
                   <p className={styles.heroText}>{slide.text}</p>
                   <p className={styles.heroFacts}>{FACTS_LINE}</p>
                   <div className={styles.heroActions}>
-                    <SiteLink href={slide.shopHref} className="ds-btn-primary">Shop ingredients</SiteLink>
-                    <a href={whatsappHref(slide.eyebrow)} className="ds-btn-secondary" target="_blank" rel="noopener noreferrer" data-location="home_hero">
-                      <WhatsAppIcon /> <span className={styles.longLabel}>Ask on</span> WhatsApp
-                    </a>
+                    <SiteLink href="/request-samples" className="ds-btn-primary" data-location="home_hero">Get free samples</SiteLink>
+                    <SiteLink href={slide.link.href} className={styles.heroLink} data-not-a-button>{slide.link.label}</SiteLink>
                   </div>
                 </div>
                 {slide.photo && loadImages ? (

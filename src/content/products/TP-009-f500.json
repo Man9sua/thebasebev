@@ -12,8 +12,8 @@
   "gtin": null,
   "description": [],
   "numbers": {
-    "dose": "100 g toppings base + 200 ml milk",
-    "cupsPerPack": "45 cups",
+    "dose": "50 g topping base + 250 ml milk",
+    "cupsPerPack": "60 servings",
     "prepTime": "1 min",
     "shelfLife": "18 months"
   },
@@ -23,16 +23,16 @@
     "frappe": null
   },
   "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "ingredients": "Whipping powder (fully hydrogenated vegetable fat, glucose syrup solids, emulsifiers, sugar, milk protein, stabilisers), non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), maltodextrin, polydextrose, icing sugar, instant coffee powder, stabilisers (guar gum E412, xanthan gum E415), emulsifier (mono- and diglycerides of fatty acids E471), salt, nature-identical flavourings, anticaking agent (silicon dioxide E551), colour (burnt sugar).",
+  "allergens": "Contains milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
-    "unitsPerCarton": null,
-    "cartonWeight": null,
-    "cartonSize": null,
-    "pallet": null
+    "unitsPerCarton": 20,
+    "cartonWeight": "10.85 kg",
+    "cartonSize": "357 × 257 × 275 mm",
+    "pallet": "54 cartons, 1,080 packs"
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/topping-coffee-creme-500g.pdf",
   "faq": [
     {
       "q": "Will the topping sauces clog standard commercial dispensing pumps?",

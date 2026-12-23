@@ -25,17 +25,53 @@
     "iced": null,
     "frappe": null
   },
-  "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "nutrition": [
+    {
+      "label": "Energy",
+      "per100g": "310 kcal",
+      "perServing": "9.3 kcal"
+    },
+    {
+      "label": "Fat",
+      "per100g": "7 g",
+      "perServing": "0.2 g"
+    },
+    {
+      "label": "Saturated fat",
+      "per100g": "2 g",
+      "perServing": "0.1 g"
+    },
+    {
+      "label": "Carbohydrates",
+      "per100g": "40 g",
+      "perServing": "1.2 g"
+    },
+    {
+      "label": "Sugars",
+      "per100g": "1 g",
+      "perServing": "0 g"
+    },
+    {
+      "label": "Protein",
+      "per100g": "30 g",
+      "perServing": "0.9 g"
+    },
+    {
+      "label": "Sodium",
+      "per100g": "30 mg",
+      "perServing": "0.9 mg"
+    }
+  ],
+  "ingredients": "Natural matcha powder.",
+  "allergens": "May contain traces of milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
-    "unitsPerCarton": null,
-    "cartonWeight": null,
-    "cartonSize": null,
-    "pallet": null
+    "unitsPerCarton": 20,
+    "cartonWeight": "10.85 kg",
+    "cartonSize": "357 × 257 × 275 mm",
+    "pallet": "54 cartons, 1,080 packs"
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/matcha-pure-500g.pdf",
   "faq": [
     {
       "q": "Does your commercial matcha require specialized cold storage?",

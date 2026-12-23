@@ -14,10 +14,10 @@
     "The same café recipes in 150 g pouches, for guests to make the drink at home."
   ],
   "numbers": {
-    "dose": null,
-    "cupsPerPack": null,
+    "dose": "25 g chocolate base + 150 ml steamed milk",
+    "cupsPerPack": "6 cups",
     "prepTime": null,
-    "shelfLife": null
+    "shelfLife": "18 months"
   },
   "recipes": {
     "hot": null,
@@ -25,15 +25,15 @@
     "frappe": null
   },
   "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "ingredients": "Sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), maltodextrin, skimmed milk powder, cocoa powder, instant coffee powder, natural and nature-identical flavourings, salt, anticaking agent (silicon dioxide E551), stabilisers (carrageenan E407, dipotassium phosphate E340).",
+  "allergens": "Contains milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
     "unitsPerCarton": null,
     "cartonWeight": null,
     "cartonSize": null,
     "pallet": null
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/at-home-chocolate-mocha-150g.pdf",
   "faq": []
 }

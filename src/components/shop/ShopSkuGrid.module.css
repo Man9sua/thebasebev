@@ -36,6 +36,8 @@
 /* Visual audit: two filter rows, pack size as a select, lines grouped by default. */
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 4px 0 16px; }
 .bar .count { margin: 0; }
+.selects { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.needNote { margin: 0 0 16px; color: var(--ds-muted); font-size: 16px; line-height: 1.5; }
 .packSelect { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ds-muted); }
 .packSelect select { min-height: 40px; padding: 0 36px 0 14px; border: 1px solid var(--ds-line); border-radius: 999px; background: var(--ds-white); color: var(--ds-ink); font: inherit; font-size: 16px; }
 .lineGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-gap, 16px); margin: 0; padding: 0; list-style: none; }

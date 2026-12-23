@@ -38,3 +38,11 @@ export function composeSampleMessage(
 
   return [header, note.trim()].filter(Boolean).join("\n");
 }
+
+/** What the team needs to know before it packs the box: who asks and how much they sell. */
+export const BUSINESS_TYPES = ["Coffee shop", "Chain", "Hotel or restaurant", "Distributor", "Other"] as const;
+export const CUPS_A_DAY = ["Up to 100", "100 to 300", "More than 300", "Not open yet"] as const;
+
+export function sampleBusinessNote(business: string, cups: string): string {
+  return [business && `Business: ${business}`, cups && `Cups a day: ${cups}`].filter(Boolean).join("\n");
+}

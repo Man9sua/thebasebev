@@ -44,7 +44,7 @@ export function CertificatesPage() {
       <h2>Made in our own UAE factory</h2>
       <p>The Base produces its dry beverage bases in its own factory in the UAE, so formulation, production and quality control stay under one roof. The same certified process supplies more than 5,000 points of sale in 26 countries, from single cafés to international chains and distributors.</p>
       <h2>Documents for your market</h2>
-      <p>Import rules differ between markets. Tell us the products, the flavours and the destination country, and we send the matching set: HACCP and ISO 22000 certificates, Halal certificate and product specifications.</p>
+      <p>Specifications with ingredients and allergens are ready to download on the <SiteLink href="/downloads">catalogue and specifications</SiteLink> page. Import rules differ between markets. Tell us the products, the flavours and the destination country, and we send the matching set: HACCP and ISO 22000 certificates, Halal certificate and product specifications.</p>
       <h2>Ask our team or visit the showroom</h2>
       <p>Write to <a href={`mailto:${COMPANY.email}?subject=Product%20certificates%20and%20specifications`}>{COMPANY.email}</a> for current certificates. You can also see and taste the range at our showroom in Al Quoz Industrial Area 2, Dubai, open Monday to Saturday, 9:00 to 18:00, closed on Sunday.</p>
     </div>

@@ -2,9 +2,10 @@ import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton"
 import { DistributorNote } from "@/components/site/DistributorNote";
 import { CurrencyToggle } from "@/components/shop/CurrencyToggle";
 import { FooterContacts } from "@/components/site/FooterContacts";
-import { ArabicLink } from "@/components/site/ArabicLink";
+import { LanguageLinks } from "@/components/lang/LanguageLinks";
 import { MarketSwitcher } from "@/components/site/MarketSwitcher";
 import { BrandMarkStacked } from "@/components/site/BrandMarkStacked";
+import { PaymentMethods } from "@/components/site/PaymentMethods";
 import { SiteLink } from "@/components/site/SiteLink";
 import { COMPANY, FOOTER_LINKS, SHOP_URL, SOCIAL_LINKS } from "@/lib/site-config";
 import styles from "./SiteFooter.module.css";
@@ -61,18 +62,23 @@ const COLUMNS = [
     { label: "Quick order", href: "/quick-order" },
     { label: "Free samples", href: "/request-samples" },
     { label: "Recipes", href: "/recipes" },
+    { label: "Recipe cards for the bar", href: "/my-menu" },
     { label: "Delivery and returns", href: "/delivery-returns" },
   ] },
   { title: "For business", links: [
+    { label: "Café chains", href: "/for-chains" },
     { label: "Distributors", href: "/distributors" },
     { label: "Private label", href: "/private-labeling" },
     { label: "R&D", href: "/rnd" },
     { label: "Flavour House", href: "/flavour-house" },
+    { label: "Masterclasses", href: "/masterclasses" },
     { label: "Showroom", href: "/showroom" },
   ] },
   { title: "Company", links: [
     { label: "About us", href: "/about-us" },
+    { label: "Factory", href: "/factory" },
     { label: "Certificates", href: "/certificates" },
+    { label: "Catalogue and specs", href: "/downloads" },
     { label: "Blog", href: "/resources/blog" },
     { label: "Careers", href: "/careers" },
     { label: "FAQ", href: "/faq" },
@@ -113,6 +119,8 @@ export function SiteFooter() {
           ))}
         </SiteLink>
 
+        <PaymentMethods />
+
         <div className={styles.bottom}>
           <div className={styles.mark} aria-hidden="true"><BrandMarkStacked className={styles.wordmark} /></div>
           <div className={styles.meta}>
@@ -120,9 +128,9 @@ export function SiteFooter() {
             <DistributorNote className={styles.copyright} />
             {FOOTER_LINKS.legal.map((item) => <SiteLink key={item.href} href={item.href}>{item.label}</SiteLink>)}
             <CookieSettingsButton />
-            <ArabicLink />
           </div>
           <div className={styles.controls}>
+            <LanguageLinks />
             <MarketSwitcher />
             <CurrencyToggle />
           </div>

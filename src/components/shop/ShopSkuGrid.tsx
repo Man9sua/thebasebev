@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import skuPathData from "@/data/sku-paths.json";
 import { trackAddToCart } from "@/lib/tracking";
 import skuFrontData from "@/data/sku-fronts.json";
+import skuTraitData from "@/data/sku-traits.json";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
 import { SHOP_PRODUCTS, type ShopProduct } from "@/data/shop";
@@ -29,8 +30,14 @@ const TYPES = [
 
 const skuPaths = skuPathData as Record<string, string>;
 const skuFronts = skuFrontData as Record<string, string>;
+const skuTraits = skuTraitData as Record<string, readonly string[]>;
 
-type Sku = { key: string; product: ShopProduct; flavor: string; name: string; pack: string; amount: number | null; href: string | null; front: string | null; words: readonly string[] };
+const NEEDS = [
+  { id: "no-added-sugar", label: "No added sugar" },
+  { id: "no-milk", label: "No milk in ingredients" },
+] as const;
+
+type Sku = { key: string; product: ShopProduct; flavor: string; name: string; pack: string; amount: number | null; href: string | null; front: string | null; traits: readonly string[]; words: readonly string[] };
 
 const LISTED = SHOP_PRODUCTS.filter((product) => !HIDDEN_LINES.has(product.slug));
 
@@ -47,6 +54,7 @@ const SKUS: readonly Sku[] = LISTED.flatMap((product) => {
       amount: getShopUnitAmount(product.slug, undefined, flavor),
       href: skuPaths[`${product.slug}|${flavor}`] ?? null,
       front: skuFronts[`${product.slug}|${flavor}`] ?? null,
+      traits: skuTraits[`${product.slug}|${flavor}`] ?? [],
       words: searchWords(`${name} ${product.slug}`),
     };
   });
@@ -74,6 +82,7 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
   const [line, setLine] = useState("all");
   const [type, setType] = useState("all");
   const [pack, setPack] = useState("all");
+  const [need, setNeed] = useState("all");
   // Lines grouped by default; every flavour as its own card with "All flavours", a line, a pack size or a search.
   const [allFlavours, setAllFlavours] = useState(false);
   const [added, setAdded] = useState<string | null>(null);
@@ -83,10 +92,11 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
     const typeSlugs = TYPES.find((entry) => entry.id === type)?.slugs as readonly string[] | undefined;
     return matchByWords(SKUS, search, (sku) => sku.words).filter((sku) => (line === "all" || sku.product.slug === line)
       && (!typeSlugs || typeSlugs.includes(sku.product.slug))
+      && (need === "all" || sku.traits.includes(need))
       && (pack === "all" || sku.pack === pack));
-  }, [search, line, type, pack]);
+  }, [search, line, type, pack, need]);
 
-  const grouped = !allFlavours && line === "all" && pack === "all" && !search;
+  const grouped = !allFlavours && line === "all" && pack === "all" && need === "all" && !search;
   const lines = useMemo(() => {
     const typeSlugs = TYPES.find((entry) => entry.id === type)?.slugs as readonly string[] | undefined;
     return LISTED.filter((product) => !typeSlugs || typeSlugs.includes(product.slug)).map((product) => {
@@ -116,6 +126,14 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
         {/* "218 flavours in stock online" contradicted every one of the 129 SKU
             pages that say price on request. The count now says what is buyable. */}
         <p className={styles.count} role="status">{grouped ? `${lines.length} lines, ${lines.reduce((sum, entry) => sum + entry.skus.length, 0)} flavours, ${lines.reduce((sum, entry) => sum + entry.skus.filter((sku) => sku.amount !== null).length, 0)} priced online` : `${visible.length} ${visible.length === 1 ? "product" : "products"}`}</p>
+        <div className={styles.selects}>
+        <label className={styles.packSelect}>
+          <span>Show</span>
+          <select value={need} onChange={(event) => setNeed(event.target.value)}>
+            <option value="all">Everything</option>
+            {NEEDS.map((entry) => <option key={entry.id} value={entry.id}>{entry.label}</option>)}
+          </select>
+        </label>
         <label className={styles.packSelect}>
           <span>Pack size</span>
           <select value={pack} onChange={(event) => setPack(event.target.value)}>
@@ -123,7 +141,9 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
             {PACKS.map((value) => <option key={value} value={value}>{value}</option>)}
           </select>
         </label>
+        </div>
       </div>
+      {need === "no-milk" && <p className={styles.needNote}>These products can have traces of milk. Check the specification if a guest has an allergy.</p>}
 
       {grouped ? (
         <ul className={styles.lineGrid}>

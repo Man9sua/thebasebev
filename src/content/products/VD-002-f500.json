@@ -11,11 +11,11 @@
   "packGrams": 500,
   "gtin": null,
   "description": [
-    "Vending Chocolate: 20 g vending base + 15 ml water, 25 cups from one 500 g pouch.",
+    "Vending Chocolate: 20 g vending base + 200 ml hot water, 25 cups from one 500 g pouch.",
     "Made for hopper machines: it flows freely and dissolves in the machine's hot water. Shelf life 18 months, preservative-free."
   ],
   "numbers": {
-    "dose": "20 g vending base + 15 ml water",
+    "dose": "20 g vending base + 200 ml hot water",
     "cupsPerPack": "25 cups",
     "prepTime": "30 sec",
     "shelfLife": "18 months, preservative-free"
@@ -25,17 +25,53 @@
     "iced": null,
     "frappe": null
   },
-  "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "nutrition": [
+    {
+      "label": "Energy",
+      "per100g": "427.2 kcal",
+      "perServing": "85.4 kcal"
+    },
+    {
+      "label": "Fat",
+      "per100g": "16.5 g",
+      "perServing": "3.3 g"
+    },
+    {
+      "label": "Saturated fat",
+      "per100g": "11 g",
+      "perServing": "2.2 g"
+    },
+    {
+      "label": "Carbohydrates",
+      "per100g": "60.4 g",
+      "perServing": "12.1 g"
+    },
+    {
+      "label": "Sugars",
+      "per100g": "52.3 g",
+      "perServing": "10.5 g"
+    },
+    {
+      "label": "Protein",
+      "per100g": "13.9 g",
+      "perServing": "2.8 g"
+    },
+    {
+      "label": "Sodium",
+      "per100g": "166.6 mg",
+      "perServing": "33.3 mg"
+    }
+  ],
+  "ingredients": "Whole milk powder, sugar, non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), cocoa powder, sweetener (sucralose E955, 0.04%).",
+  "allergens": "Contains milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
-    "unitsPerCarton": null,
-    "cartonWeight": null,
-    "cartonSize": null,
-    "pallet": null
+    "unitsPerCarton": 20,
+    "cartonWeight": "10.85 kg",
+    "cartonSize": "357 × 257 × 275 mm",
+    "pallet": "54 cartons, 1,080 packs"
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/vending-chocolate-500g.pdf",
   "faq": [
     {
       "q": "Is the vending base compatible with fully automated dispensing machines?",

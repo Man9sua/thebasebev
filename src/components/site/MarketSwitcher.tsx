@@ -1,7 +1,8 @@
 "use client";
 
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
-import { countryCodeFromPath, switchCountryPath } from "@/lib/country-paths";
+import { switchMarket } from "@/i18n/languages";
+import { countryCodeFromPath } from "@/lib/country-paths";
 import { saveMarketPreference } from "@/lib/market-preference";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import styles from "./MarketSwitcher.module.css";
@@ -17,7 +18,7 @@ import styles from "./MarketSwitcher.module.css";
  * Switching keeps the page. From /contacts you land on /sa/contacts, not on a
  * home page that makes you find your way back.
  */
-export function MarketSwitcher({ className }: { className?: string }) {
+export function MarketSwitcher({ className, label = "Market" }: { className?: string; label?: string }) {
   const current = useCountryCode();
 
   function go(code: string) {
@@ -29,7 +30,7 @@ export function MarketSwitcher({ className }: { className?: string }) {
     // A full load, not a client navigation. The market lives in the URL and
     // next.config rewrites /sa/* to /ae/*, so a soft push leaves the page
     // showing the market it was rendered for while the address says another.
-    window.location.assign(switchCountryPath(here, code));
+    window.location.assign(switchMarket(here, code));
   }
 
   return (
@@ -40,7 +41,7 @@ export function MarketSwitcher({ className }: { className?: string }) {
         // The word "Market" is carried by the label rather than printed beside
         // the control: in a row of footer links a shouted caption reads as an
         // unfinished piece of UI.
-        aria-label="Market"
+        aria-label={label}
         onChange={(event) => go(event.target.value)}
       >
         {DISTRIBUTOR_MARKETS.map((market) => (

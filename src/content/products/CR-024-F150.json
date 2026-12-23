@@ -14,26 +14,62 @@
     "The same café recipes in 150 g pouches, for guests to make the drink at home."
   ],
   "numbers": {
-    "dose": null,
-    "cupsPerPack": null,
+    "dose": "15 g cordial base + 100 ml sparkling water + 80 g ice",
+    "cupsPerPack": "10 cups",
     "prepTime": null,
-    "shelfLife": null
+    "shelfLife": "18 months"
   },
   "recipes": {
     "hot": null,
     "iced": null,
     "frappe": null
   },
-  "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "nutrition": [
+    {
+      "label": "Energy",
+      "per100g": "351.2 kcal",
+      "perServing": "52.7 kcal"
+    },
+    {
+      "label": "Fat",
+      "per100g": "0.2 g",
+      "perServing": "0 g"
+    },
+    {
+      "label": "Saturated fat",
+      "per100g": "0 g",
+      "perServing": "0 g"
+    },
+    {
+      "label": "Carbohydrates",
+      "per100g": "88.6 g",
+      "perServing": "13.3 g"
+    },
+    {
+      "label": "Sugars",
+      "per100g": "87 g",
+      "perServing": "13.1 g"
+    },
+    {
+      "label": "Protein",
+      "per100g": "0.6 g",
+      "perServing": "0.1 g"
+    },
+    {
+      "label": "Sodium",
+      "per100g": "166.9 mg",
+      "perServing": "25 mg"
+    }
+  ],
+  "ingredients": "Sugar, dates powder, acidity regulator (citric acid E330, trisodium citrate E331), natural extracts (lemon peel, mint), natural cola flavouring, antioxidant (ascorbic acid E300), anticaking agent (silicon dioxide E551), beetroot juice powder, colour (caramel E150d).",
+  "allergens": "May contain traces of milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
     "unitsPerCarton": null,
     "cartonWeight": null,
     "cartonSize": null,
     "pallet": null
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/at-home-cordial-dates-cola-150g.pdf",
   "faq": []
 }

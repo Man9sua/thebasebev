@@ -1,0 +1,35 @@
+/* Chains, factory, masterclasses and downloads share the About and Private label layout. Only what is new lives here. */
+html :global(.tbb) .problem.problem { width: 30%; }
+.check { font-weight: 600; }
+.four.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pairs th { width: 24%; }
+.certs { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; }
+.certs img { width: auto; height: 64px; mix-blend-mode: multiply; }
+.last.last { padding-bottom: var(--gap); }
+.files.files { margin-top: 0; }
+.files article > a { margin-top: auto; }
+html :global(.tbb) .files article p { margin: 8px 0 20px !important; color: var(--soft); }
+
+.top { display: grid; gap: 14px; padding: 56px var(--ds-page-pad) 0; }
+html :global(.tbb) .top h1 { margin: 0 !important; font-size: var(--ds-h1) !important; font-weight: 700 !important; line-height: 1.06 !important; letter-spacing: 0 !important; text-transform: none !important; }
+.main.main { padding-top: 32px; }
+html :global(.tbb) .main h2 { font-size: var(--ds-h3) !important; }
+.lines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 32px; }
+.lines ul { display: grid; margin: 10px 0 0; padding: 0; list-style: none; }
+html :global(.tbb) .lines a { display: inline-block; padding: 6px 0; color: #000; font-size: 16px; line-height: 1.35; text-decoration: underline !important; text-decoration-color: #b9b2ac !important; text-underline-offset: 4px; }
+html :global(.tbb) .lines a:is(:hover, :focus-visible) { text-decoration-color: currentColor !important; }
+html :global(.tbb) .downloads .ask { margin-top: 36px !important; }
+
+@media (max-width: 1099px) { .four.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lines { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767px) { html :global(.tbb) .problem.problem { width: auto; } .lines { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } html :global(.tbb) .lines a { padding: 10px 0; } .certs img { height: 52px; } }
+@media (max-width: 599px) { .four.four { grid-template-columns: minmax(0, 1fr); } .top { padding-top: 32px; } }
+
+.compare tbody th { width: 22%; }
+.compare td { width: 26%; }
+.when { max-width: 760px; }
+.team { margin: 12px 0 20px; }
+@media (max-width: 767px) {
+  .compare.compare :is(th, td) { width: auto; }
+  .compare td { padding-top: 6px !important; }
+  .compare td::before { content: attr(data-label) ": "; color: #000; font-weight: 600; }
+}

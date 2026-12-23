@@ -8,7 +8,7 @@ const base = (process.argv[2] || "http://127.0.0.1:3000").replace(/\/$/, "");
 const verbose = process.argv.includes("--verbose");
 export const DESIGN_PAGES = [
   "/ae", "/ae/shop", "/ae/quick-order", "/ae/matcha", "/ae/chocolate", "/ae/matcha/matcha-classic-500g",
-  "/ae/recipes", "/ae/recipes/iced-hojicha-cheese-cream", "/ae/contacts", "/ae/faq", "/ae/delivery-returns", "/ae/showroom",
+  "/ae/recipes", "/ae/recipes/iced-hojicha-cheese-cream", "/ae/contacts", "/ae/faq", "/ae/delivery-returns", "/ae/showroom", "/ae/for-chains", "/ae/factory", "/ae/masterclasses", "/ae/downloads", "/ae/base-vs-syrup-vs-scratch", "/ae/request-samples", "/ae/my-menu", "/ae/ru/private-labeling", "/ae/garnish",
   "/ae/distributors", "/ae/rnd", "/ae/about-us", "/ae/private-labeling", "/ae/flavour-house", "/checkout",
   // A sellable flavour whose pack shot is not taken yet: it is indexable, so its
   // one-column layout has to hold up at every width like any other page.
@@ -82,7 +82,10 @@ function inPage() {
     const rgb = (s.color.match(/\d+(\.\d+)?/g) || []).slice(0, 3).map(Number);
     const lum = rgb.length === 3 ? (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 : 0.5;
     const secondary = !hasFill && hasBorder && px(s.borderTopWidth) >= 1 && px(s.borderTopWidth) <= 2 && (lum < 0.12 || lum > 0.9);
-    if (!primary && !secondary) issues.push(`variant bg ${s.backgroundColor} color ${s.color} border ${s.borderTopWidth}`);
+    // A disabled control is meant to look muted, so it is held to the shape of a
+    // button, not to the palette of one.
+    const off = el.matches(":disabled, [aria-disabled='true']");
+    if (!off && !primary && !secondary) issues.push(`variant bg ${s.backgroundColor} color ${s.color} border ${s.borderTopWidth}`);
     if (issues.length) problems.push(`button ${label(el)}: ${issues.join(", ")}`);
   }
 

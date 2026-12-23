@@ -25,17 +25,53 @@
     "iced": null,
     "frappe": null
   },
-  "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "nutrition": [
+    {
+      "label": "Energy",
+      "per100g": "464.3 kcal",
+      "perServing": "92.9 kcal"
+    },
+    {
+      "label": "Fat",
+      "per100g": "19.7 g",
+      "perServing": "3.9 g"
+    },
+    {
+      "label": "Saturated fat",
+      "per100g": "16.8 g",
+      "perServing": "3.4 g"
+    },
+    {
+      "label": "Carbohydrates",
+      "per100g": "68.3 g",
+      "perServing": "13.7 g"
+    },
+    {
+      "label": "Sugars",
+      "per100g": "50.1 g",
+      "perServing": "10 g"
+    },
+    {
+      "label": "Protein",
+      "per100g": "1.1 g",
+      "perServing": "0.2 g"
+    },
+    {
+      "label": "Sodium",
+      "per100g": "29.3 mg",
+      "perServing": "5.9 mg"
+    }
+  ],
+  "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, natural dragon fruit extract, natural beetroot concentrated juice powder, nature-identical flavourings, stabiliser (guar gum E412), sweetener (sucralose E955, 0.01%).",
+  "allergens": "Contains milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
-    "unitsPerCarton": null,
-    "cartonWeight": null,
-    "cartonSize": null,
-    "pallet": null
+    "unitsPerCarton": 20,
+    "cartonWeight": "10.85 kg",
+    "cartonSize": "357 × 257 × 275 mm",
+    "pallet": "54 cartons, 1,080 packs"
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/matcha-pink-500g.pdf",
   "faq": [
     {
       "q": "Does your commercial matcha require specialized cold storage?",
