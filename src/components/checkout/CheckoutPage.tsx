@@ -12,6 +12,7 @@ import { useCountryCode } from "@/components/site/useCountryCode";
 import { ChevronLeft, Lock, Plus, Trash } from "@/components/site/Icons";
 import { getCheckoutProductId } from "@/data/catalog";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
+import { wholeBoxes } from "@/lib/carton";
 import { getShopProduct, SHOP_MAX_QUANTITY } from "@/data/shop";
 import { addCartItem, removeCartItem, setCartItemQuantity } from "@/lib/cart-store";
 import { rememberOrder } from "@/lib/last-order";
@@ -538,7 +539,7 @@ export function CheckoutPage() {
                         <div className={styles.thumb}><ShopPackImage product={line.product} flavor={line.flavor} sizes="64px" /></div>
                         <div className={styles.lineCopy}>
                           <h3 className={styles.lineName}>{lineTitle(line.product.name, line.flavor)}</h3>
-                          <p className={styles.lineMeta}>{getShopPackLabel(line.slug, line.flavor) ?? line.product.format}</p>
+                          <p className={styles.lineMeta}>{[getShopPackLabel(line.slug, line.flavor) ?? line.product.format, wholeBoxes(line.slug, line.quantity)].filter(Boolean).join(", ")}</p>
                           <div className={styles.lineControls}>
                             <div className={styles.quantity} role="group" aria-label={`${label} quantity`}>
                               <button type="button" disabled={pending} aria-label={`Decrease ${label} quantity`} onClick={() => setCartItemQuantity(line.slug, line.flavor, line.quantity - 1)}>−</button>

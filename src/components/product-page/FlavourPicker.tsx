@@ -6,6 +6,10 @@ import { useCart } from "@/components/cart/useCart";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import { SITE_FACTS } from "@/content/site-facts";
+import { AmountTotal, PackAmounts, palletMessage } from "@/components/product/PackAmounts";
+import { QuantityInput } from "@/components/shop/QuantityInput";
+import { isPallet } from "@/lib/carton";
+import { SHOP_MAX_QUANTITY } from "@/lib/shop-limits";
 import { CHECKOUT_HREF, readyToBuy } from "@/lib/buy-now";
 import { CART_ADDED_EVENT } from "@/lib/cart-events";
 import { addCartItem } from "@/lib/cart-store";
@@ -41,6 +45,7 @@ export function FlavourPicker({ line, lineName, options, pack, portion, act, dar
   const [chosen, setChosen] = useState(options[0].flavour);
   const [quantity, setQuantity] = useState(1);
   const [bar, setBar] = useState(false);
+  const pallet = isPallet(line, quantity);
   const buttons = useRef<HTMLDivElement>(null);
   const option = options.find((item) => item.flavour === chosen) ?? options[0];
 
@@ -99,24 +104,31 @@ export function FlavourPicker({ line, lineName, options, pack, portion, act, dar
           ))}
         </fieldset>
 
+        {buying && <div className={styles.amounts}><PackAmounts line={line} quantity={quantity} onChange={setQuantity} /></div>}
         <div ref={buttons} className={styles.buy}>
           {buying ? (
             <>
               <div className={styles.quantity} role="group" aria-label="Number of packs">
                 <button type="button" aria-label="One pack less" disabled={quantity === 1} onClick={() => setQuantity((value) => Math.max(1, value - 1))}>−</button>
-                <output aria-live="polite">{quantity}</output>
-                <button type="button" aria-label="One pack more" onClick={() => setQuantity((value) => Math.min(99, value + 1))}>+</button>
+                <QuantityInput label="Number of packs" min={1} value={quantity} onChange={setQuantity} />
+                <button type="button" aria-label="One pack more" onClick={() => setQuantity((value) => Math.min(SHOP_MAX_QUANTITY, value + 1))}>+</button>
               </div>
+              {pallet ? (
+                <a className={`${act} ${dark} ${styles.main} ${styles.wide}`} target="_blank" rel="noopener noreferrer" data-track="whatsapp"
+                  href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(palletMessage(option.name, quantity, option.href.startsWith("/ae") ? option.href : `/ae${option.href}`))}`}>Get a pallet price</a>
+              ) : <>
               <button type="button" data-cart-add className={`${act} ${dark} ${styles.main}`} disabled={!cart.ready} onClick={() => add("line_picker")}>Add to cart</button>
               <button type="button" className={`${act} ${styles.now}`} disabled={!cart.ready} data-fab-avoid
                 onClick={() => { if (readyToBuy({ line, flavour: option.flavour, name: option.name }, quantity, cart.items)) router.push(CHECKOUT_HREF); }}>Buy now</button>
+              </>}
             </>
           ) : <SiteLink href="/find-your-distributor" className={`${act} ${dark} ${styles.main}`}>Find your distributor</SiteLink>}
         </div>
+        {buying && <div className={styles.amounts}><AmountTotal line={line} flavour={option.flavour} quantity={quantity} /></div>}
         <p className={styles.vat}>Prices include VAT. {SITE_FACTS.delivery.uae.split(". ")[0].replace(/\.$/, "")}.</p>
       </div>
 
-      {buying && (
+      {buying && !pallet && (
         <div className={styles.bar} data-visible={bar || undefined} inert={!bar} data-fab-avoid>
           <p><strong>{title}</strong><span>{option.price}{quantity > 1 && ` × ${quantity}`}</span></p>
           <button type="button" data-cart-add className={`${act} ${dark}`} disabled={!cart.ready} onClick={() => add("line_bar")}>Add to cart</button>
