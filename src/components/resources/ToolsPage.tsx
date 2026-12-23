@@ -5,15 +5,18 @@ import { createPortal } from "react-dom";
 import {
   ADD_BUTTONS,
   DEFAULT_PRESET,
+  PRESETS,
   PRESET_NAMES,
   T,
   TARGETS,
   aed,
+  baseRowId,
   calculate,
   lineCost,
   isAmount,
   newRowId,
   num,
+  packsPerMonth,
   presetRows,
   signed,
   wholeAed,
@@ -23,6 +26,10 @@ import {
 import { pageMarket } from "@/lib/market-preference";
 import { PrintSummary, PRINT_CSS } from "./calculator/PrintSummary";
 import { trackEvent } from "@/lib/tracking";
+import { HomeAddToCart } from "@/components/home/HomeAddToCart";
+import { SiteLink } from "@/components/site/SiteLink";
+import { useCountryCode } from "@/components/site/useCountryCode";
+import { whatsAppHref } from "./blog-contact";
 import styles from "./ToolsPage.module.css";
 
 const subscribeNoop = () => () => {};
@@ -42,16 +49,19 @@ export function ToolsPage() {
   const [delivery, setDelivery] = useState(false);
   const [commission, setCommission] = useState("30");
   const [ourSec, setOurSec] = useState("45");
-  const [altCost, setAltCost] = useState("7.5");
-  const [altSec, setAltSec] = useState("90");
+  const [altCost, setAltCost] = useState("");
+  const [altSec, setAltSec] = useState("");
+  const [wage, setWage] = useState("");
+  const [want, setWant] = useState("15");
+  const country = useCountryCode();
   const [printedOn, setPrintedOn] = useState("");
   const isClient = useSyncExternalStore(subscribeNoop, () => true, () => false);
   const uid = useId();
 
   const result = useMemo(
     () =>
-      calculate({ rows, waste, price, target, perDay, delivery, commission, ourSec, altCost, altSec }),
-    [rows, waste, price, target, perDay, delivery, commission, ourSec, altCost, altSec],
+      calculate({ rows, waste, price, target, perDay, delivery, commission, ourSec, altCost, altSec, wage, want }),
+    [rows, waste, price, target, perDay, delivery, commission, ourSec, altCost, altSec, wage, want],
   );
 
   useEffect(() => {
@@ -82,13 +92,24 @@ export function ToolsPage() {
 
   const removeRow = (id: string) => setRows((current) => current.filter((row) => row.id !== id));
 
+  // The product stays known after the café edits prices and doses: its row keeps the id of the preset.
+  const ours = PRESET_NAMES.find((name) => rows.some((row) => row.id === baseRowId(name)));
+  const base = ours && PRESETS[ours].base;
+  const baseRow = ours && rows.find((row) => row.id === baseRowId(ours));
+  const packs = packsPerMonth(baseRow, perDay);
   const costCup = aed(result.cost);
   const wasteLine = T.withWaste.replace("{w}", String(num(waste)));
   const verdict = T[result.verdict];
   const profitNote = delivery ? T.afterDel : T.afterVat;
   const monthly = wholeAed(result.monthly);
-  const saveMoney = signed(result.saveMoney, wholeAed(result.saveMoney));
-  const saveTime = signed(result.saveHours, `${result.saveHours.toFixed(1)} ${T.hours}`);
+  const saveMoney = num(altCost) ? signed(result.saveMoney, wholeAed(result.saveMoney)) : T.altEmpty;
+  const saveTime = num(altSec) ? signed(result.saveHours, `${result.saveHours.toFixed(1)} ${T.hours}`) : T.altEmptyTime;
+  const message = [
+    `Hi, I counted ${ours ?? "a drink"} on your calculator.`,
+    `Cost per drink ${costCup}, menu price ${aed(num(price))}, profit ${aed(result.profit)}.`,
+    `${num(perDay)} drinks a day${packs && base ? `, about ${packs} packs of The Base ${base.name} a month` : ""}.`,
+    "Please help me with this menu.",
+  ].join("\n");
 
   return (
     <main id="main" className={styles.page} data-tools-page>
@@ -183,7 +204,8 @@ export function ToolsPage() {
                   <button
                     key={button.label}
                     type="button"
-                    className={styles.add}
+                    className={styles.plus}
+                    data-not-a-button
                     onClick={() => addRow(button.label, button.unit)}
                   >
                     + {button.label}
@@ -286,9 +308,19 @@ export function ToolsPage() {
                 <span className={styles.lineLabel}>{T.suggested}</span>
                 <strong className={styles.lineValue}>{aed(result.suggested)}</strong>
               </div>
-              <button type="button" className={styles.usePrice} onClick={() => setPrice(String(result.suggested))}>
+              <button type="button" className={styles.usePrice} onClick={() => setPrice(String(result.suggested))} data-not-a-button>
                 {T.use}
               </button>
+              <div className={styles.spreadCenter}>
+                <label className={styles.panelLabel} htmlFor={`${uid}-want`}>
+                  {T.want}
+                </label>
+                <input id={`${uid}-want`} className={styles.perDay} type="text" inputMode="decimal" autoComplete="off" aria-invalid={!isAmount(want)} value={want} onChange={(event) => setWant(event.target.value)} />
+              </div>
+              <div className={styles.line} data-calculator-result="for-profit">
+                <span className={styles.lineLabel}>{T.wantPrice}</span>
+                <strong className={styles.lineValue}>{aed(result.forProfit)}</strong>
+              </div>
             </div>
             <div className={styles.block}>
               <div className={styles.spreadCenter}>
@@ -311,9 +343,28 @@ export function ToolsPage() {
                 <strong className={styles.lineValue}>{monthly}</strong>
               </div>
             </div>
-            <button type="button" className={styles.download} onClick={printSummary} data-calculator-print>
-              {T.dl}
-            </button>
+            {base && packs && (
+              <div className={styles.block} data-calculator-result="packs">
+                <span className={styles.panelLabel}>{T.month}</span>
+                <span className={styles.lineLabel}>
+                  <strong>{T.packs.replace("{n}", packs.toLocaleString("en-US")).replace("{size}", baseRow!.pack)}</strong>
+                  <br />
+                  {base.name} base
+                </span>
+                <div className={styles.next}>
+                  {country === "AE" && (
+                    <HomeAddToCart line={base.line} flavour={base.flavour} name={base.name} source="calculator" className="ds-btn-primary" label={T.addPack} />
+                  )}
+                  <SiteLink href={`/request-samples?line=${base.line}&flavours=${encodeURIComponent(base.flavour)}`} className={styles.textLink}>{T.samples}</SiteLink>
+                </div>
+              </div>
+            )}
+            <div className={styles.finish}>
+              <button type="button" className={styles.download} onClick={printSummary} data-calculator-print data-not-a-button>
+                {T.dl}
+              </button>
+              <a href={whatsAppHref(message)} target="_blank" rel="noopener noreferrer" className={styles.textLink} data-track="whatsapp">{T.send}</a>
+            </div>
           </section>
         </div>
 
@@ -348,15 +399,28 @@ export function ToolsPage() {
               <span className={styles.cmpTitle}>{T.diff}</span>
               <div className={styles.stack6} data-calculator-result="save-money">
                 <span className={styles.cmpLabel}>{T.moneyMonth}</span>
-                <strong className={`${styles.mid} ${result.saveMoney >= 0 ? "" : styles.alert}`}>{saveMoney}</strong>
+                <strong className={num(altCost) ? `${styles.mid} ${result.saveMoney >= 0 ? "" : styles.alert}` : styles.waiting}>{saveMoney}</strong>
               </div>
               <div className={styles.stack6} data-calculator-result="save-time">
                 <span className={styles.cmpLabel}>{T.timeMonth}</span>
-                <strong className={styles.mid}>{saveTime}</strong>
+                <strong className={num(altSec) ? styles.mid : styles.waiting}>{saveTime}</strong>
               </div>
+              {num(wage) > 0 && num(altSec) > 0 && (
+                <div className={styles.stack6} data-calculator-result="save-wage">
+                  <span className={styles.cmpLabel}>{T.wageMonth}</span>
+                  <strong className={styles.mid}>{signed(result.saveWage, wholeAed(result.saveWage))}</strong>
+                </div>
+              )}
+              <CmpInput label={T.wage} value={wage} onChange={setWage} />
             </div>
           </div>
         </section>
+
+        <nav className={styles.more} aria-label="More tools">
+          <SiteLink href="/menu-check"><h2>Check the whole menu</h2><span>See which drinks to push, where to raise the price and what to replace.</span></SiteLink>
+          <SiteLink href="/chain-calculator"><h2>Chain calculator</h2><span>Packs, pallets and budget for all your outlets, and what a wrong dose costs.</span></SiteLink>
+          <SiteLink href="/my-menu"><h2>Recipe cards for your bar</h2><span>Choose your drinks and print the cards for the team.</span></SiteLink>
+        </nav>
 
         <p className={styles.foot}>{T.foot}</p>
       </div>

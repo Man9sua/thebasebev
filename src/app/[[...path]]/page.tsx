@@ -17,6 +17,8 @@ import { ChainsPage } from "@/components/business/ChainsPage";
 import { DownloadsPage } from "@/components/business/DownloadsPage";
 import { FactoryPage } from "@/components/business/FactoryPage";
 import { MasterclassesPage } from "@/components/business/MasterclassesPage";
+import { ChainPlannerPage } from "@/components/business/ChainPlannerPage";
+import { MenuCheckPage } from "@/components/business/MenuCheckPage";
 import { MyMenuPage } from "@/components/business/MyMenuPage";
 import { PrivateLabelPage } from "@/components/private-label/PrivateLabelPage";
 import { ResourcesPage } from "@/components/resources/ResourcesPage";
@@ -340,6 +342,8 @@ const CRUMB_NAMES: Record<string, string> = {
   "/for-chains": "For chains",
   "/factory": "Factory",
   "/my-menu": "Recipe cards",
+  "/menu-check": "Menu check",
+  "/chain-calculator": "Chain calculator",
   "/base-vs-syrup-vs-scratch": "Base, syrup or scratch",
   "/masterclasses": "Masterclasses",
   "/downloads": "Catalogue and specifications",
@@ -470,6 +474,9 @@ export default async function SiteRoute({ params }: RouteProps) {
 }
 
 // Pages with a component of their own. A new page is one line here and one in NATIVE_ROUTES.
+// Three pop-up forms of the old site. Its script opened them; without it they lay open at the end of the page.
+const POPUP_RECORDS = ["rec1855213141", "rec1855223381", "rec1855232921"];
+
 type OwnPage = { body: () => ReactNode; schema?: (file: string) => readonly string[] };
 const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/private-labeling": { body: () => <PrivateLabelPage />, schema: getLegacyStructuredData },
@@ -487,6 +494,8 @@ const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/factory": { body: () => <FactoryPage /> },
   "/masterclasses": { body: () => <MasterclassesPage /> },
   "/my-menu": { body: () => <MyMenuPage /> },
+  "/menu-check": { body: () => <MenuCheckPage /> },
+  "/chain-calculator": { body: () => <ChainPlannerPage /> },
   "/downloads": { body: () => <DownloadsPage /> },
   "/request-samples": { body: () => <RequestSamplesPage /> },
   "/certificates": { body: () => <CertificatesPage /> },
@@ -611,14 +620,7 @@ async function RouteBody({ params }: RouteProps) {
   }
 
   if (route === "/resources/tools") {
-    const runtimePage = withoutLegacyRecords(page, ["rec2429369331", "rec2430603261", ZOOM_CALL_RECORD]);
-    return (
-      <Shell>
-        <ToolsPage />
-        <LegacyPageShell page={runtimePage} runtimeOnly />
-        <ZoomCallBlock />
-      </Shell>
-    );
+    return <Shell><ToolsPage /></Shell>;
   }
 
   if (route === "/resources/glossary" || route === "/resources/blog") {
@@ -638,14 +640,7 @@ async function RouteBody({ params }: RouteProps) {
   }
 
   if (route === "/privacy" || route === "/terms") {
-    const legalRecord = route === "/privacy" ? "rec2430715951" : "rec2546753201";
-    const runtimePage = withoutLegacyRecords(page, [legalRecord, ZOOM_CALL_RECORD]);
-    return (
-      <Shell>
-        <LegalDocumentPage content={route === "/privacy" ? PRIVACY_POLICY : TERMS_AND_CONDITIONS} />
-        <LegacyPageShell page={runtimePage} runtimeOnly />
-      </Shell>
-    );
+    return <Shell><LegalDocumentPage content={route === "/privacy" ? PRIVACY_POLICY : TERMS_AND_CONDITIONS} /></Shell>;
   }
 
   const product = getProduct(route.slice(1));
@@ -656,7 +651,7 @@ async function RouteBody({ params }: RouteProps) {
   const RedesignedProduct = product ? PRODUCT_PAGES[product.slug] : undefined;
 
   const zoomCall = !page.native && page.bodyHtml.includes(`id="${ZOOM_CALL_RECORD}"`);
-  const shellPage = zoomCall ? withoutLegacyRecords(page, [ZOOM_CALL_RECORD]) : page;
+  const shellPage = page.native ? page : withoutLegacyRecords(page, zoomCall ? [ZOOM_CALL_RECORD, ...POPUP_RECORDS] : POPUP_RECORDS);
 
   return (
     <div className="tbb">

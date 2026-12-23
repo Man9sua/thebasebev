@@ -25,7 +25,7 @@ html .page .actions button:disabled { background: #d9d3cd; color: #4b4340; curso
 @media (max-width: 599px) { .choose { padding-top: 32px; } .lines, .cards { grid-template-columns: minmax(0, 1fr); } .lines { gap: 24px; } }
 @media print {
   @page { size: A4; margin: 14mm; }
-  :global(body):has(.page) :global(:is(header, footer, [role="dialog"], [class*="FloatingWhatsApp"], [class*="CookieConsent"], [class*="MarketPrompt"])) { display: none !important; }
+  :global(body):has(.page) :global(:is(header, footer, a[href="#main"], [role="dialog"], [class*="FloatingWhatsApp"], [class*="CookieConsent"], [class*="MarketPrompt"])) { display: none !important; }
   .page { padding: 0 !important; background: #fff !important; }
   .choose { display: none; }
   .sheet { padding: 0; }

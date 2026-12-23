@@ -26,12 +26,13 @@ export function DownloadsPage() {
       <section className={`${shared.section} ${styles.last}`} aria-labelledby="dl-specs">
         <div className={shared.head}>
           <h2 id="dl-specs">{SPEC_COUNT} product specifications</h2>
-          <p>Ingredients, allergens, nutrition, dose, storage and packing on one page.</p>
+          <p>Ingredients, allergens, nutrition, dose, storage and packing on one page. For a supplier file, take the whole line in one PDF: company data, certificates, packing and all specifications.</p>
         </div>
         <div className={styles.lines}>
           {SPEC_LINES.map((line) => (
             <section key={line.name} aria-label={line.name}>
               <h3>{line.name}</h3>
+              {line.pack && <a href={line.pack} download className={styles.whole} aria-label={`Whole line in one file: ${line.name}, PDF`}>Whole line in one file</a>}
               <ul>{line.sheets.map((sheet) => <li key={sheet.file}><a href={sheet.file} download aria-label={`${line.name} ${sheet.name}, ${sheet.pack}, specification, PDF`}>{sheet.name}</a></li>)}</ul>
             </section>
           ))}

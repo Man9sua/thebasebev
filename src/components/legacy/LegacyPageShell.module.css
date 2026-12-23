@@ -16,10 +16,6 @@
   scroll-margin-top: var(--tbb-header-h);
 }
 
-.runtimeOnly {
-  padding-top: 0;
-}
-
 main.shell.shell :global(.t-animate),
 main.shell.shell :global(.t-animate_wait),
 main.shell.shell :global(.t-animate_started) {
