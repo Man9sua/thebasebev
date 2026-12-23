@@ -1,4 +1,5 @@
 import { ABOUT_FAQS } from "@/components/about/about-faqs";
+import { CUP_COSTS } from "@/lib/cup-cost";
 import { SITE_FACTS } from "@/content/site-facts";
 import { UAE_DELIVERY_FEE_LABEL, UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-terms";
 
@@ -29,5 +30,12 @@ export const HELP_FAQ: readonly { title: string; items: readonly HelpQuestion[] 
   ] },
   { title: "About The Base", items: ABOUT_FAQS },
 ];
+
+/** Shown on the English page only: the figures change with the price list, so they are not kept in the translations. */
+export const PRICE_FAQ: { title: string; items: readonly HelpQuestion[] } = { title: "Prices and choosing", items: [
+  { question: "How much does one cup cost?", answer: `The base for one cup, with VAT and before milk: ${CUP_COSTS.map((item) => `${item.name} ${item.cost}`).join(", ")}. Every product page shows its own figure.`, link: { label: "How to price a drink", href: "/blog/how-to-price-cafe-drinks-cost-per-cup" } },
+  { question: "Is a base cheaper than syrup or making it from scratch?", answer: "It depends on the drink. For a flavoured latte syrup is often enough. For frappe, hot chocolate or chai a base replaces several ingredients and steps.", link: { label: "Compare the three ways", href: "/base-vs-syrup-vs-scratch" } },
+  { question: "How do I choose a supplier of drink ingredients?", answer: "Ask for a sample, the specification with allergens, food safety certificates, the smallest order and the delivery time. Compare the cost of a cup, not of a pack.", link: { label: "Supplier checklist", href: "/blog/choose-beverage-premix-supplier-uae" } },
+] };
 
 export const HELP_QUESTIONS = HELP_FAQ.flatMap((group) => group.items);

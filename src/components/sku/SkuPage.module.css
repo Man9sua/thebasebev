@@ -577,3 +577,5 @@
 .facts dt { font-size: 16px; font-weight: 700; }
 .facts dd { margin: 4px 0 0; font-size: 16px; font-weight: 400; line-height: 1.55; }
 .specFile { margin-top: 24px; }
+
+@media (min-width: 900px) { .numbers:has(> :nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

@@ -5,6 +5,7 @@ import {
   composeSampleMessage,
   SAMPLE_LINES,
   SAMPLE_LINE_SLUGS,
+  sampleBusinessNote,
   type SampleLine,
 } from "../src/lib/sample-request";
 
@@ -47,4 +48,9 @@ test("the message follows the chip order, not the order they were clicked", () =
 test("a slug that is not on the list is ignored rather than echoed", () => {
   assert.equal(composeSampleMessage(lines, ["sugar-free"], "note"), "note");
   assert.equal(composeSampleMessage(lines, ["<script>"], ""), "");
+});
+
+test("the kind of business and the volume reach the team inside the message", () => {
+  assert.equal(composeSampleMessage(lines, ["matcha"], sampleBusinessNote("Chain", "More than 300")), "Lines: Matcha\nBusiness: Chain\nCups a day: More than 300");
+  assert.equal(sampleBusinessNote("", ""), "");
 });

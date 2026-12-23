@@ -23,3 +23,13 @@ html :global(.tbb) .downloads .ask { margin-top: 36px !important; }
 @media (max-width: 1099px) { .four.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lines { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 767px) { html :global(.tbb) .problem.problem { width: auto; } .lines { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } html :global(.tbb) .lines a { padding: 10px 0; } .certs img { height: 52px; } }
 @media (max-width: 599px) { .four.four { grid-template-columns: minmax(0, 1fr); } .top { padding-top: 32px; } }
+
+.compare tbody th { width: 22%; }
+.compare td { width: 26%; }
+.when { max-width: 760px; }
+.team { margin: 12px 0 20px; }
+@media (max-width: 767px) {
+  .compare.compare :is(th, td) { width: auto; }
+  .compare td { padding-top: 6px !important; }
+  .compare td::before { content: attr(data-label) ": "; color: #000; font-weight: 600; }
+}

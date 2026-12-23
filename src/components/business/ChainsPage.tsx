@@ -25,6 +25,13 @@ const PROBLEMS = [
   { title: "Deliveries come from different countries", answer: "Bases are made and packed in our own factory in the UAE and ship on full pallets.", proof: `${(cartons * pouchesPerCarton).toLocaleString("en-US")} packs on one pallet` },
 ];
 
+// A chain decides as a group. Each reader finds their own answer without reading the rest.
+const TEAM = [
+  { title: "Purchasing and quality", gets: [`${SPEC_COUNT} specifications with allergens`, `${SITE_FACTS.certificates.join(", ")} certificates`, "One factory, from one pack to a full pallet"], link: { label: "Open the specifications", href: "/downloads" } },
+  { title: "Finance", gets: ["Dose and price per cup in writing", `Example: matcha base for a cup, ${CUP_EXAMPLE.perCup}`, "Fewer different products to buy and store"], link: { label: "Compare with syrup and scratch", href: "/base-vs-syrup-vs-scratch" } },
+  { title: "Operations", gets: ["Recipe card for each drink", "Training for your bar team", "The same taste in every outlet"], link: { label: "See the masterclasses", href: "/masterclasses" } },
+] as const;
+
 const START = [
   { title: "Send us your menu", text: "Best sellers, weak drinks, number of outlets and the price per cup you want." },
   { title: "Taste", text: "We make the drinks in our Dubai showroom or send free samples to your team." },
@@ -83,11 +90,15 @@ export function ChainsPage() {
       </section>
 
       <section className={shared.section} aria-labelledby="ch-files">
-        <div className={shared.head}><h2 id="ch-files">For your purchasing and quality team</h2></div>
+        <div className={shared.head}><h2 id="ch-files">Something for everyone who has to say yes</h2></div>
         <div className={`${base.cards} ${styles.files}`}>
-          <article><h3>Specifications</h3><p>{SPEC_COUNT} products: ingredients, allergens, nutrition, storage.</p><SiteLink href="/downloads" className={base.more}>Open the files</SiteLink></article>
-          <article><h3>Factory</h3><p>What we check in every batch and how the goods are packed.</p><SiteLink href="/factory" className={base.more}>See how we work</SiteLink></article>
-          <article><h3>Private label</h3><p>Our base in your pack, or a flavour made only for you.</p><SiteLink href="/private-labeling" className={base.more}>See the minimums</SiteLink></article>
+          {TEAM.map((item) => (
+            <article key={item.title}>
+              <h3>{item.title}</h3>
+              <ul className={`${shared.ticks} ${styles.team}`}>{item.gets.map((text) => <li key={text}>{text}</li>)}</ul>
+              <SiteLink href={item.link.href} className={base.more}>{item.link.label}</SiteLink>
+            </article>
+          ))}
         </div>
       </section>
 

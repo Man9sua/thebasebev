@@ -5,10 +5,11 @@ import { SELF_RENDERED_MARKETS } from "@/lib/market-contacts";
 import { notFound } from "next/navigation";
 import { AboutPage } from "@/components/about/AboutPage";
 import { DeliveryReturnsPage, FaqPage } from "@/components/help/HelpPages";
-import { HELP_QUESTIONS } from "@/components/help/help-faq";
+import { HELP_QUESTIONS, PRICE_FAQ } from "@/components/help/help-faq";
 import { CareersSection } from "@/components/about/CareersSection";
 import { ABOUT_FAQS } from "@/components/about/about-faqs";
 import { DistributorFinderPage } from "@/components/distributor-finder/DistributorFinderPage";
+import { ComparePage } from "@/components/business/ComparePage";
 import { ChainsPage } from "@/components/business/ChainsPage";
 import { DownloadsPage } from "@/components/business/DownloadsPage";
 import { FactoryPage } from "@/components/business/FactoryPage";
@@ -336,6 +337,7 @@ const CRUMB_NAMES: Record<string, string> = {
   "/showroom": "Showroom",
   "/for-chains": "For chains",
   "/factory": "Factory",
+  "/base-vs-syrup-vs-scratch": "Base, syrup or scratch",
   "/masterclasses": "Masterclasses",
   "/downloads": "Catalogue and specifications",
   "/distributors": "Distributors",
@@ -406,7 +408,7 @@ function breadcrumbsFor(route: string): Crumb[] | null {
   return [HOME, ...parent, { name: crumbName(route), path: route }];
 }
 
-const HELP_FAQ_SCHEMA = faqPage(HELP_QUESTIONS.map(({ question, answer }) => ({ q: question, a: answer })));
+const HELP_FAQ_SCHEMA = faqPage([...PRICE_FAQ.items, ...HELP_QUESTIONS].map(({ question, answer }) => ({ q: question, a: answer })));
 const ABOUT_FAQ_SCHEMA = faqPage(ABOUT_FAQS.map(({ question, answer }) => ({ q: question, a: answer })));
 
 function productStructuredData(route: string) {
@@ -541,6 +543,7 @@ async function RouteBody({ params }: RouteProps) {
     : route === "/flavour-house" ? <FlavourHousePage />
     : route === "/showroom" ? <main id="main"><ShowroomPage cupPrice={CUP_EXAMPLE.perCup} /></main>
     : route === "/for-chains" ? <ChainsPage />
+    : route === "/base-vs-syrup-vs-scratch" ? <ComparePage />
     : route === "/factory" ? <FactoryPage />
     : route === "/masterclasses" ? <MasterclassesPage />
     : route === "/downloads" ? <DownloadsPage />

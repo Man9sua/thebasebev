@@ -25,17 +25,53 @@
     "iced": null,
     "frappe": null
   },
-  "nutrition": null,
-  "ingredients": null,
-  "allergens": null,
-  "storage": null,
+  "nutrition": [
+    {
+      "label": "Energy",
+      "per100g": "437.4 kcal",
+      "perServing": "87.5 kcal"
+    },
+    {
+      "label": "Fat",
+      "per100g": "16.8 g",
+      "perServing": "3.4 g"
+    },
+    {
+      "label": "Saturated fat",
+      "per100g": "14.4 g",
+      "perServing": "2.9 g"
+    },
+    {
+      "label": "Carbohydrates",
+      "per100g": "70.1 g",
+      "perServing": "14 g"
+    },
+    {
+      "label": "Sugars",
+      "per100g": "45.7 g",
+      "perServing": "9.1 g"
+    },
+    {
+      "label": "Protein",
+      "per100g": "0.5 g",
+      "perServing": "0.1 g"
+    },
+    {
+      "label": "Sodium",
+      "per100g": "121.4 mg",
+      "perServing": "24.3 mg"
+    }
+  ],
+  "ingredients": "Non-dairy creamer (glucose syrup, fully hydrogenated vegetable fat, sodium caseinate from milk), sugar, purple yam (ube) powder, nature-identical flavourings, stabiliser (guar gum E412), salt, colour (carmoisine E122, brilliant blue E133). This product contains colours that may have an adverse effect on activity and attention in children.",
+  "allergens": "Contains milk.",
+  "storage": "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.",
   "packaging": {
-    "unitsPerCarton": null,
-    "cartonWeight": null,
-    "cartonSize": null,
-    "pallet": null
+    "unitsPerCarton": 20,
+    "cartonWeight": "10.85 kg",
+    "cartonSize": "357 × 257 × 275 mm",
+    "pallet": "54 cartons, 1,080 packs"
   },
-  "specSheet": null,
+  "specSheet": "/files/specs/matcha-purple-yum-ube-500g.pdf",
   "faq": [
     {
       "q": "Does your commercial matcha require specialized cold storage?",
