@@ -87,18 +87,12 @@ html :global(.tbb) .sub { max-width: 600px; margin: 14px 0 0 !important; color: 
 html :global(.tbb) .page h3 { margin: 0 !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: 0 !important; text-transform: none !important; }
 
 /* Flavours */
-.flavours, .recipes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
-.card, .recipes article { overflow: hidden; border-radius: 24px; background: #fff; }
-.card { display: flex; flex-direction: column; padding: 24px 24px 28px; }
-.cardMain { display: flex; flex: 1; flex-direction: column; color: inherit; text-decoration: none; }
-.cardMain img { width: 100%; height: 390px; margin-bottom: 18px; object-fit: cover; }
-.cardMain .plain { box-sizing: border-box; padding: 34px 0; object-fit: contain; }
-html :global(.tbb) .cardMain p { margin: 8px 0 18px !important; color: var(--soft); font-size: 17px; line-height: 1.5 !important; }
-.cardMain strong { font-size: 24px; font-weight: 700; }
-.cardMain strong:last-child { margin-bottom: 20px; }
-.cardMain small { margin: 2px 0 20px; color: var(--soft); font-size: 17px; }
-.card > :last-child { width: 100%; }
-.more { padding: 24px 4px 0 12px; }
+.recipes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
+.recipes article { overflow: hidden; border-radius: 24px; background: #fff; }
+.more { margin-top: 48px; }
+.moreGroups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 48px; margin-top: 12px; }
+.moreGroups > :only-child ul { columns: 3 260px; column-gap: 48px; }
+.more li { break-inside: avoid; }
 html :global(.tbb) .page h4 { margin: 14px 0 2px !important; color: var(--accent); font-size: 17px !important; font-weight: 700 !important; line-height: 1.4 !important; letter-spacing: 0 !important; text-transform: none !important; }
 .more ul { margin: 0; padding: 0; list-style: none; }
 html :global(.tbb) .page .more ul li a { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; color: inherit; font-size: 17px; line-height: 1.5; text-decoration: none !important; }
@@ -146,12 +140,9 @@ html :global(.tbb) .questions h2, html :global(.tbb) .about h2 { font-weight: 70
 
 @media (min-width: 768px) and (max-width: 1099px) {
   .steps[data-steps="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .flavours, .recipes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .more { grid-column: 1 / -1; columns: 2; column-gap: 40px; }
-  .more > div { break-inside: avoid; }
+  .recipes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps li { flex-direction: column; align-items: flex-start; }
-  .cardMain img { height: 320px; }
 }
 
 @media (max-width: 767px) {
@@ -182,18 +173,9 @@ html :global(.tbb) .questions h2, html :global(.tbb) .about h2 { font-weight: 70
   .facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 32px 20px; }
   .icon { width: 48px; height: 48px; margin-bottom: 12px; }
   .icon svg { width: 24px; height: 24px; }
-  .flavours, .recipes, .steps, .steps[data-steps="4"], .own { grid-template-columns: minmax(0, 1fr); }
+  .recipes, .steps, .steps[data-steps="4"], .own { grid-template-columns: minmax(0, 1fr); }
   .steps li, .steps[data-steps="4"] li { flex-direction: row; align-items: center; }
   .picture { width: 88px; height: 104px; aspect-ratio: auto !important; -webkit-mask-position: 50% 50%; mask-position: 50% 50%; }
-  .card { padding: 20px; }
-  .cardMain { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 18px; align-content: start; }
-  .cardMain img { grid-row: 1 / 5; height: 160px; margin: 0; }
-  .cardMain .plain { padding: 12px 0; }
-  html :global(.tbb) .cardMain p { margin: 6px 0 !important; }
-  .cardMain strong:last-child { margin-bottom: 0; }
-  .cardMain small { margin: 2px 0 0; font-size: 15px; }
-  .card > :last-child { margin-top: 18px; }
-  .more { padding: 12px 4px 0; }
   html :global(.tbb) .page .more ul li a { padding: 9px 0; }
   .own > :first-child { padding: 40px 24px 0; }
   .blank { height: 250px; margin-top: 24px; }

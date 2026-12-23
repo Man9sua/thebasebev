@@ -1,10 +1,12 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import { useCart } from "@/components/cart/useCart";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
+import { CHECKOUT_HREF, readyToBuy } from "@/lib/buy-now";
 import { addCartItem } from "@/lib/cart-store";
 import { CART_ADDED_EVENT } from "@/lib/cart-events";
 import { trackAddToCart, trackEvent } from "@/lib/tracking";
@@ -43,9 +45,13 @@ function whatsAppText({ name, sku, path }: Props, quantity: number) {
 export function SkuBuyBox(props: Props) {
   const country = useCountryCode();
   const cart = useCart();
+  const router = useRouter();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const inShop = country === "AE" && props.price !== null && props.sellable;
+  const buyNow = () => {
+    if (readyToBuy(props, quantity, cart.items)) router.push(CHECKOUT_HREF);
+  };
   const ask = () => {
     trackEvent("whatsapp_click", { item_id: props.sku ?? `${props.line}/${props.flavour}`, page_path: props.path });
     window.open(`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(whatsAppText(props, quantity))}`, "_blank", "noopener,noreferrer");
@@ -101,7 +107,8 @@ export function SkuBuyBox(props: Props) {
           // WhatsApp with the same message and only made the choice look real.
           <button type="button" className={styles.primary} onClick={ask}>Get price on WhatsApp</button>
         )}
-        {inShop && <button type="button" className={styles.secondary} onClick={ask}>Ask on WhatsApp</button>}
+        {inShop && <button type="button" className={styles.secondary} disabled={!cart.ready} onClick={buyNow}>Buy now</button>}
+        {inShop && <button type="button" className={styles.ask} onClick={ask}>Ask on WhatsApp</button>}
       </div>
       {added && (
         <p className={styles.added} role="status">

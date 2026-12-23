@@ -27,6 +27,7 @@ export const ODOO_ACCOUNT_URL = "https://odoo.thebasebev.com/my";
 
 export const SITE_NAV = [
   { label: "Shop", href: SHOP_URL },
+  { label: "Quick order", href: "/quick-order" },
   { label: "Recipes", href: "/recipes" },
   { label: "Distributors", href: "/distributors" },
   { label: "R&D", href: "/rnd" },

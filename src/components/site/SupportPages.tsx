@@ -58,7 +58,7 @@ export function CookiePolicyPage() {
     <div className={styles.copy}>
       <p>This page describes storage used by The Base website. Your browser can also control or remove cookies and website data.</p>
       <h2>Necessary storage</h2>
-      <p>The first-party <code>tbb-consent</code> cookie remembers your analytics and marketing choices for twelve months. It records both acceptance and refusal. Necessary storage also keeps forms and browsing preferences working.</p>
+      <p>The first-party <code>tbb-consent</code> cookie remembers your analytics and marketing choices for twelve months. It records both acceptance and refusal. Necessary storage also keeps forms and browsing preferences working. After an order, the products and quantities of your last five orders stay on your device so you can repeat them.</p>
       <h2>Analytics and marketing</h2>
       <p>Optional analytics and marketing are controlled separately in cookie settings. The site starts with both categories disabled until you make a choice. When enabled, the configured analytics provider may use its own cookies.</p>
       <h2>Form attribution</h2>
