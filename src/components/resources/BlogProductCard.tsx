@@ -3,9 +3,8 @@
 import { useState } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
-import { useCart } from "@/components/cart/useCart";
 import { addCartItem } from "@/lib/cart-store";
-import { getShopUnitAmount } from "@/lib/shop-payment";
+import { formatInclVat, getShopUnitAmount } from "@/lib/shop-payment";
 import { whatsAppHref } from "./blog-contact";
 import styles from "./BlogArticlePage.module.css";
 
@@ -29,9 +28,9 @@ function track(event: string, data: Record<string, unknown>) {
 // source "recipe" is used on recipe pages: the message names the recipe and clicks are tracked for GA4.
 export function BlogProductCard({ product, article, source = "article", recipeSlug }: { product: BlogProductCardData; article: string; source?: "article" | "recipe"; recipeSlug?: string }) {
   const country = useCountryCode();
-  const cart = useCart();
   const [added, setAdded] = useState(false);
-  const inShop = country === "AE" && getShopUnitAmount(product.slug, undefined, product.flavor) !== null;
+  const unitAmount = country === "AE" ? getShopUnitAmount(product.slug, undefined, product.flavor) : null;
+  const inShop = unitAmount !== null;
   const ask = whatsAppHref(source === "recipe"
     ? `Hi, I'm interested in ${product.name}, ${product.pack} for the recipe ${article}`
     : `Hi, I'm interested in ${product.name}, ${product.pack} from your article ${article}`);
@@ -48,14 +47,13 @@ export function BlogProductCard({ product, article, source = "article", recipeSl
         <h3 className={styles.productName}>
           <SiteLink href={product.route} onClick={onProduct}>{product.name}</SiteLink>
         </h3>
-        <p className={styles.productPack}>{product.pack}</p>
+        <p className={styles.productPack}>{inShop ? <strong>{formatInclVat(unitAmount)}</strong> : product.pack}</p>
         <p className={styles.productLine}>{product.line}</p>
         <div className={styles.productActions}>
           {inShop ? (
             <button
               type="button"
               className={styles.productPrimary}
-              disabled={!cart.ready}
               onClick={() => { onProduct(); setAdded(addCartItem(product.slug, product.flavor, 1)); }}
             >
               {added ? "Added to cart" : "Add to cart"}

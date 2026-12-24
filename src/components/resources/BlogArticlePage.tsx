@@ -8,6 +8,7 @@ import { Fragment } from "react";
 import { resolveBlogHref, type BlogBlock, type BlogInline, type BlogPost } from "@/data/blog";
 import { blogLook } from "@/data/blog-look";
 import { blogProductCard } from "@/data/blog-products";
+import { LEGACY_BLOG_PRODUCTS } from "@/data/blog-legacy-products";
 import { articleProduct } from "@/data/reading-links";
 import { BlogArt } from "./BlogArt";
 import { BlogProductCard } from "./BlogProductCard";
@@ -252,7 +253,8 @@ function HelpBlock({ title }: { title: string }) {
 export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relatedPosts: BlogPost[] }) {
   const look = blogLook(post);
   const url = publicUrl(post.seo.canonical || `${SITE_ORIGIN}${post.path}`);
-  const products = (post.products ?? []).map(blogProductCard).filter((card) => card !== null);
+  const productRefs = post.products?.length ? post.products : LEGACY_BLOG_PRODUCTS[post.uid] ?? [];
+  const products = productRefs.map(blogProductCard).filter((card) => card !== null);
   const fullBody = fromSecondLevel(isClosingCta(post.body.at(-1)) ? post.body.slice(0, -1) : post.body);
   // The FAQ part of the body is shown as the site-wide accordion instead of plain headings.
   const faqAt = post.faq?.length ? fullBody.findIndex(block => block.type === "heading" && block.level === 2
@@ -262,13 +264,19 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
   const recipes = body.flatMap((block, index) => (block.type === "recipe" ? [{ block, index }] : []));
   // Recipe posts stay in the blog; they link to the matching line in the Recipes section.
   const powder = articleProduct(post.title);
-  const recipeLines = RECIPE_LINES.filter((line) => (post.products ?? []).some((ref) => ref.slug === line.slug));
+  const recipeLines = RECIPE_LINES.filter((line) => productRefs.some((ref) => ref.slug === line.slug));
 
   // Mobile: cards sit after the recipe that uses them (after its method steps when they follow).
+  // An article without a recipe card shows them after its first method list, or after the intro.
+  const firstSteps = body.findIndex((block) => block.type === "list" && block.ordered);
+  const fallbackAt = firstSteps >= 0 ? firstSteps : 0;
   const inlineAfter = new Map<number, BlogProductCardData[]>();
   for (const product of products) {
     const at = recipeFor(product, recipes);
-    if (at < 0) continue;
+    if (at < 0) {
+      inlineAfter.set(fallbackAt, [...(inlineAfter.get(fallbackAt) ?? []), product]);
+      continue;
+    }
     const steps = body.findIndex((block, index) => index > at && index <= at + 2 && block.type === "list" && block.ordered);
     const after = steps > 0 ? steps : at;
     inlineAfter.set(after, [...(inlineAfter.get(after) ?? []), product]);
@@ -293,16 +301,9 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
           <div className={styles.meta}>
             <span>{post.topic.label}</span>
             <time dateTime={post.published}>{displayDate(post.published)}</time>
-          </div>
-          <h1>{post.title}</h1>
-          <div className={styles.byline}>
-            <p>
-              <strong><Link href="/rnd" prefetch={false}>{BLOG_AUTHOR.name}</Link></strong>
-              <span>{BLOG_AUTHOR.about}</span>
-            </p>
             <span className={styles.readTime}>{post.readingMinutes} min read</span>
           </div>
-          <BlogShare url={url} title={post.title} />
+          <h1>{post.title}</h1>
         </header>
 
         <div className={styles.layout} data-has-products={products.length > 0}>
@@ -332,6 +333,7 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
             )}
             {faqAt >= 0 && <FaqAccordion id="article-faq" title="FAQ" items={post.faq!} schema={false} className={styles.faqBlock} />}
             <HelpBlock title={post.title} />
+            <div className={styles.shareEnd}><BlogShare url={url} title={post.title} /></div>
           </div>
 
           {products.length > 0 && (
@@ -376,7 +378,7 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
           </Link>
         </footer>
       </article>
-      <BlogStickySamples />
+      {products[0] && <BlogStickySamples href={products[0].route} label={`Buy ${products[0].name}`} />}
     </main>
   );
 }

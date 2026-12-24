@@ -83,10 +83,10 @@
   margin: 0.75rem 0 0 !important;
   overflow-wrap: anywhere;
   font-family: var(--tbb-font-heading);
-  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-size: clamp(1.75rem, 2.5vw, 2.375rem);
   font-weight: var(--tbb-font-weight-heading);
-  letter-spacing: -0.02em;
-  line-height: 1 !important;
+  letter-spacing: -0.01em;
+  line-height: 1.05 !important;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -252,10 +252,12 @@
   display: block;
   width: 100%;
   height: auto !important;
+  max-height: min(28rem, 60vh);
+  object-fit: contain;
 }
 
 .coverDrink {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: clamp(1rem, 1.5vw, 1.25rem);
 }
@@ -708,7 +710,7 @@
   }
 
   .header h1 {
-    font-size: clamp(1.75rem, 8vw, 2.25rem);
+    font-size: clamp(1.5rem, 6.4vw, 1.875rem);
   }
 
   .body {
@@ -804,9 +806,10 @@
 .faqBlock { margin-top: clamp(2rem, 4vw, 3rem); padding: 0 !important; background: none !important; }
 .faqBlock > div { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
 
-.byline strong a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--blog-line, #b9b2ac);
-  text-underline-offset: 4px;
+/* Less before the text: one short meta line, then the photo. */
+.header { padding-block: 0.5rem clamp(1rem, 2vw, 1.5rem); --ds-h1: clamp(1.75rem, 2.5vw, 2.375rem); }
+.shareEnd { margin-top: clamp(1.5rem, 3vw, 2rem); }
+@media (max-width: 47.9375rem) {
+  .coverDrink { aspect-ratio: 4 / 3; }
+  .header { --ds-h1: clamp(1.5rem, 6.4vw, 1.875rem); }
 }

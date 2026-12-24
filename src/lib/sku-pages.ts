@@ -85,6 +85,21 @@ export function skuSearchTitle({ line, name }: Pick<SkuContent, "line" | "name">
   return versions.find((title) => title.length <= 60) ?? clip(versions.at(-1)!, 60);
 }
 
+/**
+ * The search snippet of a product page. The Saudi copy of a page is indexed on its own, so it says
+ * what is true there: the price and the stock come from the distributor in Riyadh, not the UAE shop.
+ */
+export function skuSearchDescription(content: Pick<SkuContent, "line" | "name" | "pack" | "numbers">, country = "UAE") {
+  const dose = content.numbers.dose ? `Dose: ${content.numbers.dose}.` : "";
+  const made = `Made in ${madeIn(content.line)} by The Base.`;
+  // Whole sentences only: a sentence that does not fit is left out, never cut in the middle.
+  const parts = country === "KSA"
+    ? [`${content.name} for cafés in Saudi Arabia: price and stock from our Riyadh distributor, free samples.`, made, dose]
+    : [`${content.name}, ${content.pack}.`, made, dose, "Order from one pack, lead time from 15 days."];
+  const fits = parts.filter(Boolean).reduce((text, part) => (text ? `${text} ${part}` : part).length <= 155 ? (text ? `${text} ${part}` : part) : text, "");
+  return fits || clip(parts[0], 155);
+}
+
 function build(raw: SkuContent): SkuPage {
   const content: SkuContent = { ...raw, name: keepUnits(raw.name), pack: keepUnits(raw.pack) };
   const { unitAmount, sellable } = priceFor(content);
@@ -99,7 +114,6 @@ function build(raw: SkuContent): SkuPage {
     ...(unitAmount === null ? ["price"] : []),
     ...(content.nutrition ? [] : ["nutrition facts"]),
   ];
-  const dose = content.numbers.dose ? ` Dose: ${content.numbers.dose}.` : "";
   return {
     path: `${content.lineRoute}/${content.slug}`,
     content,
@@ -119,7 +133,7 @@ function build(raw: SkuContent): SkuPage {
     // or a back-of-pack shot gets disapproved.
     complete: missing.filter((item) => item !== "nutrition facts").length === 0,
     title: skuSearchTitle(content),
-    description: clip(`${content.name}, ${content.pack}, made in ${madeIn(content.line)} by The Base.${dose} Order from one pack, lead time from 15 days.`, 155),
+    description: skuSearchDescription(content),
   };
 }
 

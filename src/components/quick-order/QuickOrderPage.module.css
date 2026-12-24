@@ -77,4 +77,8 @@ html :global(.tbb) .hint { margin: 0 !important; font-size: 15px; line-height: 1
   .go strong { font-weight: 500; }
   .go > p > :last-child { font-size: 18px; font-weight: 700; }
   .go a { width: auto; min-width: 116px; }
+  /* Plus and minus at thumb size; the hit area no longer needs to reach past the circle. */
+  .stepper button { width: 44px; height: 44px; }
+  .stepper button::after { inset: 0; }
+  .stepper .box { height: 44px; border-radius: 22px; }
 }
