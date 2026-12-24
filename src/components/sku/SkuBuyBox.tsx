@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
-import { useCart } from "@/components/cart/useCart";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
 import { AmountTotal, PackAmounts, palletMessage } from "@/components/product/PackAmounts";
 import { QuantityInput } from "@/components/shop/QuantityInput";
@@ -48,7 +47,6 @@ function whatsAppText({ name, sku, path }: Props, quantity: number, country: str
 
 export function SkuBuyBox(props: Props) {
   const country = useCountryCode();
-  const cart = useCart();
   const router = useRouter();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
@@ -57,7 +55,7 @@ export function SkuBuyBox(props: Props) {
   const desk = marketContacts(country);
   const pallet = isPallet(props.line, quantity);
   const buyNow = () => {
-    if (readyToBuy(props, quantity, cart.items)) router.push(CHECKOUT_HREF);
+    if (readyToBuy(props, quantity)) router.push(CHECKOUT_HREF);
   };
   const ask = () => {
     trackEvent("whatsapp_click", { item_id: props.sku ?? `${props.line}/${props.flavour}`, page_path: props.path });
@@ -99,7 +97,6 @@ export function SkuBuyBox(props: Props) {
           <button
             type="button"
             className={styles.primary}
-            disabled={!cart.ready}
             onClick={() => {
               const ok = addCartItem(props.line, props.flavour, quantity);
               setAdded(ok);
@@ -116,7 +113,7 @@ export function SkuBuyBox(props: Props) {
           // WhatsApp with the same message and only made the choice look real.
           <button type="button" className={styles.primary} onClick={ask}>{pallet ? "Get a pallet price" : props.price ? "Order on WhatsApp" : "Get price on WhatsApp"}</button>
         )}
-        {inShop && !pallet && <button type="button" className={styles.secondary} disabled={!cart.ready} onClick={buyNow}>Buy now</button>}
+        {inShop && !pallet && <button type="button" className={styles.secondary} onClick={buyNow}>Buy now</button>}
         {inShop && !pallet && <button type="button" className={styles.ask} onClick={ask}>Ask on WhatsApp</button>}
       </div>
       {added && (

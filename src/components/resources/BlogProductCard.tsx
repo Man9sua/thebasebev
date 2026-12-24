@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
-import { useCart } from "@/components/cart/useCart";
 import { addCartItem } from "@/lib/cart-store";
 import { getShopUnitAmount } from "@/lib/shop-payment";
 import { whatsAppHref } from "./blog-contact";
@@ -29,7 +28,6 @@ function track(event: string, data: Record<string, unknown>) {
 // source "recipe" is used on recipe pages: the message names the recipe and clicks are tracked for GA4.
 export function BlogProductCard({ product, article, source = "article", recipeSlug }: { product: BlogProductCardData; article: string; source?: "article" | "recipe"; recipeSlug?: string }) {
   const country = useCountryCode();
-  const cart = useCart();
   const [added, setAdded] = useState(false);
   const inShop = country === "AE" && getShopUnitAmount(product.slug, undefined, product.flavor) !== null;
   const ask = whatsAppHref(source === "recipe"
@@ -55,7 +53,6 @@ export function BlogProductCard({ product, article, source = "article", recipeSl
             <button
               type="button"
               className={styles.productPrimary}
-              disabled={!cart.ready}
               onClick={() => { onProduct(); setAdded(addCartItem(product.slug, product.flavor, 1)); }}
             >
               {added ? "Added to cart" : "Add to cart"}

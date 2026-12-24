@@ -31,6 +31,7 @@ const NUMBERS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "E
 const pickerText = (t: Translator, portion: string): PickerText => ({
   amounts: Object.fromEntries(Object.entries(PACK_AMOUNT_TEXT).map(([key, value]) => [key, t(value)])) as typeof PACK_AMOUNT_TEXT,
   arrives: t("Arrives {date}"), stock: t(SITE_FACTS.stockDelivery), elsewhere: t("UAE price. Other countries order through a distributor"),
+  abroad: t("Sold by our distributor in your country"), onRequest: t("Price on request"), askPrice: t("Get price on WhatsApp"), sample: t("Get a free sample"),
   flavour: t("Flavour"), per: t(`{price} per ${portion}`), details: t("Details"), packs: t("Number of packs"), less: t("One pack less"), more: t("One pack more"),
   add: t("Add to cart"), buy: t("Buy now"), distributor: t("Find your distributor"),
   vat: `${t("Prices include VAT.")} ${t(`${SITE_FACTS.delivery.uae.split(". ")[0].replace(/\.$/, "")}.`)}`,
@@ -220,7 +221,7 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
 
       <section id="flavours" className={styles.section} aria-labelledby="flavours-title">
         <h2 id="flavours-title" className={styles.title}>{search?.flavours ?? t("Choose a flavour")}</h2>
-        <p className={styles.sub}>{saudi ? "The distributor in Riyadh gives the price and confirms the stock." : data.onRequest ? "Choose a flavour and ask for the price. We reply with the price, the stock and the delivery day." : search && options.length > 1 && restCount > 0 ? `${options.length + restCount} flavours: ${count(options.length).toLowerCase()} ready to order now, the rest on request.` : options.length === 0 ? t("Order on WhatsApp. We confirm the stock and the delivery day.") : options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{options.length > 0 && groups.length > 0 && ` ${t("Ask us for a price on the rest.")}`}</p>
+        <p className={styles.sub}>{saudi ? "The distributor in Riyadh gives the price and confirms the stock." : data.onRequest ? t("Choose a flavour and ask for the price. We reply with the price, the stock and the delivery day.") : search && options.length > 1 && restCount > 0 ? `${options.length + restCount} flavours: ${count(options.length).toLowerCase()} ready to order now, the rest on request.` : options.length === 0 ? t("Order on WhatsApp. We confirm the stock and the delivery day.") : options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{options.length > 0 && groups.length > 0 && ` ${t("Ask us for a price on the rest.")}`}</p>
         {options.length > 0 && <FlavourPicker line={line} lineName={data.onRequest ? "" : name} options={options} pack={pack.size} portion={portion} act={styles.act} dark={styles.dark} hero="line-hero" text={lang === "en" ? undefined : pickerText(t, portion)} locale={t.locale} />}
         {groups.length > 0 && (
           <div className={styles.more}>
@@ -316,7 +317,7 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
         <div className={styles.own}>
           <div>
             <h2 id="own-title" className={styles.title}>{t("Your own flavour")}</h2>
-            <p>{data.outside ? "Describe the drink. Private label and custom flavours are available through our R&D team." : t(`Describe the drink. Our technologists develop the base, you taste it, and our UAE factory makes it. ${SITE_FACTS.newProductMinimum}.`)}</p>
+            <p>{data.outside ? t("Describe the drink. Private label and custom flavours are available through our R&D team.") : t(`Describe the drink. Our technologists develop the base, you taste it, and our UAE factory makes it. ${SITE_FACTS.newProductMinimum}.`)}</p>
             <SiteLink href={lang === "en" ? "/rnd#rnd-form" : `${t.href("/private-labeling")}#brief`} className={cx(styles.act, styles.glass)}>{t("Describe your flavour")}</SiteLink>
           </div>
           <div className={cx(styles.blank, data.plainPack && styles.plain)} aria-hidden="true">
@@ -331,7 +332,7 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
 
       <FaqAccordion
         id="product-faq" title={t("Before you order")} className={styles.questions} items={lineQuestions(line, t, search, saudi && marketContacts(market).company)} limit={search ? 8 : undefined}
-        intro={data.outside ? "Ask us for the specification of your flavour: ingredients, allergens and storage." : t("Made in our own factory in the UAE. Certified to HACCP, ISO 22000, Halal and BRCGS.")}
+        intro={data.outside ? t("Ask us for the specification of your flavour: ingredients, allergens and storage.") : t("Made in our own factory in the UAE. Certified to HACCP, ISO 22000, Halal and BRCGS.")}
         link={(
           <>
             <span className={styles.certs}>
