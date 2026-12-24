@@ -30,7 +30,8 @@ const CERTS = [
   { file: "halal", alt: "Halal certified" },
 ];
 
-export function AboutPage() {
+/** market: a country with its own distributor, where the UAE price list is not the price. */
+export function AboutPage({ market = null }: { market?: string | null } = {}) {
   return (
     <main id="main" className={styles.page}>
       <section className={styles.hero} aria-labelledby="about-title">
@@ -78,11 +79,11 @@ export function AboutPage() {
           <h3>Example: {CUP_EXAMPLE.cupsADay} matcha lattes a day</h3>
           <dl>
             <div><dt>Matcha Classic pouches</dt><dd>{CUP_EXAMPLE.pouches}</dd></div>
-            {([["Base for one cup", CUP_EXAMPLE.sums.perCup], ["Base for the day", CUP_EXAMPLE.sums.perDay]] as const).map(([label, sum]) => (
+            {!market && ([["Base for one cup", CUP_EXAMPLE.sums.perCup], ["Base for the day", CUP_EXAMPLE.sums.perDay]] as const).map(([label, sum]) => (
               <div key={label}><dt>{label}</dt><dd>{formatShopMoney(sum.exVat)} ex VAT<small>{formatShopMoney(sum.inclVat)} incl. VAT</small></dd></div>
             ))}
           </dl>
-          <p>From the shop price list, before milk.</p>
+          <p>{market ? "Our distributor in your country names the price of a pouch." : "From the shop price list, before milk."}</p>
         </div>
       </section>
 

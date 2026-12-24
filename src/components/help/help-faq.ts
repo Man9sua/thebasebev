@@ -38,4 +38,9 @@ export const PRICE_FAQ: { title: string; items: readonly HelpQuestion[] } = { ti
   { question: "How do I choose a supplier of drink ingredients?", answer: "Ask for a sample, the specification with allergens, food safety certificates, the smallest order and the delivery time. Compare the cost of a cup, not of a pack.", link: { label: "Supplier checklist", href: "/blog/choose-beverage-premix-supplier-uae" } },
 ] };
 
+/** A market with its own distributor: the price of a cup is the distributor's, so the answer says where to get it. */
+export const priceFaq = (market: string | null): typeof PRICE_FAQ => (market
+  ? { ...PRICE_FAQ, items: PRICE_FAQ.items.map((item, index) => (index === 0 ? { ...item, answer: "Our distributor in your country names the price of the base. Every product page shows the dose and how many cups one pack makes, so you can count the cost of a cup from that price." } : item)) }
+  : PRICE_FAQ);
+
 export const HELP_QUESTIONS = HELP_FAQ.flatMap((group) => group.items);

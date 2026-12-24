@@ -19,7 +19,8 @@ const TEST = [
   { title: "Divide by ten", text: "Now you have the real cost of a cup in your café, with work and waste inside." },
 ];
 
-export function ComparePage() {
+/** market: a country with its own distributor. The UAE price list is not its price, so the table of costs is left out. */
+export function ComparePage({ market = null }: { market?: string | null } = {}) {
   return (
     <main id="main" className={`${base.page} ${shared.page}`}>
       <section className={styles.top} aria-labelledby="cp-title">
@@ -45,13 +46,13 @@ export function ComparePage() {
         </ul>
       </section>
 
-      <section className={shared.section} aria-labelledby="cp-cost">
+      {!market && <section className={shared.section} aria-labelledby="cp-cost">
         <div className={shared.head}><h2 id="cp-cost">What the base for one cup costs</h2><p>From the shop price list, before milk, ice and the cup.</p></div>
         <div className={shared.table}>
           <table className={styles.pairs}><tbody>{CUP_COSTS.map((item) => <tr key={item.name}><th scope="row"><SiteLink href={item.href} className="ds-link">{item.name}</SiteLink></th><td>{item.cost}</td><td>{item.dose}</td></tr>)}</tbody></table>
         </div>
         <SiteLink href="/blog/frappe-cost-per-cup-base-vs-scratch" className={base.more}>Count a frappe line by line</SiteLink>
-      </section>
+      </section>}
 
       <section className={`${base.band} ${shared.steps}`} data-wave aria-labelledby="cp-test">
         <h2 id="cp-test">Check it on your own bar</h2>

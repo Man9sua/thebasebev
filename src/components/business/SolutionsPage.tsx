@@ -75,18 +75,20 @@ const TASKS: readonly Task[] = [
   },
 ];
 
-export function SolutionsPage() {
+/** market: a country with its own distributor. The task about the cost of a cup counts with UAE prices, so it is left out. */
+export function SolutionsPage({ market = null }: { market?: string | null } = {}) {
+  const tasks = market ? TASKS.filter((task) => task.id !== "cup-cost") : TASKS;
   return (
     <main id="main" className={`${base.page} ${shared.page} ${styles.downloads}`}>
       <section className={styles.top} aria-labelledby="so-title">
         <h1 id="so-title">Drink solutions for your bar</h1>
         <p>Start from the task, not from the catalogue. Each answer below comes from our tested recipes.</p>
         <nav className={`${styles.jump} ${styles.tasks}`} aria-label="Tasks">
-          {TASKS.map((task) => <a key={task.id} href={`#${task.id}`}>{task.title}</a>)}
+          {tasks.map((task) => <a key={task.id} href={`#${task.id}`}>{task.title}</a>)}
         </nav>
       </section>
 
-      {TASKS.map((task) => (
+      {tasks.map((task) => (
         <section key={task.id} id={task.id} className={`${shared.section} ${styles.task}`} aria-labelledby={`so-${task.id}`}>
           <div className={shared.head}><h2 id={`so-${task.id}`}>{task.title}</h2><p>{task.text}</p></div>
           <ul className={task.wide ? `${shared.ticks} ${styles.wide}` : shared.ticks}>{task.list.map((item) => <li key={item}>{item}</li>)}</ul>

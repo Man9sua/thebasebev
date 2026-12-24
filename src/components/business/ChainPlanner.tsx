@@ -8,6 +8,7 @@ import shared from "@/components/private-label/PrivateLabelPage.module.css";
 import { isAmount, num, signed, wholeAed } from "@/components/resources/calculator/calc-model";
 import { PageAnchor } from "@/components/site/PageAnchor";
 import { SiteLink } from "@/components/site/SiteLink";
+import { useUaePrices } from "@/components/site/UaePrice";
 import { LAUNCH_STEPS, TEST_DAYS, planChain, stepDate, testPacks, type ChainBase } from "./chain-plan";
 import styles from "./Planner.module.css";
 
@@ -22,6 +23,8 @@ function palletText(pallets: number) {
 }
 
 export function ChainPlanner({ bases, logistics, brief }: { bases: readonly ChainBase[]; logistics: { packsInCarton: number; cartonsOnPallet: number }; brief: BriefText }) {
+  // A country with its own distributor counts volume and delivery here; the price comes from the distributor.
+  const uaePrices = useUaePrices();
   const [id, setId] = useState(bases[0]!.id);
   const drink = bases.find((item) => item.id === id)!;
   const [outlets, setOutlets] = useState("50");
@@ -61,16 +64,19 @@ export function ChainPlanner({ bases, logistics, brief }: { bases: readonly Chai
               <div data-sum="packs"><dt>Packs of 500 g</dt><dd>{whole(plan.packs)}</dd></div>
               <div><dt>Weight</dt><dd>{whole(plan.kilos)} kg</dd></div>
               <div><dt>Delivery</dt><dd>{count(plan.cartons, "carton", "cartons")}<small>{palletText(plan.pallets)}</small></dd></div>
-              <div><dt>Base for one cup, ex VAT</dt><dd>AED {plan.perCup.toFixed(2)}</dd></div>
-              <div data-sum="budget"><dt>Budget at the UAE price list, ex VAT</dt><dd>{wholeAed(plan.budget)}</dd></div>
+              {uaePrices && <>
+                <div><dt>Base for one cup, ex VAT</dt><dd>AED {plan.perCup.toFixed(2)}</dd></div>
+                <div data-sum="budget"><dt>Budget at the UAE price list, ex VAT</dt><dd>{wholeAed(plan.budget)}</dd></div>
+              </>}
             </dl>
-            <p className={styles.note}>{drink.name}: {drink.flavour} base at the UAE price list, ex VAT. For a chain we agree the price for the volume.</p>
+            <p className={styles.note}>{uaePrices ? `${drink.name}: ${drink.flavour} base at the UAE price list, ex VAT. For a chain we agree the price for the volume.` : "Our distributor in your country names the price for this volume."}</p>
             <PageAnchor route={ROUTE} target="brief" className={`${base.act} ${base.dark}`} onClick={() => window.dispatchEvent(new CustomEvent(BRIEF_EVENT, { detail: summary }))}>Ask for a price for this volume</PageAnchor>
           </div>
         </div>
       </section>
 
-      <section className={styles.part} aria-labelledby="cp-dose">
+      {/* Both sums are counted at the UAE price list. */}
+      {uaePrices && <section className={styles.part} aria-labelledby="cp-dose">
         <div className={styles.partHead}>
           <h2 id="cp-dose">What a small difference costs</h2>
           <p>In one cup it is almost nothing. In {count(num(outlets), "outlet", "outlets")} you see it in the monthly report.</p>
@@ -91,7 +97,7 @@ export function ChainPlanner({ bases, logistics, brief }: { bases: readonly Chai
             <SiteLink href="/base-vs-syrup-vs-scratch" className={base.more}>Compare base, syrup and scratch</SiteLink>
           </article>
         </div>
-      </section>
+      </section>}
 
       <section className={styles.part} aria-labelledby="cp-test">
         <div className={styles.partHead}>
