@@ -1,44 +1,188 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import base from "@/components/about/AboutPage.module.css";
 import { SiteLink } from "@/components/site/SiteLink";
+import { SITE_FACTS } from "@/content/site-facts";
+import { buildMenu, canMake, COLOURS, EMPTY_MENU, readMenu, TEMPLATES, TOOLS, writeMenu, type MenuDrink, type MenuState, type Mood, type Template, type Tool } from "@/lib/my-menu";
 import styles from "./MyMenu.module.css";
 
-export type MenuDrink = { id: string; line: string; name: string; serve: string; rows: readonly (readonly [string, string])[]; method: string };
+const LOGO_KEY = "tb_menu_logo";
+const TEMPLATE_NAMES: Record<Template, string> = { clean: "Light", dark: "Dark", colour: "Your colour" };
+const COLOUR_NAMES = ["Black", "Red", "Green", "Blue", "Brown", "Purple"];
+const MOODS: readonly { mood: Mood; label: string }[] = [{ mood: "any", label: "Build a menu for me" }, { mood: "hot", label: "Hot menu" }, { mood: "cold", label: "Iced menu" }];
 
-/** Choose drinks and print recipe cards for the bar. "Save as PDF" is in the print window of every browser. */
+/** A picture of any size becomes a small PNG that fits a card and a browser's storage. */
+function shrink(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => {
+      const scale = Math.min(1, 320 / Math.max(image.width, image.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(image.width * scale);
+      canvas.height = Math.round(image.height * scale);
+      canvas.getContext("2d")?.drawImage(image, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(image.src);
+      resolve(canvas.toDataURL("image/png"));
+    };
+    image.onerror = reject;
+    image.src = URL.createObjectURL(file);
+  });
+}
+
+/**
+ * A café builds its own drinks menu: says what stands on the bar, picks or shuffles the drinks,
+ * puts its name, logo and colour on the cards, prints them and sends the menu to the team as a link.
+ * The menu lives in the link (after #) and the logo in the browser. Nothing is sent to a server.
+ */
 export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
-  const [picked, setPicked] = useState<readonly string[]>([]);
-  const [cafe, setCafe] = useState("");
+  const [menu, setMenu] = useState<MenuState>(EMPTY_MENU);
+  const [logo, setLogo] = useState("");
+  const [note, setNote] = useState("");
+  const loaded = useRef(false);
+  const change = (patch: Partial<MenuState>) => setMenu((now) => ({ ...now, ...patch }));
+
+  // A shared link opens with its menu. The logo comes back only in the browser it was added in.
+  useEffect(() => {
+    queueMicrotask(() => {
+      if (window.location.hash.length > 1) setMenu(readMenu(window.location.hash, drinks));
+      try { setLogo(window.localStorage.getItem(LOGO_KEY) ?? ""); } catch { /* private mode: no logo kept */ }
+      loaded.current = true;
+    });
+  }, [drinks]);
+
+  const link = writeMenu(menu, drinks);
+  useEffect(() => {
+    if (loaded.current) window.history.replaceState(null, "", link ? `#${link}` : window.location.pathname);
+  }, [link]);
+
   const lines = [...new Set(drinks.map((drink) => drink.line))];
-  const cards = drinks.filter((drink) => picked.includes(drink.id));
-  const toggle = (id: string) => setPicked((now) => (now.includes(id) ? now.filter((item) => item !== id) : [...now, id]));
+  const possible = drinks.filter((drink) => canMake(drink, menu.have));
+  const cards = drinks.filter((drink) => menu.picked.includes(drink.id));
+  const bases = [...new Set(cards.map((drink) => drink.line))];
+  const toggle = (id: string) => change({ picked: menu.picked.includes(id) ? menu.picked.filter((item) => item !== id) : [...menu.picked, id] });
+  const toggleTool = (tool: Tool) => {
+    const have = menu.have.includes(tool) ? menu.have.filter((item) => item !== tool) : [...menu.have, tool];
+    // A drink the bar can no longer make leaves the menu together with its machine.
+    change({ have, picked: menu.picked.filter((id) => canMake(drinks.find((drink) => drink.id === id)!, have)) });
+  };
+  const shuffle = (mood: Mood) => { change({ picked: buildMenu(drinks, menu.have, mood) }); setNote(""); };
+
+  async function addLogo(file: File | undefined) {
+    if (!file) return;
+    try {
+      const picture = await shrink(file);
+      setLogo(picture);
+      try { window.localStorage.setItem(LOGO_KEY, picture); } catch { /* shown now, not kept */ }
+    } catch { setNote("This picture did not open. Try a PNG or JPG."); }
+  }
+  function removeLogo() {
+    setLogo("");
+    try { window.localStorage.removeItem(LOGO_KEY); } catch { /* nothing was kept */ }
+  }
+
+  const address = () => `${window.location.origin}${window.location.pathname}#${link}`;
+  async function copy() {
+    try { await navigator.clipboard.writeText(address()); setNote("Link copied. Whoever opens it sees this menu."); } catch { setNote(address()); }
+  }
+  const sendToTeam = () => window.open(`https://wa.me/?text=${encodeURIComponent(`${menu.cafe.trim() || "Our"} drinks menu, recipe cards with doses: ${address()}`)}`, "_blank", "noopener");
+  const samples = `${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I built a menu with these bases: ${bases.join(", ")}. Please send samples.`)}`;
+  const look = { "--menu-colour": COLOURS[menu.colour] } as CSSProperties;
 
   return (
     <main id="main" className={`${base.page} ${styles.page}`}>
       <div className={styles.choose}>
-        <h1>Recipe cards for your bar</h1>
-        <p>Choose the drinks you serve. Print the cards or save them as a PDF for your team.</p>
-        <label className={styles.cafe}><span>Name of your café (optional)</span><input type="text" maxLength={60} value={cafe} onChange={(event) => setCafe(event.target.value)} /></label>
-        <div className={styles.lines}>
-          {lines.map((line) => (
-            <fieldset key={line}>
-              <legend>{line}</legend>
-              {drinks.filter((drink) => drink.line === line).map((drink) => (
-                <label key={drink.id}><input type="checkbox" checked={picked.includes(drink.id)} onChange={() => toggle(drink.id)} /><span>{drink.name}<small>{drink.serve}</small></span></label>
+        <h1>Build your drinks menu</h1>
+        <p>Tick what stands on your bar, pick the drinks or let us shuffle them. You get recipe cards with your name and logo, ready to print and to send to your team.</p>
+
+        <section className={styles.step} aria-labelledby="menu-tools">
+          <h2 id="menu-tools">1. What is on your bar</h2>
+          <div className={styles.chips}>
+            {TOOLS.map((tool) => (
+              <label key={tool.id}><input type="checkbox" checked={menu.have.includes(tool.id)} onChange={() => toggleTool(tool.id)} /><span>{tool.name}</span></label>
+            ))}
+          </div>
+          <p className={styles.hint} aria-live="polite">You can make {possible.length} of {drinks.length} drinks. A spoon and hot water are enough for {drinks.filter((drink) => drink.tools.length === 0).length} of them.</p>
+        </section>
+
+        <section className={styles.step} aria-labelledby="menu-drinks">
+          <h2 id="menu-drinks">2. Your drinks</h2>
+          <div className={styles.shuffle}>
+            {MOODS.map(({ mood, label }, index) => (
+              <button key={mood} type="button" className={`${base.act} ${index ? base.light : base.dark}`} disabled={!possible.length} onClick={() => shuffle(mood)} data-track="menu_shuffle">{label}</button>
+            ))}
+            {cards.length > 0 && <button type="button" className={styles.clear} onClick={() => change({ picked: [] })}>Clear</button>}
+          </div>
+          <p className={styles.hint}>Not the right mix? Press again, or tick the drinks yourself.</p>
+          <div className={styles.lines}>
+            {lines.map((line) => (
+              <fieldset key={line}>
+                <legend>{line}</legend>
+                {drinks.filter((drink) => drink.line === line).map((drink) => {
+                  const able = canMake(drink, menu.have);
+                  return (
+                    <label key={drink.id} className={able ? undefined : styles.off}>
+                      <input type="checkbox" checked={menu.picked.includes(drink.id)} disabled={!able} onChange={() => toggle(drink.id)} />
+                      <span>{drink.name}<small>{able ? drink.serve : `Needs: ${drink.tools.filter((tool) => !menu.have.includes(tool)).map((tool) => TOOLS.find((item) => item.id === tool)!.name.toLowerCase()).join(", ")}`}</small></span>
+                    </label>
+                  );
+                })}
+              </fieldset>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.step} aria-labelledby="menu-brand">
+          <h2 id="menu-brand">3. Your name on the cards</h2>
+          <div className={styles.brand}>
+            <label className={styles.cafe}><span>Name of your café</span><input type="text" maxLength={60} value={menu.cafe} onChange={(event) => change({ cafe: event.target.value })} /></label>
+            <div className={styles.logo}>
+              <span>Logo</span>
+              <div>
+                <label className={`${base.act} ${base.light}`}>{logo ? "Change the logo" : "Add your logo"}<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(event) => { void addLogo(event.target.files?.[0]); event.target.value = ""; }} /></label>
+                {logo && <button type="button" className={styles.clear} onClick={removeLogo}>Remove</button>}
+              </div>
+              <small>It stays in this browser. We do not upload it.</small>
+            </div>
+            <fieldset className={styles.pick}>
+              <legend>Card style</legend>
+              {TEMPLATES.map((template) => (
+                <label key={template}><input type="radio" name="menu-template" checked={menu.template === template} onChange={() => change({ template })} /><span>{TEMPLATE_NAMES[template]}</span></label>
               ))}
             </fieldset>
-          ))}
-        </div>
+            <fieldset className={`${styles.pick} ${styles.swatches}`}>
+              <legend>Colour</legend>
+              {COLOURS.map((colour, index) => (
+                <label key={colour}><input type="radio" name="menu-colour" checked={menu.colour === index} onChange={() => change({ colour: index })} /><span style={{ background: colour }}><i>{COLOUR_NAMES[index]}</i></span></label>
+              ))}
+            </fieldset>
+          </div>
+        </section>
+
         <div className={styles.actions}>
-          <button type="button" className={`${base.act} ${base.dark}`} disabled={!cards.length} onClick={() => window.print()}>{cards.length ? `Print ${cards.length} ${cards.length === 1 ? "card" : "cards"}` : "Choose a drink"}</button>
-          <SiteLink href="/request-samples" className={base.more}>Get free samples of the bases</SiteLink>
+          <button type="button" className={`${base.act} ${base.dark}`} disabled={!cards.length} onClick={() => window.print()} data-track="menu_print">{cards.length ? `Print ${cards.length} ${cards.length === 1 ? "card" : "cards"}` : "Choose a drink first"}</button>
+          {cards.length > 0 && <button type="button" className={`${base.act} ${base.light}`} onClick={sendToTeam} data-track="menu_share">Send to your team on WhatsApp</button>}
+          {cards.length > 0 && <button type="button" className={`${base.act} ${base.light}`} onClick={() => void copy()} data-track="menu_share">Copy the link</button>}
         </div>
+        <p className={styles.hint} role="status">{note}</p>
+        {cards.length > 0 && (
+          <p className={styles.next}>
+            This menu runs on {bases.length} {bases.length === 1 ? "base" : "bases"}: {bases.join(", ")}.{" "}
+            <a href={samples} target="_blank" rel="noopener noreferrer" className="ds-link" data-track="whatsapp">Ask for free samples of them</a>
+          </p>
+        )}
+        {cards.length === 0 && <SiteLink href="/request-samples" className={base.more}>Get free samples of the bases</SiteLink>}
       </div>
+
       {cards.length > 0 && (
-        <section className={styles.sheet} aria-label="Your cards">
-          {cafe.trim() && <h2>{cafe.trim()}</h2>}
+        <section className={`${styles.sheet} ${styles[menu.template]}`} style={look} aria-label="Your cards">
+          {(logo || menu.cafe.trim()) && (
+            <div className={styles.head}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- the visitor's own logo, held in this browser as a data URL */}
+              {logo && <img src={logo} alt={menu.cafe.trim() ? `${menu.cafe.trim()} logo` : "Your logo"} />}
+              {menu.cafe.trim() && <h2>{menu.cafe.trim()}</h2>}
+            </div>
+          )}
           <div className={styles.cards}>
             {cards.map((drink) => (
               <article key={drink.id}>
