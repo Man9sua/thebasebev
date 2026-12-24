@@ -53,11 +53,15 @@ html :global(.tbb) .note { margin-top: 18px !important; color: var(--soft); font
 .life figcaption { margin-top: 10px; color: var(--soft); font-size: 15px; }
 @media (max-width: 899px) { .chapters, .life { grid-template-columns: minmax(0, 1fr); } .today { grid-template-columns: repeat(2, minmax(0, 1fr)); } .today dd { font-size: 32px; } }
 /* Price list: the lines to jump to, and tables that read as rows on a phone. */
-.jump { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 6px; font-size: 16px; }
+/* A grid, not a wrapping row: each link keeps its place when the web font replaces the fallback. */
+.jump { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 18px; max-width: 1000px; margin-top: 6px; font-size: 16px; }
 html :global(.tbb) .jump a { padding: 6px 0; color: #000; text-decoration: underline !important; text-decoration-color: #b9b2ac !important; text-underline-offset: 4px; }
 .prices { padding-bottom: 0; scroll-margin-top: 110px; }
 html :global(.tbb) .prices h2 a { color: inherit; text-decoration: none !important; }
-.prices tbody th { width: 40%; font-weight: 600; }
+/* Fixed columns: the table does not move sideways when the font or the currency arrives. */
+.prices table { width: 100%; table-layout: fixed; }
+.prices :is(thead th, tbody th):first-child { width: 40%; }
+.prices tbody th { font-weight: 600; }
 @media (max-width: 767px) {
   .prices thead { display: none; }
   .prices tr { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid #d9d3cd; }
