@@ -10,7 +10,8 @@ import { UAE_DELIVERY_FEE_LABEL, UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-
 import styles from "./LanguagePages.module.css";
 
 type PageProps = { t: Translator };
-const PACK_ONLY = new Set(["tea", "sugar-free", "garnish"]);
+// Lines without a drink photo of their own show the pack. Pouches and bottles alike.
+const PACK_ONLY = new Set(["tea", "sugar-free", "garnish", "puree", "sauce", "colour-collection"]);
 
 function Lines({ t }: PageProps) {
   return (

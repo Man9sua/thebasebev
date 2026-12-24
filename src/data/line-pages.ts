@@ -52,7 +52,7 @@ export type LinePageData = {
   lab?: LabFacts;
   // No price in the shop yet: every flavour is shown in the picker with "Get price" instead of the cart.
   onRequest?: true;
-  // How to keep it, when the answer is not "dry, below 25 °C, 18 months" as for the powder bases.
+  // How to keep it, when the answer is not "dry, below 25 °C, 18 months" as for the powder bases.
   storage?: string;
   // Not confirmed as made in our UAE factory: the page leaves out the factory line and its certificates.
   outside?: true;
@@ -65,7 +65,7 @@ export const CLIENT_LOGOS: readonly ClientLogo[] = [];
 // A real client, in their own words, with a number in the quote.
 export const CLIENT_REVIEW: ClientReview | null = null;
 
-const SHELF: LineFact = ["18 months shelf life", "Store below 25 °C"];
+const SHELF: LineFact = ["18 months shelf life", "Store below 25 °C"];
 const VENDING = { q: "Can I use it in vending machines?", a: "Yes. The powder flows freely and does not clump in hoppers. Ask your distributor for the vending dosage." };
 const MILK: LineStep = { picture: "milk", value: "200 ml milk", text: "Any fat content, or plant milk" };
 
@@ -85,9 +85,9 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
       { title: "Sweet and nutty", flavours: ["Hot Chocolate Pistachio", "Hot Chocolate Peanut Butter", "Hot Chocolate Coconut", "Hot Chocolate Salted Caramel", "Hot Chocolate Toasted Marshmallow", "Hot Chocolate Red Velvet"] },
       { title: "Fruit and spice", flavours: ["Hot Chocolate Orange", "Hot Chocolate Raspberry", "Hot Chocolate Mint", "Hot Chocolate Gingerbread", "Hot Chocolate Masala Chai", "Hot Chocolate Spiced"] },
     ],
-    steps: [MILK, { picture: "base", value: "35 g base", text: "Straight into the pitcher" }, { picture: "steam", value: "65 °C", text: "Steam, froth, pour. Makes one 8\u00a0oz cup" }],
+    steps: [MILK, { picture: "base", value: "35 g base", text: "Straight into the pitcher" }, { picture: "steam", value: "65 °C", text: "Steam, froth, pour. Makes one 8\u00a0oz cup" }],
     recipes: [
-      { name: "Hot Chocolate", serve: "Hot, 8 oz", rows: [["Classic base", "35 g"], ["Milk", "200 ml"], ["Marshmallows", "to finish"]], method: "Steam to 65 °C and froth." },
+      { name: "Hot Chocolate", serve: "Hot, 8 oz", rows: [["Classic base", "35 g"], ["Milk", "200 ml"], ["Marshmallows", "to finish"]], method: "Steam to 65 °C and froth." },
       { name: "Strawberry Choco Melt", serve: "Hot, 8 oz", rows: [["Classic base", "35 g"], ["Milk", "200 ml"], ["Strawberry purée", "20 g"], ["Vanilla syrup", "5 ml"]], method: "Purée and syrup go in the cup, steamed chocolate on top." },
       { name: "Crème de Choco", serve: "Iced, 12 oz", rows: [["Classic base", "45 g"], ["Milk", "200 ml"], ["Coconut cream", "50 ml"], ["Ice", "100 g"], ["Sea salt", "a pinch"]], method: "Shake without ice, then pour over ice." },
     ],
@@ -106,9 +106,9 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
       { flavour: "Classic", note: "The green matcha latte. Needs only milk" },
       { flavour: "Strawberry", note: "Fruit and matcha in one base" },
     ],
-    steps: [MILK, { picture: "base", value: "20 g base", text: "Straight into the pitcher" }, { picture: "steam", value: "65 °C", text: "Steam, froth, pour. Makes one 8\u00a0oz cup" }],
+    steps: [MILK, { picture: "base", value: "20 g base", text: "Straight into the pitcher" }, { picture: "steam", value: "65 °C", text: "Steam, froth, pour. Makes one 8\u00a0oz cup" }],
     recipes: [
-      { name: "Hot Matcha Latte", serve: "Hot, 8 oz", rows: [["Classic base", "20 g"], ["Milk", "200 ml"]], method: "Steam together to 65 °C and froth." },
+      { name: "Hot Matcha Latte", serve: "Hot, 8 oz", rows: [["Classic base", "20 g"], ["Milk", "200 ml"]], method: "Steam together to 65 °C and froth." },
       { name: "Iced Matcha Latte", serve: "Iced, 12 oz", rows: [["Classic base", "30 g"], ["Milk", "230 ml"], ["Ice", "100 g"]], method: "Shake without ice, then pour over ice." },
       { name: "Pistachio Berry Matcha", serve: "Iced, 12 oz", rows: [["Strawberry base", "25 g"], ["Milk", "230 ml"], ["Pistachio syrup", "15 ml"], ["Ice", "100 g"], ["Crushed pistachios", "5 g"]], method: "Shake without ice, pour over ice, nuts on top." },
     ],
@@ -130,9 +130,9 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
       { flavour: "Karak", note: "Built on black tea and cardamom" },
       { flavour: "Masala", note: "Black tea with masala spice" },
     ],
-    steps: [{ ...MILK, value: "150 ml milk", text: "Or hot water for a lighter tea" }, { picture: "base", value: "25 g base", text: "Tea, spice and milk in one powder" }, { picture: "steam", value: "65 °C", text: "Steam, froth, pour. Makes one 8\u00a0oz cup" }],
+    steps: [{ ...MILK, value: "150 ml milk", text: "Or hot water for a lighter tea" }, { picture: "base", value: "25 g base", text: "Tea, spice and milk in one powder" }, { picture: "steam", value: "65 °C", text: "Steam, froth, pour. Makes one 8\u00a0oz cup" }],
     recipes: [
-      { name: "Hot Chai Latte", serve: "Hot, 8 oz", rows: [["Karak or Masala base", "25 g"], ["Milk", "150 ml"]], method: "Steam together to 65 °C and froth." },
+      { name: "Hot Chai Latte", serve: "Hot, 8 oz", rows: [["Karak or Masala base", "25 g"], ["Milk", "150 ml"]], method: "Steam together to 65 °C and froth." },
       { name: "Iced Dirty Chai", serve: "Iced, 12 oz", rows: [["Karak or Masala base", "25 g"], ["Cold milk", "150 ml"], ["Ice", "100 g"], ["Espresso", "20 ml"]], method: "Shake base and milk, pour over ice, espresso on top." },
       { name: "Vanilla Dream Karak", serve: "Hot, 8 oz", rows: [["Karak base", "25 g"], ["Hot water", "150 ml"], ["Pear juice", "20 ml"], ["Vanilla syrup", "10 ml"], ["Star anise", "1 small"]], method: "Infuse the base with star anise, take it out, stir in the rest." },
     ],
@@ -154,10 +154,10 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
       { flavour: "Vanilla", note: "The classic raf. Medium sweet" },
       { flavour: "Pineapple Caramel", note: "Fruit and caramel in one base" },
     ],
-    steps: [MILK, { picture: "base", value: "20 g base", text: "Straight into the pitcher" }, { picture: "espresso", value: "20 ml espresso", text: "Fresh or capsule. The base has no coffee" }, { picture: "steam", value: "65 °C", text: "Steam all together. Makes one 8\u00a0oz cup" }],
+    steps: [MILK, { picture: "base", value: "20 g base", text: "Straight into the pitcher" }, { picture: "espresso", value: "20 ml espresso", text: "Fresh or capsule. The base has no coffee" }, { picture: "steam", value: "65 °C", text: "Steam all together. Makes one 8\u00a0oz cup" }],
     recipes: [
-      { name: "Classic Raf", serve: "Hot, 8 oz", rows: [["Vanilla base", "20 g"], ["Milk", "200 ml"], ["Espresso", "20 ml"]], method: "Steam all together to 65 °C until silky." },
-      { name: "Cherry Raf", serve: "Hot, 8 oz", rows: [["Raf base", "20 g"], ["Milk", "200 ml"], ["Espresso", "20 ml"], ["Cherry compote", "20 g"]], method: "Steam all together to 65 °C until silky." },
+      { name: "Classic Raf", serve: "Hot, 8 oz", rows: [["Vanilla base", "20 g"], ["Milk", "200 ml"], ["Espresso", "20 ml"]], method: "Steam all together to 65 °C until silky." },
+      { name: "Cherry Raf", serve: "Hot, 8 oz", rows: [["Raf base", "20 g"], ["Milk", "200 ml"], ["Espresso", "20 ml"], ["Cherry compote", "20 g"]], method: "Steam all together to 65 °C until silky." },
       { name: "Iced Biscuit Raf", serve: "Iced, 12 oz", rows: [["Vanilla base", "30 g"], ["Cold milk", "250 ml"], ["Espresso", "20 ml"], ["Caramelised biscuit", "30 g"], ["Ice", "150 g"]], method: "Blend everything except the ice, then pour over ice." },
     ],
     serving: "20 g of base, without milk and coffee",
@@ -281,7 +281,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     questions: [
       { q: "Why switch from house-made syrups?", a: "No prep hours and no stove. Every cup has the same sweetness, so the bar team only builds the drink." },
       { q: "Can I use it in a draft cocktail system?", a: "Yes. Dissolve it in water at the same ratio and fill the keg. Check the dilution with your equipment supplier." },
-      { q: "Does it need a fridge after opening?", a: "No. Close the pouch and keep it in a dry place below 25 °C." },
+      { q: "Does it need a fridge after opening?", a: "No. Close the pouch and keep it in a dry place below 25 °C." },
     ],
   },
 
@@ -307,7 +307,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     recipes: [
       { name: "Pink Dragon Cloud", serve: "Iced, 12 oz", rows: [["Dragon fruit powder", "4 g"], ["Water", "170 ml"], ["Ice", "80 g"], ["Classic Cold Foam", "50 g"]], method: "Dissolve the powder in water, pour over ice, add the foam." },
       { name: "Persian Blue", serve: "Iced, 12 oz", rows: [["Butterfly pea powder", "4 g"], ["Water", "170 ml"], ["Ice", "80 g"], ["Saffron Cold Foam", "50 g"]], method: "Dissolve the powder in water, pour over ice, add the foam." },
-      { name: "Spiced Saffron Hot Choco", serve: "Hot, 8 oz", rows: [["Classic chocolate base", "20 g"], ["Karak Saffron base", "20 g"], ["Milk", "180 ml"], ["Saffron Cold Foam", "20 g"]], method: "Steam to 65 °C, pour, add the foam and a dusting of cinnamon." },
+      { name: "Spiced Saffron Hot Choco", serve: "Hot, 8 oz", rows: [["Classic chocolate base", "20 g"], ["Karak Saffron base", "20 g"], ["Milk", "180 ml"], ["Saffron Cold Foam", "20 g"]], method: "Steam to 65 °C, pour, add the foam and a dusting of cinnamon." },
     ],
     questions: [
       { q: "Does it contain milk?", a: "Yes, it contains milk protein." },
@@ -529,7 +529,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
       ["Whisk and pour", "Powder, a little water, then milk"],
       ["Hot or iced", "Milk, water or lemonade"],
       ["One ingredient", "No sugar, colours or flavourings"],
-      ["100 g tin", "Keep dry, below 25 °C"],
+      ["100 g tin", "Keep dry, below 25 °C"],
     ],
     featured: [
       { flavour: "Matcha", note: "Pure matcha tea, without sugar" },
@@ -548,7 +548,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
       { picture: "milk", value: "200 ml", text: "Milk or lemonade, over ice or hot" },
     ],
     recipes: [
-      { name: "Iced Matcha Latte", serve: "Iced", rows: [["Pure matcha", "2 g"], ["Water at 80 °C", "30 ml"], ["Milk", "200 ml"]], method: "Whisk the powder in the water, pour over ice and milk." },
+      { name: "Iced Matcha Latte", serve: "Iced", rows: [["Pure matcha", "2 g"], ["Water at 80 °C", "30 ml"], ["Milk", "200 ml"]], method: "Whisk the powder in the water, pour over ice and milk." },
       { name: "Hojicha Latte", serve: "Hot", rows: [["Pure hojicha", "2 g"], ["Hot water", "30 ml"], ["Steamed milk", "200 ml"]], method: "Whisk the powder in the water, top with the milk." },
       { name: "Blue Hour Lemonade", serve: "Iced", rows: [["Butterfly pea", "2 g"], ["Cold water", "60 ml"], ["Lemonade", "To the top"]], method: "Mix the powder with the water, pour over ice and lemonade." },
     ],
@@ -558,6 +558,6 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
       { q: "Can you build a colour menu with us?", a: "Yes. Our lab in Dubai develops signature drinks with these powders for your menu and trains your baristas." },
     ],
     onRequest: true,
-    storage: "Close the lid tightly and keep the tin dry, away from light, below 25 °C.",
+    storage: "Close the lid tightly and keep the tin dry, away from light, below 25 °C.",
   },
 };

@@ -13,7 +13,7 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
   // 10,294 impressions and 15 clicks in 28 days, position 6.8.
   "raf-coffee": {
     title: "Raf Coffee: What It Is and How to Make It | The Base",
-    description: "Raf coffee is espresso steamed together with cream and vanilla sugar. Recipe for one 8 oz cup: 20 ml espresso, 200 ml milk, 20 g raf base, 65 °C.",
+    description: "Raf coffee is espresso steamed together with cream and vanilla sugar. Recipe for one 8 oz cup: 20 ml espresso, 200 ml milk, 20 g raf base, 65 °C.",
     recipe: {
       heading: "Raf coffee recipe for one cup",
       note: "With a raf base you need no cream and no vanilla sugar. Everything goes into one pitcher.",
@@ -23,7 +23,7 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
         ["Milk", "200 ml", "250 ml, cold"],
         ["Espresso", "20 ml", "20 ml"],
         ["Ice", "None", "150 g"],
-        ["Method", "Steam all together to 65 °C", "Blend without the ice, pour over ice"],
+        ["Method", "Steam all together to 65 °C", "Blend without the ice, pour over ice"],
       ],
     },
     links: [
@@ -40,17 +40,17 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
   // Doses: sheet "Recipes", tab "All Product Lines" (Pure Powder: Ube; Matcha: Purple Ube).
   "ube-latte": {
     title: "Ube Latte: What It Is and How to Make It | The Base",
-    description: "Ube latte is a purple yam drink with milk. Recipe for one iced cup: 5 g pure ube powder, 20 ml water at 70 °C, 220 ml milk, 80 g ice.",
+    description: "Ube latte is a purple yam drink with milk. Recipe for one iced cup: 5 g pure ube powder, 20 ml water at 70 °C, 220 ml milk, 80 g ice.",
     recipe: {
       heading: "Ube latte recipe for one cup",
       note: "Pure ube powder has no sugar, so you set the sweetness. The ube base already has it inside.",
       columns: ["Iced, pure ube powder", "Hot, 10 oz, ube base"],
       rows: [
         ["Powder", "5 g Pure Ube", "20 g Matcha Purple Yum Ube base"],
-        ["Water", "20 ml at 70 °C", "None"],
+        ["Water", "20 ml at 70 °C", "None"],
         ["Milk", "220 ml, cold", "200 ml"],
         ["Ice", "80 g", "None"],
-        ["Method", "Whisk the powder in the water, pour over the milk and ice", "Steam the base with the milk to 65 °C"],
+        ["Method", "Whisk the powder in the water, pour over the milk and ice", "Steam the base with the milk to 65 °C"],
       ],
     },
     links: [
@@ -94,7 +94,7 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
   // Doses: raf standard (20 g to 200 ml milk) and "Iced Spanish Peach Raf" in the tab "Signature Drink Collection".
   "spanish-latte": {
     title: "Spanish Latte: What It Is and How to Make It | The Base",
-    description: "A Spanish latte is espresso with milk and condensed milk. Recipe without condensed milk: 20 g raf base, 200 ml milk, 20 ml espresso, 65 °C.",
+    description: "A Spanish latte is espresso with milk and condensed milk. Recipe without condensed milk: 20 g raf base, 200 ml milk, 20 ml espresso, 65 °C.",
     recipe: {
       heading: "Spanish latte recipe without condensed milk",
       note: "The classic takes condensed milk, which sticks to the spoon and is hard to dose. A raf base gives the same sweet, dense cup from a weighed powder.",
@@ -105,7 +105,7 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
         ["Milk", "200 ml", "170 ml"],
         ["Espresso", "20 ml", "1 shot"],
         ["Ice", "None", "120 g"],
-        ["Method", "Steam all together to 65 °C", "Shake the base with the water, add espresso and milk, pour over ice"],
+        ["Method", "Steam all together to 65 °C", "Shake the base with the water, add espresso and milk, pour over ice"],
       ],
     },
     links: [

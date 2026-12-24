@@ -3,7 +3,7 @@
 
 .intro { display: flex; align-items: center; gap: 16px; }
 .mark { display: grid; flex: none; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #e3141b; color: #fff; }
-html :global(.tbb) .title { margin: 0 !important; font-size: clamp(2rem, 4vw, 2.75rem) !important; font-weight: 700 !important; line-height: 1.1 !important; text-transform: none !important; }
+html :global(.tbb) .title { margin: 0 !important; font-size: var(--ds-h1) !important; font-weight: 700 !important; line-height: 1.1 !important; text-transform: none !important; }
 html :global(.tbb) .lede { margin: 6px 0 0 !important; font-size: 17px; line-height: 1.45 !important; color: #4b4340; }
 html :global(.tbb) .away { margin: 20px auto 0 !important; font-size: 17px; }
 .away a, .request a, .nothing a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

@@ -26,7 +26,7 @@ export const HELP_FAQ: readonly { title: string; items: readonly HelpQuestion[] 
   ] },
   { title: "Products and allergens", items: [
     { question: "Where can I find ingredients and allergens?", answer: "They differ by flavour. Our Matcha, Chai Latte, Raf Coffee and Frappe bases contain milk, and other lines may contain it too. If the product page does not list them, ask us for the specification before you order. If you or your guests have an allergy, check the label on the pack every time.", link: { label: "Ask for a specification", href: "/contacts?type=other&topic=Ingredients%20and%20allergens" } },
-    { question: "How do I store the drink bases?", answer: "In a cool, dry place below 25 °C, away from direct sunlight. Shelf life of the closed pack is on the label." },
+    { question: "How do I store the drink bases?", answer: "In a cool, dry place below 25 °C, away from direct sunlight. Shelf life of the closed pack is on the label." },
   ] },
   { title: "About The Base", items: ABOUT_FAQS },
 ];

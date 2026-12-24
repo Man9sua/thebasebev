@@ -30,7 +30,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
       ],
     },
     blocks: [
-      { title: "Hot, iced and with plant milk", text: "For a hot cup steam 35 g of powder with 200 ml of milk to 65 °C. For an iced chocolate shake 45 g with 200 ml of cold milk and pour it over 100 g of ice: ice makes the drink weaker, so the dose is bigger. Oat and almond milk steam well with the same dose as dairy milk. For a mocha add an espresso.",
+      { title: "Hot, iced and with plant milk", text: "For a hot cup steam 35 g of powder with 200 ml of milk to 65 °C. For an iced chocolate shake 45 g with 200 ml of cold milk and pour it over 100 g of ice: ice makes the drink weaker, so the dose is bigger. Oat and almond milk steam well with the same dose as dairy milk. For a mocha add an espresso.",
         links: [["/blog/iced-chocolate-shaken-builds-for-cafes", "Iced chocolate recipes"], ["/blog/strawberry-hot-chocolate-recipe", "Strawberry hot chocolate recipe"], ["/blog/orange-hot-chocolate-recipe", "Orange hot chocolate recipe"]] },
       { title: "Hot chocolate powder for vending machines", text: "We make two chocolate powders for machines. Vending Chocolate already has milk powder and sugar inside. Vending Chocolate No Added Sugar is cocoa powder and maltodextrin. The machine adds only hot water: 20 g of powder and 200 ml of water make one 8 oz cup, so a 500 g pack gives 25 cups. The powder flows freely from the hopper and dissolves without stirring. Send us the model of your machine and we will help you set the dose.",
         links: [["/vending", "Powders for vending machines"]] },
@@ -52,8 +52,8 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
       text: "Pure matcha is only tea. The latte powder already has matcha, creamer and sugar.",
       columns: [{ flavour: "Pure", name: "Pure matcha powder" }, { flavour: "Classic", name: "Matcha latte powder" }],
       rows: [
-        ["Hot, 8 oz", "3 g, 40 ml of water at 70 °C, 170 ml of milk", "20 g and 200 ml of milk"],
-        ["Iced, 12 oz", "4 g, 40 ml of water at 70 °C, 210 ml of milk, 80 g of ice", "30 g, 230 ml of milk, 100 g of ice"],
+        ["Hot, 8 oz", "3 g, 40 ml of water at 70 °C, 170 ml of milk", "20 g and 200 ml of milk"],
+        ["Iced, 12 oz", "4 g, 40 ml of water at 70 °C, 210 ml of milk, 80 g of ice", "30 g, 230 ml of milk, 100 g of ice"],
         ["Hot cups from 500 g", "166", "25"],
         ["Taste", "Matcha without sugar. You choose the sweetness", "Ready sweet latte"],
         ["Milk", "No milk in the recipe, may contain traces", "Contains milk protein"],
@@ -134,7 +134,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
       ],
     },
     blocks: [
-      { title: "How many packs a machine needs", text: "Divide the cups by 25. A machine that sells 50 cups a day uses 2 packs a day, about 60 packs a month, or 3 cartons of 20. The closed pack keeps for 18 months below 25 °C, so you can store a month of powder without a fridge. Keep the hopper dry and close the pack after filling.",
+      { title: "How many packs a machine needs", text: "Divide the cups by 25. A machine that sells 50 cups a day uses 2 packs a day, about 60 packs a month, or 3 cartons of 20. The closed pack keeps for 18 months below 25 °C, so you can store a month of powder without a fridge. Keep the hopper dry and close the pack after filling.",
         links: [["/blog/vending-drink-powder-what-to-check", "What to check before you buy vending powder"], ["/request-samples", "Get free samples for your machine"]] },
       { title: "Set the dose with us", text: "Machines are different: the size of the hopper, the speed of the auger and the temperature of the water change the cup. Tell us the model and the size of the cup. We send a free sample, you run ten cups, and we help you correct the grams. If a drink needs another taste or thickness, our lab in Dubai can change the recipe for you.",
         links: [["/rnd", "Drink development lab"], ["/chocolate", "Hot chocolate powder for baristas"], ["/chai-latte", "Karak tea powder for baristas"]] },
