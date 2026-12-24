@@ -57,7 +57,7 @@ const SLIDES: readonly HeroSlide[] = [
     key: "syrups",
     eyebrow: "Syrups, sauces & Cold Foam",
     heading: "Syrups, sauces and Cold Foam",
-    text: "Powder syrups, Cold Foam and fruit purees for drinks and desserts.",
+    text: "Syrup bases, Cold Foam and fruit purees for drinks and desserts.",
     link: { label: "See Cold Foam", href: "/cold-foam" },
     background: "linear-gradient(#ae9a99, #b09b98 40%, #e7dddb)",
     ink: "var(--ds-ink)",
@@ -90,7 +90,7 @@ const DRINKS = LINE_ORDER.filter((slug) => !NO_PHOTO_LINES.has(slug)).flatMap((s
 // "Why a manufacturer": four big numbers, no cards.
 const NUMBERS = [
   { value: "3,000", unit: "t", caption: "Annual production in our own UAE factory" },
-  { value: "15", unit: "days", caption: "From brief to production, private label included" },
+  { value: "15", unit: "days", caption: "From approval of your sample to production, private label included" },
   { value: String(SITE_FACTS.productLines), unit: "lines", caption: `${SITE_FACTS.flavoursLabel} made and packed by us, not resold` },
   { value: "26", unit: "countries", caption: `Supplied by us, ${SITE_FACTS.distributorCountriesLabel}` },
 ] as const;
@@ -106,7 +106,7 @@ const STEPS = [
   { title: "Brief", body: "Tell us the drink, the market and the target cost per cup." },
   { title: "Samples", body: "The lab sends samples to taste on your bar." },
   { title: "Pilot batch", body: "A small run to test with your team and guests." },
-  { title: "Production", body: "Full production in our factory in the UAE, from 15 days." },
+  { title: "Production", body: "Full production in our factory in the UAE, from 15 days after you approve the sample." },
 ] as const;
 
 // The path of the main client. The other STEPS describe the lab, which a single café does not need.
@@ -118,7 +118,7 @@ const CAFE_STEPS = [
 
 const delivery = SHOP_PAYMENT_PRICING.uaeDelivery!;
 const FAQ = [
-  { q: "Is there a minimum order?", a: `Catalogue products ship from one pack. ${SITE_FACTS.newProductMinimum} that our lab develops for you. Production lead time starts from 15 days.` },
+  SITE_FACTS.minimumOrderFaq,
   { q: "Are your products certified?", a: `Everything is made in our own factory in the UAE under ${SITE_FACTS.certificates.join(", ")} certification.` },
   { q: "Can I try the products before ordering?", a: "Yes. Request free samples through the contact form, or book a tasting at our showroom in Al Quoz, Monday to Saturday, 9:00 to 18:00." },
   { q: "Do you make private label and custom drinks?", a: "Yes. Our R&D lab develops signature drinks for chains and private label products for brands, and our factory produces them." },
@@ -200,7 +200,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
             <h2 id="drinks-title" className={styles.title}>Shop products</h2>
             <SiteLink href="/shop" className={styles.more}>Shop all</SiteLink>
           </div>
-          <p className={styles.startLine}>Start with our <SiteLink href="/chocolate">chocolate powder</SiteLink> or <SiteLink href="/matcha">matcha powder</SiteLink>, then add flavours to the same bar.</p>
+          <p className={styles.startLine}>Start with our <SiteLink href="/chocolate">chocolate base</SiteLink> or <SiteLink href="/matcha">matcha base</SiteLink>, then add flavours to the same bar.</p>
           <HomeDrinkRow>
             {DRINKS.map((drink) => (
               <li key={drink.slug}>

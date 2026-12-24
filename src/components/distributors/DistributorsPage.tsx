@@ -66,7 +66,7 @@ const LINES = [
 const FAQ = [
   { q: "We already sell syrups. Why add drink bases?", a: "A base makes the drink itself: a matcha latte, a hot chocolate, a karak. A syrup only flavours a drink. They sit next to each other on the bar, so a base adds a line to your delivery and does not replace the syrup." },
   { q: "Do we have to take the whole range?", a: "No. Pick the lines that fit your market and add others later." },
-  { q: "What is the minimum first order?", a: "Catalogue products have no minimum: you order from one pack and mix any product lines. A minimum of 500 kg applies only to a new product we develop under your brand." },
+  SITE_FACTS.minimumOrderFaq,
   { q: "Do you offer exclusive territory rights?", a: "Territory rights may be agreed on the Strategic tier after a pilot. We agree the territory, channels and product lines, alongside sales commitments and regular performance reviews." },
   { q: "Which documents come with a shipment?", a: "Halal and HACCP certificates, certificate of origin, invoice and packing list for every shipment." },
   { q: "How long does delivery take?", a: "It depends on your market. We confirm production and delivery time together with your wholesale quote." },

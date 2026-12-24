@@ -81,7 +81,7 @@ export const SEGMENTS: readonly Segment[] = [
       { title: "Check the menu", gets: ["Which drinks to push", "Where to raise the price", "What to replace"], link: { label: "Check your menu", href: "/menu-check" } },
     ],
     faq: [
-      { q: "Is there a minimum order?", a: `No. ${SITE_FACTS.minimumOrder}. ${delivery}.` },
+      { ...SITE_FACTS.minimumOrderFaq, a: `${SITE_FACTS.minimumOrderFaq.a} ${delivery}.` },
       { q: "Do the bases work with oat or almond milk?", a: "Milk-based lines work with plant milk and can be served cold. Most bases contain milk protein, so check the specification for allergens." },
       { q: "Is there coffee in the raf and cream latte bases?", a: "No. The barista adds fresh espresso, so the coffee stays yours." },
       { q: "How fast is delivery?", a: SITE_FACTS.delivery.timing },
@@ -131,7 +131,7 @@ export const SEGMENTS: readonly Segment[] = [
     ],
     faq: [
       { q: "Can we start with one outlet?", a: `Yes. ${SITE_FACTS.minimumOrder}, so a test does not need a contract or a large stock.` },
-      { q: "Do the powders work in our vending and breakfast machines?", a: "The vending line is made for machines and mixes with hot water. Tell us the model and we test the dose with you." },
+      { q: "Do the bases work in our vending and breakfast machines?", a: "The vending line is made for machines and mixes with hot water. Tell us the model and we test the dose with you." },
       { q: "Which certificates do you have?", a: `${SITE_FACTS.certificates.join(", ")}. Made in our own factory in the UAE.` },
       { q: "Do you supply hotels outside the UAE?", a: `Yes, we supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
     ],
@@ -178,7 +178,7 @@ export const SEGMENTS: readonly Segment[] = [
       { title: "Your own drink", gets: ["A signature lemonade or mocktail for your cuisine", "The formula belongs to you", SITE_FACTS.newProductMinimumShort], link: { label: "How development works", href: "/private-labeling" } },
     ],
     faq: [
-      { q: "Is there a minimum order?", a: `No. ${SITE_FACTS.minimumOrder}. ${delivery}.` },
+      { ...SITE_FACTS.minimumOrderFaq, a: `${SITE_FACTS.minimumOrderFaq.a} ${delivery}.` },
       { q: "Do we need a blender or a coffee machine?", a: "Not for lemonades, iced tea, fruit tea and tea in sachets: water, ice and a spoon or shaker are enough. Frappes and milkshakes need a blender." },
       { q: "Are the drinks halal and free of alcohol?", a: `Yes. ${SITE_FACTS.certificates.join(", ")}. The cordial line is made for mocktails without alcohol.` },
       { q: "Can you make a drink for our cuisine?", a: `Yes. The lab develops a recipe for you. ${SITE_FACTS.newProductMinimum}.` },

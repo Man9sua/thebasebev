@@ -49,7 +49,7 @@ export const RESULT = [
 ] as const;
 
 export const FAQ = [
-  { q: "What is the minimum order?", a: "Ready bases: one pack. Our base in your pack: 300 pouches per flavour with your sticker. A new flavour made only for you: 500 kg." },
+  SITE_FACTS.minimumOrderFaq,
   { q: "How much does development cost?", a: "Samples of ready bases are free. Development of a new formula is a paid service, and we credit the fee to your first production order." },
   { q: "How long does it take?", a: "Production takes from 15 days after you approve the sample. The time before that depends on how many rounds of tasting you need." },
   { q: "Who owns the formula?", a: "You do, after sign-off." },

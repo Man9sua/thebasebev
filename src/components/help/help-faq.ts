@@ -15,7 +15,7 @@ export const HELP_FAQ: readonly { title: string; items: readonly HelpQuestion[] 
   { title: "Payment and invoices", items: [
     { question: "How can I pay?", answer: "By card, Apple Pay or Google Pay at checkout. If you need a tax invoice, you can also pay by bank transfer: we email the invoice with our bank details and deliver after the payment arrives." },
     { question: "How do I get a tax invoice?", answer: "Turn on “I need a tax invoice” at checkout, then add your company name and TRN. The invoice comes by email." },
-    { question: "Is there a minimum order?", answer: `No minimum for products in our catalogue: you can order one pack. For a new product developed for your brand, the minimum is ${SITE_FACTS.newProductMinimumShort}.`, link: { label: "Open quick order", href: "/quick-order" } },
+    { question: SITE_FACTS.minimumOrderFaq.q, answer: SITE_FACTS.minimumOrderFaq.a, link: { label: "Open quick order", href: "/quick-order" } },
   ] },
   { title: "Delivery and returns", items: [
     { question: "How much is delivery?", answer: `${UAE_DELIVERY_FEE_LABEL} per order anywhere in the UAE. Free when the products in your order come to ${UAE_FREE_DELIVERY_FROM_LABEL} or more.`, link: { label: "Delivery and returns", href: DELIVERY } },

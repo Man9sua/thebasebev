@@ -70,9 +70,12 @@ export function SiteSearch({
           />
         </div>
 
-        <span className="tbb-label" style={{ marginTop: "1.5rem", display: "block" }}>
-          {query.trim() ? resultLabel(matches.length) : "Popular"}
-        </span>
+        {/* Rendered only with the results: a lone "Popular" in the closed panel showed up in page copies and crawls. */}
+        {opened && (
+          <span className="tbb-label" style={{ marginTop: "1.5rem", display: "block" }}>
+            {query.trim() ? resultLabel(matches.length) : "Popular"}
+          </span>
+        )}
 
         {!opened ? null : results.length > 0 ? (
           <div className={styles.results} data-native-scroll>
