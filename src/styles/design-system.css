@@ -261,10 +261,12 @@ html .tbb [data-chip][data-active] {
   html .tbb :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) { font-size: 16px; }
 }
 
-/* Breadcrumbs look the same on every page; on a phone a thumb gets 44 px to press each link. */
+/* Breadcrumbs look the same on every page; on a phone a thumb gets 44 px to press each link.
+   A translated page names the nav in its own language, so it is marked with data-crumbs.
+   A short text link marked data-thumb gets the same area, and the lines around it do not move. */
 @media (max-width: 767px) {
-  html .tbb nav[aria-label="Breadcrumb"] a { position: relative; }
-  html .tbb nav[aria-label="Breadcrumb"] a::after { position: absolute; inset: -12px -4px; content: ""; }
+  html .tbb :is(nav:is([aria-label="Breadcrumb"], [data-crumbs]) a, [data-thumb]) { position: relative; }
+  html .tbb :is(nav:is([aria-label="Breadcrumb"], [data-crumbs]) a, [data-thumb])::after { position: absolute; inset: -12px -4px; content: ""; }
 }
 
 /* Thai stacks vowels and tone marks above and below the line, so tight headings would touch. */
