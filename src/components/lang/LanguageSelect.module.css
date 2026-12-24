@@ -1,6 +1,8 @@
 /* Reads as one more header link until it is opened. */
 .select {
   appearance: none;
+  /* As wide as the current name, not the longest one in the list. */
+  field-sizing: content;
   min-height: 44px;
   padding-block: 0;
   padding-inline: 4px 20px;
