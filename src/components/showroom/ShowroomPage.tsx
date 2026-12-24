@@ -130,7 +130,7 @@ export function ShowroomPage({ cupPrice }: { cupPrice: string }) {
             <p className={`${styles.full} ${styles.proof}`}>12+ large chains in the Middle East built their menu with us.</p>
             <p className={`${styles.hint} ${styles.full}`}>We confirm the slot by phone or WhatsApp within one working day. Questions: <a href={COMPANY.whatsappHref} data-track="whatsapp">WhatsApp</a> or <a href={COMPANY.phoneHref} data-track="phone">{COMPANY.phone}</a>.</p>
           </div>
-          <div className={`js-successbox t-form__successbox ${styles.success}`} style={{ display: "none" }} role="status">Thank you. We will confirm your tasting shortly.</div>
+          <div className={`js-successbox t-form__successbox ${styles.success}`} style={{ display: "none" }} role="status">Thank you. We confirm the day and the time within one business day.</div>
         </form>
       </div>
       <div className={styles.visit}>

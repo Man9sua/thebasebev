@@ -65,8 +65,8 @@ export function LanguageHome({ t }: PageProps) {
     <main id="main" className={styles.page}>
       <section className={styles.hero}>
         <picture>
-          <source media="(max-width: 767px)" srcSet="/images/hero/hot-phone.webp" />
-          <img src="/images/hero/hot.webp" alt={t("The Base chocolate, matcha and chai latte pouches")} fetchPriority="high" decoding="async" />
+          <source media="(max-width: 767px)" srcSet="/images/hero/hot-phone.webp" width={1000} height={1000} />
+          <img src="/images/hero/hot.webp" alt={t("The Base chocolate, matcha and chai latte pouches")} width={2400} height={1350} fetchPriority="high" decoding="async" />
         </picture>
         <div>
           <h1>{t("Drink ingredients for cafés, chains and hotels")}</h1>

@@ -133,7 +133,7 @@ export function QuickOrderPage() {
                             <QuantityInput label={`${row.name} quantity`} value={count} onChange={(next) => change(row, next, count)} />
                           </>}
                           <button type="button" className={styles.more} disabled={count >= SHOP_MAX_QUANTITY} aria-label={`Add one ${row.name}`} onClick={() => change(row, count + 1, count)}>+</button>
-                          {box && <button type="button" data-not-a-button className={styles.box} disabled={count + box > SHOP_MAX_QUANTITY} aria-label={`Add a box of ${box}, ${row.name}`} onClick={() => change(row, count + box, count)}>+ box {box}</button>}
+                          {box && <button type="button" data-not-a-button className={styles.box} disabled={count + box > SHOP_MAX_QUANTITY} aria-label={`+ box ${box}, ${row.name}`} onClick={() => change(row, count + box, count)}>+ box {box}</button>}
                         </div>
                       )}
                     </li>

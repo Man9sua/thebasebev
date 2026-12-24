@@ -61,8 +61,8 @@ export function ChainsPage() {
           </div>
         </div>
         <picture>
-          <source media="(max-width: 899px)" srcSet="/images/hero/cold-phone.webp" />
-          <img src="/images/hero/cold.webp" alt="Cold drinks made with The Base" fetchPriority="high" decoding="async" />
+          <source media="(max-width: 899px)" srcSet="/images/hero/cold-phone.webp" width={1000} height={1000} />
+          <img src="/images/hero/cold.webp" alt="Cold drinks made with The Base" width={2400} height={1350} fetchPriority="high" decoding="async" />
         </picture>
       </section>
 

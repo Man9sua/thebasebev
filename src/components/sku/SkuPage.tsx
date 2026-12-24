@@ -125,7 +125,7 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
       </nav>
 
       <section className={`${styles.top} ${drinkLead && extra.length === 0 ? styles.topDrink : ""} ${noPhotos ? styles.topTextOnly : ""}`}>
-        <div className={styles.gallery} aria-label="Product photos">
+        <div className={styles.gallery} role="group" aria-label="Product photos" tabIndex={0}>
           {front || drinkLead ? (
             <SkuGallery
               key={page.path}

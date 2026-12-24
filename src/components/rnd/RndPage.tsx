@@ -331,7 +331,7 @@ export function RndPage() {
               className={`js-successbox t-form__successbox ${styles.success}`}
               style={{ display: "none" }}
             >
-              Thank you. Your brief has been sent to The Base R&amp;D team.
+              Thank you. Your brief is with our R&amp;D team. We reply within one business day.
             </div>
           </form>
         </div>

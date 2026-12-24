@@ -103,7 +103,7 @@ export function SiteHeader({
       {/* First in the tab order on every page: without it a keyboard started each
           page at the logo and walked the whole header again. Visible only when
           focused. */}
-      <a href="#main" className={styles.skip} data-not-a-button>Skip to content</a>
+      <nav aria-label="Skip" style={{ display: "contents" }}><a href="#main" className={styles.skip} data-not-a-button>Skip to content</a></nav>
       <header
         className={[
           styles.header,
