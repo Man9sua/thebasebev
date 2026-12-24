@@ -33,6 +33,8 @@ export type Segment = {
   faq: readonly { q: string; a: string }[];
   /** Show the answers to "is it artificial, what will guests say, will a cup cost more" before the questions. */
   doubts?: true;
+  /** What a base takes the place of on the bar, with the dose from the line page. */
+  swaps?: true;
 };
 
 const delivery = `Delivery in the UAE is ${UAE_DELIVERY_FEE_LABEL}, free from ${UAE_FREE_DELIVERY_FROM_LABEL}`;
@@ -42,6 +44,7 @@ export const SEGMENTS: readonly Segment[] = [
     route: "/for-coffee-shops",
     id: "cs",
     doubts: true,
+    swaps: true,
     crumb: "For coffee shops",
     h1: "Drink ingredients for coffee shops",
     lead: "Matcha, chocolate, frappe, karak and iced tea from one base and one dose. Order from one pack, with free samples and recipes for your bar.",

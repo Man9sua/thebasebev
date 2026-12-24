@@ -76,3 +76,12 @@ html :global(.tbb) .prices h2 a { color: inherit; text-decoration: none !importa
   html :global(.tbb) .prices :is(th, td) { width: auto; padding: 0 !important; border: 0 !important; }
   .prices td::before { content: attr(data-label) ": "; color: var(--soft); }
 }
+
+/* Solutions: tasks of a bar, each with drinks and the lines that answer it. */
+.jump.tasks { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.task > * { min-width: 0; max-width: 100%; }
+.task ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; max-width: 1000px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; }
+html :global(.tbb) .links a { margin: 0 !important; }
+.task { scroll-margin-top: 90px; }
+@media (max-width: 699px) { .task ul { grid-template-columns: minmax(0, 1fr); } }

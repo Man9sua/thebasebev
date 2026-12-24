@@ -33,6 +33,15 @@ function lineRow(line: string) {
   };
 }
 
+// Doses are the ones on each line page. No prices here: the price list and the menu builder show them.
+const SWAPS = [
+  { now: "Bottles of flavoured syrup", line: "Sugar Syrup powder", href: "/sugar-syrup", dose: "5 g into the coffee or the milk pitcher" },
+  { now: "Lemonade syrup cooked in the kitchen", line: "Cordial", href: "/cordial", dose: "15 g and 150 ml sparkling water" },
+  { now: "Iced tea brewed in batches", line: "Iced Tea", href: "/iced-tea", dose: "20 g and 150 ml cold water" },
+  { now: "Ice cream for milkshakes", line: "Milkshake", href: "/milkshake", dose: "30 g, 200 ml milk and 100 g ice" },
+  { now: "Fresh cream for foam", line: "Cold Foam", href: "/cold-foam", dose: "50 g and 250 ml cold milk make 6 servings" },
+] as const;
+
 export function SegmentPage({ segment }: { segment: Segment }) {
   const id = (name: string) => `${segment.id}-${name}`;
   const rows = segment.lines.flatMap((item) => { const row = lineRow(item.line); return row ? [{ ...row, use: item.use }] : []; });
@@ -122,6 +131,18 @@ export function SegmentPage({ segment }: { segment: Segment }) {
         <MenuBrief text={briefText(translator("en"))} />
       </section>
 
+      {segment.swaps && (
+        <section className={shared.section} aria-labelledby={id("swaps")}>
+          <div className={shared.head}><h2 id={id("swaps")}>What a base replaces on your bar</h2><p>When a syrup gets dearer or a supplier runs out, these are the swaps cafés make first.</p></div>
+          <div className={shared.table}>
+            <table>
+              <thead><tr><th scope="col">On the bar now</th><th scope="col">Replace with</th><th scope="col">One serving</th></tr></thead>
+              <tbody>{SWAPS.map((swap) => <tr key={swap.now}><th scope="row">{swap.now}</th><td><SiteLink href={swap.href}>{swap.line}</SiteLink></td><td>{swap.dose}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <SiteLink href="/solutions" className={base.more}>More tasks: no espresso machine, less sugar, plant milk</SiteLink>
+        </section>
+      )}
       {segment.doubts && <FaqAccordion id={id("doubts")} items={OBJECTIONS} title="Before you put a base on the bar" schema={false} tone="white" />}
       <FaqAccordion id={id("faq")} items={[...segment.faq]} title="Before you write" schemaAlso={segment.doubts ? OBJECTIONS : undefined} />
     </main>

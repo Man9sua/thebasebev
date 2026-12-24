@@ -272,10 +272,6 @@
         "destination":  "/matcha"
     },
     {
-        "source":  "/solutions",
-        "destination":  "/"
-    },
-    {
         "source":  "/solutions/coffee-shops",
         "destination":  "/request-samples"
     },
