@@ -38,7 +38,7 @@
 .markWord { left: 0; top: 20.6%; width: 91.7%; aspect-ratio: 587 / 284; -webkit-mask: url("/images/mark-word.svg") 0 0 / 100% 100% no-repeat; mask: url("/images/mark-word.svg") 0 0 / 100% 100% no-repeat; }
 .intro { flex: 0 0 46.67%; min-width: 0; box-sizing: border-box; padding: 40px 24px 56px; }
 html :global(.tbb) .name { margin: 0 !important; color: var(--ink); font-size: clamp(38px, 3.2vw, 48px) !important; font-weight: 700 !important; line-height: 1.05 !important; }
-html :global(.tbb) .keyword { max-width: 480px; text-wrap: balance; margin: 14px 0 0 !important; color: var(--ink); font-size: 18px !important; font-weight: 600 !important; line-height: 1.4 !important; letter-spacing: 0 !important; text-transform: none !important; }
+html :global(.tbb) .keyword { max-width: 480px; text-wrap: balance; margin: 14px 0 0 !important; color: var(--ink); font-size: 18px !important; font-weight: var(--tbb-font-weight-heading) !important; line-height: 1.4 !important; letter-spacing: 0 !important; text-transform: none !important; }
 html :global(.tbb) .lead { margin: 6px 0 0 !important; font-size: 18px; line-height: 1.5 !important; }
 .price { margin-top: 36px; }
 html :global(.tbb) .priceNote { margin: 0 0 14px !important; font-size: 16px; font-weight: 600; }

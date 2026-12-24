@@ -260,3 +260,9 @@ html .tbb [data-chip][data-active] {
 @media (max-width: 767px) {
   html .tbb :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) { font-size: 16px; }
 }
+
+/* Breadcrumbs look the same on every page; on a phone a thumb gets 44 px to press each link. */
+@media (max-width: 767px) {
+  html .tbb nav[aria-label="Breadcrumb"] a { position: relative; }
+  html .tbb nav[aria-label="Breadcrumb"] a::after { position: absolute; inset: -12px -4px; content: ""; }
+}

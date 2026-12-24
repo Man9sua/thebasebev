@@ -1013,7 +1013,8 @@ html :global(.tbb) .page .title { text-transform: none !important; font-weight: 
 
 /* Figures like the home page: the number big, the unit small and lowercase. */
 .statValue, .stepValue, .shelfValue { text-transform: none !important; }
-.figureUnit { font-size: 0.5em; font-weight: 700; letter-spacing: 0; }
+/* Half the number, but never under 12 px on a phone. */
+.figureUnit { font-size: max(12px, 0.5em); font-weight: 700; letter-spacing: 0; }
 
 /* V2: every line page is white; cream only for alternating sections. */
 .page { background: var(--ds-white) !important; }
