@@ -1,6 +1,6 @@
 import { ArrowUpRight, ChevronLeft } from "@/components/site/Icons";
 import { brandCase } from "@/lib/brand";
-import { publicUrl } from "@/lib/site-paths";
+import { publicUrl, SITE_ORIGIN } from "@/lib/site-paths";
 import { PublicLink as Link } from "@/components/site/PublicLink";
 import { Fragment } from "react";
 import {
@@ -87,7 +87,7 @@ export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePa
     mainEntityOfPage: url,
     datePublished: entry.published,
     dateModified: entry.published,
-    author: { "@type": "Organization", name: BLOG_AUTHOR.name, description: BLOG_AUTHOR.about, parentOrganization: { "@id": ORGANIZATION_ID } },
+    author: { "@type": "Organization", name: BLOG_AUTHOR.name, description: BLOG_AUTHOR.about, url: publicUrl(`${SITE_ORIGIN}/rnd`), parentOrganization: { "@id": ORGANIZATION_ID } },
     publisher: { "@id": ORGANIZATION_ID },
   });
 
