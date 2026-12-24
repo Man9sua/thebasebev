@@ -50,6 +50,12 @@ export type LinePageData = {
   serving?: string;
   questions: readonly { q: string; a: string }[];
   lab?: LabFacts;
+  // No price in the shop yet: every flavour is shown in the picker with "Get price" instead of the cart.
+  onRequest?: true;
+  // How to keep it, when the answer is not "dry, below 25 °C, 18 months" as for the powder bases.
+  storage?: string;
+  // Not confirmed as made in our UAE factory: the page leaves out the factory line and its certificates.
+  outside?: true;
 };
 export type LineFact = readonly [title: string, text: string];
 
@@ -438,5 +444,120 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
       { q: "Does it dissolve without lumps?", a: "Yes, in hot water straight from the machine, without stirring." },
       { q: "Can you make a flavour for our machines?", a: "Yes. Our lab in Dubai develops flavours and adapts the dose to your machine." },
     ],
+  },
+  // Bottles and tins without a Figma frame of their own: the same page design, colours taken from the packs.
+  puree: {
+    deep: "#d9788a",
+    glow: "#f1b6c0",
+    heroAlt: "Three bottles of The Base fruit purée: raspberry, mango and blueberry",
+    lead: "Seven fruit purées for smoothies, lemonades, iced teas, cocktails and desserts.",
+    time: "10 sec",
+    facts: [
+      ["Pour and serve", "No fruit to wash, peel or blend"],
+      ["Cold drinks and desserts", "Smoothies, lemonades, cocktails"],
+      ["Real fruit", "Fruit pulp and natural colour"],
+      ["950 ml bottle", "31 to 47 drinks"],
+    ],
+    featured: [
+      { flavour: "Mango", note: "For smoothies and shakes" },
+      { flavour: "Passion fruit", note: "For lemonades and iced tea" },
+    ],
+    pack: { size: "950 ml bottle", noun: "bottle" },
+    portion: "drink",
+    cupPrice: false,
+    numbers: [["31 to 47", "drinks from a bottle"], ["20 to 30 ml", "for one drink"], ["7", "flavours"]],
+    plainPack: true,
+    howTo: "How to use the purée",
+    steps: [
+      { picture: "stir", value: "Shake the bottle", text: "Shake well before use" },
+      { picture: "blend", value: "30 ml for a smoothie", text: "Blend with ice and milk or yogurt" },
+      { picture: "sparkling", value: "20 to 30 ml for a lemonade", text: "Pour into the glass, add ice and top up" },
+    ],
+    recipes: [],
+    questions: [
+      { q: "Where can I find the ingredients?", a: "Ask us for the specification of your flavour. It lists the ingredients and the allergens." },
+      { q: "Can you make a purée under our brand?", a: "Yes. Private label and custom flavours are available through our R&D team." },
+    ],
+    onRequest: true,
+    storage: "Follow the storage instructions on the bottle. The specification of your flavour says how to keep it before and after opening.",
+    outside: true,
+  },
+  sauce: {
+    deep: "#c98a4b",
+    glow: "#ecc594",
+    heroAlt: "Three bottles of The Base sauce: salted caramel, chocolate and white chocolate",
+    lead: "Salted caramel, chocolate and white chocolate sauces for coffee, cold drinks and desserts.",
+    time: "10 sec",
+    facts: [
+      ["1.89 L squeeze bottle", "Three flavours"],
+      ["Hot and cold", "Dissolves in both"],
+      ["Flavour and garnish", "In the cup and on the glass"],
+      ["Coffee and desserts", "Frappes, milkshakes, ice cream"],
+    ],
+    featured: [
+      { flavour: "Salted Caramel", note: "For coffee, frappes and desserts" },
+      { flavour: "Chocolate", note: "The sauce in our Bonbon Frappe" },
+    ],
+    pack: { size: "1.89 L bottle", noun: "bottle" },
+    portion: "drink",
+    cupPrice: false,
+    numbers: [["1.89 L", "squeeze bottle"], ["From 10 g", "in a 12 oz coffee drink"], ["3", "flavours"]],
+    plainPack: true,
+    howTo: "How to use the sauce",
+    steps: [
+      { picture: "espresso", value: "Hot: 10 g in the cup", text: "Pour the espresso on the sauce and stir, then add the milk" },
+      { picture: "ice", value: "Cold: lines on the glass", text: "Draw inside the glass, then add ice and the drink" },
+      { picture: "blend", value: "Frappe or milkshake", text: "Put the sauce into the blender with the milk" },
+    ],
+    recipes: [],
+    questions: [
+      { q: "Can I use it in cold drinks?", a: "Yes. The sauce mixes into cold milk and blends evenly in frappes and milkshakes." },
+      { q: "Can you make a sauce under our brand?", a: "Yes. Private label and custom flavours are available through our R&D team." },
+    ],
+    onRequest: true,
+    storage: "Follow the storage instructions on the bottle. The specification of your flavour says how to keep it before and after opening.",
+    outside: true,
+  },
+  "colour-collection": {
+    deep: "#3f55c4",
+    glow: "#8ea0f0",
+    dark: true,
+    heroAlt: "Three tins of The Base pure powder: matcha, ube and dragon fruit",
+    lead: "Five natural powders in 100 g tins. One ingredient in every tin, nothing added.",
+    time: "30 sec",
+    facts: [
+      ["Whisk and pour", "Powder, a little water, then milk"],
+      ["Hot or iced", "Milk, water or lemonade"],
+      ["One ingredient", "No sugar, colours or flavourings"],
+      ["100 g tin", "Keep dry, below 25 °C"],
+    ],
+    featured: [
+      { flavour: "Matcha", note: "Pure matcha tea, without sugar" },
+      { flavour: "Ube", note: "Violet colour, sweet and earthy taste" },
+    ],
+    pack: { size: "100 g tin", noun: "tin" },
+    portion: "drink",
+    cupPrice: false,
+    numbers: [["100 g", "in a tin"], ["2 to 5 g", "for one drink"], ["0 g", "added sugar"]],
+    plainPack: true,
+    howTo: "How to prepare a pure powder",
+    steps: [
+      { picture: "base", value: "2 to 5 g of powder", text: "The dose of each powder is on its page" },
+      { picture: "water", value: "30 ml of water", text: "Hot or cold" },
+      { picture: "stir", value: "Whisk", text: "Until smooth, no lumps" },
+      { picture: "milk", value: "200 ml", text: "Milk or lemonade, over ice or hot" },
+    ],
+    recipes: [
+      { name: "Iced Matcha Latte", serve: "Iced", rows: [["Pure matcha", "2 g"], ["Water at 80 °C", "30 ml"], ["Milk", "200 ml"]], method: "Whisk the powder in the water, pour over ice and milk." },
+      { name: "Hojicha Latte", serve: "Hot", rows: [["Pure hojicha", "2 g"], ["Hot water", "30 ml"], ["Steamed milk", "200 ml"]], method: "Whisk the powder in the water, top with the milk." },
+      { name: "Blue Hour Lemonade", serve: "Iced", rows: [["Butterfly pea", "2 g"], ["Cold water", "60 ml"], ["Lemonade", "To the top"]], method: "Mix the powder with the water, pour over ice and lemonade." },
+    ],
+    questions: [
+      { q: "What is in the tin?", a: "One ingredient: the plant or fruit powder itself. No sugar, colours or flavourings added." },
+      { q: "Does the colour hold in milk and over ice?", a: "Yes. The colour holds in milk, water and over ice. Butterfly Pea turns violet when citrus is added." },
+      { q: "Can you build a colour menu with us?", a: "Yes. Our lab in Dubai develops signature drinks with these powders for your menu and trains your baristas." },
+    ],
+    onRequest: true,
+    storage: "Close the lid tightly and keep the tin dry, away from light, below 25 °C.",
   },
 };

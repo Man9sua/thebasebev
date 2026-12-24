@@ -191,12 +191,13 @@ const controlledRoutes = [
   },
 ];
 
-if (friendlyRoutes.length !== 36 || legacyPageRedirects.length !== 41 || productAliasRedirects.length !== 26) {
+// 35 since /retail became a page of its own (it is counted with the native routes).
+if (friendlyRoutes.length !== 35 || legacyPageRedirects.length !== 41 || productAliasRedirects.length !== 26) {
   throw new Error(
     `Unexpected route source counts: friendly=${friendlyRoutes.length}, legacyPages=${legacyPageRedirects.length}, productAliases=${productAliasRedirects.length}.`,
   );
 }
-const expectedControlledRoutes = 45 + nativeRoutes.length + glossaryRoutes.length + blogRoutes.length + skuRoutes.length + recipeRoutes.length;
+const expectedControlledRoutes = 44 + nativeRoutes.length + glossaryRoutes.length + blogRoutes.length + skuRoutes.length + recipeRoutes.length;
 if (controlledRoutes.length !== expectedControlledRoutes) {
   throw new Error(
     `Expected ${expectedControlledRoutes} controlled routes, received ${controlledRoutes.length}.`,

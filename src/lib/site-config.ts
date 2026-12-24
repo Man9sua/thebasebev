@@ -30,7 +30,8 @@ export const SITE_NAV = [
   { label: "Shop", href: SHOP_URL },
   { label: "Quick order", href: "/quick-order" },
   { label: "Recipes", href: "/recipes" },
-  { label: "Distributors", href: "/distributors" },
+  { label: "Retail", href: "/retail" },
+      { label: "Distributors", href: "/distributors" },
   { label: "R&D", href: "/rnd" },
   { label: "About", href: "/about-us" },
 ] as const;
