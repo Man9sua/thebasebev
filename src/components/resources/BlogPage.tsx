@@ -8,6 +8,7 @@ import Image from "next/image";
 import type { BlogCard, BlogTopic } from "@/data/blog";
 import type { BlogSection } from "@/data/blog-look";
 import { BlogArt } from "./BlogArt";
+import { SubscribeBox } from "./SubscribeBox";
 import { BLOG_PAGE_SIZE, blogPagePath } from "@/lib/blog-paging";
 import styles from "./BlogPage.module.css";
 
@@ -338,6 +339,7 @@ export function BlogPage({ page = 1, businessPage, posts, topics }: { page?: num
 
           <aside className={styles.side} aria-label="More from the blog">
             <SidePosts title={section === "drinks" ? "Guides for café owners" : "Fresh recipes"} posts={sidePosts} />
+            <SubscribeBox />
             <section className={styles.sideCta} aria-label="Free samples">
               <h2>Taste it before you write the menu</h2>
               <p>Free samples for cafés, or visit our Al Quoz showroom, Monday to Saturday 9:00 to 18:00.</p>
