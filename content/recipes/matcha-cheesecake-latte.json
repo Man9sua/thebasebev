@@ -1,0 +1,48 @@
+{
+  "slug": "matcha-cheesecake-latte",
+  "title": "Matcha Cheesecake Latte",
+  "intro": "A hot matcha latte finished with cheesecake cream and matcha chocolate. Dessert flavour from one base and milk.",
+  "image": "/images/recipes/matcha-cheesecake-latte.webp",
+  "image_alt": "Hot matcha latte topped with cheesecake cream and grated matcha chocolate",
+  "line": "matcha",
+  "drink_type": "matcha",
+  "temperature": "hot",
+  "season": [
+    "winter"
+  ],
+  "dairy_free": false,
+  "sugar_free": false,
+  "cup_ml": 237,
+  "prep_time_min": 3,
+  "ingredients": [
+    {
+      "name": "Matcha base",
+      "amount": 20,
+      "unit": "g",
+      "product_slug": "matcha-classic-500g"
+    },
+    {
+      "name": "Milk",
+      "amount": 200,
+      "unit": "ml"
+    },
+    {
+      "name": "Cheesecake cream and matcha chocolate",
+      "amount": "to garnish",
+      "unit": ""
+    }
+  ],
+  "sub_recipe": null,
+  "steps": [
+    "Add 20 g matcha base and 200 ml milk to a steaming pitcher.",
+    "Steam until smooth and 60 to 65°C.",
+    "Pour into an 8 oz cup, leaving 10 ml headroom.",
+    "Spoon cheesecake cream on top and finish with grated matcha chocolate."
+  ],
+  "products": [
+    "matcha-classic-500g"
+  ],
+  "tags": [],
+  "published_at": "2026-12-24",
+  "updated_at": "2026-12-24"
+}
