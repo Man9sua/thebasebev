@@ -35,7 +35,8 @@ export function BlogShare({ url, title }: { url: string; title: string }) {
 }
 
 // Mobile only (see CSS): appears once the reader has scrolled past the first screen.
-export function BlogStickySamples() {
+// It leads to the article's first product; an article without a product shows no bar.
+export function BlogStickySamples({ href, label }: { href: string; label: string }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -47,8 +48,8 @@ export function BlogStickySamples() {
 
   return (
     <div className={styles.stickySamples} data-visible={visible} aria-hidden={!visible}>
-      <SiteLink href="/contacts" className={styles.stickySamplesButton} tabIndex={visible ? 0 : -1}>
-        Get free samples
+      <SiteLink href={href} className={styles.stickySamplesButton} tabIndex={visible ? 0 : -1}>
+        {label}
       </SiteLink>
     </div>
   );
