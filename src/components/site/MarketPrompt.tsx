@@ -17,6 +17,7 @@ const LANGUAGE_OFFER: Record<TranslatedLanguage, { text: string; yes: string; st
   ar: { text: "الموقع متوفر بالعربية. هل تريد المتابعة بالعربية؟", yes: "نعم، بالعربية", stay: "English" },
   ru: { text: "Сайт есть на русском. Перейти на русскую версию?", yes: "Да, на русском", stay: "English" },
   ms: { text: "Laman ini ada dalam Bahasa Melayu. Tukar bahasa?", yes: "Ya, Bahasa Melayu", stay: "English" },
+  vi: { text: "Trang web có bản tiếng Việt. Chuyển sang tiếng Việt?", yes: "Có, tiếng Việt", stay: "English" },
   fr: { text: "Le site existe en français. Passer à la version française ?", yes: "Oui, en français", stay: "English" },
 };
 

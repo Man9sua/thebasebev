@@ -1,7 +1,7 @@
 .page {
   --rc-ink: var(--tbb-rd-ink, #161616);
   --rc-body: var(--tbb-rd-body, #2b2a28);
-  --rc-muted: #55524c;
+  --rc-muted: #4b4340;
   --rc-line: var(--tbb-rd-field-line, #dedede);
   --rc-paper: var(--tbb-rd-paper, #f6f6f6);
   --rc-red: var(--tbb-rd-red, #e3242b);
@@ -10,7 +10,7 @@
   --blog-paper: var(--tbb-rd-paper);
   --blog-ink: var(--tbb-rd-ink);
   --blog-body: var(--tbb-rd-body);
-  --blog-muted: #55524c;
+  --blog-muted: #4b4340;
   --blog-card: #ffffff;
   --blog-chip: var(--tbb-rd-card);
   --blog-line: var(--tbb-rd-field-line);

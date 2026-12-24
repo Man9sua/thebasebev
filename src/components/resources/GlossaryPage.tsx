@@ -56,7 +56,7 @@ export function GlossaryPage({ entries }: { entries: readonly GlossaryCard[] }) 
     <main id="main" className={styles.page} data-glossary-page>
       <section className={styles.hero} aria-labelledby="glossary-title">
         <div className={styles.heroInner}>
-          <h1 id="glossary-title">Glossary</h1>
+          <h1 id="glossary-title">Café drinks glossary</h1>
           <p>
             Practical definitions for product development, beverage operations and B2B supply.
           </p>

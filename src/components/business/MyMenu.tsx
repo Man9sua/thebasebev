@@ -4,8 +4,9 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import base from "@/components/about/AboutPage.module.css";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
-import { buildMenu, canMake, nextDrink, COLOURS, EMPTY_MENU, readMenu, TEMPLATES, TOOLS, writeMenu, type Kind, type MenuDrink, type MenuState, type Mood, type Template, type Tool } from "@/lib/my-menu";
+import { baseCost, buildMenu, canMake, inCup, nextDrink, SIZES, COLOURS, EMPTY_MENU, readMenu, TEMPLATES, TOOLS, writeMenu, type Kind, type MenuDrink, type MenuState, type Mood, type Template, type Tool } from "@/lib/my-menu";
 import styles from "./MyMenu.module.css";
+import { drawStory } from "./story-image";
 
 const LOGO_KEY = "tb_menu_logo";
 const TEMPLATE_NAMES: Record<Template, string> = { clean: "Light", dark: "Dark", colour: "Your colour" };
@@ -41,6 +42,8 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
   const [logo, setLogo] = useState("");
   const [note, setNote] = useState("");
   const [one, setOne] = useState<string | null>(null);
+  const [costs, setCosts] = useState(false);
+  const [price, setPrice] = useState("");
   const loaded = useRef(false);
   const change = (patch: Partial<MenuState>) => setMenu((now) => ({ ...now, ...patch }));
 
@@ -89,6 +92,24 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
     setLogo("");
     try { window.localStorage.removeItem(LOGO_KEY); } catch { /* nothing was kept */ }
   }
+
+  // One card as a picture for Stories. A phone opens its share sheet, a computer saves the file.
+  async function story(drink: MenuDrink) {
+    const cup = inCup(drink, menu.size);
+    const picture = await drawStory({ cafe: menu.cafe.trim(), logo, name: drink.name, serve: cup.serve, rows: cup.rows, method: drink.method, template: menu.template, colour: COLOURS[menu.colour] });
+    if (!picture) { setNote("This browser could not draw the picture."); return; }
+    const file = new File([picture], `${drink.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`, { type: "image/png" });
+    if (window.matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); } catch { /* the visitor closed the share sheet */ }
+      return;
+    }
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = file.name;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  }
+  const menuPrice = Number(price.replace(",", "."));
 
   const address = () => `${window.location.origin}${window.location.pathname}#${link}`;
   async function copy() {
@@ -156,8 +177,20 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
           </div>
         </section>
 
+        <section className={styles.step} aria-labelledby="menu-cup">
+          <h2 id="menu-cup">3. Your cup</h2>
+          <fieldset className={styles.pick}>
+            <legend>Cup size</legend>
+            <label><input type="radio" name="menu-size" checked={menu.size === 0} onChange={() => change({ size: 0 })} /><span>As tested</span></label>
+            {SIZES.map((size) => <label key={size}><input type="radio" name="menu-size" checked={menu.size === size} onChange={() => change({ size })} /><span>{size} oz</span></label>)}
+          </fieldset>
+          <p className={styles.hint}>Doses are recalculated in proportion from the cup the recipe was tested in. Taste one cup before you print.</p>
+          <label className={styles.check}><input type="checkbox" checked={costs} onChange={(event) => setCosts(event.target.checked)} /><span>Show what the base costs in each cup. For the owner, not for the bar.</span></label>
+          {costs && <label className={styles.cafe}><span>Your menu price for a drink, AED</span><input type="text" inputMode="decimal" value={price} onChange={(event) => setPrice(event.target.value)} /></label>}
+        </section>
+
         <section className={styles.step} aria-labelledby="menu-brand">
-          <h2 id="menu-brand">3. Your name on the cards</h2>
+          <h2 id="menu-brand">4. Your name on the cards</h2>
           <div className={styles.brand}>
             <label className={styles.cafe}><span>Name of your café</span><input type="text" maxLength={60} value={menu.cafe} onChange={(event) => change({ cafe: event.target.value })} /></label>
             <div className={styles.logo}>
@@ -208,14 +241,20 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
             </div>
           )}
           <div className={styles.cards}>
-            {cards.map((drink) => (
-              <article key={drink.id}>
-                <h3>{drink.name}</h3>
-                <p>{drink.serve}</p>
-                <dl>{drink.rows.map(([item, dose]) => <div key={item}><dt>{item}</dt><dd>{dose}</dd></div>)}</dl>
-                <p>{drink.method}</p>
-              </article>
-            ))}
+            {cards.map((drink) => {
+              const cup = inCup(drink, menu.size);
+              const cost = costs ? baseCost(drink, menu.size) : null;
+              return (
+                <article key={drink.id}>
+                  <h3>{drink.name}</h3>
+                  <p>{cup.serve}</p>
+                  <dl>{cup.rows.map(([item, dose]) => <div key={item}><dt>{item}</dt><dd>{dose}</dd></div>)}</dl>
+                  <p>{drink.method}</p>
+                  {cost !== null && <p className={styles.cost}>Base in this cup: AED {(cost / 100).toFixed(2)} incl. VAT{menuPrice > 0 ? `, ${Math.round(cost / menuPrice)}% of your price` : ""}</p>}
+                  <button type="button" className={styles.story} onClick={() => void story(drink)} data-track="menu_story">Save for Stories</button>
+                </article>
+              );
+            })}
           </div>
           <p className={styles.made}>Recipes by The Base, thebasebev.com</p>
         </section>

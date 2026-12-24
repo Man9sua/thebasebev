@@ -38,7 +38,7 @@ export function ResourcesPage() {
     <main id="main" className={styles.page}>
       <div className={styles.inner}>
         <header className={styles.header}>
-          <h1>Resources</h1>
+          <h1>Resources for cafés and baristas</h1>
           <p>Guides, market data and practical notes on beverage ingredients for cafés, restaurants and hotels.</p>
           <nav className={styles.tabs} aria-label="Resource sections">
             <SiteLink href="/resources" aria-current="page">All</SiteLink>

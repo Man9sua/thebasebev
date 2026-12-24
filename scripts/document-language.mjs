@@ -3,7 +3,7 @@
 // serves gets the language of its address: /ae/ar/... and /sa/ar/... are Arabic, /ae/ru/... Russian,
 // /ae/ms/... Malay, /ae/fr/... French. Direction stays on the page wrapper (lang and dir="rtl" are already there):
 // dir on the document would flip the shared header and footer too.
-const LANGUAGES = new Set(["ar", "ru", "ms", "fr"]);
+const LANGUAGES = new Set(["ar", "ru", "ms", "fr", "vi"]);
 
 /** "ae/ar/matcha.html" -> "ar"; an English document -> null. */
 export function documentLanguage(file) {

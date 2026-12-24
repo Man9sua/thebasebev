@@ -16,7 +16,7 @@ html :global(.tbb) .top h1 { margin: 0 !important; font-size: var(--ds-h1) !impo
 html :global(.tbb) .main h2 { font-size: var(--ds-h3) !important; }
 .lines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 32px; }
 .lines ul { display: grid; margin: 10px 0 0; padding: 0; list-style: none; }
-html :global(.tbb) .lines a { display: inline-block; padding: 6px 0; color: #000; font-size: 16px; line-height: 1.35; text-decoration: underline !important; text-decoration-color: #b9b2ac !important; text-underline-offset: 4px; }
+html :global(.tbb) .lines a { display: inline-block; padding: 6px 0; color: #0e0e0e; font-size: 16px; line-height: 1.35; text-decoration: underline !important; text-decoration-color: #b9b2ac !important; text-underline-offset: 4px; }
 html :global(.tbb) .lines a:is(:hover, :focus-visible) { text-decoration-color: currentColor !important; }
 html :global(.tbb) .lines .whole { margin-top: 6px; font-weight: 600; }
 html :global(.tbb) .downloads .ask { margin-top: 36px !important; }
@@ -32,7 +32,7 @@ html :global(.tbb) .downloads .ask { margin-top: 36px !important; }
 @media (max-width: 767px) {
   .compare.compare :is(th, td) { width: auto; }
   .compare td { padding-top: 6px !important; }
-  .compare td::before { content: attr(data-label) ": "; color: #000; font-weight: 600; }
+  .compare td::before { content: attr(data-label) ": "; color: #0e0e0e; font-weight: 600; }
 }
 
 /* Our story: chapters as a numbered list, today's numbers, two photos side by side. */
@@ -55,7 +55,7 @@ html :global(.tbb) .note { margin-top: 18px !important; color: var(--soft); font
 /* Price list: the lines to jump to, and tables that read as rows on a phone. */
 /* A grid, not a wrapping row: each link keeps its place when the web font replaces the fallback. */
 .jump { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 18px; max-width: 1000px; margin-top: 6px; font-size: 16px; }
-html :global(.tbb) .jump a { padding: 6px 0; color: #000; text-decoration: underline !important; text-decoration-color: #b9b2ac !important; text-underline-offset: 4px; }
+html :global(.tbb) .jump a { padding: 6px 0; color: #0e0e0e; text-decoration: underline !important; text-decoration-color: #b9b2ac !important; text-underline-offset: 4px; }
 .prices { padding-bottom: 0; scroll-margin-top: 110px; }
 html :global(.tbb) .prices h2 a { color: inherit; text-decoration: none !important; }
 /* Fixed columns: the table does not move sideways when the font or the currency arrives. */

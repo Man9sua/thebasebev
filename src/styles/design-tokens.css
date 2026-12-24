@@ -14,7 +14,7 @@
   --tbb-sand: var(--tbb-grey-light);
   /* Secondary text, not decoration: #8e8e8e drops under 4.5:1 on our paper
      backgrounds, so muted text uses a darker grey than borders and rules. */
-  --tbb-muted: #656565;
+  --tbb-muted: #676767;
   --tbb-line: var(--tbb-grey-light);
   --tbb-accent: var(--tbb-red);
 
@@ -89,8 +89,8 @@
   --tbb-rd-red-dark: #c20f15;
 
   --tbb-rd-body: #3a3835;
-  --tbb-rd-body-soft: #5a5751;
-  --tbb-rd-muted: #6a6a6a;
+  --tbb-rd-body-soft: #4b4340;
+  --tbb-rd-muted: #676767;
   --tbb-rd-dim: #868686;
   /* The same role on a light panel: #868686 is 3.0:1 there, this passes. */
   --tbb-rd-dim-on-light: #646464;

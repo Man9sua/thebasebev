@@ -1,7 +1,7 @@
 .home {
   --h-ink: var(--tbb-rd-ink, #161616);
   --h-body: var(--tbb-rd-body, #2b2a28);
-  --h-muted: #55524c;
+  --h-muted: #4b4340;
   --h-line: var(--tbb-rd-field-line, #dedede);
   --h-paper: var(--tbb-rd-paper, #f6f6f6);
   --h-red: var(--tbb-rd-red, #e3242b);

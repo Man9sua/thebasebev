@@ -124,7 +124,21 @@ test("the menu builder: equipment from the recipe, a balanced shuffle, and a lin
   assert.ok([first, second].every((id) => MENU_DRINKS.find((drink) => drink.id === id)!.kind === "iced" && canMake(MENU_DRINKS.find((drink) => drink.id === id)!, [])));
   assert.equal(nextDrink(MENU_DRINKS, [], "blended", null, random), null);
 
-  const state = { picked: [byName("Hot Chocolate").id, byName("Iced Tea").id], cafe: "Café Noor & Co", template: "colour" as const, colour: 3, have: ["steam", "shaker"] as const };
+  // A larger cup: the doses grow in proportion, words stay, and a recipe with no size is left as tested.
+  const { baseCost, inCup, scaleDose } = await import("../src/lib/my-menu");
+  assert.equal(scaleDose("200 ml", 1.5), "300 ml");
+  assert.equal(scaleDose("20 g", 1.5), "30 g");
+  assert.equal(scaleDose("20–25 ml", 2), "40–50 ml");
+  assert.equal(scaleDose("6 leaves", 2), "6 leaves");
+  const latte = byName("Hot Matcha Latte");
+  assert.deepEqual(inCup(latte, 12), { serve: "Hot, 12 oz", rows: [["Classic base", "30 g"], ["Milk", "300 ml"]], scaled: true });
+  assert.equal(inCup(latte, 8).scaled, false);
+  assert.equal(inCup(byName("Hot Tea"), 16).scaled, false);
+  // The base in a bigger cup costs more, by the same proportion.
+  assert.ok(Math.abs((baseCost(latte, 12) ?? 0) - (baseCost(latte, 0) ?? 0) * 1.5) <= 1);
+  assert.ok((baseCost(latte, 0) ?? 0) > 50);
+
+  const state = { picked: [byName("Hot Chocolate").id, byName("Iced Tea").id], cafe: "Café Noor & Co", template: "colour" as const, colour: 3, have: ["steam", "shaker"] as const, size: 12 };
   assert.deepEqual(readMenu(`#${writeMenu(state, MENU_DRINKS)}`, MENU_DRINKS), state);
   assert.equal(writeMenu(EMPTY_MENU, MENU_DRINKS), "");
   // A link someone edited by hand cannot put anything on the page that the page does not know.

@@ -1,6 +1,6 @@
 .page {
   --calc-ink: #0e0e0e;
-  --calc-soft: #55524c;
+  --calc-soft: #4b4340;
   /* Small captions and units on white and on the wash; #868686 is 3.5:1 there. */
   --calc-faint: #646464;
   --calc-wash: #f2f2f2;
