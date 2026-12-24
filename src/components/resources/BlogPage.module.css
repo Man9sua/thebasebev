@@ -919,7 +919,7 @@
 }
 
 /* Fixes after launch: site-wide button styles squashed the quick reads; wide cards drew a small glass */
-.quickReads .quickRead {
+.quickReads .quickRead.quickRead {
   height: auto !important;
   min-height: 0 !important;
   padding: 0 !important;
