@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { HELP_QUESTIONS, HELP_FAQ } from "../src/components/help/help-faq";
+import { HOME_BUSINESS, HOME_FAQ, HOME_NUMBERS } from "../src/components/lang/home-text";
 import { LINE_HERO } from "../src/data/line-hero";
 import { LINE_NUTRITION } from "../src/data/line-nutrition";
 import { LINE_PAGES } from "../src/data/line-pages";
@@ -44,6 +45,9 @@ test("every text a translated page shows has a translation", () => {
     literals.forEach((text) => t(text));
     [CART_PANEL_TEXT, FIELD_ERROR_TEXT, PACK_AMOUNT_TEXT].forEach((text) => Object.values(text).forEach((value) => t(value)));
     batchText(t); briefText(t); t.deep(PRIVATE_LABEL_TEXT);
+    HOME_NUMBERS.forEach((item) => t(item.text));
+    HOME_BUSINESS.forEach((item) => { t(item.title); t(item.text); t(item.link); });
+    HOME_FAQ.forEach((item) => { t(item.q); t(item.a); });
     HELP_FAQ.forEach((group) => t(group.title));
     HELP_QUESTIONS.forEach((item) => { t(item.question); t(item.answer); if (item.link) t(item.link.label); });
     for (const line of translatedPages.lines) {

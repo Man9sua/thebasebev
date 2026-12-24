@@ -163,7 +163,7 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
   return (
     <main id="main" className={cx(styles.page, data.dark && styles.onDark)} style={{ "--deep": data.deep, "--glow": data.glow } as CSSProperties}>
       <section id="line-hero" className={styles.hero} aria-labelledby="product-title" data-product-shop-hero={line}>
-        <nav className={styles.crumbs} aria-label={t("Breadcrumb")}>
+        <nav className={styles.crumbs} aria-label={t("Breadcrumb")} data-crumbs>
           <SiteLink href={t.href("/")}>{t("Home")}</SiteLink><span aria-hidden="true">›</span>
           <SiteLink href={t.href("/shop")}>{t("Products")}</SiteLink><span aria-hidden="true">›</span>
           <SiteLink href={t.href(product.route)} aria-current="page">{name}</SiteLink>

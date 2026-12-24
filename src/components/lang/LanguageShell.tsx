@@ -13,6 +13,7 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
 import { CART_PANEL_TEXT, FIELD_ERROR_TEXT } from "@/i18n/client-text";
 import { CONSENT_TEXT } from "@/i18n/consent-text";
+import { languageOf } from "@/i18n/languages";
 import { translator, type TranslatedLanguage } from "@/i18n/translate";
 import { COMPANY } from "@/lib/site-config";
 import { DocumentLanguage } from "./DocumentLanguage";
@@ -49,7 +50,11 @@ export function LanguageShell({ lang, route, children }: { lang: TranslatedLangu
         <SiteLink href={t.href("/")} className={styles.logo} aria-label="The Base"><BrandMarkVertical /></SiteLink>
         <nav className={styles.nav} aria-label={t("Menu")} data-not-a-button>{links}</nav>
         <div className={styles.actions}>
-          <LanguageLinks className={styles.languages} label={t("Language")} />
+          {/* Seven languages do not fit beside the menu: the header names the current one, the list opens under it. */}
+          <details className={styles.languages}>
+            <summary aria-label={`${t("Language")}: ${languageOf(lang)!.name}`}>{languageOf(lang)!.name}</summary>
+            <LanguageLinks label={t("Language")} />
+          </details>
           <LanguageCart label={t("Cart")} />
           <details className={styles.menu}>
             <summary aria-label={t("Menu")}><span /><span /><span /></summary>

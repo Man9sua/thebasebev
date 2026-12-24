@@ -52,8 +52,8 @@ export function ProductShopHero({ slug, title, lead, specification }: {
           <SiteLink href={`${product.route}#flavours`} className={`${styles.add} ds-btn-primary`}>Choose a flavour</SiteLink>
           <a href={whatsapp} className={`${styles.whatsappButton} ds-btn-secondary`} target="_blank" rel="noopener noreferrer" data-location="line_hero"><WhatsAppIcon /> Ask on WhatsApp</a>
           <nav className={styles.textLinks} aria-label="More options">
-            <SiteLink href="/contacts?type=order" className="ds-link"><Mail size={18} /> Get wholesale quote</SiteLink>
-            {country === "AE" && <SiteLink href="/showroom" className="ds-link"><Calendar size={18} /> Book a tasting</SiteLink>}
+            <SiteLink href="/contacts?type=order" className="ds-link" data-thumb><Mail size={18} /> Get wholesale quote</SiteLink>
+            {country === "AE" && <SiteLink href="/showroom" className="ds-link" data-thumb><Calendar size={18} /> Book a tasting</SiteLink>}
           </nav>
         </div>
         {specification && <a className={styles.specification} href={specification} download>Download spec sheet (PDF)</a>}
