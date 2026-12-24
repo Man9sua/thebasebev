@@ -123,7 +123,7 @@ export function SegmentPage({ segment }: { segment: Segment }) {
       </section>
 
       {segment.doubts && <FaqAccordion id={id("doubts")} items={OBJECTIONS} title="Before you put a base on the bar" schema={false} tone="white" />}
-      <FaqAccordion id={id("faq")} items={[...segment.faq]} title="Before you write" />
+      <FaqAccordion id={id("faq")} items={[...segment.faq]} title="Before you write" schemaAlso={segment.doubts ? OBJECTIONS : undefined} />
     </main>
   );
 }

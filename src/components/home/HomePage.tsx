@@ -298,7 +298,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
         {/* Customer reviews go here once real reviews are approved. */}
 
         <FaqAccordion id="home-doubts" items={OBJECTIONS} title="Before you put a base on the bar" schema={false} />
-        <FaqAccordion id="home-faq" items={faq} title="FAQ" tone="white" />
+        <FaqAccordion id="home-faq" items={faq} title="FAQ" tone="white" schemaAlso={OBJECTIONS} />
 
         <section className={`${styles.section} ${styles.paper}`} aria-labelledby="lead-title">
           <div className={styles.lead}>
