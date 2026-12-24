@@ -15,13 +15,15 @@ const retiredLegacyRedirects = JSON.parse(fs.readFileSync("src/data/legacy-route
 const publicPath = (route) => route === "/" ? "/ae" : `/ae${route}`;
 const publicRoutePaths = JSON.parse(fs.readFileSync("src/data/public-route-paths.json", "utf8"));
 const nativeRoutes = readNativeRoutes();
-// The Blog index is paged by 12: /resources/blog/page/2 and on are in the sitemap too.
-const blogIndexPages = Math.max(0, Math.ceil(blogContent.posts.length / 12) - 1);
+// The Blog index is paged by 12 inside each section: drinks fill the first pages and business
+// articles the pages after them. Two part pages make one page more than a plain division gives,
+// so the count is read from the sitemap below and checked there: pages 2 to N with no gap.
+const blogIndexPagesAtLeast = Math.max(0, Math.ceil(blogContent.posts.length / 12) - 1);
 const skuPageCount = readSkuRoutes().filter(({ listable }) => listable).length;
 // Markets built as their own site repeat the UAE pages they have a version of under their own
 // prefix, so the sitemap carries one copy per market, not one in total.
 const selfRenderedMarkets = JSON.parse(fs.readFileSync("src/data/self-rendered-markets.json", "utf8"));
-const expectedUaeSitemapUrls = 28  + nativeRoutes.length + glossaryContent.entries.length + blogContent.posts.length + blogIndexPages + skuPageCount + readRecipeRoutes().length;
+const expectedUaeSitemapUrls = 28  + nativeRoutes.length + glossaryContent.entries.length + blogContent.posts.length + skuPageCount + readRecipeRoutes().length;
 // The Arabic section for Saudi Arabia has pages of its own, not a copy of the English tree.
 const arabicPageCount = JSON.parse(fs.readFileSync("src/data/arabic-pages.json", "utf8")).length;
 const translated = JSON.parse(fs.readFileSync("src/data/translated-pages.json", "utf8"));
@@ -165,8 +167,18 @@ const sitemapUrls = sitemapText.match(/<loc>/g)?.length ?? 0;
 if (!sitemapText.includes("<loc>https://thebasebev.com/ae/shop</loc>") || sitemapText.includes("/catalog</loc>")) {
   failures.push("/sitemap.xml: expected the canonical shop URL and no retired catalogue URL");
 }
-if (sitemap.status !== 200 || sitemapUrls !== expectedSitemapUrls) {
-  failures.push(`/sitemap.xml: expected ${expectedSitemapUrls} URLs, received ${sitemapUrls}`);
+const blogIndexPages = [...sitemapText.matchAll(/<loc>https:\/\/thebasebev\.com\/ae\/resources\/blog\/page\/(\d+)<\/loc>/g)]
+  .map((match) => Number(match[1]))
+  .sort((a, b) => a - b);
+if (
+  blogIndexPages.length < blogIndexPagesAtLeast ||
+  blogIndexPages.length > blogIndexPagesAtLeast + 1 ||
+  blogIndexPages.some((page, index) => page !== index + 2)
+) {
+  failures.push(`/sitemap.xml: expected Blog pages 2 to ${blogIndexPagesAtLeast + 1} or ${blogIndexPagesAtLeast + 2} with no gap, received ${blogIndexPages.join(", ")}`);
+}
+if (sitemap.status !== 200 || sitemapUrls !== expectedSitemapUrls + blogIndexPages.length) {
+  failures.push(`/sitemap.xml: expected ${expectedSitemapUrls + blogIndexPages.length} URLs, received ${sitemapUrls}`);
 }
 
 const missing = await fetch(`${baseUrl}/this-route-must-not-exist`, { redirect: "manual" });
