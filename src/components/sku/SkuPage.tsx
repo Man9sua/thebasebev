@@ -25,7 +25,8 @@ import styles from "./SkuPage.module.css";
 import { UAE_DELIVERY_FEE_LABEL, UAE_DELIVERY_TERMS, UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-terms";
 
 // Empty values are hidden for visitors; with ?preview=1 editors see what is still missing.
-// The words "Coming soon" come from the style sheet (.soon), so they are not in the text of the page.
+// A missing value leaves no words in the page: its label and "coming soon" are drawn by the style sheet
+// from data-missing, so a crawler or a copy of the page never reads an empty "Ingredients".
 
 // Company facts that hold for every SKU; they fill the FAQ up to four questions.
 const FACT_FAQ = [
@@ -40,7 +41,7 @@ const filled = (value: string | number | null | undefined): value is string | nu
 function Rows({ rows }: { rows: [string, string | number | null | undefined][] }) {
   return <>{rows.map(([label, value]) => filled(value)
     ? <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-    : <div key={label} className={styles.previewOnly}><dt>{label}</dt><dd className={styles.soon} /></div>)}</>;
+    : <div key={label} className={styles.previewOnly} data-missing={label} />)}</>;
 }
 
 function RecipeCard({ title, recipe }: { title: string; recipe: { steps: string[]; yield?: string } }) {
@@ -58,6 +59,10 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
   // A country with its own distributor: the distributor names the price and delivers, so no UAE price or terms.
   const seller = market ? marketContacts(market) : null;
   const distributor = seller?.company ? seller : null;
+  // Who answers a request from this page: the distributor of the market, or our own desk.
+  const desk = marketContacts(market);
+  // The name with plain spaces, for a message or a subject line.
+  const plainName = content.name.replace(/\u00a0/g, " ");
   const price = distributor || page.unitAmount === null ? null : formatInclVat(page.unitAmount);
   const priceExcl = distributor || page.unitAmount === null ? null : formatExclVat(page.unitAmount);
   type Recipe = { steps: string[]; yield?: string };
@@ -142,7 +147,7 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
           ))}
           {page.gallery.filter((frame) => !frame.src).map((frame) => (
             <figure key={frame.label} className={`${styles.frame} ${styles.previewOnly}`}>
-              <div className={styles.placeholder} role="img" aria-label={`${frame.label}, photo coming soon`}><span>{frame.label}, photo coming soon</span></div>
+              <div className={styles.placeholder} data-missing={frame.label} />
             </figure>
           ))}
         </div>
@@ -237,6 +242,19 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
           )}
           <dl className={styles.facts}><Rows rows={specs} /></dl>
           {page.specSheet && <a className={`${styles.specFile} ds-btn-secondary`} href={page.specSheet} download>Download the specification (PDF)</a>}
+        </section>
+      )}
+
+      {/* No specification on file yet: say where to get it, instead of three empty lines. */}
+      {!page.specSheet && !specs.every(([, value]) => filled(value)) && (
+        <section className={styles.block}>
+          <h2>Ingredients, allergens and storage</h2>
+          <p>
+            They are in the specification of {content.name}. We send the file on request:{" "}
+            <a href={`${desk.whatsapp.href}?text=${encodeURIComponent(`Hello, please send the specification of ${plainName}`)}`} target="_blank" rel="noopener noreferrer">ask on WhatsApp</a>
+            {" "}or write to{" "}
+            <a href={`mailto:${desk.email}?subject=${encodeURIComponent(`Specification: ${plainName}`)}`}>{desk.email}</a>.
+          </p>
         </section>
       )}
 
