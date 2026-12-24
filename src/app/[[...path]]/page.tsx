@@ -6,7 +6,7 @@ import { SELF_RENDERED_MARKETS } from "@/lib/market-contacts";
 import { notFound } from "next/navigation";
 import { AboutPage } from "@/components/about/AboutPage";
 import { DeliveryReturnsPage, FaqPage } from "@/components/help/HelpPages";
-import { HELP_QUESTIONS, PRICE_FAQ } from "@/components/help/help-faq";
+import { HELP_QUESTIONS, priceFaq } from "@/components/help/help-faq";
 import { CareersSection } from "@/components/about/CareersSection";
 import { ABOUT_FAQS } from "@/components/about/about-faqs";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -431,7 +431,7 @@ function breadcrumbsFor(route: string): Crumb[] | null {
   return [HOME, ...parent, { name: crumbName(route), path: route }];
 }
 
-const HELP_FAQ_SCHEMA = faqPage([...PRICE_FAQ.items, ...HELP_QUESTIONS].map(({ question, answer }) => ({ q: question, a: answer })));
+const helpFaqSchema = (market: string | null) => faqPage([...priceFaq(market).items, ...HELP_QUESTIONS].map(({ question, answer }) => ({ q: question, a: answer })));
 const ABOUT_FAQ_SCHEMA = faqPage(ABOUT_FAQS.map(({ question, answer }) => ({ q: question, a: answer })));
 
 function productStructuredData(route: string, priced = true) {
@@ -504,24 +504,24 @@ export default async function SiteRoute({ params }: RouteProps) {
 const POPUP_RECORDS = ["rec1855213141", "rec1855223381", "rec1855232921"];
 
 /** market: the country built as its own site, null on the UAE document. Only a page that reads differently there takes it. */
-type OwnPage = { body: (market: string | null) => ReactNode; schema?: (file: string) => readonly string[] };
+type OwnPage = { body: (market: string | null) => ReactNode; schema?: (file: string, market: string | null) => readonly string[] };
 const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
-  "/private-labeling": { body: () => <PrivateLabelPage />, schema: getLegacyStructuredData },
-  "/resources": { body: () => <ResourcesPage />, schema: getLegacyStructuredData },
+  "/private-labeling": { body: () => <PrivateLabelPage />, schema: (file) => getLegacyStructuredData(file) },
+  "/resources": { body: () => <ResourcesPage />, schema: (file) => getLegacyStructuredData(file) },
   // The visible FAQ replaced the Tilda one, so its markup comes from ABOUT_FAQS too.
-  "/about-us": { body: () => <AboutPage />, schema: (file) => [...getLegacyStructuredData(file, { omitFaq: true }), ABOUT_FAQ_SCHEMA] },
-  "/faq": { body: () => <FaqPage />, schema: () => [HELP_FAQ_SCHEMA] },
+  "/about-us": { body: (market) => <AboutPage market={market} />, schema: (file) => [...getLegacyStructuredData(file, { omitFaq: true }), ABOUT_FAQ_SCHEMA] },
+  "/faq": { body: (market) => <FaqPage market={market} />, schema: (_file, market) => [helpFaqSchema(market)] },
   "/find-your-distributor": { body: () => <DistributorFinderPage /> },
   "/careers": { body: () => <main id="main"><CareersSection standalone /></main> },
   "/flavour-house": { body: () => <FlavourHousePage /> },
   "/quick-order": { body: () => <QuickOrderPage /> },
-  "/showroom": { body: () => <main id="main"><ShowroomPage cupPrice={CUP_EXAMPLE.perCup} /></main> },
-  "/for-chains": { body: () => <ChainsPage /> },
-  ...Object.fromEntries(SEGMENTS.map((segment) => [segment.route, { body: () => <SegmentPage segment={segment} /> }])),
-  "/base-vs-syrup-vs-scratch": { body: () => <ComparePage /> },
+  "/showroom": { body: (market) => <main id="main"><ShowroomPage cupPrice={market ? null : CUP_EXAMPLE.perCup} /></main> },
+  "/for-chains": { body: (market) => <ChainsPage market={market} /> },
+  ...Object.fromEntries(SEGMENTS.map((segment) => [segment.route, { body: (market: string | null) => <SegmentPage segment={segment} market={market} /> }])),
+  "/base-vs-syrup-vs-scratch": { body: (market) => <ComparePage market={market} /> },
   "/factory": { body: () => <FactoryPage /> },
   "/horeca": { body: () => <HorecaPage /> },
-  "/solutions": { body: () => <SolutionsPage /> },
+  "/solutions": { body: (market) => <SolutionsPage market={market} /> },
   "/our-story": { body: () => <StoryPage /> },
   "/masterclasses": { body: () => <MasterclassesPage /> },
   "/my-menu": { body: () => <MyMenuPage /> },
@@ -603,7 +603,7 @@ async function RouteBody({ params }: RouteProps) {
   if (route === "/") return <HomePage market={ownMarketOf((await params).path)} />;
 
   const ownPage = OWN_PAGES[route];
-  if (ownPage) return <Shell schema={ownPage.schema?.(page.file)}>{ownPage.body(ownMarketOf((await params).path))}</Shell>;
+  if (ownPage) return <Shell schema={ownPage.schema?.(page.file, ownMarketOf((await params).path))}>{ownPage.body(ownMarketOf((await params).path))}</Shell>;
 
   if (!page.usesSharedShell) return <LegacyDocument page={page} />;
 

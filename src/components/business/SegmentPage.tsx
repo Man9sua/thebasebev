@@ -10,6 +10,7 @@ import { SITE_FACTS } from "@/content/site-facts";
 import { getProduct } from "@/data/products";
 import { translator } from "@/i18n/translate";
 import { cupPrice, cupPriceLabel } from "@/lib/cup-cost";
+import { withoutUaePrices } from "@/lib/uae-prices";
 import { formatInclVat } from "@/lib/shop-payment";
 import { skuPagesForLine } from "@/lib/sku-pages";
 import styles from "./Business.module.css";
@@ -42,9 +43,11 @@ const SWAPS = [
   { now: "Fresh cream for foam", line: "Cold Foam", href: "/cold-foam", dose: "50 g and 250 ml cold milk make 6 servings" },
 ] as const;
 
-export function SegmentPage({ segment }: { segment: Segment }) {
+/** market: a country with its own distributor. Its page keeps doses and pack sizes and leaves out UAE prices and UAE delivery. */
+export function SegmentPage({ segment: data, market = null }: { segment: Segment; market?: string | null }) {
+  const segment = market ? withoutUaePrices(data) : data;
   const id = (name: string) => `${segment.id}-${name}`;
-  const rows = segment.lines.flatMap((item) => { const row = lineRow(item.line); return row ? [{ ...row, use: item.use }] : []; });
+  const rows = segment.lines.flatMap((item) => { const row = lineRow(item.line); return row ? [{ ...row, use: item.use, ...(market ? { pack: null, perCup: null } : {}) }] : []; });
   return (
     <main id="main" className={`${base.page} ${shared.page}`}>
       <section className={base.hero} aria-labelledby={id("title")}>
@@ -86,7 +89,7 @@ export function SegmentPage({ segment }: { segment: Segment }) {
                   <th scope="row"><SiteLink href={row.href} className="ds-link">{row.name}</SiteLink></th>
                   <td data-label="Where it goes">{row.use}</td>
                   <td data-label="One serving">{row.dose}{row.perCup && <>. Base for one serving: {row.perCup}</>}</td>
-                  <td data-label="Pack">{row.example}, {row.pack}{row.cups && <>, {row.cups}</>}</td>
+                  <td data-label="Pack">{row.example}{row.pack && <>, {row.pack}</>}{row.cups && <>, {row.cups}</>}</td>
                 </tr>
               ))}
             </tbody>

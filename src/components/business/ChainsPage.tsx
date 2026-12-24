@@ -9,6 +9,7 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
 import { translator } from "@/i18n/translate";
 import { CUP_EXAMPLE } from "@/lib/cup-example";
+import { withoutUaePrices } from "@/lib/uae-prices";
 import { CATALOGUE_FILE, SPEC_COUNT } from "@/lib/spec-sheets";
 import styles from "./Business.module.css";
 
@@ -48,7 +49,10 @@ const FAQ = [
   { q: "Do you supply outlets in other countries?", a: `Yes, we supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
 ];
 
-export function ChainsPage() {
+/** market: a country with its own distributor. The page keeps doses and leaves out UAE prices. */
+export function ChainsPage({ market = null }: { market?: string | null } = {}) {
+  const problems = market ? withoutUaePrices(PROBLEMS) : PROBLEMS;
+  const team = market ? withoutUaePrices(TEAM) : TEAM;
   return (
     <main id="main" className={`${base.page} ${shared.page}`}>
       <section className={base.hero} aria-labelledby="ch-title">
@@ -73,7 +77,7 @@ export function ChainsPage() {
         <div className={shared.table}>
           <table>
             <thead><tr><th scope="col">The problem</th><th scope="col">What we do</th><th scope="col">What you can check</th></tr></thead>
-            <tbody>{PROBLEMS.map((row) => <tr key={row.title}><th scope="row" className={styles.problem}>{row.title}</th><td>{row.answer}</td><td className={styles.check}>{row.proof}</td></tr>)}</tbody>
+            <tbody>{problems.map((row) => <tr key={row.title}><th scope="row" className={styles.problem}>{row.title}</th><td>{row.answer}</td><td className={styles.check}>{row.proof}</td></tr>)}</tbody>
           </table>
         </div>
       </section>
@@ -94,7 +98,7 @@ export function ChainsPage() {
       <section className={shared.section} aria-labelledby="ch-files">
         <div className={shared.head}><h2 id="ch-files">Something for everyone who has to say yes</h2></div>
         <div className={`${base.cards} ${styles.files}`}>
-          {TEAM.map((item) => (
+          {team.map((item) => (
             <article key={item.title}>
               <h3>{item.title}</h3>
               <ul className={`${shared.ticks} ${styles.team}`}>{item.gets.map((text) => <li key={text}>{text}</li>)}</ul>

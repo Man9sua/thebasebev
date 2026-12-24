@@ -33,7 +33,8 @@ function visitDays() {
   return days;
 }
 
-export function ShowroomPage({ cupPrice }: { cupPrice: string }) {
+/** cupPrice: null where the UAE price list is not the price, as in a country with its own distributor. */
+export function ShowroomPage({ cupPrice }: { cupPrice: string | null }) {
   const [date, setDate] = useState("");
   const [time, setTime] = useState<string>(TIMES[1]);
   const [guests, setGuests] = useState("");
@@ -136,7 +137,7 @@ export function ShowroomPage({ cupPrice }: { cupPrice: string }) {
       <div className={styles.visit}>
         <h2>What happens at the bar</h2>
         <ol className={styles.steps}>
-          {STEPS.map((step) => <li key={step.title}><h3>{step.title}</h3><p>{step.text}{step.title === "Count the cup" && ` For Matcha Classic the base is ${cupPrice}, before milk.`}</p></li>)}
+          {STEPS.map((step) => <li key={step.title}><h3>{step.title}</h3><p>{step.text}{step.title === "Count the cup" && cupPrice && ` For Matcha Classic the base is ${cupPrice}, before milk.`}</p></li>)}
         </ol>
         <p className={styles.leave}>You leave with the recipes in grams, the cost per cup and free samples of the drinks you liked.</p>
       </div>

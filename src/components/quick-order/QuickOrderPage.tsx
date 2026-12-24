@@ -8,6 +8,7 @@ import { QuantityInput } from "@/components/shop/QuantityInput";
 import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { Bolt } from "@/components/site/Icons";
 import { SiteLink } from "@/components/site/SiteLink";
+import { useUaePrices } from "@/components/site/UaePrice";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import { SITE_FACTS } from "@/content/site-facts";
 import { cartonFor } from "@/lib/carton";
@@ -58,6 +59,8 @@ function change(row: Row, next: number, previous: number) {
 export function QuickOrderPage() {
   const country = useCountryCode();
   const buying = country === "AE";
+  // In a country with its own distributor the UAE price is not the price, so the list shows products only.
+  const uaePrices = useUaePrices();
   const cart = useCart();
   const prepared = useOrderLink();
   const [query, setQuery] = useState("");
@@ -80,7 +83,7 @@ export function QuickOrderPage() {
         <span className={styles.mark}><Bolt size={26} /></span>
         <div>
           <h1 className={styles.title}>Quick order</h1>
-          <p className={styles.lede}>{buying ? `${ROWS.length} products on one page. Set the quantities and check out. Prices include VAT.` : `${ROWS.length} products and their UAE prices on one page. Prices include VAT.`}</p>
+          <p className={styles.lede}>{buying ? `${ROWS.length} products on one page. Set the quantities and check out. Prices include VAT.` : uaePrices ? `${ROWS.length} products and their UAE prices on one page. Prices include VAT.` : `${ROWS.length} products on one page. Our distributor in your country names the prices.`}</p>
         </div>
       </header>
       {!buying && <p className={styles.away}>Online ordering works in the UAE. <SiteLink href="/find-your-distributor">Find your distributor</SiteLink> for other countries.</p>}
@@ -125,7 +128,7 @@ export function QuickOrderPage() {
                         <span className={styles.pack}><ShopPackImage product={row.product} flavor={row.flavour} sizes="52px" thumb /></span>
                         <span className={styles.words}><strong>{row.flavour}</strong><span>{row.pack}</span></span>
                       </SiteLink>
-                      <Money minor={withVat(row.amount)} className={styles.price} />
+                      {uaePrices && <Money minor={withVat(row.amount)} className={styles.price} />}
                       {buying && (
                         <div className={styles.stepper} role="group" aria-label={`${row.name} quantity`} data-fab-avoid>
                           {count > 0 && <>
