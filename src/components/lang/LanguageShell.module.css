@@ -18,13 +18,6 @@
 .cart svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
 .cart span { position: absolute; top: 2px; inset-inline-end: 0; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 9px; background: #e3141b; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
 
-.languages { position: relative; }
-.languages summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; white-space: nowrap; list-style: none; cursor: pointer; }
-.languages summary::-webkit-details-marker { display: none; }
-.languages summary::after { width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); content: ""; }
-.languages[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
-.languages > nav { position: absolute; inset-block-start: 100%; inset-inline-end: 0; display: grid; gap: 0; min-width: 190px; margin: 6px 0 0; padding: 8px 20px; border: 1px solid var(--ds-line); border-radius: 12px; background: #fff; box-shadow: 0 12px 24px rgb(0 0 0 / 0.08); }
-
 .menu { display: none; }
 .menu summary { display: grid; align-content: center; justify-items: center; gap: 5px; width: 44px; height: 44px; list-style: none; cursor: pointer; }
 .menu summary::-webkit-details-marker { display: none; }

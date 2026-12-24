@@ -155,7 +155,8 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
   const cheapest = saudi ? null : view.cheapest;
   const options = saudi ? view.options.map((option) => ({ ...option, price: "", perCup: null, numbers: option.numbers.filter(([value]) => !value.startsWith("AED")) })) : view.options;
   const count = (value: number) => (lang === "en" ? NUMBERS[value] ?? String(value) : String(value));
-  const shortName = (flavour: string) => t.flavour(line === "chocolate" ? flavour.replace(/^Hot Chocolate /, "") : flavour);
+  // "Hot Chocolate Classic" and "Mango Cubes" repeat the name of the line the visitor is already on.
+  const shortName = (flavour: string) => t.flavour(line === "chocolate" ? flavour.replace(/^Hot Chocolate /, "") : line === "garnish" ? flavour.replace(/ Cubes$/, "") : flavour);
   const pouchCups = cheapest && cupsIn(cheapest);
   const perCup = cheapest && cupPrice(cheapest);
   const restCount = groups.reduce((sum, group) => sum + group.pages.length, 0);

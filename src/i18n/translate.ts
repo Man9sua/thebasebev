@@ -3,6 +3,8 @@ import fr from "./fr.json";
 import ms from "./ms.json";
 import vi from "./vi.json";
 import th from "./th.json";
+import ko from "./ko.json";
+import ja from "./ja.json";
 import ru from "./ru.json";
 import { isTranslated, languageOf, languagePath, type LanguageCode, type TranslatedLanguage } from "./languages";
 
@@ -11,7 +13,7 @@ export type { LanguageCode, TranslatedLanguage } from "./languages";
 // The English text is the key. Change an English text and its translations fall back to English
 // until they are updated; tests/languages.test.ts lists what is missing.
 type Book = { text: Record<string, string>; flavours: Record<string, string>; units: Record<string, string> };
-const BOOKS: Readonly<Record<TranslatedLanguage, Book>> = { ar, ru, ms, fr, vi, th };
+const BOOKS: Readonly<Record<TranslatedLanguage, Book>> = { ar, ru, ms, fr, vi, th, ko, ja };
 
 type Values = Readonly<Record<string, string | number>>;
 export type Translator = {
@@ -27,6 +29,8 @@ export type Translator = {
 const fill = (text: string, values?: Values) => (values ? text.replace(/\{(\w+)\}/g, (whole, key: string) => String(values[key] ?? whole)) : text);
 // "200 ml", "20–25 ml", "8.5 g": a number and a unit need no entry of their own.
 const AMOUNT = /^(<?[\d.,\s–]+)(kcal|mg|ml|kg|g|kJ|sec|min|months)$/;
+// Korean and Japanese write their own counters right after the number: 30초, 18か月. Latin units keep the space.
+const TIGHT_COUNTERS: ReadonlySet<LanguageCode> = new Set(["ko", "ja"]);
 
 const missing = new Map<LanguageCode, Set<string>>();
 export const missingTexts = (lang: LanguageCode) => [...(missing.get(lang) ?? [])];
@@ -39,7 +43,8 @@ function build(lang: LanguageCode): Translator {
     const found = book[kind][text];
     if (found) return found;
     const amount = AMOUNT.exec(text);
-    if (amount && book.units[amount[2]]) return `${amount[1].trim()} ${book.units[amount[2]]}`;
+    const unit = amount ? book.units[amount[2]] : "";
+    if (amount && unit) return `${amount[1].trim()}${TIGHT_COUNTERS.has(lang) && !/^[a-z]/i.test(unit) ? "" : " "}${unit}`;
     if (!missing.has(lang)) missing.set(lang, new Set());
     missing.get(lang)!.add(kind === "flavours" ? `flavour: ${text}` : text);
     return text;

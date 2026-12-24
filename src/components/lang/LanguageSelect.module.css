@@ -1,0 +1,36 @@
+/* Reads as one more header link until it is opened. */
+.select {
+  appearance: none;
+  /* As wide as the current name, not the longest one in the list. */
+  field-sizing: content;
+  min-height: 44px;
+  padding-block: 0;
+  padding-inline: 4px 20px;
+  border: 0;
+  border-radius: 8px;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%230e0e0e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  background-size: 9px;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* The arrow has no logical position of its own. */
+:global([dir="rtl"]) .select {
+  background-position: left 4px center;
+}
+
+.select:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--ds-ink);
+  outline-offset: 2px;
+}

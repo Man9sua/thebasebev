@@ -19,6 +19,8 @@ const LANGUAGE_OFFER: Record<TranslatedLanguage, { text: string; yes: string; st
   ms: { text: "Laman ini ada dalam Bahasa Melayu. Tukar bahasa?", yes: "Ya, Bahasa Melayu", stay: "English" },
   vi: { text: "Trang web có bản tiếng Việt. Chuyển sang tiếng Việt?", yes: "Có, tiếng Việt", stay: "English" },
   th: { text: "เว็บไซต์มีภาษาไทย เปลี่ยนเป็นภาษาไทยไหม", yes: "ใช่ ภาษาไทย", stay: "English" },
+  ko: { text: "이 사이트는 한국어로도 볼 수 있습니다. 한국어로 전환할까요?", yes: "네, 한국어로", stay: "English" },
+  ja: { text: "このサイトは日本語でもご覧いただけます。日本語に切り替えますか？", yes: "はい、日本語で", stay: "English" },
   fr: { text: "Le site existe en français. Passer à la version française ?", yes: "Oui, en français", stay: "English" },
 };
 

@@ -46,6 +46,20 @@ export const CONSENT_TEXT: Readonly<Record<LanguageCode, typeof en>> = {
     analytics: "การวิเคราะห์", analyticsText: "ข้อมูลการเข้าชมแบบไม่ระบุตัวตน เพื่อปรับปรุงเว็บไซต์", marketing: "การตลาด", marketingText: "โฆษณาบน Meta และ Google ตามการเข้าชมของคุณ",
     save: "บันทึกตัวเลือก", acceptAll: "ยอมรับทั้งหมด",
   },
+  ko: {
+    cookies: "쿠키", long: "사이트 운영을 위해, 그리고 동의하시는 경우 방문 통계 측정을 위해 쿠키를 사용합니다.", short: "쿠키를 사용합니다.",
+    policy: "쿠키 정책", or: "또는", settings: "설정", accept: "동의", reject: "거부", title: "쿠키 설정", close: "쿠키 설정 닫기",
+    necessary: "필수", necessaryText: "장바구니, 결제, 보안. 항상 켜져 있습니다.", always: "항상 켜짐",
+    analytics: "분석", analyticsText: "사이트 개선을 위한 익명 방문 데이터.", marketing: "마케팅", marketingText: "방문 기록을 바탕으로 한 Meta 및 Google 광고.",
+    save: "선택 저장", acceptAll: "모두 동의",
+  },
+  ja: {
+    cookies: "Cookie", long: "当サイトは、サイトを動作させるため、また同意いただいた場合はアクセス解析のためにCookieを使用します。", short: "Cookieを使用しています。",
+    policy: "Cookieポリシー", or: "または", settings: "設定", accept: "同意する", reject: "拒否する", title: "Cookie設定", close: "Cookie設定を閉じる",
+    necessary: "必須", necessaryText: "カート、購入手続き、セキュリティ。常に有効です。", always: "常に有効",
+    analytics: "アクセス解析", analyticsText: "サイト改善のための匿名のアクセスデータ。", marketing: "マーケティング", marketingText: "訪問履歴に基づくMetaとGoogleの広告。",
+    save: "選択を保存", acceptAll: "すべて同意する",
+  },
   fr: {
     cookies: "Cookies", long: "Nous utilisons des cookies pour faire fonctionner le site et, avec votre accord, pour mesurer l'audience.", short: "Nous utilisons des cookies.",
     policy: "Politique de cookies", or: "ou", settings: "Paramètres", accept: "Accepter", reject: "Refuser", title: "Paramètres des cookies", close: "Fermer les paramètres des cookies",
