@@ -32,4 +32,11 @@ export const CONSENT_TEXT: Readonly<Record<LanguageCode, typeof en>> = {
     analytics: "Analitik", analyticsText: "Data trafik tanpa nama untuk menambah baik laman ini.", marketing: "Pemasaran", marketingText: "Iklan di Meta dan Google berdasarkan lawatan anda.",
     save: "Simpan pilihan", acceptAll: "Terima semua",
   },
+  fr: {
+    cookies: "Cookies", long: "Nous utilisons des cookies pour faire fonctionner le site et, avec votre accord, pour mesurer l'audience.", short: "Nous utilisons des cookies.",
+    policy: "Politique de cookies", or: "ou", settings: "Paramètres", accept: "Accepter", reject: "Refuser", title: "Paramètres des cookies", close: "Fermer les paramètres des cookies",
+    necessary: "Nécessaires", necessaryText: "Panier, paiement et sécurité. Toujours actifs.", always: "Toujours actifs",
+    analytics: "Mesure d'audience", analyticsText: "Données de fréquentation anonymes pour améliorer le site.", marketing: "Marketing", marketingText: "Publicités sur Meta et Google selon votre visite.",
+    save: "Enregistrer mes choix", acceptAll: "Tout accepter",
+  },
 };

@@ -126,7 +126,7 @@ test("the menu builder: equipment from the recipe, a balanced shuffle, and a lin
 test("a translated page is served with its own language on the document", async () => {
   // @ts-expect-error -- the build helper is native ESM JavaScript.
   const { documentLanguage, withDocumentLanguage } = await import("../scripts/document-language.mjs");
-  for (const [file, language] of [["ae/ar.html", "ar"], ["ae/ar/matcha.html", "ar"], ["sa/ar/contacts.html", "ar"], ["ae/ru/chocolate.html", "ru"], ["ae/ms.html", "ms"]] as const) {
+  for (const [file, language] of [["ae/ar.html", "ar"], ["ae/ar/matcha.html", "ar"], ["sa/ar/contacts.html", "ar"], ["ae/ru/chocolate.html", "ru"], ["ae/ms.html", "ms"], ["ae/fr/matcha.html", "fr"]] as const) {
     assert.equal(documentLanguage(file), language, file);
     assert.match(withDocumentLanguage(file, '<!DOCTYPE html><html lang="en" class="x">'), new RegExp(`<html lang="${language}" class="x">`));
   }

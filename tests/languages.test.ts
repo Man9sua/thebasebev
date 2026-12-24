@@ -82,5 +82,6 @@ test("the browser language is offered only when English is not first", () => {
   assert.equal(preferredLanguage(["en-US", "ar"]), null);
   assert.equal(preferredLanguage(["kk-KZ", "en"]), "ru");
   assert.equal(preferredLanguage(["de-DE", "ms-MY"]), "ms");
-  assert.equal(preferredLanguage(["fr-FR"]), null);
+  assert.equal(preferredLanguage(["fr-FR", "en"]), "fr");
+  assert.equal(preferredLanguage(["de-DE"]), null);
 });
