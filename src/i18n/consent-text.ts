@@ -39,6 +39,13 @@ export const CONSENT_TEXT: Readonly<Record<LanguageCode, typeof en>> = {
     analytics: "Phân tích", analyticsText: "Dữ liệu truy cập ẩn danh để cải thiện trang web.", marketing: "Marketing", marketingText: "Quảng cáo trên Meta và Google dựa trên lượt truy cập của bạn.",
     save: "Lưu lựa chọn", acceptAll: "Chấp nhận tất cả",
   },
+  th: {
+    cookies: "คุกกี้", long: "เราใช้คุกกี้เพื่อให้เว็บไซต์ทำงาน และหากคุณยินยอม เพื่อวัดจำนวนผู้เข้าชม", short: "เราใช้คุกกี้",
+    policy: "นโยบายคุกกี้", or: "หรือ", settings: "ตั้งค่า", accept: "ยอมรับ", reject: "ปฏิเสธ", title: "ตั้งค่าคุกกี้", close: "ปิดการตั้งค่าคุกกี้",
+    necessary: "จำเป็น", necessaryText: "ตะกร้า การชำระเงิน และความปลอดภัย เปิดตลอด", always: "เปิดตลอด",
+    analytics: "การวิเคราะห์", analyticsText: "ข้อมูลการเข้าชมแบบไม่ระบุตัวตน เพื่อปรับปรุงเว็บไซต์", marketing: "การตลาด", marketingText: "โฆษณาบน Meta และ Google ตามการเข้าชมของคุณ",
+    save: "บันทึกตัวเลือก", acceptAll: "ยอมรับทั้งหมด",
+  },
   fr: {
     cookies: "Cookies", long: "Nous utilisons des cookies pour faire fonctionner le site et, avec votre accord, pour mesurer l'audience.", short: "Nous utilisons des cookies.",
     policy: "Politique de cookies", or: "ou", settings: "Paramètres", accept: "Accepter", reject: "Refuser", title: "Paramètres des cookies", close: "Fermer les paramètres des cookies",

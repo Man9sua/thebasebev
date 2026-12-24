@@ -12,6 +12,7 @@ export const LANGUAGES = [
   { code: "ms", name: "Bahasa Melayu", dir: "ltr", locale: "ms-MY" },
   { code: "fr", name: "Français", dir: "ltr", locale: "fr-FR" },
   { code: "vi", name: "Tiếng Việt", dir: "ltr", locale: "vi-VN" },
+  { code: "th", name: "ไทย", dir: "ltr", locale: "th-TH" },
 ] as const;
 
 export type TranslatedLanguage = (typeof LANGUAGES)[number]["code"];

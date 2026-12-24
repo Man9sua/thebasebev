@@ -266,3 +266,8 @@ html .tbb [data-chip][data-active] {
   html .tbb nav[aria-label="Breadcrumb"] a { position: relative; }
   html .tbb nav[aria-label="Breadcrumb"] a::after { position: absolute; inset: -12px -4px; content: ""; }
 }
+
+/* Thai stacks vowels and tone marks above and below the line, so tight headings would touch. */
+html .tbb[lang="th"] :is(h1, h2, h3, h4, [class*="LinePage_name"]) {
+  line-height: 1.4 !important;
+}
