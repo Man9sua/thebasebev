@@ -3,9 +3,11 @@ import { ThankYouLead } from "@/components/thanks/ThankYouLead";
 import { ZOOM_BOOKING_URL } from "@/components/site/ZoomCallBlock";
 import { TastingRecipe } from "./TastingRecipe";
 import styles from "./ThankYouPage.module.css";
-import { SITE_FACTS } from "@/content/site-facts";
+import { marketContacts } from "@/lib/market-contacts";
 
-export function ThankYouPage() {
+/** market: the country built as its own site. Where a distributor answers, the buyer is pointed at them, not at Dubai. */
+export function ThankYouPage({ market = null }: { market?: string | null }) {
+  const desk = marketContacts(market);
   return (
     <main id="main" className={styles.page}>
       <div className={styles.inner}>
@@ -37,11 +39,11 @@ export function ThankYouPage() {
 
         <div className={styles.foot}>
           <span className={styles.footLabel}>Need it sooner?</span>
-          <a className={styles.footLink} href={`mailto:${SITE_FACTS.email}`}>
-            {SITE_FACTS.email}
+          <a className={styles.footLink} href={`mailto:${desk.email}`}>
+            {desk.email}
           </a>
-          <a className={styles.footLink} href={`tel:${SITE_FACTS.phones.sales.e164}`}>
-            {SITE_FACTS.phones.sales.label}
+          <a className={styles.footLink} href={`tel:${desk.phone.e164}`}>
+            {desk.phone.label}
           </a>
           <SiteLink href="/" className={`${styles.footLink} ${styles.home}`}>
             Back to home

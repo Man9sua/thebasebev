@@ -3,13 +3,13 @@
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
-import { SITE_FACTS } from "@/content/site-facts";
 import { toDefaultCountryPath } from "@/lib/country-paths";
 import { MEGA_MENU, SHOP_URL } from "@/lib/site-config";
 import { publicPath } from "@/lib/site-paths";
 import { useOverlay } from "./useOverlay";
 import overlay from "./Overlay.module.css";
 import styles from "./SiteMenu.module.css";
+import { whatsappTarget } from "./FloatingWhatsApp";
 import { WhatsAppIcon } from "./Icons";
 
 const SECONDARY = [
@@ -22,7 +22,12 @@ const SECONDARY = [
   { label: "Contacts", href: "/contacts" },
 ] as const;
 
-const WHATSAPP = `${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent("Hello The Base, I have a question.\nhttps://thebasebev.com/ae?utm_source=whatsapp&utm_medium=menu")}`;
+// The menu button reaches the desk that answers this market: a Riyadh buyer goes to the distributor, not to Dubai.
+function menuWhatsapp(path: string) {
+  const market = /^\/([a-z]{2})(?=\/|$)/.exec(path)?.[1] ?? "ae";
+  const text = `Hello The Base, I have a question.\nhttps://thebasebev.com/${market}?utm_source=whatsapp&utm_medium=menu`;
+  return `${whatsappTarget(path).href}?text=${encodeURIComponent(text)}`;
+}
 
 // One drink family at a time, with large packs on plain white. The last group
 // (for your business) has no products, so it stays a plain list of links.
@@ -40,7 +45,8 @@ export function SiteMenu({
   onSearch?: () => void;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
-  const pathname = toDefaultCountryPath(usePathname()).replace(/\/+$/, "");
+  const rawPath = usePathname();
+  const pathname = toDefaultCountryPath(rawPath).replace(/\/+$/, "");
   const [chosen, setChosen] = useState<string | null>(null);
   useOverlay(open, onClose, panelRef);
 
@@ -132,7 +138,7 @@ export function SiteMenu({
         </div>
 
         <div className={styles.footer}>
-          <a href={WHATSAPP} className={`${styles.whatsapp} ds-btn-secondary`} target="_blank" rel="noopener noreferrer" data-location="menu">
+          <a href={menuWhatsapp(rawPath)} className={`${styles.whatsapp} ds-btn-secondary`} target="_blank" rel="noopener noreferrer" data-location="menu">
             <WhatsAppIcon /> WhatsApp
           </a>
           <SiteLink href="/contacts" className={`${styles.quote} ds-btn-primary`} onClick={onClose}>Get a quote</SiteLink>
