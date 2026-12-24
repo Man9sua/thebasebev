@@ -109,7 +109,7 @@ export function MenuCheck({ ideas }: { ideas: readonly Idea[] }) {
           {ideas.map((idea) => (
             <article key={idea.name}>
               <h3>{idea.name}</h3>
-              <p>{idea.grams} g of {idea.flavour} base in a cup, {idea.cost} without VAT</p>
+              <p>{idea.grams} g of {idea.flavour} base in a cup, {idea.cost} ex VAT</p>
               <SiteLink href={`/request-samples?line=${idea.line}&flavours=${encodeURIComponent(idea.flavour)}`} className={base.more} aria-label={`Get a free sample: ${idea.name}`}>Get a free sample</SiteLink>
             </article>
           ))}

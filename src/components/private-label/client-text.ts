@@ -1,5 +1,5 @@
 import type { Translator } from "@/i18n/translate";
-import { BATCH_DRINKS, FLAVOUR_KG, PACK_RUN } from "./batch";
+import { BATCH_DRINKS, FLAVOUR_KG, PACK_POUCHES, PACK_SIZES, packLabel } from "./batch";
 
 // The calculator and the form run in the browser. They get ready words, so the dictionaries stay on the server.
 export const batchText = (t: Translator) => ({
@@ -7,8 +7,12 @@ export const batchText = (t: Translator) => ({
   cups: t("Cups of this drink a day in one outlet"),
   drink: t("Drink"),
   drinks: BATCH_DRINKS.map((item) => ({ grams: item.grams, name: `${t(item.name)}, ${t(`${item.grams} g`)}` })),
+  size: t("Pack size"),
+  sizes: PACK_SIZES.map((grams) => ({ grams, name: t(packLabel(grams)) })),
   sell: t("You sell {n} cups a day."),
-  pack: t("Our base in your pack, {n} pouches", { n: PACK_RUN.pouches }),
+  pack: t("Our base in your pack, {n} pouches", { n: PACK_POUCHES }),
+  // {size} and {kg} are filled in the browser, when the visitor picks a pack.
+  assumed: t("Calculated for {n} pouches of {size} ({kg} kg)", { n: PACK_POUCHES }),
   flavour: t("Your own flavour, {n} kg", { n: FLAVOUR_KG }),
   lasts: { day: t("lasts {n} day"), days: t("lasts {n} days"), months: t("lasts {n} months") },
   advice: {

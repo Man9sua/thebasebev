@@ -694,7 +694,6 @@
 .heroPhoto { position: absolute; z-index: -1; inset: 0 0 0 auto; }
 .heroPhoto img { display: block; width: auto; height: 100%; max-width: none; aspect-ratio: 16 / 9; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); }
 .hero .heroPhotoSlide .heroCopy { max-width: min(36rem, 41vw); align-self: center; }
-.heroPhotoSlide .heroFacts { display: none; }
 /* Every slide headline: Exo Black, uppercase, one size, as in the design system. */
 .hero .heroPhotoSlide .heroTitle { font-size: clamp(30px, 2.9vw, 44px) !important; font-weight: 700 !important; line-height: 1.12 !important; text-transform: uppercase !important; text-wrap: balance; }
 /* Brand red is 4.03:1 on the photo slide's pale edge; the darker red passes. */
@@ -709,6 +708,12 @@
   .hero .heroPhotoSlide .heroCopy { max-width: none; align-self: stretch; padding: 0 16px; }
   .hero .heroPhotoSlide .heroTitle { font-size: 32px !important; }
 }
+/* Upright tablet: the text column is as wide as the empty left of the photo and no wider. If the slide grew past its own
+   height there, the packs would grow with it and slide under the words. So the dose line waits for a wider screen. */
+@media (min-width: 768px) and (max-width: 899px) {
+  .hero .heroPhotoSlide .heroFacts { display: none; }
+  .hero .heroPhotoSlide .heroText { font-size: 15px; }
+}
 /* Laboratory shot: the room shows through, the headline stays clear. */
 .heroWash::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.86) 30%, rgba(255, 255, 255, 0) 56%); pointer-events: none; }
 @media (max-width: 767px) { .heroWash::after { content: none; } }
@@ -718,8 +723,6 @@
 .home .product > :last-child { margin-top: auto; }
 /* Certificates moved to the footer: only reach stays here, client logos above it. */
 .home .trustList { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 64px; }
-.clientList { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px 56px; margin: 0; padding: 32px 0 8px; list-style: none; }
-.clientList img { display: block; width: auto; height: 48px; filter: grayscale(1); }
 /* Shop products sits close to its neighbours. */
 .home section[aria-labelledby="drinks-title"] { padding-block: 32px; }
 @media (max-width: 760px) { .home section[aria-labelledby="drinks-title"] { padding-block: 24px; } }

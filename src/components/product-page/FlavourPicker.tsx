@@ -43,9 +43,9 @@ const localArrival = (text: PickerText, locale: string) => text.arrives.replace(
 const english = (portion: string): PickerText => ({
   arrives: "", stock: SITE_FACTS.stockDelivery, elsewhere: "UAE price. Other countries order through a distributor",
   abroad: "Sold by our distributor in your country", onRequest: "Price on request", askPrice: "Get price on WhatsApp", sample: "Get a free sample",
-  flavour: "Flavour", per: `{price} per ${portion}`, details: "Details", packs: "Number of packs", less: "One pack less", more: "One pack more",
+  flavour: "Flavour", per: `{price} per ${portion}, ex VAT`, details: "Details", packs: "Number of packs", less: "One pack less", more: "One pack more",
   add: "Add to cart", buy: "Buy now", distributor: "Find your distributor",
-  vat: `Prices include VAT. ${SITE_FACTS.delivery.uae.split(". ")[0].replace(/\.$/, "")}.`,
+  vat: `Pack prices include VAT. ${SITE_FACTS.delivery.uae.split(". ")[0].replace(/\.$/, "")}.`,
 });
 
 // Choose, see the price, buy: one block, no page change between flavours.
@@ -117,8 +117,11 @@ export function FlavourPicker({ line, lineName, options, pack, portion, act, dar
                 <span className={styles.label}>{item.label}</span>
                 <span className={styles.price}>{item.price}</span>
               </label>
-              <span className={styles.cup}>{item.perCup ? words.per.replace("{price}", item.perCup) : pack}</span>
-              <SiteLink href={item.href} className={styles.details} aria-label={`${words.details}: ${item.name}`}>{words.details}</SiteLink>
+              {/* One row of its own: the price per cup with its VAT note is longer than the flavour name above it. */}
+              <span className={styles.foot}>
+                <span className={styles.cup}>{item.perCup ? words.per.replace("{price}", item.perCup) : pack}</span>
+                <SiteLink href={item.href} className={styles.details} aria-label={`${words.details}: ${item.name}`}>{words.details}</SiteLink>
+              </span>
             </div>
           ))}
         </fieldset>

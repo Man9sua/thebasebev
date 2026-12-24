@@ -5,6 +5,7 @@ import base from "@/components/about/AboutPage.module.css";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
 import { baseCost, buildMenu, canMake, inCup, nextDrink, SIZES, COLOURS, EMPTY_MENU, readMenu, TEMPLATES, TOOLS, writeMenu, type Kind, type MenuDrink, type MenuState, type Mood, type Template, type Tool } from "@/lib/my-menu";
+import { UAE_VAT_MULTIPLIER } from "@/lib/uae-terms";
 import styles from "./MyMenu.module.css";
 import { drawStory } from "./story-image";
 
@@ -250,7 +251,7 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
                   <p>{cup.serve}</p>
                   <dl>{cup.rows.map(([item, dose]) => <div key={item}><dt>{item}</dt><dd>{dose}</dd></div>)}</dl>
                   <p>{drink.method}</p>
-                  {cost !== null && <p className={styles.cost}>Base in this cup: AED {(cost / 100).toFixed(2)} incl. VAT{menuPrice > 0 ? `, ${Math.round(cost / menuPrice)}% of your price` : ""}</p>}
+                  {cost !== null && <p className={styles.cost}>Base in this cup: AED {(cost / 100).toFixed(2)} ex VAT (AED {((cost * UAE_VAT_MULTIPLIER) / 100).toFixed(2)} incl. VAT){menuPrice > 0 ? `, ${Math.round((cost * UAE_VAT_MULTIPLIER) / menuPrice)}% of your price` : ""}</p>}
                   <button type="button" className={styles.story} onClick={() => void story(drink)} data-track="menu_story">Save for Stories</button>
                 </article>
               );

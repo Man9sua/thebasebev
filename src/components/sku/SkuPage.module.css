@@ -316,10 +316,9 @@
   color: var(--sku-ink);
 }
 
-.soon {
-  color: #868686;
-}
-.soon::before { content: "Coming soon"; }
+/* What an editor sees in ?preview=1 where a value or a photo is still missing. */
+.previewOnly[data-missing]::before { content: attr(data-missing) ": coming soon"; color: #868686; }
+.placeholder[data-missing]::before { content: attr(data-missing) ", photo coming soon"; }
 
 .recipes {
   display: grid;

@@ -30,7 +30,8 @@ export const SITE_FACTS = {
   },
   annualProduction: "3,000 tons annual production",
   annualProductionValue: "3,000 tons",
-  launchTime: "Launch from 15 days",
+  // The 15 days are production. They start when the client approves the sample, not when the brief arrives.
+  launchTime: "Production from 15 days after you approve the sample",
   // 500 g pouches: 20 in a carton, 10.85 kg with the box, 54 cartons on a pallet.
   pallet: { cartons: 54, pouchesPerCarton: 20, cartonKg: 10.85 },
   leadTime: "Lead time from 15 days",

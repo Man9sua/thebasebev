@@ -1,0 +1,74 @@
+.partners {
+  padding: 40px 0 48px;
+  background: #161616;
+  overflow: hidden;
+}
+
+html :global(.tbb) .title {
+  margin: 0 0 28px !important;
+  padding: 0 var(--ds-gutter);
+  color: var(--ds-white);
+  text-align: center;
+}
+
+.viewport {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Two equal runs side by side: moving the track by half its width lands the second run where the first began. */
+.track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: partners-run 60s linear infinite;
+}
+
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+
+/* The gap is padding on the tile, not a flex gap: with a gap the two runs would differ by one gap and the loop would jump. */
+.item {
+  flex: none;
+  padding: 4px 20px;
+}
+
+.item img {
+  display: block;
+  width: 132px;
+  height: 88px;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--ds-white);
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.8;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.item:hover img {
+  filter: none;
+  opacity: 1;
+}
+
+@keyframes partners-run {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 640px) {
+  .partners { padding: 32px 0 36px; }
+  .track { animation-duration: 40s; }
+  .item { padding: 4px 12px; }
+  .item img { width: 100px; height: 66px; padding: 6px; border-radius: 12px; }
+}
+
+/* No motion: every client once, in rows. */
+@media (prefers-reduced-motion: reduce) {
+  .viewport { -webkit-mask-image: none; mask-image: none; }
+  .track { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 12px; padding: 0 var(--ds-gutter); animation: none; }
+  .item[data-repeat] { display: none; }
+}

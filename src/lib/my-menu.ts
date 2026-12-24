@@ -14,7 +14,7 @@ export type MenuDrink = {
   kind: Kind;
   /** The cup the recipe was tested in, in ounces. Null when the recipe names no size. */
   ounces: number | null;
-  /** Price of one gram of the base in fils, VAT included. Null when the line is not sold online. */
+  /** Price of one gram of the base in fils, without VAT. Null when the line is not sold online. */
   gramPrice: number | null;
 };
 
@@ -140,7 +140,7 @@ export function inCup(drink: MenuDrink, size: number): { serve: string; rows: re
   return { serve: drink.serve.replace(`${drink.ounces} oz`, `${size} oz`), rows: drink.rows.map(([item, dose]) => [item, scaleDose(dose, factor)] as const), scaled: true };
 }
 
-/** What the base in one cup costs, in fils. The first line of a recipe is its base. */
+/** What the base in one cup costs, in fils without VAT. The first line of a recipe is its base. */
 export function baseCost(drink: MenuDrink, size: number): number | null {
   const grams = /^(\d+(?:\.\d+)?) g$/.exec(inCup(drink, size).rows[0]?.[1] ?? "");
   return grams && drink.gramPrice ? Math.round(Number(grams[1]) * drink.gramPrice) : null;

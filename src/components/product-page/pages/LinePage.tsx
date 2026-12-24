@@ -14,6 +14,7 @@ import { LINE_NUTRITION } from "@/data/line-nutrition";
 import { getProductPackshot } from "@/data/product-packshots";
 import { PACK_AMOUNT_TEXT } from "@/i18n/client-text";
 import { translator, type LanguageCode, type Translator } from "@/i18n/translate";
+import { cupPrice as cupPriceOf } from "@/lib/cup-cost";
 import { formatShopMoney, withVat } from "@/lib/shop-payment";
 import { skuPageFor, skuPagesForLine, type SkuPage } from "@/lib/sku-pages";
 import { cx } from "../blocks";
@@ -28,13 +29,16 @@ const PICTURES = "/images/line-pages";
 const FACT_ICONS = [Clock, Cup, Leaf, Calendar] as const;
 const NUMBERS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
+// "for one cup, ex VAT": the comma is the reader's own, so the join goes through the dictionary too.
+const exVat = (t: Translator, text: string) => t("{text}, {vat}", { text, vat: t("ex VAT") });
+
 const pickerText = (t: Translator, portion: string): PickerText => ({
   amounts: Object.fromEntries(Object.entries(PACK_AMOUNT_TEXT).map(([key, value]) => [key, t(value)])) as typeof PACK_AMOUNT_TEXT,
   arrives: t("Arrives {date}"), stock: t(SITE_FACTS.stockDelivery), elsewhere: t("UAE price. Other countries order through a distributor"),
   abroad: t("Sold by our distributor in your country"), onRequest: t("Price on request"), askPrice: t("Get price on WhatsApp"), sample: t("Get a free sample"),
-  flavour: t("Flavour"), per: t(`{price} per ${portion}`), details: t("Details"), packs: t("Number of packs"), less: t("One pack less"), more: t("One pack more"),
+  flavour: t("Flavour"), per: exVat(t, t(`{price} per ${portion}`)), details: t("Details"), packs: t("Number of packs"), less: t("One pack less"), more: t("One pack more"),
   add: t("Add to cart"), buy: t("Buy now"), distributor: t("Find your distributor"),
-  vat: `${t("Prices include VAT.")} ${t(`${SITE_FACTS.delivery.uae.split(". ")[0].replace(/\.$/, "")}.`)}`,
+  vat: `${t("Pack prices include VAT.")} ${t(`${SITE_FACTS.delivery.uae.split(". ")[0].replace(/\.$/, "")}.`)}`,
 });
 
 const POUCH = { size: "500 g pouch", noun: "pouch" };
@@ -85,9 +89,10 @@ function lineView(line: string, t: Translator) {
       ? null
       : Number.parseInt(page.content.numbers.cupsPerPack ?? "", 10) || null
   );
+  // One serving is counted from the pack price without VAT: that is the figure a café sets against its margin.
   const cupPrice = (page: SkuPage) => {
     const cups = cupsIn(page);
-    return page.unitAmount === null || !cups ? null : formatShopMoney(Math.round(withVat(page.unitAmount) / cups));
+    return page.unitAmount === null || !cups ? null : formatShopMoney(cupPriceOf(page.unitAmount, cups).exVat);
   };
   const cheapest = pages.reduce<SkuPage | null>((best, page) => (
     page.sellable && page.unitAmount !== null && page.unitAmount < (best?.unitAmount ?? Infinity) ? page : best
@@ -112,7 +117,7 @@ function lineView(line: string, t: Translator) {
       numbers: data.numbers ?? [
         cups ? [String(cups), t(`${portion}s in a ${noun}`)] : [t("500 g"), t("in a pouch")],
         [data.time, t(portion === "cup" ? "to make a cup" : "to prepare")],
-        perCup ? [perCup, t(`for one ${portion}`)] : [t("18 months"), t("shelf life")],
+        perCup ? [perCup, exVat(t, t(`for one ${portion}`))] : [t("18 months"), t("shelf life")],
       ],
     };
   });
@@ -177,10 +182,10 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
           <p className={styles.lead}>{data.lead}</p>
           {cheapest?.unitAmount && (
             <div className={styles.price}>
-              <p className={styles.priceNote}>{t("Price from, incl. VAT")}</p>
+              <p className={styles.priceNote}>{t("Price from")}</p>
               <dl className={styles.plaque}>
-                <div><dt>{pouchCups ? t(`${noun[0].toUpperCase()}${noun.slice(1)}, {n} ${portion}s`, { n: pouchCups }) : pack.size}</dt><dd>{formatShopMoney(withVat(cheapest.unitAmount))}</dd></div>
-                {perCup && <div><dt>{t(`One ${portion}`)}</dt><dd>{perCup}</dd></div>}
+                <div><dt>{pouchCups ? t(`${noun[0].toUpperCase()}${noun.slice(1)}, {n} ${portion}s`, { n: pouchCups }) : pack.size}</dt><dd>{formatShopMoney(withVat(cheapest.unitAmount))} <small>{t("incl. VAT")}</small></dd></div>
+                {perCup && <div><dt>{t(`One ${portion}`)}</dt><dd>{perCup} <small>{t("ex VAT")}</small></dd></div>}
               </dl>
             </div>
           )}

@@ -576,7 +576,7 @@ export function CheckoutPage() {
                 {uae && quote.subtotal !== null && FREE_FROM > 0 && (
                   <div className={styles.freeBar}>
                     <p>{quote.subtotal >= FREE_FROM ? "Free delivery on this order" : `${formatShopMoney(FREE_FROM - quote.subtotal)} more for free delivery`}
-                      <span> (products excl. VAT)</span></p>
+                      <span> (products ex VAT)</span></p>
                     <div className={styles.track} role="progressbar" aria-label="Products towards free delivery" aria-valuemin={0} aria-valuemax={FREE_FROM / 100}
                       aria-valuenow={Math.min(quote.subtotal, FREE_FROM) / 100}><span style={{ width: `${Math.min(100, (quote.subtotal / FREE_FROM) * 100)}%` }} /></div>
                   </div>

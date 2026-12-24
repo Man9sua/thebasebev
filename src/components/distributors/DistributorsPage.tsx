@@ -134,7 +134,7 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
         <div>
           <h2 id="dist-pallet">{t("You pay freight for cups, not for water")}</h2>
           <p>{t("A syrup is mostly sugar and water. Our pouch holds a dry base, and the café adds the milk or water itself. So one pallet carries more drinks.")}</p>
-          <SiteLink href="/blog/powder-premix-vs-syrup-for-cafes" className={base.more}>{t("Powder or syrup: the comparison")}</SiteLink>
+          <SiteLink href="/blog/powder-premix-vs-syrup-for-cafes" className={base.more}>{t("Base or syrup: the comparison")}</SiteLink>
         </div>
         <div className={base.sum}>
           <h3>{t("One pallet of 500 g pouches")}</h3>

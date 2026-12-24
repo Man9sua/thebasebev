@@ -172,7 +172,7 @@ export function RndPage() {
               to first shipment
             </h2>
             <p className={styles.sectionLede}>
-              One team runs the whole project: lab, production and export. Launch from 15 days.
+              One team runs the whole project: lab, production and export. Production from 15 days after you approve the sample.
             </p>
           </div>
 

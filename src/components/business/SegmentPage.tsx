@@ -9,7 +9,8 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
 import { getProduct } from "@/data/products";
 import { translator } from "@/i18n/translate";
-import { formatShopMoney, withVat } from "@/lib/shop-payment";
+import { cupPrice, cupPriceLabel } from "@/lib/cup-cost";
+import { formatInclVat } from "@/lib/shop-payment";
 import { skuPagesForLine } from "@/lib/sku-pages";
 import styles from "./Business.module.css";
 import type { Segment } from "./segments";
@@ -20,7 +21,6 @@ function lineRow(line: string) {
   const product = getProduct(line);
   if (!page || !product) return null;
   const cups = Number.parseInt(page.content.numbers.cupsPerPack ?? "", 10) || null;
-  const pack = withVat(page.unitAmount ?? 0);
   return {
     name: product.name,
     href: product.route,
@@ -28,8 +28,8 @@ function lineRow(line: string) {
     // The pack says Cold Foam; the dose in the product data still calls it a topping base.
     dose: page.content.numbers.dose?.replace("topping base", "cold foam base"),
     cups: page.content.numbers.cupsPerPack,
-    pack: formatShopMoney(pack),
-    perCup: cups ? formatShopMoney(Math.round(pack / cups)) : null,
+    pack: formatInclVat(page.unitAmount ?? 0),
+    perCup: cups ? cupPriceLabel(cupPrice(page.unitAmount ?? 0, cups)) : null,
   };
 }
 
@@ -123,7 +123,7 @@ export function SegmentPage({ segment }: { segment: Segment }) {
       </section>
 
       {segment.doubts && <FaqAccordion id={id("doubts")} items={OBJECTIONS} title="Before you put a base on the bar" schema={false} tone="white" />}
-      <FaqAccordion id={id("faq")} items={[...segment.faq]} title="Before you write" />
+      <FaqAccordion id={id("faq")} items={[...segment.faq]} title="Before you write" schemaAlso={segment.doubts ? OBJECTIONS : undefined} />
     </main>
   );
 }

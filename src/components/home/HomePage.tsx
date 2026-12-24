@@ -3,6 +3,7 @@ import { HomeAddToCart } from "@/components/home/HomeAddToCart";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { HomeHero, type HeroSlide } from "@/components/home/HomeHero";
 import { HomeDrinkRow } from "./HomeDrinkRow";
+import { PartnersStrip } from "./PartnersStrip";
 import { PRODUCTS } from "@/data/products";
 import { LINE_ORDER, NO_PHOTO_LINES, SHORT_LINE_NAMES } from "@/lib/line-order";
 import { RecipeCard } from "@/components/recipes/RecipeCard";
@@ -11,6 +12,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteLink } from "@/components/site/SiteLink";
 import { UaePrice } from "@/components/site/UaePrice";
+import { HERO_COPY } from "@/content/home-hero";
 import { OBJECTIONS } from "@/content/objections";
 import { SITE_FACTS } from "@/content/site-facts";
 import { BESTSELLER_SLUGS } from "@/data/products";
@@ -33,9 +35,7 @@ const tint = (line: string) => ({ "--tint": `var(--line-${line}-tint, var(--ds-c
 const SLIDES: readonly HeroSlide[] = [
   {
     key: "hot",
-    eyebrow: "Hot drinks",
-    heading: "Beverage Ingredients Manufacturer in the UAE",
-    text: "Drink bases, purées, sauces and Cold Foam for cafés, chains and hotels. Free samples and help with your menu.",
+    ...HERO_COPY.hot,
     link: { label: "Shop all products", href: "/shop" },
     background: "linear-gradient(#6d8995, #b3c1ca 50%, #e9edf0)",
     ink: "var(--ds-ink)",
@@ -44,9 +44,7 @@ const SLIDES: readonly HeroSlide[] = [
   },
   {
     key: "cold",
-    eyebrow: "Cold drinks",
-    heading: "Frappe, iced tea and milkshakes",
-    text: "Blended and iced drinks from one base. Add milk or water and ice.",
+    ...HERO_COPY.cold,
     link: { label: "See frappe", href: "/frappe" },
     background: "linear-gradient(#77897b, #afbbb1 50%, #d8dfd7)",
     ink: "var(--ds-ink)",
@@ -55,9 +53,7 @@ const SLIDES: readonly HeroSlide[] = [
   },
   {
     key: "syrups",
-    eyebrow: "Syrups, sauces & Cold Foam",
-    heading: "Syrups, sauces and Cold Foam",
-    text: "Syrup bases, Cold Foam and fruit purees for drinks and desserts.",
+    ...HERO_COPY.syrups,
     link: { label: "See Cold Foam", href: "/cold-foam" },
     background: "linear-gradient(#ae9a99, #b09b98 40%, #e7dddb)",
     ink: "var(--ds-ink)",
@@ -66,9 +62,7 @@ const SLIDES: readonly HeroSlide[] = [
   },
   {
     key: "own",
-    eyebrow: "Your own drink",
-    heading: "Your own drink, R&D and private label",
-    text: "Our lab develops a signature drink for your menu or your brand, then our factory makes it.",
+    ...HERO_COPY.own,
     link: { label: "How private label works", href: "/private-labeling" },
     background: "#e9eae9",
     ink: "var(--ds-ink)",
@@ -76,9 +70,6 @@ const SLIDES: readonly HeroSlide[] = [
     glasses: [],
   },
 ];
-
-// Client logos under the banner: add only logos the company has approved.
-const CLIENTS: { name: string; logo: string }[] = [];
 
 const TRUST = [
   { label: SITE_FACTS.pointsOfSaleLabel, Icon: Store },
@@ -158,7 +149,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
     : FAQ;
   // The first slide carries the H1. There it names the country the page is for and who sells in it.
   const slides = distributor
-    ? [{ ...SLIDES[0], heading: `Drink Ingredients for Cafés in ${distributor.country}`, text: `Drink bases, purées, sauces and Cold Foam for cafés, chains and hotels. In ${distributor.country} they are sold by our distributor in ${distributor.city}.` }, ...SLIDES.slice(1)]
+    ? [{ ...SLIDES[0], heading: `Drink Ingredients for Cafés in ${distributor.country}`, text: `One dose per cup, so the drink tastes the same on every shift. In ${distributor.country} our bases, purées, sauces and Cold Foam are sold by our distributor in ${distributor.city}.` }, ...SLIDES.slice(1)]
     : SLIDES;
   const structuredData = getLegacyStructuredData("page62361237.html");
   const products = bestsellers();
@@ -174,15 +165,9 @@ export function HomePage({ market }: { market?: string | null } = {}) {
       <main id="main" className={`${styles.home} v2`}>
         <HomeHero slides={slides} />
 
-        <section className={styles.trust} aria-label="Who trusts us">
-          {CLIENTS.length > 0 && (
-            <ul className={styles.clientList}>
-              {CLIENTS.map((client) => (
-                // eslint-disable-next-line @next/next/no-img-element -- logos ship pre-sized
-                <li key={client.name}><img src={client.logo} alt={client.name} height={48} loading="lazy" decoding="async" /></li>
-              ))}
-            </ul>
-          )}
+        <PartnersStrip />
+
+        <section className={styles.trust} aria-label="The Base in numbers">
           <ul className={styles.trustList}>
             {TRUST.map(({ label, Icon }) => <li key={label}><Icon size={20} />{label}</li>)}
           </ul>
@@ -242,7 +227,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
                   <SiteLink href={page.path} className={styles.productName}>{page.content.name}</SiteLink>
                   <UaePrice otherwise={<span className={styles.productExcl}>Price from our distributor</span>}>
                     <span className={styles.productPrice}><Money minor={inclVat(amount)} /><span className={styles.productVat}> incl. VAT</span></span>
-                    <span className={styles.productExcl}><Money minor={amount} /> excl. VAT</span>
+                    <span className={styles.productExcl}><Money minor={amount} /> ex VAT</span>
                     <HomeAddToCart line={page.content.line} flavour={page.content.flavour} name={page.content.name} sku={page.content.sku ?? page.content.id} />
                   </UaePrice>
                 </li>
@@ -306,7 +291,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
         {/* Customer reviews go here once real reviews are approved. */}
 
         <FaqAccordion id="home-doubts" items={OBJECTIONS} title="Before you put a base on the bar" schema={false} />
-        <FaqAccordion id="home-faq" items={faq} title="FAQ" tone="white" />
+        <FaqAccordion id="home-faq" items={faq} title="FAQ" tone="white" schemaAlso={OBJECTIONS} />
 
         <section className={`${styles.section} ${styles.paper}`} aria-labelledby="lead-title">
           <div className={styles.lead}>

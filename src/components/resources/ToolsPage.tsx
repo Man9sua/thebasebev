@@ -106,7 +106,7 @@ export function ToolsPage() {
   const saveTime = num(altSec) ? signed(result.saveHours, `${result.saveHours.toFixed(1)} ${T.hours}`) : T.altEmptyTime;
   const message = [
     `Hi, I counted ${ours ?? "a drink"} on your calculator.`,
-    `Cost per drink ${costCup}, menu price ${aed(num(price))}, profit ${aed(result.profit)}.`,
+    `Cost per drink ${costCup} ex VAT, menu price ${aed(num(price))}, profit ${aed(result.profit)}.`,
     `${num(perDay)} drinks a day${packs && base ? `, about ${packs} packs of The Base ${base.name} a month` : ""}.`,
     "Please help me with this menu.",
   ].join("\n");
@@ -390,7 +390,7 @@ export function ToolsPage() {
             <div className={`${styles.cmpBox} ${styles.cmpOutline}`}>
               <span className={styles.cmpTitle}>{T.altName}</span>
               <div className={styles.cmpPair}>
-                <CmpInput label={`${T.costCup}, AED`} value={altCost} onChange={setAltCost} />
+                <CmpInput label={T.altCostCup} value={altCost} onChange={setAltCost} />
                 <CmpInput label={T.secs} value={altSec} onChange={setAltSec} numeric />
               </div>
               <span className={styles.cmpNote}>{T.altNote}</span>

@@ -29,8 +29,9 @@ html :global(.tbb) .choose .delivery { font-weight: 600; }
 .label, .price { font-size: 16px; font-weight: 700; line-height: 1.3; }
 .label { overflow-wrap: anywhere; }
 .price { white-space: nowrap; }
-.cup { align-self: center; color: var(--soft); font-size: 15px; }
-.details { position: relative; z-index: 1; justify-self: end; padding: 5px 0; color: var(--soft); font-size: 15px; text-underline-offset: 3px; }
+.foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cup { color: var(--soft); font-size: 15px; }
+.details { position: relative; z-index: 1; flex: none; padding: 5px 0; color: var(--soft); font-size: 15px; text-underline-offset: 3px; }
 .details::after { position: absolute; inset: -5px -8px; content: ""; }
 html :global(.tbb) .details { text-decoration: underline !important; }
 
