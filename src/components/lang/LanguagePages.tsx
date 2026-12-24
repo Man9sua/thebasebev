@@ -6,7 +6,7 @@ import { SITE_FACTS } from "@/content/site-facts";
 import { getProduct } from "@/data/products";
 import { TRANSLATED_LINES } from "@/i18n/languages";
 import type { Translator } from "@/i18n/translate";
-import { UAE_DELIVERY_FEE_LABEL, UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-terms";
+import { HOME_BUSINESS, HOME_FAQ, HOME_NUMBERS } from "./home-text";
 import styles from "./LanguagePages.module.css";
 
 type PageProps = { t: Translator };
@@ -40,26 +40,6 @@ function Acts({ t, second = { label: "See the products", href: "/shop" } }: Page
   );
 }
 
-const NUMBERS = [
-  { value: "600+", text: "flavours in 24 product lines" },
-  { value: "26", text: "countries we supply" },
-  { value: "5000+", text: "points of sale" },
-  { value: "15", text: "days from brief to production" },
-];
-
-const BUSINESS = [
-  { title: "Coffee shops", text: "Free samples, recipes with exact doses and help with your drinks menu.", href: "/request-samples", link: "Get free samples" },
-  { title: "Chains and brands", text: "Our lab develops a drink for you, our factory makes it and packs it under your brand.", href: "/private-labeling", link: "Private label" },
-  { title: "Distributors", text: "Up to 40% margin, a sample kit and training for your team.", href: "/distributors", link: "Terms for distributors" },
-];
-
-export const HOME_FAQ = [
-  { q: "Is there a minimum order?", a: "No minimum for products in our catalogue: you can order one pack. For a new product developed for your brand, the minimum is 500 kg per new product." },
-  { q: "Are your products certified?", a: "Yes. Products are Halal, HACCP and ISO 22000 certified." },
-  { q: "How much is delivery in the UAE?", a: `${UAE_DELIVERY_FEE_LABEL} per order anywhere in the UAE. Free when the products in your order come to ${UAE_FREE_DELIVERY_FROM_LABEL} or more.` },
-  { q: "Do you deliver outside the UAE?", a: "Online orders are delivered in the UAE only. In other countries you can buy from our distributors." },
-];
-
 export function LanguageHome({ t }: PageProps) {
   return (
     <main id="main" className={styles.page}>
@@ -77,12 +57,12 @@ export function LanguageHome({ t }: PageProps) {
       <section className={styles.section}><h2>{t("Products")}</h2><Lines t={t} /></section>
       <section className={styles.section}>
         <h2>{t("Made and packed by us, not resold")}</h2>
-        <dl className={styles.numbers}>{NUMBERS.map((item) => <div key={item.value}><dt>{t(item.text)}</dt><dd>{item.value}</dd></div>)}</dl>
+        <dl className={styles.numbers}>{HOME_NUMBERS.map((item) => <div key={item.value}><dt>{t(item.text)}</dt><dd>{item.value}</dd></div>)}</dl>
       </section>
       <section className={styles.section}>
         <h2>{t("Who we work with")}</h2>
         <ul className={styles.business}>
-          {BUSINESS.map((item) => <li key={item.title}><h3>{t(item.title)}</h3><p>{t(item.text)}</p><SiteLink href={t.href(item.href)} className="ds-link">{t(item.link)}</SiteLink></li>)}
+          {HOME_BUSINESS.map((item) => <li key={item.title}><h3>{t(item.title)}</h3><p>{t(item.text)}</p><SiteLink href={t.href(item.href)} className="ds-link" data-thumb>{t(item.link)}</SiteLink></li>)}
         </ul>
       </section>
       <FaqAccordion items={HOME_FAQ.map(({ q, a }) => ({ q: t(q), a: t(a) }))} title={t("Before you order")} />

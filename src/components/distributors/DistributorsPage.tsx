@@ -202,7 +202,7 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
           <p>{t("We reply within one business day with wholesale terms and documents.")}</p>
           <div className={styles.contact}>
             <Image src="/images/gaukhar-ismailova.webp" alt="Gaukhar Ismailova, The Base" aria-hidden width={72} height={72} />
-            <p><strong>Gaukhar Ismailova</strong><span>{t("Business Developer")}</span><a href={`tel:${SITE_FACTS.phones.export.e164}`} dir="ltr">{SITE_FACTS.phones.export.label}</a></p>
+            <p><strong>Gaukhar Ismailova</strong><span>{t("Business Developer")}</span><a href={`tel:${SITE_FACTS.phones.export.e164}`} dir="ltr" data-thumb>{SITE_FACTS.phones.export.label}</a></p>
           </div>
           <a href={SITE_FACTS.exportWhatsapp.href} target="_blank" rel="noopener noreferrer" className={base.more}>{t("Ask on WhatsApp")}</a>
           {/* The one place the marketing kit is offered: partners only. */}
