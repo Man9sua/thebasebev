@@ -1,0 +1,48 @@
+{
+  "slug": "spiced-masala",
+  "title": "Spiced Masala",
+  "intro": "A masala chai latte steamed with milk and topped with whipped cream, cinnamon and star anise. One of the easiest winter drinks to train.",
+  "image": "/images/recipes/spiced-masala.webp",
+  "image_alt": "Spiced masala chai latte in a glass cup with whipped cream, cinnamon and a star anise",
+  "line": "chai-latte",
+  "drink_type": "chai",
+  "temperature": "hot",
+  "season": [
+    "winter"
+  ],
+  "dairy_free": false,
+  "sugar_free": false,
+  "cup_ml": 237,
+  "prep_time_min": 2,
+  "ingredients": [
+    {
+      "name": "Chai Latte Masala base",
+      "amount": 25,
+      "unit": "g",
+      "product_slug": "chai-latte-masala-500g"
+    },
+    {
+      "name": "Milk",
+      "amount": 150,
+      "unit": "ml"
+    },
+    {
+      "name": "Whipped cream, cinnamon and star anise",
+      "amount": "to garnish",
+      "unit": ""
+    }
+  ],
+  "sub_recipe": null,
+  "steps": [
+    "Add 25 g Chai Latte Masala base and 150 ml milk to a steaming pitcher.",
+    "Steam until smooth and 60 to 65°C.",
+    "Pour into an 8 oz cup, leaving 10 ml headroom.",
+    "Top with whipped cream, dust with cinnamon and place one star anise on top."
+  ],
+  "products": [
+    "chai-latte-masala-500g"
+  ],
+  "tags": [],
+  "published_at": "2026-12-24",
+  "updated_at": "2026-12-24"
+}
