@@ -210,6 +210,16 @@ html .tbb [data-chip] {
   white-space: nowrap;
 }
 
+/* On a phone a chip is pressed with a thumb: 44 px, the size of the header icons. */
+@media (max-width: 767px) {
+  html .tbb button[aria-pressed],
+  html .tbb [data-chip] {
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 16px !important;
+  }
+}
+
 html .tbb button[aria-pressed="true"],
 html .tbb [data-chip][data-active] {
   border-color: var(--ds-ink) !important;

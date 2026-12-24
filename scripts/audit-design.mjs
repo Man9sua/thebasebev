@@ -94,7 +94,8 @@ function inPage() {
     const s = getComputedStyle(el);
     const h = Math.round(el.getBoundingClientRect().height);
     const issues = [];
-    if (h !== 36) issues.push(`height ${h}`);
+    // 36 px with a mouse, 44 px on a phone where a thumb presses it (design-system.css).
+    if (h !== (window.innerWidth <= 767 ? 44 : 36)) issues.push(`height ${h}`);
     if (s.fontSize !== "14px") issues.push(`font ${s.fontSize}`);
     if (s.textTransform !== "none") issues.push(s.textTransform);
     if (px(s.borderTopLeftRadius) < 100) issues.push(`radius ${s.borderTopLeftRadius}`);

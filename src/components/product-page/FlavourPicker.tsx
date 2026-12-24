@@ -3,7 +3,6 @@
 import { LINE_KEYWORDS } from "@/data/line-keywords";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { useCart } from "@/components/cart/useCart";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -32,7 +31,7 @@ export type FlavourOption = {
 };
 
 // The words around the choice. The English page uses the defaults, a translated page passes its own.
-export type PickerText = Record<"arrives" | "stock" | "elsewhere" | "flavour" | "per" | "details" | "packs" | "less" | "more" | "add" | "buy" | "distributor" | "vat", string> & { amounts?: typeof PACK_AMOUNT_TEXT };
+export type PickerText = Record<"arrives" | "stock" | "elsewhere" | "abroad" | "onRequest" | "askPrice" | "sample" | "flavour" | "per" | "details" | "packs" | "less" | "more" | "add" | "buy" | "distributor" | "vat", string> & { amounts?: typeof PACK_AMOUNT_TEXT };
 
 type Props = { text?: PickerText; locale?: string; line: string; lineName: string; options: readonly FlavourOption[]; pack: string; portion: string; act: string; dark: string; hero: string };
 
@@ -43,6 +42,7 @@ const localArrival = (text: PickerText, locale: string) => text.arrives.replace(
   new Intl.DateTimeFormat(locale, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(deliveryEstimate().date));
 const english = (portion: string): PickerText => ({
   arrives: "", stock: SITE_FACTS.stockDelivery, elsewhere: "UAE price. Other countries order through a distributor",
+  abroad: "Sold by our distributor in your country", onRequest: "Price on request", askPrice: "Get price on WhatsApp", sample: "Get a free sample",
   flavour: "Flavour", per: `{price} per ${portion}`, details: "Details", packs: "Number of packs", less: "One pack less", more: "One pack more",
   add: "Add to cart", buy: "Buy now", distributor: "Find your distributor",
   vat: `Prices include VAT. ${SITE_FACTS.delivery.uae.split(". ")[0].replace(/\.$/, "")}.`,
@@ -55,7 +55,6 @@ export function FlavourPicker({ line, lineName, options, pack, portion, act, dar
   const amountText = text?.amounts ?? PACK_AMOUNT_TEXT;
   const group = useId();
   const router = useRouter();
-  const cart = useCart();
   const useCountry = useCountryCode();
   const buying = useCountry === "AE" && options.some((item) => item.price);
   const delivery = useSyncExternalStore(never, () => (text ? localArrival(text, locale) : arrival()), () => words.stock);
@@ -107,7 +106,7 @@ export function FlavourPicker({ line, lineName, options, pack, portion, act, dar
       <div className={styles.choose}>
         <h3>{title}</h3>
         {option.note && <p className={styles.note}>{option.note}</p>}
-        <p className={styles.delivery}>{buying ? delivery : ask ? "Price on request" : option.price ? words.elsewhere : "Sold by our distributor in your country"}</p>
+        <p className={styles.delivery}>{buying ? delivery : ask ? words.onRequest : option.price ? words.elsewhere : words.abroad}</p>
 
         <fieldset className={styles.options}>
           <legend className="tbb-visually-hidden">{words.flavour}</legend>
@@ -137,15 +136,15 @@ export function FlavourPicker({ line, lineName, options, pack, portion, act, dar
                 <a className={`${act} ${dark} ${styles.main} ${styles.wide}`} target="_blank" rel="noopener noreferrer" data-track="whatsapp"
                   href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(palletMessage(option.name, quantity, option.href.startsWith("/ae") ? option.href : `/ae${option.href}`))}`}>{amountText.ask}</a>
               ) : <>
-              <button type="button" data-cart-add className={`${act} ${dark} ${styles.main}`} disabled={!cart.ready} onClick={() => add("line_picker")}>{words.add}</button>
-              <button type="button" className={`${act} ${styles.now}`} disabled={!cart.ready} data-fab-avoid
-                onClick={() => { if (readyToBuy({ line, flavour: option.flavour, name: option.name }, quantity, cart.items)) router.push(CHECKOUT_HREF); }}>{words.buy}</button>
+              <button type="button" data-cart-add className={`${act} ${dark} ${styles.main}`} onClick={() => add("line_picker")}>{words.add}</button>
+              <button type="button" className={`${act} ${styles.now}`} data-fab-avoid
+                onClick={() => { if (readyToBuy({ line, flavour: option.flavour, name: option.name }, quantity)) router.push(CHECKOUT_HREF); }}>{words.buy}</button>
               </>}
             </>
           ) : ask ? (
             <>
-              <a href={askHref} className={`${act} ${dark} ${styles.main}`} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-location="line_picker">Get price on WhatsApp</a>
-              <SiteLink href="/request-samples" className={`${act} ${styles.now}`}>Get a free sample</SiteLink>
+              <a href={askHref} className={`${act} ${dark} ${styles.main}`} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-location="line_picker">{words.askPrice}</a>
+              <SiteLink href="/request-samples" className={`${act} ${styles.now}`}>{words.sample}</SiteLink>
             </>
           ) : <SiteLink href="/find-your-distributor" className={`${act} ${dark} ${styles.main}`}>{words.distributor}</SiteLink>}
         </div>
@@ -156,7 +155,7 @@ export function FlavourPicker({ line, lineName, options, pack, portion, act, dar
       {buying && !pallet && (
         <div className={styles.bar} data-visible={bar || undefined} inert={!bar} data-fab-avoid>
           <p><strong>{title}</strong><span>{option.price}{quantity > 1 && ` × ${quantity}`}</span></p>
-          <button type="button" data-cart-add className={`${act} ${dark}`} disabled={!cart.ready} onClick={() => add("line_bar")}>{words.add}</button>
+          <button type="button" data-cart-add className={`${act} ${dark}`} onClick={() => add("line_bar")}>{words.add}</button>
         </div>
       )}
     </div>

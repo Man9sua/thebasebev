@@ -39,7 +39,7 @@ import { SkuList } from "@/components/sku/SkuList";
 import { LineExtras } from "@/components/sku/LineExtras";
 import { RecipeLinePage, RecipePage, RecipesIndexPage } from "@/components/recipes/RecipePages";
 import { amountText, findRecipe, findRecipeLine, LABELS, RECIPE_LINES, RECIPES, type Recipe } from "@/lib/recipes";
-import { findSkuPage, SKU_PAGES, skuSearchTitle, type SkuPage as SkuPageData } from "@/lib/sku-pages";
+import { findSkuPage, SKU_PAGES, skuSearchDescription, skuSearchTitle, type SkuPage as SkuPageData } from "@/lib/sku-pages";
 import { LegacyPageShell } from "@/components/legacy/LegacyPageShell";
 import { BlogArticlePage } from "@/components/resources/BlogArticlePage";
 import { BlogPage } from "@/components/resources/BlogPage";
@@ -741,7 +741,7 @@ export async function generateMetadata(props: RouteProps): Promise<Metadata> {
   const own = typeof metadata.title === "string" ? metadata.title : (metadata.title as { absolute?: string } | undefined)?.absolute ?? "";
   const sku = findSkuPage(route);
   const title = saudi?.title ?? (sku ? skuSearchTitle(sku.content, "KSA") : own);
-  const description = saudi?.description ?? metadata.description ?? "";
+  const description = saudi?.description ?? (sku ? skuSearchDescription(sku.content, "KSA") : metadata.description ?? "");
   return {
     ...metadata,
     title: { absolute: title },

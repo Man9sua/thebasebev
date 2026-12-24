@@ -86,7 +86,9 @@ function createCartStore(storageKey: string, options: { pricedOnly?: boolean } =
       listeners.add(listener); hydrate();
       return () => { listeners.delete(listener); };
     },
-    getSnapshot: () => state, add, remove, setQuantity, removeSubmitted,
+    getSnapshot: () => state,
+    items() { hydrate(); return state.items; },
+    add, remove, setQuantity, removeSubmitted,
     clear() { if (typeof window !== "undefined") persist([]); },
   };
 }
@@ -96,6 +98,7 @@ const sampleCart = createCartStore("thebase:sample-cart:v1");
 export const subscribeCart = cart.subscribe;
 export const getCartSnapshot = cart.getSnapshot;
 export const getCartServerSnapshot = () => SERVER_STATE;
+export const readCartItems = cart.items;
 export const addCartItem = cart.add;
 export const setCartItemQuantity = cart.setQuantity;
 export const removeCartItem = cart.remove;
