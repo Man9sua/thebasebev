@@ -1,5 +1,6 @@
 // The menu builder: what a drink needs behind the bar, a balanced pick, and the menu as a link.
 // Everything here is plain data in, plain data out, so the page and the tests read the same rules.
+import { UAE_VAT_RATE_BPS } from "./uae-terms";
 
 export type MenuDrink = {
   id: string;
@@ -16,6 +17,8 @@ export type MenuDrink = {
   ounces: number | null;
   /** Price of one gram of the base in fils, without VAT. Null when the line is not sold online. */
   gramPrice: number | null;
+  /** Names of the other lines the recipe takes a base from. A drink of two bases needs samples of both. */
+  also?: readonly string[];
 };
 
 export const TOOLS = [
@@ -24,9 +27,21 @@ export const TOOLS = [
   { id: "blender", letter: "b", name: "Blender" },
   { id: "shaker", letter: "k", name: "Shaker" },
   { id: "frother", letter: "f", name: "Hand frother or whisk" },
+  { id: "pantry", letter: "p", name: "Syrups, purées, fresh fruit" },
 ] as const;
 export type Tool = (typeof TOOLS)[number]["id"];
 export type Kind = "hot" | "iced" | "blended";
+
+// Milk, water, ice and espresso stand on every coffee bar, and a second base or a cold foam comes from us.
+// Anything else in a recipe (a syrup, a purée, fruit, biscuits) has to be bought for it. A dusting or a pinch does not count.
+const onEveryBar = (item: string) => /^(cold |hot |steamed )?milk$|^(hot |cold |sparkling |still )?water\b|^ice( cubes)?$|espresso|\bbase\b|cold foam/i.test(item);
+/** What a recipe asks for beyond its base and what every bar has. The first line of a recipe is its base. */
+export const extrasOf = (recipe: { rows: readonly (readonly [string, string])[] }): string[] =>
+  recipe.rows.slice(1).filter(([item, dose]) => !onEveryBar(item) && !/dusting|pinch|to finish|to taste/i.test(dose)).map(([item]) => item);
+
+/** Why a bar cannot make the drink, in the recipe's own words: a machine by its name, the pantry by what the recipe asks for. */
+export const missingFor = (drink: Pick<MenuDrink, "tools" | "rows">, have: readonly Tool[]): string[] =>
+  drink.tools.filter((tool) => !have.includes(tool)).flatMap((tool) => (tool === "pantry" ? extrasOf(drink) : [TOOLS.find((item) => item.id === tool)!.name])).map((item) => item.toLowerCase());
 
 /** What the recipe needs besides a spoon, a cup and hot water. Read from the recipe's own words. */
 export function toolsOf(recipe: { rows: readonly (readonly [string, string])[]; method: string }): Tool[] {
@@ -35,8 +50,9 @@ export function toolsOf(recipe: { rows: readonly (readonly [string, string])[]; 
   if (/steam/.test(words)) needs.push("steam");
   if (/espresso/.test(words)) needs.push("espresso");
   if (/blend/.test(words)) needs.push("blender");
-  if (/shake/.test(words)) needs.push("shaker");
+  if (/\bshak/.test(words)) needs.push("shaker");
   if (/whisk|foam/.test(words)) needs.push("frother");
+  if (extrasOf(recipe).length) needs.push("pantry");
   return needs;
 }
 
@@ -144,4 +160,13 @@ export function inCup(drink: MenuDrink, size: number): { serve: string; rows: re
 export function baseCost(drink: MenuDrink, size: number): number | null {
   const grams = /^(\d+(?:\.\d+)?) g$/.exec(inCup(drink, size).rows[0]?.[1] ?? "");
   return grams && drink.gramPrice ? Math.round(Number(grams[1]) * drink.gramPrice) : null;
+}
+
+/** The same serving with VAT, rounded half up to the fils as the checkout rounds it. */
+export const withVatFils = (fils: number) => fils + Math.round((fils * UAE_VAT_RATE_BPS) / 10_000);
+
+/** "AED 1.78 ex VAT (AED 1.87 incl. VAT)": the base in a cup as the bar counts it, then as it pays. */
+export function costLabel(fils: number): string {
+  const money = (amount: number) => `AED\u00a0${(amount / 100).toFixed(2)}`;
+  return `${money(fils)} ex VAT (${money(withVatFils(fils))} incl. VAT)`;
 }

@@ -62,6 +62,8 @@ html :global(.tbb) .note { margin-top: 18px !important; color: var(--soft); font
 /* A grid, not a wrapping row: each link keeps its place when the web font replaces the fallback. */
 .jump { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 18px; max-width: 1000px; margin-top: 6px; font-size: 16px; }
 html :global(.tbb) .jump a { padding: 6px 0; color: #0e0e0e; text-decoration: underline !important; text-decoration-color: #b9b2ac !important; text-underline-offset: 4px; }
+/* A finger needs 44 px of height on a phone. */
+@media (max-width: 899px) { html :global(.tbb) .jump a { padding: 9px 0; } }
 .prices { padding-bottom: 0; scroll-margin-top: 110px; }
 html :global(.tbb) .prices h2 a { color: inherit; text-decoration: none !important; }
 /* Fixed columns: the table does not move sideways when the font or the currency arrives. */
@@ -76,3 +78,13 @@ html :global(.tbb) .prices h2 a { color: inherit; text-decoration: none !importa
   html :global(.tbb) .prices :is(th, td) { width: auto; padding: 0 !important; border: 0 !important; }
   .prices td::before { content: attr(data-label) ": "; color: var(--soft); }
 }
+
+/* Solutions: tasks of a bar, each with drinks and the lines that answer it. */
+.jump.tasks { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.task > * { min-width: 0; max-width: 100%; }
+.task ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; max-width: 1000px; }
+.task ul.wide { grid-template-columns: minmax(0, 1fr); }
+.links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; }
+html :global(.tbb) .links a { margin: 0 !important; }
+.task { scroll-margin-top: 90px; }
+@media (max-width: 699px) { .task ul { grid-template-columns: minmax(0, 1fr); } }

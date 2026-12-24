@@ -15,6 +15,7 @@ import { DistributorFinderPage } from "@/components/distributor-finder/Distribut
 import { ComparePage } from "@/components/business/ComparePage";
 import { ChainsPage } from "@/components/business/ChainsPage";
 import { HorecaPage } from "@/components/business/HorecaPage";
+import { SolutionsPage } from "@/components/business/SolutionsPage";
 import { PricesPage } from "@/components/business/PricesPage";
 import { StoryPage } from "@/components/business/StoryPage";
 import { SegmentPage } from "@/components/business/SegmentPage";
@@ -353,6 +354,7 @@ const CRUMB_NAMES: Record<string, string> = {
   ...Object.fromEntries(SEGMENTS.map((segment) => [segment.route, segment.crumb])),
   "/factory": "Factory",
   "/horeca": "HoReCa",
+  "/solutions": "Solutions",
   "/our-story": "Our story",
   "/my-menu": "Recipe cards",
   "/menu-check": "Menu check",
@@ -519,6 +521,7 @@ const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/base-vs-syrup-vs-scratch": { body: () => <ComparePage /> },
   "/factory": { body: () => <FactoryPage /> },
   "/horeca": { body: () => <HorecaPage /> },
+  "/solutions": { body: () => <SolutionsPage /> },
   "/our-story": { body: () => <StoryPage /> },
   "/masterclasses": { body: () => <MasterclassesPage /> },
   "/my-menu": { body: () => <MyMenuPage /> },

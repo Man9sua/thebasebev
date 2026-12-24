@@ -36,6 +36,23 @@ export function HorecaPage() {
         </div>
       </section>
 
+      <section className={shared.section} aria-labelledby="hr-range">
+        <div className={shared.head}><h2 id="hr-range">Twelve of our {SITE_FACTS.productLines} product lines</h2><p>These twelve come in the same 500 g pouch, so the shelf behind the bar stays in order.</p></div>
+        <div className={styles.life}>
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized picture */}
+            <img src="/images/story/range-1-1312.webp" srcSet="/images/story/range-1-750.webp 750w, /images/story/range-1-1312.webp 1312w" sizes="(max-width: 899px) 100vw, 46vw" width={1312} height={984} alt="The Base pouches: Milkshake, Sugar Syrup, Chocolate, Cordial, Matcha and Raf" loading="lazy" decoding="async" />
+            <figcaption>Milkshake, Sugar Syrup, Chocolate, Cordial, Matcha and Raf</figcaption>
+          </figure>
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized picture */}
+            <img src="/images/story/range-2-1312.webp" srcSet="/images/story/range-2-750.webp 750w, /images/story/range-2-1312.webp 1312w" sizes="(max-width: 899px) 100vw, 46vw" width={1312} height={984} alt="The Base pouches: Chai Latte, Iced Tea, Frappe, Cream Latte, Jam and Vending" loading="lazy" decoding="async" />
+            <figcaption>Chai Latte, Iced Tea, Frappe, Cream Latte, Jam and Vending</figcaption>
+          </figure>
+        </div>
+        <SiteLink href="/shop" className={base.more}>See all {SITE_FACTS.productLines} product lines</SiteLink>
+      </section>
+
       <section className={shared.section} aria-labelledby="hr-same">
         <div className={shared.head}><h2 id="hr-same">What every kitchen and bar gets</h2></div>
         <div className={`${base.cards} ${styles.files} ${styles.four}`}>

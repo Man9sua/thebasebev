@@ -4,8 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import base from "@/components/about/AboutPage.module.css";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
-import { baseCost, buildMenu, canMake, inCup, nextDrink, SIZES, COLOURS, EMPTY_MENU, readMenu, TEMPLATES, TOOLS, writeMenu, type Kind, type MenuDrink, type MenuState, type Mood, type Template, type Tool } from "@/lib/my-menu";
-import { UAE_VAT_MULTIPLIER } from "@/lib/uae-terms";
+import { baseCost, buildMenu, canMake, costLabel, inCup, missingFor, nextDrink, withVatFils, SIZES, COLOURS, EMPTY_MENU, readMenu, TEMPLATES, TOOLS, writeMenu, type Kind, type MenuDrink, type MenuState, type Mood, type Template, type Tool } from "@/lib/my-menu";
 import styles from "./MyMenu.module.css";
 import { drawStory } from "./story-image";
 
@@ -65,7 +64,7 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
   const lines = [...new Set(drinks.map((drink) => drink.line))];
   const possible = drinks.filter((drink) => canMake(drink, menu.have));
   const cards = drinks.filter((drink) => menu.picked.includes(drink.id));
-  const bases = [...new Set(cards.map((drink) => drink.line))];
+  const bases = [...new Set(cards.flatMap((drink) => [drink.line, ...(drink.also ?? [])]))];
   const toggle = (id: string) => change({ picked: menu.picked.includes(id) ? menu.picked.filter((item) => item !== id) : [...menu.picked, id] });
   const toggleTool = (tool: Tool) => {
     const have = menu.have.includes(tool) ? menu.have.filter((item) => item !== tool) : [...menu.have, tool];
@@ -128,11 +127,14 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
 
         <section className={styles.step} aria-labelledby="menu-tools">
           <h2 id="menu-tools">1. What is on your bar</h2>
-          <div className={styles.chips}>
-            {TOOLS.map((tool) => (
-              <label key={tool.id}><input type="checkbox" checked={menu.have.includes(tool.id)} onChange={() => toggleTool(tool.id)} /><span>{tool.name}</span></label>
-            ))}
-          </div>
+          {/* Machines on one row, what is bought for a recipe on the next: the rows never reflow when the font arrives. */}
+          {[TOOLS.filter((tool) => tool.id !== "pantry"), TOOLS.filter((tool) => tool.id === "pantry")].map((row) => (
+            <div key={row[0].id} className={styles.chips}>
+              {row.map((tool) => (
+                <label key={tool.id}><input type="checkbox" checked={menu.have.includes(tool.id)} onChange={() => toggleTool(tool.id)} /><span>{tool.name}</span></label>
+              ))}
+            </div>
+          ))}
           <p className={styles.hint} aria-live="polite">You can make {possible.length} of {drinks.length} drinks. A spoon and hot water are enough for {drinks.filter((drink) => drink.tools.length === 0).length} of them.</p>
         </section>
 
@@ -169,7 +171,7 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
                   return (
                     <label key={drink.id} className={able ? undefined : styles.off}>
                       <input type="checkbox" checked={menu.picked.includes(drink.id)} disabled={!able} onChange={() => toggle(drink.id)} />
-                      <span>{drink.name}<small>{able ? drink.serve : `Needs: ${drink.tools.filter((tool) => !menu.have.includes(tool)).map((tool) => TOOLS.find((item) => item.id === tool)!.name.toLowerCase()).join(", ")}`}</small></span>
+                      <span>{drink.name}<small>{able ? drink.serve : `Needs: ${missingFor(drink, menu.have).join(", ")}`}</small></span>
                     </label>
                   );
                 })}
@@ -251,7 +253,7 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
                   <p>{cup.serve}</p>
                   <dl>{cup.rows.map(([item, dose]) => <div key={item}><dt>{item}</dt><dd>{dose}</dd></div>)}</dl>
                   <p>{drink.method}</p>
-                  {cost !== null && <p className={styles.cost}>Base in this cup: AED {(cost / 100).toFixed(2)} ex VAT (AED {((cost * UAE_VAT_MULTIPLIER) / 100).toFixed(2)} incl. VAT){menuPrice > 0 ? `, ${Math.round((cost * UAE_VAT_MULTIPLIER) / menuPrice)}% of your price` : ""}</p>}
+                  {cost !== null && <p className={styles.cost}>Base in this cup: {costLabel(cost)}{menuPrice > 0 ? `, ${Math.round(withVatFils(cost) / menuPrice)}% of your price` : ""}</p>}
                   <button type="button" className={styles.story} onClick={() => void story(drink)} data-track="menu_story">Save for Stories</button>
                 </article>
               );

@@ -8,7 +8,7 @@ const base = (process.argv[2] || "http://127.0.0.1:3000").replace(/\/$/, "");
 const verbose = process.argv.includes("--verbose");
 export const DESIGN_PAGES = [
   "/ae", "/ae/shop", "/ae/quick-order", "/ae/matcha", "/ae/chocolate", "/ae/matcha/matcha-classic-500g",
-  "/ae/recipes", "/ae/recipes/iced-hojicha-cheese-cream", "/ae/contacts", "/ae/faq", "/ae/delivery-returns", "/ae/showroom", "/ae/for-chains", "/ae/for-coffee-shops", "/ae/for-hotels", "/ae/retail", "/ae/prices", "/ae/for-restaurants", "/ae/horeca", "/ae/our-story", "/ae/factory", "/ae/masterclasses", "/ae/downloads", "/ae/base-vs-syrup-vs-scratch", "/ae/resources/tools", "/ae/menu-check", "/ae/chain-calculator", "/ae/request-samples", "/ae/my-menu", "/ae/ru/private-labeling", "/ae/garnish",
+  "/ae/recipes", "/ae/recipes/iced-hojicha-cheese-cream", "/ae/contacts", "/ae/faq", "/ae/delivery-returns", "/ae/showroom", "/ae/for-chains", "/ae/for-coffee-shops", "/ae/solutions", "/ae/for-hotels", "/ae/retail", "/ae/prices", "/ae/for-restaurants", "/ae/horeca", "/ae/our-story", "/ae/factory", "/ae/masterclasses", "/ae/downloads", "/ae/base-vs-syrup-vs-scratch", "/ae/resources/tools", "/ae/menu-check", "/ae/chain-calculator", "/ae/request-samples", "/ae/my-menu", "/ae/ru/private-labeling", "/ae/garnish",
   "/ae/distributors", "/ae/rnd", "/ae/about-us", "/ae/private-labeling", "/ae/flavour-house", "/checkout",
   // A sellable flavour whose pack shot is not taken yet: it is indexable, so its
   // one-column layout has to hold up at every width like any other page.

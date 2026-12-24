@@ -71,6 +71,7 @@ const COLUMNS = [
   ] },
   { title: "For business", links: [
     { label: "HoReCa", href: "/horeca" },
+    { label: "Solutions", href: "/solutions" },
     { label: "Coffee shops", href: "/for-coffee-shops" },
     { label: "Restaurants", href: "/for-restaurants" },
     { label: "Hotels", href: "/for-hotels" },

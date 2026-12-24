@@ -204,7 +204,7 @@ if (controlledRoutes.length !== expectedControlledRoutes) {
   );
 }
 // 79 aliases of the first site, plus the seven old sections Search Console reported as missing in December 2026.
-if (redirectRows.length !== 86 + publicRoutePaths.length) throw new Error(`Expected ${86 + publicRoutePaths.length} redirects, received ${redirectRows.length}.`);
+if (redirectRows.length !== 85 + publicRoutePaths.length) throw new Error(`Expected ${85 + publicRoutePaths.length} redirects, received ${redirectRows.length}.`);
 
 const workerSource = fs.readFileSync("worker.ts", "utf8");
 if (!["legacy-route-redirects.json", "public-route-paths.json"].every((manifest) => nextConfig.includes(manifest) && workerSource.includes(manifest))) {
