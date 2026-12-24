@@ -26,7 +26,7 @@ html :global(.tbb) .steps .give { color: #fff; }
 .batch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 64px; align-items: center; padding: 40px; border-radius: 24px; background: #fff; }
 .inputs { display: grid; gap: 20px; }
 .inputs label, .fields label:not(.consent) { display: grid; align-content: start; gap: 8px; min-width: 0; font-size: 16px; }
-.inputs :is(input, select), .fields :is(input:not([type="checkbox"]), select, textarea) { width: 100%; box-sizing: border-box; min-height: 48px; padding: 11px 16px; border: 1px solid #8b8683; border-radius: 16px; background: #fff; color: #000; font: inherit; }
+.inputs :is(input, select), .fields :is(input:not([type="checkbox"]), select, textarea) { width: 100%; box-sizing: border-box; min-height: 48px; padding: 11px 16px; border: 1px solid #8b8683; border-radius: 16px; background: #fff; color: #0e0e0e; font: inherit; }
 .inputs :is(input, select):focus-visible, .fields :is(input, select, textarea):focus-visible { outline: 3px solid #000; outline-offset: 2px; }
 .answer { display: grid; justify-items: start; gap: 10px; }
 .lasts { display: grid; gap: 16px; width: 100%; margin: 0; }

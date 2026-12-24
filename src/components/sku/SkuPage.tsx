@@ -29,7 +29,7 @@ import { UAE_DELIVERY_FEE_LABEL, UAE_DELIVERY_TERMS, UAE_FREE_DELIVERY_FROM_LABE
 
 // Company facts that hold for every SKU; they fill the FAQ up to four questions.
 const FACT_FAQ = [
-  { q: "Is there a minimum order?", a: `This product ships from one pack. ${SITE_FACTS.newProductMinimum} developed for your brand, with production lead time from 15 days.` },
+  SITE_FACTS.minimumOrderFaq,
   { q: "How much is delivery in the UAE?", a: `${UAE_DELIVERY_FEE_LABEL} per order, free from ${UAE_FREE_DELIVERY_FROM_LABEL}.` },
   { q: "Which certificates do you have?", a: `${SITE_FACTS.certificates.join(", ")}. Made in our own factory in the UAE.` },
   { q: "Can I get a sample first?", a: "Yes. Samples for cafés are free. Ask on WhatsApp or visit the showroom in Al Quoz, Mon to Sat 9:00 to 18:00." },
@@ -125,7 +125,7 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
       </nav>
 
       <section className={`${styles.top} ${drinkLead && extra.length === 0 ? styles.topDrink : ""} ${noPhotos ? styles.topTextOnly : ""}`}>
-        <div className={styles.gallery} aria-label="Product photos">
+        <div className={styles.gallery} role="group" aria-label="Product photos" tabIndex={0}>
           {front || drinkLead ? (
             <SkuGallery
               key={page.path}

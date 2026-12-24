@@ -1,5 +1,5 @@
 /* Same ground, type and buttons as the drink line pages. */
-.page { --soft: #4b4340; --gap: 72px; padding-top: calc(var(--tbb-header-h, 72px) + var(--tbb-market-prompt-height, 0px)); overflow-x: clip; background: #f8f7f5; color: #111; font-family: var(--ds-font); }
+.page { --soft: #4b4340; --gap: 72px; padding-top: calc(var(--tbb-header-h, 72px) + var(--tbb-market-prompt-height, 0px)); overflow-x: clip; background: #f8f7f5; color: #0e0e0e; font-family: var(--ds-font); }
 .page > section[class] { scroll-margin-top: 96px; }
 html :global(.tbb) .page h2 { margin: 0 !important; font-size: var(--ds-h2) !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: 0 !important; text-transform: none !important; text-wrap: balance; }
 html :global(.tbb) .page h3 { margin: 0 !important; font-size: var(--ds-h3) !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: 0 !important; text-transform: none !important; }
@@ -15,8 +15,8 @@ html :global(.tbb) .intro .lead { margin-top: 16px !important; font-size: var(--
 html .page .act { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; padding: 0 28px; border-radius: 999px; font: 600 15px/1.2 var(--ds-font); letter-spacing: 0; text-transform: none; text-decoration: none; white-space: nowrap; }
 html .page .act:focus-visible, html .page .more:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
 html .page .dark { background: #000; color: #fff; }
-html .page .light { border: 1.5px solid #000; background: transparent; color: #000; }
-html :global(.tbb) .page .more { display: inline-block; padding: 8px 0; color: #000; font-size: 16px; font-weight: 600; text-decoration: underline !important; text-underline-offset: 4px; }
+html .page .light { border: 1.5px solid #000; background: transparent; color: #0e0e0e; }
+html :global(.tbb) .page .more { display: inline-block; padding: 8px 0; color: #0e0e0e; font-size: 16px; font-weight: 600; text-decoration: underline !important; text-underline-offset: 4px; }
 
 .story { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); gap: 32px 64px; align-items: center; padding: var(--gap) var(--ds-page-pad); }
 .story > img { display: block; width: 100%; height: auto; border-radius: 24px; }

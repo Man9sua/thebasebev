@@ -15,4 +15,8 @@ export const LINE_KEYWORDS: Readonly<Record<string, string>> = {
   tea: "instant tea powder",
   vending: "vending machine powder",
   garnish: "freeze-dried fruit garnish",
+  jam: "fruit jam base",
+  puree: "fruit purée",
+  sauce: "caramel and chocolate sauce",
+  "colour-collection": "pure matcha, ube and butterfly pea powder",
 };

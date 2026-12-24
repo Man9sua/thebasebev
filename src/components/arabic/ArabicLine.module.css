@@ -5,3 +5,12 @@
 .steps { margin: 0; padding-inline-start: 24px; line-height: 1.8; }
 .steps li + li { margin-top: 8px; }
 .question + .question { margin-top: 24px; }
+
+/* The product next to the heading: a column on a phone, beside the text from a tablet up. */
+.top picture { display: block; max-width: 420px; }
+.top img { display: block; width: 100%; height: auto; border-radius: 16px; }
+@media (min-width: 900px) {
+  .top { grid-template-columns: minmax(0, 1fr) 380px; column-gap: 48px; align-items: start; }
+  .top > :not(picture) { grid-column: 1; }
+  .top picture { grid-column: 2; grid-row: 1 / span 4; }
+}

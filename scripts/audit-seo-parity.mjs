@@ -235,8 +235,8 @@ const H1_NOT_PRESERVED = new Map([
   }],
   ["/resources", {
     h1: "Resources for HORECA Professionals",
-    target: "Resources",
-    reason: "Supplied Resources hub uses the shorter Resources heading; existing article URLs and metadata are preserved",
+    target: "Resources for cafés and baristas",
+    reason: "The hub heading names its readers; existing article URLs and metadata are preserved",
   }],
   [
     "/rnd",

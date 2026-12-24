@@ -116,9 +116,53 @@ test("the menu builder: equipment from the recipe, a balanced shuffle, and a lin
   assert.ok(spoon.length > 0 && spoon.every((id) => canMake(MENU_DRINKS.find((drink) => drink.id === id)!, [])));
   assert.ok(buildMenu(MENU_DRINKS, all, "hot", 6, random).every((id) => MENU_DRINKS.find((drink) => drink.id === id)!.kind === "hot"));
 
-  const state = { picked: [byName("Hot Chocolate").id, byName("Iced Tea").id], cafe: "Café Noor & Co", template: "colour" as const, colour: 3, have: ["steam", "shaker"] as const };
+  // One drink at a time: every press gives another drink of the kind, and only what the bar can make.
+  const { nextDrink } = await import("../src/lib/my-menu");
+  const first = nextDrink(MENU_DRINKS, [], "iced", null, random)!;
+  const second = nextDrink(MENU_DRINKS, [], "iced", first, random)!;
+  assert.notEqual(first, second);
+  assert.ok([first, second].every((id) => MENU_DRINKS.find((drink) => drink.id === id)!.kind === "iced" && canMake(MENU_DRINKS.find((drink) => drink.id === id)!, [])));
+  assert.equal(nextDrink(MENU_DRINKS, [], "blended", null, random), null);
+
+  // A larger cup: the doses grow in proportion, words stay, and a recipe with no size is left as tested.
+  const { baseCost, inCup, scaleDose } = await import("../src/lib/my-menu");
+  assert.equal(scaleDose("200 ml", 1.5), "300 ml");
+  assert.equal(scaleDose("20 g", 1.5), "30 g");
+  assert.equal(scaleDose("20–25 ml", 2), "40–50 ml");
+  assert.equal(scaleDose("6 leaves", 2), "6 leaves");
+  const latte = byName("Hot Matcha Latte");
+  assert.deepEqual(inCup(latte, 12), { serve: "Hot, 12 oz", rows: [["Classic base", "30 g"], ["Milk", "300 ml"]], scaled: true });
+  assert.equal(inCup(latte, 8).scaled, false);
+  assert.equal(inCup(byName("Hot Tea"), 16).scaled, false);
+  // The base in a bigger cup costs more, by the same proportion.
+  assert.ok(Math.abs((baseCost(latte, 12) ?? 0) - (baseCost(latte, 0) ?? 0) * 1.5) <= 1);
+  assert.ok((baseCost(latte, 0) ?? 0) > 50);
+
+  const state = { picked: [byName("Hot Chocolate").id, byName("Iced Tea").id], cafe: "Café Noor & Co", template: "colour" as const, colour: 3, have: ["steam", "shaker"] as const, size: 12 };
   assert.deepEqual(readMenu(`#${writeMenu(state, MENU_DRINKS)}`, MENU_DRINKS), state);
   assert.equal(writeMenu(EMPTY_MENU, MENU_DRINKS), "");
   // A link someone edited by hand cannot put anything on the page that the page does not know.
   assert.deepEqual(readMenu("#d=zzzz.<script>&t=neon&c=99&e=xyz", MENU_DRINKS), { ...EMPTY_MENU, have: [] });
+});
+
+test("a translated page is served with its own language on the document", async () => {
+  // @ts-expect-error -- the build helper is native ESM JavaScript.
+  const { documentLanguage, withDocumentLanguage } = await import("../scripts/document-language.mjs");
+  for (const [file, language] of [["ae/ar.html", "ar"], ["ae/ar/matcha.html", "ar"], ["sa/ar/contacts.html", "ar"], ["ae/ru/chocolate.html", "ru"], ["ae/ms.html", "ms"], ["ae/fr/matcha.html", "fr"]] as const) {
+    assert.equal(documentLanguage(file), language, file);
+    assert.match(withDocumentLanguage(file, '<!DOCTYPE html><html lang="en" class="x">'), new RegExp(`<html lang="${language}" class="x">`));
+  }
+  // English pages, and addresses that only look like a language (/ae/tea, /ae/rnd), stay English.
+  for (const file of ["ae.html", "ae/matcha.html", "sa/chocolate.html", "ae/tea.html", "ae/rnd.html", "ae/resources/blog.html"]) {
+    assert.equal(documentLanguage(file), null, file);
+    assert.equal(withDocumentLanguage(file, '<html lang="en">'), '<html lang="en">');
+  }
+});
+
+test("an article that names no product still leads to three product lines", async () => {
+  const { catalogueLinks } = await import("../src/data/reading-links");
+  const links = catalogueLinks("/resources/blog/ship-it-dry-not-wet");
+  assert.equal(links.length, 3);
+  assert.equal(new Set(links.map((link) => link.href)).size, 3);
+  assert.deepEqual(links, catalogueLinks("/resources/blog/ship-it-dry-not-wet"));
 });

@@ -23,6 +23,11 @@ export const SITE_FACTS = {
   minimumOrder: "Order from one pack",
   newProductMinimum: "Minimum order 500 kg per new product",
   newProductMinimumShort: "500 kg per new product",
+  // The one answer to "What is the minimum order?" on every page. Edit it here, never in a page.
+  minimumOrderFaq: {
+    q: "What is the minimum order?",
+    a: "Catalogue products ship from one pack. Our base in your pack: from 300 pouches per flavour with your sticker. A new flavour made only for you: from 500 kg.",
+  },
   annualProduction: "3,000 tons annual production",
   annualProductionValue: "3,000 tons",
   launchTime: "Launch from 15 days",

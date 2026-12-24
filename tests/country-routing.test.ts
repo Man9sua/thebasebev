@@ -413,7 +413,7 @@ test("addresses Search Console reported as missing redirect to a page that exist
   const translated = new Set(["", ...translatedPages.pages, ...translatedPages.lines.map((line) => lines[line] ?? `/${line}`)]);
   const exists = (path: string) => {
     const route = path.replace(/^\/ae/, "") || "/";
-    const language = /^\/(ar|ru|ms)(\/.*)?$/.exec(route);
+    const language = /^\/(ar|ru|ms|fr|vi|th)(\/.*)?$/.exec(route);
     return language ? translated.has(language[2] ?? "") : (publicRoutes as string[]).includes(route);
   };
   const worker = workerForTest();

@@ -67,7 +67,7 @@ export function LeadForm({ id = "form860957415", title = "What can we make toget
         </button>
       </div>
       <div className={`js-successbox t-form__successbox ${styles.success}`} style={{ display: "none" }}>
-        Thank you. Your enquiry has been sent to The Base team.
+        Thank you. We have your message and reply within one business day.
       </div>
     </form>
   );

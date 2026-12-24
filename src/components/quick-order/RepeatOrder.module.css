@@ -1,10 +1,10 @@
 .card { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; box-sizing: border-box; margin-top: 24px; padding: 20px 24px; border-radius: 20px; background: #fff; }
 html :global(.tbb) .title { margin: 0 !important; font-size: 20px !important; font-weight: 700 !important; line-height: 1.25 !important; text-transform: none !important; }
 html :global(.tbb) .lines, html :global(.tbb) .sum, html :global(.tbb) .missing { margin: 6px 0 0 !important; font-size: 16px; line-height: 1.45 !important; color: #4b4340; }
-html :global(.tbb) .sum > span { color: #000; font-weight: 700; }
+html :global(.tbb) .sum > span { color: #0e0e0e; font-weight: 700; }
 .side { display: flex; flex: none; align-items: center; gap: 8px; }
 .side button:disabled { cursor: default; }
-.undo { order: -1; min-height: 44px; padding: 0 12px; border: 0; background: none; color: #000; font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.undo { order: -1; min-height: 44px; padding: 0 12px; border: 0; background: none; color: #0e0e0e; font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 /* In the profile panel: stacked at every width, and the next step is Checkout. */
 .compact { flex-direction: column; align-items: stretch; margin-top: 0; padding: 18px; }
 .compact .side { flex-wrap: wrap; }

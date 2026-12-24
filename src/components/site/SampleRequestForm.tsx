@@ -70,7 +70,7 @@ export function SampleRequestForm() {
       </div>
 
       <div className={`js-successbox t-form__successbox ${styles.success}`} style={{ display: "none" }}>
-        Thank you. Your request has been sent to The Base team.
+        Thank you. We have your request and reply within one business day on WhatsApp or email.
       </div>
     </form>
   );

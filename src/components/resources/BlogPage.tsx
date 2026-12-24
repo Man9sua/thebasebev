@@ -124,7 +124,7 @@ export function BlogPage({ page = 1, businessPage, posts, topics }: { page?: num
   return (
     <main id="main" className={styles.page} data-blog-page>
       <section className={styles.hero} aria-labelledby="blog-title">
-        <h1 id="blog-title">Blog</h1>
+        <h1 id="blog-title">Blog for café owners and baristas</h1>
         <p>Drink recipes and supply notes for cafés.</p>
       </section>
 

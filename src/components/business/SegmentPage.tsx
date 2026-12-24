@@ -2,6 +2,7 @@ import base from "@/components/about/AboutPage.module.css";
 import { MenuBrief } from "@/components/private-label/MenuBrief";
 import { briefText } from "@/components/private-label/client-text";
 import shared from "@/components/private-label/PrivateLabelPage.module.css";
+import { OBJECTIONS } from "@/content/objections";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { PageAnchor } from "@/components/site/PageAnchor";
 import { SiteLink } from "@/components/site/SiteLink";
@@ -42,13 +43,13 @@ export function SegmentPage({ segment }: { segment: Segment }) {
           <h1 id={id("title")}>{segment.h1}</h1>
           <p className={base.lead}>{segment.lead}</p>
           <div className={base.acts}>
-            <SiteLink href="/request-samples" className={`${base.act} ${base.dark}`}>Get free samples</SiteLink>
+            <SiteLink href="/request-samples" className={`${base.act} ${base.dark}`} data-location={`${segment.id}_hero`}>Get free samples</SiteLink>
             <PageAnchor route={segment.route} target="brief" className={`${base.act} ${base.light}`}>{segment.briefTitle ?? "Tell us about your menu"}</PageAnchor>
           </div>
         </div>
         <picture>
-          <source media="(max-width: 899px)" srcSet={`/images/hero/${segment.image}-phone.webp`} />
-          <img src={`/images/hero/${segment.image}.webp`} alt={segment.imageAlt} fetchPriority="high" decoding="async" />
+          <source media="(max-width: 899px)" srcSet={`/images/hero/${segment.image}-phone.webp`} width={1000} height={1000} />
+          <img src={`/images/hero/${segment.image}.webp`} alt={segment.imageAlt} width={2400} height={1350} fetchPriority="high" decoding="async" />
         </picture>
       </section>
 
@@ -121,6 +122,7 @@ export function SegmentPage({ segment }: { segment: Segment }) {
         <MenuBrief text={briefText(translator("en"))} />
       </section>
 
+      {segment.doubts && <FaqAccordion id={id("doubts")} items={OBJECTIONS} title="Before you put a base on the bar" schema={false} tone="white" />}
       <FaqAccordion id={id("faq")} items={[...segment.faq]} title="Before you write" />
     </main>
   );

@@ -30,7 +30,7 @@
 }
 
 .select option {
-  color: #111;
+  color: #0e0e0e;
 }
 
 /* A thumb needs 44px; the select keeps its look, its box grows. */

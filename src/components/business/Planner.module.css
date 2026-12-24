@@ -7,18 +7,18 @@ html :global(.tbb) .top p { max-width: 640px; margin: 16px 0 0 !important; font-
 .partHead { display: grid; gap: 12px; max-width: 680px; margin-bottom: 28px; }
 .page input[aria-invalid="true"] { border-color: #c20f15; color: #c20f15; }
 .page .field { display: grid; gap: 8px; font-size: 16px; }
-.field input, .menuRow input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 48px; padding: 11px 16px; border: 1px solid #8b8683; border-radius: 16px; background: #fff; color: #000; font: inherit; font-size: 16px; }
+.field input, .menuRow input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 48px; padding: 11px 16px; border: 1px solid #8b8683; border-radius: 16px; background: #fff; color: #0e0e0e; font: inherit; font-size: 16px; }
 .field input:focus-visible, .menuRow input:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; }
 .actions button { cursor: pointer; }
-.page .link { padding: 8px 0; border: 0; background: none; color: #000; font: 600 16px/1.4 var(--ds-font); text-decoration: underline; text-underline-offset: 4px; }
+.page .link { padding: 8px 0; border: 0; background: none; color: #0e0e0e; font: 600 16px/1.4 var(--ds-font); text-decoration: underline; text-underline-offset: 4px; }
 
 .menu { display: grid; gap: 12px; }
 .menuHead, .menuRow { display: grid; grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)) 44px; gap: 12px; align-items: center; }
 .menuHead { color: var(--soft); font-size: 16px; }
 .menuRow label > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .page .remove { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--soft); font-size: 22px; line-height: 1; cursor: pointer; }
-.page .remove:hover { background: #ebe6e0; color: #000; }
+.page .remove:hover { background: #ebe6e0; color: #0e0e0e; }
 
 .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .groups article, .pair article, .board { padding: 32px; border-radius: 24px; background: #fff; }

@@ -12,6 +12,10 @@ export type MenuDrink = {
   method: string;
   tools: readonly Tool[];
   kind: Kind;
+  /** The cup the recipe was tested in, in ounces. Null when the recipe names no size. */
+  ounces: number | null;
+  /** Price of one gram of the base in fils, VAT included. Null when the line is not sold online. */
+  gramPrice: number | null;
 };
 
 export const TOOLS = [
@@ -76,8 +80,10 @@ export const TEMPLATES = ["clean", "dark", "colour"] as const;
 export type Template = (typeof TEMPLATES)[number];
 export const COLOURS = ["#111111", "#e3141b", "#2f7d4f", "#2a4fb5", "#7a4a2b", "#6b3fa0"] as const;
 
-export type MenuState = { picked: readonly string[]; cafe: string; template: Template; colour: number; have: readonly Tool[] };
-export const EMPTY_MENU: MenuState = { picked: [], cafe: "", template: "clean", colour: 0, have: TOOLS.map((tool) => tool.id) };
+export const SIZES = [8, 12, 16] as const;
+/** size 0: every drink in the cup it was tested in. */
+export type MenuState = { picked: readonly string[]; cafe: string; template: Template; colour: number; have: readonly Tool[]; size: number };
+export const EMPTY_MENU: MenuState = { picked: [], cafe: "", template: "clean", colour: 0, have: TOOLS.map((tool) => tool.id), size: 0 };
 
 /** The menu as the part of a link after #. The logo is not in it: a picture stays in the browser it was added in. */
 export function writeMenu(state: MenuState, drinks: readonly MenuDrink[]): string {
@@ -87,6 +93,7 @@ export function writeMenu(state: MenuState, drinks: readonly MenuDrink[]): strin
   if (state.cafe.trim()) params.set("n", state.cafe.trim());
   if (state.template !== "clean") params.set("t", state.template);
   if (state.colour) params.set("c", String(state.colour));
+  if (state.size) params.set("z", String(state.size));
   if (state.have.length < TOOLS.length) params.set("e", TOOLS.filter((tool) => state.have.includes(tool.id)).map((tool) => tool.letter).join("") || "0");
   return params.toString();
 }
@@ -104,5 +111,37 @@ export function readMenu(hash: string, drinks: readonly MenuDrink[]): MenuState 
     template,
     colour: Number.isInteger(colour) && colour > 0 && colour < COLOURS.length ? colour : 0,
     have: letters === null ? EMPTY_MENU.have : TOOLS.filter((tool) => letters.includes(tool.letter)).map((tool) => tool.id),
+    size: SIZES.find((size) => size === Number(params.get("z"))) ?? 0,
   };
+}
+
+/** One drink of a kind the bar can make. Asked again, it gives the next one, so every press shows something new. */
+export function nextDrink(drinks: readonly MenuDrink[], have: readonly Tool[], kind: Kind, current: string | null, random: () => number = Math.random): string | null {
+  const fits = drinks.filter((drink) => drink.kind === kind && canMake(drink, have));
+  if (!fits.length) return null;
+  const now = fits.findIndex((drink) => drink.id === current);
+  return fits[now < 0 ? Math.floor(random() * fits.length) : (now + 1) % fits.length].id;
+}
+
+export const ouncesOf = (serve: string): number | null => { const found = /(\d+) oz/.exec(serve); return found ? Number(found[1]) : null; };
+
+/** "200 ml" for a cup one and a half times larger is "300 ml". Grams round to whole grams, millilitres to 5. Words stay as they are. */
+export function scaleDose(dose: string, factor: number): string {
+  const found = /^(\d+(?:\.\d+)?)(?:–(\d+(?:\.\d+)?))? (g|ml)$/.exec(dose);
+  if (!found || factor === 1) return dose;
+  const round = (value: number) => (found[3] === "ml" && value * factor >= 40 ? Math.round((value * factor) / 5) * 5 : Math.max(1, Math.round(value * factor)));
+  return `${round(Number(found[1]))}${found[2] ? `–${round(Number(found[2]))}` : ""} ${found[3]}`;
+}
+
+/** The drink in the chosen cup. A recipe with no cup size, or already in that cup, comes back as tested. */
+export function inCup(drink: MenuDrink, size: number): { serve: string; rows: readonly (readonly [string, string])[]; scaled: boolean } {
+  if (!size || !drink.ounces || drink.ounces === size) return { serve: drink.serve, rows: drink.rows, scaled: false };
+  const factor = size / drink.ounces;
+  return { serve: drink.serve.replace(`${drink.ounces} oz`, `${size} oz`), rows: drink.rows.map(([item, dose]) => [item, scaleDose(dose, factor)] as const), scaled: true };
+}
+
+/** What the base in one cup costs, in fils. The first line of a recipe is its base. */
+export function baseCost(drink: MenuDrink, size: number): number | null {
+  const grams = /^(\d+(?:\.\d+)?) g$/.exec(inCup(drink, size).rows[0]?.[1] ?? "");
+  return grams && drink.gramPrice ? Math.round(Number(grams[1]) * drink.gramPrice) : null;
 }

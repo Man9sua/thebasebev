@@ -1,4 +1,4 @@
-.page { --accent: #3a2418; --ground: #f8f7f5; --soft: #4b4340; --gap: 72px; padding-top: calc(var(--tbb-header-h, 72px) + var(--tbb-market-prompt-height, 0px)); background: var(--ground); color: #111; font-family: var(--ds-font); }
+.page { --accent: #3a2418; --ground: #f8f7f5; --soft: #4b4340; --gap: 72px; padding-top: calc(var(--tbb-header-h, 72px) + var(--tbb-market-prompt-height, 0px)); background: var(--ground); color: #0e0e0e; font-family: var(--ds-font); }
 
 .hero { margin: 24px var(--ds-page-pad) var(--gap); padding: 56px 48px; border-radius: 24px; background: radial-gradient(ellipse 60% 90% at 20% 40%, #6b3d24, #24140d); color: #fff; }
 html :global(.tbb) .name { margin: 0 !important; font-size: clamp(38px, 3.2vw, 48px) !important; font-weight: 700 !important; line-height: 1.05 !important; }
@@ -18,7 +18,7 @@ html .page .act {
 html .page .act:hover { filter: brightness(1.12); }
 html .page .act:focus-visible { outline: 3px solid #e0a21b; outline-offset: 3px; }
 html .page .dark { border: 1px solid rgb(255 255 255 / 0.2); background: linear-gradient(180deg, #2a1a12, #000); color: #fff; }
-html .page .light { background: #fff; color: #000; }
+html .page .light { background: #fff; color: #0e0e0e; }
 html .page .outline { border: 1.5px solid #fff; background: transparent; color: #fff; }
 
 .section { padding: 0 var(--ds-page-pad) var(--gap); scroll-margin-top: calc(var(--tbb-header-h, 72px) + 24px); }
