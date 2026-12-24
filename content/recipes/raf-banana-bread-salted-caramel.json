@@ -1,0 +1,61 @@
+{
+  "slug": "raf-banana-bread-salted-caramel",
+  "title": "RAF Banana Bread Salted Caramel",
+  "intro": "Banana RAF with a shot of espresso and a touch of salted caramel. The base has no coffee, so the barista controls the espresso.",
+  "image": "/images/recipes/raf-banana-bread-salted-caramel.webp",
+  "image_alt": "Banana bread RAF in a glass cup with whipped cream, cinnamon and a banana chip",
+  "line": "raf-coffee",
+  "drink_type": "latte",
+  "temperature": "hot",
+  "season": [
+    "winter"
+  ],
+  "dairy_free": false,
+  "sugar_free": false,
+  "cup_ml": 237,
+  "prep_time_min": 3,
+  "ingredients": [
+    {
+      "name": "RAF Banana Ice Cream base",
+      "amount": 20,
+      "unit": "g",
+      "product_slug": "raf-coffee-banana-ice-cream-500g"
+    },
+    {
+      "name": "Salted caramel syrup",
+      "amount": 5,
+      "unit": "g",
+      "product_slug": "syrup-salted-caramel-500g"
+    },
+    {
+      "name": "Milk",
+      "amount": 200,
+      "unit": "ml"
+    },
+    {
+      "name": "Espresso",
+      "amount": 20,
+      "unit": "ml"
+    },
+    {
+      "name": "Whipped cream, cinnamon and banana chip",
+      "amount": "to garnish",
+      "unit": ""
+    }
+  ],
+  "sub_recipe": null,
+  "steps": [
+    "Pull 20 ml espresso.",
+    "Add 20 g RAF Banana Ice Cream base, 5 g salted caramel syrup, 200 ml milk and the espresso to a steaming pitcher.",
+    "Steam until smooth and 60 to 65°C.",
+    "Pour into an 8 oz cup, leaving 10 ml headroom.",
+    "Top with whipped cream, a dusting of cinnamon and one banana chip."
+  ],
+  "products": [
+    "raf-coffee-banana-ice-cream-500g",
+    "syrup-salted-caramel-500g"
+  ],
+  "tags": [],
+  "published_at": "2026-12-24",
+  "updated_at": "2026-12-24"
+}

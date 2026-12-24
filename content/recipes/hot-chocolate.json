@@ -1,0 +1,48 @@
+{
+  "slug": "hot-chocolate",
+  "title": "Hot Chocolate",
+  "intro": "The classic café hot chocolate: one base, milk, marshmallows and cocoa. 35 g of base per 8 oz cup.",
+  "image": "/images/recipes/hot-chocolate.webp",
+  "image_alt": "Hot chocolate in a glass cup topped with mini marshmallows and cocoa",
+  "line": "chocolate",
+  "drink_type": "hot_chocolate",
+  "temperature": "hot",
+  "season": [
+    "winter"
+  ],
+  "dairy_free": false,
+  "sugar_free": false,
+  "cup_ml": 237,
+  "prep_time_min": 2,
+  "ingredients": [
+    {
+      "name": "Hot Chocolate base",
+      "amount": 35,
+      "unit": "g",
+      "product_slug": "hot-chocolate-500g"
+    },
+    {
+      "name": "Milk",
+      "amount": 200,
+      "unit": "ml"
+    },
+    {
+      "name": "Mini marshmallows and cocoa",
+      "amount": "to garnish",
+      "unit": ""
+    }
+  ],
+  "sub_recipe": null,
+  "steps": [
+    "Add 35 g Hot Chocolate base and 200 ml milk to a steaming pitcher.",
+    "Steam until smooth and 60 to 65°C.",
+    "Pour into an 8 oz cup, leaving 10 ml headroom.",
+    "Top with mini marshmallows and a dusting of cocoa."
+  ],
+  "products": [
+    "hot-chocolate-500g"
+  ],
+  "tags": [],
+  "published_at": "2026-12-24",
+  "updated_at": "2026-12-24"
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "karak-ginger-chai-latte",
+  "title": "Karak Ginger Chai Latte",
+  "intro": "Karak chai with ginger, steamed with milk in under two minutes. 25 g of base per 8 oz cup.",
+  "image": "/images/recipes/karak-ginger-chai-latte.webp",
+  "image_alt": "Karak ginger chai latte in a clear glass",
+  "line": "chai-latte",
+  "drink_type": "chai",
+  "temperature": "hot",
+  "season": [
+    "all_year"
+  ],
+  "dairy_free": false,
+  "sugar_free": false,
+  "cup_ml": 237,
+  "prep_time_min": 2,
+  "ingredients": [
+    {
+      "name": "Chai Latte Karak Ginger base",
+      "amount": 25,
+      "unit": "g",
+      "product_slug": "chai-latte-karak-ginger-500g"
+    },
+    {
+      "name": "Milk",
+      "amount": 150,
+      "unit": "ml"
+    }
+  ],
+  "sub_recipe": null,
+  "steps": [
+    "Add 25 g Chai Latte Karak Ginger base and 150 ml milk to a steaming pitcher.",
+    "Steam until smooth and 60 to 65°C.",
+    "Pour into an 8 oz cup, leaving 10 ml headroom."
+  ],
+  "products": [
+    "chai-latte-karak-ginger-500g"
+  ],
+  "tags": [],
+  "published_at": "2026-12-24",
+  "updated_at": "2026-12-24"
+}
