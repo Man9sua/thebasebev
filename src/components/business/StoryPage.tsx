@@ -16,8 +16,19 @@ const CHAPTERS = [
 // Where a client can meet the team in person. Dates and places only: no slogans.
 const EVENTS = [
   { name: "Gulfood", place: "Dubai", what: "We exhibit at the largest food trade show of the region and make drinks for visitors at the stand." },
+  { name: "World of Coffee Dubai", place: "Dubai", what: "A stand with a working bar: baristas taste the bases with their own milk and coffee." },
   { name: "HORECA Riyadh", place: "Riyadh", what: "A joint stand with our distributor in Saudi Arabia." },
   { name: "Masterclasses", place: "Dubai and partner cities", what: "Our mixologists teach baristas cold foam, seasonal drinks and menu building, together with our distributors." },
+] as const;
+
+// Our own photos from the stands. Guests are not shown close up.
+const SHOTS = [
+  ["gulfood-stand", "The Base stand at Gulfood in Dubai with visitors at the bar", "Our stand at Gulfood 2026, Dubai"],
+  ["gulfood-bar", "Coffee machine and paper cups at The Base stand", "The bar at the stand: every visitor gets a drink"],
+  ["gulfood-range", "The Base chocolate, chai latte and raf packs on lit shelves", "Part of the range on the stand wall"],
+  ["gulfood-barista", "A barista pours steamed milk into a The Base paper cup", "Drinks are made in front of the guest"],
+  ["coffee-show-barista", "A barista pours a drink in front of shelves with The Base packs", "At World of Coffee Dubai"],
+  ["gulfood-entrance", "Gulfood 2026 sign at the entrance to the exhibition in Dubai", "Gulfood 2026, Dubai"],
 ] as const;
 
 export function StoryPage() {
@@ -71,6 +82,15 @@ export function StoryPage() {
             <img src="/images/about/warehouse-1400.webp" srcSet="/images/about/warehouse-960.webp 960w, /images/about/warehouse-1400.webp 1400w" sizes="(max-width: 899px) 100vw, 46vw" width={1400} height={1050} alt="The Base cartons ready to ship from our UAE warehouse" loading="lazy" decoding="async" />
             <figcaption>Cartons ready to ship from our UAE warehouse</figcaption>
           </figure>
+        </div>
+        <div className={styles.shots}>
+          {SHOTS.map(([file, alt, caption]) => (
+            <figure key={file}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized photo */}
+              <img src={`/images/story/${file}-1200.webp`} srcSet={`/images/story/${file}-640.webp 640w, /images/story/${file}-1200.webp 1200w`} sizes="(max-width: 899px) 50vw, 30vw" width={1200} height={900} alt={alt} loading="lazy" decoding="async" />
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))}
         </div>
         <div className={shared.table}>
           <table>
