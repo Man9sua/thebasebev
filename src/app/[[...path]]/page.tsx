@@ -643,7 +643,7 @@ async function RouteBody({ params }: RouteProps) {
   if (route === "/thank-you-form") {
     return (
       <Shell schema={getLegacyStructuredData(page.file)}>
-        <ThankYouPage />
+        <ThankYouPage market={ownMarketOf((await params).path)} />
       </Shell>
     );
   }
