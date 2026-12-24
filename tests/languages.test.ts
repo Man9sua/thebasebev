@@ -57,6 +57,14 @@ test("every text a translated page shows has a translation", () => {
   }
 });
 
+test("a number and a unit are written the way each language writes them", () => {
+  assert.equal(translator("ru")("30 sec"), "30 сек");
+  assert.equal(translator("ko")("30 sec"), "30초");
+  assert.equal(translator("ja")("18 months"), "18か月");
+  assert.equal(translator("ja")("200 ml"), "200 ml");
+  assert.equal(translator("ko")("<0.5 g"), "<0.5 g");
+});
+
 test("switching the language keeps the page and the country", () => {
   assert.equal(switchLanguage("/kz/matcha", "ru"), "/kz/ru/matcha");
   assert.equal(switchLanguage("/ae/ru/matcha", "ar"), "/ae/ar/matcha");

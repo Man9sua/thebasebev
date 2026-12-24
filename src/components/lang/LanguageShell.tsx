@@ -18,6 +18,7 @@ import { COMPANY } from "@/lib/site-config";
 import { DocumentLanguage } from "./DocumentLanguage";
 import { LanguageCart } from "./LanguageCart";
 import { LanguageLinks } from "./LanguageLinks";
+import { LanguageSelect } from "./LanguageSelect";
 import styles from "./LanguageShell.module.css";
 
 const NAV = [
@@ -49,7 +50,7 @@ export function LanguageShell({ lang, route, children }: { lang: TranslatedLangu
         <SiteLink href={t.href("/")} className={styles.logo} aria-label="The Base"><BrandMarkVertical /></SiteLink>
         <nav className={styles.nav} aria-label={t("Menu")} data-not-a-button>{links}</nav>
         <div className={styles.actions}>
-          <LanguageLinks className={styles.languages} label={t("Language")} />
+          <LanguageSelect className={styles.languages} label={t("Language")} />
           <LanguageCart label={t("Cart")} />
           <details className={styles.menu}>
             <summary aria-label={t("Menu")}><span /><span /><span /></summary>

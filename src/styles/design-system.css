@@ -271,3 +271,24 @@ html .tbb [data-chip][data-active] {
 html .tbb[lang="th"] :is(h1, h2, h3, h4, [class*="LinePage_name"]) {
   line-height: 1.4 !important;
 }
+
+/* Korean and Japanese glyphs fill the whole line box, so heading lines need more room than Latin capitals. */
+html .tbb:is([lang="ko"], [lang="ja"]) :is(h1, h2, h3, h4, [class*="LinePage_name"]) {
+  line-height: 1.3 !important;
+}
+
+/* Korean breaks between words, not in the middle of one. */
+html .tbb[lang="ko"] {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* Japanese has no spaces: no small kana or long vowel mark may start a line, and headings break between phrases where the browser can. */
+html .tbb[lang="ja"] {
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+html .tbb[lang="ja"] :is(h1, h2, h3, h4) {
+  word-break: auto-phrase;
+}
