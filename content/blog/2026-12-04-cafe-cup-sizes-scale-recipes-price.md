@@ -6,26 +6,28 @@ topic: economics
 published: 2026-12-04
 cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte served in a cup on a café bar
+products: chocolate/Hot Chocolate, frappe/Vanilla
+modified: 2026-12-24
 ---
 
 Most cafés do well with two or three cup sizes, usually 8, 12 and 16 oz. To scale a drink to a bigger cup, keep the ratio of base to liquid the same and scale both by the volume increase, so a 12 oz drink uses about 1.5 times the base of an 8 oz one. Price each size from its own cost per cup, not a flat upcharge, so the larger cup earns more cash margin.
 
-## How many cup sizes should a café offer?
+## How many cup sizes a café should offer
 
 [Almost every coffee shop prices by portion](https://pos.toasttab.com/blog/on-the-line/coffee-shop-menu-pricing), and supply catalogues treat [8, 12 and 16 oz as the core three](https://catalog.webstaurantstore.com/guide/1307/coffee-cup-sizes.html) for hot drinks. A practical split for a GCC café:
 
-- **Two sizes** (8 and 12 oz) if your bar is small or your menu is long. Fewer cups, lids and recipe cards.
-- **Three sizes** (8, 12, 16 oz) if takeaway and iced drinks are a large share of sales.
-- **One fixed size** for blended drinks. Frappe and milkshake recipes are built for one cup, and scaling them changes texture.
+- Two sizes (8 and 12 oz) if your bar is small or your menu is long. Fewer cups, lids and recipe cards.
+- Three sizes (8, 12, 16 oz) if takeaway and iced drinks are a large share of sales.
+- One fixed size for blended drinks. Frappe and milkshake recipes are built for one cup, and scaling them changes texture.
 
-## How do you scale a drink recipe to a bigger cup?
+## How to scale a drink recipe to a bigger cup
 
 Start from your tested standard. The Base standard builds:
 
-- **Chai Latte:** 25 g base + 150 ml milk or water, 8 oz cup
-- **Chocolate:** 35 g base + 200 ml milk, 8 oz cup, steamed
-- **Iced Tea:** 20 g base + 150 ml water + 150 g ice, 12 oz cup, shaken
-- **Frappe:** 35 g base + 200 ml milk + 150 g ice, 14 oz cup, blended 30 sec
+- Chai Latte: 25 g base + 150 ml milk or water, 8 oz cup
+- Chocolate: 35 g base + 200 ml milk, 8 oz cup, steamed
+- Iced Tea: 20 g base + 150 ml water + 150 g ice, 12 oz cup, shaken
+- Frappe: 35 g base + 200 ml milk + 150 g ice, 14 oz cup, blended 30 sec
 
 The scaling rule:
 
@@ -36,7 +38,7 @@ The scaling rule:
 
 The common mistake is adding more milk to the same dose. A 12 oz chai made with 25 g of base tastes thin, and guests notice.
 
-## How much more base does each size use?
+## How much more base each size uses
 
 Scaled from the standard doses above:
 
@@ -48,7 +50,7 @@ Scaled from the standard doses above:
 
 For stock planning, 1 kg of chai base gives about 40 cups at 8 oz, 26 at 12 oz and 20 at 16 oz. 1 kg of iced tea base gives 50 cups at 12 oz and about 37 at 16 oz. If your size mix shifts toward large, move your reorder point with it. See the [Chai Latte](/chai-latte) and [Iced Tea](/iced-tea) ranges.
 
-## How should you price small, medium and large?
+## Pricing small, medium and large
 
 Price each size from its own cost per cup:
 
@@ -61,15 +63,11 @@ Labour barely changes between sizes and the cup costs only slightly more, while 
 
 Three rules that work:
 
-1. **Make the middle size the one you want sold.** [Placing or highlighting the target size in the middle](https://jollychef.com/blogs/practical-tips/drink-pricing-strategies-for-cafes) nudges guests toward it.
-2. **Keep the steps even.** A large jump at one step pushes guests down, not up.
-3. **Recheck after every cost change.** When milk or cup prices move, update all sizes.
+1. Make the middle size the one you want sold. [Placing or highlighting the target size in the middle](https://jollychef.com/blogs/practical-tips/drink-pricing-strategies-for-cafes) nudges guests toward it.
+2. Keep the steps even. A large jump at one step pushes guests down, not up.
+3. Recheck after every cost change. When milk or cup prices move, update all sizes.
 
 Blended drinks are the exception: keep frappe at its 14 oz standard and raise the ticket with flavour or topping add ons instead of a bigger cup.
-
-## Where The Base fits
-
-The Base makes beverage bases in its own UAE factory, Halal, HACCP and ISO 22000 certified. Every base comes with a standard dose per cup, so scaling to any size uses fixed ratios with predictable cost. We help cafés build menus and recipe cards, with no minimum order and lead time from 15 days. Our bases, including [Chocolate](/chocolate), are medium sweet, work with plant milk and can be served iced.
 
 ## FAQ
 

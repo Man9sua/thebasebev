@@ -6,22 +6,24 @@ topic: economics
 published: 2026-11-13
 cover: /images/hero-frappe.webp
 coverAlt: Frappe made with The Base frappe base
+products: frappe/Vanilla, frappe/Coffee
+modified: 2026-12-24
 ---
 A frappe looks cheap on paper: ice, milk, coffee, something sweet. In practice it is one of the drinks where cafés lose the most margin without noticing, because the real cost hides in waste, labour and inconsistency rather than in the ingredient invoice.
 
 Here is how to calculate what a frappe actually costs you, and how a powdered base compares with building it from separate ingredients.
 
-## What goes into the cost of one frappe?
+## What goes into the cost of one frappe
 
 Count every line, not just the main ingredient:
 
-- **Base or ingredients:** coffee, sugar or syrup, milk powder or cream, stabiliser to stop the ice separating
-- **Milk:** the portion per cup
-- **Ice:** small per cup, but not zero
-- **Packaging:** cup, dome lid, straw
-- **Toppings:** whipped cream, sauce, crumbs
-- **Waste:** drinks remade because they separated, came out too sweet or too thin
-- **Labour:** seconds at the blender multiplied by your cost per minute of barista time
+- Base or ingredients: coffee, sugar or syrup, milk powder or cream, stabiliser to stop the ice separating
+- Milk: the portion per cup
+- Ice: small per cup, but not zero
+- Packaging: cup, dome lid, straw
+- Toppings: whipped cream, sauce, crumbs
+- Waste: drinks remade because they separated, came out too sweet or too thin
+- Labour: seconds at the blender multiplied by your cost per minute of barista time
 
 ## The formula
 
@@ -51,10 +53,6 @@ A powdered frappe base combines flavour, sweetness, milk solids and stabiliser i
 ## Run your own test
 
 Make ten frappes each way on a normal shift. Record ingredients used, time per drink and every remake. Divide the totals by ten. That one-hour test gives you a real cost per cup for your café, which beats any supplier's claim, including ours.
-
-## Where The Base fits
-
-The Base makes [frappe bases](/frappe) in classic and seasonal flavours at its own factory in the UAE, Halal, HACCP and ISO 22000 certified, and its drinks are served at 5,000 points of sale in 24+ markets. We can also develop a custom frappe for a chain's menu. Samples are free, so you can run the ten-cup test above with our base against your current recipe.
 
 ## FAQ
 

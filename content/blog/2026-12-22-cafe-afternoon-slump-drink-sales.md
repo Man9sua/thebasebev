@@ -6,6 +6,8 @@ topic: economics
 published: 2026-12-22
 cover: /images/hero-iced-tea.webp
 coverAlt: A glass of iced tea with ice cubes on a café counter
+products: iced-tea/Peach, frappe/Coffee
+modified: 2026-12-24
 ---
 
 Most cafés take the bulk of their drink sales in the morning and around lunch, then sit half empty from 2 to 5 pm while rent and staff costs keep running. The fix that works is a short afternoon menu of cold, non coffee drinks that one barista can build fast, sold as a fixed pairing with a snack. Below is the iced tea card we use for it, a 10 cup batch, and the stock math for 30 extra drinks a day.

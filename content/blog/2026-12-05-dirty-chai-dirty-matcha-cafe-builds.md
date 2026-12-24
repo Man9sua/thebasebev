@@ -6,21 +6,23 @@ topic: product
 published: 2026-12-05
 cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup with milk foam on top, the base for a dirty chai
+products: chai-latte/Karak, matcha/Classic
+modified: 2026-12-24
 ---
 
 A **dirty drink** is a milk drink with a shot of espresso poured on top, so the coffee sits as a dark layer over a cold chai, matcha or plain milk base. A **dirty chai** is chai latte plus espresso; a **dirty matcha** is matcha latte plus espresso. For a café, both are built from bases already on the bar: a weighed powder, milk, ice and one shot.
 
-## Why are dirty drinks trending in UAE cafés?
+## Why dirty drinks are trending in UAE cafés
 
 Gulf News reported in July 2026 that [dirty drinks have moved from social media onto UAE café menus](https://gulfnews.com/lifestyle/why-dirty-drinks-are-the-coolest-thing-on-uae-caf%C3%A9-menus-right-now-1.500608634), with guests ordering them in place of a regular iced latte and cafés developing versions with dates and saffron.
 
 For the operator, the format is practical:
 
-- **The pour sells the drink.** Espresso cascading through a cold base is the clip guests film and share.
-- **No new stock.** A chai base, a matcha or hojicha powder and your espresso cover a full dirty menu.
-- **An upsell.** The shot is an add on to a chai or matcha latte you already sell.
+- The pour sells the drink. Espresso cascading through a cold base is the clip guests film and share.
+- No new stock. A chai base, a matcha or hojicha powder and your espresso cover a full dirty menu.
+- An upsell. The shot is an add on to a chai or matcha latte you already sell.
 
-## How do you layer espresso so it stays on top?
+## How to layer espresso so it stays on top
 
 1. Build the base first and keep it cold: dissolve the powder fully, then pour over ice.
 2. Pull the shot last, right before serving, so it is fresh and hot.
@@ -29,7 +31,7 @@ For the operator, the format is practical:
 
 Keep **10 to 20 ml headroom** below the rim. The shot is the last thing in the cup, so a base that is already full will spill.
 
-## How do you make an iced dirty chai?
+## How to make an iced dirty chai
 
 Built on the chai latte standard of 25 g base to 150 ml milk.
 
@@ -45,7 +47,7 @@ Built on the chai latte standard of 25 g base to 150 ml milk.
 
 **Date and saffron version.** Use a saffron karak base and add 10 ml date syrup to the milk before shaking. Date and saffron are both on our pairing card for chai. Keep to the rule of two flavour accents per drink.
 
-## How do you make a hot dirty chai?
+## How to make a hot dirty chai
 
 - 25 g chai latte base
 - 150 ml milk
@@ -56,7 +58,7 @@ Built on the chai latte standard of 25 g base to 150 ml milk.
 2. Pour into an 8 oz cup, leaving room for the shot.
 3. Pour the espresso through the centre of the foam so it marks the top.
 
-## How do you make a dirty matcha?
+## How to make a dirty matcha
 
 Built on our pure powder standard for a cold 12 oz drink: 4 g powder, 40 ml water at 70°C, 210 ml milk, 80 g ice.
 
@@ -74,15 +76,11 @@ Built on our pure powder standard for a cold 12 oz drink: 4 g powder, 40 ml wate
 
 The milk is cut from 210 ml to 190 ml, the same volume as the shot, so the cup keeps its headroom.
 
-## Does hojicha work as a dirty drink?
+## Hojicha as a dirty drink
 
 Yes, and for many guests it is the better match. Hojicha is a roasted green tea, so its toasty, nutty profile sits closer to espresso than the grassy notes of matcha. Use the same build as the dirty matcha above: 4 g hojicha powder whisked in 40 ml water at 70°C, 190 ml milk, 80 g ice and 20 ml espresso in a 12 oz cup.
 
 Chai, matcha and hojicha already contain caffeine from tea, and the espresso adds more, so mark dirty drinks clearly on the menu.
-
-## Where The Base fits
-
-The Base makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including karak and masala chai, matcha and hojicha powders, and [Raf](/raf-coffee) and Cream Latte bases. Raf and Cream Latte bases contain no coffee, so the barista adds fresh espresso, the same principle as a dirty drink. Bases are medium sweet, work with plant milk and can be served iced. There is no minimum order, lead time starts from 15 days, and the team helps cafés build signature drinks and runs masterclasses for groups of 20+.
 
 ## FAQ
 

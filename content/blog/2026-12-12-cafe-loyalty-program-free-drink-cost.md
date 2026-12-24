@@ -6,11 +6,13 @@ topic: economics
 published: 2026-12-12
 cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, the kind of standard drink offered as a loyalty reward
+products: chocolate/Hot Chocolate, frappe/Vanilla
+modified: 2026-12-24
 ---
 
 A "buy 9, get the 10th free" stamp card gives away one drink in ten, but the café pays only the ingredient and packaging cost of that drink, not its menu price. At a beverage cost of 20 to 30%, the reward costs about 2.2 to 3.3% of the revenue from the nine paid visits. Whether the card pays off depends on one question: does it bring guests back more often than they would come anyway?
 
-## How much does a free drink actually cost a café?
+## What a free drink actually costs a café
 
 Work it out from cost per cup, not from the menu price.
 
@@ -22,22 +24,22 @@ Published benchmarks put beverage cost at [15 to 25% per item](https://pos.toast
 
 Two things push the real cost up:
 
-- **Upgraded rewards.** If guests redeem the free drink as the largest size with plant milk and cold foam, the cost per cup can be well above your average.
-- **Short cards.** A "buy 5, get the 6th free" card costs 0.25 ÷ 5 = **5%** of card revenue at the same beverage cost.
+- Upgraded rewards. If guests redeem the free drink as the largest size with plant milk and cold foam, the cost per cup can be well above your average.
+- Short cards. A "buy 5, get the 6th free" card costs 0.25 ÷ 5 = **5%** of card revenue at the same beverage cost.
 
-## Do loyalty programs bring guests back?
+## Whether loyalty programs bring guests back
 
 Coffee is a repeat business. A rewards provider quoted by [HandGround](https://handground.com/grind/is-your-customer-loyalty-program-actually-creating-loyalty) puts repeat customers at 84% of all visits in coffee, against 50% in retail. Square reports that coffee shops using its loyalty tool see [1.67 times more spend from enrolled customers](https://squareup.com/us/en/the-bottom-line/reaching-customers/coffee-stats-to-help-you-grow-your-business) than from those not enrolled.
 
 Treat these as vendor figures. Your regulars may already come daily, in which case the card rewards visits you would get anyway. That is why the measurement section below matters more than the card design.
 
-## Which drink should be the free reward?
+## Which drink to make the free reward
 
 Choose a reward with a **fixed dose**, so you know its exact cost per cup. Standard builds from our barista card:
 
-- **[Chai latte](/chai-latte):** 25 g base, 150 ml milk, 8 oz cup
-- **[Iced tea](/iced-tea):** 20 g base, 150 ml water, 150 g ice, 12 oz cup, shaken
-- **[Raf](/raf-coffee):** 20 g base, 200 ml milk, 20 ml espresso, 8 oz cup, steamed
+- [Chai latte](/chai-latte): 25 g base, 150 ml milk, 8 oz cup
+- [Iced tea](/iced-tea): 20 g base, 150 ml water, 150 g ice, 12 oz cup, shaken
+- [Raf](/raf-coffee): 20 g base, 200 ml milk, 20 ml espresso, 8 oz cup, steamed
 
 Rules that keep the reward cost predictable:
 
@@ -47,7 +49,7 @@ Rules that keep the reward cost predictable:
 
 A useful variation is a **free drink of the month**: the reward is a new or slow selling signature drink. It costs the same, and it gets guests to try something they would not order on their own.
 
-## How many stamps should the card have?
+## How many stamps the card should have
 
 Set the threshold so a typical regular can redeem within two to three months. Square notes that [70% of people abandon rewards that take more than six months to redeem](https://squareup.com/us/en/the-bottom-line/reaching-customers/coffee-shop-loyalty-program).
 
@@ -58,25 +60,21 @@ Check it against real visit patterns:
 
 If most of your regulars sit in the second group, a shorter card can work better, but cost it first: fewer stamps means a higher reward cost per visit.
 
-## Stamp card or digital program?
+## Stamp card or digital program
 
 A paper card costs almost nothing to start, but you learn nothing from it. A digital card linked to the POS shows who comes back, how often and what they buy. For a single café a wallet based digital card is usually enough. For a chain, use one program across all branches, so a guest collects stamps wherever they buy.
 
-## How do you know if the program pays off?
+## How to know if the program pays off
 
 Run it for 90 days and track five numbers:
 
-1. **Enrolment:** share of transactions linked to a member.
-2. **Visit frequency:** visits per member per month, before and after joining.
-3. **Average ticket:** members against non members.
-4. **Redemption rate:** rewards claimed against cards started. Very low means the card is too long; very high with no rise in visits means you are rewarding existing habits.
-5. **Reward cost:** cost per cup of redeemed drinks as a share of member revenue. Aim to keep it near the 2 to 3.5% range above.
+1. Enrolment: share of transactions linked to a member.
+2. Visit frequency: visits per member per month, before and after joining.
+3. Average ticket: members against non members.
+4. Redemption rate: rewards claimed against cards started. Very low means the card is too long; very high with no rise in visits means you are rewarding existing habits.
+5. Reward cost: cost per cup of redeemed drinks as a share of member revenue. Aim to keep it near the 2 to 3.5% range above.
 
 If visit frequency does not rise, change the threshold or the reward before giving up on the program.
-
-## Where The Base fits
-
-The Base makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Every base has a standard dose per cup, so a café knows the exact cost of each drink it sells or gives away. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. There is no minimum order, lead time starts from 15 days, and samples are free. The team also helps cafés and chains with menu development and signature drinks.
 
 ## FAQ
 

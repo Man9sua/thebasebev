@@ -6,6 +6,8 @@ topic: supply
 published: 2026-12-18
 cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass with a light foam crown on a café counter
+products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
+modified: 2026-12-24
 ---
 
 Private label drink powder is a base made by a manufacturer and packed under the café chain's own brand. The chain owns the name, the pack and the menu; the factory owns the formula work, production and food safety system. It suits chains that want a signature drink nobody else can copy, or a retail pack to sell at the counter.
@@ -14,28 +16,28 @@ Private label drink powder is a base made by a manufacturer and packed under the
 
 There are two common routes, and buyers often mix them up:
 
-- **Stock formula, your label.** A catalogue base, for example a chai latte or a frappe, packed in your branded pouch. Fastest route, because the recipe and its documents already exist.
-- **Custom formula, your label.** A base developed to your brief: sweetness, spice level, colour, dose per cup. Slower, because it goes through lab trials and tasting rounds before production.
+- Stock formula, your label. A catalogue base, for example a chai latte or a frappe, packed in your branded pouch. Fastest route, because the recipe and its documents already exist.
+- Custom formula, your label. A base developed to your brief: sweetness, spice level, colour, dose per cup. Slower, because it goes through lab trials and tasting rounds before production.
 
 Private label is growing across drinks. US private label beverage sales grew 4.8% in 2025, ahead of the market, according to Circana figures quoted by [BeverageDaily](https://www.beveragedaily.com/Article/2026/04/07/private-label-beverage-innovation-accelerates/).
 
 ## Why café chains move to their own label
 
-- **Consistency across branches.** One dose card, one pack, one taste in every outlet.
-- **A drink competitors cannot list.** A custom base is not on another café's shelf.
-- **Retail revenue.** A branded pouch can sit next to the till or go into gift boxes.
-- **Control of the brief.** Sweetness, allergens and plant milk performance are set at the start, not fixed later at the bar.
+- Consistency across branches. One dose card, one pack, one taste in every outlet.
+- A drink competitors cannot list. A custom base is not on another café's shelf.
+- Retail revenue. A branded pouch can sit next to the till or go into gift boxes.
+- Control of the brief. Sweetness, allergens and plant milk performance are set at the start, not fixed later at the bar.
 
 ## What to put in a private label brief
 
 A clear brief saves weeks of sample rounds. Send the factory:
 
-1. **The drink, in grams and millilitres.** For example 25 g base with 150 ml milk in an 8 oz cup.
-2. **Serving modes.** Hot, iced, blended, with plant milk.
-3. **Sweetness target.** Our standard bases are medium sweet; say if you want lower.
-4. **Must avoid list.** Allergens, colourants, caffeine, sugar.
-5. **Pack format.** Bar pack for staff, retail pouch for guests, or both.
-6. **Volumes.** Cups per day across all branches, so the factory can plan batches.
+1. The drink, in grams and millilitres. For example 25 g base with 150 ml milk in an 8 oz cup.
+2. Serving modes. Hot, iced, blended, with plant milk.
+3. Sweetness target. Our standard bases are medium sweet; say if you want lower.
+4. Must avoid list. Allergens, colourants, caffeine, sugar.
+5. Pack format. Bar pack for staff, retail pouch for guests, or both.
+6. Volumes. Cups per day across all branches, so the factory can plan batches.
 
 ## UAE label rules for a private label pack
 
@@ -43,7 +45,7 @@ Your brand goes on the front, but the label still has to meet UAE food rules. Th
 
 - Text in **Arabic only, or Arabic and English**.
 - Product name, ingredients, country of origin, storage conditions, instructions for use and nutrition information where applicable.
-- **Production and expiry dates** on the manufacturer's label, one set only. For shelf life over 3 months, day/month/year or month/year is accepted.
+- Production and expiry dates on the manufacturer's label, one set only. For shelf life over 3 months, day/month/year or month/year is accepted.
 - A halal logo needs a certificate from an accredited body.
 
 Agree early who registers the product and who holds the label files. The factory should supply its certificates (Halal, HACCP, ISO 22000) and a specification sheet for each SKU.
@@ -74,8 +76,6 @@ Before you sign off, run the sample against the dose card your baristas will use
 At 25 g per cup, 1 kg of base makes 40 drinks, enough for a tasting panel in two or three branches.
 
 ## Private label with The Base
-
-The Base makes dry beverage bases in its own factory in the UAE, with 600+ flavours across 24 product lines. Production is Halal, HACCP and ISO 22000 certified. The team develops signature drinks and custom bases for chains and helps with menu development. Catalogue products such as [Chai Latte](/chai-latte) and [Topping](/topping) can be tested as they are; a minimum order applies only to newly developed products. Lead time starts from 15 days.
 
 ## FAQ
 

@@ -6,26 +6,28 @@ topic: operations
 published: 2026-11-16
 cover: /images/hero-chai-latte.webp
 coverAlt: Spiced chai latte with a light milk foam in a glass cup on a café counter
+products: milkshake/Date, chai-latte/Karak
+modified: 2026-12-24
 ---
 
 A café should start building its Ramadan drinks menu about 12 weeks before the first fast, which for Ramadan 2027 means now. Pick four to six drinks, test them by mid December, train staff and stock up in January, and plan for two peaks a day: iftar and suhoor.
 
-## When does Ramadan 2027 start in the UAE?
+## When Ramadan 2027 starts in the UAE
 
 Ramadan 2027 is [expected to begin on 8 February 2027 in the UAE](https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates), based on Astronomy Centre calculations, with Eid Al Fitr around 10 March. The final date depends on moon sighting, so plan a launch window of one or two days.
 
-## When should a café start planning its Ramadan drinks menu?
+## When to start planning the Ramadan drinks menu
 
 Work backwards from 8 February:
 
-1. **Mid November to mid December:** shortlist drinks, request samples, run tastings with your team and a few regulars.
-2. **Second half of December:** lock recipe cards, cost each cup, shoot menu photos.
-3. **January:** train every shift on the new builds, place your first order and build stock.
-4. **Last week of January:** final run through at full speed, stock on shelf, menu boards printed.
+1. Mid November to mid December: shortlist drinks, request samples, run tastings with your team and a few regulars.
+2. Second half of December: lock recipe cards, cost each cup, shoot menu photos.
+3. January: train every shift on the new builds, place your first order and build stock.
+4. Last week of January: final run through at full speed, stock on shelf, menu boards printed.
 
 This leaves room for one round of recipe changes and one supplier delay.
 
-## Which drinks work for iftar and suhoor?
+## Drinks for iftar and suhoor
 
 Guests breaking the fast usually want something cold, light and fruity first. Later in the evening and at suhoor, orders shift to warm, spiced milk drinks and blended dessert drinks for groups who stay late. A practical list has one of each: a sparkling fruit drink, a milkshake, a hot spiced drink and a frappe.
 
@@ -61,25 +63,21 @@ More spiced options are on the [chai latte page](/chai-latte).
 2. Pour into a 12 oz cup.
 3. Top with 30 g cream cheese topping, 2 g crushed pistachio and a pinch of dried rose petals.
 
-## How do you keep service fast at the iftar peak?
+## How to keep service fast at the iftar peak
 
 Most orders land in a short window around sunset, so speed comes from preparation.
 
-1. **Portion dry bases in advance.** Weigh each powder dose into lidded cups before the peak.
-2. **Prep fresh garnish once.** Wash mint, cut citrus wheels and portion fruit into labelled containers before sunset.
-3. **Split the bar.** One station for cold builds (shaker and blender), one for steamed drinks.
-4. **Keep the Ramadan list short.** Four to six specials are enough.
-5. **Offer plant milk.** Milk based builds can be made with plant milk.
+1. Portion dry bases in advance. Weigh each powder dose into lidded cups before the peak.
+2. Prep fresh garnish once. Wash mint, cut citrus wheels and portion fruit into labelled containers before sunset.
+3. Split the bar. One station for cold builds (shaker and blender), one for steamed drinks.
+4. Keep the Ramadan list short. Four to six specials are enough.
+5. Offer plant milk. Milk based builds can be made with plant milk.
 
-## How much stock should you order for the month?
+## How much stock to order for the month
 
 Per drink: cups per day × base dose × days, plus a buffer.
 
 Example: 40 Nutty Masala a night is 40 × 25 g = 1 kg of base a day, about 30 kg for the month. Order half, track a week, then top up. With orders from one pack and a lead time from 15 days, a reorder placed in the first week of Ramadan arrives in time.
-
-## Where The Base fits
-
-The Base makes dry beverage bases in its own factory in the UAE: 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Production is Halal, HACCP and ISO 22000 certified. You can order from one pack, lead time starts from 15 days and samples are free. For chains, the team develops signature drinks and custom bases, helps with menu development and runs masterclasses for groups of 20+.
 
 ## FAQ
 

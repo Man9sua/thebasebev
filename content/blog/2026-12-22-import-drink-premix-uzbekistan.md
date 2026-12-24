@@ -6,6 +6,8 @@ topic: supply
 published: 2026-12-22
 cover: /images/hero-chai-latte.webp
 coverAlt: A hot chai latte in a glass cup on a café counter
+products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
+modified: 2026-12-24
 ---
 
 To import drink premix into Uzbekistan, a distributor usually needs a **sanitary and epidemiological conclusion** for the product, issued electronically through my.gov.uz, plus standard customs papers. Mandatory food certification against technical regulations ended in 2025, and since 1 June 2026 products from plants certified under a GFSI scheme can be imported without the conclusion. Stock must arrive with at least 60% of its shelf life left.
