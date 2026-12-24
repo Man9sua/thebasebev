@@ -2,6 +2,7 @@ import base from "@/components/about/AboutPage.module.css";
 import { MenuBrief } from "@/components/private-label/MenuBrief";
 import { briefText } from "@/components/private-label/client-text";
 import shared from "@/components/private-label/PrivateLabelPage.module.css";
+import { OBJECTIONS } from "@/content/objections";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { PageAnchor } from "@/components/site/PageAnchor";
 import { SiteLink } from "@/components/site/SiteLink";
@@ -121,6 +122,7 @@ export function SegmentPage({ segment }: { segment: Segment }) {
         <MenuBrief text={briefText(translator("en"))} />
       </section>
 
+      {segment.doubts && <FaqAccordion id={id("doubts")} items={OBJECTIONS} title="Before you put a base on the bar" schema={false} tone="white" />}
       <FaqAccordion id={id("faq")} items={[...segment.faq]} title="Before you write" />
     </main>
   );

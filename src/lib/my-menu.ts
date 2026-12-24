@@ -106,3 +106,11 @@ export function readMenu(hash: string, drinks: readonly MenuDrink[]): MenuState 
     have: letters === null ? EMPTY_MENU.have : TOOLS.filter((tool) => letters.includes(tool.letter)).map((tool) => tool.id),
   };
 }
+
+/** One drink of a kind the bar can make. Asked again, it gives the next one, so every press shows something new. */
+export function nextDrink(drinks: readonly MenuDrink[], have: readonly Tool[], kind: Kind, current: string | null, random: () => number = Math.random): string | null {
+  const fits = drinks.filter((drink) => drink.kind === kind && canMake(drink, have));
+  if (!fits.length) return null;
+  const now = fits.findIndex((drink) => drink.id === current);
+  return fits[now < 0 ? Math.floor(random() * fits.length) : (now + 1) % fits.length].id;
+}

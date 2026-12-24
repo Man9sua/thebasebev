@@ -54,7 +54,7 @@ export function ChainsPage() {
       <section className={base.hero} aria-labelledby="ch-title">
         <div className={base.intro}>
           <h1 id="ch-title">Drink bases for café chains</h1>
-          <p className={base.lead}>The same cup in every outlet, at a cost you agreed, with documents for your quality team.</p>
+          <p className={base.lead}>We work as the brand barista of your chain: the same cup in every outlet, at a cost you agreed, with documents for your quality team.</p>
           <div className={base.acts}>
             <PageAnchor route={ROUTE} target="brief" className={`${base.act} ${base.dark}`}>Tell us about your menu</PageAnchor>
             <a href={CATALOGUE_FILE} download className={`${base.act} ${base.light}`}>Download the catalogue</a>

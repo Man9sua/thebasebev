@@ -11,6 +11,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteLink } from "@/components/site/SiteLink";
 import { UaePrice } from "@/components/site/UaePrice";
+import { OBJECTIONS } from "@/content/objections";
 import { SITE_FACTS } from "@/content/site-facts";
 import { BESTSELLER_SLUGS } from "@/data/products";
 import skuFronts from "@/data/sku-fronts.json";
@@ -96,7 +97,7 @@ const NUMBERS = [
 
 const BUSINESS = [
   { title: "Coffee shops", text: "Menu development, free samples and recipes for your bar", href: "/for-coffee-shops" },
-  { title: "Chains", text: "Signature drinks that taste the same in every branch", href: "/for-chains" },
+  { title: "Chains", text: "A brand barista for your chain: signature drinks that taste the same in every branch", href: "/for-chains" },
   { title: "Hotels", text: "One supplier for hot and cold drinks, syrups and Cold Foam", href: "/for-hotels" },
   { title: "Distributors", text: `Supply in ${SITE_FACTS.countriesLabel}, up to 40% margin`, href: "/distributors" },
 ] as const;
@@ -304,6 +305,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
 
         {/* Customer reviews go here once real reviews are approved. */}
 
+        <FaqAccordion id="home-doubts" items={OBJECTIONS} title="Before you put a base on the bar" schema={false} />
         <FaqAccordion id="home-faq" items={faq} title="FAQ" tone="white" />
 
         <section className={`${styles.section} ${styles.paper}`} aria-labelledby="lead-title">

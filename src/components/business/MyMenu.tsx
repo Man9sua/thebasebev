@@ -4,12 +4,13 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import base from "@/components/about/AboutPage.module.css";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
-import { buildMenu, canMake, COLOURS, EMPTY_MENU, readMenu, TEMPLATES, TOOLS, writeMenu, type MenuDrink, type MenuState, type Mood, type Template, type Tool } from "@/lib/my-menu";
+import { buildMenu, canMake, nextDrink, COLOURS, EMPTY_MENU, readMenu, TEMPLATES, TOOLS, writeMenu, type Kind, type MenuDrink, type MenuState, type Mood, type Template, type Tool } from "@/lib/my-menu";
 import styles from "./MyMenu.module.css";
 
 const LOGO_KEY = "tb_menu_logo";
 const TEMPLATE_NAMES: Record<Template, string> = { clean: "Light", dark: "Dark", colour: "Your colour" };
 const COLOUR_NAMES = ["Black", "Red", "Green", "Blue", "Brown", "Purple"];
+const KINDS: readonly { kind: Kind; label: string }[] = [{ kind: "hot", label: "A hot one" }, { kind: "iced", label: "An iced one" }, { kind: "blended", label: "A blended one" }];
 const MOODS: readonly { mood: Mood; label: string }[] = [{ mood: "any", label: "Build a menu for me" }, { mood: "hot", label: "Hot menu" }, { mood: "cold", label: "Iced menu" }];
 
 /** A picture of any size becomes a small PNG that fits a card and a browser's storage. */
@@ -39,6 +40,7 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
   const [menu, setMenu] = useState<MenuState>(EMPTY_MENU);
   const [logo, setLogo] = useState("");
   const [note, setNote] = useState("");
+  const [one, setOne] = useState<string | null>(null);
   const loaded = useRef(false);
   const change = (patch: Partial<MenuState>) => setMenu((now) => ({ ...now, ...patch }));
 
@@ -66,6 +68,13 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
     // A drink the bar can no longer make leaves the menu together with its machine.
     change({ have, picked: menu.picked.filter((id) => canMake(drinks.find((drink) => drink.id === id)!, have)) });
   };
+  // One drink for someone in a hurry: a kind, and the first recipe the bar can make. Pressed again, the next one.
+  function pickOne(kind: Kind) {
+    const next = nextDrink(drinks, menu.have, kind, one);
+    setOne(next);
+    setNote(next ? "" : "No drink of this kind with the equipment you ticked.");
+  }
+  const single = drinks.find((drink) => drink.id === one);
   const shuffle = (mood: Mood) => { change({ picked: buildMenu(drinks, menu.have, mood) }); setNote(""); };
 
   async function addLogo(file: File | undefined) {
@@ -114,6 +123,21 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
             {cards.length > 0 && <button type="button" className={styles.clear} onClick={() => change({ picked: [] })}>Clear</button>}
           </div>
           <p className={styles.hint}>Not the right mix? Press again, or tick the drinks yourself.</p>
+          <div className={styles.shuffle}>
+            <span>Need only one drink?</span>
+            {KINDS.map(({ kind, label }) => <button key={kind} type="button" className={`${base.act} ${base.light}`} onClick={() => pickOne(kind)} data-track="menu_one">{label}</button>)}
+          </div>
+          {single && (
+            <div className={`${styles.cards} ${styles.single}`} aria-live="polite">
+              <article>
+                <h3>{single.name}</h3>
+                <p>{single.line}, {single.serve.toLowerCase()}</p>
+                <dl>{single.rows.map(([item, dose]) => <div key={item}><dt>{item}</dt><dd>{dose}</dd></div>)}</dl>
+                <p>{single.method}</p>
+                <button type="button" className={styles.clear} disabled={menu.picked.includes(single.id)} onClick={() => toggle(single.id)}>{menu.picked.includes(single.id) ? "In your menu" : "Add to my menu"}</button>
+              </article>
+            </div>
+          )}
           <div className={styles.lines}>
             {lines.map((line) => (
               <fieldset key={line}>

@@ -81,3 +81,10 @@ html :global(.tbb) .colour .cards h3 { margin: 0 -24px 16px !important; padding:
   .head { margin-bottom: 6mm; }
   .head img { height: 16mm; }
 }
+
+/* One drink for someone in a hurry: a single card under the buttons. */
+.shuffle > span { font-size: 16px; }
+.single { grid-template-columns: minmax(0, 420px); margin-top: 4px; }
+.single .clear { padding-inline: 0; }
+.single .clear:disabled { color: var(--soft); text-decoration: none; cursor: default; }
+@media print { .single { display: none; } }

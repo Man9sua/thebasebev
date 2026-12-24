@@ -116,6 +116,14 @@ test("the menu builder: equipment from the recipe, a balanced shuffle, and a lin
   assert.ok(spoon.length > 0 && spoon.every((id) => canMake(MENU_DRINKS.find((drink) => drink.id === id)!, [])));
   assert.ok(buildMenu(MENU_DRINKS, all, "hot", 6, random).every((id) => MENU_DRINKS.find((drink) => drink.id === id)!.kind === "hot"));
 
+  // One drink at a time: every press gives another drink of the kind, and only what the bar can make.
+  const { nextDrink } = await import("../src/lib/my-menu");
+  const first = nextDrink(MENU_DRINKS, [], "iced", null, random)!;
+  const second = nextDrink(MENU_DRINKS, [], "iced", first, random)!;
+  assert.notEqual(first, second);
+  assert.ok([first, second].every((id) => MENU_DRINKS.find((drink) => drink.id === id)!.kind === "iced" && canMake(MENU_DRINKS.find((drink) => drink.id === id)!, [])));
+  assert.equal(nextDrink(MENU_DRINKS, [], "blended", null, random), null);
+
   const state = { picked: [byName("Hot Chocolate").id, byName("Iced Tea").id], cafe: "Café Noor & Co", template: "colour" as const, colour: 3, have: ["steam", "shaker"] as const };
   assert.deepEqual(readMenu(`#${writeMenu(state, MENU_DRINKS)}`, MENU_DRINKS), state);
   assert.equal(writeMenu(EMPTY_MENU, MENU_DRINKS), "");
