@@ -48,9 +48,11 @@ function SocialIcon({ label }: { label: string }) {
     );
   }
 
+  // Threads: an at sign in the same line weight as the other icons.
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M14.5 20v-7h2.4l.4-2.8h-2.8V8.4c0-.8.2-1.4 1.4-1.4h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H9V13h2.5v7" />
+      <circle cx="12" cy="12" r="3.3" />
+      <path d="M15.3 8.7v4.9a2.3 2.3 0 0 0 4.5.5A8 8 0 1 0 16.2 19" />
     </svg>
   );
 }
