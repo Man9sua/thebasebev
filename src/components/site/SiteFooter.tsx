@@ -70,6 +70,7 @@ const COLUMNS = [
     { label: "Coffee shops", href: "/for-coffee-shops" },
     { label: "Hotels", href: "/for-hotels" },
     { label: "Café chains", href: "/for-chains" },
+    { label: "Retail", href: "/retail" },
     { label: "Distributors", href: "/distributors" },
     { label: "Private label", href: "/private-labeling" },
     { label: "R&D", href: "/rnd" },

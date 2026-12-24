@@ -58,7 +58,6 @@ const friendlyRoutes: RouteDefinition[] = [
   { route: "/terms", file: "page68443067.html", indexable: false },
   { route: "/privacy", file: "page68443503.html", indexable: false },
   { route: "/thank-you-form", file: "page77849746.html", indexable: false },
-  { route: "/retail", file: "page114837666.html", indexable: false },
   { route: "/knowledge-recipes", file: "page154758576.html", indexable: false },
   { route: "/not-found", file: "page115314536.html", indexable: false },
 ];
@@ -679,6 +678,7 @@ const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/showroom", title: "Showroom & Tasting in Al Quoz, Dubai | The Base", description: "Book a free tasting at The Base showroom in Al Quoz Industrial Area 2, Dubai. Try our ingredients at a working bar. Mon to Sat, 9:00 to 18:00." },
   { route: "/for-coffee-shops", title: "Drink Ingredients for Coffee Shops in the UAE | The Base", description: "Matcha, chocolate, frappe, karak and iced tea bases for coffee shops in the UAE. Order from one pack, free samples, recipes and the cost of each cup." },
   { route: "/for-hotels", title: "Drink Ingredients for Hotels in the UAE | The Base", description: "One supplier for hotel breakfast, lobby café, pool bar and rooms: vending powders, tea sachets, matcha, iced tea. HACCP, ISO 22000, Halal." },
+  { route: "/retail", title: "Café Drinks for Retail: Pouches and Sachets | The Base", description: "Matcha, chocolate, iced tea and karak in 150 g pouches, tea and flavour sachets for supermarkets, café shelves and online shops. Made in the UAE." },
   { route: "/for-chains", title: "Drink Bases for Café Chains | The Base", description: "The same drink in every outlet: bases with one dose, a fixed cost per cup, recipe cards, training and specifications. Made in our UAE factory." },
   { route: "/factory", title: "Drink Ingredients Factory in the UAE | The Base", description: "Our own UAE factory makes 3,000 tons of drink bases a year. Four checks per batch, HACCP, ISO 22000 and Halal, pallet and carton data." },
   { route: "/base-vs-syrup-vs-scratch", title: "Drink Base vs Syrup vs Scratch for Cafés | The Base", description: "Which is better for your bar: a ready base, syrup or a drink from scratch? Steps, storage, consistency and cost of one cup, with a test to run yourself." },

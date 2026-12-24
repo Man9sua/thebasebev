@@ -25,6 +25,10 @@ export type Segment = {
   start: readonly { title: string; text: string }[];
   proofTitle: string;
   proofText: string;
+  /** Another site of ours that belongs in the proof, such as the shop for home buyers. */
+  outside?: { label: string; href: string };
+  /** The heading of the form and the label of the button that leads to it. */
+  briefTitle?: string;
   cards: readonly { title: string; gets: readonly string[]; link: { label: string; href: string } }[];
   faq: readonly { q: string; a: string }[];
 };
@@ -127,6 +131,55 @@ export const SEGMENTS: readonly Segment[] = [
       { q: "Do the powders work in our vending and breakfast machines?", a: "The vending line is made for machines and mixes with hot water. Tell us the model and we test the dose with you." },
       { q: "Which certificates do you have?", a: `${SITE_FACTS.certificates.join(", ")}. Made in our own factory in the UAE.` },
       { q: "Do you supply hotels outside the UAE?", a: `Yes, we supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
+    ],
+  },
+  {
+    route: "/retail",
+    id: "rt",
+    crumb: "For retail",
+    h1: "Café drinks for the retail shelf",
+    lead: "Matcha, chocolate, iced tea and karak in 150 g pouches, tea and flavour sachets in boxes of 100. The recipes cafés use, packed for a shopper.",
+    image: "own",
+    imageAlt: "The Base packs",
+    problemsTitle: "What a retailer asks us first",
+    problems: [
+      { title: "Will it sell without a barista next to it?", answer: "Each pouch has the recipe on the back and a QR code with a video. Most drinks need only milk or water.", proof: "A drink at home in a minute" },
+      { title: "What does the shopper get from one pack?", answer: "One 150 g pouch makes 5 to 10 drinks, so the price of a cup at home stays far below the café.", proof: "13 flavours in 150 g pouches" },
+      { title: "Is it the café product or a cheaper copy?", answer: "The same recipes our café clients serve, made and packed in our own factory in the UAE.", proof: SITE_FACTS.pointsOfSaleLabel },
+      { title: "The listing needs documents", answer: "Ingredients, allergens, nutrition and storage for each product, and the certificates of the factory.", proof: SITE_FACTS.certificates.join(", ") },
+      { title: "We want it under our own brand", answer: "The lab develops the recipe and we pack it under your label.", proof: SITE_FACTS.newProductMinimumShort },
+      { title: "We are not in the UAE", answer: `We supply ${SITE_FACTS.countriesLabel} and work through local partners.`, proof: SITE_FACTS.distributorCountriesLabel },
+    ],
+    linesTitle: "Three lines made for a shelf",
+    linesNote: "One product of each line as an example. Price of a pack is the price in our online shop and includes VAT; ask us for the wholesale price.",
+    lines: [
+      { line: "at-home", use: "Grocery shelf, café till, online shop" },
+      { line: "tea", use: "Tea aisle: instant tea in 1 g sachets" },
+      { line: "sugar-free", use: "Coffee aisle: flavour sachets with no sugar" },
+    ],
+    startTitle: "From a sample to the shelf",
+    start: [
+      { title: "Tell us about your shop", text: "Format, number of stores and the shelf you have in mind." },
+      { title: "Get samples", text: "We send the packs, you taste them with your buyers." },
+      { title: "Agree the range and the price", text: "Flavours, wholesale price and the documents for your listing." },
+      { title: "First delivery", text: "From stock for catalogue products, with a delivery plan for your stores." },
+    ],
+    briefTitle: "Tell us about your shop",
+    proofTitle: "The drinks guests already know from cafés",
+    outside: { label: "See the packs in our shop for home: thebasestore.online", href: "https://thebasestore.online/" },
+    proofText: `Our bases are used in ${SITE_FACTS.pointsOfSale.toLocaleString("en-US")}+ points of sale. A shopper who liked the drink in a café finds the same taste on your shelf.`,
+    cards: [
+      { title: "For a café with a till shelf", gets: ["Guests take the café drink home", "No extra staff", "Extra revenue from each guest"], link: { label: "See the At Home line", href: "/at-home" } },
+      { title: "For a supermarket or online shop", gets: ["Specifications for the listing", `${SITE_FACTS.certificates.join(", ")} certificates`, "Catalogue with every product"], link: { label: "Open the specifications", href: "/downloads" } },
+      { title: "For your own brand", gets: ["Your recipe and your label", "The formula belongs to you", SITE_FACTS.newProductMinimumShort], link: { label: "How private label works", href: "/private-labeling" } },
+    ],
+    faq: [
+      { q: "Which products are packed for retail?", a: "The At Home line in 150 g pouches (matcha, chocolate, iced tea, karak, milkshake and cola), instant tea in 1 g sachets and Sugar Free flavour sachets in boxes of 100." },
+      { q: "How does a shopper make the drink?", a: "The recipe is on the back of each pouch, with a QR code to a video. Most drinks need only milk or water." },
+      { q: "Can a café sell the pouches?", a: "Yes. A shelf next to the till needs no extra staff. Ask about shelf stands and price cards." },
+      { q: "Do you make products under a retailer's brand?", a: `Yes. ${SITE_FACTS.newProductMinimum}.` },
+      { q: "Is it on sale to shoppers already?", a: "Yes. Our own shop for home, thebasestore.online, sells the 150 g pouches and boxes of 10 sticks with delivery across the UAE." },
+      { q: "Where can I see the prices?", a: "Shop prices are on each product page. Send us your volume and we reply with the wholesale price." },
     ],
   },
 ];
