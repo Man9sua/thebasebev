@@ -49,6 +49,7 @@ export function HorecaPage() {
           <p>Samples are free. Or make the drinks yourself at our showroom bar in Dubai, {SITE_FACTS.showroom.hoursSentence}.</p>
           <SiteLink href="/request-samples" className={`${base.act} ${base.dark}`}>Get free samples</SiteLink>
           <SiteLink href="/showroom" className={base.more}>Book a tasting in the showroom</SiteLink>
+          <SiteLink href="/prices" className={base.more}>See the price list</SiteLink>
           <SiteLink href="/distributors" className={base.more}>You sell to HoReCa yourself? Terms for distributors</SiteLink>
         </div>
       </section>
