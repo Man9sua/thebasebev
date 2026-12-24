@@ -6,6 +6,8 @@ topic: product
 published: 2026-12-18
 cover: /images/hero-chocolate.webp
 coverAlt: A cup of hot chocolate with a smooth milk surface, made from a chocolate base
+products: chocolate/Hot Chocolate, chocolate/Hot Chocolate No Sugar
+modified: 2026-12-24
 ---
 
 Cocoa powder is ground roasted cocoa with no sugar, drinking chocolate is cocoa powder already mixed with sugar, and hot chocolate is the drink you make from either one. For a café, the choice is less about the name and more about how many steps the barista needs to make the same cup every time. A ready chocolate base cuts that down to one scoop and steamed milk: 35 g per 200 ml for an 8 oz cup.
@@ -58,8 +60,6 @@ For a crown, whip 50 g of [topping](/topping) with 250 ml milk (ratio 1:5) and s
 The same base works with plant milk at the same dose, so a dairy free hot chocolate needs no separate recipe. Use a barista version of oat or other plant milk if you steam it, because standard cartons foam poorly. Bases can also be served iced: shake the base with cold milk until fully dissolved, then pour over ice.
 
 ## Chocolate bases from The Base
-
-The Base makes chocolate bases at its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Bases are medium sweet, work with plant milk and can be served hot or iced. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. Lead time starts from 15 days, samples are free, and the team develops signature drinks and custom bases for chains and helps with full menu development.
 
 ## FAQ
 

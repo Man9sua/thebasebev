@@ -6,6 +6,8 @@ topic: product
 published: 2026-12-21
 cover: /images/hero-chocolate.webp
 coverAlt: A hot chocolate in a cup topped with shaved chocolate
+products: chocolate/Hot Chocolate, puree/Strawberry
+modified: 2026-12-24
 ---
 
 Strawberry hot chocolate is a steamed chocolate drink finished with strawberry purée, the cup version of chocolate dipped strawberries. Our bar card, the **Strawberry Choco Melt**, takes 35 g of chocolate base, 200 ml of milk, 20 g of strawberry purée and 5 ml of vanilla syrup, steamed to 65°C and served in an 8 oz cup. It uses the chocolate base the bar already stocks, so the only new item on the counter is the purée.

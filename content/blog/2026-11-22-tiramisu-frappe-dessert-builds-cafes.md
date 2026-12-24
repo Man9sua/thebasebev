@@ -6,25 +6,27 @@ topic: product
 published: 2026-11-22
 cover: /images/hero-frappe.webp
 coverAlt: A blended frappe in a tall glass with a creamy topping on a café counter
+products: frappe/Coffee, topping/Classic Cheese Cream
+modified: 2026-12-24
 ---
 
 A tiramisu frappe is a blended iced coffee that tastes like the dessert: espresso, a creamy cheese layer and cocoa. A café can make it from a dry vanilla frappe base in one blender cycle: 25 g base, 150 ml milk, 30 ml espresso, 30 g cream cheese or mascarpone, 4 g cocoa powder and 120 g ice in a 12 oz cup. Three more dessert builds follow.
 
-## Why is tiramisu showing up on café drink menus?
+## Why tiramisu is on café drink menus
 
 A flavour house ranked tiramisu [the No. 1 flavour trend for North America in 2026](https://www.iff.com/?p=42349), and food retail press reports tiramisu products [moving beyond bakery into drinks](https://www.specialityfoodmagazine.com/food-and-drink/guide-to-selling-the-tiramisu-trend).
 
 For a café in the UAE and GCC, the format matters as much as the flavour:
 
-- **Frappes sell all year.** Cold and blended drinks now hold steady even in winter, as [operators report](https://www.beanscenemag.com.au/iced-is-the-new-hot/).
-- **Guests already know the dessert.** A familiar name needs no explanation at the counter.
-- **One base, several drinks.** Three of the four builds below start from the same vanilla [frappe base](/frappe).
+- Frappes sell all year. Cold and blended drinks now hold steady even in winter, as [operators report](https://www.beanscenemag.com.au/iced-is-the-new-hot/).
+- Guests already know the dessert. A familiar name needs no explanation at the counter.
+- One base, several drinks. Three of the four builds below start from the same vanilla [frappe base](/frappe).
 
-## What is the standard for a dessert frappe?
+## Standard for a dessert frappe
 
 Our everyday frappe standard is 35 g base, 200 ml milk and 150 g ice in a 14 oz cup, blended for 30 seconds. Dessert frappes use a lighter base dose in a **12 oz** cup, because the cream cheese, sauce or condensed milk adds body and sweetness of its own. Keep to the rule of **two flavour accents per drink** so the espresso still comes through.
 
-## How do you make a Tiramisu Frappe?
+## How to make a Tiramisu Frappe
 
 - 25 g vanilla frappe base
 - 150 ml milk
@@ -39,7 +41,7 @@ Our everyday frappe standard is 35 g base, 200 ml milk and 150 g ice in a 14 oz 
 3. Pour into a 12 oz glass.
 4. Finish with cream cheese [topping](/topping), a dusting of cocoa powder and the crushed ladyfinger.
 
-## How do you make a Cream Crown Frappe?
+## How to make a Cream Crown Frappe
 
 A vanilla caramel frappe with ice cream in the blend and a cream cheese cap.
 
@@ -57,7 +59,7 @@ A vanilla caramel frappe with ice cream in the blend and a cream cheese cap.
 3. Top with 50 g cream cheese topping.
 4. Drizzle caramel sauce and finish with crushed nuts.
 
-## How do you make a Bonbon Frappe?
+## How to make a Bonbon Frappe
 
 Espresso with condensed milk and chocolate.
 
@@ -75,7 +77,7 @@ Espresso with condensed milk and chocolate.
 
 Condensed milk is sweet, so taste the first cups before adding any syrup.
 
-## Is there a dessert option without coffee?
+## A dessert option without coffee
 
 Yes. The **Gianduja Cocoa** is a shaken iced chocolate with hazelnut, built on a [chocolate base](/chocolate) with no espresso.
 
@@ -90,10 +92,6 @@ Yes. The **Gianduja Cocoa** is a shaken iced chocolate with hazelnut, built on a
 2. Dry shake well, without ice.
 3. Pour into a 12 oz cup over ice.
 4. Garnish with crushed hazelnuts or chocolate shavings.
-
-## Where The Base fits
-
-The Base makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including frappe, chocolate, topping and sugar syrup lines, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days and samples are free. For chains, the team develops signature drinks and custom bases and helps with menu development.
 
 ## FAQ
 

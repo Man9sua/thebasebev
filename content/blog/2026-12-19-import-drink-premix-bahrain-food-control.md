@@ -6,6 +6,8 @@ topic: supply
 published: 2026-12-19
 cover: /images/hero-iced-tea.webp
 coverAlt: An iced tea in a tall glass with ice on a café counter
+products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
+modified: 2026-12-24
 ---
 
 To import drink premix into Bahrain, a distributor needs a commercial registration for food trade through **Sijilat**, a health surveillance certificate from the Public Health Directorate, and labels that meet **GSO 9** with all mandatory text in Arabic. Regular dry beverage bases do not need product registration before import, but every shipment is inspected at the port and can be sampled.
@@ -18,8 +20,8 @@ Imported food is handled by the **Food Control Section** of the Ministry of Heal
 
 The Bahrain [Food Importers Guide](https://image.mfa.go.th/mfa/0/qcuTAU8W4b/Food_Importers_Guide.pdf) sets out two steps:
 
-1. **Commercial registration** for food sale and trade from the Ministry of Industry and Commerce, filed through the Sijilat system.
-2. **Certificate to practise commercial activity under health surveillance** (food import, export and sale) from the Public Health Directorate's Licensing Department.
+1. Commercial registration for food sale and trade from the Ministry of Industry and Commerce, filed through the Sijilat system.
+2. Certificate to practise commercial activity under health surveillance (food import, export and sale) from the Public Health Directorate's Licensing Department.
 
 Product registration before import applies only to functional foods such as baby food, energy drinks and sports nutrition. Standard chai, iced tea, frappe or chocolate bases are regular foods: they must meet GSO specifications but are not registered one by one.
 
@@ -43,7 +45,7 @@ The guide and the [US trade guide for Bahrain](https://www.trade.gov/country-com
 
 Arabic is mandatory. Any other language must carry the same information. Three details catch first shipments:
 
-- **Dates cannot be on stickers**, and each pack carries one production date and one expiry date only.
+- Dates cannot be on stickers, and each pack carries one production date and one expiry date only.
 - For shelf life over 3 months, month and year is enough; under 3 months, day, month and year.
 - Additives need their common name or E number, and the source of gelatin, lecithin and mono and diglycerides must be stated.
 
@@ -80,8 +82,6 @@ Once stock clears, run tastings with one build that shows two products.
 At 20 g per cup, 1 kg of [Iced Tea](/iced-tea) base makes 50 drinks. A distributor supplying 15 cafés that each sell 40 iced teas a day uses 600 cups a day, or 360 kg a month.
 
 ## Supplying Bahrain with The Base
-
-The Base makes dry beverage bases and pure powders in its own factory in the UAE, with 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries. Production is **Halal, HACCP and ISO 22000** certified, and specification sheets, ingredient lists and label files come straight from the factory. Lead time starts from 15 days, and a minimum order applies only to newly developed products. Catalogue lines such as [Iced Tea](/iced-tea), [Topping](/topping) and [Chai Latte](/chai-latte) can be tasted from free samples before the first order.
 
 ## FAQ
 

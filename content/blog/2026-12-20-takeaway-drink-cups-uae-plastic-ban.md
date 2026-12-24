@@ -6,6 +6,8 @@ topic: operations
 published: 2026-12-20
 cover: /images/hero-iced-tea.webp
 coverAlt: An iced tea served over ice in a clear cup
+products: frappe/Coffee, iced-tea/Peach
+modified: 2026-12-24
 ---
 
 Since 1 January 2026, single use plastic beverage cups and their lids can no longer be imported, made or traded in the UAE. For a café this means two jobs: move every takeaway drink to a compliant cup and lid, and use the change to cut the number of cup sizes you stock. Most drinks menus run on three sizes: 8 oz for hot drinks, 12 oz for iced and shaken drinks, and 14 oz for blended frappes.

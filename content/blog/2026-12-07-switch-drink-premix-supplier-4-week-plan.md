@@ -6,31 +6,33 @@ topic: supply
 published: 2026-12-07
 cover: /images/hero-frappe.webp
 coverAlt: A blended frappe in a tall glass on a café counter, made from a dry powder base
+products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
+modified: 2026-12-24
 ---
 
 To switch drink premix supplier without disrupting your menu, run the change as a short project: about four weeks from the signed decision to the last old bag leaving the shelf. Lock the new recipe cards first, run old and new stock down in a planned order, update allergen and calorie information before launch day, and train every shift before the new base reaches the bar.
 
-## When is switching premix supplier worth it?
+## When switching premix supplier is worth it
 
 A lower price per kilogram alone rarely justifies the disruption: it can cost more if the dose per cup is higher or deliveries slip. Reasons that do justify a switch:
 
-- **Inconsistent batches**: the same drink tastes different from one delivery to the next
-- **Unreliable lead times** that force emergency buying or menu gaps
-- **Missing documents**: expired certificates or no specification sheet per SKU
-- **Range gaps**: you buy chai from one supplier, frappe from another and iced tea from a third
-- **No support** for new drinks, custom flavours or staff training
+- Inconsistent batches: the same drink tastes different from one delivery to the next
+- Unreliable lead times that force emergency buying or menu gaps
+- Missing documents: expired certificates or no specification sheet per SKU
+- Range gaps: you buy chai from one supplier, frappe from another and iced tea from a third
+- No support for new drinks, custom flavours or staff training
 
 Restaurant purchasing advisers describe [transition timelines of 30 to 60 days](https://www.restaurant-hospitality.com/node/15727) for a supplier change. For dry drink bases, with a short shelf of SKUs, four weeks is usually enough.
 
-## What should be fixed before the first order?
+## What to fix before the first order
 
 Finish the blind tasting and pick the winner first. Then, before ordering, get three things on paper:
 
-1. **A recipe card for every drink** on the new base: grams of powder, millilitres of liquid, cup size and method.
-2. **The full document set**: Halal, HACCP and ISO 22000 certificates, plus a specification sheet with ingredients, allergens, shelf life and storage conditions for every SKU.
-3. **Commercial terms in writing**: minimum order, lead time, delivery days and how samples will match commercial batches.
+1. A recipe card for every drink on the new base: grams of powder, millilitres of liquid, cup size and method.
+2. The full document set: Halal, HACCP and ISO 22000 certificates, plus a specification sheet with ingredients, allergens, shelf life and storage conditions for every SKU.
+3. Commercial terms in writing: minimum order, lead time, delivery days and how samples will match commercial batches.
 
-## How do you plan the four weeks?
+## How to plan the four weeks
 
 ### Week 1: Paperwork and stock count
 
@@ -54,17 +56,17 @@ Finish the blind tasting and pick the winner first. Then, before ordering, get t
 - Start the new base on the planned date, one category at a time if you sell many lines.
 - Keep the old base only until it runs out, then remove it from the station so the two are never mixed.
 
-## How do you run down old stock without waste?
+## How to run down old stock without waste
 
 Plan it from the stock count in week 1. Divide the grams left by the dose per cup to see how many drinks each bag covers. With our standard doses:
 
-- **[Chai latte](/chai-latte)**: 25 g base with 150 ml milk in an 8 oz cup, so 1 kg covers 40 cups
-- **[Frappe](/frappe)**: 35 g base, 200 ml milk and 150 g ice in a 14 oz cup, so 1 kg covers about 28 cups
-- **[Iced tea](/iced-tea)**: 20 g base, 150 ml water and 150 g ice in a 12 oz cup, so 1 kg covers 50 cups
+- [Chai latte](/chai-latte): 25 g base with 150 ml milk in an 8 oz cup, so 1 kg covers 40 cups
+- [Frappe](/frappe): 35 g base, 200 ml milk and 150 g ice in a 14 oz cup, so 1 kg covers about 28 cups
+- [Iced tea](/iced-tea): 20 g base, 150 ml water and 150 g ice in a 12 oz cup, so 1 kg covers 50 cups
 
 Compare that with your daily sales of each drink. If the old chai lasts ten days, the new chai only needs to arrive by day eight. Never mix two suppliers' bases in one container, even of the same flavour: dose and taste will drift.
 
-## What should you check on the first deliveries?
+## What to check on the first deliveries
 
 1. The batch tastes the same as the approved sample at the card dose.
 2. Labels carry Arabic text, the batch number and the expiry date.
@@ -72,10 +74,6 @@ Compare that with your daily sales of each drink. If the old chai lasts ten days
 4. Bags arrive sealed, dry and free of clumps.
 
 Log any difference and send it to the supplier the same day.
-
-## Where The Base fits
-
-The Base makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries, so one supplier can replace several. Every base has a standard dose for the recipe card. There is no minimum order, lead time starts from 15 days and samples are free. Bases are medium sweet, work with plant milk and can be served iced. For teams, The Base runs masterclasses for groups of 20+ and helps with menu development.
 
 ## FAQ
 

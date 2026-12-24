@@ -6,6 +6,8 @@ topic: supply
 published: 2026-12-14
 cover: /images/hero-matcha.webp
 coverAlt: A matcha latte in a glass with a green layer over milk on a café counter
+products: matcha/Pure, matcha/Classic
+modified: 2026-12-24
 ---
 
 A café can buy matcha in two forms: pure matcha powder, which the barista whisks and sweetens, or a matcha latte base, which already carries the matcha, milk solids and sweetness in one weighed dose. Pure powder suits a menu where guests order a classic matcha latte and care about the tea. A base suits speed, consistency across shifts and flavoured signature drinks. Many cafés stock both.

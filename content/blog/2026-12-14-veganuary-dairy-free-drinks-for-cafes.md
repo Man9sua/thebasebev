@@ -6,32 +6,34 @@ topic: product
 published: 2026-12-14
 cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte in a glass made with plant milk, ready for a dairy free café menu
+products: matcha/Classic, iced-tea/Peach
+modified: 2026-12-24
 ---
 
 A Veganuary drinks menu for a café needs five or six dairy free drinks that the bar already knows how to make: a plant milk chai, a plant milk matcha, an iced tea, a cordial soda and a hot fruit tea. Keep the standard dose of each base, swap dairy milk for plant milk or water, and check every base's ingredient list for milk solids before the drink goes on the board as vegan.
 
-## Why plan a Veganuary menu in December?
+## Why plan a Veganuary menu in December
 
 Veganuary runs through January, and the campaign reported about [30 million participants worldwide in 2026](https://veganuary.com/veganuary-2026-results/), with over 1,000 new plant based products launched for it. Guests who sign up look for clear dairy free options from the first week of January, so recipe cards, labels and stock should be ready by late December.
 
-## Which café drinks are easiest to make dairy free?
+## Café drinks that are easiest to make dairy free
 
 **Water based, no milk in the build:**
 
-- **[Iced tea](/iced-tea):** 20 g base, 150 ml water, 150 g ice, shaken, 12 oz cup.
-- **[Cordial](/cordial):** 15 g base, 150 ml sparkling water, 150 g ice, built in the glass, 12 oz cup.
-- **Hot fruit tea ([jam](/jam)):** 15 g base, 150 ml hot water, 8 oz teapot or glass.
-- **Chai with water:** 25 g base, 150 ml hot water, stirred, 8 oz cup.
+- [Iced tea](/iced-tea): 20 g base, 150 ml water, 150 g ice, shaken, 12 oz cup.
+- [Cordial](/cordial): 15 g base, 150 ml sparkling water, 150 g ice, built in the glass, 12 oz cup.
+- Hot fruit tea ([jam](/jam)): 15 g base, 150 ml hot water, 8 oz teapot or glass.
+- Chai with water: 25 g base, 150 ml hot water, stirred, 8 oz cup.
 
 **Milk drinks with plant milk:**
 
-- **[Chai latte](/chai-latte):** 25 g base, 150 ml plant milk, steamed, 8 oz cup.
-- **Hot matcha, pure powder:** 3 g powder whisked in 40 ml water at 70°C, then 170 ml steamed plant milk, 8 oz cup.
-- **Iced matcha, pure powder:** 4 g powder whisked in 40 ml water at 70°C, 210 ml plant milk, 80 g ice, 12 oz cup.
+- [Chai latte](/chai-latte): 25 g base, 150 ml plant milk, steamed, 8 oz cup.
+- Hot matcha, pure powder: 3 g powder whisked in 40 ml water at 70°C, then 170 ml steamed plant milk, 8 oz cup.
+- Iced matcha, pure powder: 4 g powder whisked in 40 ml water at 70°C, 210 ml plant milk, 80 g ice, 12 oz cup.
 
 The Base bases are medium sweet, work with plant milk and can be served iced, so the dose stays the same when the milk changes. Leave 10 to 20 ml headroom in every cup.
 
-## How do you build a plant milk chai and matcha?
+## How to build a plant milk chai and matcha
 
 **Oat chai latte (8 oz)**
 
@@ -47,18 +49,18 @@ The Base bases are medium sweet, work with plant milk and can be served iced, so
 
 Hojicha, butterfly pea and ube pure powders use the same 3 g hot and 4 g iced dose. Ube Premium (100% purple yam, no sugar, colourants or fillers, launching soon) is dosed at 5 g per 300 ml drink, about 20 drinks per 100 g tin.
 
-## What should you check before calling a drink vegan?
+## What to check before calling a drink vegan
 
 A drink made with plant milk is not automatically vegan. Check these points for every SKU:
 
-1. **Ingredient list of the base.** Many milk drink powders contain milk solids, whey or casein. Ask the supplier for the full specification sheet and read it line by line.
-2. **Allergen declaration.** Oat milk can carry gluten and nut milks carry tree nut allergens. Update your allergen matrix for each new build.
-3. **Toppings and sauces.** Cream cheese foams, chocolate sauces and caramel often contain dairy. Mark the plain drink vegan, not the topped version, unless the topping passes the same check.
-4. **Cross contact.** Use a separate steaming pitcher for plant milk and rinse the steam wand between drinks.
+1. Ingredient list of the base. Many milk drink powders contain milk solids, whey or casein. Ask the supplier for the full specification sheet and read it line by line.
+2. Allergen declaration. Oat milk can carry gluten and nut milks carry tree nut allergens. Update your allergen matrix for each new build.
+3. Toppings and sauces. Cream cheese foams, chocolate sauces and caramel often contain dairy. Mark the plain drink vegan, not the topped version, unless the topping passes the same check.
+4. Cross contact. Use a separate steaming pitcher for plant milk and rinse the steam wand between drinks.
 
 If a base does not pass, label the drink **dairy free milk option** rather than vegan.
 
-## How much stock does a Veganuary menu need?
+## Stock for a Veganuary menu
 
 Work in cups, not kilograms. At the standard doses, 1 kg of base makes about:
 
@@ -68,10 +70,6 @@ Work in cups, not kilograms. At the standard doses, 1 kg of base makes about:
 - 333 hot matcha drinks at 3 g of pure powder
 
 A café selling 20 plant milk chai lattes a day for 31 days needs about 15.5 kg of chai base for the month, plus plant milk at 150 ml per cup.
-
-## Where The Base fits
-
-The Base makes dry beverage bases and pure powders in its own factory in the UAE, certified Halal, HACCP and ISO 22000. The range covers 600+ flavours across 24 product lines, used in 5,000+ outlets in 26 countries. There is no minimum order, lead time starts from 15 days, and samples are free. The team also helps cafés and chains with menu development.
 
 ## FAQ
 

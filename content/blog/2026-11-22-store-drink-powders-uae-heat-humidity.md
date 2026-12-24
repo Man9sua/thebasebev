@@ -6,11 +6,13 @@ topic: supply
 published: 2026-11-22
 cover: /images/hero-matcha.webp
 coverAlt: An iced matcha latte in a glass, a drink made from a dry powder that needs cool, dry storage
+products: chocolate/Hot Chocolate No Sugar, matcha/Classic
+modified: 2026-12-24
 ---
 
 To store drink powders in the UAE, keep them dry, cool and sealed: in a clean dry store below 30°C, away from steam and the back door, in their original packaging or an airtight tub, and used first in first out. Moisture does more damage than heat alone. It causes lumps, slow dissolving and flat flavour long before the date printed on the pack.
 
-## Why do drink powders clump in the Gulf?
+## Why drink powders clump in the Gulf
 
 Most beverage bases contain sugar and milk or plant powders, and these pull water from the air. As humidity rises, a thin film of moisture forms around soluble particles and they start to stick; when that moisture dries again, the bridges between particles harden into lumps, as [AIChE's guide to caking](https://www.aiche.org/resources/publications/cep/2016/april/prevent-caking-bulk-solids) describes.
 
@@ -21,47 +23,43 @@ Common triggers in a café:
 - A store room by the back door, or with the AC switched off overnight
 - Powder decanted into tubs that do not seal
 
-## What temperature should a dry store keep?
+## Temperature for a dry store
 
 The Dubai Healthcare City food safety policy, written to comply with Dubai Municipality rules, says dry foods should be kept in a clean, dry place [not above 30°C and not in warm, humid rooms](https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf). For a café or distributor that means:
 
-1. **Below 30°C at all times**, including nights, weekends and summer shutdowns.
-2. **Dry air.** A simple hygrometer shows if a room turns humid at night when the AC is off.
-3. **On shelves, off the floor** and away from walls where condensation forms.
+1. Below 30°C at all times, including nights, weekends and summer shutdowns.
+2. Dry air. A simple hygrometer shows if a room turns humid at night when the AC is off.
+3. On shelves, off the floor and away from walls where condensation forms.
 
-## How should you store an opened pack at the bar?
+## Storing an opened pack at the bar
 
-- **Reseal every time.** Press the air out and close the zip or clip, or decant into an airtight tub with a lid.
-- **One dry scoop per base.** Never wet, never shared between flavours.
-- **Label decanted tubs** with product name, batch code and the date opened.
-- **Do not top up old powder with new.** Finish the tub, wash and dry it, then refill.
+- Reseal every time. Press the air out and close the zip or clip, or decant into an airtight tub with a lid.
+- One dry scoop per base. Never wet, never shared between flavours.
+- Label decanted tubs with product name, batch code and the date opened.
+- Do not top up old powder with new. Finish the tub, wash and dry it, then refill.
 
 The fastest way to keep opened packs fresh is to match pack size to sales. Using our barista standard doses, 1 kg of [chai latte](/chai-latte) base at 25 g per cup makes 40 cups, 1 kg of [frappe](/frappe) base at 35 g makes about 28, and 1 kg of [iced tea](/iced-tea) base at 20 g makes 50. A café selling five iced teas a day keeps a 1 kg pack open for ten days, so a smaller pack may suit it better.
 
-## What should you check when a delivery arrives?
+## What to check when a delivery arrives
 
-1. **Packaging intact**: no punctures, torn seals or crushed corners.
-2. **Batch code and expiry date** printed, with enough life left for how fast you use the product.
-3. **Arabic label**, which Dubai Municipality requires for food on the market.
-4. **Free flowing powder.** Squeeze the pack. Hard lumps on arrival point to moisture during storage or transport.
+1. Packaging intact: no punctures, torn seals or crushed corners.
+2. Batch code and expiry date printed, with enough life left for how fast you use the product.
+3. Arabic label, which Dubai Municipality requires for food on the market.
+4. Free flowing powder. Squeeze the pack. Hard lumps on arrival point to moisture during storage or transport.
 
 Record supplier, date, product and batch code in your receiving log, then move the stock into the dry store straight away.
 
-## What should you ask a supplier about shelf life and packaging?
+## Shelf life and packaging questions for the supplier
 
-- **Shelf life unopened, and guidance after opening**, in writing on the product specification.
-- **The storage conditions** that shelf life assumes.
-- **Packaging barrier.** A review in *Foods and Raw Materials* found [aluminium laminated packaging effective](https://doaj.org/article/412d65746d254458b5a6a066a33883f2) at protecting powders during storage.
-- **Batch traceability**, so a problem can be traced to one production run.
-- **Minimum order and lead time.** Orders from one pack and a short lead time let you buy what you will finish instead of stockpiling through summer.
+- Shelf life unopened, and guidance after opening, in writing on the product specification.
+- The storage conditions that shelf life assumes.
+- Packaging barrier. A review in *Foods and Raw Materials* found [aluminium laminated packaging effective](https://doaj.org/article/412d65746d254458b5a6a066a33883f2) at protecting powders during storage.
+- Batch traceability, so a problem can be traced to one production run.
+- Minimum order and lead time. Orders from one pack and a short lead time let you buy what you will finish instead of stockpiling through summer.
 
-## Is a lumpy powder still safe to use?
+## Whether a lumpy powder is still safe to use
 
 Soft lumps that break under the scoop and dissolve normally usually mean the powder has picked up some moisture. Use that pack first and fix the storage. Hard cakes, colour change, an off smell, any sign of insects or mould, or a pack past its date should be discarded and reported to the supplier with the batch code. If in doubt, do not serve it.
-
-## Where The Base fits
-
-The Base makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. Because production is local, stock does not travel a long import route before it reaches your store room. You can order from one pack and lead time starts from 15 days, so cafés can order in quantities they will use rather than holding months of stock. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. Ask our team for the specification and storage conditions of each product you list.
 
 ## FAQ
 
