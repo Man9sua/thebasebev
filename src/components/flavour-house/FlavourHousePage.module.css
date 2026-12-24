@@ -2,7 +2,7 @@
 
 .hero { margin: 24px var(--ds-page-pad) var(--gap); padding: 56px 48px; border-radius: 24px; background: radial-gradient(ellipse 60% 90% at 20% 40%, #6b3d24, #24140d); color: #fff; }
 html :global(.tbb) .name { margin: 0 !important; font-size: clamp(38px, 3.2vw, 48px) !important; font-weight: 700 !important; line-height: 1.05 !important; }
-html :global(.tbb) .keyword { max-width: 560px; margin: 14px 0 0 !important; color: #fff; font-size: 18px !important; font-weight: 600 !important; line-height: 1.4 !important; letter-spacing: 0 !important; text-transform: none !important; }
+html :global(.tbb) .keyword { max-width: 560px; margin: 14px 0 0 !important; color: #fff; font-size: 18px !important; font-weight: var(--tbb-font-weight-heading) !important; line-height: 1.4 !important; letter-spacing: 0 !important; text-transform: none !important; }
 html :global(.tbb) .lead { max-width: 600px; margin: 6px 0 0 !important; font-size: 18px; line-height: 1.5 !important; }
 .plaque { display: grid; grid-template-columns: repeat(3, minmax(0, max-content)); gap: 12px 40px; margin: 32px 0 0; }
 .plaque div { display: flex; flex-direction: column-reverse; gap: 4px; }
