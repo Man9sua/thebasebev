@@ -3,6 +3,7 @@ import { HomeAddToCart } from "@/components/home/HomeAddToCart";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { HomeHero, type HeroSlide } from "@/components/home/HomeHero";
 import { HomeDrinkRow } from "./HomeDrinkRow";
+import { PartnersStrip } from "./PartnersStrip";
 import { PRODUCTS } from "@/data/products";
 import { LINE_ORDER, NO_PHOTO_LINES, SHORT_LINE_NAMES } from "@/lib/line-order";
 import { RecipeCard } from "@/components/recipes/RecipeCard";
@@ -76,9 +77,6 @@ const SLIDES: readonly HeroSlide[] = [
     glasses: [],
   },
 ];
-
-// Client logos under the banner: add only logos the company has approved.
-const CLIENTS: { name: string; logo: string }[] = [];
 
 const TRUST = [
   { label: SITE_FACTS.pointsOfSaleLabel, Icon: Store },
@@ -174,15 +172,9 @@ export function HomePage({ market }: { market?: string | null } = {}) {
       <main id="main" className={`${styles.home} v2`}>
         <HomeHero slides={slides} />
 
-        <section className={styles.trust} aria-label="Who trusts us">
-          {CLIENTS.length > 0 && (
-            <ul className={styles.clientList}>
-              {CLIENTS.map((client) => (
-                // eslint-disable-next-line @next/next/no-img-element -- logos ship pre-sized
-                <li key={client.name}><img src={client.logo} alt={client.name} height={48} loading="lazy" decoding="async" /></li>
-              ))}
-            </ul>
-          )}
+        <PartnersStrip />
+
+        <section className={styles.trust} aria-label="The Base in numbers">
           <ul className={styles.trustList}>
             {TRUST.map(({ label, Icon }) => <li key={label}><Icon size={20} />{label}</li>)}
           </ul>
