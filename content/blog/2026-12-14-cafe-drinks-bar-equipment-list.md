@@ -6,6 +6,8 @@ topic: operations
 published: 2026-12-14
 cover: /images/hero-frappe.webp
 coverAlt: Iced frappe in a tall clear glass on a café bar
+products: chocolate/Hot Chocolate, frappe/Vanilla
+modified: 2026-12-24
 ---
 
 A café that sells more than espresso needs six things on the drinks bar: a commercial blender, an ice machine, a gram scale, shakers, a kettle set to 70°C and a frother for toppings. Each one exists because a recipe asks for it: 150 g of ice in a frappe, 4 g of matcha mixed in 70°C water, 50 g of topping whipped into 250 ml of milk.

@@ -6,21 +6,23 @@ topic: product
 published: 2026-11-28
 cover: /images/hero-jam.webp
 coverAlt: Fruit tea in a clear glass with fresh fruit, served on a café counter
+products: jam/Sea Buckthorn Orange, jam/Apple Cinnamon Cardamom
+modified: 2026-12-24
 ---
 
 Hot fruit tea is black tea with fruit, served hot in a glass or a teapot. It is a winter staple in cafés across Russia and Central Asia, and a familiar order for guests from those regions living in the Gulf. With a dry fruit tea base, a café makes it in one step: 15 g of base stirred into hot water in an 8 oz cup, ready in about 15 seconds. Below are the doses for a single cup, a teapot, an iced serve and a blended granita.
 
-## Why are cafés adding fruit tea to winter menus?
+## Why cafés are adding fruit tea to winter menus
 
 [GlobalData reports](https://www.globaldata.com/media/consumer/sea-buckthorn-moves-from-niche-ingredient-to-gain-mainstream-momentum-says-globaldata/) that sea buckthorn, the classic fruit tea berry, is moving from a niche ingredient into mainstream beverages. In Russia and Central Asia, sea buckthorn tea is [a restaurant staple](https://petersfoodadventures.com/sea-buckthorn-tea/).
 
 For a café in the UAE or GCC:
 
-- **A hot drink without milk** for guests who skip coffee and dairy.
-- **Teapot service for groups**, one pot for two or more cups.
-- **No steaming**, so it does not queue behind the espresso machine.
+- A hot drink without milk for guests who skip coffee and dairy.
+- Teapot service for groups, one pot for two or more cups.
+- No steaming, so it does not queue behind the espresso machine.
 
-## What is a fruit tea base?
+## What a fruit tea base is
 
 A [fruit tea base](/jam) is a dry powder made with fruit juice powder and black tea. Compared with a liquid concentrate:
 
@@ -30,7 +32,7 @@ A [fruit tea base](/jam) is a dry powder made with fruit juice powder and black 
 
 Because it contains black tea, it is not caffeine free.
 
-## What is the standard dose for a hot fruit tea?
+## Standard dose for a hot fruit tea
 
 All hot builds share one frame:
 
@@ -42,7 +44,7 @@ All hot builds share one frame:
 
 Add a maximum of **two flavour accents** per drink: fresh fruit, purée or herbs such as mint, rosemary or thyme. More than two and the base flavour gets lost.
 
-## How do you serve fruit tea in a teapot?
+## How to serve fruit tea in a teapot
 
 Scale the single cup dose. A teapot for two cups takes **30 g** of base with **300 to 400 ml** hot water.
 
@@ -92,13 +94,9 @@ Weigh the base for the pot exactly as for a cup. A weak teapot is the most commo
 2. Blend until smooth and slushy.
 3. Pour into a 12 oz glass and garnish.
 
-## Which flavours pair with fruit tea?
+## Flavours that pair with fruit tea
 
 Our pairing card lists **strawberry, watermelon, sea buckthorn, honey, citrus and ginger** as the strongest accents. The range covers six flavours: strawberry watermelon, lemon ginger honey, pomegranate rose, mango passion fruit, sea buckthorn orange and apple cinnamon cardamom. Two or three are enough for a winter list. A 1 to 2 g dusting of freeze dried [garnish](/garnish) works on the granita.
-
-## Where The Base fits
-
-The Base makes dry beverage bases in its own UAE factory, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including fruit tea, [iced tea](/iced-tea) and [cordial](/cordial), used in 5,000+ outlets in 26 countries. Order from one pack, lead time from 15 days, free samples. The team also develops custom flavours and signature drinks for chains.
 
 ## FAQ
 

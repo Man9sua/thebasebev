@@ -6,25 +6,27 @@ topic: product
 published: 2026-12-11
 cover: /images/hero-matcha.webp
 coverAlt: A milk latte in a glass on a café counter, the serve used for a butterfly pea latte
+products: colour-collection/Butterfly Pea, matcha/Anchan Blueberry
+modified: 2026-12-24
 ---
 
 A butterfly pea latte is a milk drink coloured with powdered butterfly pea flower, the plant behind the bright blue drinks on café menus. From a pure powder it takes **3 g for a hot 8 oz cup** or **4 g for an iced 12 oz cup**, whisked first in 40 ml of water at 70°C. The flower is caffeine free and mild in taste, and it turns purple when acid touches it, which is the one thing the bar team has to control.
 
-## Why are blue drinks showing up on café menus?
+## Why blue drinks are on café menus
 
 Colour sells a drink before anyone tastes it. A winter menu roundup from a café supplier platform lists [butterfly pea lattes next to beetroot and turmeric](https://www.ordermentum.com/blog/hot-drinks-winter-trends) among the coloured hot drinks cafés now run alongside coffee.
 
 For a café in the UAE or GCC, a butterfly pea latte covers three gaps:
 
-- **No coffee.** Butterfly pea tea is [caffeine free](https://mcgill.ca/x/3wm), which suits evening and family traffic.
-- **A strong photo with no garnish.** The blue reads clearly on delivery apps and social posts.
-- **One powder, two serves.** The same tin covers the hot and the iced menu.
+- No coffee. Butterfly pea tea is [caffeine free](https://mcgill.ca/x/3wm), which suits evening and family traffic.
+- A strong photo with no garnish. The blue reads clearly on delivery apps and social posts.
+- One powder, two serves. The same tin covers the hot and the iced menu.
 
-## What does butterfly pea taste like?
+## What butterfly pea tastes like
 
 Mild and slightly earthy. On its own it can taste neutral, so the colour does most of the selling. Our lab rule: if the drink tastes flat, add a little vanilla or a light [sugar syrup](/sugar-syrup) rather than more powder.
 
-## How much butterfly pea powder goes into a latte?
+## How much butterfly pea powder goes into a latte
 
 **Hot, 8 oz cup:**
 
@@ -42,17 +44,17 @@ Mild and slightly earthy. On its own it can taste neutral, so the colour does mo
 
 Whisking into a small volume of warm water first dissolves the powder fully. Powder added straight to cold milk leaves dots of colour at the bottom of the cup.
 
-## Why does a butterfly pea drink turn purple?
+## Why a butterfly pea drink turns purple
 
 The blue comes from delphinidin, an anthocyanin that works as a natural pH indicator. It stays blue near neutral, shifts to purple and pink when lemon or lime lowers the pH, and moves towards green when the pH rises, as the [University of Florida IFAS guide](https://edis.ifas.ufl.edu/publication/EP573) explains.
 
 Practical bar rules:
 
-- **Keep acid out of the base** if the menu photo is blue: no lemon, lime, acidic fruit syrups or tonic in the cup.
-- **Sell the change on purpose** if you want it: serve a lemon wedge on the side and let the guest stir it in.
-- **Brief new staff.** A purple drink is usually a lemon squeeze or an acidic syrup added out of habit, not a faulty powder.
+- Keep acid out of the base if the menu photo is blue: no lemon, lime, acidic fruit syrups or tonic in the cup.
+- Sell the change on purpose if you want it: serve a lemon wedge on the side and let the guest stir it in.
+- Brief new staff. A purple drink is usually a lemon squeeze or an acidic syrup added out of habit, not a faulty powder.
 
-## Which signature builds work on a butterfly pea base?
+## Signature builds on a butterfly pea base
 
 Keep our two accent rule: base, one flavour, one finish.
 
@@ -72,13 +74,9 @@ The vanilla fills out the mild flavour without changing the colour.
 
 A pale foam over a blue body is the most photographed version of this drink. Our pairing card also lists butterfly pea with [matcha](/matcha) for a blue and green layered serve; taste it before launch, since matcha adds caffeine.
 
-## How many drinks does 1 kg of powder make?
+## How many drinks 1 kg of powder makes
 
 At standard doses, **1 kg makes about 333 hot 8 oz lattes** (3 g each) or **250 iced 12 oz lattes** (4 g each). That is one of the lowest powder doses on the bar, which keeps stock small when you trial a new item.
-
-## Where The Base fits
-
-The Base makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The pure powder range includes butterfly pea, matcha, hojicha and ube, and the wider range covers 600+ flavours across 24 product lines used in 5,000+ outlets in 26 countries. There is no minimum order, lead time starts from 15 days, samples are free, and the team helps cafés and chains build signature drinks and menus.
 
 ## FAQ
 

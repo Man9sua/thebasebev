@@ -6,26 +6,28 @@ topic: product
 published: 2026-11-23
 cover: /images/hero-chocolate.webp
 coverAlt: "Chocolate drink in a glass with a creamy top on a café counter"
+products: chocolate/Hot Chocolate, topping/Classic Cheese Cream
+modified: 2026-12-24
 ---
 
 To make iced chocolate for a café menu, dry shake **45 g of chocolate base with 200 ml of cold milk**, then pour it over 100 to 120 g of ice in a 12 oz cup. That is 10 g more base than a hot chocolate, because ice dilutes the drink and cold mutes sweetness. Shaking instead of steaming keeps the texture smooth and the drink fully cold from the first sip.
 
-## Can you serve chocolate powder iced?
+## Iced chocolate from chocolate powder
 
 Yes, if the base is made to dissolve in cold milk. A good chocolate base mixes in a shaker without steam and without lumps at the bottom of the cup. Test this before you put iced chocolate on the menu: shake one serve, let it stand for five minutes, and check the cup for sediment.
 
 Chocolate works for both coffee drinkers and guests who skip caffeine, which makes it a safe cold option on a GCC menu. Nut flavours are also strong right now: pistachio has become one of the [most popular drink flavours in the UAE](https://curlytales.com/middle-east/food/rutab-drinks-to-hojicha-lattes-viral-sips-taking-over-the-uae-right-now/).
 
-## How much chocolate base goes into an iced chocolate?
+## How much chocolate base goes into an iced chocolate
 
 Our recipe cards use two doses for the same [chocolate base](/chocolate):
 
-1. **Hot chocolate (bar standard):** 35 g base, 200 ml milk, steamed, 8 oz cup.
-2. **Iced chocolate (signature builds):** 45 g base, 200 ml milk, dry shaken, 100 to 120 g ice, 12 oz cup.
+1. Hot chocolate (bar standard): 35 g base, 200 ml milk, steamed, 8 oz cup.
+2. Iced chocolate (signature builds): 45 g base, 200 ml milk, dry shaken, 100 to 120 g ice, 12 oz cup.
 
 At 45 g per drink, one kilogram of base gives about 22 iced serves. At 35 g, the same kilogram gives about 28 hot serves. Use these numbers when you set par levels for the cold season.
 
-## What is the shaken method for iced chocolate?
+## Shaken method for iced chocolate
 
 1. Add milk, chocolate base and any syrup to a cocktail shaker.
 2. Add any purée or cream the build calls for.
@@ -59,22 +61,16 @@ Dry shake the base, milk, vanilla syrup and purée. Pour over ice. Finish with a
 
 Dry shake the base, milk, coconut cream and salt. Pour over ice and garnish with toasted coconut flakes. The coconut cream gives body without dairy cream, and the salt sharpens the cocoa.
 
-## How do you create your own iced chocolate flavours?
+## How to create your own iced chocolate flavours
 
 Keep the shaken template fixed and change only the accents. Our pairing card for chocolate lists **caramel, salted caramel, orange, mint, nut and cherry** as the combinations that work best.
 
 Two rules keep a new drink sellable:
 
-1. **Maximum two flavour accents per drink.** Base, flavour, finish. A third accent makes the drink harder to read and harder to repeat.
-2. **Stay within standard doses.** Sauces at 15 to 20 g, fruit purée at 60 to 70 g in blended drinks, freeze dried garnish at 1 to 2 g.
+1. Maximum two flavour accents per drink. Base, flavour, finish. A third accent makes the drink harder to read and harder to repeat.
+2. Stay within standard doses. Sauces at 15 to 20 g, fruit purée at 60 to 70 g in blended drinks, freeze dried garnish at 1 to 2 g.
 
 For a cream crown, whisk 50 g of [topping base](/topping) into 250 ml of milk (ratio 1:5) with a hand frother or an aerating blender. One batch tops several drinks, so prepare it at the start of the shift.
-
-## Where The Base fits
-
-The Base makes chocolate bases and toppings in its own factory in the UAE. The range is Halal, HACCP and ISO 22000 certified. Bases are medium sweet, work with plant milk and can be served iced, so one product covers hot and cold menus.
-
-Orders start from one pack, lead time starts from 15 days, and samples are free. For chains, the team develops signature drinks and custom bases and can help build the full drinks menu. Syrup accents can come from the [sugar syrup line](/sugar-syrup).
 
 ## FAQ
 

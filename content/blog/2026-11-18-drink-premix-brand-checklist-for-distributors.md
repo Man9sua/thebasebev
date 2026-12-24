@@ -6,11 +6,13 @@ topic: supply
 published: 2026-11-18
 cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte in a glass cup on a café counter, made from a powder drink base
+products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
+modified: 2026-12-24
 ---
 
 Before a distributor adds a drink premix brand, it should check five things: food safety and Halal certification, range depth across the drink categories its accounts sell, minimum order and lead time, yield per kilo at the bar, and the support the brand gives baristas after the first order. A brand that passes all five can be listed, sampled and reordered without the distributor carrying the risk alone.
 
-## Which certificates should a premix supplier have?
+## Certificates a premix supplier should have
 
 For HoReCa accounts in the Gulf, Halal is not optional. Market entry guides describe it as [effectively table stakes in most foodservice venues](https://www.gourmetpro.co/markets/united-arab-emirates/), and the same source notes that import registration in the UAE is lodged by a licensed local importer, so the distributor is usually the party that clears the product.
 
@@ -23,7 +25,7 @@ Ask the brand for:
 
 If the certificates name a different factory from the one that will ship, ask why before you sign.
 
-## How deep should the range be?
+## How deep the range should be
 
 One hero flavour rarely keeps a café account. Coffee shops, hotels and restaurant chains buy across several drink formats, and they prefer one supplier for most of them. Check whether the brand covers:
 
@@ -32,7 +34,7 @@ One hero flavour rarely keeps a café account. Coffee shops, hotels and restaura
 3. Cold drinks: iced tea, cordial, jam and fruit tea.
 4. Finishing products: toppings for cold foam, sauces, freeze dried garnish.
 
-## What MOQ and lead time can a distributor live with?
+## MOQ and lead time a distributor can live with
 
 High minimum orders push stock risk onto the distributor. When you are testing a new brand in a new market, you want to order small, see sell through at a few accounts, then scale.
 
@@ -43,7 +45,7 @@ Ask for:
 3. Whether mixed SKUs can share one pallet.
 4. Who pays for samples used in account trials.
 
-## How do you calculate yield per kilo?
+## How to calculate yield per kilo
 
 Price per kilo means little until you convert it into drinks. Use the brand's own standard dose. Here are the doses from The Base bar standard and what they give per 1 kg bag:
 
@@ -57,7 +59,7 @@ Price per kilo means little until you convert it into drinks. Use the brand's ow
 
 With these numbers your sales team can show an account its cost per cup on the spot. A brand without a fixed dose per cup size will produce inconsistent drinks.
 
-## What support should the brand give your accounts?
+## Support the brand should give your accounts
 
 Distributors win reorders when the drink tastes the same in every outlet. Check whether the brand provides:
 
@@ -65,12 +67,6 @@ Distributors win reorders when the drink tastes the same in every outlet. Check 
 2. Menu development help for chains and larger accounts.
 3. Training for your sales team and for client baristas.
 4. Custom or signature drinks for key accounts that want something no one else on the street sells.
-
-## Where The Base fits
-
-The Base is a Dubai based B2B manufacturer of dry beverage bases and pure powders with its own factory in the UAE. The company is **Halal, HACCP and ISO 22000 certified** and makes **600+ flavours across 24 product lines**, from [chai latte](/chai-latte) and [frappe](/frappe) to [iced tea](/iced-tea), cordials, toppings and matcha. Its products are used in **5,000+ outlets in 26 countries**.
-
-For distributors this means orders **from one pack**, lead time **from 15 days**, free samples for account trials, and a fixed dosing standard for every product. The Base develops signature drinks and custom bases for chains, helps with menu development, and runs masterclasses for groups of 20+ people, which distributors can use to activate their own client base.
 
 ## FAQ
 

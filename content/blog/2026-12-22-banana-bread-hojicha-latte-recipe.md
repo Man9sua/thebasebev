@@ -6,6 +6,8 @@ topic: product
 published: 2026-12-22
 cover: /images/hero-cream-latte.webp
 coverAlt: A hot milky latte in a cup with a light foam crown
+products: colour-collection/Hojicha, milkshake/Banana
+modified: 2026-12-24
 ---
 
 A banana bread hojicha latte is roasted green tea steamed with milk and a banana caramel base, finished with a small cold foam crown. Our winter bar card uses 5 g of hojicha powder, 10 g of Banana Ice Cream Salted Caramel RAF base and 180 ml of milk, steamed to 65°C in an 8 oz cup and topped with 20 g of Banana Bread Cold Foam. It tastes like toasted tea and warm banana cake, with no espresso in the cup.
@@ -28,7 +30,7 @@ Start with 180 ml of milk, as on all our winter hot cards. Final volume depends 
 
 ## Why hojicha, and why now
 
-Hojicha is green tea that has been roasted, usually at around 150°C, which turns the leaf brown and takes away the grassy, bitter edge of matcha. [Perfect Daily Grind](https://perfectdailygrind.com/2026/02/hojicha-the-next-matcha/) describes it as nutty, caramelised and faintly smoky, and lower in caffeine than matcha because roasting removes much of it. That makes it an easy evening drink and an easy first step for guests who find matcha too strong.
+Hojicha is green tea that has been roasted, usually at around 150°C, which turns the leaf brown and takes away the grassy, bitter edge of matcha. [right Daily Grind](https://perfectdailygrind.com/2026/02/hojicha-the-next-matcha/) describes it as nutty, caramelised and faintly smoky, and lower in caffeine than matcha because roasting removes much of it. That makes it an easy evening drink and an easy first step for guests who find matcha too strong.
 
 In the UAE it has moved from specialty tea bars into mainstream cafés. [Curly Tales](https://curlytales.com/middle-east/food/rutab-drinks-to-hojicha-lattes-viral-sips-taking-over-the-uae-right-now/) lists hojicha lattes, hojicha cream lattes and hojicha cold foams among the drinks trending in Dubai this year. A banana caramel version gives the menu a winter card that still reads as new.
 

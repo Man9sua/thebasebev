@@ -6,6 +6,8 @@ topic: product
 published: 2026-12-15
 cover: /images/hero-matcha.webp
 coverAlt: An iced matcha latte in a tall glass with ice, the base for a coconut matcha build
+products: matcha/Mango Coconut, raf-coffee/Raspberry Coconut
+modified: 2026-12-24
 ---
 
 A coconut drink on a café menu is usually a tea or matcha latte made with coconut milk instead of dairy, sometimes with a tropical accent like passion fruit. It works because coconut pairs naturally with matcha, ube and spice, and because it gives guests a dairy free option that still tastes like a signature drink. Below are four builds with exact doses: one from our signature collection and three adapted from our barista standard.
@@ -16,16 +18,16 @@ Large chains have been moving coconut from a milk alternative to a headline flav
 
 For a café in the UAE or GCC, coconut does three practical jobs:
 
-- **A dairy free signature.** Guests who skip dairy get a drink built around coconut rather than a plain swap.
-- **A tropical note in winter.** Dubai winter days stay warm, so iced coconut drinks keep selling through December and January.
-- **One extra SKU.** A single coconut milk covers all four builds below.
+- A dairy free signature. Guests who skip dairy get a drink built around coconut rather than a plain swap.
+- A tropical note in winter. Dubai winter days stay warm, so iced coconut drinks keep selling through December and January.
+- One extra SKU. A single coconut milk covers all four builds below.
 
 ## Coconut milk or coconut drink
 
 Two products go by the same name, and they behave differently at the bar:
 
-- **Canned coconut milk** is thick and rich. Use it in small amounts as an accent, as in the TropicBlue build below.
-- **Carton coconut drink** is thinner and closer to dairy milk in body. Use it as the main liquid in lattes, and pick a barista version if you steam it, because standard cartons foam poorly.
+- Canned coconut milk is thick and rich. Use it in small amounts as an accent, as in the TropicBlue build below.
+- Carton coconut drink is thinner and closer to dairy milk in body. Use it as the main liquid in lattes, and pick a barista version if you steam it, because standard cartons foam poorly.
 
 Our bases work with plant milk, so the doses stay the same as with dairy.
 
@@ -89,8 +91,6 @@ The winter option, built on our chai latte standard.
 Karak and masala bases both work here. Coconut softens the spice, so taste once before adding any accent, and keep to two flavour accents per drink.
 
 ## Adding coconut to your menu with The Base
-
-The Base makes matcha bases, pure powders and chai latte bases at its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served hot or iced. Lead time starts from 15 days, samples are free, and the team helps cafés and chains build signature drinks and full menus.
 
 ## FAQ
 

@@ -6,23 +6,25 @@ topic: economics
 published: 2026-11-26
 cover: /images/hero-milkshake.webp
 coverAlt: A creamy fruit milkshake in a tall glass on a café counter
+products: milkshake/Vanilla, chocolate/Hot Chocolate
+modified: 2026-12-24
 ---
 
 A caffeine free evening menu is a short list of drinks with no coffee, tea or matcha in them, so guests who come in after dinner still have something to order. For most cafés four to six drinks are enough: a hot milk drink, two milkshakes, a sparkling cordial and one colourful pure powder latte. All of them run on the stations you already have, with no new equipment.
 
-## Why do cafés need caffeine free drinks in the evening?
+## Why cafés need caffeine free drinks in the evening
 
 In Dubai the evening is a trading period, not a wind down. [Visit Dubai notes](https://www.visitdubai.com/en/articles/late-night-cafes) that the dinner rush often does not start until 10 pm, and many cafés stay open well past midnight. Late traffic includes families, groups and guests who do not want caffeine before sleep.
 
 [FreshCup reports](https://freshcup.com/making-room-for-more-than-coffee-how-non-caffeinated-drinks-found-a-place-in-cafes/) that non coffee drinks rarely outsell espresso but hold their ground later in the day, and one coffeehouse it spoke to puts caffeine free or decaf orders at about 15% of its customers. Without a clear option, that guest orders water or nothing.
 
-## Which café drinks are actually caffeine free?
+## Café drinks that are actually caffeine free
 
 Sort your menu into three groups before you print anything:
 
-- **Caffeine free:** yogurt and vanilla based milkshakes, fruit cordials, and pure powders such as ube, butterfly pea and dragon fruit.
-- **Coffee free but not caffeine free:** hot chocolate. Cocoa contains a small amount of caffeine naturally, so call it coffee free, not caffeine free.
-- **Contains caffeine:** chai and karak, matcha, hojicha, iced tea, and anything with espresso, including frappes and Raf.
+- Caffeine free: yogurt and vanilla based milkshakes, fruit cordials, and pure powders such as ube, butterfly pea and dragon fruit.
+- Coffee free but not caffeine free: hot chocolate. Cocoa contains a small amount of caffeine naturally, so call it coffee free, not caffeine free.
+- Contains caffeine: chai and karak, matcha, hojicha, iced tea, and anything with espresso, including frappes and Raf.
 
 Raf and Cream Latte bases contain no coffee, but the drink gets its caffeine from the espresso the barista adds. If you serve them in the evening with decaf espresso, label them low caffeine, not caffeine free.
 
@@ -57,7 +59,7 @@ Both use the standard [milkshake](/milkshake) ratio of 30 g base to 200 ml milk.
 1. Dissolve **15 g** [cordial base](/cordial) in **150 ml** sparkling water.
 2. Pour over **150 g** ice and build in the glass.
 
-## Does an evening menu pay off?
+## Whether an evening menu pays off
 
 The drinks share bases, milk and cups with the day menu. Yield per kilogram at standard doses:
 
@@ -67,15 +69,11 @@ The drinks share bases, milk and cups with the day menu. Yield per kilogram at s
 
 Then pull POS sales after 6 pm for four weeks before and after launch, and keep only the drinks that sell.
 
-## How should caffeine free drinks be labelled?
+## Labelling caffeine free drinks
 
 - Use a simple symbol on the board and on delivery apps.
 - Label a drink caffeine free only when no ingredient contains coffee, tea, matcha, cocoa or guarana.
 - Check each base against its product specification before labelling.
-
-## Where The Base fits
-
-The Base makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including milkshake, cordial, chocolate and pure powders, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. Ube Premium, a 100 g tin of 100% purple yam with no sugar, colourants or fillers, is launching soon. You can order from one pack, lead time starts from 15 days, and the team helps cafés with menu development.
 
 ## FAQ
 

@@ -6,21 +6,23 @@ topic: product
 published: 2026-11-15
 cover: /images/hero-matcha.webp
 coverAlt: An iced matcha latte in a tall glass with milk and ice on a café counter
+products: matcha/Strawberry, matcha/Mango Coconut
+modified: 2026-12-24
 ---
 
 Flavoured matcha drinks are iced or hot matcha lattes built on a dry matcha base that already carries a fruit or dessert flavour, such as raspberry, strawberry or blueberry. A café can run a full signature matcha menu from one standard: 25 g base, 230 ml milk and 100 g ice in a 12 oz cup, dry shaken. Below are four builds with exact doses.
 
-## Why are cafés adding flavoured matcha to the menu?
+## Why cafés are adding flavoured matcha to the menu
 
-Matcha demand keeps growing while supply stays tight. [Perfect Daily Grind reported](https://perfectdailygrind.com/2026/08/matcha-is-everywhere-japan/) that first flush tencha prices in Kyoto rose from JPY 5,500/kg in 2024 to JPY 14,333/kg in 2025, and that some foodservice buyers are now looking beyond pure Japanese matcha.
+Matcha demand keeps growing while supply stays tight. [right Daily Grind reported](https://perfectdailygrind.com/2026/08/matcha-is-everywhere-japan/) that first flush tencha prices in Kyoto rose from JPY 5,500/kg in 2024 to JPY 14,333/kg in 2025, and that some foodservice buyers are now looking beyond pure Japanese matcha.
 
 For a café in the UAE or GCC, flavoured matcha bases solve three practical problems:
 
-- **One ingredient, one weigh.** Flavour, sweetness and matcha come in one powder, so the barista weighs a single dose instead of whisking, sweetening and flavouring separately.
-- **Colour sells the drink.** Pink, red and blue matcha drinks photograph well without extra garnish.
-- **Menu depth from one routine.** Every build below uses the same cup, milk and ice standard.
+- One ingredient, one weigh. Flavour, sweetness and matcha come in one powder, so the barista weighs a single dose instead of whisking, sweetening and flavouring separately.
+- Colour sells the drink. Pink, red and blue matcha drinks photograph well without extra garnish.
+- Menu depth from one routine. Every build below uses the same cup, milk and ice standard.
 
-## What is the standard for an iced flavoured matcha?
+## Standard for an iced flavoured matcha
 
 All four builds share this frame:
 
@@ -32,7 +34,7 @@ All four builds share this frame:
 
 Dry shaking (shaking without ice) dissolves the powder fully and builds a light foam. Add the ice in the cup, not the shaker, so the drink is not diluted before it reaches the guest.
 
-## How do you make a Basilberry Matcha?
+## How to make a Basilberry Matcha
 
 Raspberry matcha with a fresh herbal finish.
 
@@ -46,7 +48,7 @@ Raspberry matcha with a fresh herbal finish.
 3. Pour into a 12 oz cup over ice.
 4. Garnish with a basil leaf, dried raspberry or a dusting of raspberry [garnish](/garnish).
 
-## How do you make a Sakura Bloom?
+## How to make a Sakura Bloom
 
 A soft pink drink with pear and thyme, light enough for all day service.
 
@@ -61,7 +63,7 @@ A soft pink drink with pear and thyme, light enough for all day service.
 3. Pour into a 12 oz cup over ice.
 4. Garnish with a thyme sprig or a pear slice.
 
-## How do you make a Pistachio Berry Matcha?
+## How to make a Pistachio Berry Matcha
 
 Strawberry matcha with pistachio, a pairing Gulf guests already know from desserts.
 
@@ -76,7 +78,7 @@ Strawberry matcha with pistachio, a pairing Gulf guests already know from desser
 3. Pour into a 12 oz cup over ice.
 4. Top with 5 g crushed pistachios.
 
-## How do you make a Black Anchan?
+## How to make a Black Anchan
 
 Blue matcha under a dark, salty sweet sesame layer. The most visual drink of the four.
 
@@ -92,13 +94,9 @@ Blue matcha under a dark, salty sweet sesame layer. The most visual drink of the
 3. Mix the black sesame paste, vanilla syrup and salt, then spoon it on top.
 4. Garnish with crushed sesame seeds or dried butterfly pea flowers.
 
-## Can you still offer pure matcha alongside flavoured bases?
+## Pure matcha alongside flavoured bases
 
 Yes, and many cafés keep both. Pure powder is for guests who order a plain matcha latte. Our standard for pure powders in an iced 12 oz drink is 4 g whisked in 40 ml water at 70°C, then 210 ml milk and 80 g ice. Flavoured bases cover the signature and seasonal side of the menu.
-
-## Where The Base fits
-
-The Base makes dry beverage bases and pure powders in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including flavoured matcha bases, pure matcha, butterfly pea and hojicha powders, [chai latte](/chai-latte) and frappe. Bases are medium sweet, work with plant milk and can be served iced. You can order from one pack, lead time starts from 15 days, and the team helps cafés and chains build signature drinks and full menus.
 
 ## FAQ
 
