@@ -70,6 +70,21 @@ function clip(value: string, max: number) {
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 }
 
+const POWDER_LINES = new Set(["matcha", "chocolate", "chai-latte", "raf-coffee", "cream-latte", "frappe", "milkshake", "iced-tea", "cordial", "topping", "sugar-syrup", "vending"]);
+
+/**
+ * "Frappe Vanilla Powder 500 g, UAE | The Base": the longest version that Google shows whole.
+ * A country with its own pages passes its name ("KSA"). There the country is what tells the page
+ * from the UAE one, so for a long name the word Powder goes first, then our name, and the country stays.
+ */
+export function skuSearchTitle({ line, name }: Pick<SkuContent, "line" | "name">, country = "UAE") {
+  const size = name.match(/\s\d+(?:\.\d+)?\sk?g$/)?.[0] ?? "";
+  const product = POWDER_LINES.has(line) && size && !/powder/i.test(name) ? `${name.slice(0, -size.length)} Powder${size}` : name;
+  const abroad = country === "UAE" ? [] : [`${name}, ${country} | The Base`, `${name}, ${country}`];
+  const versions = [`${product}, ${country} | The Base`, ...abroad, `${product} | The Base`, `${name} | The Base`];
+  return versions.find((title) => title.length <= 60) ?? clip(versions.at(-1)!, 60);
+}
+
 function build(raw: SkuContent): SkuPage {
   const content: SkuContent = { ...raw, name: keepUnits(raw.name), pack: keepUnits(raw.pack) };
   const { unitAmount, sellable } = priceFor(content);
@@ -103,7 +118,7 @@ function build(raw: SkuContent): SkuPage {
     // The Merchant Center feed is stricter — a shopping result without a price
     // or a back-of-pack shot gets disapproved.
     complete: missing.filter((item) => item !== "nutrition facts").length === 0,
-    title: clip(`${content.name} | The Base`, 60),
+    title: skuSearchTitle(content),
     description: clip(`${content.name}, ${content.pack}, made in ${madeIn(content.line)} by The Base.${dose} Order from one pack, lead time from 15 days.`, 155),
   };
 }

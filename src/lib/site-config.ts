@@ -1,3 +1,4 @@
+import { lineRoute } from "@/lib/line-routes";
 import { SITE_FACTS } from "@/content/site-facts";
 import { NO_PHOTO_LINES } from "./line-order";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
@@ -46,7 +47,7 @@ export const SITE_NAV_SECONDARY = [
 export type MenuItem = { label: string; href: string; thumb?: string };
 export type MenuGroup = { label: string; items: readonly MenuItem[] };
 
-const line = (label: string, slug: string): MenuItem => ({ label, href: `/${slug}`, thumb: NO_PHOTO_LINES.has(slug) ? undefined : `/images/line-${slug}.webp` });
+const line = (label: string, slug: string): MenuItem => ({ label, href: lineRoute(slug), thumb: NO_PHOTO_LINES.has(slug) ? undefined : `/images/line-${slug}.webp` });
 
 export const MEGA_MENU: readonly MenuGroup[] = [
   { label: "Hot drinks", items: [line("Matcha", "matcha"), line("Chocolate", "chocolate"), line("Chai Latte", "chai-latte"), line("Raf Coffee", "raf-coffee"), line("Cream Latte", "cream-latte"), line("Tea", "tea")] },
@@ -56,9 +57,9 @@ export const MEGA_MENU: readonly MenuGroup[] = [
   {
     label: "For your business",
     items: [
-      { label: "Coffee shops", href: "/request-samples" },
+      { label: "Coffee shops", href: "/for-coffee-shops" },
       { label: "Chains", href: "/for-chains" },
-      { label: "Hotels", href: "/contacts?type=order" },
+      { label: "Hotels", href: "/for-hotels" },
       { label: "Distributors", href: "/distributors" },
       { label: "Private label", href: "/private-labeling" },
       { label: "R&D", href: "/rnd" },

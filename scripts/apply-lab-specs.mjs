@@ -24,7 +24,8 @@ for (const [id, lab] of Object.entries(items)) {
   // Dose and cups from the lab, only where the site had none or had them wrong.
   if (lab.numbers) sku.numbers = lab.numbers;
   if (sku.packGrams === 500) sku.packaging = CARTON;
-  sku.specSheet = `/files/specs/${sku.slug}.pdf`;
+  // A file keeps the name it was first published under: the address of a product can change, a link to its PDF must not.
+  sku.specSheet ??= `/files/specs/${sku.slug}.pdf`;
   fs.writeFileSync(file, `${JSON.stringify(sku, null, 2)}\n`);
 }
 // What the shop can filter by. Milk is judged only by lab data; a product without it is not offered as milk-free.

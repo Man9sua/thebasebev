@@ -2,6 +2,8 @@ import { DISTRIBUTOR_MARKETS } from "../data/distributor-markets";
 import { SELF_RENDERED_MARKETS } from "./markets";
 import retiredRoutes from "../data/retired-routes.json";
 
+const RETIRED_ROUTES: Readonly<Record<string, string>> = retiredRoutes;
+
 export const DEFAULT_COUNTRY_CODE = "AE";
 export const COUNTRY_CODES = DISTRIBUTOR_MARKETS.map(({ code }) => code);
 export const COUNTRY_ALIAS_PREFIXES = COUNTRY_CODES
@@ -75,10 +77,9 @@ export function switchCountryPath(href: string, code: string) {
   if (!parsed) return href;
   const requested = code.toUpperCase();
   const country = countryCodes.has(requested) ? requested : DEFAULT_COUNTRY_CODE;
-  return `/${country.toLowerCase()}${parsed.route === "/" ? "" : parsed.route}${suffix}`;
+  const route = RETIRED_ROUTES[parsed.route] ?? parsed.route;
+  return `/${country.toLowerCase()}${route === "/" ? "" : route}${suffix}`;
 }
-
-const RETIRED_ROUTES = retiredRoutes as Readonly<Record<string, string>>;
 
 export function retiredRouteRedirect(pathname: string) {
   const country = pathCountry(pathname);

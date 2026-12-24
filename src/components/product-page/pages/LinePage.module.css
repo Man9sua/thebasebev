@@ -72,7 +72,7 @@ html .page .glass { color: #000; }
 .facts { position: relative; margin-top: -3px; padding: 12px var(--ds-page-pad) 72px; background: var(--ground); }
 .facts ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin: 0; padding: 40px; border-radius: 24px; background: var(--deep); color: var(--ink); list-style: none; }
 .icon { display: grid; place-items: center; width: 68px; height: 68px; margin-bottom: 16px; border-radius: 50%; background: #fff; color: var(--accent); }
-html :global(.tbb) .facts h2 { margin: 0 !important; color: var(--ink); font-size: 18px !important; font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: 0 !important; text-transform: none !important; }
+html :global(.tbb) .facts strong { display: block; margin: 0 !important; color: var(--ink); font-size: 18px !important; font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: 0 !important; text-transform: none !important; }
 html :global(.tbb) .facts p { margin: 8px 0 0 !important; font-size: 16px; line-height: 1.5 !important; }
 
 .trusted { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; padding: 0 var(--ds-page-pad) var(--gap); }
@@ -193,3 +193,19 @@ html :global(.tbb) .questions h2, html :global(.tbb) .about h2 { font-weight: 70
   .plaque { gap: 8px; padding: 16px; }
   .plaque dt { font-size: 15px; }
 }
+
+.guide table { width: 100%; margin-top: 28px; border-collapse: collapse; font-size: 16px; line-height: 1.45; text-align: start; }
+.guide :is(th, td) { width: 38%; padding: 16px 24px 16px 0; border: 0; border-bottom: 1px solid #d9d3cd; text-align: start; vertical-align: top; font-weight: 400; }
+.guide :is(thead td, tbody th) { width: 24%; }
+.guide thead th { font-size: 18px; font-weight: 700; }
+.guide thead a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.guide tbody th { font-weight: 600; }
+@media (max-width: 599px) {
+  .guide :is(th, td) { padding: 12px 12px 12px 0; }
+  .guide thead th { font-size: 16px; }
+}
+html :global(.tbb) .wide { max-width: 760px; font-size: 18px; }
+.reads { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 64px; }
+.reads ul { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 16px 0 0; padding: 0; list-style: none; }
+.reads a { display: inline-block; padding: 8px 0; color: inherit; font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.steps strong { display: block; font-size: 18px; font-weight: 700; line-height: 1.25; }

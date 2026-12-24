@@ -3,7 +3,8 @@ import Link from "next/link";
 
 import { ArabicShell, arabicStyles as s } from "@/components/arabic/ArabicShell";
 import { SITE_FACTS } from "@/content/site-facts";
-import { arabicMetadata, arabicPath } from "@/lib/arabic-pages";
+import { arabicMetadata } from "@/lib/arabic-metadata";
+import { arabicPath } from "@/lib/arabic-pages";
 
 export const metadata: Metadata = arabicMetadata("private-label");
 

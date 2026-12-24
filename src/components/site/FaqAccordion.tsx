@@ -9,7 +9,7 @@ export const FAQ_LIMIT = 6;
 
 export type FaqItem = { q: ReactNode; a: ReactNode; text?: string };
 
-export function FaqAccordion({ items, title = "Questions", intro, link, id = "faq", schema = true, tone = "paper", className }: {
+export function FaqAccordion({ items, title = "Questions", intro, link, id = "faq", schema = true, tone = "paper", className, limit = FAQ_LIMIT }: {
   items: readonly FaqItem[];
   title?: ReactNode;
   intro?: ReactNode;
@@ -19,8 +19,9 @@ export function FaqAccordion({ items, title = "Questions", intro, link, id = "fa
   schema?: boolean;
   tone?: "paper" | "white";
   className?: string;
+  limit?: number;
 }) {
-  const shown = items.slice(0, FAQ_LIMIT);
+  const shown = items.slice(0, limit);
   if (!shown.length) return null;
   const plain = shown.every(item => typeof item.q === "string" && (typeof item.a === "string" || item.text));
   return (

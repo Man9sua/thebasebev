@@ -122,7 +122,7 @@ export function QuickOrderPage() {
                   return (
                     <li key={row.key} className={styles.row} data-chosen={count > 0 || undefined}>
                       <SiteLink href={row.href} className={styles.product}>
-                        <span className={styles.pack}><ShopPackImage product={row.product} flavor={row.product.slug === "garnish" ? undefined : row.flavour} sizes="52px" thumb /></span>
+                        <span className={styles.pack}><ShopPackImage product={row.product} flavor={row.flavour} sizes="52px" thumb /></span>
                         <span className={styles.words}><strong>{row.flavour}</strong><span>{row.pack}</span></span>
                       </SiteLink>
                       <Money minor={withVat(row.amount)} className={styles.price} />

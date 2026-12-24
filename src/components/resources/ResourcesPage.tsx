@@ -56,7 +56,9 @@ export function ResourcesPage() {
         <nav className={styles.resources} aria-label="More resources">
           <SiteLink href="/recipes"><h2>Drink recipes</h2><span>Café recipes with exact doses, filtered by line and temperature</span></SiteLink>
           <SiteLink href="/resources/glossary"><h2>Glossary</h2><span>Beverage ingredients and operations</span></SiteLink>
-          <SiteLink href="/resources/tools"><h2>Tools</h2><span>HoReCa cost calculator and menu tools</span></SiteLink>
+          <SiteLink href="/resources/tools"><h2>Drink cost calculator</h2><span>Cost, price and profit of one drink</span></SiteLink>
+          <SiteLink href="/menu-check"><h2>Menu check</h2><span>Which drinks to push, reprice or replace</span></SiteLink>
+          <SiteLink href="/chain-calculator"><h2>Chain calculator</h2><span>Packs, pallets and budget for all your outlets</span></SiteLink>
           <SiteLink href="/knowledge-recipes"><h2>Recipe base</h2><span>Preparation and serving guidance</span></SiteLink>
           <SiteLink href="/downloads"><h2>Catalogue and specifications</h2><span>Product catalogue, ingredients, allergens and nutrition in PDF</span></SiteLink>
           <SiteLink href="/my-menu"><h2>Recipe cards for your bar</h2><span>Choose your drinks and print the cards or save them as a PDF</span></SiteLink>

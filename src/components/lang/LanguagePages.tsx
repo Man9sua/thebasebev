@@ -1,3 +1,4 @@
+import { lineRoute } from "@/lib/line-routes";
 import { ContactFields } from "@/components/forms/ContactFields";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { SiteLink } from "@/components/site/SiteLink";
@@ -16,10 +17,10 @@ function Lines({ t }: PageProps) {
     <ul className={styles.lines}>
       {TRANSLATED_LINES.map((slug) => (
         <li key={slug}>
-          <SiteLink href={t.href(`/${slug}`)}>
+          <SiteLink href={t.href(lineRoute(slug))}>
             <span className={styles.photo} data-pack={PACK_ONLY.has(slug) || undefined} style={{ background: `var(--line-${slug}-tint, var(--ds-cream))` }}>
               {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized cutout */}
-              <img src={PACK_ONLY.has(slug) ? `/images/pack-${slug}.webp` : `/images/glass-${slug}-480.webp`} alt="" loading="lazy" decoding="async" />
+              <img src={PACK_ONLY.has(slug) ? `/images/pack-${slug}.webp` : `/images/glass-${slug}-480.webp`} alt={`${t(getProduct(slug)!.name)}, The Base`} aria-hidden loading="lazy" decoding="async" />
             </span>
             <span className={styles.lineName}>{t(getProduct(slug)!.name)}</span>
           </SiteLink>
@@ -101,7 +102,7 @@ export function LanguageShop({ t }: PageProps) {
       <section className={styles.section}>
         <h2>{t("Pages in English")}</h2>
         <ul className={styles.plainList}>
-          {ENGLISH_LINES.map((slug) => <li key={slug}><SiteLink href={`/${slug}`} className="ds-link">{t(getProduct(slug)!.name)}</SiteLink></li>)}
+          {ENGLISH_LINES.map((slug) => <li key={slug}><SiteLink href={lineRoute(slug)} className="ds-link">{t(getProduct(slug)!.name)}</SiteLink></li>)}
           <li><SiteLink href="/shop" className="ds-link">{t("Full catalogue with search")}</SiteLink></li>
         </ul>
       </section>

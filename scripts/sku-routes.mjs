@@ -29,3 +29,16 @@ export function readSkuRoutes() {
     };
   });
 }
+
+/**
+ * The routes a country built as its own site has in its own version: the pages and product lines
+ * with a text in src/data/saudi-search.json, and the listable products of those lines.
+ * Mirrors isSharedAcrossMarkets in src/lib/page-alternates.ts.
+ */
+export function readMarketRoutes() {
+  const texts = JSON.parse(fs.readFileSync("src/data/saudi-search.json", "utf8"));
+  const moved = JSON.parse(fs.readFileSync("src/data/line-routes.json", "utf8"));
+  const lines = Object.keys(texts.lines).map((slug) => moved[slug] ?? `/${slug}`);
+  const products = readSkuRoutes().filter(({ route, listable }) => listable && lines.includes(`/${route.split("/")[1]}`));
+  return [...Object.keys(texts.pages), ...lines, ...products.map(({ route }) => route)];
+}

@@ -1017,3 +1017,6 @@ html :global(.tbb) .page .title { text-transform: none !important; font-weight: 
 
 /* V2: every line page is white; cream only for alternating sections. */
 .page { background: var(--ds-white) !important; }
+
+.textLinks { margin-top: 24px; font-size: 16px; line-height: 1.6; }
+.textLinks a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }

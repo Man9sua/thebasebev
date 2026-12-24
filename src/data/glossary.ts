@@ -1,7 +1,8 @@
 import glossaryContent from "./glossary-content.json";
 import { glossaryPublicPath, withPublicCanonical } from "@/lib/post-paths";
-import { resolveBlogPath } from "@/data/blog";
+import { BLOG_POSTS, resolveBlogPath } from "@/data/blog";
 import { seoDescription, seoTitle } from "@/lib/seo-text";
+import { GLOSSARY_EXTRAS } from "./glossary-extras";
 
 import { categoryLabel, type GlossaryCategory } from "@/lib/glossary-labels";
 
@@ -43,16 +44,22 @@ export type GlossaryEntry = {
   };
 };
 
+// The old site kept the share text with its editor markup (<br style="...">). A share card shows plain text.
+const plainText = (value: string | undefined) => (value ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+
 const entries = (glossaryContent.entries as GlossaryEntry[]).map((entry) => {
   const path = glossaryPublicPath(entry.path);
+  const extra = GLOSSARY_EXTRAS[path.split("/").at(-1) ?? ""];
   return {
     ...entry,
     legacyPath: entry.path,
     path,
     seo: {
       ...entry.seo,
-      title: seoTitle(entry.seo?.title || entry.title),
-      description: seoDescription(entry.seo?.description || entry.excerpt || ""),
+      title: seoTitle(extra?.title ?? (entry.seo?.title || entry.title)),
+      description: seoDescription(extra?.description ?? (entry.seo?.description || entry.excerpt || "")),
+      openGraphDescription: extra?.description ?? plainText(entry.seo?.openGraphDescription),
+      ...(extra && { openGraphTitle: extra.title }),
       canonical: withPublicCanonical(entry.seo?.canonical, path, "https://thebasebev.com"),
     },
   };
@@ -86,6 +93,34 @@ export function resolveGlossaryHref(link: string) {
   if (entry) return entry.path;
   // A link to a blog post (or to one that no longer exists) goes to the post or the Blog index.
   return resolveBlogPath(href) ?? "/resources/blog";
+}
+
+// The old site ended a term with "Read more: <page>" and "Related terms: A, B, C" as plain text.
+// Each name that has a page today gets its link. The words stay as they were written.
+// "Retail Solutions" has no page of that name now, so it stays text.
+const READ_MORE: Readonly<Record<string, string>> = {
+  "chai latte solutions": "/chai-latte",
+  "the base commercial chai and karak base": "/chai-latte",
+  "private labeling services": "/private-labeling",
+  "private labeling at the base": "/private-labeling",
+  // Two posts were given a new headline after the terms were written.
+  "the karak tea profit playbook for horeca operators": "/tpost/251dndgsb1-the-karak-tea-profit-playbook",
+  "raf coffee is ready to go global": "/tpost/41vzdz3fe1-raf-coffees-recipe-isnt-ready-to-travel",
+  "raf coffee is ready to go global. its recipe is not": "/tpost/41vzdz3fe1-raf-coffees-recipe-isnt-ready-to-travel",
+};
+const TERM_BY_TITLE = new Map(entries.map((entry) => [entry.title.toLowerCase(), entry.path]));
+const POST_BY_TITLE = new Map(BLOG_POSTS.map((post) => [post.title.toLowerCase(), post.path]));
+
+export type GlossaryReference = { lead: string; items: { text: string; href?: string }[] };
+
+export function glossaryReference(text: string): GlossaryReference | null {
+  const [, lead, rest] = /^(Read more|Related terms): (.+)$/.exec(text) ?? [];
+  if (!lead) return null;
+  if (lead === "Related terms") return { lead, items: rest.split(", ").map((term) => ({ text: term, href: TERM_BY_TITLE.get(term.trim().toLowerCase()) })) };
+  const name = rest.trim().toLowerCase();
+  const moved = READ_MORE[name];
+  const href = POST_BY_TITLE.get(name) ?? (moved?.startsWith("/tpost/") ? resolveBlogPath(moved) ?? undefined : moved);
+  return { lead, items: [{ text: rest, href }] };
 }
 
 export function getRelatedGlossaryEntries(entry: GlossaryEntry, limit = 3) {

@@ -57,10 +57,17 @@ for (const product of CATALOG_PRODUCTS) {
     const short = packShort(shop.format, record?.packGrams ?? null);
     const flavourHasLine = lineWords.some((word) => flavour.toLowerCase().includes(word));
     const base = flavourHasLine ? flavour : `${shop.name} ${flavour}`;
-    // Renamed lines keep their published page addresses.
-    const slugName = ({ topping: "Topping", "colour-collection": "Colour Collection" } as Record<string, string>)[product.slug];
-    const slug = KEPT_SLUGS[`${product.slug}|${flavour}`] ?? slugify([slugName && !flavourHasLine ? `${slugName} ${flavour}` : base, short?.replace(/\s/g, "").replace("×", "x")].filter(Boolean).join(" "));
-    const id = record?.sku ?? slug;
+    // The address follows the name on the pack: Cold Foam, not Topping, and "ube-powder-100g".
+    // Old addresses redirect from src/data/retired-routes.json.
+    const size = short?.replace(/\s/g, "").replace("×", "x");
+    const named = (name: string) => slugify([name, size].filter(Boolean).join(" "));
+    const slug = KEPT_SLUGS[`${product.slug}|${flavour}`]
+      ?? (product.slug === "colour-collection" ? named(`${flavour} powder`)
+        : product.slug === "topping" ? named(`Cold Foam ${flavour}`)
+        : named(base));
+    // The file and the photo folder keep the id they were made with.
+    const firstName = { topping: `Topping ${flavour}`, "colour-collection": `Colour Collection ${flavour}` }[product.slug];
+    const id = record?.sku ?? (firstName ? named(firstName) : slug);
     const cups = spec(/proportion/i);
     const data = {
       id,

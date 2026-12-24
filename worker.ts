@@ -6,6 +6,7 @@ import legacyPostRedirects from "./src/data/legacy-post-redirects.json";
 import blogRecipeRedirects from "./src/data/blog-recipe-redirects.json";
 import { publicPath } from "./src/lib/site-paths";
 import { retiredRouteRedirect, toDefaultCountryPath } from "./src/lib/country-paths";
+import { oldAddress } from "./src/lib/old-addresses";
 import { CONTENT_SECURITY_POLICY_REPORT_ONLY } from "./src/lib/content-security-policy";
 import { cacheControlFor } from "./src/lib/cache-policy";
 
@@ -22,7 +23,9 @@ type WorkerExecutionContext = {
   passThroughOnException(): void;
 };
 
-const PRODUCTION_HOSTS = new Set(["thebasebev.com", "www.thebasebev.com"]);
+const SITE_HOST = "thebasebev.com";
+const WWW_HOST = `www.${SITE_HOST}`;
+const PRODUCTION_HOSTS = new Set([SITE_HOST, WWW_HOST]);
 
 const RETIRED_LEGACY_REDIRECTS = legacyRouteRedirects as ReadonlyArray<{
   source: string;
@@ -132,9 +135,18 @@ async function staticFastPath(
     );
   }
 
-  const redirect = PERMANENT_REDIRECTS.get(pathname) ?? retiredRouteRedirect(pathname);
-  if (redirect) {
-    url.pathname = redirect;
+  // The site has one address. www answers with a redirect, in the same step as a page that moved,
+  // so Google stops counting www as a second copy of every page.
+  const www = url.hostname.toLowerCase() === WWW_HOST;
+  if (www) {
+    url.hostname = SITE_HOST;
+    url.protocol = "https:";
+  }
+
+  const old = oldAddress(pathname);
+  const redirect = PERMANENT_REDIRECTS.get(pathname) ?? retiredRouteRedirect(pathname) ?? (old && publicPath(old));
+  if (redirect || www) {
+    if (redirect) url.pathname = redirect;
     return new Response(null, {
       status: 301,
       headers: { Location: url.toString() },

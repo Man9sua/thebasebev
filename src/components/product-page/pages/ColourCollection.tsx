@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { SiteLink } from "@/components/site/SiteLink";
 import { Faq, Hero, Section, Stats, cx, productPageStyles as styles } from "../blocks";
 import type { ProductPageProps } from "../types";
 import { NoteCards, rangeStyles } from "./Range";
@@ -94,6 +95,17 @@ export function ColourCollectionPage({ product }: ProductPageProps) {
             { title: "Storage", text: "Lid closed tightly, dry, away from light, below 25°C." },
           ]}
         />
+      </Section>
+
+      <Section title="Pure powder or a ready latte powder" label="Pure powder or a ready latte powder">
+        <NoteCards
+          items={[
+            { title: "Pure powder", text: "Only the plant, without sugar and creamer. You choose the sweetness, and the same tin makes a latte and a lemonade." },
+            { title: "Latte powder", text: "Matcha, ube or hojicha together with creamer and sugar. Add milk and serve. It is faster at a busy bar." },
+            { title: "Ube and butterfly pea", text: "Ube gives a violet colour and a sweet, earthy taste. Butterfly pea gives blue, and a squeeze of lemon turns it violet." },
+          ]}
+        />
+        <p className={styles.textLinks}><SiteLink href="/matcha">Matcha powder for cafés</SiteLink>, <SiteLink href="/blog/ube-latte-explained-for-cafe-owners">ube latte recipe</SiteLink>, <SiteLink href="/blog/butterfly-pea-latte-for-cafes">butterfly pea latte recipe</SiteLink></p>
       </Section>
 
       <Faq className={local.faq} items={faq} line={null} distributor={false} />

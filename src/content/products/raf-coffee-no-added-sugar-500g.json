@@ -12,10 +12,10 @@
   "gtin": null,
   "description": [
     "Raf Coffee is a globally loved signature drink, known for its delicate, ice-cream-like taste.",
-    "Our premix powder replaces cream while preserving the same flavour and texture, working perfectly with plant-based and lactose-free milk."
+    "Our powder replaces cream while preserving the same flavour and texture, working perfectly with plant-based and lactose-free milk."
   ],
   "numbers": {
-    "dose": "20 g raf base + 20 g coffee + 30 ml milk",
+    "dose": "20 g raf base + 20 ml espresso + 200 ml milk",
     "cupsPerPack": "25 cups",
     "prepTime": "1 min",
     "shelfLife": "18 months"

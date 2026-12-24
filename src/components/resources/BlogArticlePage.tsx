@@ -8,6 +8,7 @@ import { Fragment } from "react";
 import { resolveBlogHref, type BlogBlock, type BlogInline, type BlogPost } from "@/data/blog";
 import { blogLook } from "@/data/blog-look";
 import { blogProductCard } from "@/data/blog-products";
+import { articleProduct } from "@/data/reading-links";
 import { BlogArt } from "./BlogArt";
 import { BlogProductCard } from "./BlogProductCard";
 import { BlogShare, BlogStickySamples } from "./BlogArticleClient";
@@ -88,6 +89,13 @@ function RecipeCard({ block }: { block: Extract<BlogBlock, { type: "recipe" }> }
       ))}
     </section>
   );
+}
+
+// Some old articles start at level 3. A page goes from H1 to H2, so the whole article moves up one level.
+function fromSecondLevel(body: readonly BlogBlock[]): BlogBlock[] {
+  const levels = body.flatMap((block) => (block.type === "heading" ? [block.level] : []));
+  const shift = levels.length ? Math.max(0, levels[0]! - 2) : 0;
+  return body.map((block) => (block.type === "heading" && shift ? { ...block, level: Math.max(2, block.level - shift) as typeof block.level } : block));
 }
 
 function Block({ block }: { block: BlogBlock }) {
@@ -245,7 +253,7 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
   const look = blogLook(post);
   const url = publicUrl(post.seo.canonical || `${SITE_ORIGIN}${post.path}`);
   const products = (post.products ?? []).map(blogProductCard).filter((card) => card !== null);
-  const fullBody = isClosingCta(post.body.at(-1)) ? post.body.slice(0, -1) : post.body;
+  const fullBody = fromSecondLevel(isClosingCta(post.body.at(-1)) ? post.body.slice(0, -1) : post.body);
   // The FAQ part of the body is shown as the site-wide accordion instead of plain headings.
   const faqAt = post.faq?.length ? fullBody.findIndex(block => block.type === "heading" && block.level === 2
     && /^(faq|frequently asked questions)$/i.test(block.content.map(part => part.text).join("").trim())) : -1;
@@ -253,6 +261,7 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
   const body = faqAt < 0 ? fullBody : [...fullBody.slice(0, faqAt), ...(faqEnd < 0 ? [] : fullBody.slice(faqEnd))];
   const recipes = body.flatMap((block, index) => (block.type === "recipe" ? [{ block, index }] : []));
   // Recipe posts stay in the blog; they link to the matching line in the Recipes section.
+  const powder = articleProduct(post.title);
   const recipeLines = RECIPE_LINES.filter((line) => (post.products ?? []).some((ref) => ref.slug === line.slug));
 
   // Mobile: cards sit after the recipe that uses them (after its method steps when they follow).
@@ -315,8 +324,9 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
                 </Fragment>
               ))}
             </div>
-            {recipeLines.length > 0 && (
+            {(recipeLines.length > 0 || powder) && (
               <p className={styles.recipeLinks}>
+                {powder && <Link href={powder.href} prefetch={false}>{powder.label}</Link>}
                 {recipeLines.map((line) => <Link key={line.slug} href={line.path} prefetch={false}>More {line.name} drink recipes</Link>)}
               </p>
             )}

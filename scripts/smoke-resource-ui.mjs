@@ -62,7 +62,7 @@ async function auditViewport(browser, viewport) {
   check((await page.locator("[data-tools-page]").count()) === 1, `${label}: tools React page missing`);
   check((await page.locator("#rec2429369331, #rec2430603261").count()) === 0, `${label}: legacy tool records remain`);
   check(
-    (await page.locator('[data-calculator-result="cost"] strong').textContent())?.trim() === "7.27 AED",
+    (await page.locator('[data-calculator-result="cost"] strong').textContent())?.trim() === "5.71 AED",
     `${label}: default calculator result changed`,
   );
   await shellAndOverflow(page, "/resources/tools", label);
@@ -73,12 +73,12 @@ async function auditViewport(browser, viewport) {
   if (viewport.width === 390 || viewport.width === 1440) {
     await page.getByLabel("Waste", { exact: true }).fill("10,0");
     check(
-      (await page.locator('[data-calculator-result="cost"] strong').textContent())?.trim() === "7.61 AED",
+      (await page.locator('[data-calculator-result="cost"] strong').textContent())?.trim() === "5.98 AED",
       `${label}: calculator did not recompute after input`,
     );
     await page.getByRole("button", { name: "Matcha latte", exact: true }).click();
     check(
-      (await page.locator('[data-calculator-result="cost"] strong').textContent())?.trim() === "6.09 AED",
+      (await page.locator('[data-calculator-result="cost"] strong').textContent())?.trim() === "4.38 AED",
       `${label}: drink preset did not load`,
     );
     check(

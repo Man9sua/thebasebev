@@ -10,11 +10,13 @@ import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteLink } from "@/components/site/SiteLink";
+import { UaePrice } from "@/components/site/UaePrice";
 import { SITE_FACTS } from "@/content/site-facts";
 import { BESTSELLER_SLUGS } from "@/data/products";
 import skuFronts from "@/data/sku-fronts.json";
 import { getShopProduct } from "@/data/shop";
 import { getLegacyStructuredData } from "@/lib/legacy-structured-data";
+import { marketContacts } from "@/lib/market-contacts";
 import { recipeCards } from "@/lib/recipes";
 import { formatShopMoney, SHOP_PAYMENT_PRICING, UAE_DELIVERY_TIMING } from "@/lib/shop-payment";
 import { Money } from "@/components/shop/Money";
@@ -55,7 +57,7 @@ const SLIDES: readonly HeroSlide[] = [
     eyebrow: "Syrups, sauces & Cold Foam",
     heading: "Syrups, sauces and Cold Foam",
     text: "Powder syrups, Cold Foam and fruit purees for drinks and desserts.",
-    link: { label: "See Cold Foam", href: "/topping" },
+    link: { label: "See Cold Foam", href: "/cold-foam" },
     background: "linear-gradient(#ae9a99, #b09b98 40%, #e7dddb)",
     ink: "var(--ds-ink)",
     photo: { src: "/images/hero/syrups.webp", phone: "/images/hero/syrups-phone.webp", floor: "#eae0df", alt: "The Base passion fruit puree, Cold Foam pouch and salted caramel sauce" },
@@ -93,9 +95,9 @@ const NUMBERS = [
 ] as const;
 
 const BUSINESS = [
-  { title: "Coffee shops", text: "Menu development, free samples and recipes for your bar", href: "/request-samples" },
+  { title: "Coffee shops", text: "Menu development, free samples and recipes for your bar", href: "/for-coffee-shops" },
   { title: "Chains", text: "Signature drinks that taste the same in every branch", href: "/for-chains" },
-  { title: "Hotels", text: "One supplier for hot and cold drinks, syrups and Cold Foam", href: "/contacts?type=order" },
+  { title: "Hotels", text: "One supplier for hot and cold drinks, syrups and Cold Foam", href: "/for-hotels" },
   { title: "Distributors", text: `Supply in ${SITE_FACTS.countriesLabel}, up to 40% margin`, href: "/distributors" },
 ] as const;
 
@@ -143,7 +145,20 @@ function bestsellers(count = 8): SkuPage[] {
   return picked;
 }
 
-export function HomePage() {
+export function HomePage({ market }: { market?: string | null } = {}) {
+  // A country with its own distributor: they take the order, so no UAE delivery terms.
+  const seller = market ? marketContacts(market) : null;
+  const distributor = seller?.company ? seller : null;
+  const steps = distributor
+    ? [...CAFE_STEPS.slice(0, 2), { title: "Order from our distributor", body: `${distributor.company} in ${distributor.city} takes the order and delivers it in ${distributor.country}.` }]
+    : CAFE_STEPS;
+  const faq = distributor
+    ? FAQ.map((item) => (item.q === "How much is delivery in the UAE?" ? { q: `Who delivers in ${distributor.country}?`, a: `Our distributor, ${distributor.company} in ${distributor.city}. Ask them for the price, the stock and the delivery day in your city.` } : item))
+    : FAQ;
+  // The first slide carries the H1. There it names the country the page is for and who sells in it.
+  const slides = distributor
+    ? [{ ...SLIDES[0], heading: `Drink Ingredients for Cafés in ${distributor.country}`, text: `Drink bases, purées, sauces and Cold Foam for cafés, chains and hotels. In ${distributor.country} they are sold by our distributor in ${distributor.city}.` }, ...SLIDES.slice(1)]
+    : SLIDES;
   const structuredData = getLegacyStructuredData("page62361237.html");
   const products = bestsellers();
   const recipes = recipeCards().filter((card) => card.image).slice(0, 6);
@@ -156,7 +171,7 @@ export function HomePage() {
 
       <SiteHeader />
       <main id="main" className={`${styles.home} v2`}>
-        <HomeHero slides={SLIDES} />
+        <HomeHero slides={slides} />
 
         <section className={styles.trust} aria-label="Who trusts us">
           {CLIENTS.length > 0 && (
@@ -176,7 +191,7 @@ export function HomePage() {
           <div className={styles.head}>
             <h2 id="start-title" className={styles.title}>How a café starts with us</h2>
           </div>
-          <Timeline items={CAFE_STEPS} />
+          <Timeline items={steps} />
         </section>
 
         <section className={styles.section} aria-labelledby="drinks-title" data-reveal>
@@ -184,6 +199,7 @@ export function HomePage() {
             <h2 id="drinks-title" className={styles.title}>Shop products</h2>
             <SiteLink href="/shop" className={styles.more}>Shop all</SiteLink>
           </div>
+          <p className={styles.startLine}>Start with our <SiteLink href="/chocolate">chocolate powder</SiteLink> or <SiteLink href="/matcha">matcha powder</SiteLink>, then add flavours to the same bar.</p>
           <HomeDrinkRow>
             {DRINKS.map((drink) => (
               <li key={drink.slug}>
@@ -193,7 +209,7 @@ export function HomePage() {
                       drink.name.slice(0, 1)
                     ) : (
                       // eslint-disable-next-line @next/next/no-img-element -- 128 px thumbnails ship pre-sized
-                      <img src={`/images/line-${drink.slug}.webp`} alt="" width={160} height={160} loading="lazy" decoding="async" />
+                      <img src={`/images/line-${drink.slug}.webp`} alt={`${drink.name} drink`} width={160} height={160} loading="lazy" decoding="async" />
                     )}
                   </span>
                   <span>{SHORT_LINE_NAMES[drink.slug] ?? drink.name}</span>
@@ -219,13 +235,15 @@ export function HomePage() {
                   <SiteLink href={page.path} className={`${styles.productImage} v2-zoom`} style={tint(page.content.line)} tabIndex={-1} aria-hidden="true">
                     {front
                       // eslint-disable-next-line @next/next/no-img-element -- pack fronts ship pre-sized
-                      ? <img src={front.replace("-400", "")} srcSet={`${front} 400w, ${front.replace("-400", "")} 1200w`} sizes="(max-width: 719px) 46vw, 280px" alt="" width={1200} height={1200} loading="lazy" decoding="async" className={styles.packPhoto} />
+                      ? <img src={front.replace("-400", "")} srcSet={`${front} 400w, ${front.replace("-400", "")} 1200w`} sizes="(max-width: 719px) 46vw, 280px" alt={`${page.content.name} by The Base`} width={1200} height={1200} loading="lazy" decoding="async" className={styles.packPhoto} />
                       : shop && <ShopPackImage product={shop} sizes="(max-width: 719px) 46vw, 280px" />}
                   </SiteLink>
                   <SiteLink href={page.path} className={styles.productName}>{page.content.name}</SiteLink>
-                  <span className={styles.productPrice}><Money minor={inclVat(amount)} /><span className={styles.productVat}> incl. VAT</span></span>
-                  <span className={styles.productExcl}><Money minor={amount} /> excl. VAT</span>
-                  <HomeAddToCart line={page.content.line} flavour={page.content.flavour} name={page.content.name} sku={page.content.sku ?? page.content.id} />
+                  <UaePrice otherwise={<span className={styles.productExcl}>Price from our distributor</span>}>
+                    <span className={styles.productPrice}><Money minor={inclVat(amount)} /><span className={styles.productVat}> incl. VAT</span></span>
+                    <span className={styles.productExcl}><Money minor={amount} /> excl. VAT</span>
+                    <HomeAddToCart line={page.content.line} flavour={page.content.flavour} name={page.content.name} sku={page.content.sku ?? page.content.id} />
+                  </UaePrice>
                 </li>
               );
             })}
@@ -286,7 +304,7 @@ export function HomePage() {
 
         {/* Customer reviews go here once real reviews are approved. */}
 
-        <FaqAccordion id="home-faq" items={FAQ} title="FAQ" tone="white" />
+        <FaqAccordion id="home-faq" items={faq} title="FAQ" tone="white" />
 
         <section className={`${styles.section} ${styles.paper}`} aria-labelledby="lead-title">
           <div className={styles.lead}>

@@ -1,10 +1,10 @@
 {
   "id": "topping-mango-500g",
   "sku": null,
-  "slug": "topping-mango-500g",
+  "slug": "cold-foam-mango-500g",
   "line": "topping",
   "lineName": "Cold Foam",
-  "lineRoute": "/topping",
+  "lineRoute": "/cold-foam",
   "flavour": "Mango",
   "name": "Cold Foam Mango 500 g",
   "pack": "500 g pouch",

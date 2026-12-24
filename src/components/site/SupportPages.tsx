@@ -1,5 +1,6 @@
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import { SiteLink } from "@/components/site/SiteLink";
+import { hasLocalDistributor, marketContacts } from "@/lib/market-contacts";
 import { COMPANY } from "@/lib/site-config";
 import styles from "./SupportPages.module.css";
 import { ChevronRight } from "@/components/site/Icons";
@@ -11,16 +12,34 @@ const SAMPLE_FACTS = [
   { title: "How long it takes", text: "Dubai and the UAE in two to three working days. For other markets we send the samples with your nearest distributor or by courier." },
 ];
 
-export function RequestSamplesPage() {
+/** market: the country built as its own site, when a distributor answers there. Then the page says who sends the samples and how to reach them. */
+export function RequestSamplesPage({ market = null }: { market?: string | null }) {
+  const local = hasLocalDistributor(market) ? marketContacts(market) : null;
+  const facts = local
+    ? [
+      SAMPLE_FACTS[0],
+      { title: "Who it is for", text: "Cafés, restaurants, hotels and chains. Tell us the format and the volume you work with and we match the lines to it." },
+      { title: "What happens next", text: `The team of our distributor in ${local.city} contacts you to confirm the address and the lines. The recipes and the dose for each drink come with the samples.` },
+    ]
+    : SAMPLE_FACTS;
   return <main id="main" className={styles.page}>
-    <h1>Request free samples</h1>
-    <p className={styles.intro}>Tell us which lines you want to taste. Samples are free; you pay nothing for the products and nothing for the recipes that come with them.</p>
-    <div className={`${styles.cards} ${styles.trio}`}>{SAMPLE_FACTS.map(({ title, text }) => <section key={title} className={styles.card}><h2>{title}</h2><p>{text}</p></section>)}</div>
+    <h1>{local ? `Request free samples in ${local.country}` : "Request free samples"}</h1>
+    <p className={styles.intro}>{local
+      ? `Tell us which lines you want to taste in your café. Samples are free, and in ${local.country} they come from our distributor in ${local.city}.`
+      : "Tell us which lines you want to taste. Samples are free; you pay nothing for the products and nothing for the recipes that come with them."}</p>
+    <div className={`${styles.cards} ${styles.trio}`}>{facts.map(({ title, text }) => <section key={title} className={styles.card}><h2>{title}</h2><p>{text}</p></section>)}</div>
     <SampleRequestForm />
-    <div className={styles.copy}>
-      <h2>Or taste the whole range in Al Quoz</h2>
-      <p>Our showroom in Al Quoz Industrial Area 2, Dubai is open Monday to Saturday, 9:00 to 18:00. Our team prepares any drink from the range with you and works through your menu on the spot. Write to <a href={`mailto:${COMPANY.email}?subject=Free%20samples`}>{COMPANY.email}</a> or <SiteLink href="/showroom" className="ds-link">book a visit</SiteLink>.</p>
-    </div>
+    {local ? (
+      <div className={styles.copy}>
+        <h2>Or write to the distributor</h2>
+        <p>{local.company} answers in {local.country}. Message them on WhatsApp <a href={`${local.whatsapp.href}?text=${encodeURIComponent("Hello, I would like samples of The Base")}`} target="_blank" rel="noopener noreferrer">{local.phone.label}</a> or write to <a href={`mailto:${local.email}?subject=Free%20samples`}>{local.email}</a>.</p>
+      </div>
+    ) : (
+      <div className={styles.copy}>
+        <h2>Or taste the whole range in Al Quoz</h2>
+        <p>Our showroom in Al Quoz Industrial Area 2, Dubai is open Monday to Saturday, 9:00 to 18:00. Our team prepares any drink from the range with you and works through your menu on the spot. Write to <a href={`mailto:${COMPANY.email}?subject=Free%20samples`}>{COMPANY.email}</a> or <SiteLink href="/showroom" className="ds-link">book a visit</SiteLink>.</p>
+      </div>
+    )}
     <div className={styles.links}>
       <SiteLink href="/rnd#rnd-form" className={styles.cta}>Develop my own flavour</SiteLink>
       <SiteLink href="/shop">Explore the range <ChevronRight className="ds-chevron" /></SiteLink>
@@ -37,7 +56,7 @@ const QUALITY_ITEMS = [
 
 export function CertificatesPage() {
   return <main id="main" className={styles.page}>
-    <h1>Quality, documented.</h1>
+    <h1>Quality and certificates</h1>
     <p className={styles.intro}>The right documentation for your product, your business and your market. Contact The Base for current certificates and product specifications.</p>
     <div className={styles.cards}>{QUALITY_ITEMS.map(({ title, text }) => <section key={title} className={styles.card}><h2>{title}</h2><p>{text}</p></section>)}</div>
     <div className={styles.copy}>
@@ -54,7 +73,7 @@ export function CertificatesPage() {
 
 export function CookiePolicyPage() {
   return <main id="main" className={styles.page}>
-    <h1>Cookie policy.</h1>
+    <h1>Cookie policy</h1>
     <div className={styles.copy}>
       <p>This page describes storage used by The Base website. Your browser can also control or remove cookies and website data.</p>
       <h2>Necessary storage</h2>

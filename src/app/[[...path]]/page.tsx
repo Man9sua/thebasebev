@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { MarketProvider } from "@/components/site/MarketProvider";
-import { marketPath, pageAlternates } from "@/lib/page-alternates";
+import { isSharedAcrossMarkets, marketPath, pageAlternates } from "@/lib/page-alternates";
 import { SELF_RENDERED_MARKETS } from "@/lib/market-contacts";
 import { notFound } from "next/navigation";
 import { AboutPage } from "@/components/about/AboutPage";
@@ -14,9 +14,13 @@ import { FlavourHousePage } from "@/components/flavour-house/FlavourHousePage";
 import { DistributorFinderPage } from "@/components/distributor-finder/DistributorFinderPage";
 import { ComparePage } from "@/components/business/ComparePage";
 import { ChainsPage } from "@/components/business/ChainsPage";
+import { SegmentPage } from "@/components/business/SegmentPage";
+import { SEGMENTS } from "@/components/business/segments";
 import { DownloadsPage } from "@/components/business/DownloadsPage";
 import { FactoryPage } from "@/components/business/FactoryPage";
 import { MasterclassesPage } from "@/components/business/MasterclassesPage";
+import { ChainPlannerPage } from "@/components/business/ChainPlannerPage";
+import { MenuCheckPage } from "@/components/business/MenuCheckPage";
 import { MyMenuPage } from "@/components/business/MyMenuPage";
 import { PrivateLabelPage } from "@/components/private-label/PrivateLabelPage";
 import { ResourcesPage } from "@/components/resources/ResourcesPage";
@@ -35,7 +39,7 @@ import { SkuList } from "@/components/sku/SkuList";
 import { LineExtras } from "@/components/sku/LineExtras";
 import { RecipeLinePage, RecipePage, RecipesIndexPage } from "@/components/recipes/RecipePages";
 import { amountText, findRecipe, findRecipeLine, LABELS, RECIPE_LINES, RECIPES, type Recipe } from "@/lib/recipes";
-import { findSkuPage, SKU_PAGES, type SkuPage as SkuPageData } from "@/lib/sku-pages";
+import { findSkuPage, SKU_PAGES, skuSearchTitle, type SkuPage as SkuPageData } from "@/lib/sku-pages";
 import { LegacyPageShell } from "@/components/legacy/LegacyPageShell";
 import { BlogArticlePage } from "@/components/resources/BlogArticlePage";
 import { BlogPage } from "@/components/resources/BlogPage";
@@ -75,6 +79,9 @@ import {
   getRelatedBlogPosts,
   type BlogPost,
 } from "@/data/blog";
+import { lineSlug } from "@/lib/line-routes";
+import { saudiLine, saudiPage } from "@/data/saudi-search";
+import { marketContacts } from "@/lib/market-contacts";
 import catalogTiles from "@/data/catalog-tiles.json";
 import { getLegacyStructuredData, getOrganizationStructuredData } from "@/lib/legacy-structured-data";
 import { breadcrumbList, faqPage, productSchema, type Crumb } from "@/lib/structured-data";
@@ -87,6 +94,7 @@ import {
   getStaticSiteParams,
   marketFromParams,
   normalizeSitePath,
+  shareImage,
   SITE_ORIGIN,
   withoutLegacyRecords,
 } from "@/lib/site-pages";
@@ -188,8 +196,7 @@ function blogIndexMetadata(pageNumber: number): Metadata {
   const index = getSitePage("/resources/blog");
   const canonical = `${SITE_ORIGIN}${publicPath(blogPagePath(pageNumber))}`;
   const title = `Blog, page ${pageNumber} | The Base`;
-  // Eleven pages shared one description word for word; the page number tells them apart.
-  const description = `${index?.description || "Recipes, menu economics and supply notes for cafés from The Base R&D lab."} Page ${pageNumber}.`;
+  const description = `Page ${pageNumber}. ${index?.description || "Recipes, menu economics and supply notes for cafés from The Base R&D lab."}`;
   return {
     title,
     description,
@@ -339,8 +346,11 @@ const CRUMB_NAMES: Record<string, string> = {
   "/delivery-returns": "Delivery and returns",
   "/showroom": "Showroom",
   "/for-chains": "For chains",
+  ...Object.fromEntries(SEGMENTS.map((segment) => [segment.route, segment.crumb])),
   "/factory": "Factory",
   "/my-menu": "Recipe cards",
+  "/menu-check": "Menu check",
+  "/chain-calculator": "Chain calculator",
   "/base-vs-syrup-vs-scratch": "Base, syrup or scratch",
   "/masterclasses": "Masterclasses",
   "/downloads": "Catalogue and specifications",
@@ -402,7 +412,7 @@ function breadcrumbsFor(route: string): Crumb[] | null {
     ];
   }
 
-  const product = getProduct(route.slice(1));
+  const product = getProduct(lineSlug(route));
   if (product) {
     return [HOME, { name: crumbName("/shop"), path: "/shop" }, { name: product.name, path: route }];
   }
@@ -415,7 +425,7 @@ function breadcrumbsFor(route: string): Crumb[] | null {
 const HELP_FAQ_SCHEMA = faqPage([...PRICE_FAQ.items, ...HELP_QUESTIONS].map(({ question, answer }) => ({ q: question, a: answer })));
 const ABOUT_FAQ_SCHEMA = faqPage(ABOUT_FAQS.map(({ question, answer }) => ({ q: question, a: answer })));
 
-function productStructuredData(route: string) {
+function productStructuredData(route: string, priced = true) {
   const skuPage = findSkuPage(route);
   if (skuPage) {
     return productSchema({
@@ -425,10 +435,10 @@ function productStructuredData(route: string) {
       image: skuPage.gallery[0].src ?? undefined,
       sku: skuPage.content.sku ?? undefined,
       gtin: skuPage.content.gtin ?? undefined,
-      price: skuPage.unitAmount === null ? null : { min: skuPage.unitAmount, max: skuPage.unitAmount },
+      price: !priced || skuPage.unitAmount === null ? null : { min: skuPage.unitAmount, max: skuPage.unitAmount },
     });
   }
-  const product = getProduct(route.slice(1));
+  const product = getProduct(lineSlug(route));
   if (!product || !PRODUCT_PAGES[product.slug]) return null;
   const tile = (catalogTiles as Record<string, { image?: string; source?: string }>)[product.slug];
   const image = tile?.source === "illustration" ? product.image : tile?.image ?? product.image;
@@ -438,8 +448,14 @@ function productStructuredData(route: string) {
     path: product.route,
     image: image && fs.existsSync(path.join(process.cwd(), "public", image)) ? image : undefined,
     sku: product.slug,
-    price: getShopPriceRange(product.slug),
+    price: priced ? getShopPriceRange(product.slug) : null,
   });
+}
+
+/** A country built as its own site hands its code down. The UAE document also serves the other countries, so there it is null. */
+function ownMarketOf(parts?: string[]) {
+  const market = marketFromParams(parts);
+  return SELF_RENDERED_MARKETS.includes(market) ? market : null;
 }
 
 export default async function SiteRoute({ params }: RouteProps) {
@@ -448,20 +464,22 @@ export default async function SiteRoute({ params }: RouteProps) {
   // Only a market built as its own site hands its code down. The UAE document
   // is also served under the other markets' URLs, so there the components read
   // the address bar instead.
-  const market = marketFromParams(parts);
-  const ownMarket = SELF_RENDERED_MARKETS.includes(market) ? market : null;
+  const ownMarket = ownMarketOf(parts);
   const crumbs = breadcrumbsFor(route);
-  const product = productStructuredData(route);
+  // A page the country shows as a copy keeps the UAE addresses in its data, as its canonical does.
+  const localSite = ownMarket && !isSharedAcrossMarkets(route) ? `${SITE_ORIGIN}/${ownMarket.toLowerCase()}` : null;
+  const local = (json: string) => (localSite ? json.replaceAll(`${SITE_ORIGIN}/ae`, localSite) : json);
+  const product = productStructuredData(route, !ownMarket);
   const recipeData = findRecipe(route);
-  const needsOrganization = getSitePage(route)?.native || findSkuPage(route) || recipeData || route === "/recipes" || findRecipeLine(route) || findBlogPostByPath(route) || findGlossaryEntryByPath(route) || blogPageFromPath(route);
+  const needsOrganization = getSitePage(route)?.native || getProduct(lineSlug(route)) || findSkuPage(route) || recipeData || route === "/recipes" || findRecipeLine(route) || findBlogPostByPath(route) || findGlossaryEntryByPath(route) || blogPageFromPath(route);
 
   return (
     <>
       {needsOrganization && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: getOrganizationStructuredData() }} />}
       {crumbs && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbList(crumbs) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: local(breadcrumbList(crumbs)) }} />
       )}
-      {product && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: product }} />}
+      {product && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: local(product) }} />}
       {recipeData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: recipeSchema(recipeData) }} />}
       <MarketProvider value={ownMarket}>
         <RouteBody params={params} />
@@ -471,7 +489,11 @@ export default async function SiteRoute({ params }: RouteProps) {
 }
 
 // Pages with a component of their own. A new page is one line here and one in NATIVE_ROUTES.
-type OwnPage = { body: () => ReactNode; schema?: (file: string) => readonly string[] };
+// Three pop-up forms of the old site. Its script opened them; without it they lay open at the end of the page.
+const POPUP_RECORDS = ["rec1855213141", "rec1855223381", "rec1855232921"];
+
+/** market: the country built as its own site, null on the UAE document. Only a page that reads differently there takes it. */
+type OwnPage = { body: (market: string | null) => ReactNode; schema?: (file: string) => readonly string[] };
 const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/private-labeling": { body: () => <PrivateLabelPage />, schema: getLegacyStructuredData },
   "/resources": { body: () => <ResourcesPage />, schema: getLegacyStructuredData },
@@ -484,12 +506,15 @@ const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/quick-order": { body: () => <QuickOrderPage /> },
   "/showroom": { body: () => <main id="main"><ShowroomPage cupPrice={CUP_EXAMPLE.perCup} /></main> },
   "/for-chains": { body: () => <ChainsPage /> },
+  ...Object.fromEntries(SEGMENTS.map((segment) => [segment.route, { body: () => <SegmentPage segment={segment} /> }])),
   "/base-vs-syrup-vs-scratch": { body: () => <ComparePage /> },
   "/factory": { body: () => <FactoryPage /> },
   "/masterclasses": { body: () => <MasterclassesPage /> },
   "/my-menu": { body: () => <MyMenuPage /> },
+  "/menu-check": { body: () => <MenuCheckPage /> },
+  "/chain-calculator": { body: () => <ChainPlannerPage /> },
   "/downloads": { body: () => <DownloadsPage /> },
-  "/request-samples": { body: () => <RequestSamplesPage /> },
+  "/request-samples": { body: (market) => <RequestSamplesPage market={market} /> },
   "/certificates": { body: () => <CertificatesPage /> },
   "/delivery-returns": { body: () => <DeliveryReturnsPage /> },
   "/cookie-policy": { body: () => <CookiePolicyPage /> },
@@ -520,7 +545,7 @@ async function RouteBody({ params }: RouteProps) {
     return (
       <div className="tbb">
         <SiteHeader productPage />
-        <SkuPage page={skuPage} packs={[{ label: skuPage.content.pack, href: skuPage.path, current: true }]} />
+        <SkuPage page={skuPage} packs={[{ label: skuPage.content.pack, href: skuPage.path, current: true }]} market={ownMarketOf((await params).path)} />
         <SiteFooter />
       </div>
     );
@@ -560,10 +585,10 @@ async function RouteBody({ params }: RouteProps) {
   const page = getSitePage(route);
   if (!page) notFound();
 
-  if (route === "/") return <HomePage />;
+  if (route === "/") return <HomePage market={ownMarketOf((await params).path)} />;
 
   const ownPage = OWN_PAGES[route];
-  if (ownPage) return <Shell schema={ownPage.schema?.(page.file)}>{ownPage.body()}</Shell>;
+  if (ownPage) return <Shell schema={ownPage.schema?.(page.file)}>{ownPage.body(ownMarketOf((await params).path))}</Shell>;
 
   if (!page.usesSharedShell) return <LegacyDocument page={page} />;
 
@@ -612,14 +637,7 @@ async function RouteBody({ params }: RouteProps) {
   }
 
   if (route === "/resources/tools") {
-    const runtimePage = withoutLegacyRecords(page, ["rec2429369331", "rec2430603261", ZOOM_CALL_RECORD]);
-    return (
-      <Shell>
-        <ToolsPage />
-        <LegacyPageShell page={runtimePage} runtimeOnly />
-        <ZoomCallBlock />
-      </Shell>
-    );
+    return <Shell><ToolsPage /></Shell>;
   }
 
   if (route === "/resources/glossary" || route === "/resources/blog") {
@@ -639,17 +657,10 @@ async function RouteBody({ params }: RouteProps) {
   }
 
   if (route === "/privacy" || route === "/terms") {
-    const legalRecord = route === "/privacy" ? "rec2430715951" : "rec2546753201";
-    const runtimePage = withoutLegacyRecords(page, [legalRecord, ZOOM_CALL_RECORD]);
-    return (
-      <Shell>
-        <LegalDocumentPage content={route === "/privacy" ? PRIVACY_POLICY : TERMS_AND_CONDITIONS} />
-        <LegacyPageShell page={runtimePage} runtimeOnly />
-      </Shell>
-    );
+    return <Shell><LegalDocumentPage content={route === "/privacy" ? PRIVACY_POLICY : TERMS_AND_CONDITIONS} /></Shell>;
   }
 
-  const product = getProduct(route.slice(1));
+  const product = getProduct(lineSlug(route));
 
   const intro = getPageIntro(route);
   const offers = getPageOffers(route);
@@ -657,7 +668,7 @@ async function RouteBody({ params }: RouteProps) {
   const RedesignedProduct = product ? PRODUCT_PAGES[product.slug] : undefined;
 
   const zoomCall = !page.native && page.bodyHtml.includes(`id="${ZOOM_CALL_RECORD}"`);
-  const shellPage = zoomCall ? withoutLegacyRecords(page, [ZOOM_CALL_RECORD]) : page;
+  const shellPage = page.native ? page : withoutLegacyRecords(page, zoomCall ? [ZOOM_CALL_RECORD, ...POPUP_RECORDS] : POPUP_RECORDS);
 
   return (
     <div className="tbb">
@@ -668,6 +679,7 @@ async function RouteBody({ params }: RouteProps) {
         <RedesignedProduct
           product={product}
           assets={PRODUCT_PAGE_ASSETS[product.slug] ?? {}}
+          market={ownMarketOf((await params).path)}
         />
       ) : (
         product && (
@@ -698,23 +710,51 @@ async function RouteBody({ params }: RouteProps) {
  */
 /** The path of a route inside a market: /sa/contacts, /sa for the home page. */
 
-export async function generateMetadata(props: RouteProps): Promise<Metadata> {
-  const parts = (await props.params).path;
-  const metadata = await routeMetadata(props);
-  if (!metadata.title && !metadata.description) return metadata;
-
-  const route = normalizeSitePath(parts);
-  const market = marketFromParams(parts);
-  const owns = SELF_RENDERED_MARKETS.includes(market);
-
+/** A page shared in a messenger always shows a picture: its own, or the one shareImage() finds for it. */
+function withShareImage(route: string, metadata: Metadata): Metadata {
+  const has = (images: unknown) => (Array.isArray(images) ? images.length > 0 : Boolean(images));
+  if (!metadata.openGraph || has(metadata.openGraph.images)) return metadata;
+  const image = shareImage(route);
   return {
     ...metadata,
-    alternates: {
-      ...metadata.alternates,
-      canonical: owns
-        ? `${SITE_ORIGIN}${marketPath(market, route)}`
-        : metadata.alternates?.canonical,
-      languages: pageAlternates(route),
+    openGraph: { ...metadata.openGraph, images: [{ url: image }] },
+    twitter: { ...metadata.twitter, card: "summary_large_image", images: [image] },
+  };
+}
+
+export async function generateMetadata(props: RouteProps): Promise<Metadata> {
+  const parts = (await props.params).path;
+  const found = await routeMetadata(props);
+  if (!found.title && !found.description) return found;
+
+  const route = normalizeSitePath(parts);
+  const metadata = withShareImage(route, found);
+  const market = ownMarketOf(parts);
+  const languages = pageAlternates(route);
+  // A copy of a UAE article keeps the UAE address as its canonical: one page in search, not two.
+  if (!market || isSharedAcrossMarkets(route)) return { ...metadata, alternates: { ...metadata.alternates, languages } };
+
+  const canonical = `${SITE_ORIGIN}${marketPath(market, route)}`;
+  const saudi = saudiLine(market, lineSlug(route)) ?? saudiPage(market, route);
+  const contacts = marketContacts(market);
+  // Titles of the product pages say UAE. In Saudi Arabia people type KSA.
+  const own = typeof metadata.title === "string" ? metadata.title : (metadata.title as { absolute?: string } | undefined)?.absolute ?? "";
+  const sku = findSkuPage(route);
+  const title = saudi?.title ?? (sku ? skuSearchTitle(sku.content, "KSA") : own);
+  const description = saudi?.description ?? metadata.description ?? "";
+  return {
+    ...metadata,
+    title: { absolute: title },
+    description,
+    alternates: { ...metadata.alternates, canonical, languages },
+    openGraph: { ...metadata.openGraph, url: canonical, title, description },
+    twitter: { ...metadata.twitter, title, description },
+    other: {
+      "geo.region": "SA-01",
+      "geo.placename": "Riyadh, Saudi Arabia",
+      "business:contact_data:locality": "Riyadh",
+      "business:contact_data:country_name": "Saudi Arabia",
+      "business:contact_data:phone_number": contacts.phone.e164,
     },
   };
 }

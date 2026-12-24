@@ -1,0 +1,134 @@
+import { SHELF, SHELF_DRINKS } from "@/components/private-label/shelf";
+import { SITE_FACTS } from "@/content/site-facts";
+import { CUP_EXAMPLE } from "@/lib/cup-example";
+import { SPEC_COUNT } from "@/lib/spec-sheets";
+import { UAE_DELIVERY_FEE_LABEL, UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-terms";
+
+// A page for one kind of buyer: a coffee shop, a hotel. The layout is SegmentPage.tsx.
+// Each entry holds what that buyer asks first, the lines to start with and the way to a first order.
+// Doses, cups and prices in the table are read from the products, never typed here.
+export type Segment = {
+  route: string;
+  id: string;
+  crumb: string;
+  h1: string;
+  lead: string;
+  image: "hot" | "cold" | "syrups" | "own";
+  imageAlt: string;
+  problemsTitle: string;
+  problems: readonly { title: string; answer: string; proof: string }[];
+  linesTitle: string;
+  linesNote: string;
+  /** Product line and where it is used. The first product of the line gives the numbers. */
+  lines: readonly { line: string; use: string }[];
+  startTitle: string;
+  start: readonly { title: string; text: string }[];
+  proofTitle: string;
+  proofText: string;
+  cards: readonly { title: string; gets: readonly string[]; link: { label: string; href: string } }[];
+  faq: readonly { q: string; a: string }[];
+};
+
+const delivery = `Delivery in the UAE is ${UAE_DELIVERY_FEE_LABEL}, free from ${UAE_FREE_DELIVERY_FROM_LABEL}`;
+
+export const SEGMENTS: readonly Segment[] = [
+  {
+    route: "/for-coffee-shops",
+    id: "cs",
+    crumb: "For coffee shops",
+    h1: "Drink ingredients for coffee shops",
+    lead: "Matcha, chocolate, frappe, karak and iced tea from one base and one dose. Order from one pack, with free samples and recipes for your bar.",
+    image: "hot",
+    imageAlt: "Hot drinks made with The Base",
+    problemsTitle: "What a coffee shop asks us first",
+    problems: [
+      { title: "The bar is small", answer: "One pack makes several drinks, so the shelf stays short and the menu does not.", proof: `${SHELF.length} packs make ${SHELF_DRINKS} drinks` },
+      { title: "The drink depends on who is on shift", answer: "Flavour and sweetness are already in the base. The barista weighs one dose and adds milk or water.", proof: "One dose for each cup size" },
+      { title: "I do not know what a cup costs me", answer: "Each product page shows the price of the base for one cup. The calculator adds milk, cup and lid.", proof: `Matcha base for one cup: ${CUP_EXAMPLE.perCup}` },
+      { title: "I cannot buy a pallet", answer: `${SITE_FACTS.minimumOrder}. ${delivery}.`, proof: SITE_FACTS.stockDelivery },
+      { title: "I want to taste before I pay", answer: "Samples for cafés are free. Or make the drinks yourself at the bar of our showroom in Dubai.", proof: `Showroom: ${SITE_FACTS.showroom.hoursSentence}` },
+      { title: "The menu needs something new each season", answer: "Our team helps with the menu and with seasonal drinks, from bases you already have on the shelf.", proof: "Recipes come with every sample" },
+    ],
+    linesTitle: "Six lines most coffee shops start with",
+    linesNote: "One product of each line as an example. Price of a pack includes VAT.",
+    lines: [
+      { line: "chocolate", use: "Hot chocolate, mocha, iced chocolate" },
+      { line: "matcha", use: "Matcha latte hot and iced" },
+      { line: "chai-latte", use: "Karak and chai latte" },
+      { line: "frappe", use: "Blended coffee drinks" },
+      { line: "iced-tea", use: "Iced tea without brewing" },
+      { line: "topping", use: "Cold foam on iced coffee and tea" },
+    ],
+    startTitle: "From a sample to the menu",
+    start: [
+      { title: "Ask for samples", text: "Tell us which drinks you want to add. Samples and recipes are free." },
+      { title: "Try them on your bar", text: "With your milk, your cups and your machine. Compare the time and the taste with what you serve today." },
+      { title: "Print the recipe cards", text: "Doses for your cup sizes, ready for the team." },
+      { title: "Order online", text: `From one pack. ${delivery}.` },
+    ],
+    proofTitle: `Used in ${SITE_FACTS.pointsOfSale.toLocaleString("en-US")}+ points of sale`,
+    proofText: "Made in our own factory in the UAE. Come and make the drinks yourself before you order.",
+    cards: [
+      { title: "Count the cup", gets: ["Base, milk, cup and lid in one sum", "Margin at your menu price", "Nothing is sent to us"], link: { label: "Open the calculator", href: "/resources/tools" } },
+      { title: "Recipes for the team", gets: ["Cards for the drinks you choose", "Doses for each cup size", "Free, print or save as PDF"], link: { label: "Print recipe cards", href: "/my-menu" } },
+      { title: "Check the menu", gets: ["Which drinks to push", "Where to raise the price", "What to replace"], link: { label: "Check your menu", href: "/menu-check" } },
+    ],
+    faq: [
+      { q: "Is there a minimum order?", a: `No. ${SITE_FACTS.minimumOrder}. ${delivery}.` },
+      { q: "Do the bases work with oat or almond milk?", a: "Milk-based lines work with plant milk and can be served cold. Most bases contain milk protein, so check the specification for allergens." },
+      { q: "Is there coffee in the raf and cream latte bases?", a: "No. The barista adds fresh espresso, so the coffee stays yours." },
+      { q: "How fast is delivery?", a: SITE_FACTS.delivery.timing },
+      { q: "Can you make a drink only for my café?", a: `Yes. The lab develops a recipe for you. ${SITE_FACTS.newProductMinimum}.` },
+    ],
+  },
+  {
+    route: "/for-hotels",
+    id: "ht",
+    crumb: "For hotels",
+    h1: "Drink ingredients for hotels",
+    lead: "One supplier for the breakfast machine, the lobby café, the pool bar and the room tray. Each product comes with a specification for your purchasing team.",
+    image: "cold",
+    imageAlt: "Cold drinks made with The Base",
+    problemsTitle: "What a hotel asks us first",
+    problems: [
+      { title: "Several outlets, several suppliers", answer: "Hot and cold drinks, syrups, sauces, purées and cold foam come from one factory and one order.", proof: SITE_FACTS.productLinesLabel },
+      { title: "The same drink in every outlet and on every shift", answer: "Flavour and sweetness are already in the base. The team weighs one dose and adds milk or water.", proof: "One dose for each cup size" },
+      { title: "Purchasing needs documents first", answer: "Ingredients, allergens, nutrition and storage for each product, ready to download.", proof: `${SPEC_COUNT} specifications online` },
+      { title: "Halal and food safety", answer: "Bases are made and packed in our own factory in the UAE.", proof: SITE_FACTS.certificates.join(", ") },
+      { title: "Staff changes often", answer: "A drink takes two or three actions. Your team gets recipe cards and training.", proof: "Matcha latte in 30 seconds" },
+      { title: "Guests ask for less sugar", answer: "Bases without added sugar and flavour sachets with no sugar.", proof: "Sugar per 100 g is on every specification" },
+    ],
+    linesTitle: "Which line goes where",
+    linesNote: "One product of each line as an example. Price of a pack includes VAT.",
+    lines: [
+      { line: "vending", use: "Breakfast: chocolate and karak from the machine" },
+      { line: "tea", use: "Rooms and breakfast: tea in 1 g sachets" },
+      { line: "sugar-free", use: "Rooms and lobby: flavour sachets with no sugar" },
+      { line: "matcha", use: "Lobby café: matcha latte" },
+      { line: "iced-tea", use: "Pool bar: iced tea without brewing" },
+      { line: "cordial", use: "Pool bar: lemonades and mocktails" },
+    ],
+    startTitle: "From a tasting to every outlet",
+    start: [
+      { title: "Send us the menus", text: "Outlets, best sellers and what you want to change." },
+      { title: "Taste", text: "We make the drinks in our Dubai showroom or send free samples to your team." },
+      { title: "Test in one outlet", text: "Compare the time, the taste and the cost of a cup with what you serve today." },
+      { title: "Open it everywhere", text: "Recipe cards, training and one delivery plan for the property." },
+    ],
+    proofTitle: `Used in ${SITE_FACTS.pointsOfSale.toLocaleString("en-US")}+ points of sale`,
+    proofText: "Come and taste the drinks at our bar, with your food and beverage team.",
+    cards: [
+      { title: "Purchasing and quality", gets: [`${SPEC_COUNT} specifications with allergens`, `${SITE_FACTS.certificates.join(", ")} certificates`, "One factory, from one pack to a full pallet"], link: { label: "Open the specifications", href: "/downloads" } },
+      { title: "Food and beverage", gets: ["Recipe cards you can print now", "Training for your bar team", "Seasonal drinks from the same bases"], link: { label: "Print recipe cards", href: "/my-menu" } },
+      { title: "Your own drink", gets: ["A signature drink for the property", "The formula belongs to you", SITE_FACTS.newProductMinimumShort], link: { label: "How development works", href: "/private-labeling" } },
+    ],
+    faq: [
+      { q: "Can we start with one outlet?", a: `Yes. ${SITE_FACTS.minimumOrder}, so a test does not need a contract or a large stock.` },
+      { q: "Do the powders work in our vending and breakfast machines?", a: "The vending line is made for machines and mixes with hot water. Tell us the model and we test the dose with you." },
+      { q: "Which certificates do you have?", a: `${SITE_FACTS.certificates.join(", ")}. Made in our own factory in the UAE.` },
+      { q: "Do you supply hotels outside the UAE?", a: `Yes, we supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
+    ],
+  },
+];
+
+export const segmentFor = (route: string) => SEGMENTS.find((segment) => segment.route === route);

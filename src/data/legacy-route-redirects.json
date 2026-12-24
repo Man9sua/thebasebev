@@ -101,7 +101,7 @@
     },
     {
         "source":  "/page62541199.html",
-        "destination":  "/topping"
+        "destination":  "/cold-foam"
     },
     {
         "source":  "/page62544887.html",
@@ -270,5 +270,33 @@
     {
         "source":  "/tproduct/975474893862-matcha",
         "destination":  "/matcha"
+    },
+    {
+        "source":  "/solutions",
+        "destination":  "/"
+    },
+    {
+        "source":  "/solutions/coffee-shops",
+        "destination":  "/request-samples"
+    },
+    {
+        "source":  "/solutions/bars-restaurants",
+        "destination":  "/request-samples"
+    },
+    {
+        "source":  "/solutions/distributors",
+        "destination":  "/distributors"
+    },
+    {
+        "source":  "/solutions/quality-specs",
+        "destination":  "/certificates"
+    },
+    {
+        "source":  "/solutions/cost-savings-calculator",
+        "destination":  "/resources/tools"
+    },
+    {
+        "source":  "/blo",
+        "destination":  "/resources/blog"
     }
 ]

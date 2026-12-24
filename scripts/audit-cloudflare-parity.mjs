@@ -32,7 +32,7 @@ const routes = [
   "/", "/main", "/contacts", "/about-us", "/resources",
   "/distributors", "/resources/blog", "/private-labeling", "/sitemap",
   "/resources/glossary", "/resources/tools", "/rnd", "/raf-coffee", "/cream-latte",
-  "/chai-latte", "/milkshake", "/frappe", "/iced-tea", "/cordial", "/topping",
+  "/chai-latte", "/milkshake", "/frappe", "/iced-tea", "/cordial", "/cold-foam",
   "/matcha", "/chocolate", "/sugar-syrup", "/vending", "/jam", "/garnish",
   "/sugar-free", "/tea", "/shop", "/thank-you-order", "/terms", "/privacy",
   "/thank-you-form", "/retail", "/knowledge-recipes", "/not-found",
@@ -71,7 +71,7 @@ const intentionalContentMigrations = new Set([
   "/frappe",
   "/iced-tea",
   "/cordial",
-  "/topping",
+  "/cold-foam",
   "/matcha",
   "/chocolate",
   "/sugar-syrup",
@@ -223,7 +223,7 @@ const intentionalH1Migrations = new Map([
   ["/", ["Premium Cream Latte Bases", "Premium Powder Bases for Your Business"]],
   ["/about-us", ["Who we are", "Ingredients for HoReCa"]],
   ["/distributors", ["Become a distributor of The Base", "Become a distributor"]],
-  ["/rnd", ["Узнай свою дневную норму за 30 секунд", "Your recipe. Our lab."]],
+  ["/rnd", ["Узнай свою дневную норму за 30 секунд", "Drink development lab in Dubai"]],
 ]);
 
 function preservesIntentionalH1(route, source, target) {

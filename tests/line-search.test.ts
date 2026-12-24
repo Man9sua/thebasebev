@@ -1,0 +1,82 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import glossary from "../src/data/glossary-content.json";
+import { SAUDI_LINES, SAUDI_PAGES } from "../src/data/saudi-search";
+import { GLOSSARY_EXTRAS } from "../src/data/glossary-extras";
+import { LINE_PAGES } from "../src/data/line-pages";
+import { LINE_SEARCH } from "../src/data/line-search";
+import { lineRoute } from "../src/lib/line-routes";
+import { withVat } from "../src/lib/shop-payment";
+import { findSkuPage, SKU_PAGES, skuPageFor, skuPagesForLine, skuSearchTitle } from "../src/lib/sku-pages";
+import { getSitePage } from "../src/lib/site-pages";
+
+test("every link in the search texts opens a page or a blog post", async () => {
+  const blog = JSON.stringify((await import("../src/data/blog-content.json")).default);
+  for (const [line, search] of Object.entries(LINE_SEARCH)) for (const block of search.blocks) for (const [href] of block.links) {
+    if (href.startsWith("/blog/")) assert.ok(blog.includes(href.slice(6)), `${line} ${href}`);
+    else if (href.startsWith("/glossary/")) assert.ok(JSON.stringify(glossary).includes(href.slice(10)), `${line} ${href}`);
+    else assert.ok(getSitePage(href) ?? findSkuPage(href), `${line} ${href}`);
+  }
+});
+
+test("a dose table has one cell for each column", () => {
+  for (const search of Object.values(LINE_SEARCH)) for (const [label, ...cells] of search.guide?.rows ?? []) assert.equal(cells.length, search.guide?.columns.length, label);
+});
+
+test("the price in the chocolate description is the price on the page", () => {
+  const cup = withVat(skuPageFor("chocolate", "Hot Chocolate")?.unitAmount ?? 0) / 100 / 14;
+  assert.ok(getSitePage("/chocolate")?.description.includes(`from AED ${cup.toFixed(2)} a cup`), cup.toFixed(2));
+});
+
+test("Saudi titles fit the search result and never name UAE prices", () => {
+  for (const [line, saudi] of Object.entries({ ...SAUDI_LINES, ...SAUDI_PAGES })) {
+    assert.ok(saudi.title.length <= 60 && saudi.description.length <= 155, line);
+    assert.ok(!/AED|UAE/.test(Object.values(saudi).join(" ")), line);
+  }
+});
+
+test("every price in a search description matches the price list", () => {
+  const cups: Record<string, number> = { chocolate: 14, "raf-coffee": 25, "cream-latte": 25, frappe: 14, cordial: 33, jam: 33, "iced-tea": 25, "chai-latte": 20, vending: 25, "sugar-syrup": 100, topping: 60, milkshake: 1, tea: 1, "sugar-free": 1 };
+  for (const [line, count] of Object.entries(cups)) {
+    const cheapest = Math.min(...skuPagesForLine(line).filter((page) => page.sellable && page.unitAmount).map((page) => withVat(page.unitAmount!)));
+    const text = getSitePage(lineRoute(line))!.description;
+    assert.ok(text.includes(`AED ${(cheapest / count / 100).toFixed(2)}`), `${line}: ${(cheapest / count / 100).toFixed(2)} is not in "${text}"`);
+  }
+});
+
+test("the raf recipe under the glossary term is the recipe of the product page", () => {
+  const steps = LINE_PAGES["raf-coffee"].steps.map((step) => step.value);
+  const hot = GLOSSARY_EXTRAS["raf-coffee"].recipe.rows.map((row) => row[1]);
+  for (const value of ["20 g base", "200 ml milk", "20 ml espresso"]) {
+    assert.ok(steps.includes(value), value);
+    assert.ok(hot.some((cell) => value.startsWith(cell)), value);
+  }
+  for (const extra of Object.values(GLOSSARY_EXTRAS)) assert.ok(extra.title.length <= 60 && extra.description.length <= 155, extra.title);
+});
+
+test("a product has another search title in Saudi Arabia than in the UAE, and Google shows it whole", () => {
+  for (const page of SKU_PAGES) {
+    const saudi = skuSearchTitle(page.content, "KSA");
+    assert.ok(saudi.length <= 60, `${saudi} is ${saudi.length} characters`);
+    assert.ok(!saudi.includes("UAE"), saudi);
+    assert.ok(saudi.includes("KSA") && saudi !== page.title, saudi);
+  }
+});
+
+test("a page for one kind of buyer shows lines that exist, with numbers from the products, and links that open", async () => {
+  const { SEGMENTS } = await import("../src/components/business/segments");
+  const { getSitePage } = await import("../src/lib/site-pages");
+  const { getProduct } = await import("../src/data/products");
+  for (const segment of SEGMENTS) {
+    const page = getSitePage(segment.route);
+    assert.ok(page, segment.route);
+    assert.ok(page.title.length <= 60, `${page.title} is ${page.title.length} characters`);
+    assert.ok(page.description.length <= 155, `${segment.route} description is ${page.description.length} characters`);
+    for (const { line } of segment.lines) {
+      assert.ok(getProduct(line), `${segment.route}: no line ${line}`);
+      const example = skuPagesForLine(line).find((sku) => sku.sellable && sku.unitAmount !== null);
+      assert.ok(example?.content.numbers.dose, `${segment.route}: ${line} has no product with a dose and a price`);
+    }
+    for (const card of segment.cards) assert.ok(getSitePage(card.link.href), `${segment.route}: ${card.link.href} does not open`);
+  }
+});

@@ -1,3 +1,4 @@
+import { lineRoute } from "@/lib/line-routes";
 import Image from "next/image";
 import { ContactFields } from "@/components/forms/ContactFields";
 import base from "@/components/about/AboutPage.module.css";
@@ -129,7 +130,7 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
         <h2 id="dist-lines">{t("Lines you can start with")}</h2>
         <ul>
           {LINES.map((line) => (
-            <li key={line.slug}><SiteLink href={t.href(`/${line.slug}`)}><Image src={`/images/pack-${line.slug}.webp`} alt="" width={400} height={540} sizes="(max-width: 599px) 44vw, 180px" /><span>{t(line.name)}</span></SiteLink></li>
+            <li key={line.slug}><SiteLink href={t.href(lineRoute(line.slug))}><Image src={`/images/pack-${line.slug}.webp`} alt={`${t(line.name)}, The Base`} aria-hidden width={400} height={540} sizes="(max-width: 599px) 44vw, 180px" /><span>{t(line.name)}</span></SiteLink></li>
           ))}
         </ul>
         <SiteLink href={t.href("/shop")} className={base.more}>{t(`See all ${SITE_FACTS.productLines} product lines`)}</SiteLink>
@@ -140,7 +141,7 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
           <h2 id="dist-form-title">{t("Tell us your market")}</h2>
           <p>{t("We reply within one business day with wholesale terms and documents.")}</p>
           <div className={styles.contact}>
-            <Image src="/images/gaukhar-ismailova.webp" alt="" width={72} height={72} />
+            <Image src="/images/gaukhar-ismailova.webp" alt="Gaukhar Ismailova, The Base" aria-hidden width={72} height={72} />
             <p><strong>Gaukhar Ismailova</strong><span>{t("Business Developer")}</span><a href={`tel:${SITE_FACTS.phones.export.e164}`} dir="ltr">{SITE_FACTS.phones.export.label}</a></p>
           </div>
           <a href={SITE_FACTS.exportWhatsapp.href} target="_blank" rel="noopener noreferrer" className={base.more}>{t("Ask on WhatsApp")}</a>

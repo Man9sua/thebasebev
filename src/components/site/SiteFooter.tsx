@@ -63,9 +63,12 @@ const COLUMNS = [
     { label: "Free samples", href: "/request-samples" },
     { label: "Recipes", href: "/recipes" },
     { label: "Recipe cards for the bar", href: "/my-menu" },
+    { label: "Calculators", href: "/resources/tools" },
     { label: "Delivery and returns", href: "/delivery-returns" },
   ] },
   { title: "For business", links: [
+    { label: "Coffee shops", href: "/for-coffee-shops" },
+    { label: "Hotels", href: "/for-hotels" },
     { label: "Café chains", href: "/for-chains" },
     { label: "Distributors", href: "/distributors" },
     { label: "Private label", href: "/private-labeling" },

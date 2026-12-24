@@ -1,10 +1,10 @@
 {
   "id": "topping-sea-salt-cream-500g",
   "sku": null,
-  "slug": "topping-sea-salt-cream-500g",
+  "slug": "cold-foam-sea-salt-cream-500g",
   "line": "topping",
   "lineName": "Cold Foam",
-  "lineRoute": "/topping",
+  "lineRoute": "/cold-foam",
   "flavour": "Sea Salt Cream",
   "name": "Cold Foam Sea Salt Cream 500 g",
   "pack": "500 g pouch",

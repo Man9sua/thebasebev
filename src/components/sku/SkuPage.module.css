@@ -316,6 +316,7 @@
 .soon {
   color: #868686;
 }
+.soon::before { content: "Coming soon"; }
 
 .recipes {
   display: grid;

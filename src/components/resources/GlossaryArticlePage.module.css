@@ -325,3 +325,13 @@
     transform: none;
   }
 }
+
+/* A recipe under a term: Search Console shows people open "raf coffee" for the doses. */
+html :global(.tbb) .body h2 { margin: 2em 0 0.6em !important; color: var(--ds-ink); font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.25 !important; }
+html :global(.tbb) .body h3 { margin: 1.6em 0 0.4em !important; color: var(--ds-ink); font-size: 1.0625rem; line-height: 1.35 !important; }
+.recipe { margin-top: 1.25em; overflow-x: auto; }
+.recipe table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+.recipe th, .recipe td { padding: 0.75rem 0.75rem 0.75rem 0; border-bottom: 1px solid rgb(0 0 0 / 0.1); text-align: left; vertical-align: top; }
+.recipe th { color: var(--ds-ink); font-weight: var(--tbb-font-weight-button); }
+.reads { margin: 1.25em 0 0; padding: 0; list-style: none; }
+.reads li + li { margin-top: 0.5em; }

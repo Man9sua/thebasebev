@@ -55,7 +55,7 @@ export function PrivateLabelPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
           {SHELF.map((item) => (
             <li key={item.line}>
               {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized cutout */}
-              <img src={`/images/pack-${item.line}.webp`} alt="" width={400} height={540} loading="lazy" decoding="async" />
+              <img src={`/images/pack-${item.line}.webp`} alt={`${item.pack}, The Base`} aria-hidden width={400} height={540} loading="lazy" decoding="async" />
               <div><h3 dir="ltr">{item.pack}</h3><ul>{item.drinks.map((name) => <li key={name}>{t(name)}</li>)}</ul><SiteLink href={href(`/${item.line}`)} className={base.more}>{t("See the recipes")}</SiteLink></div>
             </li>
           ))}

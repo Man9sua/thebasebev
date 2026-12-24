@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { readNativeRoutes } from "./native-routes.mjs";
-import { readSkuRoutes } from "./sku-routes.mjs";
+import { readMarketRoutes, readSkuRoutes } from "./sku-routes.mjs";
 import { readRecipeRoutes } from "./recipe-routes.mjs";
 
 const targetOrigin = (process.argv[2] ?? "https://the-base-staging.mansua.workers.dev").replace(/\/$/, "");
@@ -202,7 +202,8 @@ if (controlledRoutes.length !== expectedControlledRoutes) {
     `Expected ${expectedControlledRoutes} controlled routes, received ${controlledRoutes.length}.`,
   );
 }
-if (redirectRows.length !== 79 + publicRoutePaths.length) throw new Error(`Expected ${79 + publicRoutePaths.length} redirects, received ${redirectRows.length}.`);
+// 79 aliases of the first site, plus the seven old sections Search Console reported as missing in December 2026.
+if (redirectRows.length !== 86 + publicRoutePaths.length) throw new Error(`Expected ${86 + publicRoutePaths.length} redirects, received ${redirectRows.length}.`);
 
 const workerSource = fs.readFileSync("worker.ts", "utf8");
 if (!["legacy-route-redirects.json", "public-route-paths.json"].every((manifest) => nextConfig.includes(manifest) && workerSource.includes(manifest))) {
@@ -251,14 +252,16 @@ const sitemapXml = await sitemapResponse.text();
 const sitemapPaths = new Set(
   [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((match) => new URL(match[1]).pathname.replace(/\/$/, "") || "/"),
 );
-// A market built as its own site repeats the whole UAE set under its prefix.
+// A market built as its own site repeats the UAE pages it has a version of under its prefix.
 const selfRenderedMarkets = JSON.parse(fs.readFileSync("src/data/self-rendered-markets.json", "utf8"));
 const arabicPageCount = JSON.parse(fs.readFileSync("src/data/arabic-pages.json", "utf8")).length;
 const translated = JSON.parse(fs.readFileSync("src/data/translated-pages.json", "utf8"));
 const translatedPageCount = translated.codes.length * (translated.pages.length + translated.lines.length);
-const expectedSitemapRoutes = arabicPageCount + translatedPageCount +
-  (28 + nativeRoutes.length + glossaryRoutes.length + blogRoutes.length + listableSkuRoutes.length + recipeRoutes.length) *
-  (1 + selfRenderedMarkets.length);
+// A country lists only what it has in its own version: the pages and product lines written for it
+// and the products of those lines. Everything else is listed once, under /ae.
+const uaeRoutes = 28 + nativeRoutes.length + glossaryRoutes.length + blogRoutes.length + listableSkuRoutes.length + recipeRoutes.length;
+const ownRoutes = readMarketRoutes().length;
+const expectedSitemapRoutes = arabicPageCount + translatedPageCount + uaeRoutes + ownRoutes * selfRenderedMarkets.length;
 if (sitemapResponse.status !== 200 || sitemapPaths.size !== expectedSitemapRoutes) {
   throw new Error(
     `Expected HTTP 200 with ${expectedSitemapRoutes} target sitemap URLs; received HTTP ${sitemapResponse.status} with ${sitemapPaths.size}.`,

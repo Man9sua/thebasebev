@@ -25,6 +25,8 @@ export type MarketContacts = {
   address: string | null;
   /** The city that desk sits in, named on the contact page. */
   city: string | null;
+  /** The country a distributor sells in, as a buyer reads it. Null for our own desks. */
+  country: string | null;
   /** Local trade registration, shown where the law of that market expects it. */
   registration: string | null;
 };
@@ -36,6 +38,7 @@ const UAE: MarketContacts = {
   email: SITE_FACTS.email,
   address: SITE_FACTS.showroom.address,
   city: SITE_FACTS.showroom.city,
+  country: null,
   registration: null,
 };
 
@@ -47,6 +50,7 @@ const EXPORT: MarketContacts = {
   email: SITE_FACTS.email,
   address: null,
   city: null,
+  country: null,
   registration: null,
 };
 
@@ -57,6 +61,7 @@ const SAUDI_ARABIA: MarketContacts = {
   email: "eyad@sourcesa.co",
   address: "Al Olaya Street RHOAB730, Building 8730, Riyadh, Saudi Arabia",
   city: "Riyadh",
+  country: "Saudi Arabia",
   registration: "CR 7052444614, TRN 314374298500003",
 };
 

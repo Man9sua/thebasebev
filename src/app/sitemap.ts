@@ -1,11 +1,11 @@
-import { pageAlternates } from "@/lib/page-alternates";
 import type { MetadataRoute } from "next";
 import { BLOG_PAGE_COUNT, BLOG_POSTS, blogPagePath } from "@/data/blog";
 import { GLOSSARY_ENTRIES } from "@/data/glossary";
 import { PRODUCTS } from "@/data/products";
-import { LANGUAGES, languageAlternates, languagePath, TRANSLATED_ROUTES } from "@/i18n/languages";
+import { LANGUAGES, languagePath, TRANSLATED_ROUTES } from "@/i18n/languages";
 import { ARABIC_PAGES, arabicUrl } from "@/lib/arabic-pages";
 import { SELF_RENDERED_MARKETS } from "@/lib/markets";
+import { isSharedAcrossMarkets, pageAlternates } from "@/lib/page-alternates";
 import { nativeSitemapRoutes, SITE_ORIGIN, sitemapRoutes } from "@/lib/site-pages";
 import { publicPath } from "@/lib/site-paths";
 import { SKU_PAGES } from "@/lib/sku-pages";
@@ -30,7 +30,7 @@ const auditedLastModified = {
   "/frappe": "2026-08-20T14:19:11+00:00",
   "/iced-tea": "2026-08-20T14:19:12+00:00",
   "/cordial": "2026-08-20T14:19:14+00:00",
-  "/topping": "2026-08-20T14:19:15+00:00",
+  "/cold-foam": "2026-08-20T14:19:15+00:00",
   "/matcha": "2026-08-20T14:19:16+00:00",
   "/chocolate": "2026-08-20T14:19:18+00:00",
   "/sugar-syrup": "2026-08-20T14:19:19+00:00",
@@ -43,33 +43,23 @@ const auditedLastModified = {
 } as const;
 
 const UPDATED_LAST_MODIFIED = "2026-10-07T00:00:00+00:00";
-const ARABIC_LAST_MODIFIED = "2026-12-21T00:00:00+00:00";
+const ARABIC_LAST_MODIFIED = "2026-12-24T00:00:00.000Z";
+// Titles, texts and structure rewritten for UAE searches.
+const SEARCH_UPDATE = "2026-12-24T00:00:00.000Z";
+const searchRoutes = new Set(["/", "/about-us", "/rnd", "/resources", "/resources/tools", "/showroom", "/request-samples", "/certificates", ...PRODUCTS.map((product) => product.route)]);
+const NEW_ROUTES = new Set(["/for-coffee-shops", "/for-hotels", "/for-chains", "/factory", "/masterclasses", "/downloads", "/my-menu", "/menu-check", "/chain-calculator", "/base-vs-syrup-vs-scratch"]);
 const updatedRoutes = new Set(["/about-us", "/private-labeling", "/resources", "/sitemap", "/distributors", ...PRODUCTS.map((product) => product.route)]);
 
-/**
- * The same page in every market that has its own version of it.
- *
- * Search engines use these to serve the Saudi page to a search in Saudi
- * Arabia and the UAE page everywhere else. Listing only the UAE URL, which is
- * what this did before, leaves the market pages looking like duplicates.
- */
+/** The hreflang list of a page, the same one its own head prints. */
 function languages(url: string) {
-  const route = url.startsWith(`${SITE_ORIGIN}/ae`) ? url.slice(`${SITE_ORIGIN}/ae`.length) || "/" : null;
-  const entries: Record<string, string> = { "en-AE": url, "x-default": url };
-  if (route) {
-    for (const code of SELF_RENDERED_MARKETS) {
-      const prefix = `${SITE_ORIGIN}/${code.toLowerCase()}`;
-      entries[`en-${code}`] = route === "/" ? prefix : `${prefix}${route}`;
-    }
-  }
-  return { languages: { ...entries, ...(route ? languageAlternates(route, SITE_ORIGIN) : {}) } };
+  return { languages: pageAlternates(url.slice(`${SITE_ORIGIN}/ae`.length) || "/") };
 }
 
-/** Every UAE entry, repeated under each market that is built as its own site. */
+/** The UAE pages a country has in its own version. Articles, terms and recipes are shared and stay out. */
 function marketEntries(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
   return SELF_RENDERED_MARKETS.flatMap((code) =>
     entries
-      .filter((entry) => entry.url.startsWith(`${SITE_ORIGIN}/ae`))
+      .filter((entry) => entry.url.startsWith(`${SITE_ORIGIN}/ae`) && !isSharedAcrossMarkets(entry.url.slice(`${SITE_ORIGIN}/ae`.length) || "/"))
       .map((entry) => ({
         ...entry,
         url: `${SITE_ORIGIN}/${code.toLowerCase()}${entry.url.slice(`${SITE_ORIGIN}/ae`.length)}`,
@@ -91,14 +81,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return {
       url: `${SITE_ORIGIN}${publicPath(route)}`,
-      lastModified: updatedRoutes.has(route) ? UPDATED_LAST_MODIFIED : lastModified,
+      lastModified: searchRoutes.has(route) ? SEARCH_UPDATE : updatedRoutes.has(route) ? UPDATED_LAST_MODIFIED : lastModified,
       alternates: languages(`${SITE_ORIGIN}${publicPath(route)}`),
     };
   });
 
   const nativePages = nativeSitemapRoutes.map((route) => ({
     url: `${SITE_ORIGIN}${publicPath(route)}`,
-    lastModified: UPDATED_LAST_MODIFIED,
+    lastModified: searchRoutes.has(route) || NEW_ROUTES.has(route) ? SEARCH_UPDATE : UPDATED_LAST_MODIFIED,
     alternates: languages(`${SITE_ORIGIN}${publicPath(route)}`),
   }));
 
@@ -136,8 +126,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: languages(`${SITE_ORIGIN}${publicPath(route)}`),
   }));
 
-  // The Arabic section is six pages of its own, not a copy of the English
-  // tree, so it is listed directly rather than repeated per market.
+  // The Arabic pages for Saudi Arabia have addresses of their own, so they are listed one by one.
   const arabicPages = ARABIC_PAGES.map((page) => ({
     url: arabicUrl(page.slug),
     lastModified: ARABIC_LAST_MODIFIED,
@@ -152,5 +141,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   })));
 
   const uae = [...publicPages, ...nativePages, ...skuPages, ...recipePages, ...glossaryArticles, ...blogArticles, ...blogPages];
-  return [...uae, ...marketEntries(uae), ...arabicPages, ...translatedPages];
+  return [...uae, ...marketEntries(uae), ...arabicPages, ...translatedPages].map((entry) => ({ ...entry, lastModified: new Date(entry.lastModified ?? UPDATED_LAST_MODIFIED).toISOString() }));
 }

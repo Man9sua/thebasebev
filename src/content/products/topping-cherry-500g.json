@@ -1,10 +1,10 @@
 {
   "id": "topping-cherry-500g",
   "sku": null,
-  "slug": "topping-cherry-500g",
+  "slug": "cold-foam-cherry-500g",
   "line": "topping",
   "lineName": "Cold Foam",
-  "lineRoute": "/topping",
+  "lineRoute": "/cold-foam",
   "flavour": "Cherry",
   "name": "Cold Foam Cherry 500 g",
   "pack": "500 g pouch",

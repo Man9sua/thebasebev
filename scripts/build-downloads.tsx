@@ -12,6 +12,7 @@ import { BrandMarkVertical } from "../src/components/site/BrandMarkVertical";
 import { SITE_FACTS } from "../src/content/site-facts";
 import { LINE_PAGES } from "../src/data/line-pages";
 import { SKU_PAGES, type SkuPage } from "../src/lib/sku-pages";
+import { linePackFile } from "../src/lib/spec-sheets";
 
 (globalThis as { React?: typeof React }).React = React;
 
@@ -68,6 +69,25 @@ const CATALOGUE_STYLE = `.cover{display:flex;flex-direction:column;padding:0}.co
 .lines{display:flex;flex-direction:column;gap:10mm}.line{display:grid;grid-template-columns:52mm 1fr;gap:9mm;break-inside:avoid}.art{display:grid;place-items:center;height:62mm;border-radius:6mm}.art img{max-width:42mm;max-height:54mm;object-fit:contain}
 .line h2{font-size:17pt}.line>div>p{margin:1.5mm 0 3mm;color:#4b4340}.line td,.line th{padding:.85mm 3mm .85mm 0;font-size:9.2pt}.line td:not(:first-child),.line th{white-space:nowrap}
 .end{display:flex;flex-direction:column;gap:7mm}.end h1{margin-top:10mm}.end p{max-width:150mm}.end h2{margin-bottom:1.5mm}`;
+
+// First page of a line file: what a buyer copies into the supplier card.
+function supplierPage(pages: readonly SkuPage[]) {
+  const { content: first } = pages[0]!;
+  const facts: [string, string][] = [
+    ["Company", SITE_FACTS.legalName],
+    ["Factory", `Own factory in the UAE, ${SITE_FACTS.annualProductionValue} a year`],
+    ["Certificates", `${SITE_FACTS.certificates.join(", ")}. We send current copies on request`],
+    ["Order", `${SITE_FACTS.minimumOrder}. ${SITE_FACTS.stockDelivery}. ${SITE_FACTS.leadTime} for large orders`],
+    ["Showroom", `${showroom.area}, Dubai. ${showroom.hours}`],
+  ];
+  const cell = (value: string | null | undefined) => `<td>${esc(value ?? "")}</td>`;
+  return `<section class="page supplier"><div class="logo">${logo}</div><p class="kind">File for purchasing and quality</p><h1>${esc(first.lineName)}</h1>
+<dl>${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
+<h2>Products in this file</h2><table><thead><tr><th>Product</th><th>Code</th><th>Pack</th><th>In a carton</th><th>Shelf life</th><th>Allergens</th></tr></thead><tbody>${pages.map(({ content }) => `<tr>${cell(content.flavour)}${cell(content.sku)}${cell(content.pack)}${cell(content.packaging.unitsPerCarton ? String(content.packaging.unitsPerCarton) : null)}${cell(content.numbers.shelfLife)}${cell(content.allergens)}</tr>`).join("")}</tbody></table>
+<p class="foot">${SITE_FACTS.legalName}. ${CONTACTS}<br>December 2026. The next pages are the specifications, one product on a page.</p></section>`;
+}
+
+const SUPPLIER_STYLE = `.supplier h1{margin-top:2mm;font-size:28pt}.supplier dl{margin:9mm 0 10mm}.supplier dl>div{display:grid;grid-template-columns:32mm 1fr;margin-bottom:2.2mm}.supplier dt{font-size:10.5pt}.supplier h2{margin-bottom:3mm}.supplier td,.supplier th{padding:1.1mm 4mm 1.1mm 0;font-size:9pt}.supplier td:not(:last-child):not(:first-child){white-space:nowrap}`;
 
 const LINE_ORDER = ["chocolate", "matcha", "chai-latte", "raf-coffee", "cream-latte", "tea", "frappe", "milkshake", "iced-tea", "cordial", "topping", "sugar-syrup", "sugar-free", "garnish", "jam", "puree", "sauce", "vending", "at-home"];
 
@@ -131,14 +151,21 @@ async function main() {
 
   // `specSheet` on the page is empty until the file exists, so the wanted path comes from the content.
   const specs = SKU_PAGES.filter((page) => page.content.specSheet);
+  const sheets = new Map<SkuPage, string>();
   for (const page of specs) {
     const { content } = page;
     const photo = await picture(page.gallery[0].src ?? `/images/pack-${content.line}.webp`, 420);
-    await print(`${content.name}, product specification`, SPEC_STYLE, specPage(page, page.gallery[0].src ? photo : null), path.join(PUBLIC, content.specSheet!));
+    const sheet = specPage(page, page.gallery[0].src ? photo : null);
+    sheets.set(page, sheet);
+    await print(`${content.name}, product specification`, SPEC_STYLE, sheet, path.join(PUBLIC, content.specSheet!));
+  }
+  const lines = [...Map.groupBy(specs, (page) => page.content.line)].filter(([, pages]) => pages.length > 1);
+  for (const [line, pages] of lines) {
+    await print(`${pages[0]!.content.lineName}, file for purchasing`, SPEC_STYLE + SUPPLIER_STYLE, supplierPage(pages) + pages.map((page) => sheets.get(page)).join(""), path.join(PUBLIC, linePackFile(line)));
   }
   await print("The Base product catalogue", CATALOGUE_STYLE, await cataloguePages(), path.join(PUBLIC, "files/the-base-catalogue.pdf"));
   await browser.close();
-  console.log(`${specs.length} specifications and the catalogue are in public/files`);
+  console.log(`${specs.length} specifications, ${lines.length} line files and the catalogue are in public/files`);
 }
 
 main().catch((error) => { console.error(error); process.exit(1); });

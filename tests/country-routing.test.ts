@@ -16,6 +16,10 @@ import retiredRedirects from "../src/data/legacy-route-redirects.json";
 import publicRoutes from "../src/data/public-route-paths.json";
 import legacyPostRedirects from "../src/data/legacy-post-redirects.json";
 import blogRecipeRedirects from "../src/data/blog-recipe-redirects.json";
+import * as oldAddresses from "../src/lib/old-addresses";
+import translatedPages from "../src/data/translated-pages.json";
+import lineRoutes from "../src/data/line-routes.json";
+import notFoundInSearchConsole from "./fixtures/search-console-not-found.json";
 
 const expectedCodes = ["AE", "SA", "QA", "KW", "OM", "BH", "EG", "IQ", "JO", "PS", "LB", "TR", "KZ", "UZ", "KG", "TM", "AZ"];
 const blockedPaths = ["/api/leads", "/api/health", "/_next/static/app.js", "/__static_pages/ae.html", "/images/logo.webp", "/css/custom.css", "/js/app.js", "/video/film.mp4", "/files/spec.pdf", "/fonts/exo.woff2", "/robots.txt", "/sitemap.xml", "/rss.xml", "/llms.txt", "/favicon.ico"];
@@ -128,6 +132,7 @@ function workerForTest(): TestWorker {
       if (id === "./.open-next/worker.js") return { fetch() { throw new Error("Country document bypassed the Static Assets fast path"); } };
       if (id === "./src/lib/country-paths") return countryPaths;
       if (id === "./src/lib/site-paths") return { publicPath };
+      if (id === "./src/lib/old-addresses") return oldAddresses;
       if (id === "./src/lib/cache-policy") return { cacheControlFor };
       if (id === "./src/lib/content-security-policy") return { CONTENT_SECURITY_POLICY_REPORT_ONLY };
       if (id === "./src/data/legacy-route-redirects.json") return retiredRedirects;
@@ -331,6 +336,7 @@ test("every Arabic page points at an English page that exists", async () => {
 test("the sitemap lists the Arabic pages with both sides of the pair", async () => {
   const { default: sitemap } = await import("../src/app/sitemap");
   const { ARABIC_PAGES, arabicUrl } = await import("../src/lib/arabic-pages");
+  const { isSharedAcrossMarkets } = await import("../src/lib/page-alternates");
 
   const entries = sitemap();
 
@@ -339,16 +345,24 @@ test("the sitemap lists the Arabic pages with both sides of the pair", async () 
     assert.ok(entry, `the sitemap is missing ${arabicUrl(page.slug)}`);
     const languages = entry.alternates?.languages as Record<string, string> | undefined;
     assert.equal(languages?.["ar-SA"], arabicUrl(page.slug));
-    assert.ok(languages?.["en-SA"]?.startsWith("https://thebasebev.com/sa"));
+    // The English side is the Saudi page where Saudi Arabia has its own, and the UAE page where the
+    // Saudi one is a copy of it: a copy is not in hreflang.
+    if (isSharedAcrossMarkets(page.english)) {
+      assert.equal(languages?.["en-SA"], undefined, page.slug);
+      assert.ok(languages?.["en-AE"]?.startsWith("https://thebasebev.com/ae"), page.slug);
+    } else {
+      assert.equal(languages?.["en-SA"], `https://thebasebev.com/sa${page.english === "/" ? "" : page.english}`, page.slug);
+    }
   }
 });
 
 test("an Arabic page names every page that names it", async () => {
-  const { ARABIC_PAGES, arabicMetadata, arabicUrl } = await import("../src/lib/arabic-pages");
+  const { ARABIC_PAGES, arabicUrl } = await import("../src/lib/arabic-pages");
+  const { arabicMetadata } = await import("../src/lib/arabic-metadata");
   const { pageAlternates } = await import("../src/lib/page-alternates");
 
   for (const page of ARABIC_PAGES) {
-    const own = arabicMetadata(page.slug).alternates.languages;
+    const own = arabicMetadata(page.slug).alternates?.languages as Record<string, string>;
     assert.equal(own["ar-SA"], arabicUrl(page.slug));
     // Google ignores hreflang that is not returned, so both sides print one list.
     assert.deepEqual(own, pageAlternates(page.english));
@@ -389,5 +403,117 @@ test("a market built as its own site keeps its own documents in the Worker", asy
     const response = await worker.fetch(new Request(`https://preview.workers.dev${requested}`), environment, {});
     assert.equal(response.status, 200, requested);
     assert.ok(asked.includes(document), `${requested} asked for ${asked.join(", ")}`);
+  }
+});
+
+test("addresses Search Console reported as missing redirect to a page that exists", async () => {
+  // The 178 "Not found (404)" rows of 18 December 2026, without duplicates. Broken links to nothing stay 404.
+  const nothing = new Set(["/$", "/&", "/-/empty", "/static3.tildacdn.com", "/css/fonts-tildasans", "/pack", "/api/tildafeed"]);
+  const lines: Readonly<Record<string, string>> = lineRoutes;
+  const translated = new Set(["", ...translatedPages.pages, ...translatedPages.lines.map((line) => lines[line] ?? `/${line}`)]);
+  const exists = (path: string) => {
+    const route = path.replace(/^\/ae/, "") || "/";
+    const language = /^\/(ar|ru|ms)(\/.*)?$/.exec(route);
+    return language ? translated.has(language[2] ?? "") : (publicRoutes as string[]).includes(route);
+  };
+  const worker = workerForTest();
+  const ask = async (path: string, host = "preview.workers.dev") => worker.fetch(new Request(`https://${host}${path}`), {
+    APP_ENV: "staging", ASSETS: { async fetch() { throw new Error(`Expected a redirect for ${path}`); } },
+  }, {});
+
+  for (const path of notFoundInSearchConsole) {
+    if (nothing.has(path)) {
+      assert.equal(oldAddresses.oldAddress(path), null, path);
+      continue;
+    }
+    const response = await ask(path);
+    assert.equal(response.status, 301, path);
+    const destination = new URL(response.headers.get("location")!).pathname;
+    assert.ok(exists(destination), `${path} goes to ${destination}, which is not a page`);
+  }
+
+  for (const [from, to] of [
+    ["/ar/tpost/sggmikgz71-salep/", "/ae/glossary/salep"],
+    ["/tpost/75ti7drm51-raf-coffee-is-ready-to-go-global-its-rec-0", "/ae/blog/raf-coffees-recipe-isnt-ready-to-travel"],
+    ["/tpost/9n8pjd70g1-cold-foam-went-mainstream-the-labor-mode", "/ae/blog/cold-foam-went-viral-labor-didnt-keep-up"],
+    ["/main/tproduct/293702296702-iced-tea", "/ae/iced-tea"],
+    ["/catalog/tproduct/820108570782-vending/", "/ae/vending"],
+    ["/ar/chocolate/", "/ae/ar/chocolate"],
+    ["/ar/topping/", "/ae/ar/cold-foam"],
+    ["/ar/about-us/", "/ae/ar"],
+    ["/ru", "/ae/ru"],
+    ["/resources/recipes/ex78v29x11-the-third-title-for-the-post", "/ae/recipes"],
+    ["/chai-latte-0", "/ae/chai-latte"],
+    ["/solutions/cost-savings-calculator", "/ae/resources/tools"],
+    ["/ae/topping", "/ae/cold-foam"],
+    ["/sa/colour-collection", "/sa/pure-powders"],
+    ["/ae/topping/topping-vanilla-500g", "/ae/cold-foam/cold-foam-vanilla-500g"],
+  ]) {
+    const response = await ask(from);
+    assert.equal(response.status, 301, from);
+    assert.equal(new URL(response.headers.get("location")!).pathname, to, from);
+  }
+});
+
+test("www answers with one redirect to the site address, also for a page that moved", async () => {
+  const worker = workerForTest();
+  const environment: WorkerEnvironment = { APP_ENV: "staging", ASSETS: { async fetch() { throw new Error("www must not be served"); } } };
+  for (const [from, to] of [
+    ["https://www.thebasebev.com/ae/matcha?utm_source=x", "https://thebasebev.com/ae/matcha?utm_source=x"],
+    ["https://www.thebasebev.com/", "https://thebasebev.com/ae"],
+    ["https://www.thebasebev.com/images/logo.webp", "https://thebasebev.com/images/logo.webp"],
+    ["https://www.thebasebev.com/topping", "https://thebasebev.com/ae/cold-foam"],
+    ["http://www.thebasebev.com/matcha", "https://thebasebev.com/ae/matcha"],
+  ]) {
+    const response = await worker.fetch(new Request(from), environment, {});
+    assert.equal(response.status, 301, from);
+    assert.equal(response.headers.get("location"), to, from);
+  }
+});
+
+test("a country lists and links only the pages it has in its own version", async () => {
+  const { default: sitemap } = await import("../src/app/sitemap");
+  const { isSharedAcrossMarkets, pageAlternates } = await import("../src/lib/page-alternates");
+  const { SAUDI_LINES, SAUDI_PAGES } = await import("../src/data/saudi-search");
+  const { lineRoute } = await import("../src/lib/line-routes");
+
+  const listed = sitemap().map((entry) => new URL(entry.url).pathname);
+  const saudi = listed.filter((path) => /^\/sa(\/(?!ar(\/|$))|$)/.test(path)).map((path) => path.slice(3) || "/");
+  const uae = new Set(listed.filter((path) => path.startsWith("/ae")).map((path) => path.slice(3) || "/"));
+
+  // A page written for Saudi Arabia is a real UAE page too, is listed under /sa and is in hreflang.
+  const own = [...Object.keys(SAUDI_PAGES), ...Object.keys(SAUDI_LINES).map(lineRoute)];
+  for (const route of own) {
+    assert.ok(uae.has(route) && saudi.includes(route), route);
+    assert.ok(pageAlternates(route)["en-SA"], route);
+  }
+  // Nothing else is listed under /sa but the products of those lines.
+  for (const route of saudi) {
+    assert.ok(!isSharedAcrossMarkets(route), `${route} is a copy of the UAE page`);
+    assert.ok(own.includes(route) || own.includes(`/${route.split("/")[1]}`), route);
+  }
+  // A copy is listed once, under /ae, and has no Saudi address in hreflang.
+  const copies = ["/blog/what-is-raf-coffee-cafe-guide", "/glossary/raf-coffee", "/recipes", "/recipes/matcha", "/quick-order", "/delivery-returns", "/showroom", "/resources/tools", "/private-labeling", "/distributors", "/find-your-distributor", "/faq", "/add-ons", "/electrolyte", "/at-home", "/at-home/at-home-chocolate-mocha-150g"];
+  for (const route of copies) {
+    assert.ok(isSharedAcrossMarkets(route), route);
+    assert.ok(!saudi.includes(route), route);
+    assert.equal(pageAlternates(route)["en-SA"], undefined, route);
+  }
+});
+
+test("an address of the old site without a country answers with one redirect, never with a second copy of the page", async () => {
+  const worker = workerForTest();
+  const environment: WorkerEnvironment = { APP_ENV: "staging", ASSETS: { async fetch() { throw new Error("an old address must not be served as a page"); } } };
+  for (const [from, to] of [
+    ["/catalog", "/ae/shop"],
+    ["/distributors", "/ae/distributors"],
+    ["/raf-coffee/", "/ae/raf-coffee"],
+    ["/about-us", "/ae/about-us"],
+    ["/contacts/", "/ae/contacts"],
+    ["/matcha", "/ae/matcha"],
+  ]) {
+    const response = await worker.fetch(new Request(`https://thebasebev.com${from}`), environment, {});
+    assert.equal(response.status, 301, from);
+    assert.equal(response.headers.get("location"), `https://thebasebev.com${to}`, from);
   }
 });

@@ -20,7 +20,7 @@
       "name": "Hojicha powder",
       "amount": 4,
       "unit": "g",
-      "product_slug": "colour-collection-hojicha-100g"
+      "product_slug": "hojicha-powder-100g"
     },
     {
       "name": "Water at 70°C",
@@ -45,7 +45,7 @@
     "Pour the hojicha over the milk for a two tone look, or shake everything together."
   ],
   "products": [
-    "colour-collection-hojicha-100g"
+    "hojicha-powder-100g"
   ],
   "tags": [],
   "published_at": "2026-12-13",

@@ -1,0 +1,136 @@
+{
+  "pages": {
+    "/": {
+      "title": "Drink Ingredients for Cafés in Saudi Arabia | The Base",
+      "description": "Drink ingredients for cafés and chains in Saudi Arabia: matcha, chocolate, frappe, karak and iced tea. Sold by our distributor in Riyadh. Free samples."
+    },
+    "/shop": {
+      "title": "Drink Ingredients Catalogue, Saudi Arabia | The Base",
+      "description": "Drink ingredients for cafés in Saudi Arabia: matcha, chocolate, frappe, chai, iced tea, purées and sauces. Price and stock from our distributor in Riyadh."
+    },
+    "/contacts": {
+      "title": "Contacts in Saudi Arabia, Distributor in Riyadh | The Base",
+      "description": "Orders, samples and prices of The Base drink ingredients in Saudi Arabia: write or call our distributor in Riyadh, Masdar Altawridat Almutanawia."
+    },
+    "/request-samples": {
+      "title": "Free Drink Ingredient Samples in Saudi Arabia | The Base",
+      "description": "Free samples of The Base drink ingredients for cafés and chains in Saudi Arabia. Leave your details and the team in Riyadh contacts you."
+    }
+  },
+  "lines": {
+    "matcha": {
+      "title": "Matcha Powder KSA for Cafés in Riyadh | The Base",
+      "description": "Matcha powder for cafés in Saudi Arabia: pure matcha tea, 3 g a cup, and 8 latte flavours. Order from our distributor in Riyadh. Free samples.",
+      "h1": "Matcha Powder for Cafés in Saudi Arabia",
+      "intro": "For cafés in Riyadh, Jeddah and other cities we make matcha powder tea in two forms. Pure matcha is only ground green tea, for a barista who whisks it. The latte powder already has creamer and sugar, so a new team makes the same green cup from the first day. Our distributor in Riyadh sends samples of both."
+    },
+    "chocolate": {
+      "title": "Hot Chocolate Powder Saudi Arabia | The Base",
+      "description": "Hot chocolate powder for cafés in Saudi Arabia: Classic, No Added Sugar and 16 more flavours. 14 cups from a 500 g pack. Distributor in Riyadh.",
+      "h1": "Hot Chocolate Powder for Cafés in Saudi Arabia",
+      "intro": "This chocolate powder makes a hot cup for the winter in Riyadh and an iced one for the summer in Jeddah: 35 g for hot, 45 g for iced. If you want a dark cocoa taste without sugar, start with No Added Sugar. Ask our distributor in Riyadh for a free sample."
+    },
+    "chai-latte": {
+      "title": "Karak Tea & Chai Latte Powder KSA | The Base",
+      "description": "Karak and masala chai powder for cafés in Saudi Arabia: 7 flavours with Saffron, 25 g a cup, 20 cups from a pack. Distributor in Riyadh.",
+      "h1": "Karak Tea Powder for Cafés in Saudi Arabia",
+      "intro": "Karak from a pot is different every time. With the powder each cup has the same tea, cardamom and milk: 25 g and 150 ml of hot water or milk. Karak Saffron suits a Saudi menu. Ask our distributor in Riyadh for samples."
+    },
+    "iced-tea": {
+      "title": "Iced Tea Powder Saudi Arabia for Cafés | The Base",
+      "description": "Iced tea powder for cafés and hotels in Saudi Arabia: 14 flavours, 20 g a cup, no brewing, 25 cups from a 500 g pack. Distributor in Riyadh.",
+      "h1": "Iced Tea Powder for Cafés in Saudi Arabia",
+      "intro": "Brewed iced tea does not keep in the heat. This powder dissolves in cold water in 30 seconds, so you make each iced tea to order. Lemon and peach are the first two to taste. Samples come from our distributor in Riyadh."
+    },
+    "milkshake": {
+      "title": "Milkshake Powder KSA for Cafés | The Base",
+      "description": "Milkshake powder for cafés in Saudi Arabia: 16 flavours with Date and Saffron, 30 g for a 12 oz cup, no ice cream. Distributor in Riyadh.",
+      "h1": "Milkshake Powder for Cafés in Saudi Arabia",
+      "intro": "A shake without ice cream needs less space in the freezer. Take 30 g of powder, 200 ml of milk and 100 g of ice, and blend for 30 seconds. For a Saudi menu look at Date and Saffron. Our distributor in Riyadh will tell you what is in stock."
+    },
+    "raf-coffee": {
+      "title": "Raf Coffee Powder KSA for Cafés | The Base",
+      "description": "Raf coffee powder for cafés in Saudi Arabia: 20 g, milk and your espresso, no fresh cream. 25 cups from a pack. Distributor in Riyadh.",
+      "h1": "Raf Coffee Powder for Cafés in Saudi Arabia",
+      "intro": "Raf gives your menu one more coffee on the machine you already have. Steam 20 g of powder with milk and an espresso, and the drink is thick and silky without cream. The powder has no coffee inside, so your own beans stay in the cup. Ask our distributor in Riyadh for a sample."
+    },
+    "cream-latte": {
+      "title": "Cream Latte Powder KSA for Cafés | The Base",
+      "description": "Cream latte powder for cafés in Saudi Arabia: 9 flavours, no fresh cream, 20 g a cup, 25 cups from a 500 g pack. Distributor in Riyadh.",
+      "h1": "Cream Latte Powder for Cafés in Saudi Arabia",
+      "intro": "Fresh cream is hard to keep cold on the road. The powder keeps for 18 months below 25 °C and gives a latte the same body. Add 20 g to 200 ml of milk, froth it and pour an espresso. Ask our distributor in Riyadh for samples."
+    },
+    "frappe": {
+      "title": "Frappe Powder Saudi Arabia for Cafés | The Base",
+      "description": "Frappe powder for cafés and chains in Saudi Arabia: 19 flavours, 35 g a cup, does not separate in the heat. Distributor in Riyadh.",
+      "h1": "Frappe Powder for Cafés in Saudi Arabia",
+      "intro": "A frappe must not separate on the way to the car or the table. The powder holds milk, coffee and ice together, also in the heat. It takes 35 g and 30 seconds in the blender. Samples are free from our distributor in Riyadh."
+    },
+    "topping": {
+      "title": "Cold Foam & Cheese Foam Powder KSA | The Base",
+      "description": "Cold foam and cheese foam powder for cafés in Saudi Arabia: 18 flavours, 6 servings from 50 g and cold milk. Distributor in Riyadh.",
+      "h1": "Cold Foam and Cheese Foam Powder in Saudi Arabia",
+      "intro": "Whip 50 g of powder with 250 ml of cold milk and you have six servings, without fresh cream. Saffron and Rose fit a Saudi menu. Talk to our distributor in Riyadh about samples."
+    },
+    "cordial": {
+      "title": "Mocktail & Lemonade Powder KSA | The Base",
+      "description": "Cordial powder for lemonades and mocktails in Saudi Arabia: 10 flavours, 15 g a glass, no alcohol, no syrup to cook. Distributor in Riyadh.",
+      "h1": "Mocktail and Lemonade Powder in Saudi Arabia",
+      "intro": "Every drink in this line is without alcohol, from Classic Mojito to Hibiscus & Mint. Stir 15 g into sparkling water, pour it over ice and serve. It works for a café, a hotel and an event. Ask our distributor in Riyadh for the price and the stock."
+    },
+    "sugar-free": {
+      "title": "Sugar Free Flavour Sachets for Coffee KSA | The Base",
+      "description": "Sugar free flavour sachets for coffee in Saudi Arabia: 19 flavours, 1 g a drink, 0 g sugar, no sweeteners. Distributor in Riyadh.",
+      "h1": "Sugar Free Coffee Flavours in Saudi Arabia",
+      "intro": "Guests who count sugar still want hazelnut in the latte. One sachet gives the taste and adds 1 kcal, with no sugar and no sweetener. There are 100 sachets in a pack, one for each drink. Our distributor in Riyadh sends samples to cafés, offices and hotels."
+    },
+    "sugar-syrup": {
+      "title": "Sugar Syrup Powder for Cafés KSA | The Base",
+      "description": "Flavoured sugar syrup in powder for cafés in Saudi Arabia: 6 flavours, 5 g a drink, 100 drinks from a pack. Distributor in Riyadh.",
+      "h1": "Sugar Syrup Powder for Cafés in Saudi Arabia",
+      "intro": "Glass bottles are heavy to deliver from Riyadh to a café in another city. A pack of syrup powder weighs 500 g and makes 100 drinks. Take 5 g for a cup, hot or iced. The distributor will tell you which flavours are ready."
+    },
+    "jam": {
+      "title": "Fruit Tea Base for Cafés KSA | The Base",
+      "description": "Dry fruit tea base for cafés in Saudi Arabia: 6 flavours, 15 g a cup, 33 cups from a 500 g pack, no open jars. Distributor in Riyadh.",
+      "h1": "Fruit Tea Base for Cafés in Saudi Arabia",
+      "intro": "A fruit tea is a good order for a family table. The base is dry, so there are no open jars in the fridge: add 15 g to 150 ml of hot water and stir. Serve it in a glass teapot with fresh fruit. Ask our distributor in Riyadh for a sample."
+    },
+    "garnish": {
+      "title": "Freeze Dried Fruit Garnish KSA | The Base",
+      "description": "Freeze dried fruit cubes for drinks in Saudi Arabia: 7 fruits, nothing added, 1 to 2 g a drink. Distributor in Riyadh.",
+      "h1": "Freeze Dried Fruit Garnish in Saudi Arabia",
+      "intro": "Fresh berries travel far to the Kingdom and spoil fast. Freeze dried cubes are the same fruit without water: bright, dry and ready to use. One pack is enough for 50 to 100 drinks. Our distributor in Riyadh answers about stock and samples."
+    },
+    "tea": {
+      "title": "Instant Tea Sachets KSA for Hotels | The Base",
+      "description": "Instant black, green and jasmine tea in 1 g sachets for hotels and cafés in Saudi Arabia. No brewing, 100 sachets in a pack.",
+      "h1": "Instant Tea Sachets in Saudi Arabia",
+      "intro": "A breakfast room for 200 guests needs tea without a queue. One sachet, hot water, and the cup is ready. There is only tea inside, no sugar. Black goes with milk, green and jasmine go on their own or over ice. The distributor in Riyadh takes orders from hotels and cafés."
+    },
+    "vending": {
+      "title": "Vending Machine Powders Saudi Arabia | The Base",
+      "description": "Powders for vending machines in Saudi Arabia: hot chocolate, karak and matcha, 20 g a cup, 25 cups from a pack. Distributor in Riyadh.",
+      "h1": "Powders for Vending Machines in Saudi Arabia",
+      "intro": "Hot chocolate and karak for machines in offices, hospitals and universities. The machine adds only hot water: 20 g of powder and 200 ml for one cup. Send the model of your machine to our distributor in Riyadh and we help you set the dose."
+    },
+    "puree": {
+      "title": "Fruit Purée for Cafés Saudi Arabia | The Base",
+      "description": "Seven fruit purées in 950 ml bottles for cafés in Saudi Arabia: smoothies, lemonades, desserts. Distributor in Riyadh.",
+      "h1": "Fruit Purées for Cafés in Saudi Arabia",
+      "intro": "Seven fruit purées in 950 ml bottles for smoothies, lemonades and desserts. Ask our distributor in Riyadh for the price and the stock."
+    },
+    "sauce": {
+      "title": "Caramel & Chocolate Sauce KSA | The Base",
+      "description": "Salted caramel, chocolate and white chocolate sauces for cafés in Saudi Arabia. 1.89 L squeeze bottles. Distributor in Riyadh.",
+      "h1": "Chocolate and Caramel Sauces in Saudi Arabia",
+      "intro": "Salted caramel, chocolate and white chocolate sauces in 1.89 L squeeze bottles, for coffee and desserts. Ask our distributor in Riyadh for the price and the stock."
+    },
+    "colour-collection": {
+      "title": "Pure Ube, Hojicha & Butterfly Pea KSA | The Base",
+      "description": "Pure powders for cafés in Saudi Arabia: matcha, hojicha, ube, butterfly pea, dragon fruit. 100 g tins, 2 g a drink. Distributor in Riyadh.",
+      "h1": "Pure Matcha, Hojicha and Ube Powders in Saudi Arabia",
+      "intro": "Pure matcha, hojicha, ube, butterfly pea and dragon fruit powders in 100 g tins. One ingredient in each tin, 2 g for a drink. Our distributor in Riyadh sells them in Saudi Arabia."
+    }
+  }
+}

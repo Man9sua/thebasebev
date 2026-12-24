@@ -1,10 +1,10 @@
 {
   "id": "topping-rose-500g",
   "sku": null,
-  "slug": "topping-rose-500g",
+  "slug": "cold-foam-rose-500g",
   "line": "topping",
   "lineName": "Cold Foam",
-  "lineRoute": "/topping",
+  "lineRoute": "/cold-foam",
   "flavour": "Rose",
   "name": "Cold Foam Rose 500 g",
   "pack": "500 g pouch",

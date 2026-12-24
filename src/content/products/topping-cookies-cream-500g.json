@@ -1,10 +1,10 @@
 {
   "id": "topping-cookies-cream-500g",
   "sku": null,
-  "slug": "topping-cookies-cream-500g",
+  "slug": "cold-foam-cookies-cream-500g",
   "line": "topping",
   "lineName": "Cold Foam",
-  "lineRoute": "/topping",
+  "lineRoute": "/cold-foam",
   "flavour": "Cookies & Cream",
   "name": "Cold Foam Cookies & Cream 500 g",
   "pack": "500 g pouch",

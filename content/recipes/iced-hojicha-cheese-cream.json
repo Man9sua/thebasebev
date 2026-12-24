@@ -19,7 +19,7 @@
       "name": "Hojicha powder",
       "amount": 3,
       "unit": "g",
-      "product_slug": "colour-collection-hojicha-100g"
+      "product_slug": "hojicha-powder-100g"
     },
     {
       "name": "Milk",
@@ -49,7 +49,7 @@
         "name": "Topping Classic Cheese Cream",
         "amount": 50,
         "unit": "g",
-        "product_slug": "topping-classic-cheese-cream-500g"
+        "product_slug": "cold-foam-classic-cheese-cream-500g"
       },
       {
         "name": "Very chilled milk",
@@ -70,8 +70,8 @@
     "Spoon 70 ml cheese cream foam on top and garnish with roasted hojicha leaves."
   ],
   "products": [
-    "colour-collection-hojicha-100g",
-    "topping-classic-cheese-cream-500g"
+    "hojicha-powder-100g",
+    "cold-foam-classic-cheese-cream-500g"
   ],
   "tags": [
     "trending"

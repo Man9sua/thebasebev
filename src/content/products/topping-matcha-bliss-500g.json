@@ -1,10 +1,10 @@
 {
   "id": "topping-matcha-bliss-500g",
   "sku": null,
-  "slug": "topping-matcha-bliss-500g",
+  "slug": "cold-foam-matcha-bliss-500g",
   "line": "topping",
   "lineName": "Cold Foam",
-  "lineRoute": "/topping",
+  "lineRoute": "/cold-foam",
   "flavour": "Matcha Bliss",
   "name": "Cold Foam Matcha Bliss 500 g",
   "pack": "500 g pouch",

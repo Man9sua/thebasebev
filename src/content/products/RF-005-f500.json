@@ -11,11 +11,11 @@
   "packGrams": 500,
   "gtin": null,
   "description": [
-    "Raf Coffee Raspberry Coconut: 20 g raf base + 20 g coffee + 30 ml milk, 25 cups from one 500 g pouch.",
+    "Raf Coffee Raspberry Coconut: 20 g raf base + 20 ml espresso + 200 ml milk, 25 cups from one 500 g pouch.",
     "The base contains no coffee: the barista adds a fresh espresso. Works with plant milk and over ice. Shelf life 18 months."
   ],
   "numbers": {
-    "dose": "20 g raf base + 20 g coffee + 30 ml milk",
+    "dose": "20 g raf base + 20 ml espresso + 200 ml milk",
     "cupsPerPack": "25 cups",
     "prepTime": "1 min",
     "shelfLife": "18 months"

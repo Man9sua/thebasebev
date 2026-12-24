@@ -5,6 +5,9 @@ import { TasteThree } from "@/components/shop/TasteThree";
 import { ProductAbout } from "@/components/site/ProductAbout";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
+import { LINE_SEARCH, type LineSearch } from "@/data/line-search";
+import { saudiLine } from "@/data/saudi-search";
+import { marketContacts } from "@/lib/market-contacts";
 import { CLIENT_LOGOS, CLIENT_REVIEW, LINE_PAGES, type StepPicture } from "@/data/line-pages";
 import { LINE_HERO } from "@/data/line-hero";
 import { LINE_NUTRITION } from "@/data/line-nutrition";
@@ -12,7 +15,7 @@ import { getProductPackshot } from "@/data/product-packshots";
 import { PACK_AMOUNT_TEXT } from "@/i18n/client-text";
 import { translator, type LanguageCode, type Translator } from "@/i18n/translate";
 import { formatShopMoney, withVat } from "@/lib/shop-payment";
-import { skuPagesForLine, type SkuPage } from "@/lib/sku-pages";
+import { skuPageFor, skuPagesForLine, type SkuPage } from "@/lib/sku-pages";
 import { cx } from "../blocks";
 import { FlavourPicker, type FlavourOption, type PickerText } from "../FlavourPicker";
 import type { ProductPageProps } from "../types";
@@ -115,14 +118,17 @@ function lineView(line: string, t: Translator) {
   return { data, pack, noun, portion, options, groups, cupsIn, cupPrice, cheapest };
 }
 
-function lineQuestions(line: string, t: Translator): FaqItem[] {
+function lineQuestions(line: string, t: Translator, search?: LineSearch, distributor?: string | null): FaqItem[] {
   const { lab, serving, questions } = t.deep(LINE_PAGES[line]);
   const nutrition = LINE_NUTRITION[line]?.[0];
   const labText = lab && [t("Ingredients: {x}.", { x: lab.ingredients }), t("Contains: {x}.", { x: lab.contains }), lab.traces && t("May contain traces of: {x}.", { x: lab.traces })].filter(Boolean).join(" ");
   return [
-    { q: t("How fast is delivery?"), a: t(SITE_FACTS.delivery.uae) },
+    ...(search?.questions ?? []),
+    distributor
+      ? { q: "Who delivers in Saudi Arabia?", a: `Our distributor, ${distributor} in Riyadh. Ask them for the price in riyals, the stock and the delivery day in your city.` }
+      : { q: t("How fast is delivery?"), a: t(SITE_FACTS.delivery.uae) },
     ...(labText ? [{ q: t("Ingredients and allergens"), a: labText }] : []),
-    { q: t("Can I taste it first?"), a: t(`Yes. Samples are free. Or come to our showroom in ${SITE_FACTS.showroom.area}, ${SITE_FACTS.showroom.city}: ${SITE_FACTS.showroom.hours}.`) },
+    { q: t("Can I taste it first?"), a: distributor ? "Yes. Samples are free. Leave a request and the team in Riyadh will contact you." : t(`Yes. Samples are free. Or come to our showroom in ${SITE_FACTS.showroom.area}, ${SITE_FACTS.showroom.city}: ${SITE_FACTS.showroom.hours}.`) },
     ...questions,
     ...(nutrition && serving ? [{ q: t("What is in one serving?"), a: `${nutrition.rows.map((row) => `${t(row.label)}: ${t(row.value)}`).join(", ")}. ${serving}.` }] : []),
     { q: t("How do I store it?"), a: t("In a cool, dry place below 25 °C, away from direct sunlight. Shelf life is 18 months.") },
@@ -130,11 +136,17 @@ function lineQuestions(line: string, t: Translator): FaqItem[] {
   ];
 }
 
-export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "product"> & { lang?: LanguageCode }) {
+export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps, "product" | "market"> & { lang?: LanguageCode }) {
   const t = translator(lang);
   const line = product.slug;
   const name = t(product.name);
-  const { data, pack, noun, portion, options, groups, cupsIn, cupPrice, cheapest } = lineView(line, t);
+  const search = lang === "en" ? LINE_SEARCH[line] : undefined;
+  const saudi = saudiLine(market, line);
+  const view = lineView(line, t);
+  const { data, pack, noun, portion, groups, cupsIn, cupPrice } = view;
+  // Prices are for the UAE. Another country asks its distributor.
+  const cheapest = saudi ? null : view.cheapest;
+  const options = saudi ? view.options.map((option) => ({ ...option, price: "", perCup: null, numbers: option.numbers.filter(([value]) => !value.startsWith("AED")) })) : view.options;
   const count = (value: number) => (lang === "en" ? NUMBERS[value] ?? String(value) : String(value));
   const shortName = (flavour: string) => t.flavour(line === "chocolate" ? flavour.replace(/^Hot Chocolate /, "") : flavour);
   const pouchCups = cheapest && cupsIn(cheapest);
@@ -159,7 +171,7 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
         </div>
         <div className={styles.intro}>
           <p className={styles.name}>{name}</p>
-          <h1 className={styles.keyword} id="product-title">{t(LINE_HERO[line].h1)}</h1>
+          <h1 className={styles.keyword} id="product-title">{saudi?.h1 ?? t(LINE_HERO[line].h1)}</h1>
           <p className={styles.lead}>{data.lead}</p>
           {cheapest?.unitAmount && (
             <div className={styles.price}>
@@ -181,7 +193,7 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
         <ul>
           {data.facts.map(([title, text], i) => {
             const Icon = FACT_ICONS[i];
-            return <li key={title}><span className={styles.icon}><Icon size={30} /></span><h2>{title}</h2><p>{text}</p></li>;
+            return <li key={title}><span className={styles.icon}><Icon size={30} /></span><strong>{title}</strong><p>{text}</p></li>;
           })}
         </ul>
       </section>
@@ -198,9 +210,16 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
         )}
       </section>
 
+      {search && (
+        <section className={styles.section} aria-labelledby="intro-title">
+          <h2 id="intro-title" className={styles.title}>{saudi ? "For cafés in Riyadh, Jeddah and other cities" : search.intro.title}</h2>
+          <p className={cx(styles.sub, styles.wide)}>{saudi?.intro ?? search.intro.text}</p>
+        </section>
+      )}
+
       <section id="flavours" className={styles.section} aria-labelledby="flavours-title">
-        <h2 id="flavours-title" className={styles.title}>{t("Choose a flavour")}</h2>
-        <p className={styles.sub}>{options.length === 0 ? t("Order on WhatsApp. We confirm the stock and the delivery day.") : options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{options.length > 0 && groups.length > 0 && ` ${t("Ask us for a price on the rest.")}`}</p>
+        <h2 id="flavours-title" className={styles.title}>{search?.flavours ?? t("Choose a flavour")}</h2>
+        <p className={styles.sub}>{saudi ? "The distributor in Riyadh gives the price and confirms the stock." : search && options.length > 1 && restCount > 0 ? `${options.length + restCount} flavours: ${count(options.length).toLowerCase()} ready to order now, the rest on request.` : options.length === 0 ? t("Order on WhatsApp. We confirm the stock and the delivery day.") : options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{options.length > 0 && groups.length > 0 && ` ${t("Ask us for a price on the rest.")}`}</p>
         {options.length > 0 && <FlavourPicker line={line} lineName={name} options={options} pack={pack.size} portion={portion} act={styles.act} dark={styles.dark} hero="line-hero" text={lang === "en" ? undefined : pickerText(t, portion)} locale={t.locale} />}
         {groups.length > 0 && (
           <div className={styles.more}>
@@ -212,7 +231,7 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
                   <ul>
                     {group.pages.map((page) => (
                       <li key={page.path}>
-                        <SiteLink href={page.path}><span>{shortName(page.content.flavour)}</span><span>{page.unitAmount === null ? t("Get price") : formatShopMoney(withVat(page.unitAmount))}</span></SiteLink>
+                        <SiteLink href={page.path}><span>{shortName(page.content.flavour)}</span><span>{saudi || page.unitAmount === null ? t("Get price") : formatShopMoney(withVat(page.unitAmount))}</span></SiteLink>
                       </li>
                     ))}
                   </ul>
@@ -223,21 +242,46 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
         )}
       </section>
 
+      {search?.guide && (
+        <section className={styles.section} aria-labelledby="guide-title">
+          <h2 id="guide-title" className={styles.title}>{search.guide.title}</h2>
+          <p className={styles.sub}>{search.guide.text}</p>
+          <div className={styles.guide}>
+            <table>
+              <thead><tr><td />{search.guide.columns.map((column) => <th key={column.name} scope="col">{column.flavour ? <SiteLink href={skuPageFor(line, column.flavour)?.path ?? product.route}>{column.name}</SiteLink> : column.name}</th>)}</tr></thead>
+              <tbody>{search.guide.rows.map(([label, ...cells]) => <tr key={label}><th scope="row">{label}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       <section id="how-to-prepare" className={styles.section} aria-labelledby="prepare-title">
-        <h2 id="prepare-title" className={styles.title}>{data.howTo ?? t("How to make one cup")}</h2>
+        <h2 id="prepare-title" className={styles.title}>{search?.prepare ?? data.howTo ?? t("How to make one cup")}</h2>
         <ol className={styles.steps} data-steps={data.steps.length}>
           {data.steps.map((step) => (
             <li key={step.picture}>
               <span aria-hidden="true" className={styles.picture} style={{ "--picture": `url("${PICTURES}/shared/prep-${step.picture}.svg")`, aspectRatio: STEP_SIZE[step.picture].join(" / ") } as CSSProperties} />
-              <div><h3>{step.value}</h3><p>{step.text}</p></div>
+              <div><strong>{step.value}</strong><p>{step.text}</p></div>
             </li>
           ))}
         </ol>
       </section>
 
+      {search && (
+        <section className={cx(styles.section, styles.reads)} aria-label="More about the drink">
+          {search.blocks.map((block) => (
+            <div key={block.title}>
+              <h2 className={styles.title}>{block.title}</h2>
+              <p className={styles.sub}>{block.text}</p>
+              <ul>{block.links.map(([href, label]) => <li key={href}><SiteLink href={href}>{label}</SiteLink></li>)}</ul>
+            </div>
+          ))}
+        </section>
+      )}
+
       {data.recipes.length > 0 && (
         <section className={styles.section} aria-labelledby="recipes-title">
-          <h2 id="recipes-title" className={styles.title}>{t(data.onePouch ? "{n} drinks from one pouch" : "{n} drinks from one line", { n: count(data.recipes.length) })}</h2>
+          <h2 id="recipes-title" className={styles.title}>{search?.recipes ?? t(data.onePouch ? "{n} drinks from one pouch" : "{n} drinks from one line", { n: count(data.recipes.length) })}</h2>
           <p className={styles.sub}>{data.onePouch ? t("You stock one base and sell {n} drinks.", { n: count(data.recipes.length).toLowerCase() }) : t("Doses for one drink. Any barista can repeat them.")}</p>
           <div className={styles.recipes}>
             {data.recipes.map((recipe) => (
@@ -285,7 +329,7 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
       </section>
 
       <FaqAccordion
-        id="product-faq" title={t("Before you order")} className={styles.questions} items={lineQuestions(line, t)}
+        id="product-faq" title={t("Before you order")} className={styles.questions} items={lineQuestions(line, t, search, saudi && marketContacts(market).company)} limit={search ? 8 : undefined}
         intro={t("Made in our own factory in the UAE. Certified to HACCP, ISO 22000, Halal and BRCGS.")}
         link={(
           <>
@@ -295,7 +339,7 @@ export function LinePage({ product, lang = "en" }: Pick<ProductPageProps, "produ
                 <span key={item.file}><img src={`${PICTURES}/shared/cert-${item.file}.webp`} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" /></span>
               ))}
             </span>
-            <a href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I have a question about ${product.name}.\nhttps://thebasebev.com/ae${product.route}?utm_source=whatsapp&utm_medium=line_questions`)}`}
+            <a href={`${saudi ? marketContacts(market).whatsapp.href : SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I have a question about ${product.name}.\nhttps://thebasebev.com/${saudi ? "sa" : "ae"}${product.route}?utm_source=whatsapp&utm_medium=line_questions`)}`}
               className={cx(styles.act, styles.dark)} target="_blank" rel="noopener noreferrer" data-location="line_questions">{t("Ask on WhatsApp")}</a>
           </>
         )}

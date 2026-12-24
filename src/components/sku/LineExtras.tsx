@@ -1,3 +1,4 @@
+import { UaePrice } from "@/components/site/UaePrice";
 import { ProductPackshot } from "@/components/product/ProductPackshot";
 import { SiteLink } from "@/components/site/SiteLink";
 import { getProductPackshot } from "@/data/product-packshots";
@@ -36,11 +37,11 @@ export function LineExtras({ line, name, customFlavour = true }: { line: string;
               <li key={product.slug}>
                 <SiteLink href={product.route}>
                   {getProductPackshot(product.slug)
-                    ? <ProductPackshot slug={product.slug} sizes="(max-width: 767px) 44vw, 270px" alt="" />
+                    ? <ProductPackshot slug={product.slug} sizes="(max-width: 767px) 44vw, 270px" alt={`${product.name} by The Base`} />
                     // eslint-disable-next-line @next/next/no-img-element -- pre-sized front photo of the line's first flavour
-                    : front && <img src={front} alt="" width={400} height={400} loading="lazy" decoding="async" />}
+                    : front && <img src={front} alt={`${product.name} by The Base`} width={400} height={400} loading="lazy" decoding="async" />}
                   <h3>{product.name}</h3>
-                  <span>{price === "-" ? "Price on request" : price}</span>
+                  <span>{price === "-" ? "Price on request" : <UaePrice otherwise="Price on request">{price}</UaePrice>}</span>
                 </SiteLink>
               </li>
             );

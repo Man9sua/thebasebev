@@ -6,8 +6,9 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import { getShopProduct } from "@/data/shop";
 import { getShopStartingPriceLabel } from "@/lib/shop-payment";
-import { SITE_FACTS } from "@/content/site-facts";
 import { LINE_HERO } from "@/data/line-hero";
+import { hasLocalDistributor, marketContacts } from "@/lib/market-contacts";
+import { saudiLine } from "@/data/saudi-search";
 import { Calendar, Mail, WhatsAppIcon } from "@/components/site/Icons";
 import styles from "./ProductShopHero.module.css";
 import { UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-terms";
@@ -23,8 +24,9 @@ export function ProductShopHero({ slug, title, lead, specification }: {
   if (!product) return null;
   const hero = LINE_HERO[slug];
   const startingPrice = getShopStartingPriceLabel(slug);
-  const fromPrice = startingPrice === "-" ? null : startingPrice;
-  const whatsapp = `${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I have a question about ${product.name}.\nhttps://thebasebev.com/ae${product.route}?utm_source=whatsapp&utm_medium=line_hero`)}`;
+  const fromPrice = startingPrice === "-" || hasLocalDistributor(country) ? null : startingPrice;
+  const saudi = saudiLine(country, slug);
+  const whatsapp = `${marketContacts(country).whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I have a question about ${product.name}.\nhttps://thebasebev.com/${country.toLowerCase()}${product.route}?utm_source=whatsapp&utm_medium=line_hero`)}`;
 
   return (
     <section className={styles.hero} aria-labelledby="product-title" data-product-shop-hero={slug}
@@ -41,8 +43,8 @@ export function ProductShopHero({ slug, title, lead, specification }: {
           : <ProductPackshot slug={slug} sizes="(max-width: 767px) min(76vw, 350px), (max-width: 1440px) 32vw, 500px" eager />}
       </div>
       <div className={styles.copy}>
-        <h1 className={`${styles.name} ${hero ? styles.keywordName : ""}`} id="product-title">{hero?.h1 ?? title}</h1>
-        <p className={styles.lead}>{lead}</p>
+        <h1 className={`${styles.name} ${hero ? styles.keywordName : ""}`} id="product-title">{saudi?.h1 ?? hero?.h1 ?? title}</h1>
+        <p className={styles.lead}>{saudi?.intro || lead}</p>
         {hero && <ul className={styles.heroBenefits}>{hero.benefits.map((item) => <li key={item}>{item}</li>)}</ul>}
         {fromPrice && <p className={styles.fromPrice}>{fromPrice}</p>}
         <div className={styles.actions}>

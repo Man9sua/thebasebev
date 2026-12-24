@@ -243,3 +243,10 @@ html .tbb [data-chip][data-active] {
     display: none !important;
   }
 }
+
+/* iOS Safari zooms the whole page into any field set below 16 px the moment it
+   takes focus, and leaves it zoomed. The samples and showroom forms used 14 and
+   15 px; on a phone every field is 16. */
+@media (max-width: 767px) {
+  html .tbb :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) { font-size: 16px; }
+}

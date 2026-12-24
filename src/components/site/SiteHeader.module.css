@@ -266,8 +266,17 @@
     height: 2.75rem;
   }
 
+  /* 44 px is the smallest target a thumb hits reliably. The icons were 32 by
+     35, the most tapped controls on a phone; the gap goes to zero so four of
+     them still fit beside the logo on a 360 px screen. */
+  .actions {
+    gap: 0;
+  }
+
   .action {
-    padding: 0.5rem 0.4rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
   }
 
   .action svg {
