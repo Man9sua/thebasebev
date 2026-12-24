@@ -8,17 +8,17 @@ export type LineRecipes = Partial<Record<"hot" | "iced" | "frappe", LineRecipe>>
 
 export const LINE_RECIPES: Readonly<Record<string, LineRecipes>> = {
   matcha: {
-    hot: { steps: ["Steam 20 g base with 200 ml milk to 65 °C.", "Froth until creamy."], yield: "8 oz cup" },
+    hot: { steps: ["Steam 20 g base with 200 ml milk to 65 °C.", "Froth until creamy."], yield: "8 oz cup" },
     iced: { steps: ["Shake 20 g base with 150 ml cold milk.", "Pour over 100 g ice."] },
   },
   chocolate: {
-    hot: { steps: ["Mix 35 g base with 200 ml milk.", "Steam to 65 °C and froth."], yield: "8 oz cup" },
+    hot: { steps: ["Mix 35 g base with 200 ml milk.", "Steam to 65 °C and froth."], yield: "8 oz cup" },
   },
   "chai-latte": {
-    hot: { steps: ["Steam 25 g base with 150 ml milk to 65 °C.", "Froth until creamy.", "Without a steam wand, mix with 150 ml of hot water and stir."], yield: "8 oz cup" },
+    hot: { steps: ["Steam 25 g base with 150 ml milk to 65 °C.", "Froth until creamy.", "Without a steam wand, mix with 150 ml of hot water and stir."], yield: "8 oz cup" },
   },
   "raf-coffee": {
-    hot: { steps: ["Mix 20 g base with 200 ml milk and 20 ml espresso.", "Steam to 65 °C until creamy."], yield: "8 oz cup" },
+    hot: { steps: ["Mix 20 g base with 200 ml milk and 20 ml espresso.", "Steam to 65 °C until creamy."], yield: "8 oz cup" },
   },
   "cream-latte": {
     hot: { steps: ["Mix the base with 200 ml of milk.", "Froth until creamy.", "Add an espresso from 20 g of coffee."], yield: "8 oz cup" },

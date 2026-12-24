@@ -133,7 +133,7 @@ function lineQuestions(line: string, t: Translator, search?: LineSearch, distrib
     { q: t("Can I taste it first?"), a: distributor ? "Yes. Samples are free. Leave a request and the team in Riyadh will contact you." : t(`Yes. Samples are free. Or come to our showroom in ${SITE_FACTS.showroom.area}, ${SITE_FACTS.showroom.city}: ${SITE_FACTS.showroom.hours}.`) },
     ...questions,
     ...(nutrition && serving ? [{ q: t("What is in one serving?"), a: `${nutrition.rows.map((row) => `${t(row.label)}: ${t(row.value)}`).join(", ")}. ${serving}.` }] : []),
-    { q: t("How do I store it?"), a: t(LINE_PAGES[line].storage ?? "In a cool, dry place below 25 °C, away from direct sunlight. Shelf life is 18 months.") },
+    { q: t("How do I store it?"), a: t(LINE_PAGES[line].storage ?? "In a cool, dry place below 25 °C, away from direct sunlight. Shelf life is 18 months.") },
     { q: t("Where can I buy it in my country?"), a: t(`Through our distributors in ${SITE_FACTS.distributorCountries} countries. Find yours on the Distributors page.`) },
   ];
 }

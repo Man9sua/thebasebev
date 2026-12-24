@@ -32,3 +32,8 @@
 .select option {
   color: #111;
 }
+
+/* A thumb needs 44px; the select keeps its look, its box grows. */
+@media (max-width: 899px) {
+  .select { min-height: 44px; }
+}

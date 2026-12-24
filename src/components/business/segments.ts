@@ -13,7 +13,7 @@ export type Segment = {
   crumb: string;
   h1: string;
   lead: string;
-  image: "hot" | "cold" | "syrups" | "own";
+  image: "hot" | "cold" | "syrups" | "own" | "restaurant";
   imageAlt: string;
   problemsTitle: string;
   problems: readonly { title: string; answer: string; proof: string }[];
@@ -139,12 +139,12 @@ export const SEGMENTS: readonly Segment[] = [
     crumb: "For restaurants",
     h1: "Drink ingredients for restaurants",
     lead: "Lemonades, mocktails, iced tea and hot drinks without a bartender on shift. A waiter makes them from a dry base and water, the same way every time.",
-    image: "cold",
-    imageAlt: "Cold drinks made with The Base",
+    image: "restaurant",
+    imageAlt: "The Base Cordial and Iced Tea pouches with a cordial and an iced tea over ice",
     problemsTitle: "What a restaurant asks us first",
     problems: [
       { title: "There is no bartender on every shift", answer: "A lemonade is a dose of base, sparkling water and ice. Anyone on the floor makes it after one training.", proof: "Cordial: 15 g of base, 150 ml of sparkling water" },
-      { title: "Fresh fruit and mint go in the bin", answer: "The taste is in a dry base that stays on the shelf. Fresh fruit becomes a garnish, not the stock the drink depends on.", proof: "Shelf life 18 months, below 25 °C" },
+      { title: "Fresh fruit and mint go in the bin", answer: "The taste is in a dry base that stays on the shelf. Fresh fruit becomes a garnish, not the stock the drink depends on.", proof: "Shelf life 18 months, below 25 °C" },
       { title: "Service is slow at a full hall", answer: "There is nothing to juice, muddle or brew. The drink is ready while the table is still reading the menu.", proof: "Iced tea dissolves in cold water" },
       { title: "The drinks menu is water, juice and cola", answer: "Mocktails without alcohol, iced teas and fruit teas give the guest a reason to order a second glass.", proof: "Recipes come with every sample" },
       { title: "Guests ask for coffee and tea after the meal", answer: "Tea in 1 g sachets, karak and hot chocolate from one base, with no extra machine in the kitchen.", proof: "One sachet, one cup" },
