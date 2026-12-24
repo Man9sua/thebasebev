@@ -2,13 +2,12 @@ import { LINE_PAGES } from "@/data/line-pages";
 import { getProduct } from "@/data/products";
 import { SAMPLE_FLAVOURS } from "@/data/sample-flavours";
 import { codeOf, kindOf, ouncesOf, toolsOf, type MenuDrink } from "@/lib/my-menu";
-import { withVat } from "@/lib/shop-payment";
 import { skuPagesForLine } from "@/lib/sku-pages";
 
-/** One gram of the line's base in fils with VAT, from the first pack sold online. */
+/** One gram of the line's base in fils without VAT, from the first pack sold online. */
 function gramPrice(line: string): number | null {
   const pack = skuPagesForLine(line).find((sku) => sku.sellable && sku.unitAmount !== null && sku.content.packGrams);
-  return pack?.content.packGrams ? withVat(pack.unitAmount ?? 0) / pack.content.packGrams : null;
+  return pack?.content.packGrams ? (pack.unitAmount ?? 0) / pack.content.packGrams : null;
 }
 
 // Every tested recipe of the line pages. A new recipe there appears in the menu builder by itself,

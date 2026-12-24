@@ -2,6 +2,7 @@ import { AboutFaq } from "@/components/about/AboutFaq";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
 import { CUP_EXAMPLE } from "@/lib/cup-example";
+import { formatShopMoney } from "@/lib/shop-payment";
 import styles from "./AboutPage.module.css";
 
 const SAMPLES = "/contacts?type=samples";
@@ -77,10 +78,11 @@ export function AboutPage() {
           <h3>Example: {CUP_EXAMPLE.cupsADay} matcha lattes a day</h3>
           <dl>
             <div><dt>Matcha Classic pouches</dt><dd>{CUP_EXAMPLE.pouches}</dd></div>
-            <div><dt>Base for one cup</dt><dd>{CUP_EXAMPLE.perCup}</dd></div>
-            <div><dt>Base for the day</dt><dd>{CUP_EXAMPLE.perDay}</dd></div>
+            {([["Base for one cup", CUP_EXAMPLE.sums.perCup], ["Base for the day", CUP_EXAMPLE.sums.perDay]] as const).map(([label, sum]) => (
+              <div key={label}><dt>{label}</dt><dd>{formatShopMoney(sum.exVat)} ex VAT<small>{formatShopMoney(sum.inclVat)} incl. VAT</small></dd></div>
+            ))}
           </dl>
-          <p>Shop prices including VAT, before milk.</p>
+          <p>From the shop price list, before milk.</p>
         </div>
       </section>
 

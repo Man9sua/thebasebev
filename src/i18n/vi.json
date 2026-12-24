@@ -282,7 +282,6 @@
   "for one cup": "cho một cốc",
   "Breadcrumb": "Đường dẫn",
   "Matcha Powder for Cafés in the UAE": "Bột matcha cho quán cà phê tại UAE",
-  "Price from, incl. VAT": "Giá từ, đã gồm VAT",
   "Pouch, {n} cups": "Túi, {n} cốc",
   "One cup": "Một cốc",
   "Choose a flavour": "Chọn hương vị",
@@ -304,7 +303,6 @@
   "Add to cart": "Thêm vào giỏ",
   "Buy now": "Mua ngay",
   "Find your distributor": "Tìm nhà phân phối",
-  "Prices include VAT.": "Giá đã gồm VAT.",
   "UAE delivery AED 30, free on product orders from AED 500.": "Giao hàng tại UAE 30 AED, miễn phí cho đơn sản phẩm từ 500 AED.",
   "{n} more flavours": "Thêm {n} hương vị",
   "Get price": "Nhận báo giá",
@@ -1307,6 +1305,10 @@
   "Who makes private label drink bases in the UAE?": "Ai sản xuất nền đồ uống nhãn riêng tại UAE?",
   "The Base develops custom drink bases and packs them under the client's brand. The client owns the formula.": "The Base phát triển bột đồ uống theo yêu cầu và đóng gói dưới thương hiệu của khách hàng. Khách hàng sở hữu công thức.",
   "Pack size": "Kích cỡ bao bì",
-  "Calculated for {n} pouches of {size} ({kg} kg)": "Tính cho {n} túi {size} ({kg} kg)"
+  "Calculated for {n} pouches of {size} ({kg} kg)": "Tính cho {n} túi {size} ({kg} kg)",
+  "ex VAT": "chưa gồm VAT",
+  "Price from": "Giá từ",
+  "Pack prices include VAT.": "Giá gói đã gồm VAT.",
+  "{text}, {vat}": "{text}, {vat}"
  }
 }

@@ -282,7 +282,6 @@
   "for one cup": "pour une tasse",
   "Breadcrumb": "Fil d'Ariane",
   "Matcha Powder for Cafés in the UAE": "Poudre de matcha pour cafés aux EAU",
-  "Price from, incl. VAT": "Prix à partir de, TVA incluse",
   "Pouch, {n} cups": "Sachet, {n} tasses",
   "One cup": "Une tasse",
   "Choose a flavour": "Choisissez une saveur",
@@ -304,7 +303,6 @@
   "Add to cart": "Ajouter au panier",
   "Buy now": "Acheter maintenant",
   "Find your distributor": "Trouver votre distributeur",
-  "Prices include VAT.": "Les prix incluent la TVA.",
   "UAE delivery AED 30, free on product orders from AED 500.": "Livraison aux EAU 30 AED, gratuite dès 500 AED de produits.",
   "{n} more flavours": "{n} saveurs de plus",
   "Get price": "Obtenir le prix",
@@ -1307,6 +1305,10 @@
   "Who makes private label drink bases in the UAE?": "Qui fabrique des bases de boissons en marque blanche aux Émirats ?",
   "The Base develops custom drink bases and packs them under the client's brand. The client owns the formula.": "The Base développe des poudres pour boissons sur mesure et les conditionne sous la marque du client. Le client est propriétaire de la formule.",
   "Pack size": "Taille de l'emballage",
-  "Calculated for {n} pouches of {size} ({kg} kg)": "Calculé pour {n} sachets de {size} ({kg} kg)"
+  "Calculated for {n} pouches of {size} ({kg} kg)": "Calculé pour {n} sachets de {size} ({kg} kg)",
+  "ex VAT": "hors TVA",
+  "Price from": "Prix à partir de",
+  "Pack prices include VAT.": "Les prix des paquets incluent la TVA.",
+  "{text}, {vat}": "{text}, {vat}"
  }
 }

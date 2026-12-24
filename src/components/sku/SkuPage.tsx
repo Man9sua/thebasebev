@@ -3,7 +3,7 @@ import { LINE_KEYWORDS } from "@/data/line-keywords";
 import { SiteLink } from "@/components/site/SiteLink";
 import { BLOG_POSTS } from "@/data/blog";
 import { SITE_FACTS } from "@/content/site-facts";
-import { formatExclVat, formatInclVat } from "@/lib/shop-payment";
+import { formatExclVat, formatInclVat, formatShopMoney } from "@/lib/shop-payment";
 import { LINE_RECIPES } from "@/data/line-recipes";
 import { marketContacts } from "@/lib/market-contacts";
 import { madeIn, pairedSkuPages, type SkuPage as SkuPageData } from "@/lib/sku-pages";
@@ -81,7 +81,9 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
   const noPhotos = !front && !drinkLead && extra.length === 0;
   // The hero photo is the LCP element: start it from <head>, before the JS chunks.
   if (drinkLead && drinkPhoto) preload(drinkPhoto, { as: "image", imageSrcSet: drinkSrcSet, imageSizes: drinkSizes, fetchPriority: "high" });
-  const numbers = ([["Base for one cup", distributor ? null : cupCost(page)], ["Dose", content.numbers.dose], ["Cups per pack", content.numbers.cupsPerPack], ["Prep time", content.numbers.prepTime], ["Shelf life", content.numbers.shelfLife]] as const)
+  const cup = distributor ? null : cupCost(page);
+  // The cup leads with the price without VAT, the figure a café sets against its margin. With VAT follows in brackets.
+  const numbers = ([["Base for one cup", cup && `${formatShopMoney(cup.exVat)} ex VAT`, cup && `(${formatShopMoney(cup.inclVat)} incl. VAT)`], ["Dose", content.numbers.dose], ["Cups per pack", content.numbers.cupsPerPack], ["Prep time", content.numbers.prepTime], ["Shelf life", content.numbers.shelfLife]] as const)
     .filter(([, value]) => filled(value));
   // Dose, cups and shelf life already stand in the numbers strip above the text.
   const description = content.description
@@ -176,7 +178,7 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
 
       {numbers.length > 0 && (
         <section className={styles.numbers} aria-label="Key numbers">
-          {numbers.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
+          {numbers.map(([label, value, note]) => <div key={label}><span>{label}</span><strong>{value}</strong>{note && <span>{note}</span>}</div>)}
         </section>
       )}
 

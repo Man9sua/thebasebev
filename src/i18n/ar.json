@@ -282,7 +282,6 @@
   "for one cup": "للكوب الواحد",
   "Breadcrumb": "مسار التصفح",
   "Matcha Powder for Cafés in the UAE": "قاعدة ماتشا لاتيه ومسحوق ماتشا نقي للمقاهي",
-  "Price from, incl. VAT": "السعر ابتداءً من، شامل الضريبة",
   "Pouch, {n} cups": "عبوة، {n} كوباً",
   "One cup": "كوب واحد",
   "Choose a flavour": "اختر النكهة",
@@ -304,7 +303,6 @@
   "Add to cart": "أضف إلى السلة",
   "Buy now": "اشترِ الآن",
   "Find your distributor": "اعثر على موزّعك",
-  "Prices include VAT.": "الأسعار شاملة ضريبة القيمة المضافة.",
   "UAE delivery AED 30, free on product orders from AED 500.": "التوصيل في الإمارات 30 درهماً، ومجاني لطلبات المنتجات من 500 درهم.",
   "{n} more flavours": "نكهات أخرى: {n}",
   "Get price": "اطلب السعر",
@@ -1307,6 +1305,10 @@
   "Who makes private label drink bases in the UAE?": "من يصنع قواعد المشروبات بعلامة خاصة في الإمارات؟",
   "The Base develops custom drink bases and packs them under the client's brand. The client owns the formula.": "تطوّر ذا بيس مساحيق مشروبات حسب الطلب وتعبّئها باسم علامة العميل. والتركيبة ملك للعميل.",
   "Pack size": "حجم العبوة",
-  "Calculated for {n} pouches of {size} ({kg} kg)": "محسوب على أساس {n} عبوة بوزن {size} ({kg} كجم)"
+  "Calculated for {n} pouches of {size} ({kg} kg)": "محسوب على أساس {n} عبوة بوزن {size} ({kg} كجم)",
+  "ex VAT": "غير شامل الضريبة",
+  "Price from": "السعر ابتداءً من",
+  "Pack prices include VAT.": "أسعار العبوات شاملة ضريبة القيمة المضافة.",
+  "{text}, {vat}": "{text}، {vat}"
  }
 }

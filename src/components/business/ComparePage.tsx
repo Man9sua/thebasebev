@@ -46,7 +46,7 @@ export function ComparePage() {
       </section>
 
       <section className={shared.section} aria-labelledby="cp-cost">
-        <div className={shared.head}><h2 id="cp-cost">What the base for one cup costs</h2><p>Shop prices with VAT, before milk, ice and the cup.</p></div>
+        <div className={shared.head}><h2 id="cp-cost">What the base for one cup costs</h2><p>From the shop price list, before milk, ice and the cup.</p></div>
         <div className={shared.table}>
           <table className={styles.pairs}><tbody>{CUP_COSTS.map((item) => <tr key={item.name}><th scope="row"><SiteLink href={item.href} className="ds-link">{item.name}</SiteLink></th><td>{item.cost}</td><td>{item.dose}</td></tr>)}</tbody></table>
         </div>

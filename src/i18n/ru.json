@@ -282,7 +282,6 @@
   "for one cup": "стоит одна чашка",
   "Breadcrumb": "Навигация",
   "Matcha Powder for Cafés in the UAE": "База для матча латте и чистая матча для кофеен",
-  "Price from, incl. VAT": "Цена от, с НДС",
   "Pouch, {n} cups": "Пакет, {n} чашек",
   "One cup": "Одна чашка",
   "Choose a flavour": "Выберите вкус",
@@ -304,7 +303,6 @@
   "Add to cart": "В корзину",
   "Buy now": "Купить сейчас",
   "Find your distributor": "Найти дистрибьютора",
-  "Prices include VAT.": "Цены указаны с НДС.",
   "UAE delivery AED 30, free on product orders from AED 500.": "Доставка по ОАЭ AED 30, бесплатно при заказе от AED 500.",
   "{n} more flavours": "Ещё вкусов: {n}",
   "Get price": "Узнать цену",
@@ -1307,6 +1305,10 @@
   "Who makes private label drink bases in the UAE?": "Кто производит базы для напитков под собственной маркой в ОАЭ?",
   "The Base develops custom drink bases and packs them under the client's brand. The client owns the formula.": "The Base разрабатывает базы для напитков на заказ и упаковывает их под брендом клиента. Формула принадлежит клиенту.",
   "Pack size": "Размер упаковки",
-  "Calculated for {n} pouches of {size} ({kg} kg)": "Расчёт для {n} пакетов по {size} ({kg} кг)"
+  "Calculated for {n} pouches of {size} ({kg} kg)": "Расчёт для {n} пакетов по {size} ({kg} кг)",
+  "ex VAT": "без НДС",
+  "Price from": "Цена от",
+  "Pack prices include VAT.": "Цены упаковок указаны с НДС.",
+  "{text}, {vat}": "{text}, {vat}"
  }
 }

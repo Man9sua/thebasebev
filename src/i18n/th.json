@@ -282,7 +282,6 @@
   "for one cup": "ต่อหนึ่งแก้ว",
   "Breadcrumb": "เส้นทางนำทาง",
   "Matcha Powder for Cafés in the UAE": "ผงมัทฉะสำหรับคาเฟ่ใน UAE",
-  "Price from, incl. VAT": "ราคาเริ่มต้น รวม VAT",
   "Pouch, {n} cups": "ถุง {n} แก้ว",
   "One cup": "หนึ่งแก้ว",
   "Choose a flavour": "เลือกรสชาติ",
@@ -304,7 +303,6 @@
   "Add to cart": "เพิ่มลงตะกร้า",
   "Buy now": "ซื้อเลย",
   "Find your distributor": "หาตัวแทนจำหน่ายของคุณ",
-  "Prices include VAT.": "ราคารวม VAT แล้ว",
   "UAE delivery AED 30, free on product orders from AED 500.": "ค่าจัดส่งใน UAE 30 AED ส่งฟรีเมื่อยอดสินค้าตั้งแต่ 500 AED",
   "{n} more flavours": "อีก {n} รสชาติ",
   "Get price": "ขอราคา",
@@ -1307,6 +1305,10 @@
   "Who makes private label drink bases in the UAE?": "ใครผลิตเบสเครื่องดื่มแบรนด์ของคุณเองในยูเออี",
   "The Base develops custom drink bases and packs them under the client's brand. The client owns the formula.": "The Base พัฒนาผงเครื่องดื่มตามสั่งและบรรจุภายใต้แบรนด์ของลูกค้า ลูกค้าเป็นเจ้าของสูตร",
   "Pack size": "ขนาดบรรจุภัณฑ์",
-  "Calculated for {n} pouches of {size} ({kg} kg)": "คำนวณจาก {n} ถุง ถุงละ {size} ({kg} กก.)"
+  "Calculated for {n} pouches of {size} ({kg} kg)": "คำนวณจาก {n} ถุง ถุงละ {size} ({kg} กก.)",
+  "ex VAT": "ไม่รวม VAT",
+  "Price from": "ราคาเริ่มต้น",
+  "Pack prices include VAT.": "ราคาต่อแพ็กรวม VAT แล้ว",
+  "{text}, {vat}": "{text} {vat}"
  }
 }

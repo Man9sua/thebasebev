@@ -67,6 +67,8 @@ html :global(.tbb) .prices h2 a { color: inherit; text-decoration: none !importa
 .prices table { width: 100%; table-layout: fixed; }
 .prices :is(thead th, tbody th):first-child { width: 40%; }
 .prices tbody th { font-weight: 600; }
+/* The same serving with VAT, after the figure without it. */
+.prices .vat { color: var(--soft); white-space: nowrap; }
 @media (max-width: 767px) {
   .prices thead { display: none; }
   .prices tr { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid #d9d3cd; }

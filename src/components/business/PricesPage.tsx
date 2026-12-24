@@ -4,6 +4,7 @@ import { Money } from "@/components/shop/Money";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
 import { PRODUCTS } from "@/data/products";
+import { cupPrice } from "@/lib/cup-cost";
 import { marketContacts } from "@/lib/market-contacts";
 import { withVat } from "@/lib/shop-payment";
 import { skuPagesForLine } from "@/lib/sku-pages";
@@ -17,7 +18,7 @@ function priceLines() {
     const rows = skuPagesForLine(product.slug).filter((sku) => sku.sellable && sku.unitAmount !== null).map((sku) => {
       const pack = withVat(sku.unitAmount ?? 0);
       const cups = Number.parseInt(sku.content.numbers.cupsPerPack ?? "", 10) || null;
-      return { name: sku.content.name, href: sku.path, pack, yield: sku.content.numbers.cupsPerPack ?? null, perCup: cups ? Math.round(pack / cups) : null };
+      return { name: sku.content.name, href: sku.path, pack, yield: sku.content.numbers.cupsPerPack ?? null, perCup: cups ? cupPrice(sku.unitAmount ?? 0, cups) : null };
     });
     return rows.length ? [{ slug: product.slug, name: product.name, route: product.route, rows }] : [];
   });
@@ -44,7 +45,7 @@ export function PricesPage({ market = null }: { market?: string | null }) {
     <main id="main" className={`${base.page} ${shared.page} ${styles.downloads}`}>
       <section className={styles.top} aria-labelledby="pr-title">
         <h1 id="pr-title">Price list for cafés in the UAE</h1>
-        <p>{PRICE_COUNT} products you can order today: the price of a pack and the cost of the base for one cup. Prices include VAT. {UAE_DELIVERY_TERMS}. {SITE_FACTS.minimumOrder}.</p>
+        <p>{PRICE_COUNT} products you can order today: the price of a pack, incl. VAT, and the cost of the base for one cup, ex VAT first. {UAE_DELIVERY_TERMS}. {SITE_FACTS.minimumOrder}.</p>
         <nav className={styles.jump} aria-label="Product lines">
           {lines.map((line) => <a key={line.slug} href={`#pr-${line.slug}`}>{line.name}</a>)}
         </nav>
@@ -55,14 +56,14 @@ export function PricesPage({ market = null }: { market?: string | null }) {
           <div className={shared.head}><h2 id={`pr-${line.slug}-title`}><SiteLink href={line.route}>{line.name}</SiteLink></h2></div>
           <div className={shared.table}>
             <table>
-              <thead><tr><th scope="col">Product</th><th scope="col">Pack, incl. VAT</th><th scope="col">From one pack</th><th scope="col">Base for one cup</th></tr></thead>
+              <thead><tr><th scope="col">Product</th><th scope="col">Pack, incl. VAT</th><th scope="col">From one pack</th><th scope="col">Base for one cup, ex VAT</th></tr></thead>
               <tbody>
                 {line.rows.map((row) => (
                   <tr key={row.href}>
                     <th scope="row"><SiteLink href={row.href} className="ds-link">{row.name}</SiteLink></th>
                     <td data-label="Pack, incl. VAT"><Money minor={row.pack} /></td>
                     <td data-label="From one pack">{row.yield ?? "See the product page"}</td>
-                    <td data-label="Base for one cup">{row.perCup ? <Money minor={row.perCup} /> : "See the product page"}</td>
+                    <td data-label="Base for one cup, ex VAT">{row.perCup ? <><Money minor={row.perCup.exVat} /> <span className={styles.vat}>(<Money minor={row.perCup.inclVat} /> incl. VAT)</span></> : "See the product page"}</td>
                   </tr>
                 ))}
               </tbody>

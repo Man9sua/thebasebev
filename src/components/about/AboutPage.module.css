@@ -36,7 +36,9 @@ html :global(.tbb) .band :is(h2, h3) { color: #fff; }
 .sum { padding: 32px; border-radius: 24px; background: #fff; }
 .sum dl { display: grid; gap: 14px; margin: 20px 0; }
 .sum dl > div { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; }
-.sum dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.sum dd { margin: 0; font-weight: 700; white-space: nowrap; text-align: end; }
+/* The same sum with VAT, under the figure without it. */
+.sum dd small { display: block; color: var(--soft); font-size: 14px; font-weight: 400; }
 html :global(.tbb) .sum p { color: var(--soft); font-size: 16px; }
 
 .quality { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; align-items: center; padding: var(--gap) var(--ds-page-pad); }

@@ -110,7 +110,7 @@ export function formatInclVat(minor: number) {
 }
 
 export function formatExclVat(minor: number) {
-  return `${formatShopMoney(minor)} excl. VAT`;
+  return `${formatShopMoney(minor)} ex VAT`;
 }
 
 export function getShopPriceRange(slug: string) {

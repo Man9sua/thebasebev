@@ -234,7 +234,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
                   <SiteLink href={page.path} className={styles.productName}>{page.content.name}</SiteLink>
                   <UaePrice otherwise={<span className={styles.productExcl}>Price from our distributor</span>}>
                     <span className={styles.productPrice}><Money minor={inclVat(amount)} /><span className={styles.productVat}> incl. VAT</span></span>
-                    <span className={styles.productExcl}><Money minor={amount} /> excl. VAT</span>
+                    <span className={styles.productExcl}><Money minor={amount} /> ex VAT</span>
                     <HomeAddToCart line={page.content.line} flavour={page.content.flavour} name={page.content.name} sku={page.content.sku ?? page.content.id} />
                   </UaePrice>
                 </li>

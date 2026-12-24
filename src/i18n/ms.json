@@ -282,7 +282,6 @@
   "for one cup": "untuk satu cawan",
   "Breadcrumb": "Laluan halaman",
   "Matcha Powder for Cafés in the UAE": "Serbuk Matcha dan Bes Matcha Latte untuk Kafe",
-  "Price from, incl. VAT": "Harga dari, termasuk VAT",
   "Pouch, {n} cups": "Pek, {n} cawan",
   "One cup": "Satu cawan",
   "Choose a flavour": "Pilih perisa",
@@ -304,7 +303,6 @@
   "Add to cart": "Tambah ke troli",
   "Buy now": "Beli sekarang",
   "Find your distributor": "Cari pengedar anda",
-  "Prices include VAT.": "Harga termasuk VAT.",
   "UAE delivery AED 30, free on product orders from AED 500.": "Penghantaran UAE AED 30, percuma untuk pesanan produk dari AED 500.",
   "{n} more flavours": "{n} perisa lagi",
   "Get price": "Dapatkan harga",
@@ -1307,6 +1305,10 @@
   "Who makes private label drink bases in the UAE?": "Siapa yang membuat bahan asas minuman jenama sendiri di UAE?",
   "The Base develops custom drink bases and packs them under the client's brand. The client owns the formula.": "The Base membangunkan serbuk minuman khas dan membungkusnya dengan jenama pelanggan. Formula itu milik pelanggan.",
   "Pack size": "Saiz pek",
-  "Calculated for {n} pouches of {size} ({kg} kg)": "Dikira untuk {n} pek {size} ({kg} kg)"
+  "Calculated for {n} pouches of {size} ({kg} kg)": "Dikira untuk {n} pek {size} ({kg} kg)",
+  "ex VAT": "tanpa VAT",
+  "Price from": "Harga dari",
+  "Pack prices include VAT.": "Harga pek termasuk VAT.",
+  "{text}, {vat}": "{text}, {vat}"
  }
 }
