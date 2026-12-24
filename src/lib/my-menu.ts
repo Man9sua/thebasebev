@@ -24,9 +24,17 @@ export const TOOLS = [
   { id: "blender", letter: "b", name: "Blender" },
   { id: "shaker", letter: "k", name: "Shaker" },
   { id: "frother", letter: "f", name: "Hand frother or whisk" },
+  { id: "pantry", letter: "p", name: "Syrups, purées, fresh fruit" },
 ] as const;
 export type Tool = (typeof TOOLS)[number]["id"];
 export type Kind = "hot" | "iced" | "blended";
+
+// Milk, water, ice and espresso stand on every coffee bar, and a second base or a cold foam comes from us.
+// Anything else in a recipe (a syrup, a purée, fruit, biscuits) has to be bought for it. A dusting or a pinch does not count.
+const onEveryBar = (item: string) => /^(cold |hot |steamed )?milk$|^(hot |cold |sparkling |still )?water\b|^ice( cubes)?$|espresso|\bbase\b|cold foam/i.test(item);
+/** What a recipe asks for beyond its base and what every bar has. The first line of a recipe is its base. */
+export const extrasOf = (recipe: { rows: readonly (readonly [string, string])[] }): string[] =>
+  recipe.rows.slice(1).filter(([item, dose]) => !onEveryBar(item) && !/dusting|pinch|to finish|to taste/i.test(dose)).map(([item]) => item);
 
 /** What the recipe needs besides a spoon, a cup and hot water. Read from the recipe's own words. */
 export function toolsOf(recipe: { rows: readonly (readonly [string, string])[]; method: string }): Tool[] {
@@ -35,8 +43,9 @@ export function toolsOf(recipe: { rows: readonly (readonly [string, string])[]; 
   if (/steam/.test(words)) needs.push("steam");
   if (/espresso/.test(words)) needs.push("espresso");
   if (/blend/.test(words)) needs.push("blender");
-  if (/shake/.test(words)) needs.push("shaker");
+  if (/\bshak/.test(words)) needs.push("shaker");
   if (/whisk|foam/.test(words)) needs.push("frother");
+  if (extrasOf(recipe).length) needs.push("pantry");
   return needs;
 }
 

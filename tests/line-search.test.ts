@@ -95,7 +95,19 @@ test("the menu builder: equipment from the recipe, a balanced shuffle, and a lin
   const byName = (name: string) => MENU_DRINKS.find((drink) => drink.name === name)!;
   assert.deepEqual(byName("Hot Matcha Latte").tools, ["steam"]);
   assert.deepEqual(byName("Classic Frappe").tools, ["espresso", "blender"]);
-  assert.deepEqual(byName("Banana Milkshake").tools, ["blender"]);
+  assert.deepEqual(byName("Banana Milkshake").tools, ["blender", "pantry"]);
+  // A syrup, a purée or fruit is something the bar has to buy; milk, ice, a second base and a pinch of salt are not.
+  const { extrasOf } = await import("../src/lib/my-menu");
+  assert.deepEqual(extrasOf(byName("Banana Milkshake")), ["Banana purée"]);
+  assert.deepEqual(extrasOf(byName("Iced Dirty Chai")), []);
+  assert.deepEqual(extrasOf(byName("Spiced Saffron Hot Chocolate")), []);
+  assert.deepEqual(extrasOf(byName("Gianduja Cocoa")), ["Hazelnut syrup", "Vanilla syrup"]);
+  assert.deepEqual(extrasOf(byName("Blue Hour Lemonade")), ["Lemonade"]);
+  // Signature drinks from the lab's recipe book are in the builder, each under a name of its own.
+  assert.ok(MENU_DRINKS.length >= 56);
+  assert.equal(new Set(MENU_DRINKS.map((drink) => drink.name + drink.line)).size, MENU_DRINKS.length);
+  assert.equal(new Set(MENU_DRINKS.map((drink) => drink.code)).size, MENU_DRINKS.length);
+  assert.deepEqual(byName("Pear Pistachio Milkshake").tools, ["blender", "pantry"]);
   assert.deepEqual(byName("Iced Dirty Chai").tools, ["espresso", "shaker"]);
   assert.deepEqual(byName("Hot Tea").tools, []);
   // A link cannot hold two drinks under one code.
@@ -118,10 +130,12 @@ test("the menu builder: equipment from the recipe, a balanced shuffle, and a lin
 
   // One drink at a time: every press gives another drink of the kind, and only what the bar can make.
   const { nextDrink } = await import("../src/lib/my-menu");
-  const first = nextDrink(MENU_DRINKS, [], "iced", null, random)!;
-  const second = nextDrink(MENU_DRINKS, [], "iced", first, random)!;
+  const first = nextDrink(MENU_DRINKS, ["pantry"], "iced", null, random)!;
+  const second = nextDrink(MENU_DRINKS, ["pantry"], "iced", first, random)!;
   assert.notEqual(first, second);
-  assert.ok([first, second].every((id) => MENU_DRINKS.find((drink) => drink.id === id)!.kind === "iced" && canMake(MENU_DRINKS.find((drink) => drink.id === id)!, [])));
+  assert.ok([first, second].every((id) => MENU_DRINKS.find((drink) => drink.id === id)!.kind === "iced" && canMake(MENU_DRINKS.find((drink) => drink.id === id)!, ["pantry"])));
+  // A bar with a spoon and no syrups or fruit still has a cold drink to offer.
+  assert.equal(MENU_DRINKS.find((drink) => drink.id === nextDrink(MENU_DRINKS, [], "iced", null, random))!.name, "Sparkling Cordial");
   assert.equal(nextDrink(MENU_DRINKS, [], "blended", null, random), null);
 
   // A larger cup: the doses grow in proportion, words stay, and a recipe with no size is left as tested.

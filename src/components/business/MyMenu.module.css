@@ -4,6 +4,7 @@ html :global(.tbb) .choose h1 { margin: 0 !important; font-size: var(--ds-h1) !i
 html :global(.tbb) .step > h2 { margin: 0 !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: 0 !important; text-transform: none !important; }
 html :global(.tbb) .hint { margin: 0 !important; min-height: 1.4em; color: var(--soft); font-size: 15px; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips + .chips { margin-top: 10px; }
 .chips label { position: relative; cursor: pointer; }
 .chips input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .chips span { display: block; padding: 11px 18px; border: 1px solid #8b8683; border-radius: 999px; background: #fff; font-size: 16px; line-height: 1.3; }

@@ -6,6 +6,7 @@ import { MENU_DRINKS } from "@/data/menu-drinks";
 import { getProduct } from "@/data/products";
 import { SITE_FACTS } from "@/content/site-facts";
 import { baseCost } from "@/lib/my-menu";
+import { UAE_VAT_MULTIPLIER } from "@/lib/uae-terms";
 import styles from "./Business.module.css";
 
 // A buyer rarely starts from a product line. They start from a task on their bar.
@@ -13,13 +14,25 @@ import styles from "./Business.module.css";
 const names = (drinks: readonly { name: string; line: string }[], count: number) => drinks.slice(0, count).map((drink) => `${drink.name} (${drink.line})`);
 
 const noMachine = MENU_DRINKS.filter((drink) => !drink.tools.includes("espresso"));
-const noTools = MENU_DRINKS.filter((drink) => drink.tools.length === 0);
+const noTools = MENU_DRINKS.filter((drink) => drink.tools.every((tool) => tool === "pantry"));
+// What stands on almost every coffee bar: a steam wand, an espresso machine and a shaker. No blender, no syrups, no fruit.
+const BAR: readonly string[] = ["steam", "espresso", "shaker"];
+const fromTheBar = MENU_DRINKS.filter((drink) => drink.tools.every((tool) => BAR.includes(tool)));
 const priced = MENU_DRINKS.flatMap((drink) => { const cost = baseCost(drink, 0); return cost === null || drink.tools.includes("frother") ? [] : [{ drink, cost }]; }).sort((a, b) => a.cost - b.cost);
 const plantMilk = Object.entries(LINE_PAGES).filter(([, page]) => page.facts.some(([title]) => /plant milk|any milk/i.test(title))).map(([line]) => ({ line, name: getProduct(line)?.name ?? line }));
 const money = (fils: number) => `AED ${(fils / 100).toFixed(2)}`;
+// The cost of a serving is counted without VAT. The same serving with VAT follows in brackets, as on every page that shows one.
+const servingCost = (fils: number) => `${money(fils)} ex VAT (${money(fils * UAE_VAT_MULTIPLIER)} incl. VAT)`;
 
 export function SolutionsPage() {
   const tasks = [
+    {
+      id: "nothing-new",
+      title: "New drinks with nothing new to buy but the base",
+      text: `${fromTheBar.length} recipes need only the base, milk or water, ice and, for some, espresso. No blender, no syrups, no fresh fruit: a steam wand and a shaker do the work.`,
+      list: names(fromTheBar, 12),
+      links: [["/my-menu", "Tick what stands on your bar"], ["/request-samples", "Get free samples"]],
+    },
     {
       id: "no-machine",
       title: "A drink menu without an espresso machine",
@@ -51,8 +64,8 @@ export function SolutionsPage() {
     {
       id: "cup-cost",
       title: "A lower cost per cup",
-      text: "The base in one cup at the price of one pack from our shop, VAT included. The cheapest recipe of each line is shown. Milk, espresso, ice and the cup are yours to add.",
-      list: priced.filter((item, index, all) => all.findIndex((other) => other.drink.line === item.drink.line) === index).slice(0, 6).map(({ drink, cost }) => `${drink.name} (${drink.line}): ${money(cost)}`),
+      text: "The base in one cup at the price of one pack from our shop. The cheapest recipe of each line is shown. Milk, espresso, ice and the cup are yours to add.",
+      list: priced.filter((item, index, all) => all.findIndex((other) => other.drink.line === item.drink.line) === index).slice(0, 6).map(({ drink, cost }) => `${drink.name} (${drink.line}): ${servingCost(cost)}`),
       links: [["/my-menu", "See the cost for your cup size"], ["/prices", "Price list"]],
     },
   ] as const;

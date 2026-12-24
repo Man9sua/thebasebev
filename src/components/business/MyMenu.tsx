@@ -128,11 +128,14 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
 
         <section className={styles.step} aria-labelledby="menu-tools">
           <h2 id="menu-tools">1. What is on your bar</h2>
-          <div className={styles.chips}>
-            {TOOLS.map((tool) => (
-              <label key={tool.id}><input type="checkbox" checked={menu.have.includes(tool.id)} onChange={() => toggleTool(tool.id)} /><span>{tool.name}</span></label>
-            ))}
-          </div>
+          {/* Machines on one row, what is bought for a recipe on the next: the rows never reflow when the font arrives. */}
+          {[TOOLS.filter((tool) => tool.id !== "pantry"), TOOLS.filter((tool) => tool.id === "pantry")].map((row) => (
+            <div key={row[0].id} className={styles.chips}>
+              {row.map((tool) => (
+                <label key={tool.id}><input type="checkbox" checked={menu.have.includes(tool.id)} onChange={() => toggleTool(tool.id)} /><span>{tool.name}</span></label>
+              ))}
+            </div>
+          ))}
           <p className={styles.hint} aria-live="polite">You can make {possible.length} of {drinks.length} drinks. A spoon and hot water are enough for {drinks.filter((drink) => drink.tools.length === 0).length} of them.</p>
         </section>
 
