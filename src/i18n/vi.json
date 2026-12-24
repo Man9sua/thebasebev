@@ -822,7 +822,6 @@
   "Halal and HACCP certificates, certificate of origin, invoice and packing list with every shipment.": "Chứng nhận Halal và HACCP, giấy chứng nhận xuất xứ, hóa đơn và phiếu đóng gói theo mỗi lô hàng.",
   "You pay freight for cups, not for water": "Bạn trả cước cho số cốc, không phải cho nước",
   "A syrup is mostly sugar and water. Our pouch holds a dry base, and the café adds the milk or water itself. So one pallet carries more drinks.": "Siro chủ yếu là đường và nước. Túi của chúng tôi chứa bột nền khô, quán tự thêm sữa hoặc nước. Vì vậy một pallet chở được nhiều đồ uống hơn.",
-  "Powder or syrup: the comparison": "Bột hay siro: bảng so sánh",
   "One pallet of 500 g pouches": "Một pallet túi 500 g",
   "Cartons": "Thùng",
   "Pouches": "Túi",
@@ -1063,10 +1062,8 @@
   "Cold Foam, freeze-dried fruit": "Cold Foam, trái cây sấy thăng hoa",
   "Flavour, density, how long it holds on the drink": "Hương vị, độ đặc, giữ được bao lâu trên đồ uống",
   "Syrups, sauces and purées": "Siro, sốt và purée",
-  "Powder syrups, chocolate and caramel sauces, fruit purées": "Siro dạng bột, sốt chocolate và caramel, purée trái cây",
   "Flavour, sugar, pack size": "Hương vị, đường, cỡ bao bì",
   "One-cup formats": "Định dạng một cốc",
-  "Sachets, sticks, vending powders": "Gói, que, bột cho máy tự động",
   "Dose per cup, speed, your machine": "Định lượng mỗi cốc, tốc độ, máy của bạn",
   "Pouch": "Túi",
   "300 pouches with your sticker": "300 túi với nhãn dán của bạn",
@@ -1309,6 +1306,9 @@
   "{text}, {vat}": "{text}, {vat}",
   "500 kg per new product, production from 15 days after the sample is approved": "500 kg cho mỗi sản phẩm mới, sản xuất từ 15 ngày sau khi mẫu được duyệt",
   "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, production from 15 days after the sample is approved.": "Phát triển và sản xuất bột nền đồ uống cho thương hiệu của bạn tại UAE. Từ 500 kg cho mỗi sản phẩm mới, sản xuất từ 15 ngày sau khi mẫu được duyệt.",
-  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "Mẫu bột nền có sẵn là miễn phí. Chi phí phát triển tùy vào số vòng nếm thử. Chúng tôi báo số tiền chính xác ngay trong lần trả lời đầu tiên, trước khi bắt đầu, và trừ vào đơn sản xuất đầu tiên của bạn."
+  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "Mẫu bột nền có sẵn là miễn phí. Chi phí phát triển tùy vào số vòng nếm thử. Chúng tôi báo số tiền chính xác ngay trong lần trả lời đầu tiên, trước khi bắt đầu, và trừ vào đơn sản xuất đầu tiên của bạn.",
+  "Syrup bases, chocolate and caramel sauces, fruit purées": "Nền siro, sốt chocolate và caramel, purée trái cây",
+  "Sachets, sticks, vending bases": "Gói, que, nền cho máy tự động",
+  "Base or syrup: the comparison": "Bột nền hay siro: bảng so sánh"
  }
 }

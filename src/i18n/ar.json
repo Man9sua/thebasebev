@@ -822,7 +822,6 @@
   "Halal and HACCP certificates, certificate of origin, invoice and packing list with every shipment.": "شهادتا حلال وHACCP وشهادة منشأ وفاتورة وقائمة تعبئة مع كل شحنة.",
   "You pay freight for cups, not for water": "تدفع أجرة شحن أكواب، لا أجرة شحن ماء",
   "A syrup is mostly sugar and water. Our pouch holds a dry base, and the café adds the milk or water itself. So one pallet carries more drinks.": "الشراب السائل معظمه سكر وماء. في عبوتنا قاعدة جافة، والمقهى يضيف الحليب أو الماء بنفسه. لذلك تحمل المنصة الواحدة مشروبات أكثر.",
-  "Powder or syrup: the comparison": "المسحوق أم الشراب: المقارنة",
   "One pallet of 500 g pouches": "منصة واحدة من عبوات 500 جم",
   "Cartons": "الكراتين",
   "Pouches": "العبوات",
@@ -1063,10 +1062,8 @@
   "Cold Foam, freeze-dried fruit": "كولد فوم، فواكه مجففة بالتجميد",
   "Flavour, density, how long it holds on the drink": "النكهة والكثافة ومدة ثباتها على المشروب",
   "Syrups, sauces and purées": "الشراب والصلصات والبيوريه",
-  "Powder syrups, chocolate and caramel sauces, fruit purées": "شراب بودرة، صلصات شوكولاتة وكراميل، بيوريه فواكه",
   "Flavour, sugar, pack size": "النكهة والسكر وحجم العبوة",
   "One-cup formats": "عبوات للكوب الواحد",
-  "Sachets, sticks, vending powders": "أكياس صغيرة، أصابع، بودرة لآلات البيع",
   "Dose per cup, speed, your machine": "الجرعة لكل كوب والسرعة وآلتكم",
   "Pouch": "كيس",
   "300 pouches with your sticker": "300 كيس بملصقكم",
@@ -1309,6 +1306,9 @@
   "{text}, {vat}": "{text}، {vat}",
   "500 kg per new product, production from 15 days after the sample is approved": "500 كجم لكل منتج جديد، والإنتاج من 15 يوماً بعد اعتماد العينة",
   "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, production from 15 days after the sample is approved.": "تطوير وإنتاج قواعد مشروبات لعلامتكم في الإمارات. من 500 كجم لكل منتج جديد، والإنتاج من 15 يوماً بعد اعتماد العينة.",
-  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "عينات القواعد الجاهزة مجانية. تكلفة التطوير تعتمد على عدد جولات التذوق. نذكر المبلغ الدقيق في أول رد، قبل بدء أي عمل، ونخصمه من أول طلب إنتاج لكم."
+  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "عينات القواعد الجاهزة مجانية. تكلفة التطوير تعتمد على عدد جولات التذوق. نذكر المبلغ الدقيق في أول رد، قبل بدء أي عمل، ونخصمه من أول طلب إنتاج لكم.",
+  "Syrup bases, chocolate and caramel sauces, fruit purées": "قواعد شراب، صلصات شوكولاتة وكراميل، بيوريه فواكه",
+  "Sachets, sticks, vending bases": "أكياس صغيرة، أصابع، قواعد لآلات البيع",
+  "Base or syrup: the comparison": "القاعدة أم الشراب: المقارنة"
  }
 }

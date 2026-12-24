@@ -15,8 +15,8 @@ export const LAB = [
   { title: "Blended drinks", make: "Frappe, milkshake", choose: "Thickness, coffee or no coffee, how long it holds in the cup" },
   { title: "Cold drinks", make: "Iced tea, lemonades, cordials", choose: "Acidity, sweetness, still or sparkling water" },
   { title: "Foams and toppings", make: "Cold Foam, freeze-dried fruit", choose: "Flavour, density, how long it holds on the drink" },
-  { title: "Syrups, sauces and purées", make: "Powder syrups, chocolate and caramel sauces, fruit purées", choose: "Flavour, sugar, pack size" },
-  { title: "One-cup formats", make: "Sachets, sticks, vending powders", choose: "Dose per cup, speed, your machine" },
+  { title: "Syrups, sauces and purées", make: "Syrup bases, chocolate and caramel sauces, fruit purées", choose: "Flavour, sugar, pack size" },
+  { title: "One-cup formats", make: "Sachets, sticks, vending bases", choose: "Dose per cup, speed, your machine" },
 ] as const;
 
 // Smallest order in the client's own pack, per flavour. A size without one clear figure is not listed.

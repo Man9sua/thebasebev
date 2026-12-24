@@ -822,7 +822,6 @@
   "Halal and HACCP certificates, certificate of origin, invoice and packing list with every shipment.": "ใบรับรอง Halal และ HACCP ใบรับรองแหล่งกำเนิด ใบแจ้งหนี้ และใบรายการบรรจุ มาพร้อมทุกการจัดส่ง",
   "You pay freight for cups, not for water": "คุณจ่ายค่าขนส่งสำหรับจำนวนแก้ว ไม่ใช่สำหรับน้ำ",
   "A syrup is mostly sugar and water. Our pouch holds a dry base, and the café adds the milk or water itself. So one pallet carries more drinks.": "ไซรัปส่วนใหญ่คือน้ำตาลและน้ำ ถุงของเราบรรจุเบสแบบแห้ง คาเฟ่เติมนมหรือน้ำเอง หนึ่งพาเลตจึงบรรทุกเครื่องดื่มได้มากกว่า",
-  "Powder or syrup: the comparison": "ผงหรือไซรัป ตารางเปรียบเทียบ",
   "One pallet of 500 g pouches": "หนึ่งพาเลตของถุง 500 ก.",
   "Cartons": "ลัง",
   "Pouches": "ถุง",
@@ -1063,10 +1062,8 @@
   "Cold Foam, freeze-dried fruit": "Cold Foam ผลไม้ฟรีซดราย",
   "Flavour, density, how long it holds on the drink": "รสชาติ ความหนาแน่น อยู่บนเครื่องดื่มได้นานแค่ไหน",
   "Syrups, sauces and purées": "ไซรัป ซอส และเพียวเร่",
-  "Powder syrups, chocolate and caramel sauces, fruit purées": "ไซรัปแบบผง ซอสช็อกโกแลตและคาราเมล เพียวเร่ผลไม้",
   "Flavour, sugar, pack size": "รสชาติ น้ำตาล ขนาดบรรจุ",
   "One-cup formats": "รูปแบบสำหรับหนึ่งแก้ว",
-  "Sachets, sticks, vending powders": "ซอง สติ๊ก ผงสำหรับตู้อัตโนมัติ",
   "Dose per cup, speed, your machine": "ปริมาณต่อแก้ว ความเร็ว ตู้ของคุณ",
   "Pouch": "ถุง",
   "300 pouches with your sticker": "300 ถุงพร้อมสติกเกอร์ของคุณ",
@@ -1309,6 +1306,9 @@
   "{text}, {vat}": "{text} {vat}",
   "500 kg per new product, production from 15 days after the sample is approved": "500 กก. ต่อสินค้าใหม่หนึ่งรายการ ผลิตได้ตั้งแต่ 15 วันหลังอนุมัติตัวอย่าง",
   "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, production from 15 days after the sample is approved.": "พัฒนาและผลิตเบสเครื่องดื่มให้แบรนด์ของคุณใน UAE ตั้งแต่ 500 กก. ต่อสินค้าใหม่หนึ่งรายการ ผลิตได้ตั้งแต่ 15 วันหลังอนุมัติตัวอย่าง",
-  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "ตัวอย่างเบสสำเร็จรูปฟรี ค่าพัฒนาขึ้นอยู่กับจำนวนรอบการชิม เราแจ้งจำนวนเงินที่แน่นอนในการตอบกลับครั้งแรก ก่อนเริ่มงานใด ๆ และหักออกจากออร์เดอร์ผลิตครั้งแรกของคุณ"
+  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "ตัวอย่างเบสสำเร็จรูปฟรี ค่าพัฒนาขึ้นอยู่กับจำนวนรอบการชิม เราแจ้งจำนวนเงินที่แน่นอนในการตอบกลับครั้งแรก ก่อนเริ่มงานใด ๆ และหักออกจากออร์เดอร์ผลิตครั้งแรกของคุณ",
+  "Syrup bases, chocolate and caramel sauces, fruit purées": "เบสไซรัป ซอสช็อกโกแลตและคาราเมล เพียวเร่ผลไม้",
+  "Sachets, sticks, vending bases": "ซอง สติ๊ก เบสสำหรับตู้อัตโนมัติ",
+  "Base or syrup: the comparison": "เบสหรือไซรัป ตารางเปรียบเทียบ"
  }
 }

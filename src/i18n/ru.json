@@ -822,7 +822,6 @@
   "Halal and HACCP certificates, certificate of origin, invoice and packing list with every shipment.": "Сертификаты Halal и HACCP, сертификат происхождения, инвойс и упаковочный лист с каждой поставкой.",
   "You pay freight for cups, not for water": "Вы платите за перевозку чашек, а не воды",
   "A syrup is mostly sugar and water. Our pouch holds a dry base, and the café adds the milk or water itself. So one pallet carries more drinks.": "Сироп это в основном сахар и вода. В нашем пакете сухая база, а молоко или воду добавляет сама кофейня. Поэтому на одном паллете помещается больше напитков.",
-  "Powder or syrup: the comparison": "Порошок или сироп: сравнение",
   "One pallet of 500 g pouches": "Один паллет пакетов по 500 г",
   "Cartons": "Короба",
   "Pouches": "Пакеты",
@@ -1063,10 +1062,8 @@
   "Cold Foam, freeze-dried fruit": "Cold Foam, сублимированные фрукты",
   "Flavour, density, how long it holds on the drink": "Вкус, плотность, сколько держится на напитке",
   "Syrups, sauces and purées": "Сиропы, соусы и пюре",
-  "Powder syrups, chocolate and caramel sauces, fruit purées": "Сиропы в порошке, шоколадный и карамельный соусы, фруктовые пюре",
   "Flavour, sugar, pack size": "Вкус, сахар, размер упаковки",
   "One-cup formats": "Форматы на одну чашку",
-  "Sachets, sticks, vending powders": "Саше, стики, порошки для вендинга",
   "Dose per cup, speed, your machine": "Доза на чашку, скорость, ваш аппарат",
   "Pouch": "Пакет",
   "300 pouches with your sticker": "300 пакетов с вашей наклейкой",
@@ -1309,6 +1306,9 @@
   "{text}, {vat}": "{text}, {vat}",
   "500 kg per new product, production from 15 days after the sample is approved": "500 кг на новый продукт, производство от 15 дней после одобрения образца",
   "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, production from 15 days after the sample is approved.": "Разработка и производство баз для напитков под вашим брендом в ОАЭ. От 500 кг на каждый новый продукт, производство от 15 дней после одобрения образца.",
-  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "Образцы готовых баз бесплатны. Стоимость разработки зависит от числа дегустаций. Точную сумму называем в первом ответе, до начала работ, и засчитываем её в первый производственный заказ."
+  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "Образцы готовых баз бесплатны. Стоимость разработки зависит от числа дегустаций. Точную сумму называем в первом ответе, до начала работ, и засчитываем её в первый производственный заказ.",
+  "Syrup bases, chocolate and caramel sauces, fruit purées": "Базы для сиропов, шоколадный и карамельный соусы, фруктовые пюре",
+  "Sachets, sticks, vending bases": "Саше, стики, базы для вендинга",
+  "Base or syrup: the comparison": "База или сироп: сравнение"
  }
 }

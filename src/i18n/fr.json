@@ -822,7 +822,6 @@
   "Halal and HACCP certificates, certificate of origin, invoice and packing list with every shipment.": "Certificats Halal et HACCP, certificat d'origine, facture et liste de colisage avec chaque expédition.",
   "You pay freight for cups, not for water": "Vous payez le fret pour des tasses, pas pour de l'eau",
   "A syrup is mostly sugar and water. Our pouch holds a dry base, and the café adds the milk or water itself. So one pallet carries more drinks.": "Un sirop, c'est surtout du sucre et de l'eau. Notre sachet contient une base sèche, et le café ajoute lui-même le lait ou l'eau. Une palette transporte donc plus de boissons.",
-  "Powder or syrup: the comparison": "Poudre ou sirop : la comparaison",
   "One pallet of 500 g pouches": "Une palette de sachets de 500 g",
   "Cartons": "Cartons",
   "Pouches": "Sachets",
@@ -1063,10 +1062,8 @@
   "Cold Foam, freeze-dried fruit": "Cold Foam, fruits lyophilisés",
   "Flavour, density, how long it holds on the drink": "Saveur, densité, tenue sur la boisson",
   "Syrups, sauces and purées": "Sirops, sauces et purées",
-  "Powder syrups, chocolate and caramel sauces, fruit purées": "Sirops en poudre, sauces chocolat et caramel, purées de fruits",
   "Flavour, sugar, pack size": "Saveur, sucre, taille du conditionnement",
   "One-cup formats": "Formats pour une tasse",
-  "Sachets, sticks, vending powders": "Sachets, sticks, poudres pour vending",
   "Dose per cup, speed, your machine": "Dose par tasse, rapidité, votre machine",
   "Pouch": "Sachet",
   "300 pouches with your sticker": "300 sachets avec votre étiquette",
@@ -1309,6 +1306,9 @@
   "{text}, {vat}": "{text}, {vat}",
   "500 kg per new product, production from 15 days after the sample is approved": "500 kg par nouveau produit, production à partir de 15 jours après validation de l'échantillon",
   "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, production from 15 days after the sample is approved.": "Développement et production de bases de boissons pour votre marque aux EAU. À partir de 500 kg par nouveau produit, production à partir de 15 jours après validation de l'échantillon.",
-  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "Les échantillons des bases prêtes sont gratuits. Le coût du développement dépend du nombre de dégustations. Nous donnons le montant exact dans la première réponse, avant tout travail, et le déduisons de votre première commande de production."
+  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "Les échantillons des bases prêtes sont gratuits. Le coût du développement dépend du nombre de dégustations. Nous donnons le montant exact dans la première réponse, avant tout travail, et le déduisons de votre première commande de production.",
+  "Syrup bases, chocolate and caramel sauces, fruit purées": "Bases de sirop, sauces chocolat et caramel, purées de fruits",
+  "Sachets, sticks, vending bases": "Sachets, sticks, bases pour vending",
+  "Base or syrup: the comparison": "Base ou sirop : la comparaison"
  }
 }

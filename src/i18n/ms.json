@@ -822,7 +822,6 @@
   "Halal and HACCP certificates, certificate of origin, invoice and packing list with every shipment.": "Sijil Halal dan HACCP, sijil asal, invois dan senarai pembungkusan bagi setiap penghantaran.",
   "You pay freight for cups, not for water": "Anda bayar pengangkutan untuk cawan, bukan untuk air",
   "A syrup is mostly sugar and water. Our pouch holds a dry base, and the café adds the milk or water itself. So one pallet carries more drinks.": "Sirap kebanyakannya gula dan air. Pek kami mengandungi bes kering, dan kafe sendiri menambah susu atau air. Jadi satu palet membawa lebih banyak minuman.",
-  "Powder or syrup: the comparison": "Serbuk atau sirap: perbandingan",
   "One pallet of 500 g pouches": "Satu palet pek 500 g",
   "Cartons": "Kotak",
   "Pouches": "Pek",
@@ -1063,10 +1062,8 @@
   "Cold Foam, freeze-dried fruit": "Cold Foam, buah kering beku",
   "Flavour, density, how long it holds on the drink": "Perisa, ketumpatan, tempoh tahan di atas minuman",
   "Syrups, sauces and purées": "Sirap, sos dan puri",
-  "Powder syrups, chocolate and caramel sauces, fruit purées": "Sirap serbuk, sos coklat dan karamel, puri buah",
   "Flavour, sugar, pack size": "Perisa, gula, saiz pek",
   "One-cup formats": "Format satu cawan",
-  "Sachets, sticks, vending powders": "Sachet, stik, serbuk mesin layan diri",
   "Dose per cup, speed, your machine": "Sukatan setiap cawan, kelajuan, mesin anda",
   "Pouch": "Pek",
   "300 pouches with your sticker": "300 pek dengan pelekat anda",
@@ -1309,6 +1306,9 @@
   "{text}, {vat}": "{text}, {vat}",
   "500 kg per new product, production from 15 days after the sample is approved": "500 kg bagi setiap produk baharu, pengeluaran dari 15 hari selepas sampel diluluskan",
   "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, production from 15 days after the sample is approved.": "Pembangunan dan pengeluaran bes minuman untuk jenama anda di UAE. Dari 500 kg bagi setiap produk baharu, pengeluaran dari 15 hari selepas sampel diluluskan.",
-  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "Sampel bes siap adalah percuma. Kos pembangunan bergantung pada bilangan sesi rasa. Kami nyatakan jumlah tepat dalam balasan pertama, sebelum kerja bermula, dan menolaknya daripada pesanan pengeluaran pertama anda."
+  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "Sampel bes siap adalah percuma. Kos pembangunan bergantung pada bilangan sesi rasa. Kami nyatakan jumlah tepat dalam balasan pertama, sebelum kerja bermula, dan menolaknya daripada pesanan pengeluaran pertama anda.",
+  "Syrup bases, chocolate and caramel sauces, fruit purées": "Bes sirap, sos coklat dan karamel, puri buah",
+  "Sachets, sticks, vending bases": "Sachet, stik, bes mesin layan diri",
+  "Base or syrup: the comparison": "Bes atau sirap: perbandingan"
  }
 }
