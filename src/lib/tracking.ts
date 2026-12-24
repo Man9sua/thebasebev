@@ -116,6 +116,7 @@ function analyticsFormType(form: HTMLFormElement, type: LeadFormType, product?: 
     case "order":
       return "order";
     case "careers":
+    case "newsletter":
       return null;
   }
 }
