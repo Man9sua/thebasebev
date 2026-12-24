@@ -2,6 +2,8 @@ import type { BlogProductCardData } from "@/components/resources/BlogProductCard
 import type { BlogProductRef } from "@/data/blog";
 import { getShopProduct } from "@/data/shop";
 import { getShopPackLabel } from "@/lib/shop-payment";
+import { SKU_CONTENT } from "@/content/products";
+import { skuFront } from "@/lib/sku-front";
 
 type ProductInfo = {
   name: string;
@@ -58,10 +60,29 @@ const PRODUCTS: Readonly<Record<string, ProductInfo>> = {
   },
 };
 
+// Every other flavour gets a card from the catalogue once its own pack front exists:
+// the product page, the pack, and the dose and cups per pack from its product file.
+function catalogueCard(ref: BlogProductRef): BlogProductCardData | null {
+  const sku = SKU_CONTENT.find((item) => item.line === ref.slug && item.flavour === ref.flavor);
+  const front = skuFront(ref.slug, ref.flavor);
+  if (!sku || !front) return null;
+  const { dose, cupsPerPack } = sku.numbers;
+  const line = [dose && `Dose: ${dose}`, cupsPerPack && `${cupsPerPack} per pack`].filter(Boolean).join(". ");
+  return {
+    slug: ref.slug,
+    flavor: ref.flavor,
+    name: sku.name,
+    pack: getShopPackLabel(ref.slug, ref.flavor) ?? sku.pack,
+    line: line ? `${line}.` : sku.description[0] ?? "",
+    route: `${sku.lineRoute}/${sku.slug}`,
+    image: { src: front, alt: `${sku.name}, ${sku.pack}` },
+  };
+}
+
 export function blogProductCard(ref: BlogProductRef): BlogProductCardData | null {
   const info = PRODUCTS[`${ref.slug}/${ref.flavor}`];
   const product = getShopProduct(ref.slug);
-  if (!info || !product) return null;
+  if (!info || !product) return catalogueCard(ref);
   return {
     slug: ref.slug,
     flavor: ref.flavor,
@@ -74,5 +95,5 @@ export function blogProductCard(ref: BlogProductRef): BlogProductCardData | null
 }
 
 export function hasBlogProductCard(ref: BlogProductRef) {
-  return Boolean(PRODUCTS[`${ref.slug}/${ref.flavor}`]);
+  return Boolean(PRODUCTS[`${ref.slug}/${ref.flavor}`]) || catalogueCard(ref) !== null;
 }
