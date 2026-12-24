@@ -917,3 +917,26 @@
     font-size: 1rem;
   }
 }
+
+/* Fixes after launch: site-wide button styles squashed the quick reads; wide cards drew a small glass */
+.quickReads .quickRead {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+.quickReads .quickCircle {
+  flex: 0 0 auto;
+}
+
+.post[data-variant="featured"] .art img,
+.post[data-variant="featured"] .art [aria-hidden="true"],
+.post[data-variant="wide"] .art img,
+.post[data-variant="wide"] .art [aria-hidden="true"] {
+  --glass-width: min(78cqw, 84cqh / var(--glass-ratio));
+}
