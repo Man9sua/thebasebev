@@ -141,7 +141,7 @@ export function isAmount(value: string) {
   return value.trim() === "" || parseAmount(value) !== null;
 }
 
-export const aed = (value: number) => `${value.toFixed(2)} AED`;
+export const aed = (value: number) => `AED ${value.toFixed(2)}`;
 
 export function lineCost(row: Row): number {
   return num(row.pack) ? (num(row.price) / num(row.pack)) * num(row.use) : 0;
@@ -189,7 +189,7 @@ export function calculate(s: CalcInput) {
   };
 }
 
-export const wholeAed = (value: number) => `${(Math.round(value) || 0).toLocaleString("en-US")} AED`;
+export const wholeAed = (value: number) => `AED ${(Math.round(value) || 0).toLocaleString("en-US")}`;
 export const signed = (value: number, text: string) => `${value >= 0 ? "+" : ""}${text}`;
 
 let addedRows = 0;

@@ -70,7 +70,7 @@ export const SEGMENTS: readonly Segment[] = [
       { title: "Print the recipe cards", text: "Doses for your cup sizes, ready for the team." },
       { title: "Order online", text: `From one pack. ${delivery}.` },
     ],
-    proofTitle: `Used in ${SITE_FACTS.pointsOfSale.toLocaleString("en-US")}+ points of sale`,
+    proofTitle: `Used in ${SITE_FACTS.pointsOfSale}+ points of sale`,
     proofText: "Made in our own factory in the UAE. Come and make the drinks yourself before you order.",
     cards: [
       { title: "Count the cup", gets: ["Base, milk, cup and lid in one sum", "Margin at your menu price", "Nothing is sent to us"], link: { label: "Open the calculator", href: "/resources/tools" } },
@@ -119,7 +119,7 @@ export const SEGMENTS: readonly Segment[] = [
       { title: "Test in one outlet", text: "Compare the time, the taste and the cost of a cup with what you serve today." },
       { title: "Open it everywhere", text: "Recipe cards, training and one delivery plan for the property." },
     ],
-    proofTitle: `Used in ${SITE_FACTS.pointsOfSale.toLocaleString("en-US")}+ points of sale`,
+    proofTitle: `Used in ${SITE_FACTS.pointsOfSale}+ points of sale`,
     proofText: "Come and taste the drinks at our bar, with your food and beverage team.",
     cards: [
       { title: "Purchasing and quality", gets: [`${SPEC_COUNT} specifications with allergens`, `${SITE_FACTS.certificates.join(", ")} certificates`, "One factory, from one pack to a full pallet"], link: { label: "Open the specifications", href: "/downloads" } },
@@ -167,7 +167,7 @@ export const SEGMENTS: readonly Segment[] = [
       { title: "Train the floor team", text: "Recipe cards with doses for your glasses. One short session is enough." },
       { title: "Order online", text: `From one pack. ${delivery}.` },
     ],
-    proofTitle: `Used in ${SITE_FACTS.pointsOfSale.toLocaleString("en-US")}+ points of sale`,
+    proofTitle: `Used in ${SITE_FACTS.pointsOfSale}+ points of sale`,
     proofText: "Made in our own factory in the UAE. Come with your chef or manager and taste the drinks with your food.",
     cards: [
       { title: "Build the drinks menu", gets: ["Drinks your team can make with a spoon and a shaker", "Your name and logo on the cards", "A link to send to the team"], link: { label: "Open the menu builder", href: "/my-menu" } },
@@ -216,7 +216,7 @@ export const SEGMENTS: readonly Segment[] = [
     briefTitle: "Tell us about your shop",
     proofTitle: "The drinks guests already know from cafés",
     outside: { label: "See the packs in our shop for home: thebasestore.online", href: "https://thebasestore.online/" },
-    proofText: `Our bases are used in ${SITE_FACTS.pointsOfSale.toLocaleString("en-US")}+ points of sale. A shopper who liked the drink in a café finds the same taste on your shelf.`,
+    proofText: `Our bases are used in ${SITE_FACTS.pointsOfSale}+ points of sale. A shopper who liked the drink in a café finds the same taste on your shelf.`,
     cards: [
       { title: "For a café with a till shelf", gets: ["Guests take the café drink home", "No extra staff", "Extra revenue from each guest"], link: { label: "See the At Home line", href: "/at-home" } },
       { title: "For a supermarket or online shop", gets: ["Specifications for the listing", `${SITE_FACTS.certificates.join(", ")} certificates`, "Catalogue with every product"], link: { label: "Open the specifications", href: "/downloads" } },

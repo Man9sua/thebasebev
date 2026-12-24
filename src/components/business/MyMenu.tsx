@@ -160,7 +160,7 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
         </section>
 
         <div className={styles.actions}>
-          <button type="button" className={`${base.act} ${base.dark}`} disabled={!cards.length} onClick={() => window.print()} data-track="menu_print">{cards.length ? `Print ${cards.length} ${cards.length === 1 ? "card" : "cards"}` : "Choose a drink first"}</button>
+          {cards.length > 0 && <button type="button" className={`${base.act} ${base.dark}`} onClick={() => window.print()} data-track="menu_print">Print {cards.length} {cards.length === 1 ? "card" : "cards"}</button>}
           {cards.length > 0 && <button type="button" className={`${base.act} ${base.light}`} onClick={sendToTeam} data-track="menu_share">Send to your team on WhatsApp</button>}
           {cards.length > 0 && <button type="button" className={`${base.act} ${base.light}`} onClick={() => void copy()} data-track="menu_share">Copy the link</button>}
         </div>

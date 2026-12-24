@@ -74,7 +74,7 @@ export function buildMenu(drinks: readonly MenuDrink[], have: readonly Tool[], m
 
 export const TEMPLATES = ["clean", "dark", "colour"] as const;
 export type Template = (typeof TEMPLATES)[number];
-export const COLOURS = ["#111111", "#e11d2a", "#2f7d4f", "#2a4fb5", "#7a4a2b", "#6b3fa0"] as const;
+export const COLOURS = ["#111111", "#e3141b", "#2f7d4f", "#2a4fb5", "#7a4a2b", "#6b3fa0"] as const;
 
 export type MenuState = { picked: readonly string[]; cafe: string; template: Template; colour: number; have: readonly Tool[] };
 export const EMPTY_MENU: MenuState = { picked: [], cafe: "", template: "clean", colour: 0, have: TOOLS.map((tool) => tool.id) };

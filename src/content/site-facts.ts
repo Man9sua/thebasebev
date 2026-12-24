@@ -47,8 +47,8 @@ export const SITE_FACTS = {
 
   // One delivery text for the whole site (shop, product pages, FAQ).
   delivery: {
-    timing: "Orders placed on weekdays are delivered the next day. Weekend orders are delivered in 1–2 days.",
-    uae: `UAE delivery ${UAE_DELIVERY_FEE_LABEL}, free on product orders from ${UAE_FREE_DELIVERY_FROM_LABEL}. Orders placed on weekdays are delivered the next day, weekend orders in 1–2 days.`,
+    timing: "Orders placed on weekdays are delivered the next day. Weekend orders are delivered in 1 to 2 days.",
+    uae: `UAE delivery ${UAE_DELIVERY_FEE_LABEL}, free on product orders from ${UAE_FREE_DELIVERY_FROM_LABEL}. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.`,
   },
 
   showroom: {

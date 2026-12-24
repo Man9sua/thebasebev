@@ -272,7 +272,7 @@ html :global(.tbb) .page .title {
   white-space: nowrap;
   height: 44px;
   padding: 0 20px;
-  border-radius: 22px;
+  border-radius: 999px;
   border: 1.5px dashed var(--calc-chip-line);
   background: transparent;
   font-size: 14px;
@@ -628,15 +628,13 @@ html :global(.tbb) .page .title {
 }
 
 .download {
-  height: 60px;
+  height: 52px;
   border: 0;
-  border-radius: 30px;
+  border-radius: 999px;
   background: var(--calc-ink);
   color: #ffffff;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: var(--tbb-font-weight-button);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   white-space: nowrap;
   transition: background 0.15s ease;
 }

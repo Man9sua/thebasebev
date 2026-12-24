@@ -54,7 +54,7 @@ export function AboutPage() {
           <h2 id="about-founder">Our founder started as a barista</h2>
           <p>I know the bar from the inside. At a busy hour the same drink, made by three people, can come out three different ways.</p>
           <p>So we moved the recipe from the barista&apos;s memory into the pouch. Matcha is 20 g of base, 200 ml of milk and 30 seconds.</p>
-          <p>Today The Base is in {SITE_FACTS.countries} countries and {SITE_FACTS.pointsOfSale.toLocaleString("en-US")}+ points of sale.</p>
+          <p>Today The Base is in {SITE_FACTS.countries} countries and {SITE_FACTS.pointsOfSale}+ points of sale.</p>
           <p className={styles.signed}><strong>Azamat Zhumagul</strong><span>Founder, The Base Beverage</span></p>
         </div>
       </section>

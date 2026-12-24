@@ -184,7 +184,7 @@ export function ToolsPage() {
                       onChange={(value) => updateRow(row.id, "use", value)}
                     />
                     <div className={styles.tail}>
-                      <span className={styles.lineCost} aria-label={`${label}: ${T.cost} ${lineCost(row).toFixed(2)} AED`}>
+                      <span className={styles.lineCost} aria-label={`${label}: ${T.cost} AED ${lineCost(row).toFixed(2)}`}>
                         {lineCost(row).toFixed(2)}
                       </span>
                       <button
