@@ -137,3 +137,30 @@
     flex: 1 1 100%;
   }
 }
+
+/* Fixes after launch: in the side column the form kept a 20rem flex basis as height, and site-wide button styles hid the red button */
+.box:not([data-variant="band"]) .copy,
+.box:not([data-variant="band"]) .form {
+  flex: 0 0 auto;
+}
+
+.box .consent {
+  order: 2;
+}
+
+.box .button {
+  flex: 1 1 100%;
+  order: 3;
+  min-height: 2.75rem !important;
+  border: 0 !important;
+  background: var(--tbb-rd-red) !important;
+  color: #fff !important;
+}
+
+.box .button:hover {
+  background: var(--tbb-rd-red-dark) !important;
+}
+
+.box[data-variant="band"] .button {
+  flex: 0 0 auto;
+}
