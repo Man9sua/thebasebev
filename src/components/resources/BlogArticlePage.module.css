@@ -803,3 +803,10 @@
 .layout:not([data-has-products="true"]) { grid-template-columns: minmax(0, 1fr); }
 .faqBlock { margin-top: clamp(2rem, 4vw, 3rem); padding: 0 !important; background: none !important; }
 .faqBlock > div { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
+
+.byline strong a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--blog-line, #b9b2ac);
+  text-underline-offset: 4px;
+}
