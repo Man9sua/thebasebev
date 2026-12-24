@@ -6,23 +6,25 @@ topic: product
 published: 2026-12-13
 cover: /images/hero-frappe.webp
 coverAlt: Blended frappe in a tall glass with a creamy topping
+products: frappe/Salted Caramel, cream-latte/Salty Caramel Sunset
+modified: 2026-12-24
 ---
 
 Salted caramel drinks for cafés work best when caramel is an accent on a standard base, not a separate recipe. Use **15 to 20 g of caramel sauce per drink**, keep the base dose unchanged, and stop at two flavour accents. The three builds below cover a hot chocolate, an espresso drink and a blended drink, so one sauce serves the whole winter menu.
 
-## Why is caramel still worth a menu slot?
+## Why caramel still earns a menu slot
 
 Caramel is the lowest risk flavour you can add. Industry analysis from Toast ranks it as [the most popular coffee flavour](https://pos.toasttab.com/blog/on-the-line/what-coffee-flavors-are-popular), and menu data from Tastewise puts caramel on [28% of coffee menus](https://tastewise.io/blog/coffee-trends), alongside mocha. Seasonal ordering points the same way: caramel, apple and cinnamon were the most ordered autumn flavours on a large US delivery platform in 2026, [according to Axios](https://www.axios.com/2026/08/31/pumpkin-spice-apple-caramel-starbucks).
 
 For a café, the practical point is pairing. Caramel and salted caramel sit on the recommended pairing list for three of the most used bases: **chocolate, frappe and RAF**. That means one caramel SKU can carry hot, espresso and blended drinks without new training.
 
-## How much caramel sauce goes in one drink?
+## How much caramel sauce goes in one drink
 
-- **Standard dose:** 15 to 20 g per drink, around the glass or on top.
-- **Yield:** 1 kg of sauce covers roughly 50 to 66 drinks at that dose.
-- **Two accent rule:** base plus a maximum of two flavour accents. Caramel and biscuit is fine. Caramel, biscuit and hazelnut is one too many.
-- **Headroom:** leave 10 to 20 ml at the top of the cup. Sauce adds volume, so trim milk rather than overfill.
-- **Weigh it:** a free poured drizzle can double the dose and the sweetness.
+- Standard dose: 15 to 20 g per drink, around the glass or on top.
+- Yield: 1 kg of sauce covers roughly 50 to 66 drinks at that dose.
+- Two accent rule: base plus a maximum of two flavour accents. Caramel and biscuit is fine. Caramel, biscuit and hazelnut is one too many.
+- Headroom: leave 10 to 20 ml at the top of the cup. Sauce adds volume, so trim milk rather than overfill.
+- Weigh it: a free poured drizzle can double the dose and the sweetness.
 
 ## Build 1: Salted caramel hot chocolate (8 oz)
 
@@ -58,15 +60,11 @@ The [RAF base](/raf-coffee) contains no coffee; the barista adds fresh espresso.
 
 This build is lighter than the standard [frappe](/frappe) card (35 g base, 200 ml milk, 150 g ice in a 14 oz cup) because it is sized for 12 oz and carries a topping. For the crown, whip [topping](/topping) at the standard ratio of 50 g to 250 ml milk (1:5).
 
-## What goes wrong with caramel drinks?
+## What goes wrong with caramel drinks
 
-- **Overfill.** Sauce added on top of a full standard recipe pushes an 8 oz cup past the rim.
-- **Too many accents.** Caramel works as one of two flavours, not one of four.
-- **Sweetness creep.** Caramel on a sweet base with extra syrup reads as dessert. Keep the sauce to the dose and skip added syrup.
-
-## Where The Base fits
-
-The Base makes dry beverage bases in its own factory in the UAE, including the chocolate, RAF and frappe bases and the topping used above. The range covers 600+ flavours across 24 product lines and is Halal, HACCP and ISO 22000 certified. There is no minimum order, lead time starts from 15 days, and samples are free. The team also develops signature drinks and helps with menu development for cafés and chains.
+- Overfill. Sauce added on top of a full standard recipe pushes an 8 oz cup past the rim.
+- Too many accents. Caramel works as one of two flavours, not one of four.
+- Sweetness creep. Caramel on a sweet base with extra syrup reads as dessert. Keep the sauce to the dose and skip added syrup.
 
 ## FAQ
 

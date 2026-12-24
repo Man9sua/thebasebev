@@ -6,6 +6,8 @@ topic: economics
 published: 2026-12-21
 cover: /images/hero-raf-coffee.webp
 coverAlt: A hot RAF coffee in a cup on a bar counter
+products: frappe/Coffee, chocolate/Hot Chocolate
+modified: 2026-12-24
 ---
 
 A coffee kiosk drink menu works best with 6 to 8 drinks built from as few bases as possible: one espresso machine, one blender, one shaker and a short shelf of dry bases. The menu below runs 7 drinks, each from one dry base with its dose taken from our bar standard, and two of the cold drinks need no milk at all. That keeps the fridge small, the queue short and the stock count simple.

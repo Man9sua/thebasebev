@@ -210,6 +210,16 @@ html .tbb [data-chip] {
   white-space: nowrap;
 }
 
+/* On a phone a chip is pressed with a thumb: 44 px, the size of the header icons. */
+@media (max-width: 767px) {
+  html .tbb button[aria-pressed],
+  html .tbb [data-chip] {
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 16px !important;
+  }
+}
+
 html .tbb button[aria-pressed="true"],
 html .tbb [data-chip][data-active] {
   border-color: var(--ds-ink) !important;
@@ -249,4 +259,10 @@ html .tbb [data-chip][data-active] {
    15 px; on a phone every field is 16. */
 @media (max-width: 767px) {
   html .tbb :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) { font-size: 16px; }
+}
+
+/* Breadcrumbs look the same on every page; on a phone a thumb gets 44 px to press each link. */
+@media (max-width: 767px) {
+  html .tbb nav[aria-label="Breadcrumb"] a { position: relative; }
+  html .tbb nav[aria-label="Breadcrumb"] a::after { position: absolute; inset: -12px -4px; content: ""; }
 }

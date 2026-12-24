@@ -6,6 +6,8 @@ topic: compliance
 published: 2026-12-20
 cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup on a café counter
+products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
+modified: 2026-12-24
 ---
 
 A drink powder sold in the UAE needs a label in Arabic, or in Arabic and English, with the product name, ingredients, country of origin, storage conditions, instructions for use and nutrition information. Production and expiry dates must be printed on the original label, not added later on a sticker. For a café or distributor, the label check takes 5 minutes per SKU and prevents stock being held at the port or pulled from a shelf during an inspection.

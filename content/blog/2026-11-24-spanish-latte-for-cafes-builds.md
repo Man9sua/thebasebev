@@ -6,21 +6,23 @@ topic: product
 published: 2026-11-24
 cover: /images/hero-cream-latte.webp
 coverAlt: A creamy latte in a glass with layers of espresso and milk on a café counter
+products: raf-coffee/Spanish Peach, cream-latte/Vanilla Sky
+modified: 2026-12-24
 ---
 
 A Spanish latte is an espresso drink made with milk and sweetened condensed milk, served hot or iced. It is sweeter and creamier than a regular latte and is one of the best selling coffee drinks in the UAE and Saudi Arabia. A café can run the classic condensed milk version, or build sweet variations on a dry Raf base with one weighed dose.
 
-## What is a Spanish latte?
+## What a Spanish latte is
 
 Despite the name, the drink is not a Spanish tradition. Coffee professionals in Saudi Arabia describe it as [a twist on Vietnamese coffee](https://perfectdailygrind.com/2020/04/what-is-a-spanish-latte/), and it became a menu staple across the Gulf because it is easy to serve over ice. In the UAE, [The National](https://www.thenationalnews.com/lifestyle/food/the-third-wave-of-emirati-coffee-culture-1.754465) describes it as a double shot of espresso with milk and **25 to 45 g of condensed milk**.
 
 What separates it from a latte:
 
-1. **Sweetener:** condensed milk instead of plain milk or syrup.
-2. **Texture:** thicker and creamier, because condensed milk adds body as well as sugar.
-3. **Serve:** hot or iced. In the Gulf the iced version is often the bigger seller.
+1. Sweetener: condensed milk instead of plain milk or syrup.
+2. Texture: thicker and creamier, because condensed milk adds body as well as sugar.
+3. Serve: hot or iced. In the Gulf the iced version is often the bigger seller.
 
-## How do you make a classic Spanish latte?
+## How to make a classic Spanish latte
 
 1. Weigh **25 to 45 g** condensed milk into the cup. Fix one number for your menu and keep it on the recipe card.
 2. Pull a **double espresso** over the condensed milk and stir until dissolved.
@@ -30,7 +32,7 @@ What separates it from a latte:
 
 The weak point at the bar is the condensed milk. It is sticky, hard to measure by eye, and the dose drifts between baristas, so the same drink can vary widely in sweetness from shift to shift.
 
-## Can you make a Spanish latte with a dry base?
+## Spanish latte with a dry base
 
 Yes. A [Raf base](/raf-coffee) carries sweetness and creamy body in one powder and contains no coffee, so the barista still adds fresh espresso. It replaces the condensed milk step with one weighed dose. Our bases are medium sweet, work with plant milk and can be served iced.
 
@@ -63,15 +65,11 @@ A layered iced latte with a tart fruit note. Pomegranate is one of the strongest
 
 To keep the drink on one weighed powder, the syrup can be swapped for a pomegranate Raf base.
 
-## Which flavours work in a Spanish latte?
+## Flavours that work in a Spanish latte
 
 Our flavour card lists **caramel, pistachio, banana, pomegranate, peach and cherry** as the best accents for Raf based drinks. Keep to **two flavour accents per drink** at most, so the espresso stays present.
 
 A practical menu has three options: a classic Spanish latte, one nut or caramel version and one fruit version that changes with the season.
-
-## Where The Base fits
-
-The Base makes dry beverage bases in its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The [Raf](/raf-coffee) and [Cream Latte](/cream-latte) lines contain no coffee: the barista adds fresh espresso and the café keeps control of its coffee. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days and samples are free. For chains, the team develops signature drinks and custom bases and helps with menu development.
 
 ## FAQ
 

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const COLOUR_WARNING = "This product contains colours that may have an adverse effect on activity and attention in children.";
-const STORAGE = "Cool, dry place below 25°C, away from sunlight. Close the pack tightly after use.";
+const STORAGE = "Cool, dry place below 25 °C, away from sunlight. Close the pack tightly after use.";
 const { items } = JSON.parse(fs.readFileSync("content/lab-specs.json", "utf8"));
 // 500 g pouches only: the same warehouse numbers as SITE_FACTS.pallet.
 const CARTON = { unitsPerCarton: 20, cartonWeight: "10.85 kg", cartonSize: "357 × 257 × 275 mm", pallet: "54 cartons, 1,080 packs" };

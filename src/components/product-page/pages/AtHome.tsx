@@ -33,7 +33,7 @@ export function AtHomePage({ product }: ProductPageProps) {
           </div>
           <div className={local.tillCards}>
             {[
-              { title: "For guests", text: "Take the café drink home. One pouch makes 5–10 drinks." },
+              { title: "For guests", text: "Take the café drink home. One pouch makes 5 to 10 drinks." },
               { title: "For your café", text: "A shelf next to the till. No extra staff, extra revenue per guest." },
               { title: "Display kit", text: "Ask your distributor about shelf stands and price cards." },
             ].map((card) => (

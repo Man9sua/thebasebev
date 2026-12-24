@@ -13,7 +13,7 @@ export type Segment = {
   crumb: string;
   h1: string;
   lead: string;
-  image: "hot" | "cold" | "syrups" | "own";
+  image: "hot" | "cold" | "syrups" | "own" | "restaurant";
   imageAlt: string;
   problemsTitle: string;
   problems: readonly { title: string; answer: string; proof: string }[];
@@ -25,6 +25,10 @@ export type Segment = {
   start: readonly { title: string; text: string }[];
   proofTitle: string;
   proofText: string;
+  /** Another site of ours that belongs in the proof, such as the shop for home buyers. */
+  outside?: { label: string; href: string };
+  /** The heading of the form and the label of the button that leads to it. */
+  briefTitle?: string;
   cards: readonly { title: string; gets: readonly string[]; link: { label: string; href: string } }[];
   faq: readonly { q: string; a: string }[];
 };
@@ -66,7 +70,7 @@ export const SEGMENTS: readonly Segment[] = [
       { title: "Print the recipe cards", text: "Doses for your cup sizes, ready for the team." },
       { title: "Order online", text: `From one pack. ${delivery}.` },
     ],
-    proofTitle: `Used in ${SITE_FACTS.pointsOfSale.toLocaleString("en-US")}+ points of sale`,
+    proofTitle: `Used in ${SITE_FACTS.pointsOfSale}+ points of sale`,
     proofText: "Made in our own factory in the UAE. Come and make the drinks yourself before you order.",
     cards: [
       { title: "Count the cup", gets: ["Base, milk, cup and lid in one sum", "Margin at your menu price", "Nothing is sent to us"], link: { label: "Open the calculator", href: "/resources/tools" } },
@@ -115,7 +119,7 @@ export const SEGMENTS: readonly Segment[] = [
       { title: "Test in one outlet", text: "Compare the time, the taste and the cost of a cup with what you serve today." },
       { title: "Open it everywhere", text: "Recipe cards, training and one delivery plan for the property." },
     ],
-    proofTitle: `Used in ${SITE_FACTS.pointsOfSale.toLocaleString("en-US")}+ points of sale`,
+    proofTitle: `Used in ${SITE_FACTS.pointsOfSale}+ points of sale`,
     proofText: "Come and taste the drinks at our bar, with your food and beverage team.",
     cards: [
       { title: "Purchasing and quality", gets: [`${SPEC_COUNT} specifications with allergens`, `${SITE_FACTS.certificates.join(", ")} certificates`, "One factory, from one pack to a full pallet"], link: { label: "Open the specifications", href: "/downloads" } },
@@ -127,6 +131,104 @@ export const SEGMENTS: readonly Segment[] = [
       { q: "Do the powders work in our vending and breakfast machines?", a: "The vending line is made for machines and mixes with hot water. Tell us the model and we test the dose with you." },
       { q: "Which certificates do you have?", a: `${SITE_FACTS.certificates.join(", ")}. Made in our own factory in the UAE.` },
       { q: "Do you supply hotels outside the UAE?", a: `Yes, we supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
+    ],
+  },
+  {
+    route: "/for-restaurants",
+    id: "rs",
+    crumb: "For restaurants",
+    h1: "Drink ingredients for restaurants",
+    lead: "Lemonades, mocktails, iced tea and hot drinks without a bartender on shift. A waiter makes them from a dry base and water, the same way every time.",
+    image: "restaurant",
+    imageAlt: "The Base Cordial and Iced Tea pouches with a cordial and an iced tea over ice",
+    problemsTitle: "What a restaurant asks us first",
+    problems: [
+      { title: "There is no bartender on every shift", answer: "A lemonade is a dose of base, sparkling water and ice. Anyone on the floor makes it after one training.", proof: "Cordial: 15 g of base, 150 ml of sparkling water" },
+      { title: "Fresh fruit and mint go in the bin", answer: "The taste is in a dry base that stays on the shelf. Fresh fruit becomes a garnish, not the stock the drink depends on.", proof: "Shelf life 18 months, below 25 °C" },
+      { title: "Service is slow at a full hall", answer: "There is nothing to juice, muddle or brew. The drink is ready while the table is still reading the menu.", proof: "Iced tea dissolves in cold water" },
+      { title: "The drinks menu is water, juice and cola", answer: "Mocktails without alcohol, iced teas and fruit teas give the guest a reason to order a second glass.", proof: "Recipes come with every sample" },
+      { title: "Guests ask for coffee and tea after the meal", answer: "Tea in 1 g sachets, karak and hot chocolate from one base, with no extra machine in the kitchen.", proof: "One sachet, one cup" },
+      { title: "I want to taste before I pay", answer: "Samples are free. Or make the drinks yourself at the bar of our showroom in Dubai.", proof: `Showroom: ${SITE_FACTS.showroom.hoursSentence}` },
+    ],
+    linesTitle: "Six lines most restaurants start with",
+    linesNote: "One product of each line as an example. Price of a pack includes VAT.",
+    lines: [
+      { line: "cordial", use: "Lemonades and mocktails without alcohol" },
+      { line: "iced-tea", use: "Iced tea without brewing" },
+      { line: "jam", use: "Fruit tea, hot or over ice" },
+      { line: "tea", use: "Tea after the meal, 1 g sachets" },
+      { line: "chocolate", use: "Hot chocolate and dessert drinks" },
+      { line: "topping", use: "Cold foam on drinks and desserts" },
+    ],
+    startTitle: "From a sample to the drinks menu",
+    start: [
+      { title: "Send us your menu", text: "Cuisine, best sellers and the drinks you serve today." },
+      { title: "Taste", text: "We make the drinks in our Dubai showroom or send free samples with recipes." },
+      { title: "Train the floor team", text: "Recipe cards with doses for your glasses. One short session is enough." },
+      { title: "Order online", text: `From one pack. ${delivery}.` },
+    ],
+    proofTitle: `Used in ${SITE_FACTS.pointsOfSale}+ points of sale`,
+    proofText: "Made in our own factory in the UAE. Come with your chef or manager and taste the drinks with your food.",
+    cards: [
+      { title: "Build the drinks menu", gets: ["Drinks your team can make with a spoon and a shaker", "Your name and logo on the cards", "A link to send to the team"], link: { label: "Open the menu builder", href: "/my-menu" } },
+      { title: "Count the glass", gets: ["Base, water or milk, glass and garnish in one sum", "Margin at your menu price", "Nothing is sent to us"], link: { label: "Open the calculator", href: "/resources/tools" } },
+      { title: "Your own drink", gets: ["A signature lemonade or mocktail for your cuisine", "The formula belongs to you", SITE_FACTS.newProductMinimumShort], link: { label: "How development works", href: "/private-labeling" } },
+    ],
+    faq: [
+      { q: "Is there a minimum order?", a: `No. ${SITE_FACTS.minimumOrder}. ${delivery}.` },
+      { q: "Do we need a blender or a coffee machine?", a: "Not for lemonades, iced tea, fruit tea and tea in sachets: water, ice and a spoon or shaker are enough. Frappes and milkshakes need a blender." },
+      { q: "Are the drinks halal and free of alcohol?", a: `Yes. ${SITE_FACTS.certificates.join(", ")}. The cordial line is made for mocktails without alcohol.` },
+      { q: "Can you make a drink for our cuisine?", a: `Yes. The lab develops a recipe for you. ${SITE_FACTS.newProductMinimum}.` },
+      { q: "Do you supply restaurants outside the UAE?", a: `Yes, we supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
+    ],
+  },
+  {
+    route: "/retail",
+    id: "rt",
+    crumb: "For retail",
+    h1: "Café drinks for the retail shelf",
+    lead: "Matcha, chocolate, iced tea and karak in 150 g pouches, tea and flavour sachets in boxes of 100. The recipes cafés use, packed for a shopper.",
+    image: "own",
+    imageAlt: "The Base packs",
+    problemsTitle: "What a retailer asks us first",
+    problems: [
+      { title: "Will it sell without a barista next to it?", answer: "Each pouch has the recipe on the back and a QR code with a video. Most drinks need only milk or water.", proof: "A drink at home in a minute" },
+      { title: "What does the shopper get from one pack?", answer: "One 150 g pouch makes 5 to 10 drinks, so the price of a cup at home stays far below the café.", proof: "13 flavours in 150 g pouches" },
+      { title: "Is it the café product or a cheaper copy?", answer: "The same recipes our café clients serve, made and packed in our own factory in the UAE.", proof: SITE_FACTS.pointsOfSaleLabel },
+      { title: "The listing needs documents", answer: "Ingredients, allergens, nutrition and storage for each product, and the certificates of the factory.", proof: SITE_FACTS.certificates.join(", ") },
+      { title: "We want it under our own brand", answer: "The lab develops the recipe and we pack it under your label.", proof: SITE_FACTS.newProductMinimumShort },
+      { title: "We are not in the UAE", answer: `We supply ${SITE_FACTS.countriesLabel} and work through local partners.`, proof: SITE_FACTS.distributorCountriesLabel },
+    ],
+    linesTitle: "Three lines made for a shelf",
+    linesNote: "One product of each line as an example. Price of a pack is the price in our online shop and includes VAT; ask us for the wholesale price.",
+    lines: [
+      { line: "at-home", use: "Grocery shelf, café till, online shop" },
+      { line: "tea", use: "Tea aisle: instant tea in 1 g sachets" },
+      { line: "sugar-free", use: "Coffee aisle: flavour sachets with no sugar" },
+    ],
+    startTitle: "From a sample to the shelf",
+    start: [
+      { title: "Tell us about your shop", text: "Format, number of stores and the shelf you have in mind." },
+      { title: "Get samples", text: "We send the packs, you taste them with your buyers." },
+      { title: "Agree the range and the price", text: "Flavours, wholesale price and the documents for your listing." },
+      { title: "First delivery", text: "From stock for catalogue products, with a delivery plan for your stores." },
+    ],
+    briefTitle: "Tell us about your shop",
+    proofTitle: "The drinks guests already know from cafés",
+    outside: { label: "See the packs in our shop for home: thebasestore.online", href: "https://thebasestore.online/" },
+    proofText: `Our bases are used in ${SITE_FACTS.pointsOfSale}+ points of sale. A shopper who liked the drink in a café finds the same taste on your shelf.`,
+    cards: [
+      { title: "For a café with a till shelf", gets: ["Guests take the café drink home", "No extra staff", "Extra revenue from each guest"], link: { label: "See the At Home line", href: "/at-home" } },
+      { title: "For a supermarket or online shop", gets: ["Specifications for the listing", `${SITE_FACTS.certificates.join(", ")} certificates`, "Catalogue with every product"], link: { label: "Open the specifications", href: "/downloads" } },
+      { title: "For your own brand", gets: ["Your recipe and your label", "The formula belongs to you", SITE_FACTS.newProductMinimumShort], link: { label: "How private label works", href: "/private-labeling" } },
+    ],
+    faq: [
+      { q: "Which products are packed for retail?", a: "The At Home line in 150 g pouches (matcha, chocolate, iced tea, karak, milkshake and cola), instant tea in 1 g sachets and Sugar Free flavour sachets in boxes of 100." },
+      { q: "How does a shopper make the drink?", a: "The recipe is on the back of each pouch, with a QR code to a video. Most drinks need only milk or water." },
+      { q: "Can a café sell the pouches?", a: "Yes. A shelf next to the till needs no extra staff. Ask about shelf stands and price cards." },
+      { q: "Do you make products under a retailer's brand?", a: `Yes. ${SITE_FACTS.newProductMinimum}.` },
+      { q: "Is it on sale to shoppers already?", a: "Yes. Our own shop for home, thebasestore.online, sells the 150 g pouches and boxes of 10 sticks with delivery across the UAE." },
+      { q: "Where can I see the prices?", a: "Shop prices are on each product page. Send us your volume and we reply with the wholesale price." },
     ],
   },
 ];

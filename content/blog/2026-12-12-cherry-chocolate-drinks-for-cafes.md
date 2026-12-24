@@ -6,30 +6,32 @@ topic: product
 published: 2026-12-12
 cover: /images/hero-chocolate.webp
 coverAlt: A hot chocolate in a cup with a thick milk foam on a café counter
+products: chocolate/Hot Chocolate, topping/Cherry
+modified: 2026-12-24
 ---
 
 Cherry chocolate drinks pair a chocolate or Raf base with a cherry accent, the flavour of a Black Forest cake in a cup. A café can run four of them from bases it already stocks plus one cherry ingredient: a hot cherry mocha, an iced cherry chocolate with cold foam, a cherry chocolate milkshake and a cherry Raf. Below are the builds with exact doses.
 
-## Why is cherry showing up on café menus?
+## Why cherry is on café menus
 
 Cherry is one of the most cited fruit flavours in recent drink forecasts. A 2026 flavour outlook covered by [Tea & Coffee Trade Journal](https://www.teaandcoffee.net/blog/38767/from-cherry-to-chai-which-popular-2026-flavours-will-influence-coffee-and-tea/) expects cherry to lead new beverage launches, and UK hospitality press listed it among the [fruit flavours becoming more common in drinks](https://www.morningadvertiser.co.uk/Article/2026/05/18/drinks-trends-to-watch-global-flavours-nostalgia-and-fruit-led-serves/). Chain menus abroad have already added Black Forest style mochas with cherry foam.
 
 For a café in the UAE or GCC, the case is practical:
 
-- **Chocolate already sells.** Cherry is an upgrade on an existing best seller, not a new category.
-- **It fits the season.** Hot builds work for winter evenings, and red drinks suit the run up to Valentine's Day on 14 February.
-- **No coffee needed.** Two of the four builds below contain no espresso, which suits evening and family traffic.
+- Chocolate already sells. Cherry is an upgrade on an existing best seller, not a new category.
+- It fits the season. Hot builds work for winter evenings, and red drinks suit the run up to Valentine's Day on 14 February.
+- No coffee needed. Two of the four builds below contain no espresso, which suits evening and family traffic.
 
-## Which bases pair with cherry?
+## Bases that pair with cherry
 
 Our barista standard lists cherry as a recommended pairing for two lines:
 
-- **Chocolate**: caramel, salted caramel, orange, mint, nut, cherry
-- **Raf**: caramel, pistachio, banana, pomegranate, peach, cherry
+- Chocolate: caramel, salted caramel, orange, mint, nut, cherry
+- Raf: caramel, pistachio, banana, pomegranate, peach, cherry
 
 Keep to the rule of **a maximum of two flavour accents per drink**. Chocolate plus cherry is already a complete pairing; add a foam or garnish, not a third syrup.
 
-## How do you make a hot cherry mocha?
+## How to make a hot cherry mocha
 
 An 8 oz build adapted from our chocolate standard (35 g base, 200 ml milk) and our winter hot frame, which starts at 180 ml milk to keep 10 ml headroom.
 
@@ -45,7 +47,7 @@ An 8 oz build adapted from our chocolate standard (35 g base, 200 ml milk) and o
 
 Use a cooked compote without added lemon or other acid. Acid can split hot milk, so keep the tart, fresh cherry notes for cold builds.
 
-## How do you make an iced cherry chocolate with cold foam?
+## How to make an iced cherry chocolate with cold foam
 
 A 12 oz build with no coffee.
 
@@ -62,7 +64,7 @@ A 12 oz build with no coffee.
 
 Dry shaking dissolves the powder fully before it meets ice, so nothing settles at the bottom of the cup.
 
-## How do you make a cherry chocolate milkshake?
+## How to make a cherry chocolate milkshake
 
 A blended 12 oz build on the milkshake standard, also coffee free.
 
@@ -77,7 +79,7 @@ A blended 12 oz build on the milkshake standard, also coffee free.
 
 Our flavour standard puts fruit purée at 60 to 70 g in the blender. Start at 60 g, because the chocolate base is already medium sweet.
 
-## How do you make a cherry Raf?
+## How to make a cherry Raf
 
 An 8 oz build on the [Raf standard](/raf-coffee). Raf bases contain no coffee, so the barista adds fresh espresso.
 
@@ -89,10 +91,6 @@ An 8 oz build on the [Raf standard](/raf-coffee). Raf bases contain no coffee, s
 1. Combine the milk, Raf base, espresso and cherry compote in a steaming pitcher.
 2. Steam to 65°C until silky.
 3. Pour into an 8 oz cup and garnish with a few dried cherries or a light dusting of cocoa.
-
-## Where The Base fits
-
-The Base makes dry beverage bases and pure powders in its own UAE factory, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including chocolate, Raf, milkshake, frappe and topping bases, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced. There is no minimum order, lead time starts from 15 days, and samples are free. For chains, the team develops signature drinks and custom bases and helps with seasonal menu development.
 
 ## FAQ
 

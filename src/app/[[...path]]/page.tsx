@@ -14,6 +14,8 @@ import { FlavourHousePage } from "@/components/flavour-house/FlavourHousePage";
 import { DistributorFinderPage } from "@/components/distributor-finder/DistributorFinderPage";
 import { ComparePage } from "@/components/business/ComparePage";
 import { ChainsPage } from "@/components/business/ChainsPage";
+import { HorecaPage } from "@/components/business/HorecaPage";
+import { StoryPage } from "@/components/business/StoryPage";
 import { SegmentPage } from "@/components/business/SegmentPage";
 import { SEGMENTS } from "@/components/business/segments";
 import { DownloadsPage } from "@/components/business/DownloadsPage";
@@ -39,7 +41,7 @@ import { SkuList } from "@/components/sku/SkuList";
 import { LineExtras } from "@/components/sku/LineExtras";
 import { RecipeLinePage, RecipePage, RecipesIndexPage } from "@/components/recipes/RecipePages";
 import { amountText, findRecipe, findRecipeLine, LABELS, RECIPE_LINES, RECIPES, type Recipe } from "@/lib/recipes";
-import { findSkuPage, SKU_PAGES, skuSearchTitle, type SkuPage as SkuPageData } from "@/lib/sku-pages";
+import { findSkuPage, SKU_PAGES, skuSearchDescription, skuSearchTitle, type SkuPage as SkuPageData } from "@/lib/sku-pages";
 import { LegacyPageShell } from "@/components/legacy/LegacyPageShell";
 import { BlogArticlePage } from "@/components/resources/BlogArticlePage";
 import { BlogPage } from "@/components/resources/BlogPage";
@@ -348,6 +350,8 @@ const CRUMB_NAMES: Record<string, string> = {
   "/for-chains": "For chains",
   ...Object.fromEntries(SEGMENTS.map((segment) => [segment.route, segment.crumb])),
   "/factory": "Factory",
+  "/horeca": "HoReCa",
+  "/our-story": "Our story",
   "/my-menu": "Recipe cards",
   "/menu-check": "Menu check",
   "/chain-calculator": "Chain calculator",
@@ -509,6 +513,8 @@ const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   ...Object.fromEntries(SEGMENTS.map((segment) => [segment.route, { body: () => <SegmentPage segment={segment} /> }])),
   "/base-vs-syrup-vs-scratch": { body: () => <ComparePage /> },
   "/factory": { body: () => <FactoryPage /> },
+  "/horeca": { body: () => <HorecaPage /> },
+  "/our-story": { body: () => <StoryPage /> },
   "/masterclasses": { body: () => <MasterclassesPage /> },
   "/my-menu": { body: () => <MyMenuPage /> },
   "/menu-check": { body: () => <MenuCheckPage /> },
@@ -741,7 +747,7 @@ export async function generateMetadata(props: RouteProps): Promise<Metadata> {
   const own = typeof metadata.title === "string" ? metadata.title : (metadata.title as { absolute?: string } | undefined)?.absolute ?? "";
   const sku = findSkuPage(route);
   const title = saudi?.title ?? (sku ? skuSearchTitle(sku.content, "KSA") : own);
-  const description = saudi?.description ?? metadata.description ?? "";
+  const description = saudi?.description ?? (sku ? skuSearchDescription(sku.content, "KSA") : metadata.description ?? "");
   return {
     ...metadata,
     title: { absolute: title },

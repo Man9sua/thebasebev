@@ -80,3 +80,45 @@ test("a page for one kind of buyer shows lines that exist, with numbers from the
     for (const card of segment.cards) assert.ok(getSitePage(card.link.href), `${segment.route}: ${card.link.href} does not open`);
   }
 });
+
+test("every line page has its pictures: the hero in two sizes and the blank pack", async () => {
+  const fs = await import("node:fs");
+  const { LINE_PAGES } = await import("../src/data/line-pages");
+  for (const line of Object.keys(LINE_PAGES)) {
+    for (const file of ["hero-1280.webp", "hero-720.webp", "pouch-blank.webp"]) assert.ok(fs.existsSync(`public/images/line-pages/${line}/${file}`), `${line}/${file}`);
+  }
+});
+
+test("the menu builder: equipment from the recipe, a balanced shuffle, and a link that brings the menu back", async () => {
+  const { MENU_DRINKS } = await import("../src/data/menu-drinks");
+  const { buildMenu, canMake, readMenu, writeMenu, EMPTY_MENU, TOOLS } = await import("../src/lib/my-menu");
+  const byName = (name: string) => MENU_DRINKS.find((drink) => drink.name === name)!;
+  assert.deepEqual(byName("Hot Matcha Latte").tools, ["steam"]);
+  assert.deepEqual(byName("Classic Frappe").tools, ["espresso", "blender"]);
+  assert.deepEqual(byName("Banana Milkshake").tools, ["blender"]);
+  assert.deepEqual(byName("Iced Dirty Chai").tools, ["espresso", "shaker"]);
+  assert.deepEqual(byName("Hot Tea").tools, []);
+  // A link cannot hold two drinks under one code.
+  assert.equal(new Set(MENU_DRINKS.map((drink) => drink.code)).size, MENU_DRINKS.length);
+
+  const all = TOOLS.map((tool) => tool.id);
+  let seed = 7;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let round = 0; round < 50; round += 1) {
+    const menu = buildMenu(MENU_DRINKS, all, "any", 6, random).map((id) => MENU_DRINKS.find((drink) => drink.id === id)!);
+    assert.equal(menu.length, 6);
+    assert.equal(new Set(menu.map((drink) => drink.line)).size, 6, "six drinks from six lines");
+    const hot = menu.filter((drink) => drink.kind === "hot").length;
+    assert.ok(hot >= 1 && hot <= 3, `hot and cold are mixed, got ${hot} hot`);
+  }
+  // With a spoon only, the shuffle offers nothing the bar cannot make.
+  const spoon = buildMenu(MENU_DRINKS, [], "any", 6, random);
+  assert.ok(spoon.length > 0 && spoon.every((id) => canMake(MENU_DRINKS.find((drink) => drink.id === id)!, [])));
+  assert.ok(buildMenu(MENU_DRINKS, all, "hot", 6, random).every((id) => MENU_DRINKS.find((drink) => drink.id === id)!.kind === "hot"));
+
+  const state = { picked: [byName("Hot Chocolate").id, byName("Iced Tea").id], cafe: "Café Noor & Co", template: "colour" as const, colour: 3, have: ["steam", "shaker"] as const };
+  assert.deepEqual(readMenu(`#${writeMenu(state, MENU_DRINKS)}`, MENU_DRINKS), state);
+  assert.equal(writeMenu(EMPTY_MENU, MENU_DRINKS), "");
+  // A link someone edited by hand cannot put anything on the page that the page does not know.
+  assert.deepEqual(readMenu("#d=zzzz.<script>&t=neon&c=99&e=xyz", MENU_DRINKS), { ...EMPTY_MENU, have: [] });
+});

@@ -39,6 +39,7 @@ jobs:
       - run: npm run lint
       - run: npm run check:chars
       - run: npm run audit:leads
+      - run: npm run audit:glossary
       - run: npm run test:stripe
       - run: npm run test:shop
       - run: npm run test:country-routing

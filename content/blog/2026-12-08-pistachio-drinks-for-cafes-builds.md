@@ -6,24 +6,26 @@ topic: product
 published: 2026-12-08
 cover: /images/hero-frappe.webp
 coverAlt: Blended frappe drink served in a tall glass
+products: cream-latte/Nutty Pistachio, raf-coffee/Pistachio
+modified: 2026-12-24
 ---
 
 Pistachio drinks work on a café menu when the pistachio sits on top of a stable base: a RAF or chocolate base for hot and shaken cups, a milkshake or frappe base for blended ones. Keep pistachio as one accent per drink, weigh it, and finish with 1 to 2 g of crushed pistachio so the guest sees the flavour before the first sip.
 
-## Why are pistachio drinks still selling?
+## Why pistachio drinks still sell
 
-The flavour grew out of the UAE pistachio kunafa chocolate wave, which [Khaleej Times followed into crepes, sundaes and milk tea](https://khaleejtimes.com/lifestyle/food/pistachio-kunafa-dosa-or-tea-how-viral-dubai-chocolate-bar-is-inspiring-other-chefs-in-uae). By early 2026, [Perfect Daily Grind reported](https://perfectdailygrind.com/2026/01/how-middle-east-built-global-influence-on-coffee/) that pistachio drinks had become fixtures in cafés worldwide.
+The flavour grew out of the UAE pistachio kunafa chocolate wave, which [Khaleej Times followed into crepes, sundaes and milk tea](https://khaleejtimes.com/lifestyle/food/pistachio-kunafa-dosa-or-tea-how-viral-dubai-chocolate-bar-is-inspiring-other-chefs-in-uae). By early 2026, [right Daily Grind reported](https://perfectdailygrind.com/2026/01/how-middle-east-built-global-influence-on-coffee/) that pistachio drinks had become fixtures in cafés worldwide.
 
 What has changed for operators: guests now expect pistachio as a standing menu item, not a one month novelty. That means the build has to taste the same on every shift, with every barista.
 
-## How much pistachio goes into one drink?
+## How much pistachio goes into one drink
 
 Use the same rules as the rest of the bar:
 
-- **Sauces and pastes:** 15 to 20 g per drink.
-- **Garnish:** 1 to 2 g of crushed pistachio on top.
-- **Two accent rule:** one base plus a maximum of two flavour accents. Pistachio counts as one.
-- **Headroom:** leave 10 to 20 ml below the rim so the garnish stays on the drink.
+- Sauces and pastes: 15 to 20 g per drink.
+- Garnish: 1 to 2 g of crushed pistachio on top.
+- Two accent rule: one base plus a maximum of two flavour accents. Pistachio counts as one.
+- Headroom: leave 10 to 20 ml below the rim so the garnish stays on the drink.
 
 In our pairing chart pistachio is a recommended accent for RAF and milkshake bases, and it works with chocolate as a nut accent.
 
@@ -64,16 +66,12 @@ For visible lines, drizzle part of the sauce inside the glass before pouring and
 
 The pistachio is already in the [frappe base](/frappe), so there is no sauce to weigh. This is the fastest of the four builds at peak hours.
 
-## What should cafés watch when costing pistachio drinks?
+## Costing pistachio drinks
 
-- **Weigh the expensive part.** Pistachio sauce and whole nuts usually cost more per gram than the base. Free pouring 30 g instead of 15 g doubles the accent cost.
-- **Cost the garnish.** 2 g on 300 drinks a month is 600 g of pistachio. Put it on the recipe card.
-- **One flavour, two lines.** Sell a hot latte and an iced chocolate from the same sauce so stock turns faster.
-- **Declare the allergen.** Pistachio is a tree nut. List it on your allergen matrix and use a separate spoon or pump for pistachio builds.
-
-## Where The Base fits
-
-The Base makes dry beverage bases in its own UAE factory, including RAF, chocolate, milkshake and frappe lines, within 600+ flavours across 24 product lines. Production is Halal, HACCP and ISO 22000 certified. Bases are medium sweet, work with plant milk and can be served iced. There is no minimum order, lead time starts from 15 days, and the team develops signature drinks and custom bases for chains.
+- Weigh the expensive part. Pistachio sauce and whole nuts usually cost more per gram than the base. Free pouring 30 g instead of 15 g doubles the accent cost.
+- Cost the garnish. 2 g on 300 drinks a month is 600 g of pistachio. Put it on the recipe card.
+- One flavour, two lines. Sell a hot latte and an iced chocolate from the same sauce so stock turns faster.
+- Declare the allergen. Pistachio is a tree nut. List it on your allergen matrix and use a separate spoon or pump for pistachio builds.
 
 ## FAQ
 

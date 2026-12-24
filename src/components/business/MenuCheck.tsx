@@ -13,7 +13,7 @@ export type Idea = { name: string; line: string; flavour: string; grams: number;
 
 const GROUPS: readonly { id: Group; title: string; text: string; tip: (drink: Checked) => string }[] = [
   { id: "keep", title: "Keep and protect", text: "Guests buy them and they earn well. Do not change the recipe. Put them first on the menu.", tip: (drink) => `Brings ${wholeAed(drink.month)} a month` },
-  { id: "price", title: "Raise the price or lower the cost", text: "Guests buy them, but one cup earns less than your average.", tip: (drink) => `1 AED more brings ${wholeAed(oneDirhamMore(drink.sold))} a month at the same sales` },
+  { id: "price", title: "Raise the price or lower the cost", text: "Guests buy them, but one cup earns less than your average.", tip: (drink) => `AED 1 more brings ${wholeAed(oneDirhamMore(drink.sold))} a month at the same sales` },
   { id: "show", title: "Show them more", text: "One cup earns well, but few guests order it. Move it up, rename it, let the barista offer it.", tip: (drink) => `100 more cups bring ${wholeAed(drink.earns * 100)}` },
   { id: "replace", title: "Change or replace", text: "They sell little and earn little. Fix the recipe or give the place to a new drink.", tip: (drink) => `Brings only ${wholeAed(drink.month)} a month` },
 ];
@@ -75,7 +75,7 @@ export function MenuCheck({ ideas }: { ideas: readonly Idea[] }) {
         <div className={styles.partHead}>
           <h2 id="mc-result">What to do with each drink</h2>
           {ready
-            ? <p>The menu earns {wholeAed(month)} a month after ingredients and VAT, {average.toFixed(2)} AED from an average cup.</p>
+            ? <p>The menu earns {wholeAed(month)} a month after ingredients and VAT, AED {average.toFixed(2)} from an average cup.</p>
             : <p>Enter at least {MIN_DRINKS} drinks with a price and sales.</p>}
         </div>
         {ready && (
@@ -86,7 +86,7 @@ export function MenuCheck({ ideas }: { ideas: readonly Idea[] }) {
                 <article key={group.id} data-group={group.id}>
                   <h3>{group.title}</h3>
                   <p>{drinks.length ? group.text : "No drinks here now."}</p>
-                  {drinks.length > 0 && <ul>{drinks.map((drink) => <li key={drink.id}><strong>{drink.name}</strong><span>{drink.earns.toFixed(2)} AED from a cup</span><span>{group.tip(drink)}</span></li>)}</ul>}
+                  {drinks.length > 0 && <ul>{drinks.map((drink) => <li key={drink.id}><strong>{drink.name}</strong><span>AED {drink.earns.toFixed(2)} from a cup</span><span>{group.tip(drink)}</span></li>)}</ul>}
                 </article>
               );
             })}

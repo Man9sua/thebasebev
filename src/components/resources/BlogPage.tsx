@@ -13,6 +13,8 @@ import styles from "./BlogPage.module.css";
 const RECIPE_KINDS = ["hot", "iced", "matcha", "chocolate", "tea", "toppings"] as const;
 type RecipeKind = (typeof RECIPE_KINDS)[number];
 // Whole rows: 2 of 4 drink cards, 2 of 3 text cards.
+// A read short enough for a break between two orders.
+const QUICK_MINUTES = 3;
 const CTA_EVERY: Readonly<Record<BlogSection, number>> = { drinks: 8, business: 6 };
 // Short labels keep search and categories on one row.
 const SHORT_TOPICS: Readonly<Record<string, string>> = {
@@ -78,6 +80,7 @@ export function BlogPage({ page = 1, businessPage, posts, topics }: { page?: num
   const [query, setQuery] = useState("");
   const section: BlogSection = page >= businessPage ? "business" : "drinks";
   const [filter, setFilter] = useState<string | null>(null);
+  const [quick, setQuick] = useState(false);
   const [firstPage, setFirstPage] = useState(page);
   const [lastPage, setLastPage] = useState(page);
 
@@ -86,11 +89,12 @@ export function BlogPage({ page = 1, businessPage, posts, topics }: { page?: num
     // Search looks through the whole blog, whichever tab is open.
     if (search) return post.searchText.includes(search);
     if (post.section !== section) return false;
+    if (quick && post.readingMinutes > QUICK_MINUTES) return false;
     if (!filter) return true;
     return section === "drinks" ? post.kinds.includes(filter as RecipeKind) : post.topic.id === filter;
-  }), [posts, search, section, filter]);
+  }), [posts, search, section, filter, quick]);
 
-  const isFiltered = Boolean(search || filter);
+  const isFiltered = Boolean(search || filter || quick);
   // Unfiltered, each URL shows its own page of 12; "Load more" appends the next one.
   const offset = isFiltered ? 1 : startOf(section);
   const from = isFiltered ? 1 : firstPage;
@@ -103,9 +107,10 @@ export function BlogPage({ page = 1, businessPage, posts, topics }: { page?: num
     ? RECIPE_KINDS.map((id) => ({ id: id as string, label: id as string }))
     : topics.filter((topic) => SHORT_TOPICS[topic.id]).map((topic) => ({ id: topic.id, label: SHORT_TOPICS[topic.id] }));
 
-  function choose(nextFilter: string | null) {
-    const start = nextFilter ? 1 : startOf(section);
+  function choose(nextFilter: string | null, nextQuick = quick) {
+    const start = nextFilter || nextQuick ? 1 : startOf(section);
     setFilter(nextFilter);
+    setQuick(nextQuick);
     setFirstPage(start);
     setLastPage(start);
   }
@@ -137,7 +142,7 @@ export function BlogPage({ page = 1, businessPage, posts, topics }: { page?: num
               onChange={(event) => {
                 const next = event.target.value;
                 setQuery(next);
-                const start = next.trim() || filter ? 1 : startOf(section);
+                const start = next.trim() || filter || quick ? 1 : startOf(section);
                 setFirstPage(start);
                 setLastPage(start);
               }}
@@ -175,6 +180,9 @@ export function BlogPage({ page = 1, businessPage, posts, topics }: { page?: num
                 {option.label}
               </button>
             ))}
+            <button type="button" className={quick ? styles.subActive : styles.sub} onClick={() => choose(filter, !quick)} aria-pressed={quick}>
+              {QUICK_MINUTES} min reads
+            </button>
           </div>
         )}
 
@@ -187,7 +195,7 @@ export function BlogPage({ page = 1, businessPage, posts, topics }: { page?: num
               type="button"
               onClick={() => {
                 setQuery("");
-                choose(null);
+                choose(null, false);
               }}
             >
               Clear filters

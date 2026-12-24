@@ -6,21 +6,23 @@ topic: product
 published: 2026-11-14
 cover: /images/hero-chocolate.webp
 coverAlt: Hot chocolate in a cup with a dusting of cinnamon on a café counter
+products: chai-latte/Karak Saffron, chocolate/Hot Chocolate
+modified: 2026-12-24
 ---
 
 Saffron hot chocolate is a chocolate drink spiced with the saffron profile of Gulf karak tea. A café can build it from two dry bases, a chocolate base and a saffron karak chai latte base, steamed together with milk on the espresso machine wand. Below are four winter builds for an 8 oz cup with exact doses.
 
-## Why is saffron hot chocolate showing up on Gulf winter menus?
+## Why saffron hot chocolate is on Gulf winter menus
 
 Karak is the everyday tea of the UAE, and saffron karak is a standard item on karak menus across Dubai, as [local café guides show](https://gulfnews.com/things-to-do/cafes-restaurants/explore-the-best-spots-in-dubai-to-enjoy-a-classic-cup-of-karak-chai-1.500135322). Pairing that flavour with chocolate is getting attention: an Emirati hot chocolate spiced with [saffron and cardamom drew crowds at Davos](https://www.khaleejtimes.com/uae/watch-emirati-hot-chocolate-served-in-snow-wins-hearts-in-switzerland?amp=1).
 
 For a café this means:
 
-- **A local signature** that guests recognise from karak but have not seen in a chocolate cup.
-- **No espresso needed.** None of the four builds below contains coffee, which suits evening and family traffic.
-- **No new equipment.** Every build is steamed on the espresso machine wand.
+- A local signature that guests recognise from karak but have not seen in a chocolate cup.
+- No espresso needed. None of the four builds below contains coffee, which suits evening and family traffic.
+- No new equipment. Every build is steamed on the espresso machine wand.
 
-## What is the cup standard for these winter drinks?
+## Cup standard for these winter drinks
 
 All four builds share one frame:
 
@@ -31,7 +33,7 @@ All four builds share one frame:
 
 Combine the bases and milk in the pitcher before steaming. Steaming dissolves the powder fully and you skip a separate mixing step.
 
-## How do you make a Spiced Saffron Hot Choco?
+## How to make a Spiced Saffron Hot Choco
 
 The signature version, with a saffron cold foam on top.
 
@@ -47,11 +49,11 @@ The signature version, with a saffron cold foam on top.
 4. Top with 20 g saffron cold foam.
 5. Finish with a dusting of cinnamon powder.
 
-## Is there a simpler version without cold foam?
+## A simpler version without cold foam
 
 Yes. The **Spiced Saffron Hot Chocolate** uses the same 20 g chocolate base, 20 g saffron karak chai latte base and 180 ml milk, steamed to 60 to 65°C and finished with cinnamon. It skips the foam, so it is faster at peak hours and works well as the standard menu item, with the foam version as the upgrade.
 
-## How do you make a Winter Saffron Date Masala Chai?
+## How to make a Winter Saffron Date Masala Chai
 
 A chai led drink with date sweetness, close to what Gulf guests drink at home in winter.
 
@@ -65,7 +67,7 @@ A chai led drink with date sweetness, close to what Gulf guests drink at home in
 
 Our bases are medium sweet, so taste once with the 10 ml of date syrup before adding more.
 
-## How do you make an Orange Blossom Hot Chocolate?
+## How to make an Orange Blossom Hot Chocolate
 
 A lighter chocolate with a citrus finish, built from a chocolate base and a [Raf base](/raf-coffee). Raf bases contain no coffee; in this drink no espresso is added.
 
@@ -77,13 +79,9 @@ A lighter chocolate with a citrus finish, built from a chocolate base and a [Raf
 2. Steam until smooth and 60 to 65°C.
 3. Pour into an 8 oz cup, leaving 10 ml headroom.
 
-## Can these drinks be made with plant milk or served iced?
+## Plant milk and iced versions
 
 Our bases work with plant milk, so oat or almond milk can replace dairy at the same 180 ml. They can also be served iced: dissolve the bases fully before building over ice, so no powder settles at the bottom of the cup.
-
-## Where The Base fits
-
-The Base makes dry beverage bases and pure powders in its own UAE factory, with Halal, HACCP and ISO 22000 certification. The range covers 600+ flavours across 24 product lines, including chocolate, chai latte, Raf and cream latte bases, and is used in 5,000+ outlets in 26 countries. You can order from one pack, lead time starts from 15 days, and the team helps cafés and chains build seasonal menus and signature drinks. For training, we run masterclasses for groups of 20+.
 
 ## FAQ
 

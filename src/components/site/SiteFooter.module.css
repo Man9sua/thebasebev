@@ -34,8 +34,10 @@
 @media (max-width: 899px) {
   .footer { padding-top: 40px; }
   .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
-  /* Fingers need more than the 30px a mouse is happy with. */
-  .column a { padding: 8px 0; }
+  /* Fingers need more than the 30px a mouse is happy with: 44px, the size of the header icons. */
+  .column a { display: flex; align-items: center; min-height: 44px; padding: 4px 0; }
+  .meta a, .meta button { display: inline-flex; align-items: center; min-height: 44px; }
+  .socialLink { width: 44px; height: 44px; }
   .column { gap: 0; }
 }
 @media (max-width: 599px) {
@@ -44,6 +46,7 @@
   .columns > :nth-child(3) { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
   .columns > :nth-child(3) .title { grid-column: 1 / -1; }
   .certs { justify-content: space-between; gap: 12px; justify-self: stretch; }
+  .certs { min-height: 44px; }
   .certs img { height: 36px; }
   .mark { width: 44px; }
   .meta { flex-basis: 200px; }

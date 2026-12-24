@@ -28,3 +28,9 @@
   outline: 2px solid #fff;
   outline-offset: -2px;
 }
+
+/* A thumb needs 44 px; the pill keeps its look, the button around the label grows. */
+@media (max-width: 767px) {
+  .on,
+  .off { min-height: 44px; padding: 0 14px; }
+}

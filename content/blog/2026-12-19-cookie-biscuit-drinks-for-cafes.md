@@ -6,11 +6,13 @@ topic: product
 published: 2026-12-19
 cover: /images/hero-frappe.webp
 coverAlt: A blended caramel frappe in a tall glass topped with cream and biscuit crumbs
+products: milkshake/Cookies & Cream, topping/Cookies & Cream
+modified: 2026-12-24
 ---
 
 Cookie drinks are coffee, matcha and blended drinks built around crushed biscuit, usually a caramelised spiced biscuit or a chocolate sandwich cookie. They are one of the fastest growing dessert flavours on café menus: the share of US restaurants serving cookie butter grew 80% in 12 months to 2.4% in October 2026, and coffee drinkers over-index on it 5.5 times, according to [Tastewise menu data](https://tastewise.io/blog/cookie-butter-trends). The builds below take 10 to 30 g of biscuit per cup and run on bases most bars already stock.
 
-## Why biscuit works in a drink
+## Biscuit in a drink
 
 Crushed biscuit brings three things a syrup cannot: caramel and spice notes from baking, a little body when blended, and a crunchy garnish on top. It also costs the bar nothing in training, because the biscuit goes into the same blender or shaker step as the base.
 
@@ -92,8 +94,6 @@ A colour-led drink for social media, with a light biscuit note.
 - List wheat, milk and any nuts from the biscuit on the menu allergen line.
 
 ## Bases from The Base
-
-The Base makes RAF, frappe, milkshake, matcha and topping bases at its own factory in the UAE, Halal, HACCP and ISO 22000 certified. Bases are medium sweet, work with plant milk and can be served iced. The range covers 600+ flavours across 24 product lines and is used in 5,000+ outlets in 26 countries. Lead time starts from 15 days, samples are free, and the team develops signature drinks for chains and helps with menu development.
 
 ## FAQ
 

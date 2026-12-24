@@ -6,6 +6,8 @@ topic: supply
 published: 2026-12-21
 cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup on a café bar counter
+products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
+modified: 2026-12-24
 ---
 
 Menu development support from a drink supplier should end with drinks your team can make the same way on every shift: a tasted shortlist, written recipe cards with doses in g and ml, a cost per cup you can check against your own prices, and trained baristas. If a supplier offers "menu help" but hands over only a catalogue and a price list, you are doing the development yourself.
@@ -57,8 +59,6 @@ From these doses you can count stock without guessing. 1 kg of chai base makes 4
 For a single café, a realistic path is about four weeks: brief and samples in week 1, tasting and changes in week 2, final recipe cards and costing in week 3, training and first order in week 4. Production lead time with us starts from 15 days, so place the first order once the recipe cards are signed off, not on launch week.
 
 ## How The Base handles menu development
-
-The Base makes dry beverage bases in its own UAE factory: 600+ flavours across 24 product lines, Halal, HACCP and ISO 22000 certified. Menu development is part of supply, not a paid extra. Free samples go out before any order, tastings run at the Al Quoz showroom, and masterclasses are available for teams of 20 or more. For chains, our technologists develop signature drinks and custom bases.
 
 ## Products in this menu
 

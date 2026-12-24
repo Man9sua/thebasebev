@@ -27,7 +27,7 @@ const FREIGHT = [
   ["Carton", `${pouchesPerCarton} pouches, 357 × 257 × 275 mm, ${cartonKg} kg gross`],
   ["Pallet", `${cartons} cartons, ${(cartons * pouchesPerCarton).toLocaleString("en-US")} pouches, 1,200 × 800 × 1,900 mm`],
   ["Shelf life", "18 months in the closed pack"],
-  ["Storage", "Cool, dry place below 25°C"],
+  ["Storage", "Cool, dry place below 25 °C"],
   ["Lead time", "Stock ships the next day in the UAE. Production from 15 days"],
 ] as const;
 

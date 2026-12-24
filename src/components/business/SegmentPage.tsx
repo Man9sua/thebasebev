@@ -43,7 +43,7 @@ export function SegmentPage({ segment }: { segment: Segment }) {
           <p className={base.lead}>{segment.lead}</p>
           <div className={base.acts}>
             <SiteLink href="/request-samples" className={`${base.act} ${base.dark}`}>Get free samples</SiteLink>
-            <PageAnchor route={segment.route} target="brief" className={`${base.act} ${base.light}`}>Tell us about your menu</PageAnchor>
+            <PageAnchor route={segment.route} target="brief" className={`${base.act} ${base.light}`}>{segment.briefTitle ?? "Tell us about your menu"}</PageAnchor>
           </div>
         </div>
         <picture>
@@ -95,6 +95,7 @@ export function SegmentPage({ segment }: { segment: Segment }) {
           <h2 id={id("proof")}>{segment.proofTitle}</h2>
           <p>{segment.proofText}</p>
           <SiteLink href="/showroom" className={base.more}>Book a tasting in Dubai</SiteLink>
+          {segment.outside && <a href={segment.outside.href} target="_blank" rel="noopener noreferrer" className={base.more}>{segment.outside.label}</a>}
         </div>
       </section>
 
@@ -113,7 +114,7 @@ export function SegmentPage({ segment }: { segment: Segment }) {
 
       <section className={`${shared.section} ${shared.apply}`} id="brief" aria-labelledby={id("brief")}>
         <div className={shared.head}>
-          <h2 id={id("brief")}>Tell us about your menu</h2>
+          <h2 id={id("brief")}>{segment.briefTitle ?? "Tell us about your menu"}</h2>
           <p>A few lines are enough. We will ask for the details ourselves.</p>
           <a href={SITE_FACTS.whatsapp.href} target="_blank" rel="noopener noreferrer" className={base.more} data-track="whatsapp">Or send your menu on WhatsApp</a>
         </div>

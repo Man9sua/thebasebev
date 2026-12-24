@@ -6,17 +6,19 @@ topic: product
 published: 2026-11-26
 cover: /images/hero-matcha.webp
 coverAlt: A matcha latte in a glass cup with a layer of milk foam on a café counter
+products: matcha/Classic, colour-collection/Matcha
+modified: 2026-12-24
 ---
 
 A hot matcha latte for a café is made in one of two ways: steam a dry matcha base with milk in the pitcher, or whisk pure matcha powder in water and add steamed milk. Our standard for a base is **20 g with 200 ml milk in an 8 oz cup**, steamed to 60 to 65°C. Below are the doses for both methods and three winter builds that run on the same routine.
 
-## Why do cafés need a hot matcha on the winter menu?
+## Why a winter menu needs a hot matcha
 
 Matcha demand has moved past a summer trend. Fresh Cup, citing Tastewise data, reported a [19% year on year rise in consumer interest in matcha](https://freshcup.com/the-matcha-boom-is-reshaping-cafes-how-long-before-it-hits-a-wall/), including recipe searches and menu listings. Most of that demand is iced, which leaves a gap on winter evenings and in air conditioned malls where guests still want something warm and green.
 
 For a café in the UAE or GCC, a hot matcha list keeps matcha guests through the cooler months, uses stock you already hold for iced matcha, and gives non coffee guests a premium hot option next to karak and chocolate.
 
-## What is the standard dose for a hot matcha latte?
+## Standard dose for a hot matcha latte
 
 Two methods, depending on what you stock.
 
@@ -36,7 +38,7 @@ Two methods, depending on what you stock.
 
 Keep the water at 70°C. A base skips the whisking step and saves time at peak hours; keep pure powder for guests who order plain, unsweetened matcha.
 
-## How do you make a Golden Aura matcha?
+## How to make a Golden Aura matcha
 
 A warm, lightly earthy drink with carrot and nutmeg. It reads as a winter drink without being a dessert.
 
@@ -50,7 +52,7 @@ A warm, lightly earthy drink with carrot and nutmeg. It reads as a winter drink 
 3. Pour into an 8 oz cup and top with microfoam.
 4. Finish with a light sprinkle of nutmeg.
 
-## How do you make a Mango Coconut Matcha?
+## How to make a Mango Coconut Matcha
 
 A tropical hot matcha with a creamy layer at the bottom of the cup.
 
@@ -64,7 +66,7 @@ A tropical hot matcha with a creamy layer at the bottom of the cup.
 3. Pour the steamed matcha over the cream cheese.
 4. Garnish with pistachio bits or dried mango.
 
-## How do you make a Hot Pink Matcha Latte?
+## How to make a Hot Pink Matcha Latte
 
 A larger, softer serve built with the bowl method. The pink colour sells it in a clear glass.
 
@@ -79,13 +81,9 @@ A larger, softer serve built with the bowl method. The pink colour sells it in a
 
 This build uses 280 ml milk, a bigger serve than the 8 oz standard, so test the fill in your cup before launch. The same method works with 25 g **blue matcha base** for a second colour on the hot menu.
 
-## Which flavours pair with hot matcha?
+## Flavours that pair with hot matcha
 
 Our flavour pairing card lists **white chocolate, vanilla, coconut, mango, strawberry and butterfly pea** for matcha. Keep to a maximum of two flavour accents per drink, and add a freeze dried [garnish](/garnish) at 1 to 2 g if you want colour on the foam.
-
-## Where The Base fits
-
-The Base makes flavoured [matcha bases](/matcha) and pure powders, including matcha, hojicha and butterfly pea, at its own factory in the UAE. Production is Halal, HACCP and ISO 22000 certified. The range covers 600+ flavours across 24 product lines, from matcha to [chai latte](/chai-latte) and chocolate, and is used in 5,000+ outlets in 26 countries. Bases are medium sweet, work with plant milk and can be served iced, so one product covers the hot winter list and the iced summer list. You can order from one pack, lead time starts from 15 days, and samples are free.
 
 ## FAQ
 

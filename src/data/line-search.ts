@@ -30,7 +30,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
       ],
     },
     blocks: [
-      { title: "Hot, iced and with plant milk", text: "For a hot cup steam 35 g of powder with 200 ml of milk to 65 °C. For an iced chocolate shake 45 g with 200 ml of cold milk and pour it over 100 g of ice: ice makes the drink weaker, so the dose is bigger. Oat and almond milk steam well with the same dose as dairy milk. For a mocha add an espresso.",
+      { title: "Hot, iced and with plant milk", text: "For a hot cup steam 35 g of powder with 200 ml of milk to 65 °C. For an iced chocolate shake 45 g with 200 ml of cold milk and pour it over 100 g of ice: ice makes the drink weaker, so the dose is bigger. Oat and almond milk steam well with the same dose as dairy milk. For a mocha add an espresso.",
         links: [["/blog/iced-chocolate-shaken-builds-for-cafes", "Iced chocolate recipes"], ["/blog/strawberry-hot-chocolate-recipe", "Strawberry hot chocolate recipe"], ["/blog/orange-hot-chocolate-recipe", "Orange hot chocolate recipe"]] },
       { title: "Hot chocolate powder for vending machines", text: "We make two chocolate powders for machines. Vending Chocolate already has milk powder and sugar inside. Vending Chocolate No Added Sugar is cocoa powder and maltodextrin. The machine adds only hot water: 20 g of powder and 200 ml of water make one 8 oz cup, so a 500 g pack gives 25 cups. The powder flows freely from the hopper and dissolves without stirring. Send us the model of your machine and we will help you set the dose.",
         links: [["/vending", "Powders for vending machines"]] },
@@ -52,8 +52,8 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
       text: "Pure matcha is only tea. The latte powder already has matcha, creamer and sugar.",
       columns: [{ flavour: "Pure", name: "Pure matcha powder" }, { flavour: "Classic", name: "Matcha latte powder" }],
       rows: [
-        ["Hot, 8 oz", "3 g, 40 ml of water at 70 °C, 170 ml of milk", "20 g and 200 ml of milk"],
-        ["Iced, 12 oz", "4 g, 40 ml of water at 70 °C, 210 ml of milk, 80 g of ice", "30 g, 230 ml of milk, 100 g of ice"],
+        ["Hot, 8 oz", "3 g, 40 ml of water at 70 °C, 170 ml of milk", "20 g and 200 ml of milk"],
+        ["Iced, 12 oz", "4 g, 40 ml of water at 70 °C, 210 ml of milk, 80 g of ice", "30 g, 230 ml of milk, 100 g of ice"],
         ["Hot cups from 500 g", "166", "25"],
         ["Taste", "Matcha without sugar. You choose the sweetness", "Ready sweet latte"],
         ["Milk", "No milk in the recipe, may contain traces", "Contains milk protein"],
@@ -134,7 +134,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
       ],
     },
     blocks: [
-      { title: "How many packs a machine needs", text: "Divide the cups by 25. A machine that sells 50 cups a day uses 2 packs a day, about 60 packs a month, or 3 cartons of 20. The closed pack keeps for 18 months below 25 °C, so you can store a month of powder without a fridge. Keep the hopper dry and close the pack after filling.",
+      { title: "How many packs a machine needs", text: "Divide the cups by 25. A machine that sells 50 cups a day uses 2 packs a day, about 60 packs a month, or 3 cartons of 20. The closed pack keeps for 18 months below 25 °C, so you can store a month of powder without a fridge. Keep the hopper dry and close the pack after filling.",
         links: [["/blog/vending-drink-powder-what-to-check", "What to check before you buy vending powder"], ["/request-samples", "Get free samples for your machine"]] },
       { title: "Set the dose with us", text: "Machines are different: the size of the hopper, the speed of the auger and the temperature of the water change the cup. Tell us the model and the size of the cup. We send a free sample, you run ten cups, and we help you correct the grams. If a drink needs another taste or thickness, our lab in Dubai can change the recipe for you.",
         links: [["/rnd", "Drink development lab"], ["/chocolate", "Hot chocolate powder for baristas"], ["/chai-latte", "Karak tea powder for baristas"]] },
@@ -315,5 +315,52 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
         links: [["/matcha", "Matcha powder"], ["/chocolate", "Hot chocolate powder"], ["/cold-foam", "Cold foam powder"], ["/iced-tea", "Iced tea powder"]] },
     ],
     questions: [{ q: "Is there sugar in the freeze dried fruit?", a: "We add none. The only ingredient is fruit, so there is only its own sugar." }],
+  },
+  puree: {
+    intro: { title: "Fruit purée for smoothies, lemonades and cocktails", text: "Seven fruit purées in 950 ml bottles: raspberry, peach, strawberry, blueberry, passion fruit, mango and coconut. Take 20 to 30 ml for a drink. One bottle makes 31 smoothies at 30 ml or 47 lemonades at 20 ml." },
+    flavours: "Choose your fruit purée",
+    prepare: "How to use fruit purée in drinks",
+    blocks: [
+      { title: "Purée for smoothies and shakes", text: "Mango, strawberry and coconut. Take 30 ml with ice and milk or yogurt. For a thicker shake add 30 g of milkshake powder.",
+        links: [["/milkshake", "Milkshake powder"]] },
+      { title: "Purée for lemonades and iced tea", text: "Passion fruit, peach and raspberry. Pour 20 to 30 ml into the glass, add ice and top up with lemonade or iced tea.",
+        links: [["/cordial", "Lemonade powder"], ["/iced-tea", "Iced tea powder"]] },
+      { title: "Purée in hot chocolate", text: "Strawberry. Put 20 g of purée in the cup and pour steamed hot chocolate on top. On our menu this drink is the Strawberry Choco Melt.",
+        links: [["/chocolate", "Hot chocolate powder"]] },
+    ],
+    questions: [
+      { q: "How much purée do I need for one drink?", a: "20 to 30 ml. A 950 ml bottle makes 31 smoothies at 30 ml or 47 lemonades at 20 ml." },
+    ],
+  },
+  sauce: {
+    intro: { title: "Caramel and chocolate sauce for coffee and desserts", text: "Salted caramel, chocolate and white chocolate in 1.89 L squeeze bottles. One bottle flavours the cup and finishes the glass: the sauce goes into the drink, on the inside of the glass and on top of the foam." },
+    flavours: "Choose your sauce",
+    prepare: "How to add sauce to a drink",
+    blocks: [
+      { title: "How much sauce to add to coffee", text: "Start with 10 g. This is the dose of chocolate sauce in our 12 oz Bonbon Frappe. Taste it with your espresso and add 5 g at a time. When the taste is right, write the number on the recipe card.",
+        links: [["/frappe", "Frappe powder"], ["/milkshake", "Milkshake powder"]] },
+      { title: "Sauce or syrup powder", text: "Sauce is thick. It draws on the glass and on cream, so the guest sees it. Syrup powder takes 5 g for a drink, dissolves without a trace and weighs less to ship. Take it when you need only taste and sweetness.",
+        links: [["/sugar-syrup", "Syrup powder"], ["/sugar-free", "Sugar free flavours"]] },
+      { title: "Sauce or chocolate powder", text: "35 g of chocolate powder and 200 ml of milk is a whole hot chocolate. Sauce adds chocolate to a coffee, powder makes the drink itself.",
+        links: [["/chocolate", "Hot chocolate powder"]] },
+    ],
+    questions: [
+      { q: "How much sauce goes into one drink?", a: "Start with 10 g in a 12 oz drink and add 5 g at a time until the taste is right for your espresso." },
+    ],
+  },
+  "colour-collection": {
+    intro: { title: "Pure matcha, hojicha, ube, butterfly pea and dragon fruit", text: "Five powders in 100 g tins, each with one ingredient: the plant or the fruit itself. There is no sugar and no creamer inside, so you choose the sweetness, and the same tin makes a latte and a lemonade." },
+    flavours: "Choose your pure powder",
+    prepare: "How to prepare a pure powder",
+    recipes: "Three drinks from pure powders",
+    blocks: [
+      { title: "Pure powder or a ready latte powder", text: "A pure powder is only the plant, without sugar and creamer. A latte powder is matcha, ube or hojicha together with creamer and sugar: add milk and serve. It is faster at a busy bar.",
+        links: [["/matcha", "Matcha powder for cafés"]] },
+      { title: "Ube and butterfly pea", text: "Ube gives a violet colour and a sweet, earthy taste. Butterfly pea gives blue, and a squeeze of lemon turns it violet.",
+        links: [["/blog/ube-latte-explained-for-cafe-owners", "Ube latte recipe"], ["/blog/butterfly-pea-latte-for-cafes", "Butterfly pea latte recipe"]] },
+    ],
+    questions: [
+      { q: "How much powder goes into one drink?", a: "2 to 5 g, depending on the powder and the drink. Whisk it with 30 ml of water first, then add 200 ml of milk or lemonade." },
+    ],
   },
 };

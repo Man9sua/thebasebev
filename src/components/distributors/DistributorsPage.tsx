@@ -25,6 +25,26 @@ const PEOPLE = [
   { who: "Import and quality", text: "Halal and HACCP certificates, certificate of origin, invoice and packing list with every shipment." },
 ];
 
+// What one client is worth: a consumable is bought again. The numbers follow the product, 30 days a month.
+const MONTH_POUCHES = CUP_EXAMPLE.pouches * 30;
+const CAFE = { pouches: MONTH_POUCHES, cartons: MONTH_POUCHES / pouchesPerCarton, perPallet: Math.floor(pouches / MONTH_POUCHES) };
+
+// A distributor signs for the help after the first pallet, not for the pallet.
+const HELP = [
+  { what: "Sample kit", text: "Packs to taste with your clients before they order." },
+  { what: "Recipe cards", text: "Doses for each cup size, ready to print for a café." },
+  { what: "Training", text: "We train your sales team on the products and the drinks." },
+  { what: "Marketing kit", text: "Menu photos, delivery app formats and descriptions in English and Arabic." },
+  { what: "Menu help for your key clients", text: "Our team develops drinks for a chain you want to win." },
+  { what: "Buyers from your market", text: "On our site, buyers outside the UAE are sent to the distributor in their country." },
+];
+
+// Said before the form, so the wrong visitor finds the right page and the right one feels chosen.
+const FIT = [
+  { title: "A good fit", items: ["You already supply cafés, hotels or restaurants.", "You have a warehouse and people who visit clients.", "You sell coffee, syrups, dairy or packaging and want one more line in the same delivery."] },
+  { title: "Not a fit yet", items: ["You buy for one café. The shop is faster for that.", "You sell only on a retail shelf. That is a different offer.", "You want only your own brand. That is private label, from 500 kg per new product."] },
+];
+
 const STEPS = [
   { title: "Apply", text: "Tell us your country and company. We reply within one business day." },
   { title: "Taste and count", text: "You get wholesale prices and, once the application is approved, a sample kit." },
@@ -44,10 +64,13 @@ const LINES = [
 ];
 
 const FAQ = [
+  { q: "We already sell syrups. Why add drink bases?", a: "A base makes the drink itself: a matcha latte, a hot chocolate, a karak. A syrup only flavours a drink. They sit next to each other on the bar, so a base adds a line to your delivery and does not replace the syrup." },
+  { q: "Do we have to take the whole range?", a: "No. Pick the lines that fit your market and add others later." },
   { q: "What is the minimum first order?", a: "Catalogue products have no minimum: you order from one pack and mix any product lines. A minimum of 500 kg applies only to a new product we develop under your brand." },
   { q: "Do you offer exclusive territory rights?", a: "Territory rights may be agreed on the Strategic tier after a pilot. We agree the territory, channels and product lines, alongside sales commitments and regular performance reviews." },
   { q: "Which documents come with a shipment?", a: "Halal and HACCP certificates, certificate of origin, invoice and packing list for every shipment." },
   { q: "How long does delivery take?", a: "It depends on your market. We confirm production and delivery time together with your wholesale quote." },
+  { q: "Can we sell under our own brand?", a: "Yes. We make private label products. The minimum is 500 kg per new product." },
   { q: "Can we get samples before committing?", a: "Yes. Every approved application receives a sample kit before the first order." },
 ];
 
@@ -71,6 +94,7 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
         <div className={base.intro}>
           <h1 id="dist-title">{t("Become a distributor of The Base")}</h1>
           <p className={base.lead}>{t("Drink ingredients that cafés reorder, made in our own UAE factory. Up to 40% margin. Drink bases keep for 18 months and need no cold room.")}</p>
+          <p className={styles.proof}>{t("Our bases are used in {pos}+ points of sale. We supply {countries} countries and have distributors in {dist} of them.", { pos: SITE_FACTS.pointsOfSale, countries: SITE_FACTS.countries, dist: SITE_FACTS.distributorCountries })} {t("12+ large chains in the Middle East built their menu with us")}.</p>
           <div className={base.acts}>
             <PageAnchor route={t.href("/distributors")} target="distributor-form" className={`${base.act} ${base.dark}`}>{t("Apply for distribution")}</PageAnchor>
             <a href={CALL} target="_blank" rel="noreferrer noopener" className={`${base.act} ${base.light}`}>{t("Book a call")}</a>
@@ -88,6 +112,22 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
           <ShareBrief text={BRIEF.split("\n").map((row) => t(row)).join("\n")} words={lang === "en" ? undefined : { button: t("Send this to your team"), copied: t("Copied. Paste it in WhatsApp or email."), copy: t("Copy this text") }} />
         </div>
         <dl>{PEOPLE.map((item) => <div key={item.who}><dt>{t(item.who)}</dt><dd>{t(item.text)}</dd></div>)}</dl>
+      </section>
+
+      <section className={base.chains} aria-labelledby="dist-cafe">
+        <div>
+          <h2 id="dist-cafe">{t("One café is an order every month")}</h2>
+          <p>{t("A drink base is used up cup by cup, so a café that puts it on the menu buys it again. Here is one matcha latte on one menu.")}</p>
+        </div>
+        <div className={base.sum}>
+          <h3>{t("A café that sells {n} matcha lattes a day", { n: CUP_EXAMPLE.cupsADay })}</h3>
+          <dl>
+            <div><dt>{t("Pouches a month")}</dt><dd>{whole(CAFE.pouches)}</dd></div>
+            <div><dt>{t("Cartons a month")}</dt><dd>{whole(CAFE.cartons)}</dd></div>
+            <div><dt>{t("Cafés that fill a pallet a month")}</dt><dd>{CAFE.perPallet}</dd></div>
+          </dl>
+          <p>{t("{cups} cups from a 500 g pouch, 30 days a month.", { cups: CUP_EXAMPLE.cups })}</p>
+        </div>
       </section>
 
       <section className={base.chains} aria-labelledby="dist-pallet">
@@ -108,6 +148,14 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
         </div>
       </section>
 
+      <section className={styles.people} aria-labelledby="dist-help">
+        <div>
+          <h2 id="dist-help">{t("We help you sell, not only ship")}</h2>
+          <p>{t("Most of the work starts after the first pallet lands. This is what your team gets.")}</p>
+        </div>
+        <dl>{HELP.map((item) => <div key={item.what}><dt>{t(item.what)}</dt><dd>{t(item.text)}</dd></div>)}</dl>
+      </section>
+
       <section className={`${base.band} ${styles.steps}`} aria-labelledby="dist-steps">
         <h2 id="dist-steps">{t("Four steps to your first sale")}</h2>
         <ol className={base.path}>{STEPS.map((step) => <li key={step.title}><h3>{t(step.title)}</h3><p>{t(step.text)}</p></li>)}</ol>
@@ -121,6 +169,18 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
               <h3>{t(tier.name)}</h3>
               <p>{t(tier.entry)}</p>
               <ul>{tier.items.map((item) => <li key={item}>{t(item)}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className={`${base.made} ${styles.tiers} ${styles.fit}`} aria-labelledby="dist-fit">
+        <h2 id="dist-fit">{t("Who it works for")}</h2>
+        <div className={base.cards}>
+          {FIT.map((card) => (
+            <article key={card.title}>
+              <h3>{t(card.title)}</h3>
+              <ul>{card.items.map((item) => <li key={item}>{t(item)}</li>)}</ul>
             </article>
           ))}
         </div>

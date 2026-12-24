@@ -2,7 +2,7 @@ import { getShopUnitAmount } from "@/lib/shop-payment";
 import { MenuCheck, type Idea } from "./MenuCheck";
 
 const POUCH_GRAMS = 500;
-const base = (line: string, flavour: string, grams: number) => `${(((getShopUnitAmount(line, undefined, flavour) ?? 0) / 100 / POUCH_GRAMS) * grams).toFixed(2)} AED`;
+const base = (line: string, flavour: string, grams: number) => `AED ${(((getShopUnitAmount(line, undefined, flavour) ?? 0) / 100 / POUCH_GRAMS) * grams).toFixed(2)}`;
 
 // Tested recipes of the line pages with the price of the base in one cup, without VAT.
 const IDEAS: readonly Idea[] = [
