@@ -8,6 +8,7 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { translator, type LanguageCode } from "@/i18n/translate";
 import { SITE_FACTS } from "@/content/site-facts";
 import { CUP_EXAMPLE } from "@/lib/cup-example";
+import { CATALOGUE_FILE } from "@/lib/spec-sheets";
 import { ShareBrief } from "./ShareBrief";
 import styles from "./DistributorsPage.module.css";
 
@@ -99,6 +100,7 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
             <PageAnchor route={t.href("/distributors")} target="distributor-form" className={`${base.act} ${base.dark}`}>{t("Apply for distribution")}</PageAnchor>
             <a href={CALL} target="_blank" rel="noreferrer noopener" className={`${base.act} ${base.light}`}>{t("Book a call")}</a>
           </div>
+          <a href={CATALOGUE_FILE} download className={base.more}>{t("Download the catalogue, PDF")}</a>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized photo */}
         <img src="/images/about/warehouse-1400.webp" srcSet="/images/about/warehouse-960.webp 960w, /images/about/warehouse-1400.webp 1400w, /images/about/warehouse-2048.webp 2048w"

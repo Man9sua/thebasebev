@@ -153,9 +153,13 @@
   outline-offset: 3px;
 }
 
+/* Phones keep the button: a buyer on a phone has no other way to it from the header. */
 @media (max-width: 767px) {
   .cta {
-    display: none !important;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+    line-height: 36px;
   }
 }
 

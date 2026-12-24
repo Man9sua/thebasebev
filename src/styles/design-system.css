@@ -247,12 +247,7 @@ html .tbb [data-chip][data-active] {
   .tbb footer:last-of-type { padding-bottom: 88px; }
 }
 
-/* Header "Get a quote" is hidden on mobile, where the floating WhatsApp button is shown. */
-@media (max-width: 767px) {
-  html .tbb header :is(a, button)[class*="_cta"][class*="_cta"]:not([class*="_ctas"]):not([class*="_address"]):not([data-location]) {
-    display: none !important;
-  }
-}
+/* Header "Get a quote" stays on phones too: the B2B audit of 24 Dec 2026 found buyers had no other way to it from the header. */
 
 /* iOS Safari zooms the whole page into any field set below 16 px the moment it
    takes focus, and leaves it zoomed. The samples and showroom forms used 14 and

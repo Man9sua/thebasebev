@@ -151,3 +151,12 @@
     width: 100%;
   }
 }
+
+/* The standard under the certificate name, quieter than the name. */
+.note {
+  display: block;
+  margin-top: 4px;
+  color: var(--tbb-rd-body);
+  font-weight: 400;
+  font-size: 14px;
+}

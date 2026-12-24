@@ -5,6 +5,9 @@ import { COMPANY } from "@/lib/site-config";
 import styles from "./SupportPages.module.css";
 import { ChevronRight } from "@/components/site/Icons";
 import { SampleRequestForm } from "@/components/site/SampleRequestForm";
+import business from "@/components/business/Business.module.css";
+import table from "@/components/private-label/PrivateLabelPage.module.css";
+import { CERTIFICATES, CERTIFIED_SITE } from "@/content/certificates";
 
 const SAMPLE_FACTS = [
   { title: "What arrives", text: "Sample sachets of the bases you choose, with dosage and a recipe card for each one, so your barista can serve the drink the same day." },
@@ -47,27 +50,34 @@ export function RequestSamplesPage({ market = null }: { market?: string | null }
   </main>;
 }
 
-const QUALITY_ITEMS = [
-  { title: "HACCP", text: "Every base is made under a HACCP food safety plan: hazards are identified at each step from raw material intake to packing, and each critical control point is monitored and recorded batch by batch." },
-  { title: "ISO 22000", text: "Our food safety management system is certified to ISO 22000, the international standard that covers supplier approval, traceability, hygiene and recall procedures across the whole production chain." },
-  { title: "Halal", text: "The range is Halal certified, so cafés, hotels and chains across the UAE, the GCC and other Muslim markets can list our products without extra checks. Certificates are sent on request." },
-  { title: "Product specifications", text: "Request ingredients, allergens, nutrition, shelf life and handling information for the exact product and flavour you need." },
-];
+const CERTIFICATE_MAIL = `mailto:${COMPANY.email}?subject=${encodeURIComponent("Certificates and specifications")}`;
 
 export function CertificatesPage() {
   return <main id="main" className={styles.page}>
     <h1>Quality and certificates</h1>
-    <p className={styles.intro}>The right documentation for your product, your business and your market. Contact The Base for current certificates and product specifications.</p>
-    <div className={styles.cards}>{QUALITY_ITEMS.map(({ title, text }) => <section key={title} className={styles.card}><h2>{title}</h2><p>{text}</p></section>)}</div>
-    <div className={styles.copy}>
-      <h2>Made in our own UAE factory</h2>
-      <p>The Base produces its dry beverage bases in its own factory in the UAE, so formulation, production and quality control stay under one roof. The same certified process supplies more than 5,000 points of sale in 26 countries, from single cafés to international chains and distributors.</p>
-      <h2>Documents for your market</h2>
-      <p>Specifications with ingredients and allergens are ready to download on the <SiteLink href="/downloads">catalogue and specifications</SiteLink> page. Import rules differ between markets. Tell us the products, the flavours and the destination country, and we send the matching set: HACCP and ISO 22000 certificates, Halal certificate and product specifications.</p>
-      <h2>Ask our team or visit the showroom</h2>
-      <p>Write to <a href={`mailto:${COMPANY.email}?subject=Product%20certificates%20and%20specifications`}>{COMPANY.email}</a> for current certificates. You can also see and taste the range at our showroom in Al Quoz Industrial Area 2, Dubai, open Monday to Saturday, 9:00 to 18:00, closed on Sunday.</p>
+    <p className={styles.intro}>Our bases are made in our own factory in the UAE. Below are the numbers, issuers and dates of our certificates, so your quality team can check them before the first order.</p>
+    <div className={`${table.table} ${business.compare}`}>
+      <table>
+        <thead><tr><th scope="col">Certificate</th><th scope="col">Number</th><th scope="col">Issued by</th><th scope="col">Valid until</th></tr></thead>
+        <tbody>{CERTIFICATES.map((item) => (
+          <tr key={item.name}>
+            <th scope="row">{item.name}<span className={styles.note}>{item.standard}</span></th>
+            <td data-label="Number">{item.number ?? "Copy on request"}</td>
+            <td data-label="Issued by">{item.number ? item.issuer : "The Base"}{item.verify && <> <a className="ds-link" href={item.verify.href} target="_blank" rel="noopener noreferrer">Check on {item.verify.label}</a></>}</td>
+            <td data-label="Valid until">{item.validUntil ?? "On the copy"}</td>
+          </tr>
+        ))}</tbody>
+      </table>
     </div>
-    <a className={styles.cta} href={`mailto:${COMPANY.email}?subject=Product%20certificates%20and%20specifications`}>Request documentation</a>
+    <div className={styles.copy}>
+      <h2>What the certificates cover</h2>
+      <p>ISO 22000 and HACCP cover receiving, storage, processing, packing and dispatch of flavoured premix for hot and cold beverages. The Halal certificates cover the manufacturing of our base premix powders. The certified site is {CERTIFIED_SITE}.</p>
+      <h2>Copies for your market</h2>
+      <p>Import rules differ between countries. Tell us the products and the destination, and we send PDF copies of the certificates with the product specifications: ingredients, allergens, nutrition, storage and shelf life. Specifications are also on the <SiteLink href="/downloads" className="ds-link">catalogue and specifications</SiteLink> page.</p>
+      <h2>See the range in Dubai</h2>
+      <p>Our showroom in Al Quoz Industrial Area 2, Dubai is open Monday to Saturday, 9:00 to 18:00, closed on Sunday.</p>
+    </div>
+    <a className={styles.cta} href={CERTIFICATE_MAIL}>Request copies</a>
   </main>;
 }
 

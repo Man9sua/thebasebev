@@ -12,6 +12,8 @@ import { whenIdle } from "@/lib/when-idle";
  * from the same Odoo that receives the site's leads, so a chat and a form
  * land in the same place.
  *
+ * Not on phones, where WhatsApp is the one floating button.
+ *
  * It waits for the first interaction, or three seconds, the way the analytics
  * loader does: the bubble is worth nothing in the first paint and the bundle
  * is large enough to be felt on a phone.
@@ -41,6 +43,8 @@ function appendScript(src: string) {
 export function LiveChat() {
   useEffect(() => {
     if (!PRODUCTION_HOSTS.has(window.location.hostname)) return;
+    // Phones get the WhatsApp button only: two floating buttons covered text and the main button (B2B audit, 24 Dec 2026).
+    if (window.matchMedia("(max-width: 767px)").matches) return;
     return whenIdle(() => {
       void LIVE_CHAT_SCRIPTS.reduce(
         (chain, src) => chain.then(() => appendScript(src)),
