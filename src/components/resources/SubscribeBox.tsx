@@ -107,7 +107,7 @@ export function SubscribeBox({ variant = "side" }: { variant?: "side" | "band" }
           <input type="checkbox" name="consent" required checked={consent} onChange={(event) => setConsent(event.target.checked)} />
           <span>I agree to receive emails from The Base and can unsubscribe at any time.</span>
         </label>
-        <button type="submit" className={styles.button} disabled={status === "sending"}>
+        <button type="submit" className={styles.send} disabled={status === "sending"}>
           {status === "sending" ? "Sending" : "Subscribe"}
         </button>
         {status === "error" && <p className={styles.error} role="alert">{error}</p>}
