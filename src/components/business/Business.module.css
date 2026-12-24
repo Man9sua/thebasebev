@@ -10,7 +10,8 @@ html :global(.tbb) .problem.problem { width: 30%; }
 .files article > a { margin-top: auto; }
 html :global(.tbb) .files article p { margin: 8px 0 20px !important; color: var(--soft); }
 
-.top { display: grid; gap: 14px; padding: 56px var(--ds-page-pad) 0; }
+/* One column that never grows past the screen: a wide child (the price list links) must wrap, not push the heading off a phone. */
+.top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 56px var(--ds-page-pad) 0; }
 html :global(.tbb) .top h1 { margin: 0 !important; font-size: var(--ds-h1) !important; font-weight: 700 !important; line-height: 1.06 !important; letter-spacing: 0 !important; text-transform: none !important; }
 .main.main { padding-top: 32px; }
 html :global(.tbb) .main h2 { font-size: var(--ds-h3) !important; }
