@@ -309,3 +309,333 @@
     line-height: 1.5;
   }
 }
+
+/* Flavour grid: 13 campaign photos, the first one twice as large, so 4 x 4 cells close with no gap. */
+.scenes,
+.sticks {
+  padding: calc(96 * var(--u)) var(--pp-inline) 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(40 * var(--u));
+}
+
+.scenesHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: calc(48 * var(--u));
+}
+
+.scenes .headTitle,
+.back .headTitle,
+.sticks .headTitle {
+  font-size: calc(64 * var(--u));
+}
+
+.headText {
+  max-width: calc(440 * var(--u));
+  margin: 0;
+  font-size: calc(18 * var(--u));
+  line-height: 1.55;
+  color: var(--pp-muted);
+}
+
+.sceneGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(16 * var(--u));
+}
+
+.sceneLead {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.sceneLink {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: calc(24 * var(--u));
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+}
+
+.sceneLink img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 600ms ease-in-out;
+}
+
+.sceneLink:hover img {
+  transform: scale(1.04);
+}
+
+.sceneLink:focus-visible {
+  outline: 2px solid var(--pp-ink);
+  outline-offset: 3px;
+}
+
+.sceneName {
+  position: absolute;
+  left: calc(12 * var(--u));
+  bottom: calc(12 * var(--u));
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--pp-ink);
+  font-size: calc(15 * var(--u));
+  font-weight: 600;
+}
+
+.sceneSize {
+  white-space: nowrap;
+  color: var(--pp-muted);
+  font-weight: 500;
+}
+
+.sceneLead .sceneName {
+  font-size: calc(18 * var(--u));
+}
+
+/* Front and back of one pouch, with what the label says. */
+.back {
+  margin: calc(96 * var(--u)) var(--pp-inline) 0;
+  padding: calc(56 * var(--u));
+  border-radius: calc(32 * var(--u));
+  background: #fff;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: calc(56 * var(--u));
+  align-items: center;
+}
+
+.backPacks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(8 * var(--u));
+}
+
+.backPack {
+  margin: 0;
+}
+
+.backPack img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.backPack figcaption {
+  text-align: center;
+  font-size: 14px;
+  color: var(--pp-muted);
+}
+
+.backCopy {
+  display: flex;
+  flex-direction: column;
+  gap: calc(32 * var(--u));
+}
+
+.backList {
+  margin: 0;
+  display: grid;
+  gap: calc(20 * var(--u));
+}
+
+.backList div {
+  padding-top: calc(16 * var(--u));
+  border-top: 1px solid #e4e4e4;
+}
+
+.backList dt {
+  font-size: calc(18 * var(--u));
+  font-weight: var(--tbb-font-weight-heading);
+  color: var(--pp-ink);
+}
+
+.backList dd {
+  margin: 4px 0 0;
+  font-size: calc(16 * var(--u));
+  line-height: 1.5;
+  color: var(--pp-muted);
+}
+
+/* Stick boxes: a rail the thumb can swipe, then three campaign photos. */
+.boxRail {
+  list-style: none;
+  margin: 0 calc(var(--pp-inline) * -1);
+  padding: 0 var(--pp-inline) 8px;
+  display: flex;
+  gap: calc(20 * var(--u));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pp-inline);
+  scrollbar-width: none;
+}
+
+.boxRail::-webkit-scrollbar {
+  display: none;
+}
+
+.box {
+  flex: none;
+  width: calc(200 * var(--u));
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--pp-ink);
+}
+
+.box img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stickScenes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(16 * var(--u));
+}
+
+.stickScenes img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: calc(24 * var(--u));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sceneLink img { transition: none; }
+}
+
+@media (max-width: 1023px) {
+  .scenes,
+  .sticks {
+    padding: 48px 12px 0;
+    gap: 20px;
+  }
+
+  .scenesHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .scenes .headTitle,
+  .back .headTitle,
+  .sticks .headTitle {
+    font-size: 32px;
+  }
+
+  .headText {
+    font-size: 16px;
+  }
+
+  .sceneGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sceneLink {
+    border-radius: 16px;
+  }
+
+  .sceneName {
+    left: 8px;
+    bottom: 8px;
+    max-width: calc(100% - 16px);
+    padding: 6px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .sceneSize {
+    display: none;
+  }
+
+  .sceneLead .sceneName {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 15px;
+  }
+
+  .sceneLead .sceneSize {
+    display: inline;
+  }
+
+  .back {
+    margin: 48px 12px 0;
+    padding: 20px 16px 24px;
+    border-radius: 22px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .backList dt {
+    font-size: 16px;
+  }
+
+  .backList dd {
+    font-size: 15px;
+  }
+
+  .boxRail {
+    margin: 0 -12px;
+    padding: 0 12px 8px;
+    gap: 12px;
+  }
+
+  .box {
+    width: 42vw;
+  }
+
+  .stickScenes {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 -12px;
+    padding: 0 12px;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+
+  .stickScenes li {
+    flex: none;
+    width: 72vw;
+    scroll-snap-align: start;
+  }
+
+  .stickScenes img {
+    border-radius: 16px;
+  }
+}
+
+/* One button per layout. The shared button system sets display with !important, so the rule names the section too. */
+html :global(.tbb) .tillInner a.tillMobile { display: none !important; }
+
+@media (max-width: 1023px) {
+  html :global(.tbb) .tillInner a.tillDesktop { display: none !important; }
+  html :global(.tbb) .tillInner a.tillMobile { display: inline-flex !important; }
+  .boxRail { scroll-padding-inline: 12px; }
+}
