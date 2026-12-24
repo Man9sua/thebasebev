@@ -86,6 +86,8 @@
 .whatsappButton { width: 100%; margin-top: 0; color: #0e0e0e; }
 .textLinks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 6px; font-size: 15px; font-weight: 600; }
 .textLinks a { display: inline-flex; align-items: center; gap: 6px; }
+/* On a phone the links get a 44 px area for a thumb: it must not reach the button above. */
+@media (max-width: 767px) { .textLinks { margin-top: 12px; } }
 .copy .price { font-size: 24px; }
 
 /* Design V2: on .v2 pages the hero is a full-width band in the line colour, the H1 on the

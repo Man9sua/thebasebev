@@ -71,6 +71,9 @@ html .page .fields button { border: 0; cursor: pointer; }
   .table tr { padding: 16px 0; border-bottom: 1px solid #d9d3cd; }
   .table tbody :is(th, td) { width: auto; padding: 0 0 4px; border: 0; }
   .table td:last-child { color: var(--soft); }
+  /* The name of a line is a link one line high: a thumb gets 44 px, the row keeps its height. */
+  .table tbody a { position: relative; }
+  .table tbody a::after { position: absolute; inset: -12px -4px; content: ""; }
 }
 @media (max-width: 599px) {
   .steps ol, .fields { grid-template-columns: minmax(0, 1fr); }
