@@ -126,8 +126,8 @@ async function auditRemote(entries, targetUrl) {
       if (title !== entry.seo.title) routeFailures.push("title mismatch");
       if (h1 !== entry.title) routeFailures.push("H1 mismatch");
       if (canonical !== entry.seo.canonical) routeFailures.push("canonical mismatch");
-      if (!/itemtype=["']https:\/\/schema\.org\/BlogPosting["']/i.test(html)) {
-        routeFailures.push("BlogPosting missing");
+      if (!/"@type":"Article"/.test(html)) {
+        routeFailures.push("Article markup missing");
       }
       if (!bodyMatches) routeFailures.push("article body mismatch");
       return { path: entry.path, status: response.status, failures: routeFailures };

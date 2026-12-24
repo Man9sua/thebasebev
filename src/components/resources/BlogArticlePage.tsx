@@ -9,7 +9,7 @@ import { resolveBlogHref, type BlogBlock, type BlogInline, type BlogPost } from 
 import { blogLook } from "@/data/blog-look";
 import { blogProductCard } from "@/data/blog-products";
 import { LEGACY_BLOG_PRODUCTS } from "@/data/blog-legacy-products";
-import { articleProduct } from "@/data/reading-links";
+import { articleProduct, catalogueLinks } from "@/data/reading-links";
 import { BlogArt } from "./BlogArt";
 import { BlogProductCard } from "./BlogProductCard";
 import { BlogShare, BlogStickySamples } from "./BlogArticleClient";
@@ -19,11 +19,9 @@ import styles from "./BlogArticlePage.module.css";
 import { ChevronLeft } from "@/components/site/Icons";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { SITE_FACTS } from "@/content/site-facts";
+import { BLOG_AUTHOR } from "@/data/blog-author";
 
-export const BLOG_AUTHOR = {
-  name: "The Base R&D Lab",
-  about: "Beverage technologists and baristas with 20 years in drinks, developing recipes for cafés and chains.",
-};
+export { BLOG_AUTHOR };
 
 // Old posts sometimes link with the bare address as the text ("/contacts").
 const LINK_WORDS: Readonly<Record<string, string>> = {
@@ -265,6 +263,8 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
   // Recipe posts stay in the blog; they link to the matching line in the Recipes section.
   const powder = articleProduct(post.title);
   const recipeLines = RECIPE_LINES.filter((line) => productRefs.some((ref) => ref.slug === line.slug));
+  // An article about supply, rules or costs names no product. It still leads to the catalogue.
+  const catalogue = !powder && recipeLines.length === 0 && products.length === 0 ? catalogueLinks(post.path) : [];
 
   // Mobile: cards sit after the recipe that uses them (after its method steps when they follow).
   // An article without a recipe card shows them after its first method list, or after the intro.
@@ -325,6 +325,12 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
                 </Fragment>
               ))}
             </div>
+            {catalogue.length > 0 && (
+              <p className={styles.recipeLinks}>
+                <span>From our factory in the UAE:</span>
+                {catalogue.map((line) => <Link key={line.href} href={line.href} prefetch={false}>{line.label}</Link>)}
+              </p>
+            )}
             {(recipeLines.length > 0 || powder) && (
               <p className={styles.recipeLinks}>
                 {powder && <Link href={powder.href} prefetch={false}>{powder.label}</Link>}

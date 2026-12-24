@@ -1,3 +1,5 @@
+import { LINE_KEYWORDS } from "./line-keywords";
+import { PRODUCTS } from "./products";
 // A reader who came for a definition gets one way to the product that makes the drink.
 const LINES: readonly (readonly [RegExp, string, string])[] = [
   [/^(matcha|matcha-latte|ceremonial-vs-culinary-matcha|hojicha|ube-latte)$/, "/matcha", "Matcha powder"],
@@ -39,4 +41,18 @@ export function glossaryProduct(path: string) {
   const slug = path.split("/").filter(Boolean).at(-1) ?? "";
   const match = LINES.find(([rule]) => rule.test(slug));
   return match ? { href: match[1], label: match[2] } : null;
+}
+
+/**
+ * Three product lines for an article that names no product of ours (supply, rules, costs).
+ * Every article leads to the catalogue, and the choice follows the address of the article,
+ * so the links spread over all lines instead of landing on the same three.
+ */
+export function catalogueLinks(path: string, count = 3) {
+  const lines = PRODUCTS.filter((product) => LINE_KEYWORDS[product.slug]);
+  let seed = 0;
+  for (const letter of path) seed = (seed * 31 + letter.charCodeAt(0)) % 9973;
+  return Array.from({ length: count }, (_, index) => lines[(seed + index * 7) % lines.length])
+    .filter((line, index, all) => all.indexOf(line) === index)
+    .map((line) => ({ href: line.route, label: `${LINE_KEYWORDS[line.slug][0].toUpperCase()}${LINE_KEYWORDS[line.slug].slice(1)}` }));
 }

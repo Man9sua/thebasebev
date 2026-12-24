@@ -60,6 +60,7 @@ const COLUMNS = [
   { title: "Shop", links: [
     { label: "All products", href: SHOP_URL },
     { label: "Quick order", href: "/quick-order" },
+    { label: "Price list", href: "/prices" },
     { label: "Free samples", href: "/request-samples" },
     { label: "Recipes", href: "/recipes" },
     { label: "Menu builder", href: "/my-menu" },

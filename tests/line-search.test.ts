@@ -122,3 +122,25 @@ test("the menu builder: equipment from the recipe, a balanced shuffle, and a lin
   // A link someone edited by hand cannot put anything on the page that the page does not know.
   assert.deepEqual(readMenu("#d=zzzz.<script>&t=neon&c=99&e=xyz", MENU_DRINKS), { ...EMPTY_MENU, have: [] });
 });
+
+test("a translated page is served with its own language on the document", async () => {
+  // @ts-expect-error -- the build helper is native ESM JavaScript.
+  const { documentLanguage, withDocumentLanguage } = await import("../scripts/document-language.mjs");
+  for (const [file, language] of [["ae/ar.html", "ar"], ["ae/ar/matcha.html", "ar"], ["sa/ar/contacts.html", "ar"], ["ae/ru/chocolate.html", "ru"], ["ae/ms.html", "ms"]] as const) {
+    assert.equal(documentLanguage(file), language, file);
+    assert.match(withDocumentLanguage(file, '<!DOCTYPE html><html lang="en" class="x">'), new RegExp(`<html lang="${language}" class="x">`));
+  }
+  // English pages, and addresses that only look like a language (/ae/tea, /ae/rnd), stay English.
+  for (const file of ["ae.html", "ae/matcha.html", "sa/chocolate.html", "ae/tea.html", "ae/rnd.html", "ae/resources/blog.html"]) {
+    assert.equal(documentLanguage(file), null, file);
+    assert.equal(withDocumentLanguage(file, '<html lang="en">'), '<html lang="en">');
+  }
+});
+
+test("an article that names no product still leads to three product lines", async () => {
+  const { catalogueLinks } = await import("../src/data/reading-links");
+  const links = catalogueLinks("/resources/blog/ship-it-dry-not-wet");
+  assert.equal(links.length, 3);
+  assert.equal(new Set(links.map((link) => link.href)).size, 3);
+  assert.deepEqual(links, catalogueLinks("/resources/blog/ship-it-dry-not-wet"));
+});

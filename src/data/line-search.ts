@@ -73,7 +73,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   "iced-tea": {
-    intro: { title: "Iced tea powder for cafés and hotels", text: "Powder iced tea dissolves in cold water in 30 seconds. There is no brewing, no tea leaves to throw away and no jug that goes flat by the evening. Iced tea lemon and iced tea peach are the first two flavours to try." },
+    intro: { title: "Iced tea powder for cafés and hotels", text: "Cold tea drinks for cafés in the UAE without brewing: powder iced tea dissolves in cold water in 30 seconds. There is no brewing, no tea leaves to throw away and no jug that goes flat by the evening. Iced tea lemon and iced tea peach are the first two flavours to try." },
     flavours: "Choose your iced tea powder",
     prepare: "How to make iced tea from powder",
     guide: {
@@ -160,7 +160,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   tea: {
-    intro: { title: "Instant tea powder for cafés and hotels", text: "Real tea in powder, one gram in each sachet. Pour water, stir and serve. There is no sugar inside, no tea bag to throw away and nothing to weigh." },
+    intro: { title: "Instant tea powder for cafés and hotels", text: "Tea drinks for cafés and hotels in the UAE from real tea in powder, one gram in each sachet. Pour water, stir and serve. There is no sugar inside, no tea bag to throw away and nothing to weigh." },
     flavours: "Black, green or jasmine",
     prepare: "How to make tea from powder",
     guide: {

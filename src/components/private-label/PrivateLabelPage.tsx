@@ -19,7 +19,7 @@ export function PrivateLabelPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
     <main id="main" className={`${base.page} ${styles.page}`}>
       <section className={base.hero} aria-labelledby="pl-title">
         <div className={base.intro}>
-          <h1 id="pl-title">{t("Drink development and private label for cafés and chains")}</h1>
+          <h1 id="pl-title">{t("Private label beverage manufacturer for cafés and chains")}</h1>
           <p className={base.lead}>{t("We look at your menu, develop the drinks in our Dubai lab, make the bases in our UAE factory and train your team.")}</p>
           <div className={base.acts}>
             <PageAnchor route={t.href(ROUTE)} target="brief" className={`${base.act} ${base.dark}`}>{t("Tell us about your menu")}</PageAnchor>

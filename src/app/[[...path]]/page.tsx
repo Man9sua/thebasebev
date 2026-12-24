@@ -15,6 +15,7 @@ import { DistributorFinderPage } from "@/components/distributor-finder/Distribut
 import { ComparePage } from "@/components/business/ComparePage";
 import { ChainsPage } from "@/components/business/ChainsPage";
 import { HorecaPage } from "@/components/business/HorecaPage";
+import { PricesPage } from "@/components/business/PricesPage";
 import { StoryPage } from "@/components/business/StoryPage";
 import { SegmentPage } from "@/components/business/SegmentPage";
 import { SEGMENTS } from "@/components/business/segments";
@@ -61,6 +62,7 @@ import { LegalDocumentPage } from "@/components/legal/LegalDocumentPage";
 import { ZoomCallBlock } from "@/components/site/ZoomCallBlock";
 import { PRIVACY_POLICY, TERMS_AND_CONDITIONS } from "@/components/legal/legal-content";
 import { getPageIntro, getPageOffers } from "@/data/page-intros";
+import { LINE_KEYWORDS } from "@/data/line-keywords";
 import { getProduct } from "@/data/products";
 import {
   GLOSSARY_CARDS,
@@ -358,6 +360,7 @@ const CRUMB_NAMES: Record<string, string> = {
   "/base-vs-syrup-vs-scratch": "Base, syrup or scratch",
   "/masterclasses": "Masterclasses",
   "/downloads": "Catalogue and specifications",
+  "/prices": "Price list",
   "/distributors": "Distributors",
   "/rnd": "R&D",
   "/private-labeling": "Private Labeling",
@@ -446,8 +449,10 @@ function productStructuredData(route: string, priced = true) {
   if (!product || !PRODUCT_PAGES[product.slug]) return null;
   const tile = (catalogTiles as Record<string, { image?: string; source?: string }>)[product.slug];
   const image = tile?.source === "illustration" ? product.image : tile?.image ?? product.image;
+  // The name people search for ("Hot Chocolate Powder"), not the short name of the line ("Chocolate").
+  const keyword = LINE_KEYWORDS[product.slug];
   return productSchema({
-    name: product.name,
+    name: keyword ? keyword.replace(/(^|[\s-])([a-zé])/g, (_, gap: string, letter: string) => `${gap}${letter.toUpperCase()}`).replace(/ And /g, " and ") : product.name,
     description: getSitePage(route)?.description || product.description,
     path: product.route,
     image: image && fs.existsSync(path.join(process.cwd(), "public", image)) ? image : undefined,
@@ -520,6 +525,7 @@ const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/menu-check": { body: () => <MenuCheckPage /> },
   "/chain-calculator": { body: () => <ChainPlannerPage /> },
   "/downloads": { body: () => <DownloadsPage /> },
+  "/prices": { body: (market) => <PricesPage market={market} /> },
   "/request-samples": { body: (market) => <RequestSamplesPage market={market} /> },
   "/certificates": { body: () => <CertificatesPage /> },
   "/delivery-returns": { body: () => <DeliveryReturnsPage /> },

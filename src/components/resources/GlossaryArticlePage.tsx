@@ -10,9 +10,10 @@ import {
   type GlossaryEntry,
   type GlossaryInline,
 } from "@/data/glossary";
+import { BLOG_AUTHOR } from "@/data/blog-author";
 import { GLOSSARY_EXTRAS } from "@/data/glossary-extras";
 import { glossaryProduct } from "@/data/reading-links";
-import { faqPage } from "@/lib/structured-data";
+import { faqPage, jsonLd, ORGANIZATION_ID } from "@/lib/structured-data";
 import styles from "./GlossaryArticlePage.module.css";
 
 function displayDate(value: string) {
@@ -76,15 +77,24 @@ export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePa
   const product = glossaryProduct(entry.path);
   const extra = GLOSSARY_EXTRAS[entry.path.split("/").at(-1) ?? ""];
 
+  const url = publicUrl(entry.seo.canonical);
+  // Who wrote the definition and when: the lab of the factory, with the date of the term.
+  const article = jsonLd({
+    "@type": "Article",
+    headline: entry.title,
+    description: entry.seo.description || entry.excerpt,
+    url,
+    mainEntityOfPage: url,
+    datePublished: entry.published,
+    dateModified: entry.published,
+    author: { "@type": "Organization", name: BLOG_AUTHOR.name, description: BLOG_AUTHOR.about, parentOrganization: { "@id": ORGANIZATION_ID } },
+    publisher: { "@id": ORGANIZATION_ID },
+  });
+
   return (
     <main id="main" className={styles.page} data-glossary-article>
-      <article
-        className={styles.article}
-        itemScope
-        itemType="https://schema.org/BlogPosting"
-      >
-        <meta itemProp="mainEntityOfPage" content={publicUrl(entry.seo.canonical)} />
-        <meta itemProp="author" content="The Base Beverage LLC" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: article }} />
+      <article className={styles.article}>
 
         <Link className={styles.backLink} href="/resources/glossary">
           <ChevronLeft className="ds-chevron" />
@@ -92,17 +102,17 @@ export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePa
         </Link>
 
         <header className={styles.header}>
-          <h1 itemProp="headline">{entry.title}</h1>
+          <h1>{entry.title}</h1>
           <div className={styles.meta}>
             <span>{categoryLabel(entry.category)}</span>
-            <time itemProp="datePublished" dateTime={entry.published}>
+            <time dateTime={entry.published}>
               {displayDate(entry.published)}
             </time>
           </div>
-          {entry.excerpt && <p itemProp="description">{brandCase(entry.excerpt)}</p>}
+          {entry.excerpt && <p>{brandCase(entry.excerpt)}</p>}
         </header>
 
-        <div className={styles.body} itemProp="articleBody" data-glossary-article-body>
+        <div className={styles.body} data-glossary-article-body>
           {entry.contentStatus === "empty-production-source" ? (
             <div className={styles.unavailable} role="note">
               <span className="tbb-label">Production source status</span>

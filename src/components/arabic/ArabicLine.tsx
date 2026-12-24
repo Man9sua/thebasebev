@@ -16,14 +16,20 @@ type Props = {
   flavoursTitle: string;
   flavours: readonly string[];
   questions: readonly { q: string; a: string }[];
+  /** What the picture shows, in Arabic. */
+  picture: string;
 };
 
 /** One drink line in Arabic for Saudi Arabia: what it is, the dose, how to make it, questions, samples. */
-export function ArabicLine({ slug, h1, lede, forms, columns, rows, stepsTitle, steps, flavoursTitle, flavours, questions }: Props) {
+export function ArabicLine({ slug, h1, lede, forms, columns, rows, stepsTitle, steps, flavoursTitle, flavours, questions, picture }: Props) {
   return (
     <ArabicShell slug={slug}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqPage(questions) }} />
-      <section className={s.hero}>
+      <section className={`${s.hero} ${styles.top}`}>
+        <picture>
+          <source media="(max-width: 767px)" srcSet={`/images/line-pages/${slug}/hero-720.webp`} />
+          <img src={`/images/line-pages/${slug}/hero-1280.webp`} alt={picture} width={1280} height={1384} fetchPriority="high" />
+        </picture>
         <h1 className={s.h1}>{h1}</h1>
         <p className={s.lede}>{lede}</p>
         <div className={s.actions}>

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { documentLanguage, withDocumentLanguage } from "./document-language.mjs";
 
 const projectRoot = process.cwd();
 const sourceRoot = path.resolve(projectRoot, ".next/server/app");
@@ -30,8 +31,10 @@ function walk(directory) {
     const relative = path.relative(sourceRoot, absolute);
     const destination = path.join(targetRoot, relative);
     fs.mkdirSync(path.dirname(destination), { recursive: true });
-    fs.copyFileSync(absolute, destination);
-    copied.push(relative.replaceAll(path.sep, "/"));
+    const file = relative.replaceAll(path.sep, "/");
+    if (documentLanguage(file)) fs.writeFileSync(destination, withDocumentLanguage(file, fs.readFileSync(absolute, "utf8")));
+    else fs.copyFileSync(absolute, destination);
+    copied.push(file);
   }
 }
 
