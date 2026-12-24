@@ -80,3 +80,11 @@ test("a page for one kind of buyer shows lines that exist, with numbers from the
     for (const card of segment.cards) assert.ok(getSitePage(card.link.href), `${segment.route}: ${card.link.href} does not open`);
   }
 });
+
+test("every line page has its pictures: the hero in two sizes and the blank pack", async () => {
+  const fs = await import("node:fs");
+  const { LINE_PAGES } = await import("../src/data/line-pages");
+  for (const line of Object.keys(LINE_PAGES)) {
+    for (const file of ["hero-1280.webp", "hero-720.webp", "pouch-blank.webp"]) assert.ok(fs.existsSync(`public/images/line-pages/${line}/${file}`), `${line}/${file}`);
+  }
+});

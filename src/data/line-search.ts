@@ -316,4 +316,51 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
     ],
     questions: [{ q: "Is there sugar in the freeze dried fruit?", a: "We add none. The only ingredient is fruit, so there is only its own sugar." }],
   },
+  puree: {
+    intro: { title: "Fruit purée for smoothies, lemonades and cocktails", text: "Seven fruit purées in 950 ml bottles: raspberry, peach, strawberry, blueberry, passion fruit, mango and coconut. Take 20 to 30 ml for a drink. One bottle makes 31 smoothies at 30 ml or 47 lemonades at 20 ml." },
+    flavours: "Choose your fruit purée",
+    prepare: "How to use fruit purée in drinks",
+    blocks: [
+      { title: "Purée for smoothies and shakes", text: "Mango, strawberry and coconut. Take 30 ml with ice and milk or yogurt. For a thicker shake add 30 g of milkshake powder.",
+        links: [["/milkshake", "Milkshake powder"]] },
+      { title: "Purée for lemonades and iced tea", text: "Passion fruit, peach and raspberry. Pour 20 to 30 ml into the glass, add ice and top up with lemonade or iced tea.",
+        links: [["/cordial", "Lemonade powder"], ["/iced-tea", "Iced tea powder"]] },
+      { title: "Purée in hot chocolate", text: "Strawberry. Put 20 g of purée in the cup and pour steamed hot chocolate on top. On our menu this drink is the Strawberry Choco Melt.",
+        links: [["/chocolate", "Hot chocolate powder"]] },
+    ],
+    questions: [
+      { q: "How much purée do I need for one drink?", a: "20 to 30 ml. A 950 ml bottle makes 31 smoothies at 30 ml or 47 lemonades at 20 ml." },
+    ],
+  },
+  sauce: {
+    intro: { title: "Caramel and chocolate sauce for coffee and desserts", text: "Salted caramel, chocolate and white chocolate in 1.89 L squeeze bottles. One bottle flavours the cup and finishes the glass: the sauce goes into the drink, on the inside of the glass and on top of the foam." },
+    flavours: "Choose your sauce",
+    prepare: "How to add sauce to a drink",
+    blocks: [
+      { title: "How much sauce to add to coffee", text: "Start with 10 g. This is the dose of chocolate sauce in our 12 oz Bonbon Frappe. Taste it with your espresso and add 5 g at a time. When the taste is right, write the number on the recipe card.",
+        links: [["/frappe", "Frappe powder"], ["/milkshake", "Milkshake powder"]] },
+      { title: "Sauce or syrup powder", text: "Sauce is thick. It draws on the glass and on cream, so the guest sees it. Syrup powder takes 5 g for a drink, dissolves without a trace and weighs less to ship. Take it when you need only taste and sweetness.",
+        links: [["/sugar-syrup", "Syrup powder"], ["/sugar-free", "Sugar free flavours"]] },
+      { title: "Sauce or chocolate powder", text: "35 g of chocolate powder and 200 ml of milk is a whole hot chocolate. Sauce adds chocolate to a coffee, powder makes the drink itself.",
+        links: [["/chocolate", "Hot chocolate powder"]] },
+    ],
+    questions: [
+      { q: "How much sauce goes into one drink?", a: "Start with 10 g in a 12 oz drink and add 5 g at a time until the taste is right for your espresso." },
+    ],
+  },
+  "colour-collection": {
+    intro: { title: "Pure matcha, hojicha, ube, butterfly pea and dragon fruit", text: "Five powders in 100 g tins, each with one ingredient: the plant or the fruit itself. There is no sugar and no creamer inside, so you choose the sweetness, and the same tin makes a latte and a lemonade." },
+    flavours: "Choose your pure powder",
+    prepare: "How to prepare a pure powder",
+    recipes: "Three drinks from pure powders",
+    blocks: [
+      { title: "Pure powder or a ready latte powder", text: "A pure powder is only the plant, without sugar and creamer. A latte powder is matcha, ube or hojicha together with creamer and sugar: add milk and serve. It is faster at a busy bar.",
+        links: [["/matcha", "Matcha powder for cafés"]] },
+      { title: "Ube and butterfly pea", text: "Ube gives a violet colour and a sweet, earthy taste. Butterfly pea gives blue, and a squeeze of lemon turns it violet.",
+        links: [["/blog/ube-latte-explained-for-cafe-owners", "Ube latte recipe"], ["/blog/butterfly-pea-latte-for-cafes", "Butterfly pea latte recipe"]] },
+    ],
+    questions: [
+      { q: "How much powder goes into one drink?", a: "2 to 5 g, depending on the powder and the drink. Whisk it with 30 ml of water first, then add 200 ml of milk or lemonade." },
+    ],
+  },
 };

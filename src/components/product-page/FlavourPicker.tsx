@@ -56,7 +56,8 @@ export function FlavourPicker({ line, lineName, options, pack, portion, act, dar
   const group = useId();
   const router = useRouter();
   const cart = useCart();
-  const buying = useCountryCode() === "AE";
+  const useCountry = useCountryCode();
+  const buying = useCountry === "AE" && options.some((item) => item.price);
   const delivery = useSyncExternalStore(never, () => (text ? localArrival(text, locale) : arrival()), () => words.stock);
   const [chosen, setChosen] = useState(options[0].flavour);
   const [quantity, setQuantity] = useState(1);
@@ -64,6 +65,9 @@ export function FlavourPicker({ line, lineName, options, pack, portion, act, dar
   const pallet = isPallet(line, quantity);
   const buttons = useRef<HTMLDivElement>(null);
   const option = options.find((item) => item.flavour === chosen) ?? options[0];
+  // No price in the shop: the flavour is not bought here, the buyer asks for the price.
+  const ask = !option.price && useCountry === "AE";
+  const askHref = `${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(`Hello The Base, what is the price of ${option.name}?\nhttps://thebasebev.com/ae${option.href.replace(/^\/ae/, "")}?utm_source=whatsapp&utm_medium=line_picker`)}`;
 
   // The bar keeps the chosen flavour in reach, and steps aside for the hero and the real buttons.
   useEffect(() => {
@@ -103,7 +107,7 @@ export function FlavourPicker({ line, lineName, options, pack, portion, act, dar
       <div className={styles.choose}>
         <h3>{title}</h3>
         {option.note && <p className={styles.note}>{option.note}</p>}
-        <p className={styles.delivery}>{buying ? delivery : option.price ? words.elsewhere : "Sold by our distributor in your country"}</p>
+        <p className={styles.delivery}>{buying ? delivery : ask ? "Price on request" : option.price ? words.elsewhere : "Sold by our distributor in your country"}</p>
 
         <fieldset className={styles.options}>
           <legend className="tbb-visually-hidden">{words.flavour}</legend>
@@ -137,6 +141,11 @@ export function FlavourPicker({ line, lineName, options, pack, portion, act, dar
               <button type="button" className={`${act} ${styles.now}`} disabled={!cart.ready} data-fab-avoid
                 onClick={() => { if (readyToBuy({ line, flavour: option.flavour, name: option.name }, quantity, cart.items)) router.push(CHECKOUT_HREF); }}>{words.buy}</button>
               </>}
+            </>
+          ) : ask ? (
+            <>
+              <a href={askHref} className={`${act} ${dark} ${styles.main}`} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-location="line_picker">Get price on WhatsApp</a>
+              <SiteLink href="/request-samples" className={`${act} ${styles.now}`}>Get a free sample</SiteLink>
             </>
           ) : <SiteLink href="/find-your-distributor" className={`${act} ${dark} ${styles.main}`}>{words.distributor}</SiteLink>}
         </div>

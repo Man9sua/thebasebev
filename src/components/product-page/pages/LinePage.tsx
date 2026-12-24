@@ -63,7 +63,8 @@ function lineView(line: string, t: Translator) {
     return page ? [{ ...item, note: t(item.note), label: t.flavour(item.label ?? item.flavour), page }] : [];
   });
   // Sellable flavours are chosen on the page itself, the two leading ones first.
-  const ready = [...featured.map((item) => item.page), ...pages.filter((page) => !featured.some((item) => item.page === page))].filter((page) => page.sellable);
+  // A line with no price in the shop yet shows every flavour there too: the picker then asks for the price.
+  const ready = [...featured.map((item) => item.page), ...pages.filter((page) => !featured.some((item) => item.page === page))].filter((page) => source.onRequest || page.sellable);
   const rest = pages.filter((page) => !ready.includes(page));
 
   // A line without groups of its own shows one list. A flavour added to the
@@ -105,7 +106,7 @@ function lineView(line: string, t: Translator) {
       image: front
         ? { src: front, srcSet: `${front.replace(/01\.webp$/, "01-400.webp")} 400w, ${front} 1200w`, pouch: false }
         : packshot ? { src: packshot.src, srcSet: packshot.srcSet, pouch: true } : null,
-      price: formatShopMoney(withVat(page.unitAmount ?? 0)),
+      price: page.unitAmount === null ? "" : formatShopMoney(withVat(page.unitAmount)),
       perCup,
       numbers: data.numbers ?? [
         cups ? [String(cups), t(`${portion}s in a ${noun}`)] : [t("500 g"), t("in a pouch")],
@@ -131,7 +132,7 @@ function lineQuestions(line: string, t: Translator, search?: LineSearch, distrib
     { q: t("Can I taste it first?"), a: distributor ? "Yes. Samples are free. Leave a request and the team in Riyadh will contact you." : t(`Yes. Samples are free. Or come to our showroom in ${SITE_FACTS.showroom.area}, ${SITE_FACTS.showroom.city}: ${SITE_FACTS.showroom.hours}.`) },
     ...questions,
     ...(nutrition && serving ? [{ q: t("What is in one serving?"), a: `${nutrition.rows.map((row) => `${t(row.label)}: ${t(row.value)}`).join(", ")}. ${serving}.` }] : []),
-    { q: t("How do I store it?"), a: t("In a cool, dry place below 25 °C, away from direct sunlight. Shelf life is 18 months.") },
+    { q: t("How do I store it?"), a: t(LINE_PAGES[line].storage ?? "In a cool, dry place below 25 °C, away from direct sunlight. Shelf life is 18 months.") },
     { q: t("Where can I buy it in my country?"), a: t(`Through our distributors in ${SITE_FACTS.distributorCountries} countries. Find yours on the Distributors page.`) },
   ];
 }
@@ -219,8 +220,8 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
 
       <section id="flavours" className={styles.section} aria-labelledby="flavours-title">
         <h2 id="flavours-title" className={styles.title}>{search?.flavours ?? t("Choose a flavour")}</h2>
-        <p className={styles.sub}>{saudi ? "The distributor in Riyadh gives the price and confirms the stock." : search && options.length > 1 && restCount > 0 ? `${options.length + restCount} flavours: ${count(options.length).toLowerCase()} ready to order now, the rest on request.` : options.length === 0 ? t("Order on WhatsApp. We confirm the stock and the delivery day.") : options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{options.length > 0 && groups.length > 0 && ` ${t("Ask us for a price on the rest.")}`}</p>
-        {options.length > 0 && <FlavourPicker line={line} lineName={name} options={options} pack={pack.size} portion={portion} act={styles.act} dark={styles.dark} hero="line-hero" text={lang === "en" ? undefined : pickerText(t, portion)} locale={t.locale} />}
+        <p className={styles.sub}>{saudi ? "The distributor in Riyadh gives the price and confirms the stock." : data.onRequest ? "Choose a flavour and ask for the price. We reply with the price, the stock and the delivery day." : search && options.length > 1 && restCount > 0 ? `${options.length + restCount} flavours: ${count(options.length).toLowerCase()} ready to order now, the rest on request.` : options.length === 0 ? t("Order on WhatsApp. We confirm the stock and the delivery day.") : options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{options.length > 0 && groups.length > 0 && ` ${t("Ask us for a price on the rest.")}`}</p>
+        {options.length > 0 && <FlavourPicker line={line} lineName={data.onRequest ? "" : name} options={options} pack={pack.size} portion={portion} act={styles.act} dark={styles.dark} hero="line-hero" text={lang === "en" ? undefined : pickerText(t, portion)} locale={t.locale} />}
         {groups.length > 0 && (
           <div className={styles.more}>
             <h3>{options.length === 0 ? t("{n} flavours", { n: restCount }) : t(restCount === 1 ? "{n} more flavour" : "{n} more flavours", { n: restCount })}</h3>
@@ -315,7 +316,7 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
         <div className={styles.own}>
           <div>
             <h2 id="own-title" className={styles.title}>{t("Your own flavour")}</h2>
-            <p>{t(`Describe the drink. Our technologists develop the base, you taste it, and our UAE factory makes it. ${SITE_FACTS.newProductMinimum}.`)}</p>
+            <p>{data.outside ? "Describe the drink. Private label and custom flavours are available through our R&D team." : t(`Describe the drink. Our technologists develop the base, you taste it, and our UAE factory makes it. ${SITE_FACTS.newProductMinimum}.`)}</p>
             <SiteLink href={lang === "en" ? "/rnd#rnd-form" : `${t.href("/private-labeling")}#brief`} className={cx(styles.act, styles.glass)}>{t("Describe your flavour")}</SiteLink>
           </div>
           <div className={cx(styles.blank, data.plainPack && styles.plain)} aria-hidden="true">
@@ -330,11 +331,11 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
 
       <FaqAccordion
         id="product-faq" title={t("Before you order")} className={styles.questions} items={lineQuestions(line, t, search, saudi && marketContacts(market).company)} limit={search ? 8 : undefined}
-        intro={t("Made in our own factory in the UAE. Certified to HACCP, ISO 22000, Halal and BRCGS.")}
+        intro={data.outside ? "Ask us for the specification of your flavour: ingredients, allergens and storage." : t("Made in our own factory in the UAE. Certified to HACCP, ISO 22000, Halal and BRCGS.")}
         link={(
           <>
             <span className={styles.certs}>
-              {certificates.map((item) => (
+              {!data.outside && certificates.map((item) => (
                 // eslint-disable-next-line @next/next/no-img-element -- certificate marks ship pre-sized
                 <span key={item.file}><img src={`${PICTURES}/shared/cert-${item.file}.webp`} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" /></span>
               ))}
