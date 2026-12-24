@@ -8,6 +8,7 @@ export const LEAD_FORM_TYPES = [
   "custom-flavour",
   "careers",
   "order",
+  "newsletter",
 ] as const;
 
 export type LeadFormType = (typeof LEAD_FORM_TYPES)[number];
@@ -86,6 +87,8 @@ export function defaultFormName(type: LeadFormType): string {
       return "Join Our Team";
     case "order":
       return "Place order";
+    case "newsletter":
+      return "Blog newsletter";
   }
 }
 

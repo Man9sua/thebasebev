@@ -46,7 +46,7 @@ const LEAD_CASES: Record<string, unknown> = {
   "consent as string": { ...valid, consent: "yes" },
   "consent null": { ...valid, consent: null },
   "consent missing": { ...valid, consent: undefined },
-  "unknown formType": { ...valid, formType: "newsletter" },
+  "unknown formType": { ...valid, formType: "webinar" },
   "formType from legacy form id": { ...valid, formType: undefined, formId: "form861442702" },
   "formType from form name": { ...valid, formType: "", formName: "Free Sample" },
   "formType unresolvable": { ...valid, formType: null, formId: "form0", formName: "Something" },
