@@ -1305,6 +1305,8 @@
   "Catalogue products ship from one pack. Our base in your pack: from 300 pouches per flavour with your sticker. A new flavour made only for you: from 500 kg.": "Товары из каталога отгружаем от одной упаковки. Наша база в вашей упаковке: от 300 пакетов на вкус с вашей наклейкой. Новый вкус только для вас: от 500 кг.",
   "Who makes drink bases in the UAE?": "Кто производит базы для напитков в ОАЭ?",
   "Who makes private label drink bases in the UAE?": "Кто производит базы для напитков под собственной маркой в ОАЭ?",
-  "The Base develops custom drink bases and packs them under the client's brand. The client owns the formula.": "The Base разрабатывает базы для напитков на заказ и упаковывает их под брендом клиента. Формула принадлежит клиенту."
+  "The Base develops custom drink bases and packs them under the client's brand. The client owns the formula.": "The Base разрабатывает базы для напитков на заказ и упаковывает их под брендом клиента. Формула принадлежит клиенту.",
+  "Pack size": "Размер упаковки",
+  "Calculated for {n} pouches of {size} ({kg} kg)": "Расчёт для {n} пакетов по {size} ({kg} кг)"
  }
 }
