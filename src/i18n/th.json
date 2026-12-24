@@ -907,7 +907,6 @@
   "Your drink, market and volume": "เครื่องดื่ม ตลาด และปริมาณของคุณ",
   "Send the request": "ส่งคำขอ",
   "Thank you. We have your request and will write to you.": "ขอบคุณ เราได้รับคำขอของคุณแล้วและจะติดต่อกลับ",
-  "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, launch from 15 days.": "พัฒนาและผลิตเบสเครื่องดื่มให้แบรนด์ของคุณใน UAE ตั้งแต่ 500 กก. ต่อสินค้าใหม่หนึ่งรายการ เปิดตัวได้ตั้งแต่ 15 วัน",
   "Free samples for cafés": "ตัวอย่างฟรีสำหรับคาเฟ่",
   "Tell us which drinks you make. We pick the samples and send recipes with doses.": "บอกเราว่าคุณทำเครื่องดื่มอะไร เราเลือกตัวอย่างและส่งสูตรพร้อมปริมาณ",
   "Or come to our showroom in Al Quoz Industrial Area 2, Dubai: Mon to Sat 9:00 to 18:00, Sunday closed.": "หรือมาที่โชว์รูมของเราที่ Al Quoz Industrial Area 2, Dubai จันทร์ถึงเสาร์ 9:00 ถึง 18:00 ปิดวันอาทิตย์",
@@ -1044,7 +1043,6 @@
   "The same drink in every outlet, at a cost you agreed.": "เครื่องดื่มเดียวกันทุกสาขา ในต้นทุนที่ตกลงไว้",
   "A taste made only for you": "รสชาติที่ทำเพื่อคุณเท่านั้น",
   "Recipe cards and training for the bar team": "การ์ดสูตรและการอบรมให้ทีมบาร์",
-  "500 kg per new product, launch from 15 days": "500 กก. ต่อสินค้าใหม่หนึ่งรายการ เปิดตัวได้ตั้งแต่ 15 วัน",
   "Tell us about your menu": "เล่าเรื่องเมนูของคุณ",
   "Brand, roaster or retail": "แบรนด์ โรงคั่ว หรือค้าปลีก",
   "A product on the shelf with your name on it.": "สินค้าบนชั้นวางที่มีชื่อของคุณ",
@@ -1119,7 +1117,6 @@
   "What is the minimum order?": "ขั้นต่ำในการสั่งคือเท่าไร",
   "Ready bases: one pack. Our base in your pack: 300 pouches per flavour with your sticker. A new flavour made only for you: 500 kg.": "เบสสำเร็จรูป หนึ่งถุง เบสของเราในบรรจุภัณฑ์ของคุณ 300 ถุงต่อรสชาติพร้อมสติกเกอร์ของคุณ รสชาติใหม่ที่ทำเพื่อคุณเท่านั้น 500 กก.",
   "How much does development cost?": "ค่าพัฒนาเท่าไร",
-  "Samples of ready bases are free. Development of a new formula is a paid service, and we credit the fee to your first production order.": "ตัวอย่างเบสสำเร็จรูปฟรี การพัฒนาสูตรใหม่เป็นบริการมีค่าใช้จ่าย และเราหักค่านี้ออกจากออร์เดอร์ผลิตครั้งแรกของคุณ",
   "How long does it take?": "ใช้เวลานานแค่ไหน",
   "Production takes from 15 days after you approve the sample. The time before that depends on how many rounds of tasting you need.": "การผลิตใช้เวลาตั้งแต่ 15 วันหลังคุณอนุมัติตัวอย่าง ระยะเวลาก่อนหน้านั้นขึ้นอยู่กับจำนวนรอบการชิมที่คุณต้องการ",
   "Who owns the formula?": "ใครเป็นเจ้าของสูตร",
@@ -1309,6 +1306,9 @@
   "ex VAT": "ไม่รวม VAT",
   "Price from": "ราคาเริ่มต้น",
   "Pack prices include VAT.": "ราคาต่อแพ็กรวม VAT แล้ว",
-  "{text}, {vat}": "{text} {vat}"
+  "{text}, {vat}": "{text} {vat}",
+  "500 kg per new product, production from 15 days after the sample is approved": "500 กก. ต่อสินค้าใหม่หนึ่งรายการ ผลิตได้ตั้งแต่ 15 วันหลังอนุมัติตัวอย่าง",
+  "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, production from 15 days after the sample is approved.": "พัฒนาและผลิตเบสเครื่องดื่มให้แบรนด์ของคุณใน UAE ตั้งแต่ 500 กก. ต่อสินค้าใหม่หนึ่งรายการ ผลิตได้ตั้งแต่ 15 วันหลังอนุมัติตัวอย่าง",
+  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "ตัวอย่างเบสสำเร็จรูปฟรี ค่าพัฒนาขึ้นอยู่กับจำนวนรอบการชิม เราแจ้งจำนวนเงินที่แน่นอนในการตอบกลับครั้งแรก ก่อนเริ่มงานใด ๆ และหักออกจากออร์เดอร์ผลิตครั้งแรกของคุณ"
  }
 }

@@ -6,7 +6,7 @@ export const ROUTE = "/private-labeling";
 // Three visitors, three different first steps. Each one finds itself before reading about the lab.
 export const CLIENTS = [
   { title: "Coffee shop", need: "New drinks on the menu without new prep at the bar.", items: ["Ready bases, from one pack", "Recipes with doses for your cup size", "Your sticker on the pack from 300 pouches"], link: { label: "Get free samples", href: "/request-samples" } },
-  { title: "Chain or franchise", need: "The same drink in every outlet, at a cost you agreed.", items: ["A taste made only for you", "Recipe cards and training for the bar team", `${SITE_FACTS.newProductMinimumShort}, launch from 15 days`], link: { label: "Tell us about your menu", href: `${ROUTE}#brief` } },
+  { title: "Chain or franchise", need: "The same drink in every outlet, at a cost you agreed.", items: ["A taste made only for you", "Recipe cards and training for the bar team", `${SITE_FACTS.newProductMinimumShort}, production from 15 days after the sample is approved`], link: { label: "Tell us about your menu", href: `${ROUTE}#brief` } },
   { title: "Brand, roaster or retail", need: "A product on the shelf with your name on it.", items: [`Our bases in your pack, ${SITE_FACTS.productLinesLabel} to choose from`, "From 300 pouches per flavour", "Certificates and export documents"], link: { label: "Tell us about your product", href: `${ROUTE}#brief` } },
 ] as const;
 
@@ -50,7 +50,7 @@ export const RESULT = [
 
 export const FAQ = [
   SITE_FACTS.minimumOrderFaq,
-  { q: "How much does development cost?", a: "Samples of ready bases are free. Development of a new formula is a paid service, and we credit the fee to your first production order." },
+  { q: "How much does development cost?", a: "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order." },
   { q: "How long does it take?", a: "Production takes from 15 days after you approve the sample. The time before that depends on how many rounds of tasting you need." },
   { q: "Who owns the formula?", a: "You do, after sign-off." },
   { q: "Are your products certified?", a: "Our factory in the UAE is certified to HACCP, ISO 22000, Halal and BRCGS." },

@@ -907,7 +907,6 @@
   "Your drink, market and volume": "Minuman, pasaran dan jumlah anda",
   "Send the request": "Hantar permintaan",
   "Thank you. We have your request and will write to you.": "Terima kasih. Kami sudah menerima permintaan anda dan akan menulis kepada anda.",
-  "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, launch from 15 days.": "Pembangunan dan pengeluaran bes minuman untuk jenama anda di UAE. Dari 500 kg bagi setiap produk baharu, pelancaran dari 15 hari.",
   "Free samples for cafés": "Sampel percuma untuk kafe",
   "Tell us which drinks you make. We pick the samples and send recipes with doses.": "Beritahu kami minuman yang anda buat. Kami pilih sampel dan hantar resipi dengan sukatan.",
   "Or come to our showroom in Al Quoz Industrial Area 2, Dubai: Mon to Sat 9:00 to 18:00, Sunday closed.": "Atau datang ke bilik pameran kami di Al Quoz Industrial Area 2, Dubai: Isnin hingga Sabtu 9:00 hingga 18:00, Ahad tutup.",
@@ -1044,7 +1043,6 @@
   "The same drink in every outlet, at a cost you agreed.": "Minuman yang sama di setiap cawangan pada kos yang dipersetujui.",
   "A taste made only for you": "Rasa yang dibuat hanya untuk anda",
   "Recipe cards and training for the bar team": "Kad resipi dan latihan untuk pasukan bar",
-  "500 kg per new product, launch from 15 days": "500 kg bagi setiap produk baharu, pelancaran dari 15 hari",
   "Tell us about your menu": "Ceritakan tentang menu anda",
   "Brand, roaster or retail": "Jenama, pemanggang kopi atau runcit",
   "A product on the shelf with your name on it.": "Produk di rak dengan nama anda.",
@@ -1119,7 +1117,6 @@
   "What is the minimum order?": "Berapakah pesanan minimum?",
   "Ready bases: one pack. Our base in your pack: 300 pouches per flavour with your sticker. A new flavour made only for you: 500 kg.": "Bes siap: satu pek. Bes kami dalam pek anda: 300 pek bagi setiap perisa dengan pelekat anda. Perisa baharu hanya untuk anda: 500 kg.",
   "How much does development cost?": "Berapakah kos pembangunan?",
-  "Samples of ready bases are free. Development of a new formula is a paid service, and we credit the fee to your first production order.": "Sampel bes siap adalah percuma. Pembangunan formula baharu ialah perkhidmatan berbayar, dan bayarannya kami tolak daripada pesanan pengeluaran pertama anda.",
   "How long does it take?": "Berapa lamakah masa yang diambil?",
   "Production takes from 15 days after you approve the sample. The time before that depends on how many rounds of tasting you need.": "Pengeluaran mengambil masa dari 15 hari selepas anda meluluskan sampel. Masa sebelum itu bergantung pada bilangan sesi merasa.",
   "Who owns the formula?": "Siapakah pemilik formula itu?",
@@ -1309,6 +1306,9 @@
   "ex VAT": "tanpa VAT",
   "Price from": "Harga dari",
   "Pack prices include VAT.": "Harga pek termasuk VAT.",
-  "{text}, {vat}": "{text}, {vat}"
+  "{text}, {vat}": "{text}, {vat}",
+  "500 kg per new product, production from 15 days after the sample is approved": "500 kg bagi setiap produk baharu, pengeluaran dari 15 hari selepas sampel diluluskan",
+  "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, production from 15 days after the sample is approved.": "Pembangunan dan pengeluaran bes minuman untuk jenama anda di UAE. Dari 500 kg bagi setiap produk baharu, pengeluaran dari 15 hari selepas sampel diluluskan.",
+  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "Sampel bes siap adalah percuma. Kos pembangunan bergantung pada bilangan sesi rasa. Kami nyatakan jumlah tepat dalam balasan pertama, sebelum kerja bermula, dan menolaknya daripada pesanan pengeluaran pertama anda."
  }
 }

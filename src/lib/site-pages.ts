@@ -632,7 +632,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
   // Search Console, December 2026: "private label beverage manufacturers", 1,857 impressions at position 4.4 and no clicks.
   "/private-labeling": {
     title: "Private Label Beverage Manufacturer in the UAE | The Base",
-    description: "Private label beverage manufacturer in the UAE: drink powders under your brand. From 300 pouches a flavour, your own recipe from 500 kg, from 15 days.",
+    description: "Private label drink bases made in the UAE under your brand. From 300 pouches a flavour, your own recipe from 500 kg, 15 days after the sample is approved.",
   },
   "/contacts": {
     title: "Contact The Base | Beverage Ingredients Supplier, Dubai",

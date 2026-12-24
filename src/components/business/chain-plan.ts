@@ -27,13 +27,13 @@ export function planChain(base: Pick<ChainBase, "packPrice">, input: { outlets: 
 
 export const testPacks = (outlets: number, cups: number, grams: number) => Math.ceil((outlets * cups * TEST_DAYS * grams) / PACK_GRAMS);
 
-// Days before the first cup is sold in every outlet. Production takes from 15 days, the rest is the usual order of work.
+// Days before the first cup is sold in every outlet. Production takes from 15 days after the approved sample, the rest is the usual order of work.
 export const LAUNCH_STEPS = [
   { days: 91, title: "Send the menu", text: "Best sellers, weak drinks, outlets and the cost per cup you want." },
   { days: 84, title: "Taste and choose", text: "Menu, operations, purchasing and quality taste together, so nobody says no later." },
   { days: 70, title: "Start the test", text: "Two outlets, four weeks. Write down before the start what result is a yes." },
   { days: 42, title: "Decide", text: "Compare sales, time, taste and cost with the numbers you wrote down." },
-  { days: 35, title: "Place the order", text: "Production takes from 15 days, then delivery to your warehouse." },
+  { days: 35, title: "Place the order", text: "Production takes from 15 days after the sample is approved, then delivery to your warehouse." },
   { days: 14, title: "Train the outlets", text: "Recipe cards at the bar, a tasting for each shift, the base on the shelf." },
   { days: 0, title: "Start everywhere", text: "One recipe, one dose and one date for the whole chain." },
 ] as const;

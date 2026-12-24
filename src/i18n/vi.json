@@ -907,7 +907,6 @@
   "Your drink, market and volume": "Đồ uống, thị trường và sản lượng của bạn",
   "Send the request": "Gửi yêu cầu",
   "Thank you. We have your request and will write to you.": "Cảm ơn bạn. Chúng tôi đã nhận yêu cầu và sẽ liên hệ.",
-  "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, launch from 15 days.": "Phát triển và sản xuất bột nền đồ uống cho thương hiệu của bạn tại UAE. Từ 500 kg cho mỗi sản phẩm mới, ra mắt từ 15 ngày.",
   "Free samples for cafés": "Mẫu thử miễn phí cho quán cà phê",
   "Tell us which drinks you make. We pick the samples and send recipes with doses.": "Cho chúng tôi biết bạn pha những đồ uống nào. Chúng tôi chọn mẫu và gửi công thức kèm định lượng.",
   "Or come to our showroom in Al Quoz Industrial Area 2, Dubai: Mon to Sat 9:00 to 18:00, Sunday closed.": "Hoặc ghé showroom của chúng tôi tại Al Quoz Industrial Area 2, Dubai: thứ Hai đến thứ Bảy 9:00 đến 18:00, Chủ nhật nghỉ.",
@@ -1044,7 +1043,6 @@
   "The same drink in every outlet, at a cost you agreed.": "Cùng một đồ uống ở mọi cửa hàng, với giá vốn đã thống nhất.",
   "A taste made only for you": "Hương vị làm riêng cho bạn",
   "Recipe cards and training for the bar team": "Thẻ công thức và đào tạo cho đội quầy",
-  "500 kg per new product, launch from 15 days": "500 kg cho mỗi sản phẩm mới, ra mắt từ 15 ngày",
   "Tell us about your menu": "Hãy kể về menu của bạn",
   "Brand, roaster or retail": "Thương hiệu, nhà rang hoặc bán lẻ",
   "A product on the shelf with your name on it.": "Một sản phẩm trên kệ mang tên bạn.",
@@ -1119,7 +1117,6 @@
   "What is the minimum order?": "Đơn tối thiểu là bao nhiêu?",
   "Ready bases: one pack. Our base in your pack: 300 pouches per flavour with your sticker. A new flavour made only for you: 500 kg.": "Bột nền có sẵn: một túi. Bột nền của chúng tôi trong bao bì của bạn: 300 túi mỗi hương vị với nhãn dán của bạn. Hương vị mới làm riêng cho bạn: 500 kg.",
   "How much does development cost?": "Chi phí phát triển là bao nhiêu?",
-  "Samples of ready bases are free. Development of a new formula is a paid service, and we credit the fee to your first production order.": "Mẫu bột nền có sẵn là miễn phí. Phát triển công thức mới là dịch vụ có phí, và chúng tôi trừ khoản phí này vào đơn sản xuất đầu tiên của bạn.",
   "How long does it take?": "Mất bao lâu?",
   "Production takes from 15 days after you approve the sample. The time before that depends on how many rounds of tasting you need.": "Sản xuất mất từ 15 ngày sau khi bạn duyệt mẫu. Thời gian trước đó tùy vào số vòng nếm thử bạn cần.",
   "Who owns the formula?": "Ai sở hữu công thức?",
@@ -1309,6 +1306,9 @@
   "ex VAT": "chưa gồm VAT",
   "Price from": "Giá từ",
   "Pack prices include VAT.": "Giá gói đã gồm VAT.",
-  "{text}, {vat}": "{text}, {vat}"
+  "{text}, {vat}": "{text}, {vat}",
+  "500 kg per new product, production from 15 days after the sample is approved": "500 kg cho mỗi sản phẩm mới, sản xuất từ 15 ngày sau khi mẫu được duyệt",
+  "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, production from 15 days after the sample is approved.": "Phát triển và sản xuất bột nền đồ uống cho thương hiệu của bạn tại UAE. Từ 500 kg cho mỗi sản phẩm mới, sản xuất từ 15 ngày sau khi mẫu được duyệt.",
+  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "Mẫu bột nền có sẵn là miễn phí. Chi phí phát triển tùy vào số vòng nếm thử. Chúng tôi báo số tiền chính xác ngay trong lần trả lời đầu tiên, trước khi bắt đầu, và trừ vào đơn sản xuất đầu tiên của bạn."
  }
 }

@@ -907,7 +907,6 @@
   "Your drink, market and volume": "Votre boisson, votre marché et votre volume",
   "Send the request": "Envoyer la demande",
   "Thank you. We have your request and will write to you.": "Merci. Nous avons bien reçu votre demande et nous vous écrirons.",
-  "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, launch from 15 days.": "Développement et production de bases de boissons pour votre marque aux EAU. À partir de 500 kg par nouveau produit, lancement à partir de 15 jours.",
   "Free samples for cafés": "Échantillons gratuits pour cafés",
   "Tell us which drinks you make. We pick the samples and send recipes with doses.": "Dites-nous quelles boissons vous préparez. Nous choisissons les échantillons et envoyons des recettes avec les doses.",
   "Or come to our showroom in Al Quoz Industrial Area 2, Dubai: Mon to Sat 9:00 to 18:00, Sunday closed.": "Ou venez dans notre showroom à Al Quoz Industrial Area 2, Dubaï : du lundi au samedi de 9h00 à 18h00, fermé le dimanche.",
@@ -1044,7 +1043,6 @@
   "The same drink in every outlet, at a cost you agreed.": "La même boisson dans chaque point de vente, à un coût convenu.",
   "A taste made only for you": "Un goût créé uniquement pour vous",
   "Recipe cards and training for the bar team": "Fiches recettes et formation pour l'équipe du bar",
-  "500 kg per new product, launch from 15 days": "500 kg par nouveau produit, lancement à partir de 15 jours",
   "Tell us about your menu": "Parlez-nous de votre carte",
   "Brand, roaster or retail": "Marque, torréfacteur ou retail",
   "A product on the shelf with your name on it.": "Un produit en rayon à votre nom.",
@@ -1119,7 +1117,6 @@
   "What is the minimum order?": "Quel est le minimum de commande ?",
   "Ready bases: one pack. Our base in your pack: 300 pouches per flavour with your sticker. A new flavour made only for you: 500 kg.": "Bases prêtes : un sachet. Notre base dans votre emballage : 300 sachets par saveur avec votre étiquette. Une nouvelle saveur créée uniquement pour vous : 500 kg.",
   "How much does development cost?": "Combien coûte le développement ?",
-  "Samples of ready bases are free. Development of a new formula is a paid service, and we credit the fee to your first production order.": "Les échantillons des bases prêtes sont gratuits. Le développement d'une nouvelle formule est un service payant, et nous déduisons ce montant de votre première commande de production.",
   "How long does it take?": "Combien de temps cela prend-il ?",
   "Production takes from 15 days after you approve the sample. The time before that depends on how many rounds of tasting you need.": "La production prend à partir de 15 jours après votre validation de l'échantillon. Le délai avant dépend du nombre de dégustations dont vous avez besoin.",
   "Who owns the formula?": "À qui appartient la formule ?",
@@ -1309,6 +1306,9 @@
   "ex VAT": "hors TVA",
   "Price from": "Prix à partir de",
   "Pack prices include VAT.": "Les prix des paquets incluent la TVA.",
-  "{text}, {vat}": "{text}, {vat}"
+  "{text}, {vat}": "{text}, {vat}",
+  "500 kg per new product, production from 15 days after the sample is approved": "500 kg par nouveau produit, production à partir de 15 jours après validation de l'échantillon",
+  "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, production from 15 days after the sample is approved.": "Développement et production de bases de boissons pour votre marque aux EAU. À partir de 500 kg par nouveau produit, production à partir de 15 jours après validation de l'échantillon.",
+  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "Les échantillons des bases prêtes sont gratuits. Le coût du développement dépend du nombre de dégustations. Nous donnons le montant exact dans la première réponse, avant tout travail, et le déduisons de votre première commande de production."
  }
 }

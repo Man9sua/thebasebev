@@ -907,7 +907,6 @@
   "Your drink, market and volume": "المشروب والسوق والكمية",
   "Send the request": "أرسل الطلب",
   "Thank you. We have your request and will write to you.": "شكراً لك. وصلنا طلبك وسنكتب إليك.",
-  "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, launch from 15 days.": "تطوير وإنتاج قواعد مشروبات لعلامتكم في الإمارات. من 500 كجم لكل منتج جديد، والإطلاق من 15 يوماً.",
   "Free samples for cafés": "عينات مجانية للمقاهي",
   "Tell us which drinks you make. We pick the samples and send recipes with doses.": "أخبرنا بالمشروبات التي تحضّرها. نختار العينات ونرسل وصفات بالجرعات.",
   "Or come to our showroom in Al Quoz Industrial Area 2, Dubai: Mon to Sat 9:00 to 18:00, Sunday closed.": "أو تفضّل بزيارة صالة العرض في القوز الصناعية 2، دبي: من الاثنين إلى السبت 9:00 إلى 18:00، الأحد مغلق.",
@@ -1044,7 +1043,6 @@
   "The same drink in every outlet, at a cost you agreed.": "المشروب نفسه في كل فرع وبتكلفة متفق عليها.",
   "A taste made only for you": "طعم مصنوع لكم وحدكم",
   "Recipe cards and training for the bar team": "بطاقات وصفات وتدريب لفريق البار",
-  "500 kg per new product, launch from 15 days": "500 كجم لكل منتج جديد، والإطلاق من 15 يوماً",
   "Tell us about your menu": "حدثونا عن قائمتكم",
   "Brand, roaster or retail": "علامة تجارية أو محمصة أو متجر تجزئة",
   "A product on the shelf with your name on it.": "منتج على الرف يحمل اسمكم.",
@@ -1119,7 +1117,6 @@
   "What is the minimum order?": "ما الحد الأدنى للطلب؟",
   "Ready bases: one pack. Our base in your pack: 300 pouches per flavour with your sticker. A new flavour made only for you: 500 kg.": "القواعد الجاهزة: عبوة واحدة. قاعدتنا في عبوتكم: 300 عبوة لكل نكهة بملصقكم. نكهة جديدة لكم وحدكم: 500 كجم.",
   "How much does development cost?": "كم تكلفة التطوير؟",
-  "Samples of ready bases are free. Development of a new formula is a paid service, and we credit the fee to your first production order.": "عينات القواعد الجاهزة مجانية. تطوير تركيبة جديدة خدمة مدفوعة، ونخصم رسومها من أول طلب إنتاج لكم.",
   "How long does it take?": "كم يستغرق ذلك؟",
   "Production takes from 15 days after you approve the sample. The time before that depends on how many rounds of tasting you need.": "يستغرق الإنتاج من 15 يوماً بعد اعتمادكم العينة. أما الوقت قبل ذلك فيعتمد على عدد جولات التذوق.",
   "Who owns the formula?": "من يملك التركيبة؟",
@@ -1309,6 +1306,9 @@
   "ex VAT": "غير شامل الضريبة",
   "Price from": "السعر ابتداءً من",
   "Pack prices include VAT.": "أسعار العبوات شاملة ضريبة القيمة المضافة.",
-  "{text}, {vat}": "{text}، {vat}"
+  "{text}, {vat}": "{text}، {vat}",
+  "500 kg per new product, production from 15 days after the sample is approved": "500 كجم لكل منتج جديد، والإنتاج من 15 يوماً بعد اعتماد العينة",
+  "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, production from 15 days after the sample is approved.": "تطوير وإنتاج قواعد مشروبات لعلامتكم في الإمارات. من 500 كجم لكل منتج جديد، والإنتاج من 15 يوماً بعد اعتماد العينة.",
+  "Samples of ready bases are free. Development cost depends on the number of tastings. We name the exact amount in the first reply, before any work starts, and credit it to your first production order.": "عينات القواعد الجاهزة مجانية. تكلفة التطوير تعتمد على عدد جولات التذوق. نذكر المبلغ الدقيق في أول رد، قبل بدء أي عمل، ونخصمه من أول طلب إنتاج لكم."
  }
 }
