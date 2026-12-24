@@ -106,7 +106,6 @@ test("the menu builder: equipment from the recipe, a balanced shuffle, and a lin
   // Signature drinks from the lab's recipe book are in the builder, each under a name of its own.
   assert.ok(MENU_DRINKS.length >= 56);
   assert.equal(new Set(MENU_DRINKS.map((drink) => drink.name + drink.line)).size, MENU_DRINKS.length);
-  assert.equal(new Set(MENU_DRINKS.map((drink) => drink.code)).size, MENU_DRINKS.length);
   assert.deepEqual(byName("Pear Pistachio Milkshake").tools, ["blender", "pantry"]);
   assert.deepEqual(byName("Iced Dirty Chai").tools, ["espresso", "shaker"]);
   assert.deepEqual(byName("Hot Tea").tools, []);
@@ -114,6 +113,19 @@ test("the menu builder: equipment from the recipe, a balanced shuffle, and a lin
   assert.equal(new Set(MENU_DRINKS.map((drink) => drink.code)).size, MENU_DRINKS.length);
 
   const all = TOOLS.map((tool) => tool.id);
+  // A bar that lacks something is told what, in the recipe's own words.
+  const { missingFor } = await import("../src/lib/my-menu");
+  assert.deepEqual(missingFor(byName("Cookies and Cream"), ["blender"]), ["chocolate sandwich cookies"]);
+  assert.deepEqual(missingFor(byName("Banana Milkshake"), []), ["blender", "banana purée"]);
+  assert.deepEqual(missingFor(byName("Classic Frappe"), ["espresso"]), ["blender"]);
+  assert.deepEqual(missingFor(byName("Hot Matcha Latte"), all), []);
+  // A drink of two bases names the other lines, so samples of both are asked for, and one pack price does not give its cost.
+  assert.deepEqual(byName("Orange Blossom Hot Chocolate").also, ["Raf Coffee"]);
+  assert.deepEqual(byName("Banana Bread Hojicha").also, ["Raf Coffee", "Cold Foam"]);
+  assert.deepEqual(byName("Spiced Saffron Hot Chocolate").also, ["Chai Latte"]);
+  assert.equal(byName("Orange Blossom Hot Chocolate").gramPrice, null);
+  assert.equal(byName("Gianduja Cocoa").also, undefined);
+  assert.ok(byName("Gianduja Cocoa").gramPrice);
   let seed = 7;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let round = 0; round < 50; round += 1) {

@@ -25,7 +25,7 @@ const TESTED: readonly MenuDrink[] = Object.entries(LINE_PAGES).filter(([line]) 
 // on a line page under the same name is not repeated.
 const SIGNATURE: readonly MenuDrink[] = SIGNATURE_RECIPES.filter((recipe) => !TESTED.some((drink) => drink.name === recipe.name)).map((recipe) => {
   const id = `signature-${recipe.name}`;
-  return { id, code: codeOf(id), line: getProduct(recipe.line)!.name, name: recipe.name, serve: recipe.serve, rows: recipe.rows, method: recipe.method, tools: toolsOf(recipe), kind: kindOf(recipe.serve), ounces: ouncesOf(recipe.serve), gramPrice: recipe.priced ? gramPrice(recipe.line) : null };
+  return { id, code: codeOf(id), line: getProduct(recipe.line)!.name, name: recipe.name, serve: recipe.serve, rows: recipe.rows, method: recipe.method, tools: toolsOf(recipe), kind: kindOf(recipe.serve), ounces: ouncesOf(recipe.serve), gramPrice: recipe.also ? null : gramPrice(recipe.line), also: recipe.also?.map((line) => getProduct(line)!.name) };
 });
 
 export const MENU_DRINKS: readonly MenuDrink[] = [...TESTED, ...SIGNATURE];
