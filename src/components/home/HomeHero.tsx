@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
-import { SITE_FACTS } from "@/content/site-facts";
 import styles from "./HomeRelaunch.module.css";
 
 type Glass = { src: string; width: number; height: number; alt: string };
@@ -11,6 +10,8 @@ export type HeroSlide = {
   eyebrow: string;
   heading: string;
   text: string;
+  /** One figure from the bar: a dose, a time. Only where the text above it is not that figure already. */
+  fact?: string;
   /** One quiet link to what the slide shows. The main button is the same on every slide. */
   link: { label: string; href: string };
   background: string;
@@ -22,7 +23,6 @@ export type HeroSlide = {
 };
 
 const INTERVAL = 6000;
-const FACTS_LINE = `${SITE_FACTS.flavoursLabel}, ${SITE_FACTS.productLines} lines, ${SITE_FACTS.minimumOrder.toLowerCase()}`;
 
 export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
   const [index, setIndex] = useState(0);
@@ -90,7 +90,7 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
                   <p className={styles.heroEyebrow}>{slide.eyebrow}</p>
                   <Heading className={styles.heroTitle}>{slide.heading}</Heading>
                   <p className={styles.heroText}>{slide.text}</p>
-                  <p className={styles.heroFacts}>{FACTS_LINE}</p>
+                  {slide.fact && <p className={styles.heroFacts}>{slide.fact}</p>}
                   <div className={styles.heroActions}>
                     <SiteLink href="/request-samples" className="ds-btn-primary" data-location="home_hero">Get free samples</SiteLink>
                     <SiteLink href={slide.link.href} className={styles.heroLink} data-not-a-button>{slide.link.label}</SiteLink>

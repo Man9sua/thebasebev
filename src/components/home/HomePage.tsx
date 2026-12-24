@@ -12,6 +12,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteLink } from "@/components/site/SiteLink";
 import { UaePrice } from "@/components/site/UaePrice";
+import { HERO_COPY } from "@/content/home-hero";
 import { OBJECTIONS } from "@/content/objections";
 import { SITE_FACTS } from "@/content/site-facts";
 import { BESTSELLER_SLUGS } from "@/data/products";
@@ -34,9 +35,7 @@ const tint = (line: string) => ({ "--tint": `var(--line-${line}-tint, var(--ds-c
 const SLIDES: readonly HeroSlide[] = [
   {
     key: "hot",
-    eyebrow: "Hot drinks",
-    heading: "Beverage Ingredients Manufacturer in the UAE",
-    text: "Drink bases, purées, sauces and Cold Foam for cafés, chains and hotels. Free samples and help with your menu.",
+    ...HERO_COPY.hot,
     link: { label: "Shop all products", href: "/shop" },
     background: "linear-gradient(#6d8995, #b3c1ca 50%, #e9edf0)",
     ink: "var(--ds-ink)",
@@ -45,9 +44,7 @@ const SLIDES: readonly HeroSlide[] = [
   },
   {
     key: "cold",
-    eyebrow: "Cold drinks",
-    heading: "Frappe, iced tea and milkshakes",
-    text: "Blended and iced drinks from one base. Add milk or water and ice.",
+    ...HERO_COPY.cold,
     link: { label: "See frappe", href: "/frappe" },
     background: "linear-gradient(#77897b, #afbbb1 50%, #d8dfd7)",
     ink: "var(--ds-ink)",
@@ -56,9 +53,7 @@ const SLIDES: readonly HeroSlide[] = [
   },
   {
     key: "syrups",
-    eyebrow: "Syrups, sauces & Cold Foam",
-    heading: "Syrups, sauces and Cold Foam",
-    text: "Syrup bases, Cold Foam and fruit purees for drinks and desserts.",
+    ...HERO_COPY.syrups,
     link: { label: "See Cold Foam", href: "/cold-foam" },
     background: "linear-gradient(#ae9a99, #b09b98 40%, #e7dddb)",
     ink: "var(--ds-ink)",
@@ -67,9 +62,7 @@ const SLIDES: readonly HeroSlide[] = [
   },
   {
     key: "own",
-    eyebrow: "Your own drink",
-    heading: "Your own drink, R&D and private label",
-    text: "Our lab develops a signature drink for your menu or your brand, then our factory makes it.",
+    ...HERO_COPY.own,
     link: { label: "How private label works", href: "/private-labeling" },
     background: "#e9eae9",
     ink: "var(--ds-ink)",
@@ -156,7 +149,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
     : FAQ;
   // The first slide carries the H1. There it names the country the page is for and who sells in it.
   const slides = distributor
-    ? [{ ...SLIDES[0], heading: `Drink Ingredients for Cafés in ${distributor.country}`, text: `Drink bases, purées, sauces and Cold Foam for cafés, chains and hotels. In ${distributor.country} they are sold by our distributor in ${distributor.city}.` }, ...SLIDES.slice(1)]
+    ? [{ ...SLIDES[0], heading: `Drink Ingredients for Cafés in ${distributor.country}`, text: `One dose per cup, so the drink tastes the same on every shift. In ${distributor.country} our bases, purées, sauces and Cold Foam are sold by our distributor in ${distributor.city}.` }, ...SLIDES.slice(1)]
     : SLIDES;
   const structuredData = getLegacyStructuredData("page62361237.html");
   const products = bestsellers();
