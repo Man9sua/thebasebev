@@ -23,7 +23,7 @@ const stickStats = [
 ];
 
 const preparation = [
-  { label: "Dissolve", value: "5 g", text: "One stick into 300–500 ml of cold water or juice" },
+  { label: "Dissolve", value: "5 g", text: "One stick into 300 to 500 ml of cold water or juice" },
   { label: "Stir or shake", value: "Until clear", text: "Before adding ice" },
   { label: "Add to menu", value: "Cold drinks", text: "Lemonades, smoothies, iced espresso" },
 ] as const;

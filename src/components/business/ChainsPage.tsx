@@ -86,7 +86,7 @@ export function ChainsPage() {
       <section className={shared.section} aria-labelledby="ch-proof">
         <div className={shared.proof}>
           <h2 id="ch-proof">12+ large chains in the Middle East built their menu with us</h2>
-          <p>Our bases are used in {SITE_FACTS.pointsOfSale.toLocaleString("en-US")}+ points of sale. Come and taste the drinks at our bar.</p>
+          <p>Our bases are used in {SITE_FACTS.pointsOfSale}+ points of sale. Come and taste the drinks at our bar.</p>
           <SiteLink href="/showroom" className={base.more}>Book a tasting in Dubai</SiteLink>
         </div>
       </section>

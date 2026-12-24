@@ -23,7 +23,7 @@
 
 html :global(.tbb) .page .title {
   margin: 0 !important;
-  font-size: clamp(38px, 4.2vw, 62px) !important;
+  font-size: var(--ds-h1) !important;
   font-weight: 700 !important;
   line-height: 1.06 !important;
   letter-spacing: 0 !important;

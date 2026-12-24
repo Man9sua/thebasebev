@@ -640,7 +640,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
   },
   "/distributors": {
     title: "Become a Distributor of Beverage Ingredients | The Base",
-    description: "Distribute The Base beverage ingredients in your market. 5,000+ points of sale in 26 countries, factory prices, marketing support and free samples from Dubai.",
+    description: "Distribute The Base beverage ingredients in your market. 5000+ points of sale in 26 countries, factory prices, marketing support and free samples from Dubai.",
   },
   "/frappe": {
     title: "Frappe Powder UAE for Cafés & Chains | The Base",

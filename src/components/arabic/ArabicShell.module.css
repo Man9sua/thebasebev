@@ -257,6 +257,7 @@
 /* Contact values stay left to right: a phone number or an address reversed by
    the paragraph direction is a number nobody can dial. */
 .ltr {
+  color: inherit;
   direction: ltr;
   display: inline-block;
   unicode-bidi: isolate;

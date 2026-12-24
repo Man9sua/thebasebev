@@ -25,7 +25,7 @@ export function StoryPage() {
     [`${SITE_FACTS.flavours}+`, "flavours"],
     [String(SITE_FACTS.productLines), "product lines"],
     [String(SITE_FACTS.countries), "countries we supply"],
-    [`${SITE_FACTS.pointsOfSale.toLocaleString("en-US")}+`, "points of sale"],
+    [`${SITE_FACTS.pointsOfSale}+`, "points of sale"],
   ] as const;
   return (
     <main id="main" className={`${base.page} ${shared.page}`}>
