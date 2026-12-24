@@ -67,7 +67,9 @@ const COLUMNS = [
     { label: "Delivery and returns", href: "/delivery-returns" },
   ] },
   { title: "For business", links: [
+    { label: "HoReCa", href: "/horeca" },
     { label: "Coffee shops", href: "/for-coffee-shops" },
+    { label: "Restaurants", href: "/for-restaurants" },
     { label: "Hotels", href: "/for-hotels" },
     { label: "Café chains", href: "/for-chains" },
     { label: "Retail", href: "/retail" },
@@ -80,6 +82,7 @@ const COLUMNS = [
   ] },
   { title: "Company", links: [
     { label: "About us", href: "/about-us" },
+    { label: "Our story", href: "/our-story" },
     { label: "Factory", href: "/factory" },
     { label: "Certificates", href: "/certificates" },
     { label: "Catalogue and specs", href: "/downloads" },

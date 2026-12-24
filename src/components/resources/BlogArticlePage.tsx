@@ -171,7 +171,7 @@ function Block({ block }: { block: BlogBlock }) {
 function articleSchemas(post: BlogPost) {
   const url = publicUrl(post.seo.canonical || `${SITE_ORIGIN}${post.path}`);
   const image = post.cover ? `${SITE_ORIGIN}${post.cover.src}` : undefined;
-  const author = { "@type": "Organization", name: BLOG_AUTHOR.name, description: BLOG_AUTHOR.about, parentOrganization: { "@id": ORGANIZATION_ID } };
+  const author = { "@type": "Organization", name: BLOG_AUTHOR.name, description: BLOG_AUTHOR.about, url: publicUrl(`${SITE_ORIGIN}/rnd`), parentOrganization: { "@id": ORGANIZATION_ID } };
   const blocks = [
     jsonLd({
       "@type": "BlogPosting",

@@ -34,3 +34,21 @@ html :global(.tbb) .downloads .ask { margin-top: 36px !important; }
   .compare td { padding-top: 6px !important; }
   .compare td::before { content: attr(data-label) ": "; color: #000; font-weight: 600; }
 }
+
+/* Our story: chapters as a numbered list, today's numbers, two photos side by side. */
+.chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; margin: 0; padding: 0; list-style: none; counter-reset: chapter; }
+.chapters li { counter-increment: chapter; }
+html :global(.tbb) .chapters h3 { margin: 0 0 8px !important; }
+.chapters h3::before { content: counter(chapter) ". "; color: var(--soft); }
+html :global(.tbb) .chapters p { margin: 0 !important; font-size: 17px; line-height: 1.55; }
+.today { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; }
+/* The number comes first on screen and every card starts it at the same height, whatever the label wraps to. */
+.today div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 24px; border-radius: 24px; background: #fff; }
+.today dd { margin: 0; font-size: 40px; font-weight: 700; line-height: 1.05; }
+.today dt { color: var(--soft); font-size: 16px; }
+html :global(.tbb) .note { margin-top: 18px !important; color: var(--soft); font-size: 16px; }
+.life { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 32px; }
+.life figure { margin: 0; }
+.life img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; border-radius: 24px; object-fit: cover; }
+.life figcaption { margin-top: 10px; color: var(--soft); font-size: 15px; }
+@media (max-width: 899px) { .chapters, .life { grid-template-columns: minmax(0, 1fr); } .today { grid-template-columns: repeat(2, minmax(0, 1fr)); } .today dd { font-size: 32px; } }
