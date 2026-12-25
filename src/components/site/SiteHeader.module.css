@@ -153,15 +153,7 @@
   outline-offset: 3px;
 }
 
-/* Phones keep the button: a buyer on a phone has no other way to it from the header. */
-@media (max-width: 767px) {
-  .cta {
-    height: 36px;
-    padding: 0 12px;
-    font-size: 13px;
-    line-height: 36px;
-  }
-}
+/* Phones keep the button; its phone size is set in design-system.css, where the shared button rule would override it here. */
 
 .action {
   appearance: none;

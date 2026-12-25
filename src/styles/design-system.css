@@ -248,6 +248,18 @@ html .tbb [data-chip][data-active] {
 }
 
 /* Header "Get a quote" stays on phones too: the B2B audit of 24 Dec 2026 found buyers had no other way to it from the header. */
+@media (max-width: 767px) {
+  html .tbb header :is(a, button)[class*="_cta"][class*="_cta"]:not([class*="_ctas"]):not([class*="_address"]):not([data-location]) {
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 14px !important;
+    font-size: 14px !important;
+  }
+}
+/* Below 360 px the button and the four icons do not fit: the menu icon would be cut off, so the button gives way there. */
+@media (max-width: 359px) {
+  html .tbb header :is(a, button)[class*="_cta"][class*="_cta"]:not([class*="_ctas"]):not([class*="_address"]):not([data-location]) { display: none !important; }
+}
 
 /* iOS Safari zooms the whole page into any field set below 16 px the moment it
    takes focus, and leaves it zoomed. The samples and showroom forms used 14 and
