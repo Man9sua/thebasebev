@@ -5,9 +5,17 @@
 }
 
 html :global(.tbb) .title {
-  margin: 0 0 28px !important;
+  margin: 0 0 8px !important;
   padding: 0 var(--ds-gutter);
   color: var(--ds-white);
+  text-align: center;
+}
+
+html :global(.tbb) .sub {
+  margin: 0 0 28px !important;
+  padding: 0 var(--ds-gutter);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 15px;
   text-align: center;
 }
 
@@ -23,7 +31,7 @@ html :global(.tbb) .title {
   margin: 0;
   padding: 0;
   list-style: none;
-  animation: partners-run 60s linear infinite;
+  animation: partners-run 80s linear infinite;
 }
 
 .viewport:hover .track {
@@ -61,7 +69,7 @@ html :global(.tbb) .title {
 
 @media (max-width: 640px) {
   .partners { padding: 32px 0 36px; }
-  .track { animation-duration: 40s; }
+  .track { animation-duration: 55s; }
   .item { padding: 4px 12px; }
   .item img { width: 100px; height: 66px; padding: 6px; border-radius: 12px; }
 }

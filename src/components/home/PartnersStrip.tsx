@@ -13,7 +13,8 @@ export function PartnersStrip() {
 
   return (
     <section className={styles.partners} aria-labelledby="partners-title">
-      <h2 id="partners-title" className={styles.title}>Trusted by cafés, roasters &amp; distributors</h2>
+      <h2 id="partners-title" className={styles.title}>Trusted by hotel groups, coffee chains and fuel retailers</h2>
+      <p className={styles.sub}>UAE, Saudi Arabia, Kazakhstan and Kyrgyzstan</p>
       <div className={styles.viewport}>
         {/* The second run only closes the loop: screen readers and reduced motion get each client once. */}
         <ul className={styles.track}>
