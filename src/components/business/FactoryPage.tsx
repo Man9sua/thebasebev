@@ -31,7 +31,7 @@ const FREIGHT = [
   ["Lead time", "Stock ships the next day in the UAE. Production from 15 days"],
 ] as const;
 
-const CERTS = [{ file: "haccp", alt: "HACCP certified" }, { file: "iso22000", alt: "ISO 22000 certified" }, { file: "halal", alt: "Halal certified" }];
+const CERTS = [{ file: "haccp", alt: "HACCP certified" }, { file: "iso22000", alt: "ISO 22000 certified" }, { file: "halal", alt: "Halal certified" }, { file: "brcgs", alt: "BRCGS Food Safety certified" }];
 
 export function FactoryPage() {
   return (

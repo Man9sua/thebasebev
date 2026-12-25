@@ -40,7 +40,7 @@ export const SITE_FACTS = {
   // promises tomorrow.
   stockDelivery: "Next-day UAE delivery, Monday to Saturday",
   factory: "Own factory in the UAE",
-  certificates: ["HACCP", "ISO 22000", "Halal"] as const,
+  certificates: ["HACCP", "ISO 22000", "Halal", "BRCGS"] as const,
 
   phones: {
     sales: { label: "+971 52 966 0133", e164: "+971529660133", digits: "971529660133" },
