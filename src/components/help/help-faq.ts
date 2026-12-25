@@ -43,4 +43,14 @@ export const priceFaq = (market: string | null): typeof PRICE_FAQ => (market
   ? { ...PRICE_FAQ, items: PRICE_FAQ.items.map((item, index) => (index === 0 ? { ...item, answer: "Our distributor in your country names the price of the base. Every product page shows the dose and how many cups one pack makes, so you can count the cost of a cup from that price." } : item)) }
   : PRICE_FAQ);
 
+// The card payment, the delivery fee and the next-day promise belong to the UAE online shop.
+// A market with its own distributor keeps from those groups only what is true there too.
+const DISTRIBUTOR_MARKET_KEEPS = new Set<string>([SITE_FACTS.minimumOrderFaq.q, "Do you deliver outside the UAE?"]);
+const UAE_SHOP_GROUPS = new Set(["Payment and invoices", "Delivery and returns"]);
+
+/** The help questions for a market: all of them in the UAE, without the UAE shop terms elsewhere. */
+export const helpFaq = (market: string | null): typeof HELP_FAQ => (market
+  ? HELP_FAQ.map((group) => (UAE_SHOP_GROUPS.has(group.title) ? { ...group, items: group.items.filter((item) => DISTRIBUTOR_MARKET_KEEPS.has(item.question)) } : group)).filter((group) => group.items.length > 0)
+  : HELP_FAQ);
+
 export const HELP_QUESTIONS = HELP_FAQ.flatMap((group) => group.items);

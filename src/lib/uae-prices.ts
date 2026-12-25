@@ -1,9 +1,10 @@
 // Prices on this site are the UAE price list. A market with its own distributor gets its prices from the
 // distributor, so its pages leave out every sentence that names a sum in dirhams, and the delivery terms of the UAE with them.
 
-const NAMES_DIRHAMS = /AED\s?\d/;
+// A sum in dirhams, or the UAE delivery promise that comes with the UAE price list.
+const NAMES_DIRHAMS = /AED\s?\d|UAE delivery|delivery in the UAE/i;
 
-/** The text without its sentences that name a sum in dirhams. */
+/** The text without its sentences that name a sum in dirhams or the UAE delivery terms. */
 export function dropUaePrices(text: string): string {
   return text.split(/(?<=[.!?])(?<!incl\.)(?<!ex\.)\s+(?=[A-Z])/).filter((sentence) => !NAMES_DIRHAMS.test(sentence)).join(" ").trim();
 }

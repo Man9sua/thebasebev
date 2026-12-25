@@ -290,7 +290,7 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
         </section>
       )}
 
-      <FaqAccordion id="sku-faq" items={faq} title="FAQ" tone="white" />
+      <FaqAccordion id="sku-faq" items={faq} title="FAQ" tone="white" className={styles.faqFlush} />
 
       {LINE_KEYWORDS[content.line] && <p className={styles.recipeLine}>See all flavours: <SiteLink href={content.lineRoute}>{LINE_KEYWORDS[content.line]}</SiteLink></p>}
 

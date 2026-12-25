@@ -4,7 +4,7 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { translator, type LanguageCode, type Translator } from "@/i18n/translate";
 import { SITE_FACTS } from "@/content/site-facts";
 import { UAE_DELIVERY_FEE_LABEL, UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-terms";
-import { HELP_FAQ, priceFaq, RETURN_DAYS } from "./help-faq";
+import { helpFaq, priceFaq, RETURN_DAYS } from "./help-faq";
 import styles from "./HelpPages.module.css";
 
 const anchor = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, "-");
@@ -27,7 +27,7 @@ function Help({ title, text, children }: { title: string; text: string; children
 
 export function FaqPage({ lang = "en", market = null }: { lang?: LanguageCode; market?: string | null } = {}) {
   const t = translator(lang);
-  const groups = lang === "en" ? [priceFaq(market), ...HELP_FAQ] : HELP_FAQ;
+  const groups = lang === "en" ? [priceFaq(market), ...helpFaq(market)] : helpFaq(market);
   return (
     <main id="main" className={styles.page}>
       <div className={styles.inner}>
