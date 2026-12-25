@@ -5,23 +5,27 @@ export const HERO_COPY = {
   hot: {
     // The first slide carries the company H1, so its label names the company, not a category.
     eyebrow: "Made in the UAE",
-    heading: "Beverage Ingredients Manufacturer in the UAE",
+    heading: "Beverage ingredients manufacturer in the UAE",
+    strong: ["manufacturer in the UAE"],
     text: "We make drink bases, purées, sauces and Cold Foam in our own UAE factory. For cafés, chains, hotels and distributors.",
     fact: "20 g of matcha base, 200 ml of milk, 30 seconds.",
   },
   cold: {
     eyebrow: "Cold drinks",
     heading: "Frappe, iced tea and milkshakes",
+    strong: ["Frappe", "iced tea", "milkshakes"],
     text: "Iced tea without brewing: 20 g of base and 100 g of ice.",
   },
   syrups: {
     eyebrow: "Toppings and flavour",
     heading: "Syrups, sauces and Cold Foam",
+    strong: ["Syrups", "sauces", "Cold Foam"],
     text: "Cold Foam: 50 g of base and 250 ml of milk make 6 servings.",
   },
   own: {
     eyebrow: "Your own drink",
     heading: "Your own drink, R&D and private label",
+    strong: ["Your own drink"],
     text: "Production from 15 days after you approve the sample. The formula is yours after approval.",
   },
 } as const;

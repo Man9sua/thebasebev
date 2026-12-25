@@ -168,7 +168,7 @@ html .ds-btn-secondary {
   height: var(--ds-btn-h) !important;
   min-height: var(--ds-btn-h) !important;
   padding: 0 24px !important;
-  border-radius: 999px !important;
+  border-radius: 6px !important;
   font-family: var(--ds-font) !important;
   font-size: 15px !important;
   font-weight: 600 !important;
