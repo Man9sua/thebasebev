@@ -5,6 +5,8 @@ html :global(.tbb) .problem.problem { width: 30%; }
 .pairs th { width: 24%; }
 .certs { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; }
 .certs img { width: auto; height: 64px; mix-blend-mode: multiply; }
+/* The BRCGS mark is a long wordmark: at the round marks' height it would be twice as wide as them. */
+.certs img[src$="brcgs.webp"] { height: 30px; }
 .last.last { padding-bottom: var(--gap); }
 .files.files { margin-top: 0; }
 /* Four files: two by two, not three and one left alone. */

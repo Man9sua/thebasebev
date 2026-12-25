@@ -47,6 +47,8 @@ html :global(.tbb) .sum p { color: var(--soft); font-size: 16px; }
 .quality li::marker { font-weight: 700; }
 html :global(.tbb) .page > .quality .certs { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin: 32px 0 12px !important; }
 .certs img { width: auto; height: 64px; mix-blend-mode: multiply; }
+/* The BRCGS mark is a long wordmark: at the round marks' height it would be twice as wide as them. */
+.certs img[src$="brcgs.webp"] { height: 30px; }
 
 .made { padding: 0 var(--ds-page-pad) var(--gap); }
 html :global(.tbb) .page > .made .sub { margin-top: 14px !important; color: var(--soft); }

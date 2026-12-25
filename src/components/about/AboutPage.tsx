@@ -28,6 +28,7 @@ const CERTS = [
   { file: "haccp", alt: "HACCP certified" },
   { file: "iso22000", alt: "ISO 22000 certified" },
   { file: "halal", alt: "Halal certified" },
+  { file: "brcgs", alt: "BRCGS Food Safety certified" },
 ];
 
 /** market: a country with its own distributor, where the UAE price list is not the price. */

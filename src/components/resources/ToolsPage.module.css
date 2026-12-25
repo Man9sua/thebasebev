@@ -604,10 +604,9 @@ html :global(.tbb) .page .title {
   border-radius: 20px;
   border: 1.5px solid var(--calc-ink);
   background: transparent;
-  font-size: 13px;
+  /* Sentence case at 15 px like every other button on the site; it was the only one in capitals. */
+  font-size: 15px;
   font-weight: var(--tbb-font-weight-button);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .usePrice:hover {

@@ -110,7 +110,7 @@ const CAFE_STEPS = [
 const delivery = SHOP_PAYMENT_PRICING.uaeDelivery!;
 const FAQ = [
   SITE_FACTS.minimumOrderFaq,
-  { q: "Are your products certified?", a: `Yes: ${SITE_FACTS.certificates.join(", ")} and BRCGS. Everything is made in our own factory in the UAE.` },
+  { q: "Are your products certified?", a: `Yes: ${SITE_FACTS.certificates.join(", ")}. Everything is made in our own factory in the UAE.` },
   { q: "Can I try the products before ordering?", a: "Yes. Request free samples through the contact form, or book a tasting at our showroom in Al Quoz, Monday to Saturday, 9:00 to 18:00." },
   { q: "Do you make private label and custom drinks?", a: "Yes. Our R&D lab develops signature drinks for chains and private label products for brands, and our factory produces them." },
   { q: "How much is delivery in the UAE?", a: `${formatShopMoney(delivery.amount)} per order, free on product orders from ${formatShopMoney(delivery.freeFromSubtotal)}. ${UAE_DELIVERY_TIMING}` },

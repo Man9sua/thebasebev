@@ -63,8 +63,11 @@ export function CertificatesPage() {
           <tr key={item.name}>
             <th scope="row">{item.name}<span className={styles.note}>{item.standard}</span></th>
             <td data-label="Number">{item.number ?? "Copy on request"}</td>
-            <td data-label="Issued by">{item.number ? item.issuer : "On the copy"}{item.verify && <> <a className="ds-link" href={item.verify.href} target="_blank" rel="noopener noreferrer">Check on {item.verify.label}</a></>}</td>
-            <td data-label="Valid until">{item.validUntil ?? "On the copy"}</td>
+            {/* Without a number we only have the copy: one cell says so, instead of "On the copy" twice. */}
+            {item.number ? <>
+              <td data-label="Issued by">{item.issuer}{item.verify && <> <a className="ds-link" href={item.verify.href} target="_blank" rel="noopener noreferrer">Check on {item.verify.label}</a></>}</td>
+              <td data-label="Valid until">{item.validUntil}</td>
+            </> : <td data-label="Issued by and valid until" colSpan={2}>On the copy we send</td>}
           </tr>
         ))}</tbody>
       </table>
