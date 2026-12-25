@@ -15,7 +15,7 @@ type FieldErrorText = typeof FIELD_ERROR_TEXT;
 // An empty contact form said "Please fill in this field." five times over, which
 // tells a screen reader nothing about which field it is on. The label is already
 // the field's name in the visitor's own words, so the message borrows it.
-function fieldName(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): string | null {
+function fieldName(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, inEnterYour: boolean): string | null {
   const label = field.closest("label");
   const text = [...(label?.childNodes ?? [])]
     .filter((node) => !(node instanceof HTMLElement && (node.classList.contains(CLASS) || node.matches("input, select, textarea"))))
@@ -26,11 +26,21 @@ function fieldName(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaEle
     .trim();
   const name = text || field.getAttribute("placeholder") || "";
   // A long label is a sentence, not a name, and reads worse than the generic line.
-  return name && name.length <= 30 ? name.toLowerCase() : null;
+  return name && name.length <= 30 ? asName(name, inEnterYour) : null;
+}
+
+// The label as it reads inside the message. In "Enter your …", "Your message" gave "Enter your your message.",
+// and lower-casing the whole label gave "phone / whatsapp". Only the first letter drops to
+// lower case, so WhatsApp and HACCP keep theirs; in English the slash reads as "or".
+function asName(label: string, inEnterYour: boolean): string {
+  const english = (document.documentElement.lang || "en").startsWith("en");
+  const spoken = english ? label.replace(/\s*\/\s*/g, " or ") : label;
+  const bare = english && inEnterYour ? spoken.replace(/^your\s+/i, "") : spoken;
+  return /^[A-Z]{2}/.test(bare) ? bare : bare.charAt(0).toLowerCase() + bare.slice(1);
 }
 
 function missingMessage(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, text: FieldErrorText) {
-  const name = fieldName(field);
+  const name = fieldName(field, !(field instanceof HTMLSelectElement));
   if (!name) return text.empty;
   if (field instanceof HTMLSelectElement) return text.choose.replace("{name}", name);
   return text.enter.replace("{name}", name);
