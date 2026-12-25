@@ -7,7 +7,7 @@ import styles from "./TasteThree.module.css";
 export const TASTE_LIMIT = 3;
 
 /** Pick up to three flavours of a line and carry them to the free sample form. */
-export function TasteThree({ line, name, flavours }: { line: string; name: string; flavours: readonly string[] }) {
+export function TasteThree({ line, flavours }: { line: string; flavours: readonly string[] }) {
   const [picked, setPicked] = useState<readonly string[]>([]);
   if (flavours.length < 2) return null;
   const limit = Math.min(TASTE_LIMIT, flavours.length);
@@ -17,7 +17,7 @@ export function TasteThree({ line, name, flavours }: { line: string; name: strin
     <section className={styles.taste} aria-labelledby="taste-title">
       <div>
         <h2 id="taste-title">Taste {limit === 3 ? "three" : "two"} flavours free</h2>
-        <p>Choose from {name}. We send the samples with doses to your café.</p>
+        <p>Pick them below. We send samples with doses to your café.</p>
       </div>
       <div className={styles.chips} role="group" aria-label={`Up to ${limit} flavours`} data-not-a-button>
         {flavours.map((flavour) => {

@@ -94,9 +94,9 @@ function lineView(line: string, t: Translator) {
     const cups = cupsIn(page);
     return page.unitAmount === null || !cups ? null : formatShopMoney(cupPriceOf(page.unitAmount, cups).exVat);
   };
-  const cheapest = pages.reduce<SkuPage | null>((best, page) => (
-    page.sellable && page.unitAmount !== null && page.unitAmount < (best?.unitAmount ?? Infinity) ? page : best
-  ), null);
+  // The price at the top is the main flavour's, the first card of the grid below. The cheapest
+  // flavour gave Matcha "AED 1.29 a cup" (Pink) over a grid that opened with Classic at AED 1.87.
+  const headline = ready.find((page) => page.sellable && page.unitAmount !== null) ?? null;
   const packshot = getProductPackshot(line);
   const options = ready.map((page): FlavourOption => {
     const lead = featured.find((item) => item.page === page);
@@ -122,7 +122,7 @@ function lineView(line: string, t: Translator) {
     };
   });
 
-  return { data, pack, noun, portion, options, groups, cupsIn, cupPrice, cheapest };
+  return { data, pack, noun, portion, options, groups, cupsIn, cupPrice, headline };
 }
 
 function lineQuestions(line: string, t: Translator, search?: LineSearch, distributor?: string | null): FaqItem[] {
@@ -152,14 +152,16 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
   const view = lineView(line, t);
   const { data, pack, noun, portion, groups, cupsIn, cupPrice } = view;
   // Prices are for the UAE. Another country asks its distributor.
-  const cheapest = saudi ? null : view.cheapest;
+  const headline = saudi ? null : view.headline;
   const options = saudi ? view.options.map((option) => ({ ...option, price: "", perCup: null, numbers: option.numbers.filter(([value]) => !value.startsWith("AED")) })) : view.options;
   const count = (value: number) => (lang === "en" ? NUMBERS[value] ?? String(value) : String(value));
   // "Hot Chocolate Classic" and "Mango Cubes" repeat the name of the line the visitor is already on.
   const shortName = (flavour: string) => t.flavour(line === "chocolate" ? flavour.replace(/^Hot Chocolate /, "") : line === "garnish" ? flavour.replace(/ Cubes$/, "") : flavour);
-  const pouchCups = cheapest && cupsIn(cheapest);
-  const perCup = cheapest && cupPrice(cheapest);
+  const pouchCups = headline && cupsIn(headline);
+  const perCup = headline && cupPrice(headline);
   const restCount = groups.reduce((sum, group) => sum + group.pages.length, 0);
+  // The flavour count already names the flavours priced on request.
+  const onRequestSaid = Boolean(search && options.length > 1 && restCount > 0);
 
   return (
     <main id="main" className={cx(styles.page, data.dark && styles.onDark)} style={{ "--deep": data.deep, "--glow": data.glow } as CSSProperties}>
@@ -181,11 +183,11 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
           <p className={styles.name}>{name}</p>
           <h1 className={styles.keyword} id="product-title">{saudi?.h1 ?? t(LINE_HERO[line].h1)}</h1>
           <p className={styles.lead}>{data.lead}</p>
-          {cheapest?.unitAmount && (
+          {headline?.unitAmount && (
             <div className={styles.price}>
               <p className={styles.priceNote}>{t("Price from")}</p>
               <dl className={styles.plaque}>
-                <div><dt>{pouchCups ? t(`${noun[0].toUpperCase()}${noun.slice(1)}, {n} ${portion}s`, { n: pouchCups }) : pack.size}</dt><dd>{formatShopMoney(withVat(cheapest.unitAmount))} <small>{t("incl. VAT")}</small></dd></div>
+                <div><dt>{pouchCups ? t(`${noun[0].toUpperCase()}${noun.slice(1)}, {n} ${portion}s`, { n: pouchCups }) : pack.size}</dt><dd>{formatShopMoney(withVat(headline.unitAmount))} <small>{t("incl. VAT")}</small></dd></div>
                 {perCup && <div><dt>{t(`One ${portion}`)}</dt><dd>{perCup} <small>{t("ex VAT")}</small></dd></div>}
               </dl>
             </div>
@@ -227,7 +229,7 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
 
       <section id="flavours" className={styles.section} aria-labelledby="flavours-title">
         <h2 id="flavours-title" className={styles.title}>{search?.flavours ?? t("Choose a flavour")}</h2>
-        <p className={styles.sub}>{saudi ? "The distributor in Riyadh gives the price and confirms the stock." : data.onRequest ? t("Choose a flavour and ask for the price. We reply with the price, the stock and the delivery day.") : search && options.length > 1 && restCount > 0 ? `${options.length + restCount} flavours: ${count(options.length).toLowerCase()} ready to order now, the rest on request.` : options.length === 0 ? t("Order on WhatsApp. We confirm the stock and the delivery day.") : options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{options.length > 0 && groups.length > 0 && ` ${t("Ask us for a price on the rest.")}`}</p>
+        <p className={styles.sub}>{saudi ? "The distributor in Riyadh gives the price and confirms the stock." : data.onRequest ? t("Choose a flavour and ask for the price. We reply with the price, the stock and the delivery day.") : search && options.length > 1 && restCount > 0 ? `${options.length + restCount} flavours. ${options.length} are in the online shop, the other ${restCount} are priced on request.` : options.length === 0 ? t("Order on WhatsApp. We confirm the stock and the delivery day.") : options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{options.length > 0 && groups.length > 0 && !onRequestSaid && ` ${t("Ask us for a price on the rest.")}`}</p>
         {options.length > 0 && <FlavourPicker line={line} lineName={data.onRequest ? "" : name} options={options} pack={pack.size} portion={portion} act={styles.act} dark={styles.dark} hero="line-hero" text={lang === "en" ? undefined : pickerText(t, portion)} locale={t.locale} />}
         {groups.length > 0 && (
           <div className={styles.more}>
@@ -289,8 +291,8 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
 
       {data.recipes.length > 0 && (
         <section className={styles.section} aria-labelledby="recipes-title">
-          <h2 id="recipes-title" className={styles.title}>{search?.recipes ?? t(data.onePouch ? "{n} drinks from one pouch" : "{n} drinks from one line", { n: count(data.recipes.length) })}</h2>
-          <p className={styles.sub}>{data.onePouch ? t("You stock one base and sell {n} drinks.", { n: count(data.recipes.length).toLowerCase() }) : t("Doses for one drink. Any barista can repeat them.")}</p>
+          <h2 id="recipes-title" className={styles.title}>{search?.recipes ?? t(data.onePouch ? "{n} drinks from one pouch" : "{n} recipes", { n: count(data.recipes.length) })}</h2>
+          <p className={styles.sub}>{data.onePouch ? t("You stock one base and sell {n} drinks.", { n: count(data.recipes.length).toLowerCase() }) : t(portion === "cup" ? "Doses for one cup." : portion === "drink" ? "Doses for one drink." : "Doses for one serving.")}</p>
           <div className={styles.recipes}>
             {data.recipes.map((recipe) => (
               <article key={recipe.name} className={styles.recipe}>
@@ -304,7 +306,7 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
         </section>
       )}
 
-      {lang === "en" && <TasteThree line={line} name={name} flavours={options.map((option) => option.flavour)} />}
+      {lang === "en" && <TasteThree line={line} flavours={options.map((option) => option.flavour)} />}
 
       {CLIENT_REVIEW && (
         <section className={styles.section} aria-label={t("What a client says")}>

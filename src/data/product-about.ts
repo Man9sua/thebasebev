@@ -4,7 +4,7 @@ export const PRODUCT_ABOUT: Record<string, { title: string; text: string }> = {
   "raf-coffee": { title: "What is Raf coffee?", text: "Raf was born in a coffeehouse in Eastern Europe. It is a velvety, slightly sweet coffee made with milk, espresso and The Base Raf. Steam, froth and serve." },
   "cream-latte": { title: "What is a cream latte?", text: "A cream latte comes from the classic café culture of Western Europe: smooth, creamy milk and rich espresso, lightly sweetened with The Base Cream Latte. Steam, froth and serve." },
   "chai-latte": { title: "What is a chai latte?", text: "Chai latte follows the spiced tea traditions of South Asia. Black tea meets creamy steamed milk for a warm, indulgent drink. Steam, froth and serve." },
-  matcha: { title: "What is matcha?", text: "Matcha is finely milled tea leaves, a tradition from East Asia. The Base Matcha makes a vibrant green tea latte with a clean, refreshing taste. Mix with milk, steam, froth and serve." },
+  matcha: { title: "What is matcha?", text: "Matcha is green tea leaves milled to a fine powder. Our latte base mixes it with creamer and sugar, so the barista adds only milk." },
   chocolate: { title: "What is The Base Chocolate?", text: "It draws on the cacao traditions of Central America: a rich, creamy drink with cacao flavour and steamed milk. Mix with milk, steam, froth and serve." },
   milkshake: { title: "What is The Base Milkshake?", text: "Rooted in the milkshake traditions of North America. Blend milk, ice and the base for a smooth, refreshing shake." },
   frappe: { title: "What is a frappe?", text: "A favourite from Southern Europe: a chilled, foamy blend of milk, espresso and ice. Add whipped cream or serve it plain." },

@@ -94,8 +94,8 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
       <section className={base.hero} aria-labelledby="dist-title">
         <div className={base.intro}>
           <h1 id="dist-title">{t("Become a distributor of The Base")}</h1>
-          <p className={base.lead}>{t("Drink ingredients that cafés reorder, made in our own UAE factory. Up to 40% margin. Drink bases keep for 18 months and need no cold room.")}</p>
-          <p className={styles.proof}>{t("Our bases are used in {pos}+ points of sale. We supply {countries} countries and have distributors in {dist} of them.", { pos: SITE_FACTS.pointsOfSale, countries: SITE_FACTS.countries, dist: SITE_FACTS.distributorCountries })} {t("12+ large chains in the Middle East built their menu with us")}.</p>
+          <p className={base.lead}>{t("Up to 40% margin on ingredients cafés reorder every month. Made in our UAE factory. 18 months shelf life, no cold room.")}</p>
+          <p className={styles.proof}>{t("Used in {pos}+ points of sale in {countries} countries. Distributors in {dist} of them.", { pos: SITE_FACTS.pointsOfSale, countries: SITE_FACTS.countries, dist: SITE_FACTS.distributorCountries })} {t("12+ large chains in the Middle East built their menu with us")}.</p>
           <div className={base.acts}>
             <PageAnchor route={t.href("/distributors")} target="distributor-form" className={`${base.act} ${base.dark}`}>{t("Apply for distribution")}</PageAnchor>
             <a href={CALL} target="_blank" rel="noreferrer noopener" className={`${base.act} ${base.light}`}>{t("Book a call")}</a>
@@ -109,8 +109,8 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
 
       <section className={styles.people} aria-labelledby="dist-people">
         <div>
-          <h2 id="dist-people">{t("An answer for everyone who has to agree")}</h2>
-          <p>{t("A new supplier is rarely one person's decision. Send your colleagues the short version with the main terms.")}</p>
+          <h2 id="dist-people">{t("Main terms for your team")}</h2>
+          <p>{t("Send your colleagues the short version.")}</p>
           <ShareBrief text={BRIEF.split("\n").map((row) => t(row)).join("\n")} words={lang === "en" ? undefined : { button: t("Send this to your team"), copied: t("Copied. Paste it in WhatsApp or email."), copy: t("Copy this text") }} />
         </div>
         <dl>{PEOPLE.map((item) => <div key={item.who}><dt>{t(item.who)}</dt><dd>{t(item.text)}</dd></div>)}</dl>
@@ -118,8 +118,8 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
 
       <section className={base.chains} aria-labelledby="dist-cafe">
         <div>
-          <h2 id="dist-cafe">{t("One café is an order every month")}</h2>
-          <p>{t("A drink base is used up cup by cup, so a café that puts it on the menu buys it again. Here is one matcha latte on one menu.")}</p>
+          <h2 id="dist-cafe">{t("What one café orders")}</h2>
+          <p>{t("A café that puts a base on the menu buys it again every month. Example: one matcha latte.")}</p>
         </div>
         <div className={base.sum}>
           <h3>{t("A café that sells {n} matcha lattes a day", { n: CUP_EXAMPLE.cupsADay })}</h3>
@@ -134,8 +134,8 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
 
       <section className={base.chains} aria-labelledby="dist-pallet">
         <div>
-          <h2 id="dist-pallet">{t("You pay freight for cups, not for water")}</h2>
-          <p>{t("A syrup is mostly sugar and water. Our pouch holds a dry base, and the café adds the milk or water itself. So one pallet carries more drinks.")}</p>
+          <h2 id="dist-pallet">{t("Dry base, lighter freight")}</h2>
+          <p>{t("The café adds milk or water on the bar, so you ship drinks, not water.")}</p>
           <SiteLink href="/blog/powder-premix-vs-syrup-for-cafes" className={base.more}>{t("Base or syrup: the comparison")}</SiteLink>
         </div>
         <div className={base.sum}>
@@ -152,19 +152,19 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
 
       <section className={styles.people} aria-labelledby="dist-help">
         <div>
-          <h2 id="dist-help">{t("We help you sell, not only ship")}</h2>
-          <p>{t("Most of the work starts after the first pallet lands. This is what your team gets.")}</p>
+          <h2 id="dist-help">{t("Sales support")}</h2>
+          <p>{t("What your team gets after the first order.")}</p>
         </div>
         <dl>{HELP.map((item) => <div key={item.what}><dt>{t(item.what)}</dt><dd>{t(item.text)}</dd></div>)}</dl>
       </section>
 
       <section className={`${base.band} ${styles.steps}`} aria-labelledby="dist-steps">
-        <h2 id="dist-steps">{t("Four steps to your first sale")}</h2>
+        <h2 id="dist-steps">{t("How to start")}</h2>
         <ol className={base.path}>{STEPS.map((step) => <li key={step.title}><h3>{t(step.title)}</h3><p>{t(step.text)}</p></li>)}</ol>
       </section>
 
       <section className={`${base.made} ${styles.tiers}`} aria-labelledby="dist-tiers">
-        <h2 id="dist-tiers">{t("Terms grow with your volume")}</h2>
+        <h2 id="dist-tiers">{t("Three partner tiers")}</h2>
         <div className={base.cards}>
           {TIERS.map((tier) => (
             <article key={tier.name}>
@@ -177,7 +177,7 @@ export function DistributorsPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
       </section>
 
       <section className={`${base.made} ${styles.tiers} ${styles.fit}`} aria-labelledby="dist-fit">
-        <h2 id="dist-fit">{t("Who it works for")}</h2>
+        <h2 id="dist-fit">{t("Who we look for")}</h2>
         <div className={base.cards}>
           {FIT.map((card) => (
             <article key={card.title}>

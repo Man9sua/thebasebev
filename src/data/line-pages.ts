@@ -114,7 +114,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     ],
     serving: "20 g of base, without milk",
     questions: [
-      { q: "Will it clump in the steam wand at peak hours?", a: "No. The powder dissolves straight into milk, with no sifting and no lumps." },
+      { q: "Does it clump?", a: "No. It dissolves straight in milk, no sifting." },
       { q: "Will the colour and taste be the same in every outlet?", a: "Yes. Each cup gets the same 20 g, so the drink looks and tastes the same across a franchise." },
       { q: "Does it contain milk?", a: "Yes, it contains milk protein. Plant milk works for the drink, but the base itself is not dairy-free." },
     ],
