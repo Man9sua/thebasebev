@@ -6,7 +6,7 @@ export const HERO_COPY = {
     // The first slide carries the company H1, so its label names the company, not a category.
     eyebrow: "Made in the UAE",
     heading: "Beverage Ingredients Manufacturer in the UAE",
-    text: "One dose per cup, so the drink tastes the same on every shift. Bases, purées, sauces and Cold Foam made in our UAE factory. Free samples and help with your menu.",
+    text: "We make drink bases, purées, sauces and Cold Foam in our own UAE factory. For cafés, chains, hotels and distributors.",
     fact: "20 g of matcha base, 200 ml of milk, 30 seconds.",
   },
   cold: {
@@ -15,7 +15,7 @@ export const HERO_COPY = {
     text: "Iced tea without brewing: 20 g of base and 100 g of ice.",
   },
   syrups: {
-    eyebrow: "Syrups, sauces & Cold Foam",
+    eyebrow: "Toppings and flavour",
     heading: "Syrups, sauces and Cold Foam",
     text: "Cold Foam: 50 g of base and 250 ml of milk make 6 servings.",
   },

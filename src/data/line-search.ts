@@ -44,7 +44,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   matcha: {
-    intro: { title: "Matcha powder for cafés in Dubai", text: "We supply matcha powder in Dubai and across the UAE in two forms. Pure matcha tea is for a barista who builds the drink. Matcha latte powder is for a fast bar: one dose, milk and the cup is ready in 30 seconds." },
+    intro: { title: "Two kinds of matcha", text: "Pure matcha is tea only: the barista builds the drink and sets the sweetness. Matcha latte powder already has creamer and sugar: 20 g and milk, ready in 30 seconds." },
     flavours: "Choose your matcha powder",
     prepare: "How to make a matcha latte",
     guide: {
@@ -62,7 +62,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
     blocks: [
       { title: "Pure powders in 100 g tins", text: "For a small bar or a retail shelf there are pure powders in 100 g tins: matcha, hojicha, ube, butterfly pea and dragon fruit. There is one ingredient in each tin and nothing is added. Take 2 g for a drink, so one tin makes 50. Whisk the powder with a little water first, then add milk, lemonade or ice.",
         links: [["/pure-powders", "Pure powders in tins"], ["/blog/pure-matcha-powder-vs-matcha-base-cafes", "Pure powder or matcha base"]] },
-      { title: "Pink matcha and ube", text: "Pink and Purple Yum Ube are latte powders for guests who choose a drink by its colour. Pink takes its colour from dragon fruit extract and beetroot powder. Ube is made with purple yam. There is no green tea in these two. The dose is the same as for the Classic: 20 g and 200 ml of milk, hot or over ice. For a layered iced drink pour the milk first and the green matcha on top.",
+      { title: "Pink matcha and ube", text: "Pink and Purple Yum Ube are for guests who pick a drink by its colour. Pink is coloured with dragon fruit and beetroot, Ube with purple yam. Neither has green tea. Dose as for Classic: 20 g and 200 ml of milk.",
         links: [["/blog/ube-latte-explained-for-cafe-owners", "Ube latte recipe"], ["/blog/flavoured-matcha-iced-drinks-for-cafes", "Flavoured iced matcha recipes"], ["/blog/layered-iced-matcha-latte-cafes", "Layered iced matcha latte"]] },
     ],
     questions: [

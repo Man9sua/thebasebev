@@ -78,19 +78,19 @@ const TRUST = [
 
 const DRINKS = LINE_ORDER.filter((slug) => !NO_PHOTO_LINES.has(slug)).flatMap((slug) => PRODUCTS.filter((product) => product.slug === slug));
 
-// "Why a manufacturer": four big numbers, no cards.
+// "Our own factory": four big numbers, no cards.
 const NUMBERS = [
-  { value: "3,000", unit: "t", caption: "Annual production in our own UAE factory" },
-  { value: "15", unit: "days", caption: "From approval of your sample to production, private label included" },
-  { value: String(SITE_FACTS.productLines), unit: "lines", caption: `${SITE_FACTS.flavoursLabel} made and packed by us, not resold` },
+  { value: "3,000", unit: "t", caption: "Produced a year in our UAE factory" },
+  { value: "15", unit: "days", caption: "From the approved sample to production" },
+  { value: String(SITE_FACTS.productLines), unit: "lines", caption: `${SITE_FACTS.flavoursLabel}, made and packed by us` },
   { value: "26", unit: "countries", caption: `Supplied by us, ${SITE_FACTS.distributorCountriesLabel}` },
 ] as const;
 
 const BUSINESS = [
-  { title: "Coffee shops", text: "Menu development, free samples and recipes for your bar", href: "/for-coffee-shops" },
-  { title: "Chains", text: "A brand barista for your chain: signature drinks that taste the same in every branch", href: "/for-chains" },
+  { title: "Coffee shops", text: "Free samples, recipes and help with your menu", href: "/for-coffee-shops" },
+  { title: "Chains", text: "Signature drinks that taste the same in every branch", href: "/for-chains" },
   { title: "Hotels", text: "One supplier for hot and cold drinks, syrups and Cold Foam", href: "/for-hotels" },
-  { title: "Distributors", text: `Supply in ${SITE_FACTS.countriesLabel}, up to 40% margin`, href: "/distributors" },
+  { title: "Distributors", text: `Up to 40% margin, ${SITE_FACTS.distributorCountriesLabel}`, href: "/distributors" },
 ] as const;
 
 const STEPS = [
@@ -110,10 +110,10 @@ const CAFE_STEPS = [
 const delivery = SHOP_PAYMENT_PRICING.uaeDelivery!;
 const FAQ = [
   SITE_FACTS.minimumOrderFaq,
-  { q: "Are your products certified?", a: `Everything is made in our own factory in the UAE under ${SITE_FACTS.certificates.join(", ")} certification.` },
+  { q: "Are your products certified?", a: `Yes: ${SITE_FACTS.certificates.join(", ")} and BRCGS. Everything is made in our own factory in the UAE.` },
   { q: "Can I try the products before ordering?", a: "Yes. Request free samples through the contact form, or book a tasting at our showroom in Al Quoz, Monday to Saturday, 9:00 to 18:00." },
   { q: "Do you make private label and custom drinks?", a: "Yes. Our R&D lab develops signature drinks for chains and private label products for brands, and our factory produces them." },
-  { q: "How much is delivery in the UAE?", a: `Delivery in the UAE costs ${formatShopMoney(delivery.amount)} and is free from a ${formatShopMoney(delivery.freeFromSubtotal)} subtotal. ${UAE_DELIVERY_TIMING}` },
+  { q: "How much is delivery in the UAE?", a: `${formatShopMoney(delivery.amount)} per order, free on product orders from ${formatShopMoney(delivery.freeFromSubtotal)}. ${UAE_DELIVERY_TIMING}` },
   { q: "Where do you supply?", a: `The Base supplies cafés, chains, hotels, retail and distributors in ${SITE_FACTS.countriesLabel} through ${SITE_FACTS.pointsOfSaleLabel}.` },
 ] as const;
 
@@ -185,7 +185,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
             <h2 id="drinks-title" className={styles.title}>Shop products</h2>
             <SiteLink href="/shop" className={styles.more}>Shop all</SiteLink>
           </div>
-          <p className={styles.startLine}>Start with our <SiteLink href="/chocolate">chocolate base</SiteLink> or <SiteLink href="/matcha">matcha base</SiteLink>, then add flavours to the same bar.</p>
+          <p className={styles.startLine}>Start with <SiteLink href="/chocolate">Chocolate</SiteLink>, our flagship base, or <SiteLink href="/matcha">Matcha</SiteLink>.</p>
           <HomeDrinkRow>
             {DRINKS.map((drink) => (
               <li key={drink.slug}>
@@ -237,7 +237,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
         </section>
 
         <section className={`${styles.section} ${styles.paper}`} aria-labelledby="why-title" data-reveal>
-          <h2 id="why-title" className={styles.title}>Why a manufacturer</h2>
+          <h2 id="why-title" className={styles.title}>Our own factory</h2>
           <ul className={styles.numbers}>
             {NUMBERS.map((item) => <li key={item.unit}><span className="v2-num">{item.value}<span className={styles.unit}>{item.unit}</span></span><span className="v2-cap">{item.caption}</span></li>)}
           </ul>
@@ -297,7 +297,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
           <div className={styles.lead}>
             <div>
               <h2 id="lead-title" className={styles.title}>Tell us what you need</h2>
-              <p>Products, market and volume. A commercial or production specialist answers, not an autoresponder.</p>
+              <p>Products, market and volume. A sales or production specialist replies within one business day.</p>
             </div>
             <LeadForm id="form-home-lead" title={null} />
           </div>
