@@ -536,6 +536,9 @@
 :global(html[data-preview]) figure.previewOnly { display: block !important; }
 .drinkFrame { display: grid; place-items: center; background: #ffffff; }
 .drinkFrame img { object-fit: contain !important; padding: 8%; }
+/* The FAQ sits inside the page column, which already has the side padding: its own
+   padding pushed the heading 16 px (32 px on desktop) right of every other heading. */
+.faq.faq { padding-inline: 0; }
 .recipeLine { max-width: var(--ds-container); margin: 0 auto 1.5rem !important; font-size: 1rem; font-weight: 600; }
 .recipeLine a { text-decoration: underline; text-underline-offset: 3px; }
 .lineNote { margin: 0 0 0.75rem !important; color: var(--sku-muted); font-size: 0.9375rem; }
@@ -582,3 +585,7 @@
 .specFile { margin-top: 24px; }
 
 @media (min-width: 900px) { .numbers:has(> :nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* The FAQ sits inside the page column, which already has the side padding: its own
+   padding pushed the heading 16 px (32 px on desktop) right of every other heading. */
+.faqFlush.faqFlush { padding-inline: 0; }

@@ -234,6 +234,20 @@ html .tbb [data-chip][data-active] {
   color: var(--ds-white) !important;
 }
 
+/* On the dark footer the same colours read backwards: the pressed chip melted into
+   the background and the other one looked chosen, so AED looked like USD. */
+html .tbb footer button[aria-pressed] {
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html .tbb footer button[aria-pressed="true"] {
+  border-color: var(--ds-white) !important;
+  background: var(--ds-white) !important;
+  color: var(--ds-ink) !important;
+}
+
 .ds-chip-row {
   display: flex;
   gap: 8px;
