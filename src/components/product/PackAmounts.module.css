@@ -4,3 +4,9 @@ html :global(.tbb) .amounts button[aria-pressed="true"] { border-color: #000; bo
 .amounts button:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
 html :global(.tbb) .total { margin: 0 !important; color: #4b4340; font-size: 15px; line-height: 1.45 !important; }
 .total strong { color: #0e0e0e; }
+/* In the narrow buy box (900 to 1199 px) the row of amounts sat on the edge of one line: with the
+   fallback font it wrapped, then jumped back to one line when Exo 2 loaded (layout shift).
+   Two fixed rows of two look the same with either font. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .amounts { display: grid; grid-template-columns: repeat(2, max-content); }
+}

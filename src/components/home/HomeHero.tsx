@@ -6,6 +6,8 @@ import styles from "./HomeRelaunch.module.css";
 
 type Glass = { src: string; width: number; height: number; alt: string };
 export type HeroSlide = {
+  /** Key words drawn in Bold; the rest of the heading is Light, as the brand book sets. */
+  strong?: readonly string[];
   key: string;
   eyebrow: string;
   heading: string;
@@ -23,6 +25,14 @@ export type HeroSlide = {
 };
 
 const INTERVAL = 6000;
+
+// Brand book: text in Exo 2 Light, key words inside a phrase in Bold.
+function withStrong(heading: string, strong: readonly string[] = []) {
+  const words = strong.filter((word) => word && heading.includes(word));
+  if (!words.length) return heading;
+  const pattern = new RegExp(`(${words.map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`);
+  return heading.split(pattern).map((part, index) => (words.includes(part) ? <b key={index}>{part}</b> : part));
+}
 
 export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
   const [index, setIndex] = useState(0);
@@ -87,8 +97,7 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
                 inert={!active}
               >
                 <div className={styles.heroCopy}>
-                  <p className={styles.heroEyebrow}>{slide.eyebrow}</p>
-                  <Heading className={styles.heroTitle}>{slide.heading}</Heading>
+                  <Heading className={styles.heroTitle}>{withStrong(slide.heading, slide.strong)}</Heading>
                   <p className={styles.heroText}>{slide.text}</p>
                   {slide.fact && <p className={styles.heroFacts}>{slide.fact}</p>}
                   <div className={styles.heroActions}>

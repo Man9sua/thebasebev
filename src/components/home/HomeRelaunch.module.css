@@ -58,14 +58,6 @@
 
 /* The slide label is brand red on a pale photo edge; at 0.85 opacity it fell
    to 4.03:1, so it is drawn at full strength in the darker brand red. */
-.heroEyebrow {
-  margin: 0;
-  color: #c20f15;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
 
 .heroTitle {
   margin: 0 !important;
@@ -507,7 +499,6 @@
 .heroGlass[data-position="2"] { height: 300px; }
 .heroActions { display: grid; grid-template-columns: repeat(2, max-content); gap: 12px; }
 .heroActions > * { color: #fff; }
-.heroEyebrow { font-size: 12px; }
 .heroText { font-size: 17px; line-height: 1.6; }
 
 /* Shop by drink: round thumbnails in one scrolling row. */
@@ -582,7 +573,9 @@
 .hero { padding: var(--tbb-header-h) 0 0; }
 .heroFrame { max-width: none; border-radius: 0; }
 .heroSlide { padding: clamp(32px, 5vw, 80px) var(--ds-page-pad); min-height: clamp(440px, 40vw, 600px); }
-.heroTitle { color: var(--slide-ink, #fff) !important; font-weight: 700 !important; }
+.heroTitle { color: var(--slide-ink, #fff) !important; font-weight: 300 !important; text-transform: none !important; }
+/* Brand book: Exo 2 Light, key words in Bold. */
+.heroTitle b { font-weight: 700; }
 .heroGlass { filter: drop-shadow(0 24px 28px rgb(0 0 0 / 0.18)); }
 .heroSlide .heroActions :global(.ds-btn-secondary) { color: inherit; }
 .heroDot::before { background: color-mix(in srgb, currentColor 35%, transparent); }
@@ -694,10 +687,9 @@
 .heroPhoto { position: absolute; z-index: -1; inset: 0 0 0 auto; }
 .heroPhoto img { display: block; width: auto; height: 100%; max-width: none; aspect-ratio: 16 / 9; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); }
 .hero .heroPhotoSlide .heroCopy { max-width: min(36rem, 41vw); align-self: center; }
-/* Every slide headline: Exo Black, uppercase, one size, as in the design system. */
-.hero .heroPhotoSlide .heroTitle { font-size: clamp(30px, 2.9vw, 44px) !important; font-weight: 700 !important; line-height: 1.12 !important; text-transform: uppercase !important; text-wrap: balance; }
+/* Every slide headline: Exo 2 Light with key words in Bold, sentence case, one size (brand book). */
+.hero .heroPhotoSlide .heroTitle { font-size: clamp(36px, 3.6vw, 56px) !important; font-weight: 300 !important; line-height: 1.08 !important; letter-spacing: -0.01em; text-transform: none !important; text-wrap: balance; }
 /* Brand red is 4.03:1 on the photo slide's pale edge; the darker red passes. */
-.heroSlide.heroPhotoSlide .heroEyebrow { color: #c20f15; }
 .heroSlide.heroPhotoSlide .heroActions > * { color: var(--ds-ink); }
 .heroSlide.heroPhotoSlide .heroActions :global(.ds-btn-primary) { color: #fff; }
 .heroFrame:has(.heroPhotoSlide[aria-hidden="false"]) .heroNav { color: var(--ds-ink); }
@@ -706,7 +698,7 @@
   .heroPhoto { position: static; order: -1; width: 100%; }
   .heroPhoto img { width: 100%; height: auto; aspect-ratio: 1; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
   .hero .heroPhotoSlide .heroCopy { max-width: none; align-self: stretch; padding: 0 16px; }
-  .hero .heroPhotoSlide .heroTitle { font-size: 32px !important; }
+  .hero .heroPhotoSlide .heroTitle { font-size: 34px !important; }
 }
 /* Upright tablet: the text column is as wide as the empty left of the photo and no wider. If the slide grew past its own
    height there, the packs would grow with it and slide under the words. So the dose line waits for a wider screen. */

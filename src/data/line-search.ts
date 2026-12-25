@@ -15,7 +15,7 @@ export type LineSearch = {
 
 export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   chocolate: {
-    intro: { title: "Hot chocolate powder for cafés and hotels", text: "Our chocolate powder is made for drinks, in our own factory in the UAE. Weigh one dose, steam it with milk and the cup is ready in 40 seconds. The same pack makes hot chocolate, iced chocolate and a mocha." },
+    intro: { title: "One powder, three drinks", text: "Our chocolate powder is made for drinks, in our own factory in the UAE. Weigh one dose, steam it with milk and the cup is ready in 40 seconds. The same pack makes hot chocolate, iced chocolate and a mocha." },
     flavours: "Choose your chocolate powder",
     prepare: "How to make hot chocolate with our powder",
     guide: {
@@ -73,7 +73,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   "iced-tea": {
-    intro: { title: "Iced tea powder for cafés and hotels", text: "Cold tea drinks for cafés in the UAE without brewing: powder iced tea dissolves in cold water in 30 seconds. There is no brewing, no tea leaves to throw away and no jug that goes flat by the evening. Iced tea lemon and iced tea peach are the first two flavours to try." },
+    intro: { title: "Iced tea without brewing", text: "Cold tea drinks for cafés in the UAE without brewing: powder iced tea dissolves in cold water in 30 seconds. There is no brewing, no tea leaves to throw away and no jug that goes flat by the evening. Iced tea lemon and iced tea peach are the first two flavours to try." },
     flavours: "Choose your iced tea powder",
     prepare: "How to make iced tea from powder",
     guide: {
@@ -102,7 +102,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   "chai-latte": {
-    intro: { title: "Karak tea powder for cafés in the UAE", text: "Karak tea powder has black tea, cardamom and milk inside. Steam it with milk or stir it into hot water, and a cup is ready in 30 seconds without a pot on the stove. Masala chai is made in the same way." },
+    intro: { title: "Karak in 30 seconds", text: "Karak tea powder has black tea, cardamom and milk inside. Steam it with milk or stir it into hot water, and a cup is ready in 30 seconds without a pot on the stove. Masala chai is made in the same way." },
     flavours: "Choose karak or masala chai",
     prepare: "How to make karak tea from powder",
     guide: {
@@ -119,7 +119,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   vending: {
-    intro: { title: "Hot chocolate and tea for vending machines", text: "Drink powders for machines that dose from a hopper. The machine adds only hot water: 20 g of powder and 200 ml of water for one 8 oz cup. A 500 g pack makes 25 cups." },
+    intro: { title: "25 cups from a 500 g pack", text: "Drink powders for machines that dose from a hopper. The machine adds only hot water: 20 g of powder and 200 ml of water for one 8 oz cup. A 500 g pack makes 25 cups." },
     flavours: "Choose your vending powder",
     prepare: "One cup from the machine",
     guide: {
@@ -160,7 +160,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   tea: {
-    intro: { title: "Instant tea powder for cafés and hotels", text: "Tea drinks for cafés and hotels in the UAE from real tea in powder, one gram in each sachet. Pour water, stir and serve. There is no sugar inside, no tea bag to throw away and nothing to weigh." },
+    intro: { title: "Real tea in a 1 g sachet", text: "Tea drinks for cafés and hotels in the UAE from real tea in powder, one gram in each sachet. Pour water, stir and serve. There is no sugar inside, no tea bag to throw away and nothing to weigh." },
     flavours: "Black, green or jasmine",
     prepare: "How to make tea from powder",
     guide: {
@@ -195,7 +195,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   "cream-latte": {
-    intro: { title: "Cream latte powder for cafés", text: "One powder gives a latte the body of cream and a dessert flavour. Mix 20 g into 200 ml of milk, froth it and add an espresso. There is no fresh cream to keep cold and no opened carton to throw away in the evening." },
+    intro: { title: "The body of cream without fresh cream", text: "One powder gives a latte the body of cream and a dessert flavour. Mix 20 g into 200 ml of milk, froth it and add an espresso. There is no fresh cream to keep cold and no opened carton to throw away in the evening." },
     flavours: "Choose your cream latte flavour",
     prepare: "How to make a cream latte",
     guide: {
@@ -212,7 +212,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   frappe: {
-    intro: { title: "Frappe powder for cafés and chains", text: "The powder holds milk, coffee and ice together, so a frappe does not separate in the heat. Blend 35 g with milk, espresso and ice for 30 seconds. Any standard blender is enough." },
+    intro: { title: "A frappe that does not separate", text: "The powder holds milk, coffee and ice together, so a frappe does not separate in the heat. Blend 35 g with milk, espresso and ice for 30 seconds. Any standard blender is enough." },
     flavours: "Choose your frappe powder",
     prepare: "How to make a frappe",
     recipes: "Three frappe recipes",
@@ -230,7 +230,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   topping: {
-    intro: { title: "Cheese foam and cold foam powder for cafés", text: "Cold foam is a thick, cool layer on top of iced coffee, matcha or tea. Whip our powder with cold milk and the foam is ready in a minute, without fresh cream and gas chargers. Classic tastes of cheese cream, for a cheese foam tea." },
+    intro: { title: "Cold foam in a minute", text: "Cold foam is a thick, cool layer on top of iced coffee, matcha or tea. Whip our powder with cold milk and the foam is ready in a minute, without fresh cream and gas chargers. Classic tastes of cheese cream, for a cheese foam tea." },
     flavours: "Choose your cold foam flavour",
     prepare: "How to make cold foam from powder",
     guide: {
@@ -247,7 +247,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   cordial: {
-    intro: { title: "Cordial and mocktail powder for cafés and bars", text: "One powder replaces the squeezed lemon, the sugar and the syrup you cook in the morning. Stir 15 g into sparkling water, pour it over ice and the lemonade is ready in 30 seconds. All the drinks are without alcohol." },
+    intro: { title: "A lemonade in 30 seconds", text: "One powder replaces the squeezed lemon, the sugar and the syrup you cook in the morning. Stir 15 g into sparkling water, pour it over ice and the lemonade is ready in 30 seconds. All the drinks are without alcohol." },
     flavours: "Choose your lemonade or mocktail powder",
     prepare: "How to make lemonade from powder",
     recipes: "Three lemonade and mocktail recipes",
@@ -265,7 +265,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   "sugar-free": {
-    intro: { title: "Sugar free flavouring for coffee, one sachet for one cup", text: "A sachet gives the coffee a taste of hazelnut, coconut or mint and adds no sugar. There are no sweeteners inside either, so the drink does not become sweet. The guest decides how sweet the coffee is." },
+    intro: { title: "Flavour without sugar", text: "A sachet gives the coffee a taste of hazelnut, coconut or mint and adds no sugar. There are no sweeteners inside either, so the drink does not become sweet. The guest decides how sweet the coffee is." },
     flavours: "Choose your sugar free flavour",
     prepare: "How to flavour a coffee without sugar",
     guide: {
@@ -284,7 +284,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   jam: {
-    intro: { title: "Fruit tea base for cafés", text: "A fruit tea with berries usually starts with an open jar of jam in the fridge. Our jam base is dry: fruit juice powder, black tea and sugar in one pack. Add 15 g to hot water, stir for 15 seconds and serve." },
+    intro: { title: "Fruit tea from a dry base", text: "A fruit tea with berries usually starts with an open jar of jam in the fridge. Our jam base is dry: fruit juice powder, black tea and sugar in one pack. Add 15 g to hot water, stir for 15 seconds and serve." },
     flavours: "Choose your fruit tea flavour",
     prepare: "How to make a fruit tea",
     guide: {
@@ -301,7 +301,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   garnish: {
-    intro: { title: "Freeze dried fruit for drinks and desserts", text: "Each pack has one ingredient: fruit, dried by cold and cut into small cubes. The colour stays bright, there is nothing to wash or slice and nothing turns brown by the evening. One 100 g pack is enough for 50 to 100 drinks." },
+    intro: { title: "One fruit in each pack", text: "Each pack has one ingredient: fruit, dried by cold and cut into small cubes. The colour stays bright, there is nothing to wash or slice and nothing turns brown by the evening. One 100 g pack is enough for 50 to 100 drinks." },
     flavours: "Choose your freeze dried fruit",
     prepare: "How to garnish a drink",
     guide: {
@@ -317,7 +317,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
     questions: [{ q: "Is there sugar in the freeze dried fruit?", a: "We add none. The only ingredient is fruit, so there is only its own sugar." }],
   },
   puree: {
-    intro: { title: "Fruit purée for smoothies, lemonades and cocktails", text: "Seven fruit purées in 950 ml bottles: raspberry, peach, strawberry, blueberry, passion fruit, mango and coconut. Take 20 to 30 ml for a drink. One bottle makes 31 smoothies at 30 ml or 47 lemonades at 20 ml." },
+    intro: { title: "Seven purées in 950 ml bottles", text: "Seven fruit purées in 950 ml bottles: raspberry, peach, strawberry, blueberry, passion fruit, mango and coconut. Take 20 to 30 ml for a drink. One bottle makes 31 smoothies at 30 ml or 47 lemonades at 20 ml." },
     flavours: "Choose your fruit purée",
     prepare: "How to use fruit purée in drinks",
     blocks: [
@@ -333,7 +333,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
     ],
   },
   sauce: {
-    intro: { title: "Caramel and chocolate sauce for coffee and desserts", text: "Salted caramel, chocolate and white chocolate in 1.89 L squeeze bottles. One bottle flavours the cup and finishes the glass: the sauce goes into the drink, on the inside of the glass and on top of the foam." },
+    intro: { title: "One bottle for the cup and the glass", text: "Salted caramel, chocolate and white chocolate in 1.89 L squeeze bottles. One bottle flavours the cup and finishes the glass: the sauce goes into the drink, on the inside of the glass and on top of the foam." },
     flavours: "Choose your sauce",
     prepare: "How to add sauce to a drink",
     blocks: [
@@ -349,7 +349,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
     ],
   },
   "colour-collection": {
-    intro: { title: "Pure matcha, hojicha, ube, butterfly pea and dragon fruit", text: "Five powders in 100 g tins, each with one ingredient: the plant or the fruit itself. There is no sugar and no creamer inside, so you choose the sweetness, and the same tin makes a latte and a lemonade." },
+    intro: { title: "One ingredient in each tin", text: "Five powders in 100 g tins, each with one ingredient: the plant or the fruit itself. There is no sugar and no creamer inside, so you choose the sweetness, and the same tin makes a latte and a lemonade." },
     flavours: "Choose your pure powder",
     prepare: "How to prepare a pure powder",
     recipes: "Three drinks from pure powders",

@@ -31,7 +31,7 @@
 /* Pages: white, light neutral grey only for alternating sections (--ds-paper). */
 .tbb { --tbb-rd-paper: var(--ds-cream); --pp-bg: var(--ds-white); }
 
-/* Type: Exo 900 uppercase only for H1 and huge numbers; H2 800 in sentence case. */
+/* Type: H1 Exo 2 Light with key words in Bold, sentence case; H2 Bold in sentence case. */
 html .tbb h2 { letter-spacing: -0.01em !important; }
 .tbb p { line-height: 1.6; }
 .tbb .v2-measure { max-width: 640px; }

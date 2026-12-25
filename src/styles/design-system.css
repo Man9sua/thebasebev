@@ -66,12 +66,15 @@ html .tbb :is(h1, h2, h3) {
   letter-spacing: 0 !important;
 }
 
+/* Brand book: Exo 2 Light, key words in Bold, sentence case. Wrap key words in <b>. */
 html .tbb h1 {
   font-size: var(--ds-h1) !important;
-  font-weight: 700 !important;
+  font-weight: 300 !important;
   line-height: 1.1 !important;
-  text-transform: uppercase !important;
+  text-transform: none !important;
 }
+
+html .tbb h1 :is(b, strong) { font-weight: 700; }
 
 html .tbb h2 {
   font-size: var(--ds-h2) !important;
@@ -168,7 +171,7 @@ html .ds-btn-secondary {
   height: var(--ds-btn-h) !important;
   min-height: var(--ds-btn-h) !important;
   padding: 0 24px !important;
-  border-radius: 999px !important;
+  border-radius: 6px !important;
   font-family: var(--ds-font) !important;
   font-size: 15px !important;
   font-weight: 600 !important;

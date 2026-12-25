@@ -149,7 +149,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
     : FAQ;
   // The first slide carries the H1. There it names the country the page is for and who sells in it.
   const slides = distributor
-    ? [{ ...SLIDES[0], heading: `Drink Ingredients for Cafés in ${distributor.country}`, text: `One dose per cup, so the drink tastes the same on every shift. In ${distributor.country} our bases, purées, sauces and Cold Foam are sold by our distributor in ${distributor.city}.` }, ...SLIDES.slice(1)]
+    ? [{ ...SLIDES[0], heading: `Drink ingredients for cafés in ${distributor.country}`, strong: [`in ${distributor.country}`], text: `One dose per cup, so the drink tastes the same on every shift. In ${distributor.country} our bases, purées, sauces and Cold Foam are sold by our distributor in ${distributor.city}.` }, ...SLIDES.slice(1)]
     : SLIDES;
   const structuredData = getLegacyStructuredData("page62361237.html");
   const products = bestsellers();

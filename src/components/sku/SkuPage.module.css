@@ -589,3 +589,9 @@
 /* The FAQ sits inside the page column, which already has the side padding: its own
    padding pushed the heading 16 px (32 px on desktop) right of every other heading. */
 .faqFlush.faqFlush { padding-inline: 0; }
+
+/* The H1 is Exo 2 Light. Until the web font arrives the Arial fallback is wider and broke the
+   title onto a second line at 1024 px, which pushed the buy box down (CLS 0.10). Keep one line. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  html :global(.tbb) h1.title { font-size: 38px !important; }
+}
