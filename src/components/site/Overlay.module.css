@@ -158,8 +158,10 @@
 }
 
 /* Empty search: message, four popular lines, WhatsApp. */
-.empty { display: grid; gap: 16px; justify-items: start; }
-.empty p { margin: 0; font-size: 18px; font-weight: 600; }
+/* minmax(0, 1fr) and overflow-wrap: a pasted address or a long word in the query
+   used to widen the grid and push the popular lines off the screen on a phone. */
+.empty { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; justify-items: start; }
+.empty p { max-width: 100%; margin: 0; font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
 .emptyLines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; }
 
 /* Search: one large framed field. */

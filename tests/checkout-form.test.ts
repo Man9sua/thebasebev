@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { deliveryEstimate, formatUaeMobile, isEmail, isTrn, isUaeMobile, lineTitle, normaliseTrn, suggestAddOns, uaeMobileE164 } from "../src/lib/checkout-form";
+import { deliveryEstimate, formatUaeMobile, isEmail, isTrn, isUaeMobile, lineTitle, normaliseTrn, suggestAddOns, uaeMobileE164, whatsappOrderText } from "../src/lib/checkout-form";
 
 test("UAE mobile mask accepts what browsers autofill and people paste", () => {
   for (const value of ["+971 55 765 4321", "+971557654321", "00971557654321", "0557654321", "55 765 4321"]) {
@@ -58,4 +58,17 @@ test("add-ons are priced SKUs from other lines, never what is already in the bas
 test("line titles do not repeat the product name", () => {
   assert.equal(lineTitle("Chocolate", "Hot Chocolate"), "Hot Chocolate");
   assert.equal(lineTitle("Matcha", "Classic"), "Matcha Classic");
+});
+
+// Found by testing on 25 Dec 2026: with card payment unavailable the Pay button
+// was switched off and nothing else on the page finished the order.
+test("an order that cannot be paid by card can be sent on WhatsApp", () => {
+  assert.equal(
+    whatsappOrderText([{ name: "Matcha Classic", quantity: 2 }, { name: "Hot Chocolate", quantity: 1 }], "AED 171.23"),
+    "Hello The Base, card payment is not available on the site and I would like to order:\nMatcha Classic x 2\nHot Chocolate x 1\nTotal on the site: AED 171.23",
+  );
+  const long = whatsappOrderText(Array.from({ length: 32 }, (_, index) => ({ name: `Product ${index + 1}`, quantity: 1 })), null);
+  assert.equal(long.split("\n").length, 32, "thirty lines, the heading and the rest in one line");
+  assert.ok(long.endsWith("and 2 more products"));
+  assert.ok(!long.includes("Total"));
 });

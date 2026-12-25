@@ -7,6 +7,8 @@ import { FIELD_ERROR_TEXT } from "@/i18n/client-text";
 // gets a 13 px red line under it, and the page scrolls to the first one. Replaces the
 // browser's one-at-a-time tooltip; how and where forms submit is unchanged.
 const CLASS = "ds-field-error";
+// Set on a field this component has marked, so it later clears only its own marks.
+const MARKED = "data-field-error";
 
 type FieldErrorText = typeof FIELD_ERROR_TEXT;
 
@@ -69,6 +71,7 @@ export function FieldErrors({ text = FIELD_ERROR_TEXT }: { text?: FieldErrorText
       if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement)) return;
       event.preventDefault();
       field.setAttribute("aria-invalid", "true");
+      field.setAttribute(MARKED, "");
       const note = noteFor(field, true);
       if (note) note.textContent = message(field, text);
       if (!first) first = field;
@@ -85,7 +88,11 @@ export function FieldErrors({ text = FIELD_ERROR_TEXT }: { text?: FieldErrorText
     const onInput = (event: Event) => {
       const field = event.target;
       if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement)) return;
-      if (field.getAttribute("aria-invalid") !== "true" || !field.checkValidity()) return;
+      // Only a mark this component put there. The calculators and the checkout set
+      // aria-invalid themselves, by their own rules: clearing theirs took the red
+      // border off "12xy" on the second wrong keystroke, and React never put it back.
+      if (!field.hasAttribute(MARKED) || !field.checkValidity()) return;
+      field.removeAttribute(MARKED);
       field.removeAttribute("aria-invalid");
       noteFor(field, false)?.remove();
     };

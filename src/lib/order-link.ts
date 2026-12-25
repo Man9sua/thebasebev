@@ -9,8 +9,9 @@ import { getShopUnitAmount } from "./shop-payment";
 // list, so a link cannot promise an old price or invent a new one.
 
 export const ORDER_PARAM = "order";
-// A typo in a link must not turn into a thousand packs at the checkout.
-export const ORDER_LINK_MAX_QUANTITY = 999;
+// A typo in a link must not turn into a truckload at the checkout, but a pallet
+// is 1,080 packs and the product page offers one, so the limit sits above that.
+export const ORDER_LINK_MAX_QUANTITY = 9_999;
 
 const codes = skuCodeData as Record<string, string>;
 const byCode = new Map(Object.entries(codes).map(([key, code]) => {
@@ -26,6 +27,17 @@ export function orderQuery(items: readonly CartItem[]): string | null {
   return parts.length ? `${ORDER_PARAM}=${parts.join(".")}` : null;
 }
 
+/** Lines of the cart a link cannot carry as they are: no code for them, or more packs than a link may hold. */
+export function orderLinkGaps(items: readonly CartItem[]): { missing: number; trimmed: number } {
+  let missing = 0;
+  let trimmed = 0;
+  for (const item of items) {
+    if (!codes[`${item.slug}|${item.flavor}`]) missing += 1;
+    else if (item.quantity > ORDER_LINK_MAX_QUANTITY) trimmed += 1;
+  }
+  return { missing, trimmed };
+}
+
 /** Lines we can sell today, and how many of the link's lines we could not read or no longer sell. */
 export function readOrderLink(search: string): { items: CartItem[]; skipped: number } | null {
   const value = new URLSearchParams(search).get(ORDER_PARAM);
@@ -33,7 +45,7 @@ export function readOrderLink(search: string): { items: CartItem[]; skipped: num
   const lines = new Map<string, CartItem>();
   let skipped = 0;
   for (const part of value.split(".").filter(Boolean).slice(0, SHOP_MAX_LINES)) {
-    const match = /^([a-z0-9-]+)x(\d{1,3})$/i.exec(part);
+    const match = /^([a-z0-9-]+)x(\d{1,4})$/i.exec(part);
     const product = match && byCode.get(match[1].toLowerCase());
     const quantity = match ? Number(match[2]) : 0;
     if (!product || quantity < 1 || !getShopProduct(product.slug)?.flavors.includes(product.flavor)

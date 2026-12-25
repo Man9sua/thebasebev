@@ -6,6 +6,7 @@ import { marketContacts } from "@/lib/market-contacts";
 import type { CSSProperties } from "react";
 
 import { useMemo, useState } from "react";
+import { hasShopFilters, NO_SHOP_FILTERS, type ShopFilterChoices, type ShopFilters } from "@/lib/shop-filters";
 import skuPathData from "@/data/sku-paths.json";
 import { trackAddToCart } from "@/lib/tracking";
 import skuFrontData from "@/data/sku-fronts.json";
@@ -18,6 +19,7 @@ import { ShopPackImage } from "./ShopPackImage";
 import { Plus, WhatsAppIcon } from "@/components/site/Icons";
 import { LINE_HERO } from "@/data/line-hero";
 import { HIDDEN_LINES, NO_PHOTO_LINES } from "@/lib/line-order";
+import { lineTitle } from "@/lib/line-title";
 import { matchByWords, searchWords } from "@/lib/search-text";
 import styles from "./ShopSkuGrid.module.css";
 
@@ -46,7 +48,7 @@ const LISTED = SHOP_PRODUCTS.filter((product) => !HIDDEN_LINES.has(product.slug)
 const SKUS: readonly Sku[] = LISTED.flatMap((product) => {
   const flavors = product.flavors.length ? product.flavors : [""];
   return flavors.map((flavor) => {
-    const name = flavor ? `${product.name} ${flavor}` : product.name;
+    const name = lineTitle(product.name, flavor);
     return {
       key: `${product.slug}::${flavor}`,
       product,
@@ -64,6 +66,14 @@ const SKUS: readonly Sku[] = LISTED.flatMap((product) => {
 
 const PACKS = [...new Set(SKUS.map((sku) => sku.pack))].sort();
 
+/** Every value a filter can take, for reading filters out of an address. */
+export const SHOP_FILTER_CHOICES: ShopFilterChoices = {
+  lines: LISTED.map((product) => product.slug),
+  types: TYPES.map((entry) => entry.id),
+  packs: PACKS,
+  needs: NEEDS.map((entry) => entry.id),
+};
+
 // Line card photo: the product pack; lines without one fall back to the drink photo.
 function LineImage({ product, index, flavor }: { product: ShopProduct; index: number; flavor?: string }) {
   if (flavor && product.slug !== "colour-collection") return <ShopPackImage product={product} flavor={flavor} sizes="(max-width: 719px) 90vw, 400px" eager={index < 4} />;
@@ -80,18 +90,18 @@ function whatsappHref(name: string, whatsapp: string) {
   return `${whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
-export function ShopSkuGrid({ query, purchasable, items }: { query: string; purchasable: boolean; items: readonly CartItem[] }) {
+export function ShopSkuGrid({ filters, onFilters, purchasable, items }: { filters: ShopFilters; onFilters: (change: Partial<ShopFilters>) => void; purchasable: boolean; items: readonly CartItem[] }) {
   const uaePrices = useUaePrices();
   const contacts = marketContacts(useCountryCode());
-  const [line, setLine] = useState("all");
-  const [type, setType] = useState("all");
-  const [pack, setPack] = useState("all");
-  const [need, setNeed] = useState("all");
   // Lines grouped by default; every flavour as its own card with "All flavours", a line, a pack size or a search.
-  const [allFlavours, setAllFlavours] = useState(false);
+  const { line, type, pack, need, allFlavours } = filters;
+  const setLine = (value: string) => onFilters({ line: value });
+  const setType = (value: string) => onFilters({ type: value });
+  const setPack = (value: string) => onFilters({ pack: value });
+  const setNeed = (value: string) => onFilters({ need: value });
   const [added, setAdded] = useState<string | null>(null);
 
-  const search = query.trim().toLowerCase();
+  const search = filters.search.trim().toLowerCase();
   const visible = useMemo(() => {
     const typeSlugs = TYPES.find((entry) => entry.id === type)?.slugs as readonly string[] | undefined;
     return matchByWords(SKUS, search, (sku) => sku.words).filter((sku) => (line === "all" || sku.product.slug === line)
@@ -120,8 +130,8 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
           {TYPES.map((entry) => <button key={entry.id} type="button" aria-pressed={type === entry.id} onClick={() => setType(entry.id)}>{entry.label}</button>)}
         </div>
         <div className={`${styles.types} ds-chip-row`} role="group" aria-label="Line">
-          <button type="button" aria-pressed={line === "all" && !allFlavours} onClick={() => { setLine("all"); setAllFlavours(false); }}>All lines</button>
-          <button type="button" aria-pressed={line === "all" && allFlavours} onClick={() => { setLine("all"); setAllFlavours(true); }}>All flavours</button>
+          <button type="button" aria-pressed={line === "all" && !allFlavours} onClick={() => onFilters({ line: "all", allFlavours: false })}>All lines</button>
+          <button type="button" aria-pressed={line === "all" && allFlavours} onClick={() => onFilters({ line: "all", allFlavours: true })}>All flavours</button>
           {LISTED.map((product) => <button key={product.slug} type="button" aria-pressed={line === product.slug} onClick={() => setLine(product.slug)}>{product.name}</button>)}
         </div>
       </div>
@@ -164,7 +174,11 @@ export function ShopSkuGrid({ query, purchasable, items }: { query: string; purc
       ) : null}
 
       {grouped ? null : visible.length === 0 ? (
-        <p className={styles.empty}>Nothing matches. Try another filter or <SiteLink href="/contacts">ask our team</SiteLink>.</p>
+        <p className={styles.empty}>
+          Nothing matches.{" "}
+          {hasShopFilters(filters) && <><button type="button" className={styles.reset} data-shop-reset onClick={() => onFilters(NO_SHOP_FILTERS)}>Show all products</button> or </>}
+          <SiteLink href="/contacts">{hasShopFilters(filters) ? "ask our team" : "Ask our team"}</SiteLink>.
+        </p>
       ) : (
         <ul className={styles.grid}>
           {visible.map((sku, index) => {

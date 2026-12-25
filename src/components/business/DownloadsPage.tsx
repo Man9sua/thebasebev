@@ -1,4 +1,5 @@
 import base from "@/components/about/AboutPage.module.css";
+import { lineTitle } from "@/lib/line-title";
 import shared from "@/components/private-label/PrivateLabelPage.module.css";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -35,7 +36,7 @@ export function DownloadsPage() {
             <section key={line.name} aria-label={line.name}>
               <h3>{line.name}</h3>
               {line.pack && <a href={line.pack} download className={styles.whole} aria-label={`Whole line in one file: ${line.name}, PDF`}>Whole line in one file</a>}
-              <ul>{line.sheets.map((sheet) => <li key={sheet.file}><a href={sheet.file} download aria-label={`${line.name} ${sheet.name}, ${sheet.pack}, specification, PDF`}>{sheet.name}</a></li>)}</ul>
+              <ul>{line.sheets.map((sheet) => <li key={sheet.file}><a href={sheet.file} download aria-label={`${lineTitle(line.name, sheet.name)}, ${sheet.pack}, specification, PDF`}>{sheet.name}</a></li>)}</ul>
             </section>
           ))}
         </div>

@@ -18,10 +18,10 @@ import { addCartItem, removeCartItem, setCartItemQuantity } from "@/lib/cart-sto
 import { rememberOrder } from "@/lib/last-order";
 import { rememberPendingCheckout } from "@/lib/checkout-session";
 import { submitShopQuoteRequest } from "@/lib/shop-lead";
-import { formatShopMoney, withVat, getShopQuote, getShopUnitAmount, getShopPackLabel, hasPayableVariants, SHOP_ORDER_PAYMENTS_READY, SHOP_PAYMENT_PRICING } from "@/lib/shop-payment";
+import { formatShopMoney, withVat, lineInclVat, getShopQuote, getShopUnitAmount, getShopPackLabel, hasPayableVariants, SHOP_ORDER_PAYMENTS_READY, SHOP_PAYMENT_PRICING } from "@/lib/shop-payment";
 import { combineShopBaskets, shopBasketKey } from "@/lib/shop-basket";
 import {
-  BUSINESS_TYPES, EMIRATES, deliveryEstimate, lineTitle, formatUaeMobile, isEmail, isTrn, isUaeMobile, loadRememberedDetails, normaliseTrn,
+  BUSINESS_TYPES, EMIRATES, deliveryEstimate, lineTitle, whatsappOrderText, formatUaeMobile, isEmail, isTrn, isUaeMobile, loadRememberedDetails, normaliseTrn,
   saveRememberedDetails, suggestAddOns, uaeMobileE164, type RememberedDetails,
 } from "@/lib/checkout-form";
 import { CHECKOUT_TIMEOUT_MS, isTimeout, timeoutSignal } from "@/lib/fetch-timeout";
@@ -533,7 +533,7 @@ export function CheckoutPage() {
                 <h2 id="order-summary-title">Your order</h2>
                 <ul className={styles.lines}>
                   {pricedLines.map(line => {
-                    const label = `${line.product.name} ${line.flavor}`;
+                    const label = lineTitle(line.product.name, line.flavor);
                     return (
                       <li key={shopBasketKey(line)} className={styles.line}>
                         <div className={styles.thumb}><ShopPackImage product={line.product} flavor={line.flavor} sizes="64px" /></div>
@@ -551,7 +551,7 @@ export function CheckoutPage() {
                             </button>
                           </div>
                         </div>
-                        <strong className={styles.linePrice}>{line.unitAmount === null ? "" : <>{formatShopMoney(withVat(line.unitAmount) * line.quantity)}<small>incl. VAT</small></>}</strong>
+                        <strong className={styles.linePrice}>{line.unitAmount === null ? "" : <>{formatShopMoney(lineInclVat(line.unitAmount, line.quantity))}<small>incl. VAT</small></>}</strong>
                       </li>
                     );
                   })}
@@ -563,7 +563,7 @@ export function CheckoutPage() {
                       {requestLines.map(line => (
                         <li key={shopBasketKey(line)}>
                           <span>{lineTitle(line.product.name, line.flavor)} x {line.quantity}</span>
-                          <button type="button" className={styles.remove} disabled={pending} aria-label={`Remove ${line.product.name} ${line.flavor}`} onClick={() => removeCartItem(line.slug, line.flavor)}><Trash size={16} /> Remove</button>
+                          <button type="button" className={styles.remove} disabled={pending} aria-label={`Remove ${lineTitle(line.product.name, line.flavor)}`} onClick={() => removeCartItem(line.slug, line.flavor)}><Trash size={16} /> Remove</button>
                         </li>
                       ))}
                     </ul>
@@ -597,7 +597,15 @@ export function CheckoutPage() {
                 {!embeddedMode && (
                   <div ref={payTarget} className={styles.payAction}>
                     {!quote.ready && <p className={styles.note}>{quote.reason || "Prices and delivery are confirmed before payment."}</p>}
-                    {hostedMode && paymentConfig.loaded && !paymentConfig.ready && <p className={styles.note} role="status">Card payment is temporarily unavailable. Your basket has been kept.</p>}
+                    {hostedMode && paymentConfig.loaded && !paymentConfig.ready && (
+                      <div className={styles.errorBlock}>
+                        <p className={styles.note} role="status">Card payment is temporarily unavailable. Your basket has been kept.</p>
+                        {/* The button below is switched off, so this is the way to finish the order. */}
+                        <p className={styles.errorActions}>
+                          <a className="ds-btn-secondary" data-pay-fallback href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(whatsappOrderText(lines.map((line) => ({ name: lineTitle(line.product.name, line.flavor), quantity: line.quantity })), quote.total === null ? null : formatShopMoney(quote.total)))}`} target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+                        </p>
+                      </div>
+                    )}
                     {error && <p className={styles.error} role="alert">{error}</p>}
                     <button className="ds-btn-primary" type="submit" disabled={pending || (hostedMode && !paymentConfig.ready)}>{pending ? "Please wait…" : cta}</button>
                     <p className={styles.terms}>By placing the order you agree to the <SiteLink href={`/${country.toLowerCase()}/terms`}>Terms</SiteLink> and <SiteLink href={`/${country.toLowerCase()}/privacy`}>Privacy Policy</SiteLink>. See <SiteLink href={`/${country.toLowerCase()}/delivery-returns`}>delivery and returns</SiteLink>.</p>
@@ -617,7 +625,7 @@ export function CheckoutPage() {
                           <span className={styles.lineMeta}>{formatShopMoney(withVat(item.unitAmount))} incl. VAT{item.pack ? `, ${item.pack.replace(/\s+pouch$/, "")}` : ""}</span>
                         </div>
                         <button type="button" className="ds-btn-secondary ds-btn-sm" disabled={pending}
-                          aria-label={`Add ${item.product.name} ${item.flavor}`}
+                          aria-label={`Add ${lineTitle(item.product.name, item.flavor)}`}
                           onClick={() => { if (addCartItem(item.product.slug, item.flavor, 1)) trackAddToCart({ line: item.product.slug, flavour: item.flavor, name: item.product.name, unitAmount: withVat(item.unitAmount), source: "checkout_upsell" }); }}>
                           <Plus /> Add
                         </button>

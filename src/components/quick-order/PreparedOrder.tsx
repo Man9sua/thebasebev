@@ -7,8 +7,8 @@ import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { getShopProduct } from "@/data/shop";
 import { addCartItem, setCartItemQuantity, type CartItem } from "@/lib/cart-store";
 import { lineTitle } from "@/lib/checkout-form";
-import { orderQuery, readOrderLink } from "@/lib/order-link";
-import { getShopPackLabel, getShopQuote, getShopUnitAmount, withVat } from "@/lib/shop-payment";
+import { ORDER_LINK_MAX_QUANTITY, orderLinkGaps, orderQuery, readOrderLink } from "@/lib/order-link";
+import { getShopPackLabel, getShopQuote, getShopUnitAmount, lineInclVat } from "@/lib/shop-payment";
 import { trackAddToCart } from "@/lib/tracking";
 import card from "./RepeatOrder.module.css";
 import styles from "./PreparedOrder.module.css";
@@ -54,7 +54,7 @@ export function PreparedOrder({ items, skipped, cart, ready }: { items: readonly
           <li key={`${item.slug}|${item.flavor}`}>
             <span className={styles.pack}><ShopPackImage product={{ slug: item.slug }} flavor={item.flavor} sizes="44px" thumb /></span>
             <span className={styles.words}><strong>{title(item)}</strong><span>{item.quantity} × {getShopPackLabel(item.slug, item.flavor)}</span></span>
-            <Money minor={withVat(getShopUnitAmount(item.slug, undefined, item.flavor) ?? 0) * item.quantity} />
+            <Money minor={lineInclVat(getShopUnitAmount(item.slug, undefined, item.flavor) ?? 0, item.quantity)} />
           </li>
         ))}
       </ul>
@@ -73,14 +73,18 @@ export function ShareOrder({ cart, className }: { cart: readonly CartItem[]; cla
   const [note, setNote] = useState("");
   const query = orderQuery(cart);
   if (!query) return null;
+  // The link is the order somebody will pay, so what it leaves out is said, not hidden.
+  const gaps = orderLinkGaps(cart);
+  const limit = gaps.trimmed > 0 ? ` The link holds up to ${ORDER_LINK_MAX_QUANTITY.toLocaleString("en-US")} packs of one product, so check the quantity after opening it.` : "";
 
   async function share() {
     const url = `${window.location.origin}/ae/quick-order?${query}`;
+    if (limit) setNote(limit.trim());
     if (window.matchMedia("(pointer: coarse)").matches && typeof navigator.share === "function") {
       try { await navigator.share({ text: "Your order from The Base. Open the link to check and pay:", url }); return; }
       catch (reason) { if (reason instanceof DOMException && reason.name === "AbortError") return; }
     }
-    try { await navigator.clipboard.writeText(url); setNote("Link copied. Paste it in WhatsApp."); }
+    try { await navigator.clipboard.writeText(url); setNote(`Link copied. Paste it in WhatsApp.${limit}`); }
     catch { window.prompt("Copy this link", url); }
   }
 

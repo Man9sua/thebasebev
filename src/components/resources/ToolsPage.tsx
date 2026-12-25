@@ -22,6 +22,8 @@ import {
   wholeAed,
   type PresetName,
   type Row,
+  isPercent,
+  percent,
 } from "./calculator/calc-model";
 import { pageMarket } from "@/lib/market-preference";
 import { PrintSummary, PRINT_CSS } from "./calculator/PrintSummary";
@@ -98,7 +100,7 @@ export function ToolsPage() {
   const baseRow = ours && rows.find((row) => row.id === baseRowId(ours));
   const packs = packsPerMonth(baseRow, perDay);
   const costCup = aed(result.cost);
-  const wasteLine = T.withWaste.replace("{w}", String(num(waste)));
+  const wasteLine = T.withWaste.replace("{w}", String(percent(waste)));
   const verdict = T[result.verdict];
   const profitNote = delivery ? T.afterDel : T.afterVat;
   const monthly = wholeAed(result.monthly);
@@ -107,7 +109,7 @@ export function ToolsPage() {
   const message = [
     `Hi, I counted ${ours ?? "a drink"} on your calculator.`,
     `Cost per drink ${costCup} ex VAT, menu price ${aed(num(price))}, profit ${aed(result.profit)}.`,
-    `${num(perDay)} drinks a day${packs && base ? `, about ${packs} packs of The Base ${base.name} a month` : ""}.`,
+    `${num(perDay)} drinks a day${packs && base ? `, about ${packs.toLocaleString("en-US")} ${packs === 1 ? "pack" : "packs"} of The Base ${base.name} a month` : ""}.`,
     "Please help me with this menu.",
   ].join("\n");
 
@@ -274,10 +276,10 @@ export function ToolsPage() {
             <div className={styles.pair}>
               <div className={styles.stack6} data-calculator-result="cost-percent">
                 <span className={styles.small}>{T.pct}</span>
-                <strong className={`${styles.mid} ${result.verdict === "ok" ? "" : styles.alert}`}>
-                  {result.pct.toFixed(1)}%
+                <strong className={`${styles.mid} ${result.verdict === "ok" || result.verdict === "none" ? "" : styles.alert}`}>
+                  {result.verdict === "none" ? T.noPrice : `${result.pct.toFixed(1)}%`}
                 </strong>
-                <span className={`${styles.verdict} ${result.verdict === "ok" ? "" : styles.alert}`}>{verdict}</span>
+                <span className={`${styles.verdict} ${result.verdict === "ok" || result.verdict === "none" ? "" : styles.alert}`}>{verdict}</span>
               </div>
               <div className={styles.stack6} data-calculator-result="profit">
                 <span className={styles.small}>{T.profit}</span>
@@ -347,7 +349,7 @@ export function ToolsPage() {
               <div className={styles.block} data-calculator-result="packs">
                 <span className={styles.panelLabel}>{T.month}</span>
                 <span className={styles.lineLabel}>
-                  <strong>{T.packs.replace("{n}", packs.toLocaleString("en-US")).replace("{size}", baseRow!.pack)}</strong>
+                  <strong>{(packs === 1 ? T.pack : T.packs).replace("{n}", packs.toLocaleString("en-US")).replace("{size}", num(baseRow!.pack).toLocaleString("en-US"))}</strong>
                   <br />
                   {base.name} base
                 </span>
@@ -436,7 +438,7 @@ export function ToolsPage() {
               wasteLine={wasteLine}
               costCup={costCup}
               price={aed(num(price))}
-              pct={`${result.pct.toFixed(1)}%`}
+              pct={result.verdict === "none" ? T.noPrice : `${result.pct.toFixed(1)}%`}
               verdict={verdict}
               profit={aed(result.profit)}
               profitNote={profitNote}
@@ -510,7 +512,7 @@ function PercentBox({
         inputMode="decimal"
         autoComplete="off"
         aria-label={ariaLabel}
-        aria-invalid={!isAmount(value)}
+        aria-invalid={!isPercent(value)}
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />

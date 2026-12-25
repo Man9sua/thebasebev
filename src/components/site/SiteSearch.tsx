@@ -9,6 +9,9 @@ import styles from "./Overlay.module.css";
 import { SITE_FACTS } from "@/content/site-facts";
 import { WhatsAppIcon } from "@/components/site/Icons";
 
+// Longer than any product name; a pasted paragraph is not a search.
+const SEARCH_MAX = 80;
+
 // Shown when a search finds nothing: the four lines people buy most.
 const POPULAR = ["matcha", "chocolate", "milkshake", "iced-tea"].flatMap((slug) => PRODUCT_HITS.filter((hit) => hit.href === PRODUCTS.find((product) => product.slug === slug)?.route));
 
@@ -65,6 +68,7 @@ export function SiteSearch({
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search the site"
             aria-label="Search the site"
+            maxLength={SEARCH_MAX}
             autoComplete="off"
             spellCheck={false}
           />

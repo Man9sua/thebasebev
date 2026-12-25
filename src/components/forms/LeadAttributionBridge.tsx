@@ -2,7 +2,9 @@
 
 import { useEffect } from "react";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
+import { FORMS_READY_FLAG } from "@/components/forms/form-guard";
 import { countryCodeFromPath, countryPath } from "@/lib/country-paths";
+import { asciiDigits } from "@/lib/digits";
 import { isTimeout, LEAD_TIMEOUT_MS, timeoutSignal } from "@/lib/fetch-timeout";
 import {
   LEGACY_FORM_NAMES,
@@ -14,6 +16,13 @@ import {
   type FirstTouchAttribution,
   type LeadPayload,
 } from "@/lib/leads";
+import {
+  LEAD_FIELD_MAX,
+  LEAD_NOTE_MAX,
+  LEAD_PHONE_MAX,
+  leadFormProblem,
+  type LeadFormProblem,
+} from "@/lib/lead-form-check";
 import { trackLeadSuccess } from "@/lib/tracking";
 
 const OWNED_TILDA_FORM_IDS = new Set([
@@ -84,10 +93,23 @@ function getConsent(form: HTMLFormElement): boolean | null {
   return checkbox ? checkbox.checked : null;
 }
 
+const GENERIC_PROBLEM = "Please check the required fields";
+
+// Where each problem is fixed, so the cursor lands in the field the message is about.
+const PROBLEM_FIELDS: Record<LeadFormProblem["field"], string> = {
+  name: 'input[name="name"], input[name="Name"]',
+  email: 'input[name="email"], input[name="Email"]',
+  phone: 'input[name="Phone"], input[name="phone"], input[name="tel"]',
+  company: 'input[name="company"], input[name="Company"]',
+  country: 'input[name="country"], input[name="Country"]',
+  product: 'input[name="product"]',
+  message: "textarea",
+};
+
 function buildLeadPayload(
   form: HTMLFormElement,
   attribution: FirstTouchAttribution,
-): LeadPayload | null {
+): { payload: LeadPayload } | { problem: string; field?: LeadFormProblem["field"] } {
   const formData = new FormData(form);
   const phoneCountry = getFormValue(formData, [
     "country",
@@ -97,11 +119,13 @@ function buildLeadPayload(
   const standalonePhone = getFormValue(formData, ["Phone", "phone", "tel"]);
   const phonePart = getFormValue(formData, ["tildaspec-phone-part[]"]);
   const normalizedCountry = phoneCountry?.toLowerCase();
-  const phone =
+  const typedPhone =
     standalonePhone ??
     (phonePart
       ? `${normalizedCountry ? COUNTRY_DIAL_CODES[normalizedCountry] ?? "" : ""}${phonePart}`
       : undefined);
+  // ٠٥٠ and ０５０ are the same number; the sales team gets digits it can tap.
+  const phone = typedPhone === undefined ? undefined : asciiDigits(typedPhone);
 
   const formName = getFormName(form, formData);
   const candidate = {
@@ -127,9 +151,22 @@ function buildLeadPayload(
     submissionPage: window.location.href,
     clientTimestamp: new Date().toISOString(),
   };
+  const problem = leadFormProblem(candidate);
+  if (problem) return { problem: problem.message, field: problem.field };
+
   const validation = validateLeadPayload(candidate);
 
-  return validation.ok ? validation.data : null;
+  return validation.ok ? { payload: validation.data } : { problem: GENERIC_PROBLEM };
+}
+
+/** Limits the server enforces, put on the fields themselves so nobody types past them and learns only after pressing Send. */
+function limitFields(form: HTMLFormElement) {
+  form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea").forEach((field) => {
+    if (field.maxLength > 0) return;
+    if (field instanceof HTMLTextAreaElement) field.maxLength = LEAD_NOTE_MAX;
+    else if (field.type === "tel") field.maxLength = LEAD_PHONE_MAX;
+    else if (field.type === "text" || field.type === "email") field.maxLength = LEAD_FIELD_MAX;
+  });
 }
 
 function isOwnedTildaLeadForm(form: HTMLFormElement): boolean {
@@ -231,7 +268,8 @@ function setPending(form: HTMLFormElement, pending: boolean) {
   });
 }
 
-function completeLegacySuccess(form: HTMLFormElement, lead: LeadPayload) {
+/** True when the page is about to leave for the thank-you page. */
+function completeLegacySuccess(form: HTMLFormElement, lead: LeadPayload): boolean {
   trackLeadSuccess(form, lead);
 
   const successUrl =
@@ -250,8 +288,13 @@ function completeLegacySuccess(form: HTMLFormElement, lead: LeadPayload) {
       }
     } catch {
     }
-    window.setTimeout(() => window.location.assign(destination), 500);
-    return;
+    // Emptied just before leaving: a browser restores the fields it saw last, so
+    // Back from the thank-you page no longer offers the same request to send again.
+    window.setTimeout(() => {
+      form.reset();
+      window.location.assign(destination);
+    }, 500);
+    return true;
   }
 
   form.reset();
@@ -266,7 +309,11 @@ function completeLegacySuccess(form: HTMLFormElement, lead: LeadPayload) {
     successBox.style.display = "block";
     successBox.setAttribute("role", "status");
   }
+  return false;
 }
+
+/** An answer from our server, as opposed to no answer at all. */
+class LeadRefused extends Error {}
 
 function getApiErrorMessage(body: unknown): string {
   if (
@@ -312,6 +359,7 @@ export function LeadAttributionBridge() {
         .forEach((form) => {
           if (isOwnedTildaLeadForm(form)) {
             attachHoneypot(form);
+            limitFields(form);
           }
         });
     };
@@ -326,15 +374,20 @@ export function LeadAttributionBridge() {
         return;
       }
 
-      const payload = buildLeadPayload(form, attribution);
-      if (!payload) {
-        showLegacyError(form, "Please check the required fields");
+      const built = buildLeadPayload(form, attribution);
+      if ("problem" in built) {
+        showLegacyError(form, built.problem);
+        if (built.field) form.querySelector<HTMLElement>(PROBLEM_FIELDS[built.field])?.focus();
         return;
       }
+      const { payload } = built;
 
       pendingForms.add(form);
       clearLegacyError(form);
       setPending(form, true);
+      // While the thank-you page loads the button stays off: it used to come
+      // back for half a second, and a second press sent the same request again.
+      let leaving = false;
 
       void fetch("/api/leads", {
         method: "POST",
@@ -346,22 +399,24 @@ export function LeadAttributionBridge() {
         .then(async (response) => {
           const body = await response.json().catch(() => null);
           if (!response.ok || body?.ok !== true) {
-            throw new Error(getApiErrorMessage(body));
+            throw new LeadRefused(getApiErrorMessage(body));
           }
 
-          completeLegacySuccess(form, payload);
+          leaving = completeLegacySuccess(form, payload);
         })
         .catch((error: unknown) => {
           // A timed-out request may still have arrived upstream, so the message
           // points at WhatsApp rather than inviting a duplicate enquiry.
           const message = isTimeout(error)
             ? "The network is slow and we lost the connection. Your request may still have reached us, so please message us on WhatsApp rather than sending it twice."
-            : error instanceof Error
+            : error instanceof LeadRefused
               ? error.message
-              : "We could not send your request. Please try again.";
+              // fetch itself failed: the browser's own words for it are "Failed to fetch".
+              : "No connection, so nothing was sent. Check the internet and press the button again.";
           showLegacyError(form, message);
         })
         .finally(() => {
+          if (leaving) return;
           pendingForms.delete(form);
           setPending(form, false);
         });
@@ -405,12 +460,28 @@ export function LeadAttributionBridge() {
       submitOwnedForm(form);
     };
 
+    // A page brought back by the Back button keeps the state it left in: a
+    // button switched off for good and a form that was already sent.
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      document.querySelectorAll<HTMLFormElement>("form").forEach((form) => {
+        if (!isOwnedTildaLeadForm(form)) return;
+        pendingForms.delete(form);
+        setPending(form, false);
+        clearLegacyError(form);
+      });
+    };
+
     window.addEventListener("click", handleClick, true);
     window.addEventListener("submit", handleSubmit, true);
+    window.addEventListener("pageshow", handlePageShow);
+    // From here the forms are ours; until now the guard in the page head held them.
+    (window as unknown as Record<string, unknown>)[FORMS_READY_FLAG] = true;
     return () => {
       observer.disconnect();
       window.removeEventListener("click", handleClick, true);
       window.removeEventListener("submit", handleSubmit, true);
+      window.removeEventListener("pageshow", handlePageShow);
     };
   }, []);
 

@@ -18,7 +18,7 @@ import { addCartItem, setCartItemQuantity } from "@/lib/cart-store";
 import { lineTitle } from "@/lib/checkout-form";
 import { LINE_ORDER, SHORT_LINE_NAMES } from "@/lib/line-order";
 import { matchByWords, searchWords } from "@/lib/search-text";
-import { getShopPackLabel, getShopQuote, getShopUnitAmount, withVat } from "@/lib/shop-payment";
+import { getShopPackLabel, getShopQuote, getShopUnitAmount, lineInclVat, withVat } from "@/lib/shop-payment";
 import { trackAddToCart } from "@/lib/tracking";
 import { PreparedOrder, ShareOrder, useOrderLink } from "./PreparedOrder";
 import { RepeatOrder } from "./RepeatOrder";
@@ -158,7 +158,7 @@ export function QuickOrderPage() {
                 <ul className={styles.chosen}>
                   {chosen.map((row) => {
                     const count = quantities.get(row.key) ?? 0;
-                    return <li key={row.key}><span>{row.name} × {count}</span><Money minor={withVat(row.amount) * count} /></li>;
+                    return <li key={row.key}><span>{row.name} × {count}</span><Money minor={lineInclVat(row.amount, count)} /></li>;
                   })}
                 </ul>
                 {quote.subtotal !== null && <div className={styles.progress}><DeliveryProgress subtotal={quote.subtotal} /></div>}

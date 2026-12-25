@@ -59,6 +59,7 @@ import { PageOffers } from "@/components/site/PageOffers";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SitemapPage } from "@/components/sitemap/SitemapPage";
 import { ThankYouPage } from "@/components/thanks/ThankYouPage";
+import { OldOrderPage } from "@/components/thanks/OldOrderPage";
 import { LegalDocumentPage } from "@/components/legal/LegalDocumentPage";
 import { ZoomCallBlock } from "@/components/site/ZoomCallBlock";
 import { PRIVACY_POLICY, TERMS_AND_CONDITIONS } from "@/components/legal/legal-content";
@@ -512,6 +513,7 @@ const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/about-us": { body: (market) => <AboutPage market={market} />, schema: (file) => [...getLegacyStructuredData(file, { omitFaq: true }), ABOUT_FAQ_SCHEMA] },
   "/faq": { body: (market) => <FaqPage market={market} />, schema: (_file, market) => [helpFaqSchema(market)] },
   "/find-your-distributor": { body: () => <DistributorFinderPage /> },
+  "/thank-you-order": { body: () => <OldOrderPage /> },
   "/careers": { body: () => <main id="main"><CareersSection standalone /></main> },
   "/flavour-house": { body: () => <FlavourHousePage /> },
   "/quick-order": { body: () => <QuickOrderPage /> },

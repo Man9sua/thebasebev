@@ -5,6 +5,7 @@ import { getShopPackLabel, getShopUnitAmount } from "./shop-payment";
 import type { CartItem } from "./cart-store";
 // A UAE customer typing their own number on an Arabic keyboard would otherwise be
 // told it is not a number at all.
+import { isEmailAddress } from "./contact-format";
 import { asciiDigits } from "./digits";
 
 export const BUSINESS_TYPES = ["Café", "Restaurant", "Hotel", "Office", "Home", "Other"] as const;
@@ -52,11 +53,9 @@ export function isTrn(value: string) {
   return /^100\d{12}$/.test(normaliseTrn(value));
 }
 
-// Every label between the dots has to carry something, so "a@b..co" and "a@b." fail.
-const EMAIL = /^[^\s@.]+(\.[^\s@.]+)*@[^\s@.]+(\.[^\s@.]+)+$/;
-
+// The same rule as every other form and the server: see contact-format.
 export function isEmail(value: string) {
-  return EMAIL.test(value.trim());
+  return isEmailAddress(value);
 }
 
 // ---- Delivery date ----------------------------------------------------------------
@@ -101,9 +100,7 @@ const PAIRINGS: Readonly<Record<string, readonly Pick[]>> = {
 const DEFAULT_PICKS: readonly Pick[] = [["topping", "Classic Cheese Cream"], ["sugar-syrup", "Vanilla"], ["garnish", "Strawberry Cubes"], ["chocolate", "Hot Chocolate No Sugar"]];
 
 // "Chocolate Hot Chocolate" reads as "Hot Chocolate": the flavour already names the product.
-export function lineTitle(productName: string, flavor: string) {
-  return flavor.toLowerCase().includes(productName.toLowerCase()) ? flavor : `${productName} ${flavor}`;
-}
+export { lineTitle } from "./line-title";
 
 export type Suggestion = Readonly<{ product: ShopProduct; flavor: string; unitAmount: number; pack: string | null }>;
 
@@ -151,4 +148,21 @@ export function saveRememberedDetails(details: RememberedDetails | null) {
     if (!details) window.localStorage.removeItem(REMEMBER_KEY);
     else window.localStorage.setItem(REMEMBER_KEY, JSON.stringify(details));
   } catch { /* Storage blocked: nothing to remember. */ }
+}
+
+const WHATSAPP_ORDER_LINES = 30;
+
+/**
+ * The basket as a WhatsApp message, for the moment the card form is not there.
+ * A disabled Pay button and "temporarily unavailable" used to be the end of the order.
+ */
+export function whatsappOrderText(lines: readonly { name: string; quantity: number }[], total: string | null): string {
+  const listed = lines.slice(0, WHATSAPP_ORDER_LINES).map((line) => `${line.name} x ${line.quantity}`);
+  const rest = lines.length - listed.length;
+  return [
+    "Hello The Base, card payment is not available on the site and I would like to order:",
+    ...listed,
+    ...(rest > 0 ? [`and ${rest} more ${rest === 1 ? "product" : "products"}`] : []),
+    ...(total ? [`Total on the site: ${total}`] : []),
+  ].join("\n");
 }

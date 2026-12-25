@@ -54,6 +54,11 @@ if (!fs.existsSync(feedSource)) throw new Error("Missing generated feed body: fe
 fs.mkdirSync(path.join(assetsRoot, "feeds"), { recursive: true });
 fs.copyFileSync(feedSource, path.join(assetsRoot, "feeds/google-ae.xml"));
 
+// The RSS feed is a static route handler too; every page links to /rss.xml from its head.
+const rssSource = path.join(sourceRoot, "rss.xml.body");
+if (!fs.existsSync(rssSource)) throw new Error("Missing generated feed body: rss.xml.body");
+fs.copyFileSync(rssSource, path.join(assetsRoot, "rss.xml"));
+
 for (const required of ["ae.html", "ae.rsc", "_not-found.html", "robots.txt", "sitemap.xml"]) {
   if (!copied.includes(required)) throw new Error(`Static fast path is missing ${required}.`);
 }

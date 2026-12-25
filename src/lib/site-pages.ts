@@ -577,6 +577,15 @@ export function marketFromParams(parts?: string[]): string {
 // Owner-approved (Dec 2026) titles and descriptions that replace the Tilda
 // export values: The Base is positioned as a beverage ingredients manufacturer.
 const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: string }>> = {
+  // Not indexed, but the title is what a buyer sees in the tab and in the history.
+  "/thank-you-form": {
+    title: "Thank You | The Base",
+    description: "Your request is with The Base team. We reply by email or WhatsApp within one business day.",
+  },
+  "/thank-you-order": {
+    title: "Your Order | The Base",
+    description: "A paid order is confirmed with its number on the confirmation page. Ask us on WhatsApp if you paid and did not see it.",
+  },
   "/raf-coffee": {
     title: "Raf Coffee Powder for Cafés UAE | The Base",
     description: "Raf coffee powder for cafés: 20 g, 200 ml of milk and your espresso, no fresh cream. 25 cups from a 500 g pack, from AED 1.13 a cup. Free samples.",

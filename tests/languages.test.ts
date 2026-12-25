@@ -11,7 +11,7 @@ import { PRODUCT_ABOUT } from "../src/data/product-about";
 import { getProduct } from "../src/data/products";
 import translatedPages from "../src/data/translated-pages.json";
 import { CART_PANEL_TEXT, FIELD_ERROR_TEXT, PACK_AMOUNT_TEXT } from "../src/i18n/client-text";
-import { LANGUAGES, languagePath, languagesIn, readLanguagePath, switchLanguage, switchMarket } from "../src/i18n/languages";
+import { LANGUAGES, languagePath, languagesIn, readLanguagePath, switchLanguage, switchMarket, missingPageHome } from "../src/i18n/languages";
 import { preferredLanguage } from "../src/i18n/preference";
 import { batchText, briefText } from "../src/components/private-label/client-text";
 import { PRIVATE_LABEL_TEXT } from "../src/components/private-label/page-text";
@@ -96,4 +96,24 @@ test("the browser language is offered only when English is not first", () => {
   assert.equal(preferredLanguage(["de-DE", "ms-MY"]), "ms");
   assert.equal(preferredLanguage(["fr-FR", "en"]), "fr");
   assert.equal(preferredLanguage(["de-DE"]), null);
+});
+
+// Found by testing on 25 Dec 2026: on the 404 page every language link in the
+// footer read /_not-found, /_not-found/ar and so on, and all of them were dead.
+test("the language links of a missing page lead to a home page that exists", () => {
+  assert.equal(missingPageHome("/_not-found"), "/ae");
+  assert.equal(missingPageHome("/ae/this-page-does-not-exist"), "/ae");
+  assert.equal(missingPageHome("/kz/nope/deeper"), "/kz");
+  assert.equal(missingPageHome("/ae/ru/nope"), "/ae/ru");
+  assert.equal(missingPageHome("/zz/ru/nope"), "/ae/ru");
+  assert.equal(missingPageHome("/sa/nope"), "/sa");
+  assert.equal(missingPageHome("/sa/ar/nope"), "/sa/ar");
+  assert.equal(missingPageHome("/sa/ru/nope"), "/sa", "Saudi Arabia has no Russian pages");
+  assert.equal(missingPageHome("/"), "/ae");
+
+  for (const address of ["/_not-found", "/ae/nope", "/ae/ja/nope", "/kz/nope"]) {
+    const home = missingPageHome(address);
+    assert.equal(switchLanguage(home, "en"), home.replace(/\/(?:ar|ru|ms|fr|vi|th|ko|ja)$/, ""));
+    for (const { code } of LANGUAGES) assert.match(switchLanguage(home, code), new RegExp(`^/[a-z]{2}/${code}$`), `${address} in ${code}`);
+  }
 });

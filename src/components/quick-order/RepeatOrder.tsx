@@ -7,7 +7,7 @@ import { addCartItem, setCartItemQuantity, type CartItem } from "@/lib/cart-stor
 import { lineTitle } from "@/lib/checkout-form";
 import { getShopProduct } from "@/data/shop";
 import { lastRepeatableOrder, readOrdersRaw, repeatQuantities } from "@/lib/last-order";
-import { getShopUnitAmount, withVat } from "@/lib/shop-payment";
+import { getShopUnitAmount, lineInclVat } from "@/lib/shop-payment";
 import { trackAddToCart } from "@/lib/tracking";
 import styles from "./RepeatOrder.module.css";
 
@@ -31,7 +31,7 @@ export function RepeatOrder({ cart, ready, compact = false }: { cart: readonly C
 
   const { order, items, missing } = last;
   const changes = repeatQuantities(items, cart);
-  const total = items.reduce((sum, item) => sum + withVat(getShopUnitAmount(item.slug, undefined, item.flavor) ?? 0) * item.quantity, 0);
+  const total = items.reduce((sum, item) => sum + lineInclVat(getShopUnitAmount(item.slug, undefined, item.flavor) ?? 0, item.quantity), 0);
   const done = changes.length === 0;
 
   function repeat() {

@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import base from "@/components/about/AboutPage.module.css";
-import { isAmount, wholeAed } from "@/components/resources/calculator/calc-model";
+import { aed, isAmount, wholeAed } from "@/components/resources/calculator/calc-model";
 import { whatsAppHref } from "@/components/resources/blog-contact";
 import { SiteLink } from "@/components/site/SiteLink";
 import { MIN_DRINKS, checkMenu, oneDirhamMore, type Checked, type Group, type MenuRow } from "./menu-check";
@@ -75,7 +75,7 @@ export function MenuCheck({ ideas }: { ideas: readonly Idea[] }) {
         <div className={styles.partHead}>
           <h2 id="mc-result">What to do with each drink</h2>
           {ready
-            ? <p>The menu earns {wholeAed(month)} a month after ingredients and VAT, AED {average.toFixed(2)} from an average cup.</p>
+            ? <p>The menu earns {wholeAed(month)} a month after ingredients and VAT, {aed(average)} from an average cup.</p>
             : <p>Enter at least {MIN_DRINKS} drinks with a price and sales.</p>}
         </div>
         {ready && (
@@ -86,7 +86,7 @@ export function MenuCheck({ ideas }: { ideas: readonly Idea[] }) {
                 <article key={group.id} data-group={group.id}>
                   <h3>{group.title}</h3>
                   <p>{drinks.length ? group.text : "No drinks here now."}</p>
-                  {drinks.length > 0 && <ul>{drinks.map((drink) => <li key={drink.id}><strong>{drink.name}</strong><span>AED {drink.earns.toFixed(2)} from a cup</span><span>{group.tip(drink)}</span></li>)}</ul>}
+                  {drinks.length > 0 && <ul>{drinks.map((drink) => <li key={drink.id}><strong>{drink.name}</strong><span>{aed(drink.earns)} from a cup</span><span>{group.tip(drink)}</span></li>)}</ul>}
                 </article>
               );
             })}

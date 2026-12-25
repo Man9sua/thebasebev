@@ -18,6 +18,7 @@ import { LINE_HERO } from "@/data/line-hero";
 import { preload } from "react-dom";
 import { ProductAbout } from "@/components/site/ProductAbout";
 import { LINE_NUTRITION } from "@/data/line-nutrition";
+import { lineNutritionFits } from "@/lib/sku-nutrition";
 import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { HomeAddToCart } from "@/components/home/HomeAddToCart";
 import { PreviewFlag } from "./PreviewFlag";
@@ -69,14 +70,15 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
   const ownRecipes = ([["Hot", content.recipes.hot], ["Iced", content.recipes.iced], ["Frappe", content.recipes.frappe]] as [string, Recipe | null][])
     .flatMap(([title, recipe]) => recipe ? [[title, recipe] as [string, Recipe]] : []);
   const hasLineRecipe = Object.values(LINE_RECIPES[content.line] ?? {}).some(Boolean);
-  const lineNutrition = content.nutrition ? null : LINE_NUTRITION[content.line]?.[0] ?? null;
+  const lineTable = LINE_NUTRITION[content.line]?.[0] ?? null;
+  const lineNutrition = !content.nutrition && lineTable && lineNutritionFits(content.numbers.dose, lineTable.caption) ? lineTable : null;
   const drinkPhoto = LINE_HERO[content.line]?.photo;
   const drinkSrcSet = drinkPhoto ? `${drinkPhoto.replace(/\.webp$/, "-480.webp")} 480w, ${drinkPhoto} 640w` : undefined;
   const drinkSizes = "(max-width: 767px) 80vw, 480px";
   // Frame 1 is the pack front; without it the line's drink photo leads and the other frames follow.
   const front = page.gallery[0].src ? page.gallery[0] : null;
   // The nutrition table is on the page, so its picture stays out of the gallery.
-  const hasNutritionTable = Boolean(content.nutrition || LINE_NUTRITION[content.line]?.[0]);
+  const hasNutritionTable = Boolean(content.nutrition || lineNutrition);
   const extra = page.gallery.slice(1).filter((frame) => frame.src && !(hasNutritionTable && frame.label === "Nutrition facts"));
   const drinkLead = !front && Boolean(drinkPhoto);
   // A flavour whose own pack shot is not taken yet, on a line with no drink

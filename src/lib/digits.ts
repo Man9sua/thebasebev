@@ -2,14 +2,21 @@
 // forms and the calculator because both parse the same input and neither should
 // pull the other's data into its bundle.
 
-// An Arabic or Persian keyboard sends ٠١٢ or ۰۱۲, which \d does not match.
-const ARABIC_DIGITS = /[\u0660-\u0669\u06F0-\u06F9]/g;
+// An Arabic or Persian keyboard sends ٠١٢ or ۰۱۲, and a Japanese or Korean one
+// in full-width mode sends １２. None of them match \d.
+const OTHER_DIGITS = /[\u0660-\u0669\u06F0-\u06F9\uFF10-\uFF19]/g;
 
 export function asciiDigits(value: string) {
-  return value.replace(ARABIC_DIGITS, char => {
+  return value.replace(OTHER_DIGITS, char => {
     const code = char.charCodeAt(0);
-    return String(code - (code < 0x06f0 ? 0x0660 : 0x06f0));
+    return String(code - (code >= 0xff10 ? 0xff10 : code < 0x06f0 ? 0x0660 : 0x06f0));
   });
+}
+
+/** What a quantity field keeps of what was typed: ASCII digits, or null when it is not a whole number. */
+export function typedQuantity(value: string): string | null {
+  const digits = asciiDigits(value.trim());
+  return /^\d*$/.test(digits) ? digits : null;
 }
 
 // Spaces of every width, the Arabic thousands separator and the apostrophe some

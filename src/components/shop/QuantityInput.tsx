@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { typedQuantity } from "@/lib/digits";
 import { SHOP_MAX_QUANTITY } from "@/lib/shop-limits";
 import styles from "./QuantityInput.module.css";
 
@@ -37,8 +38,9 @@ export function QuantityInput({ label, value, onChange, min = 0, disabled = fals
       value={displayed}
       onFocus={(event) => event.currentTarget.select()}
       onChange={(event) => {
-        const next = event.currentTarget.value;
-        if (!/^\d*$/.test(next)) return;
+        // ٣ from an Arabic keyboard and １２ from a full-width one are quantities too.
+        const next = typedQuantity(event.currentTarget.value);
+        if (next === null) return;
         if (next === "" || Number(next) === 0) setDraft(next === "" ? "" : "0");
         else update(Number(next));
       }}

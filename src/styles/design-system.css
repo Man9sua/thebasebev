@@ -180,6 +180,13 @@ html .ds-btn-secondary {
   cursor: pointer;
 }
 
+/* A button that cannot be pressed has to look it. With card payment unavailable
+   the Pay button stayed full red, and a form's button stayed bright while it sent. */
+html button:is(.ds-btn-primary, .ds-btn-secondary):disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
 html .tbb :is(a, button).ds-btn-sm.ds-btn-sm.ds-btn-sm.ds-btn-sm,
 html :is(a, button).ds-btn-sm.ds-btn-sm.ds-btn-sm.ds-btn-sm {
   height: 40px !important;
