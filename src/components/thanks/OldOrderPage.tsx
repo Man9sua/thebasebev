@@ -28,10 +28,10 @@ export function OldOrderPage() {
           </p>
 
           <div className={styles.actions}>
-            <a className={`${styles.action} ${styles.actionInk}`} href={WHATSAPP} target="_blank" rel="noreferrer noopener" data-location="old_order_page">
+            <a className="ds-btn-primary" href={WHATSAPP} target="_blank" rel="noreferrer noopener" data-location="old_order_page">
               Ask on WhatsApp
             </a>
-            <SiteLink href="/shop" className={`${styles.action} ${styles.actionOutline}`}>
+            <SiteLink href="/shop" className="ds-btn-secondary">
               Go to the shop
             </SiteLink>
           </div>
