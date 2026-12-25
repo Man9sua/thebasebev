@@ -1,30 +1,28 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export type Partner = { name: string; slug: string; country: string };
+export type Partner = { name: string; slug: string };
 
-// Clients in the "Trusted by" strip on the home page. The order here is the order on the site.
-// To remove a client, delete its line. Chains from the Bidfood list are not added until they buy from us.
+// Clients in the "Trusted by" strip on the home page: the large brands only, in the order shown.
+// The smaller cafés and roasters keep their logo files in public/images/partners/ for later use.
+// Chains from the Bidfood list (KFC, Starbucks, PAUL and others) are not added until they buy from us.
 const CLIENTS: Partner[] = [
-  { name: "Marriott Hotels", slug: "marriott", country: "UAE" },
-  { name: "Emarat", slug: "emarat", country: "UAE" },
-  { name: "Crowne Plaza", slug: "crowne-plaza", country: "UAE" },
-  { name: "Lagardère Travel Retail", slug: "lagardere", country: "UAE" },
-  { name: "Jones the Grocer", slug: "jones-the-grocer", country: "UAE" },
-  { name: "Zebra Coffee", slug: "zebra-coffee", country: "Kazakhstan" },
-  { name: "Half Million", slug: "half-million", country: "Saudi Arabia" },
-  { name: "Coffee Like", slug: "coffee-like", country: "Russia" },
-  { name: "Beanology Coffee Curators", slug: "beanology", country: "Qatar" },
-  { name: "Navat Tea House", slug: "navat", country: "UAE" },
-  { name: "La Marquise International", slug: "la-marquise", country: "UAE" },
-  { name: "Sail Speciality Coffee", slug: "sail", country: "UAE" },
-  { name: "Bocasu Specialty Coffee", slug: "bocasu", country: "UAE" },
-  { name: "Project Sikka", slug: "sikka", country: "UAE" },
-  { name: "Omni Coffee Roasters", slug: "omni", country: "UAE" },
-  { name: "Sora Specialty Coffee", slug: "sora", country: "UAE" },
-  { name: "Noiro Cafe", slug: "noiro", country: "UAE" },
-  { name: "Fork and Founders", slug: "fork-founders", country: "UAE" },
-  { name: "H3 Lab", slug: "h3-lab", country: "UAE" },
+  { name: "Marriott Hotels", slug: "marriott" },
+  { name: "Barn's", slug: "barns" },
+  { name: "Caribou Coffee", slug: "caribou" },
+  { name: "Cinnabon", slug: "cinnabon" },
+  { name: "Dodo Pizza", slug: "dodo-pizza" },
+  { name: "Cold Stone Creamery", slug: "cold-stone" },
+  { name: "Emarat", slug: "emarat" },
+  { name: "Crowne Plaza", slug: "crowne-plaza" },
+  { name: "Lagardère Travel Retail", slug: "lagardere" },
+  { name: "Half Million", slug: "half-million" },
+  { name: "Coffee Like", slug: "coffee-like" },
+  { name: "Shokoladnitsa", slug: "shokoladnitsa" },
+  { name: "Jones the Grocer", slug: "jones-the-grocer" },
+  { name: "Zebra Coffee", slug: "zebra-coffee" },
+  { name: "Bishkek Petroleum", slug: "bishkek-petroleum" },
+  { name: "Partner Neft", slug: "partner-neft" },
 ];
 
 export const partnerLogo = (slug: string) => `/images/partners/${slug}.webp`;
