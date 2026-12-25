@@ -1,5 +1,5 @@
 .partners {
-  padding: 40px 0 48px;
+  padding: 48px 0 56px;
   background: #161616;
   overflow: hidden;
 }
@@ -19,47 +19,64 @@ html :global(.tbb) .sub {
   text-align: center;
 }
 
-.viewport {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+.strip {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
 }
 
-/* Two equal runs side by side: moving the track by half its width lands the second run where the first began. */
+.viewport {
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* Two equal runs side by side: moving the track by half its width lands the second run where the first began.
+   The duration comes from the component, so the speed stays about 35 px a second whatever the number of logos. */
 .track {
   display: flex;
   width: max-content;
   margin: 0;
   padding: 0;
   list-style: none;
-  animation: partners-run 80s linear infinite;
+  animation: partners-run 70s linear infinite;
 }
 
-.viewport:hover .track {
+.strip:hover .track,
+.strip:focus-within .track,
+.strip[data-paused] .track {
   animation-play-state: paused;
 }
 
 /* The gap is padding on the tile, not a flex gap: with a gap the two runs would differ by one gap and the loop would jump. */
 .item {
   flex: none;
-  padding: 4px 20px;
+  padding: 0 12px;
 }
 
-.item img {
-  display: block;
-  width: 132px;
-  height: 88px;
-  padding: 8px;
+/* One tile size for every client. The logo keeps its own colours; its size comes from the component
+   (equal area, never over 160 x 48), so square marks and long wordmarks look alike. */
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 120px;
   border-radius: 16px;
   background: var(--ds-white);
-  object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.8;
-  transition: filter 0.25s ease, opacity 0.25s ease;
 }
 
-.item:hover img {
-  filter: none;
-  opacity: 1;
+.tile img {
+  display: block;
+  max-width: 160px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+html :global(.tbb) .pause {
+  color: var(--ds-white) !important;
+  height: 40px !important;
+  min-height: 40px !important;
 }
 
 @keyframes partners-run {
@@ -67,16 +84,21 @@ html :global(.tbb) .sub {
   to { transform: translateX(-50%); }
 }
 
-@media (max-width: 640px) {
-  .partners { padding: 32px 0 36px; }
-  .track { animation-duration: 55s; }
-  .item { padding: 4px 12px; }
-  .item img { width: 100px; height: 66px; padding: 6px; border-radius: 12px; }
+/* Phone: nothing moves. Six clients in a grid of two columns. */
+@media (max-width: 599px) {
+  .partners { padding: 32px 0 40px; }
+  .viewport { -webkit-mask-image: none; mask-image: none; padding: 0 var(--ds-gutter); box-sizing: border-box; }
+  .track { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: auto; animation: none; }
+  .item { padding: 0; }
+  .item:nth-child(n + 7) { display: none; }
+  .tile { width: 100%; height: 96px; }
+  html :global(.tbb) .pause { display: none !important; }
 }
 
 /* No motion: every client once, in rows. */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 600px) {
   .viewport { -webkit-mask-image: none; mask-image: none; }
-  .track { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 12px; padding: 0 var(--ds-gutter); animation: none; }
+  .track { width: auto; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; justify-content: center; row-gap: 16px; padding: 0 var(--ds-gutter); animation: none; }
   .item[data-repeat] { display: none; }
+  html :global(.tbb) .pause { display: none !important; }
 }

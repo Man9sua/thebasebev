@@ -26,7 +26,7 @@ import { Money } from "@/components/shop/Money";
 import { SKU_PAGES, type SkuPage } from "@/lib/sku-pages";
 import { Timeline } from "@/components/site/Timeline";
 import styles from "./HomeRelaunch.module.css";
-import { ArrowRight, Store, Globe } from "@/components/site/Icons";
+import { ArrowRight, Store } from "@/components/site/Icons";
 import type { CSSProperties } from "react";
 
 const tint = (line: string) => ({ "--tint": `var(--line-${line}-tint, var(--ds-cream))` }) as CSSProperties;
@@ -71,9 +71,9 @@ const SLIDES: readonly HeroSlide[] = [
   },
 ];
 
+// The countries are in the heading of the logo strip right above, so this row does not repeat them.
 const TRUST = [
   { label: SITE_FACTS.pointsOfSaleLabel, Icon: Store },
-  { label: SITE_FACTS.countriesLabel, Icon: Globe },
 ];
 
 const DRINKS = LINE_ORDER.filter((slug) => !NO_PHOTO_LINES.has(slug)).flatMap((slug) => PRODUCTS.filter((product) => product.slug === slug));
