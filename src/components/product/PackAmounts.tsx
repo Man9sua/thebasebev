@@ -1,6 +1,6 @@
 "use client";
 
-import { getShopUnitAmount, formatShopMoney, SHOP_PAYMENT_PRICING, withVat } from "@/lib/shop-payment";
+import { getShopUnitAmount, formatShopMoney, lineInclVat, SHOP_PAYMENT_PRICING } from "@/lib/shop-payment";
 import { amountsFor, cartonFor, isPallet } from "@/lib/carton";
 import { PACK_AMOUNT_TEXT } from "@/i18n/client-text";
 import styles from "./PackAmounts.module.css";
@@ -33,7 +33,7 @@ export function AmountTotal({ line, flavour, quantity, text = PACK_AMOUNT_TEXT }
     <p className={styles.total} role="status">
       {isPallet(line, quantity)
         ? text.quote.replace("{packs}", packs)
-        : <>{before}<strong>{formatShopMoney(withVat(unit) * quantity)}</strong>{after}{unit * quantity >= FREE_FROM && `, ${text.free}`}</>}
+        : <>{before}<strong>{formatShopMoney(lineInclVat(unit, quantity))}</strong>{after}{unit * quantity >= FREE_FROM && `, ${text.free}`}</>}
     </p>
   );
 }

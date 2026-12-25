@@ -6,6 +6,7 @@
 .select select { min-height: 40px; padding: 0 12px; border: 1px solid #dedede; border-radius: 12px; background: #fff; color: #0e0e0e; font: inherit; font-size: 16px; }
 .count { margin: 0 0 12px; color: #4b4340; font-size: 14px; }
 .empty { margin: 24px 0; }
+.empty .reset { appearance: none; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ds-ink); font: inherit; text-decoration: underline; text-transform: none; letter-spacing: 0; cursor: pointer; }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 16px; margin: 0; padding: 0; list-style: none; }
 .card { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
 .image { position: relative; display: block; overflow: hidden; aspect-ratio: 672 / 780; margin-bottom: 8px; border-radius: 16px; }

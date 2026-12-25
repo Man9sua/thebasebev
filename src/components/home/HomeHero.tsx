@@ -93,7 +93,7 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
                   {slide.fact && <p className={styles.heroFacts}>{slide.fact}</p>}
                   <div className={styles.heroActions}>
                     <SiteLink href="/request-samples" className="ds-btn-primary" data-location="home_hero">Get free samples</SiteLink>
-                    <SiteLink href={slide.link.href} className={styles.heroLink} data-not-a-button>{slide.link.label}</SiteLink>
+                    <SiteLink href={slide.link.href} className={styles.heroLink} data-not-a-button data-fab-avoid>{slide.link.label}</SiteLink>
                   </div>
                 </div>
                 {slide.photo && loadImages ? (

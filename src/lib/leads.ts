@@ -1,3 +1,4 @@
+import { isEmailAddress } from "./contact-format";
 import {
   defaultFormName,
   isLeadFormType,
@@ -343,7 +344,7 @@ function checkFormats(
   fields: { email: string; landingPage: string; submissionPage: string; clientTimestamp: string },
   issues: LeadValidationIssue[],
 ): void {
-  if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
+  if (fields.email && !isEmailAddress(fields.email)) {
     issues.push({ field: "email", message: "email is invalid" });
   }
   if (fields.landingPage && !isHttpUrl(fields.landingPage)) {

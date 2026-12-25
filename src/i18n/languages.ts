@@ -1,6 +1,6 @@
 import translatedPages from "@/data/translated-pages.json";
 import { ARABIC_PAGES, arabicPageForEnglish, arabicPath } from "@/lib/arabic-pages";
-import { switchCountryPath } from "@/lib/country-paths";
+import { countryCodeFromPath, switchCountryPath } from "@/lib/country-paths";
 import { lineRoute } from "@/lib/line-routes";
 
 // The languages the site speaks besides English. A language is a folder inside a country:
@@ -64,6 +64,18 @@ export function switchLanguage(pathname: string, target: LanguageCode): string {
   // Saudi Arabia keeps its own Arabic pages with the local distributor's contacts.
   if (country === "sa") return arabicPath(arabicPageForEnglish(route)?.slug ?? "");
   return `/${country}/${target}${twin === "/" ? "" : twin}`;
+}
+
+/**
+ * Where the language links of a missing page lead: the home page, in the country
+ * and the language the address was in. The page itself exists in no language,
+ * and the 404 document is built at /_not-found, which is not a country.
+ */
+export function missingPageHome(address: string): string {
+  const country = countryCodeFromPath(address).toLowerCase();
+  const { language } = readLanguagePath(address);
+  const offered = language !== "en" && languagesIn(country).some((item) => item.code === language);
+  return offered ? switchLanguage(`/${country}`, language) : `/${country}`;
 }
 
 /** hreflang entries of one English route: every language that has it. */

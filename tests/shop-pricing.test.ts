@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getShopQuote, getShopUnitAmount, SHOP_PAYMENT_PRICING, type ShopPaymentPricing } from "../src/lib/shop-payment";
+import { getShopQuote, getShopUnitAmount, lineInclVat, SHOP_PAYMENT_PRICING, withVat, type ShopPaymentPricing } from "../src/lib/shop-payment";
 import { combineShopBaskets } from "../src/lib/shop-basket";
 import priceList from "../src/data/shop-prices.json";
 
@@ -70,4 +70,29 @@ test("combining baskets preserves identical product/sample flavours and country 
   assert.deepEqual(combineShopBaskets("AE", saved, saved), [{ ...saved[0], kind: "products" }, { ...saved[0], kind: "samples" }]);
   assert.deepEqual(combineShopBaskets("SA", saved, saved), [{ ...saved[0], kind: "samples" }]);
   assert.equal(saved[0].quantity, 2);
+});
+
+// Found by testing on 25 Dec 2026: the cart showed 16 packs of Matcha Classic as
+// AED 746.72 on the line and AED 746.76 under Products, because the line was
+// sixteen times a rounded pack price while the charge rounds the tax on the line.
+test("a line on screen is the line that is charged, so the lines add up to Products", () => {
+  const unit = getShopUnitAmount("matcha", undefined, "Classic");
+  assert.equal(unit, 4445);
+  assert.equal(lineInclVat(4445, 1), withVat(4445));
+  assert.equal(lineInclVat(4445, 16), 74_676);
+  assert.notEqual(withVat(4445) * 16, 74_676);
+  assert.equal(lineInclVat(4445, 1080), 5_040_630);
+
+  const baskets = [
+    [{ slug: "matcha", flavor: "Classic", quantity: 16 }],
+    [{ slug: "matcha", flavor: "Classic", quantity: 20 }, { slug: "milkshake", flavor: "Banana", quantity: 7 }, { slug: "chocolate", flavor: "Hot Chocolate", quantity: 3 }],
+    priceList.records.slice(0, 40).map((item, index) => ({ slug: item.slug, flavor: item.flavor, quantity: index + 1 })),
+  ];
+  for (const items of baskets) {
+    const quoted = getShopQuote({ kind: "products", country: "AE", shippingMethod: "standard", items });
+    assert.equal(quoted.ready, true);
+    const lines = items.reduce((sum, item) => sum + lineInclVat(getShopUnitAmount(item.slug, undefined, item.flavor)!, item.quantity), 0);
+    assert.equal(lines, quoted.subtotalIncl);
+    assert.equal(lines + quoted.shippingIncl!, quoted.total);
+  }
 });

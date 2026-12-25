@@ -55,6 +55,7 @@
 .page .empty { margin: 0 !important; color: var(--tbb-rd-body); font-size: 18px; line-height: 1.5 !important; }
 .empty a { color: var(--ds-ink); text-decoration: underline; }
 .cartBar { appearance: none; display: flex; position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 45; align-items: center; gap: 20px; max-width: calc(100% - 24px); min-height: 56px; transform: translateX(-50%); border: 0; border-radius: 28px; padding: 8px 8px 8px 24px; background: var(--shop-ink); color: #fff; box-shadow: 0 12px 32px rgba(0, 0, 0, .25); font: inherit; font-size: 15px; font-weight: var(--tbb-font-weight-button); cursor: pointer; }
+.cartBar[hidden] { display: none; }
 .cartBarAction { display: flex; flex: none; align-items: center; justify-content: center; min-height: 40px; padding: 8px 20px; border-radius: 20px; background: var(--tbb-rd-red); color: #fff; font-size: 12px; font-weight: var(--tbb-font-weight-button); line-height: 1.2; letter-spacing: .1em; text-transform: uppercase; }
 .overlay { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; }
 .page.pickerOverlay { top: var(--picker-top, 0px); bottom: auto; height: var(--picker-height, 100dvh); min-height: 0; grid-template-rows: minmax(0, 1fr); background: transparent; }

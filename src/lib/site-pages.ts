@@ -577,6 +577,15 @@ export function marketFromParams(parts?: string[]): string {
 // Owner-approved (Dec 2026) titles and descriptions that replace the Tilda
 // export values: The Base is positioned as a beverage ingredients manufacturer.
 const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: string }>> = {
+  // Not indexed, but the title is what a buyer sees in the tab and in the history.
+  "/thank-you-form": {
+    title: "Thank You | The Base",
+    description: "Your request is with The Base team. We reply by email or WhatsApp within one business day.",
+  },
+  "/thank-you-order": {
+    title: "Your Order | The Base",
+    description: "A paid order is confirmed with its number on the confirmation page. Ask us on WhatsApp if you paid and did not see it.",
+  },
   "/raf-coffee": {
     title: "Raf Coffee Powder for Cafés UAE | The Base",
     description: "Raf coffee powder for cafés: 20 g, 200 ml of milk and your espresso, no fresh cream. 25 cups from a 500 g pack, from AED 1.13 a cup. Free samples.",
@@ -694,7 +703,7 @@ const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/downloads", title: "Product Catalogue and Specifications (PDF) | The Base", description: "Download The Base catalogue and 87 product specifications: ingredients, allergens, nutrition, doses, storage and packing. Free PDF, no registration." },
   { route: "/careers", title: "Careers at The Base | UAE Beverage Manufacturing", description: "Join The Base in UAE. Tell us about your experience in production, quality, logistics, sales, marketing or beverage development." },
   { route: "/request-samples", title: "Free Beverage Samples in UAE | The Base", description: "Request free samples of The Base drink bases for your café, hotel or chain. Doses and recipe cards included. UAE delivery in 2 to 3 working days." },
-  { route: "/certificates", title: "Quality & Certificates | The Base", description: "Learn about The Base quality standards, HACCP and Halal documentation. Request product-specific certificates and specifications from our team." },
+  { route: "/certificates", title: "Certificates: ISO 22000, HACCP, Halal | The Base", description: "The Base certificate numbers, issuers and dates: ISO 22000 and HACCP to May 2027, Halal to June 2028. PDF copies and specifications on request." },
   { route: "/faq", title: "Frequently Asked Questions | The Base", description: "How to pay, get a tax invoice and return a product. UAE delivery AED 30, free from AED 500. Plus allergens, samples and private label." },
   { route: "/delivery-returns", title: "Delivery and Returns in the UAE | The Base", description: "UAE delivery AED 30, free from AED 500, next day for most orders. Return a defective product within 7 days. How to report a problem with your order." },
   { route: "/cookie-policy", title: "Cookie Policy | The Base", description: "How The Base uses necessary storage, analytics and marketing consent. Manage your cookie preferences at any time." },

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { SHOP_PRODUCTS } from "../src/data/shop";
-import { orderQuery, readOrderLink } from "../src/lib/order-link";
+import { ORDER_LINK_MAX_QUANTITY, orderLinkGaps, orderQuery, readOrderLink } from "../src/lib/order-link";
 import { getShopUnitAmount } from "../src/lib/shop-payment";
 
 const read = (value: string) => readOrderLink(`?order=${value}`);
@@ -18,7 +18,7 @@ test("a link carries no price", () => {
 });
 
 test("unknown codes, zero and oversized quantities are counted and left out", () => {
-  assert.deepEqual(read("MT-002-f500x2.NOPEx1.MT-002-f500x0.MT-002-f500x5000.<script>"), {
+  assert.deepEqual(read("MT-002-f500x2.NOPEx1.MT-002-f500x0.MT-002-f500x50000.<script>"), {
     items: [{ slug: "matcha", flavor: "Classic", quantity: 2 }], skipped: 4 });
 });
 
@@ -68,4 +68,17 @@ test("a link longer than the cart allows is cut rather than trusted", () => {
   const read = readOrderLink(`?${orderQuery(priced)}`);
   assert.ok(read);
   assert.ok(read.items.length <= 100, `${read.items.length} lines came back`);
+});
+
+// Found by testing on 25 Dec 2026: the product page offers a pallet of 1,080
+// packs, and a shared link quietly turned it into 999.
+test("a pallet survives the trip through a link, and a larger line is reported, not hidden", () => {
+  const pallet = [{ slug: "matcha", flavor: "Classic", quantity: 1080 }];
+  assert.deepEqual(readOrderLink(`?${orderQuery(pallet)}`), { items: pallet, skipped: 0 });
+  assert.deepEqual(orderLinkGaps(pallet), { missing: 0, trimmed: 0 });
+
+  const truck = [{ slug: "matcha", flavor: "Classic", quantity: ORDER_LINK_MAX_QUANTITY + 1 }, { slug: "matcha", flavor: "No such flavour", quantity: 1 }];
+  assert.equal(orderQuery(truck), `order=MT-002-f500x${ORDER_LINK_MAX_QUANTITY}`);
+  assert.deepEqual(orderLinkGaps(truck), { missing: 1, trimmed: 1 });
+  assert.equal(read(`MT-002-f500x${ORDER_LINK_MAX_QUANTITY}`)?.items[0].quantity, ORDER_LINK_MAX_QUANTITY);
 });

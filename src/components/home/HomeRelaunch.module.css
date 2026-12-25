@@ -736,7 +736,8 @@
 .home .heroNav .heroPause { box-sizing: border-box; width: 32px !important; min-width: 0 !important; height: 32px !important; min-height: 0 !important; padding: 0 !important; display: grid !important; place-content: center !important; place-items: center !important; }
 .home .heroPause svg { flex: none; width: 10px; min-width: 10px; }
 
-.startLine { margin: 0 0 24px !important; font-size: 18px; line-height: 1.5; }
+/* Auto side margins keep the line on the same grid as the heading above it. */
+.startLine { margin: 0 auto 24px !important; font-size: 18px; line-height: 1.5; }
 .startLine a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
 /* The dots stay 24 px apart, but a thumb needs about 44: the hit area grows

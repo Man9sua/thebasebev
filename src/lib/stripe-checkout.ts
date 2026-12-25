@@ -1,3 +1,4 @@
+import { isEmailAddress } from "./contact-format";
 import type Stripe from "stripe";
 import { getCheckoutProductId } from "@/data/catalog";
 import { SAMPLE_PRODUCTS } from "@/data/sample-flavours";
@@ -68,7 +69,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function validEmail(value: unknown): value is string {
-  return typeof value === "string" && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  return typeof value === "string" && value === value.trim() && isEmailAddress(value);
 }
 
 function validateCustomer(input: unknown): ShopCustomer | null {

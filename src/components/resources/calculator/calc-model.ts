@@ -91,6 +91,8 @@ export const T = {
   withWaste: "incl. {w}% waste",
   menuPrice: "Menu price, AED with 5% VAT",
   pct: "Cost %",
+  none: "Enter the menu price",
+  noPrice: "No price",
   ok: "Healthy",
   mid: "On the edge",
   bad: "Too high, raise the price",
@@ -116,6 +118,7 @@ export const T = {
   want: "Profit you want per drink, AED",
   wantPrice: "Price for this profit",
   month: "For a month",
+  pack: "{n} pack of {size} g",
   packs: "{n} packs of {size} g",
   addPack: "Add a pack to cart",
   samples: "Get free samples",
@@ -133,16 +136,43 @@ export const T = {
 // A number the calculator can work with. Garbage counts as zero so the sheet
 // still renders; isAmount tells the field to mark itself, so nobody reads a
 // cost built on a value we quietly dropped.
+// Above this a number is a slip of the finger, not a café. Twelve nines in a
+// field used to print "AED 4.000000000392e+22" as the cost of a cup.
+export const MAX_AMOUNT = 1_000_000;
+// Waste and commission are shares of one cup and one sale. At 100% commission
+// the price to charge is infinite, so the fields stop short of it.
+export const MAX_PERCENT = 95;
+
 export function num(value: string | number): number {
   if (typeof value === "number") return Number.isFinite(value) ? value : 0;
-  return parseAmount(value) ?? 0;
+  const parsed = parseAmount(value);
+  return parsed === null || parsed > MAX_AMOUNT ? 0 : parsed;
 }
 
 export function isAmount(value: string) {
-  return value.trim() === "" || parseAmount(value) !== null;
+  if (value.trim() === "") return true;
+  const parsed = parseAmount(value);
+  return parsed !== null && parsed <= MAX_AMOUNT;
 }
 
-export const aed = (value: number) => `AED ${value.toFixed(2)}`;
+/** A percentage field: the same reading as num, but nothing above MAX_PERCENT. */
+export function percent(value: string): number {
+  const parsed = num(value);
+  return parsed > MAX_PERCENT ? 0 : parsed;
+}
+
+export function isPercent(value: string) {
+  return isAmount(value) && num(value) <= MAX_PERCENT;
+}
+
+const MINUS = "\u2212";
+
+/** AED 1,234.50, a loss as −AED 5.71, and never "AED -0.00" for half a fils below zero. */
+export function aed(value: number) {
+  const rounded = Math.round((Number.isFinite(value) ? value : 0) * 100) / 100 || 0;
+  const text = Math.abs(rounded).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return `${rounded < 0 ? MINUS : ""}AED ${text}`;
+}
 
 export function lineCost(row: Row): number {
   return num(row.pack) ? (num(row.price) / num(row.pack)) * num(row.use) : 0;
@@ -165,13 +195,15 @@ export type CalcInput = {
 
 export function calculate(s: CalcInput) {
   const raw = s.rows.reduce((sum, row) => sum + lineCost(row), 0);
-  const cost = raw * (1 + num(s.waste) / 100);
+  const cost = raw * (1 + percent(s.waste) / 100);
   const exVat = num(s.price) / UAE_VAT_MULTIPLIER;
-  const cm = s.delivery ? num(s.commission) / 100 : 0;
+  const cm = s.delivery ? percent(s.commission) / 100 : 0;
   const pct = exVat ? (cost / exVat) * 100 : 0;
-  const profit = exVat * (1 - cm) - cost;
+  // Without a menu price there is no share and no profit to judge: an empty
+  // price field used to read "0.0%, Healthy" next to a loss of the whole cost.
+  const profit = exVat ? exVat * (1 - cm) - cost : 0;
   const suggested = Math.ceil((cost / (s.target / 100) / (1 - cm)) * UAE_VAT_MULTIPLIER * 2) / 2;
-  const verdict: "ok" | "mid" | "bad" = pct <= 30 ? "ok" : pct <= 35 ? "mid" : "bad";
+  const verdict: "none" | "ok" | "mid" | "bad" = !exVat ? "none" : pct <= 30 ? "ok" : pct <= 35 ? "mid" : "bad";
   const forProfit = Math.ceil(((num(s.want ?? "") + cost) / (1 - cm)) * UAE_VAT_MULTIPLIER * 2) / 2;
   const days = num(s.perDay) * DAYS;
   const saveMoney = (num(s.altCost) - cost) * days;
@@ -190,7 +222,10 @@ export function calculate(s: CalcInput) {
   };
 }
 
-export const wholeAed = (value: number) => `AED ${(Math.round(value) || 0).toLocaleString("en-US")}`;
+export function wholeAed(value: number) {
+  const rounded = Math.round(Number.isFinite(value) ? value : 0) || 0;
+  return `${rounded < 0 ? MINUS : ""}AED ${Math.abs(rounded).toLocaleString("en-US")}`;
+}
 export const signed = (value: number, text: string) => `${value >= 0 ? "+" : ""}${text}`;
 
 let addedRows = 0;

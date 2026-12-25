@@ -7,6 +7,7 @@ import { CookieConsent } from "@/components/consent/CookieConsent";
 import { LeadAttributionBridge } from "@/components/forms/LeadAttributionBridge";
 import { MarketPrompt } from "@/components/site/MarketPrompt";
 import { FIRST_TOUCH_SCRIPT } from "@/components/forms/first-touch";
+import { FORM_GUARD_SCRIPT } from "@/components/forms/form-guard";
 import "./globals.css";
 
 // Brand book: Exo 2.0. One variable file covers every weight.
@@ -51,7 +52,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <base href="/" />
         <script dangerouslySetInnerHTML={{ __html: FIRST_TOUCH_SCRIPT }} />
-        <link rel="alternate" type="application/rss+xml" title="THE BASE" href="/rss.xml" />
+        <script dangerouslySetInnerHTML={{ __html: FORM_GUARD_SCRIPT }} />
+        <link rel="alternate" type="application/rss+xml" title="The Base: drink recipes and bar notes" href="/rss.xml" />
       </head>
       <body className="t-body" suppressHydrationWarning>
         {/* The consent banner comes first in the document so a keyboard reaches

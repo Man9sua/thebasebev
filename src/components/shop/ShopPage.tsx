@@ -19,14 +19,15 @@ import {
   setCartItemQuantity,
   type CartItem,
 } from "@/lib/cart-store";
-import { formatShopMoney, withVat, getShopUnitAmount, getShopQuote, getShopPackLabel } from "@/lib/shop-payment";
+import { formatShopMoney, lineInclVat, getShopUnitAmount, getShopQuote, getShopPackLabel } from "@/lib/shop-payment";
 import { combineShopBaskets, shopBasketKey, type ShopBasketItem } from "@/lib/shop-basket";
 import { ShopPackImage } from "./ShopPackImage";
 import { QuantityInput } from "./QuantityInput";
 import { DeliveryProgress } from "./DeliveryProgress";
 import { useDisplayCurrency } from "@/components/shop/useDisplayCurrency";
 import styles from "./ShopPage.module.css";
-import { ShopSkuGrid } from "./ShopSkuGrid";
+import { SHOP_FILTER_CHOICES, ShopSkuGrid } from "./ShopSkuGrid";
+import { NO_SHOP_FILTERS, readShopFilters, SHOP_SEARCH_MAX, shopFilterSearch, type ShopFilters } from "@/lib/shop-filters";
 import { SITE_FACTS } from "@/content/site-facts";
 import { OPEN_CART_EVENT } from "@/lib/cart-events";
 
@@ -34,12 +35,13 @@ function itemCount(items: readonly CartItem[]) {
   return items.reduce((count, item) => count + item.quantity, 0);
 }
 
-function subtotal(items: readonly CartItem[]) {
+// With VAT, line by line: the bar shows the same Products figure as the drawer and the checkout.
+function subtotalInclVat(items: readonly CartItem[]) {
   let total = 0;
   for (const item of items) {
     const amount = getShopUnitAmount(item.slug, undefined, item.flavor);
     if (amount === null) return null;
-    total += amount * item.quantity;
+    total += lineInclVat(amount, item.quantity);
   }
   return total;
 }
@@ -98,7 +100,7 @@ function CartDrawer({ country, countryName, items, onClose }: { country: string;
                   <Quantity name={`${item.flavor} ${product.name}`} quantity={item.quantity} onChange={(next) => changeQuantity(item.slug, item.flavor, next, item.quantity)} />
                   <button className={styles.remove} type="button" aria-label={`Remove ${item.flavor} ${product.name}`} onClick={() => removeCartItem(item.slug, item.flavor)}>Remove</button>
                 </div>
-                <span className={styles.linePrice}>{unit === null ? "-" : `${formatShopMoney(withVat(unit) * item.quantity, currency)} incl. VAT`}</span>
+                <span className={styles.linePrice}>{unit === null ? "-" : `${formatShopMoney(lineInclVat(unit, item.quantity), currency)} incl. VAT`}</span>
               </li>
             );
           })}
@@ -140,10 +142,28 @@ export function ShopPage() {
   const countryName = MARKETS.find((market) => market.code === country)?.name ?? country;
   const cart = useCart();
   const basket = useMemo(() => combineShopBaskets(country, cart.items, []), [country, cart.items]);
-  const [query, setQuery] = useState("");
+  const [filters, setFilters] = useState<ShopFilters>(NO_SHOP_FILTERS);
+  const filtersRead = useRef(false);
+  const changeFilters = useCallback((change: Partial<ShopFilters>) => setFilters((current) => ({ ...current, ...change })), []);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
-  const openDrawer = useCallback(() => setDrawerOpen(true), []);
+  // Whatever opened the cart gets the focus back when it closes. The bar at the
+  // bottom is hidden while the cart is open, so the overlay alone cannot return to it.
+  const returnTo = useRef<HTMLElement | null>(null);
+  const drawerWasOpen = useRef(false);
+  const openDrawer = useCallback(() => {
+    returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setDrawerOpen(true);
+  }, []);
+
+  useEffect(() => {
+    if (drawerOpen) { drawerWasOpen.current = true; return; }
+    if (!drawerWasOpen.current) return;
+    drawerWasOpen.current = false;
+    const target = returnTo.current;
+    returnTo.current = null;
+    if (target?.isConnected && !target.hidden && target !== document.body) target.focus({ preventScroll: true });
+  }, [drawerOpen]);
 
   useEffect(() => {
     window.addEventListener(OPEN_CART_EVENT, openDrawer);
@@ -153,14 +173,29 @@ export function ShopPage() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const frame = window.requestAnimationFrame(() => {
-      setQuery(params.get("search") ?? "");
+      setFilters(readShopFilters(window.location.search, SHOP_FILTER_CHOICES));
+      filtersRead.current = true;
       if (params.get("cart") === "open") setDrawerOpen(true);
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
+  // The filters live in the address, so Back from a product returns to the same
+  // list and a filtered shop can be sent as a link. Written after a pause:
+  // Safari refuses more than a hundred address changes in thirty seconds.
+  useEffect(() => {
+    if (!filtersRead.current) return;
+    const timer = window.setTimeout(() => {
+      const next = shopFilterSearch(filters, window.location.search);
+      if (next === window.location.search) return;
+      try { window.history.replaceState(null, "", `${window.location.pathname}${next}${window.location.hash}`); }
+      catch { /* The address is a convenience; the list on screen is already right. */ }
+    }, 200);
+    return () => window.clearTimeout(timer);
+  }, [filters]);
+
   const total = itemCount(basket);
-  const amount = subtotal(country === "AE" ? cart.items : []);
+  const amount = subtotalInclVat(country === "AE" ? cart.items : []);
 
   return (
     <main id="main" className={styles.page} data-shop-page>
@@ -174,18 +209,18 @@ export function ShopPage() {
           <label className={styles.search}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
             <span className="tbb-visually-hidden">Search products or flavours</span>
-            <input type="search" data-shop-search placeholder="Search products or flavours" value={query} autoComplete="off" onChange={(event) => setQuery(event.currentTarget.value)} />
+            <input type="search" data-shop-search placeholder="Search products or flavours" value={filters.search} maxLength={SHOP_SEARCH_MAX} autoComplete="off" onChange={(event) => changeFilters({ search: event.currentTarget.value })} />
           </label>
         </section>
         {country === "AE" && <p className={styles.noticeText}>{SITE_FACTS.delivery.uae}</p>}
         {country !== "AE" && <SiteLink className={`${styles.control} ${styles.outline}`} href="/find-your-distributor">Find your distributor</SiteLink>}
-        <ShopSkuGrid query={query} purchasable={country === "AE"} items={country === "AE" ? cart.items : []} />
+        <ShopSkuGrid filters={filters} onFilters={changeFilters} purchasable={country === "AE"} items={country === "AE" ? cart.items : []} />
         <section className={styles.quote} aria-labelledby="shop-wholesale-title">
           <div className={styles.noticeCopy}><h2 className={styles.quoteTitle} id="shop-wholesale-title">Buying wholesale?</h2><p className={styles.noticeText}>Distributor prices and private label from Dubai. We reply within one business day.</p></div>
           <SiteLink className={`${styles.quoteCta} ds-btn-primary`} href="/contacts">Get a quote</SiteLink>
         </section>
       </div>
-      {total > 0 && !drawerOpen && <button className={styles.cartBar} type="button" data-shop-cart-open aria-haspopup="dialog" onClick={openDrawer}><span>{`${total} in cart, ${amount === null ? "prices pending" : `${formatShopMoney(withVat(amount), currency)} incl. VAT`}`}</span><span className={styles.cartBarAction}>View cart</span></button>}
+      {total > 0 && <button className={styles.cartBar} type="button" hidden={drawerOpen} data-shop-cart-open aria-haspopup="dialog" onClick={openDrawer}><span>{`${total} in cart, ${amount === null ? "prices pending" : `${formatShopMoney(amount, currency)} incl. VAT`}`}</span><span className={styles.cartBarAction}>View cart</span></button>}
       {drawerOpen && <CartDrawer country={country} countryName={countryName} items={basket} onClose={closeDrawer} />}
     </main>
   );

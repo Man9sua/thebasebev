@@ -37,6 +37,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
 
   shake("Avocado Milkshake", [["Avocado", "60 g"]], "a fresh slice of avocado", ["Yogurt base", "40 g"], "180 ml", "80 g"),
   shake("Peach Rose Milkshake", [["Frozen peach slices", "60 g"], ["Rose water", "20 ml"]], "peach slices and rose petals"),
+  shake("Apple Feta Milkshake", [["Green apple", "40 g"], ["Feta cheese", "10 g"], ["Lemon juice", "10 g"]], "a mint leaf or an apple slice"),
   shake("Blueberry Acai Milkshake", [["Fresh blueberries", "5 g"], ["Frozen acai purée", "50 g"]], "a dusting of blueberry garnish and one blueberry"),
   shake("Peach Mango Milkshake", [["Frozen mango chunks", "40 g"], ["Frozen peach slices", "40 g"]], "a thin peach slice on the rim or dried mango"),
   shake("Strawberry Banana Milkshake", [["Fresh strawberry", "40 g"], ["Fresh banana", "40 g"]], "a slice of banana or strawberry"),

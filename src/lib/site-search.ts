@@ -3,6 +3,7 @@ import { SHOP_PRODUCTS } from "@/data/shop";
 import skuFrontData from "@/data/sku-fronts.json";
 import skuPathData from "@/data/sku-paths.json";
 import { HIDDEN_LINES } from "@/lib/line-order";
+import { lineTitle } from "@/lib/line-title";
 import { matchByWords, searchWords } from "@/lib/search-text";
 import { SITE_NAV, SITE_NAV_SECONDARY } from "@/lib/site-config";
 
@@ -34,7 +35,7 @@ const lineEntries = LINES.map((product) =>
 const flavourEntries = SHOP_PRODUCTS.filter((product) => !HIDDEN_LINES.has(product.slug)).flatMap((product) =>
   product.flavors.map((flavour) => {
     const key = `${product.slug}|${flavour}`;
-    const name = `${product.name} ${flavour}`;
+    const name = lineTitle(product.name, flavour);
     return entry({ href: skuPaths[key] ?? `/shop?search=${encodeURIComponent(name)}`, name, kind: "Flavour",
       image: skuFronts[key] ?? packImage(product.slug) }, flavour, routes.get(product.slug));
   }));

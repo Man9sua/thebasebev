@@ -105,6 +105,15 @@ export function withVat(minor: number, pricing: ShopPaymentPricing = SHOP_PAYMEN
   return minor + Number((BigInt(minor) * BigInt(rate) + VAT_HALF_SCALE) / VAT_SCALE);
 }
 
+/**
+ * One cart line with VAT. The tax is rounded on the line, the way the charge
+ * is, so the lines on screen add up to the total: sixteen packs at AED 44.45
+ * are AED 746.76, not sixteen times AED 46.67.
+ */
+export function lineInclVat(unitAmount: number, quantity: number, pricing: ShopPaymentPricing = SHOP_PAYMENT_PRICING): number {
+  return withVat(unitAmount * quantity, pricing);
+}
+
 export function formatInclVat(minor: number) {
   return `${formatShopMoney(withVat(minor))} incl. VAT`;
 }

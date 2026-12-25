@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { MissingPage } from "@/components/site/MissingPage";
 import { NotFoundSearch } from "@/components/site/NotFoundSearch";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -10,6 +11,7 @@ const LINES = ["matcha", "chocolate", "milkshake", "iced-tea"].flatMap((slug) =>
 
 export default function NotFound() {
   return (
+    <MissingPage>
     <div className="tbb">
       <title>Page not found | The Base</title>
       <SiteHeader />
@@ -36,5 +38,6 @@ export default function NotFound() {
       </main>
       <SiteFooter />
     </div>
+    </MissingPage>
   );
 }

@@ -153,11 +153,7 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 767px) {
-  .cta {
-    display: none !important;
-  }
-}
+/* Phones keep the button; its phone size is set in design-system.css, where the shared button rule would override it here. */
 
 .action {
   appearance: none;

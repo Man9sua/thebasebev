@@ -1,7 +1,9 @@
 import base from "@/components/about/AboutPage.module.css";
+import { lineTitle } from "@/lib/line-title";
 import shared from "@/components/private-label/PrivateLabelPage.module.css";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
+import { MENU_DRINKS } from "@/data/menu-drinks";
 import { CATALOGUE_FILE, SPEC_COUNT, SPEC_LINES } from "@/lib/spec-sheets";
 import styles from "./Business.module.css";
 
@@ -19,7 +21,8 @@ export function DownloadsPage() {
         <div className={`${base.cards} ${styles.files}`}>
           <article><h2>Product catalogue</h2><p>All products you can order now: flavours, codes, packs and cups from one pack.</p><a href={CATALOGUE_FILE} download className={`${base.act} ${base.dark}`}>Download, PDF, 1 MB</a></article>
           <article><h2>Barista guide</h2><p>Preparation, doses and flavour pairing for the people behind the bar.</p><a href="/files/barista-guide.pdf" download className={`${base.act} ${base.light}`}>Download, PDF, 4 MB</a></article>
-          <article><h2>Certificates</h2><p>{SITE_FACTS.certificates.join(", ")}. We send current copies for your country.</p><SiteLink href="/certificates" className={`${base.act} ${base.light}`}>Ask for a copy</SiteLink></article>
+          <article><h2>Bar recipe cards</h2><p>{MENU_DRINKS.length} drinks, one card each: cup, amounts and method. Print it for the station.</p><a href="/files/the-base-bar-recipe-cards.pdf" download className={`${base.act} ${base.light}`}>Download, PDF, 75 KB</a></article>
+          <article><h2>Certificates</h2><p>Numbers, issuers and dates of our ISO 22000, HACCP and Halal certificates. We send PDF copies for your country.</p><SiteLink href="/certificates" className={`${base.act} ${base.light}`}>See the certificates</SiteLink></article>
         </div>
       </section>
 
@@ -33,7 +36,7 @@ export function DownloadsPage() {
             <section key={line.name} aria-label={line.name}>
               <h3>{line.name}</h3>
               {line.pack && <a href={line.pack} download className={styles.whole} aria-label={`Whole line in one file: ${line.name}, PDF`}>Whole line in one file</a>}
-              <ul>{line.sheets.map((sheet) => <li key={sheet.file}><a href={sheet.file} download aria-label={`${line.name} ${sheet.name}, ${sheet.pack}, specification, PDF`}>{sheet.name}</a></li>)}</ul>
+              <ul>{line.sheets.map((sheet) => <li key={sheet.file}><a href={sheet.file} download aria-label={`${lineTitle(line.name, sheet.name)}, ${sheet.pack}, specification, PDF`}>{sheet.name}</a></li>)}</ul>
             </section>
           ))}
         </div>

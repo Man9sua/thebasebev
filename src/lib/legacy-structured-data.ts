@@ -1,3 +1,4 @@
+import { CREDENTIALS } from "@/content/certificates";
 import { publicPath, publicUrl, SITE_ORIGIN } from "@/lib/site-paths";
 import fs from "node:fs";
 import path from "node:path";
@@ -36,6 +37,7 @@ const ORGANIZATION_PROFILE = {
       availableLanguage: ["en", "ar", "ru"],
     },
   ],
+  hasCredential: CREDENTIALS,
   sameAs: [
     "https://www.linkedin.com/company/the-base-beverage-llc/",
     "https://www.instagram.com/thebasebev/",

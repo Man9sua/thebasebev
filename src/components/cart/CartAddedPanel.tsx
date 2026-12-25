@@ -5,7 +5,7 @@ import { useCart } from "@/components/cart/useCart";
 import { SiteLink } from "@/components/site/SiteLink";
 import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { getShopProduct } from "@/data/shop";
-import { formatShopMoney, getShopUnitAmount, SHOP_PAYMENT_PRICING, withVat } from "@/lib/shop-payment";
+import { formatShopMoney, getShopUnitAmount, lineInclVat, SHOP_PAYMENT_PRICING, withVat } from "@/lib/shop-payment";
 import { CART_PANEL_TEXT } from "@/i18n/client-text";
 import { CART_ADDED_EVENT, type CartAddedDetail } from "@/lib/cart-events";
 import { useOverlay } from "@/components/site/useOverlay";
@@ -39,7 +39,7 @@ export function CartAddedPanel({ text = CART_PANEL_TEXT }: { text?: typeof CART_
   useOverlay(open, close, panelRef, closeRef);
 
   const count = cart.items.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = cart.items.reduce((sum, item) => sum + withVat(getShopUnitAmount(item.slug, undefined, item.flavor) ?? 0) * item.quantity, 0);
+  const subtotal = cart.items.reduce((sum, item) => sum + lineInclVat(getShopUnitAmount(item.slug, undefined, item.flavor) ?? 0, item.quantity), 0);
   // Same rule as checkout: free delivery from the product subtotal excl. VAT.
   const net = cart.items.reduce((sum, item) => sum + (getShopUnitAmount(item.slug, undefined, item.flavor) ?? 0) * item.quantity, 0);
   const left = Math.max(0, FREE_FROM - net);

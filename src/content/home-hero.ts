@@ -3,7 +3,8 @@
 // when a dose in the catalogue changes, and then the slide is corrected, not the product.
 export const HERO_COPY = {
   hot: {
-    eyebrow: "Hot drinks",
+    // The first slide carries the company H1, so its label names the company, not a category.
+    eyebrow: "Made in the UAE",
     heading: "Beverage Ingredients Manufacturer in the UAE",
     text: "One dose per cup, so the drink tastes the same on every shift. Bases, purées, sauces and Cold Foam made in our UAE factory. Free samples and help with your menu.",
     fact: "20 g of matcha base, 200 ml of milk, 30 seconds.",

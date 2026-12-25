@@ -5,7 +5,7 @@ import base from "@/components/about/AboutPage.module.css";
 import type { BriefText } from "@/components/private-label/client-text";
 import { BRIEF_EVENT, MenuBrief } from "@/components/private-label/MenuBrief";
 import shared from "@/components/private-label/PrivateLabelPage.module.css";
-import { isAmount, num, signed, wholeAed } from "@/components/resources/calculator/calc-model";
+import { aed, isAmount, num, signed, wholeAed } from "@/components/resources/calculator/calc-model";
 import { PageAnchor } from "@/components/site/PageAnchor";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useUaePrices } from "@/components/site/UaePrice";
@@ -19,7 +19,8 @@ const date = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", y
 
 function palletText(pallets: number) {
   if (pallets < 0.95) return "Less than one pallet";
-  return `${pallets.toFixed(1).replace(".0", "")} pallets`.replace(/^1 pallets/, "1 pallet");
+  const text = pallets.toLocaleString("en-US", { maximumFractionDigits: 1 });
+  return `${text} ${text === "1" ? "pallet" : "pallets"}`;
 }
 
 export function ChainPlanner({ bases, logistics, brief }: { bases: readonly ChainBase[]; logistics: { packsInCarton: number; cartonsOnPallet: number }; brief: BriefText }) {
@@ -65,7 +66,7 @@ export function ChainPlanner({ bases, logistics, brief }: { bases: readonly Chai
               <div><dt>Weight</dt><dd>{whole(plan.kilos)} kg</dd></div>
               <div><dt>Delivery</dt><dd>{count(plan.cartons, "carton", "cartons")}<small>{palletText(plan.pallets)}</small></dd></div>
               {uaePrices && <>
-                <div><dt>Base for one cup, ex VAT</dt><dd>AED {plan.perCup.toFixed(2)}</dd></div>
+                <div><dt>Base for one cup, ex VAT</dt><dd>{aed(plan.perCup)}</dd></div>
                 <div data-sum="budget"><dt>Budget at the UAE price list, ex VAT</dt><dd>{wholeAed(plan.budget)}</dd></div>
               </>}
             </dl>

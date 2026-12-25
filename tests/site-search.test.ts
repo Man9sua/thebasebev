@@ -78,3 +78,12 @@ test("the shop finds words in any order and keeps exact matches free of guesses"
   assert.ok(matchByWords(skus, "saffron", searchWords).every((name) => name.includes("Saffron")));
   assert.equal(matchByWords(skus, " ", searchWords).length, skus.length);
 });
+
+// Found by testing on 25 Dec 2026: the search and the shop grid called the best
+// seller "Chocolate Hot Chocolate" while the checkout called it "Hot Chocolate".
+test("a flavour that already names its line is not named twice", () => {
+  const hits = searchAll("hot chocolate");
+  assert.ok(hits.some((hit) => hit.name === "Hot Chocolate"));
+  assert.deepEqual(hits.filter((hit) => /^Chocolate (Hot|White|Ruby) Chocolate/.test(hit.name)), []);
+  assert.equal(searchSite("matcha classic").find((hit) => hit.kind === "Flavour")?.name, "Matcha Classic");
+});
