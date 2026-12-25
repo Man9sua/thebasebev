@@ -14,7 +14,8 @@ Arial/Helvetica are last-resort fallbacks, never a component's first choice.
 
 | Role | Family token | Weight token | Reference |
 | --- | --- | --- | --- |
-| Main and section headings | `--tbb-font-heading` | `--tbb-font-weight-heading` = 700 | Home hero and section titles |
+| Page H1 and home hero headings | `--tbb-font-heading` | 300 (Light), key words in `<b>` at 700 | Home hero, every page H1 |
+| Section headings | `--tbb-font-heading` | `--tbb-font-weight-heading` = 700 | Home section titles |
 | Smaller card/product names and article subheads | `--tbb-font-heading` | `--tbb-font-weight-subheading` = 700 | Card and product names |
 | Body copy and form inputs | `--tbb-font-body` | `--tbb-font-weight-body` = 400 | Introductory and product copy |
 | CTA buttons and functional controls | `--tbb-font-button` | `--tbb-font-weight-button` = 600 | Home Request samples / Explore the shop |
@@ -27,8 +28,11 @@ display headings just because their element is a label.
 
 ## Applying the roles
 
+On 26 December 2026 the CEO chose, after a side-by-side comparison, to set page H1s and the home hero in
+Exo 2 Light (300) in sentence case, with the key words of a hero heading in Bold (700); no uppercase H1s and
+no red label above the hero heading. Buttons have a 6 px radius, like the square logo.
 The brand book of 23 December 2026 replaced the October weights: Exo 2 Bold
-(700) carries main and section headings, subheadings, card names and FAQ
+(700) carries section headings, subheadings, card names and FAQ
 questions alike. Buttons use SemiBold (600). Body copy uses Regular (400) or
 Medium (500). Body copy uses Regular (400) or Medium (500).
 Numerical display statistics retain their display role. Card names keep their
