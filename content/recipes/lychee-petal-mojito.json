@@ -1,0 +1,59 @@
+{
+  "slug": "lychee-petal-mojito",
+  "title": "Lychee Petal Mojito",
+  "intro": "Rose, lemon, lychee and mint over sparkling water. A botanical cooler for the bar without alcohol.",
+  "image": "/images/hero-cordial.webp",
+  "image_alt": "Rose and lemon cooler over ice with fresh mint",
+  "line": "cordial",
+  "drink_type": "mocktail",
+  "temperature": "cold",
+  "season": [
+    "all_year",
+    "summer",
+    "ramadan"
+  ],
+  "dairy_free": true,
+  "sugar_free": false,
+  "cup_ml": 355,
+  "prep_time_min": 3,
+  "ingredients": [
+    {
+      "name": "Cordial Red Rose Lemon",
+      "amount": 15,
+      "unit": "g",
+      "product_slug": "cordial-red-rose-lemon-500g"
+    },
+    {
+      "name": "Sparkling water",
+      "amount": 150,
+      "unit": "ml"
+    },
+    {
+      "name": "Fresh lychee",
+      "amount": 30,
+      "unit": "g"
+    },
+    {
+      "name": "Mint leaves",
+      "amount": 6,
+      "unit": "pcs"
+    },
+    {
+      "name": "Ice",
+      "amount": 150,
+      "unit": "g"
+    }
+  ],
+  "sub_recipe": null,
+  "steps": [
+    "Muddle 30 g lychee and 6 mint leaves in a 12 oz glass.",
+    "Add 150 g ice.",
+    "Dissolve 15 g Red Rose Lemon base in 150 ml sparkling water and pour it over."
+  ],
+  "products": [
+    "cordial-red-rose-lemon-500g"
+  ],
+  "tags": [],
+  "published_at": "2026-12-26",
+  "updated_at": "2026-12-26"
+}

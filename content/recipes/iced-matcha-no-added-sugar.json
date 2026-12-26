@@ -1,0 +1,53 @@
+{
+  "slug": "iced-matcha-no-added-sugar",
+  "title": "Iced Matcha, No Added Sugar",
+  "intro": "Pure matcha, water and milk over ice. Deep green, no sugar added, the guest sweetens it if they want.",
+  "image": "/images/hero-matcha.webp",
+  "image_alt": "Iced matcha latte in a glass with a green top layer",
+  "line": "matcha",
+  "drink_type": "matcha",
+  "temperature": "cold",
+  "season": [
+    "all_year",
+    "summer"
+  ],
+  "dairy_free": false,
+  "sugar_free": true,
+  "cup_ml": 355,
+  "prep_time_min": 3,
+  "ingredients": [
+    {
+      "name": "Pure matcha",
+      "amount": 4,
+      "unit": "g",
+      "product_slug": "matcha-pure-500g"
+    },
+    {
+      "name": "Water at 70°C",
+      "amount": 40,
+      "unit": "ml"
+    },
+    {
+      "name": "Milk",
+      "amount": 210,
+      "unit": "ml"
+    },
+    {
+      "name": "Ice",
+      "amount": 80,
+      "unit": "g"
+    }
+  ],
+  "sub_recipe": null,
+  "steps": [
+    "Whisk 4 g pure matcha in 40 ml water at 70°C until smooth.",
+    "Fill a 12 oz glass with 80 g ice and 210 ml milk.",
+    "Pour the matcha over the milk."
+  ],
+  "products": [
+    "matcha-pure-500g"
+  ],
+  "tags": [],
+  "published_at": "2026-12-26",
+  "updated_at": "2026-12-26"
+}
