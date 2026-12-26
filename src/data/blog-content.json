@@ -8,6 +8,406 @@
   },
   "posts": [
     {
+      "uid": "tb363c1071",
+      "path": "/tpost/tb363c1071-cafe-drink-trends-2027",
+      "sourceUrl": "https://thebasebev.com/tpost/tb363c1071-cafe-drink-trends-2027",
+      "title": "Café Drink Trends 2027: 5 Drinks to Add in January",
+      "excerpt": "Five drink trends from the 2027 reports by Pinterest, the Global Wellness Institute and The Economist, each with one drink a café can add in January.",
+      "published": "2026-12-26",
+      "topic": {
+        "id": "operations",
+        "label": "Café operations"
+      },
+      "cover": {
+        "src": "/images/hero-cordial.webp",
+        "width": 824,
+        "height": 1190,
+        "alt": "Sparkling cordial over ice with lime and thyme next to a The Base Cordial pouch"
+      },
+      "card": {
+        "src": "/images/blog/cafe-drink-trends-2027-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Every December, Pinterest, the Global Wellness Institute and The Economist publish their forecasts for the year ahead. We read the 2027 editions and kept only what changes a café drinks menu. Each trend below comes with one drink you can add in January without new equipment."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Sour lemonade card for a 12 oz cup"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Your Own Sour Lemonade",
+          "sections": [
+            {
+              "title": "Your Own Sour Lemonade",
+              "rows": [
+                {
+                  "name": "Sweet and Sour Mix",
+                  "amount": "15 g"
+                },
+                {
+                  "name": "Purée or syrup",
+                  "amount": "20 to 25 ml"
+                },
+                {
+                  "name": "Sparkling water",
+                  "amount": "150 ml"
+                },
+                {
+                  "name": "Ice",
+                  "amount": "150 g"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Dissolve 15 g Sweet and Sour Mix in 150 ml sparkling water."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Add 20 to 25 ml of any purée or syrup you already stock."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour over 150 g ice and serve."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The five trends and what to pour"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Sour takes over from sweet, from Pinterest Predicts 2027 (\"Tang It\"). Add a "
+              },
+              {
+                "type": "link",
+                "text": "sour lemonade",
+                "href": "/recipes/sour-lemonade-any-puree"
+              },
+              {
+                "type": "text",
+                "text": " on the "
+              },
+              {
+                "type": "link",
+                "text": "Cordial",
+                "href": "/cordial"
+              },
+              {
+                "type": "text",
+                "text": " Sweet and Sour Mix."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Flavoured water and botanical drinks, from Pinterest Predicts 2027 (\"Elixir Era\"). Add a "
+              },
+              {
+                "type": "link",
+                "text": "Lychee Petal Mojito",
+                "href": "/recipes/lychee-petal-mojito"
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "link",
+                "text": "Red Rose Lemon",
+                "href": "/cordial/cordial-red-rose-lemon-500g"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Deep moss green in desserts and drinks, from Pinterest Predicts 2027 (\"Moss Boss\"). Add an "
+              },
+              {
+                "type": "link",
+                "text": "iced matcha with no added sugar",
+                "href": "/recipes/iced-matcha-no-added-sugar"
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "link",
+                "text": "pure matcha",
+                "href": "/matcha/matcha-pure-500g"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Less sugar, from The Economist, The World Ahead 2027. Add a hot chocolate on "
+              },
+              {
+                "type": "link",
+                "text": "Chocolate No Added Sugar",
+                "href": "/chocolate"
+              },
+              {
+                "type": "text",
+                "text": ": 35 g and 200 ml of milk."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Wellness keeps growing in the Middle East, from the Global Wellness Institute 2026 monitor. Add tea or "
+              },
+              {
+                "type": "link",
+                "text": "pure powder",
+                "href": "/pure-powders"
+              },
+              {
+                "type": "text",
+                "text": " drinks with a one-line ingredient list."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Pinterest builds its forecast from what people search and save, and the three trends above are the ones that reach a drinks menu. Sour is the clearest: guests who order a lemonade now expect it tart, and a sour base with one purée gives a new drink for every purée on the shelf."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The less sugar trend comes from a different place. The Economist lists the growing market for weight loss drugs among its ten themes for 2027, and people who take them drink less sugar. A base with no added sugar and a sugar free flavour sachet let the guest choose the sweetness."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The wellness numbers matter most for the Gulf. The Global Wellness Institute puts the wellness economy at $7.5 trillion in 2025, and the Middle East and North Africa grew fastest of all regions, 9.7% a year since 2019. Guests read ingredient lists, so a pure matcha or hojicha with one ingredient is easy to sell."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What 2027 costs mean for a café"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The Economist quotes a World Bank forecast of about 7% higher food commodity prices in 2027, after about 10% in 2026. Agree the price of your main bases early in the year. A dry base keeps for 18 months and does not spoil at the end of the day, so the cost per cup holds from the first cup to the last. The "
+            },
+            {
+              "type": "link",
+              "text": "calculators",
+              "href": "/resources/tools"
+            },
+            {
+              "type": "text",
+              "text": " show the cost per cup for any recipe."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Which trend should a small café start with?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Start with sour lemonade. One mix works with every purée or syrup you already have, so there is nothing new to stock except the base."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Do these drinks need new equipment?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "No. All three drinks are stirred or whisked in the glass. A scale for the 15 g and 4 g doses is the only tool."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Are the bases halal?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Our factory in the UAE is certified to Halal, HACCP, ISO 22000 and BRCGS."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Ask for "
+            },
+            {
+              "type": "link",
+              "text": "free samples",
+              "href": "/request-samples"
+            },
+            {
+              "type": "text",
+              "text": " of the three bases, or taste them in our Al Quoz showroom, Monday to Saturday, 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "cordial",
+          "flavor": "Red Rose Lemon"
+        },
+        {
+          "slug": "matcha",
+          "flavor": "Pure"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Dissolve 15 g Sweet and Sour Mix in 150 ml sparkling water.",
+          "Add 20 to 25 ml of any purée or syrup you already stock.",
+          "Pour over 150 g ice and serve."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Which trend should a small café start with?",
+          "a": "Start with sour lemonade. One mix works with every purée or syrup you already have, so there is nothing new to stock except the base."
+        },
+        {
+          "q": "Do these drinks need new equipment?",
+          "a": "No. All three drinks are stirred or whisked in the glass. A scale for the 15 g and 4 g doses is the only tool."
+        },
+        {
+          "q": "Are the bases halal?",
+          "a": "Yes. Our factory in the UAE is certified to Halal, HACCP, ISO 22000 and BRCGS."
+        }
+      ],
+      "bodyText": "Every December, Pinterest, the Global Wellness Institute and The Economist publish their forecasts for the year ahead. We read the 2027 editions and kept only what changes a café drinks menu. Each trend below comes with one drink you can add in January without new equipment.\n\nSour lemonade card for a 12 oz cup\n\nYour Own Sour Lemonade\nSweet and Sour Mix 15 g\nPurée or syrup 20 to 25 ml\nSparkling water 150 ml\nIce 150 g\n\nDissolve 15 g Sweet and Sour Mix in 150 ml sparkling water.\nAdd 20 to 25 ml of any purée or syrup you already stock.\nPour over 150 g ice and serve.\n\nThe five trends and what to pour\n\nSour takes over from sweet, from Pinterest Predicts 2027 (\"Tang It\"). Add a sour lemonade on the Cordial Sweet and Sour Mix.\nFlavoured water and botanical drinks, from Pinterest Predicts 2027 (\"Elixir Era\"). Add a Lychee Petal Mojito on Red Rose Lemon.\nDeep moss green in desserts and drinks, from Pinterest Predicts 2027 (\"Moss Boss\"). Add an iced matcha with no added sugar on pure matcha.\nLess sugar, from The Economist, The World Ahead 2027. Add a hot chocolate on Chocolate No Added Sugar: 35 g and 200 ml of milk.\nWellness keeps growing in the Middle East, from the Global Wellness Institute 2026 monitor. Add tea or pure powder drinks with a one-line ingredient list.\n\nPinterest builds its forecast from what people search and save, and the three trends above are the ones that reach a drinks menu. Sour is the clearest: guests who order a lemonade now expect it tart, and a sour base with one purée gives a new drink for every purée on the shelf.\n\nThe less sugar trend comes from a different place. The Economist lists the growing market for weight loss drugs among its ten themes for 2027, and people who take them drink less sugar. A base with no added sugar and a sugar free flavour sachet let the guest choose the sweetness.\n\nThe wellness numbers matter most for the Gulf. The Global Wellness Institute puts the wellness economy at $7.5 trillion in 2025, and the Middle East and North Africa grew fastest of all regions, 9.7% a year since 2019. Guests read ingredient lists, so a pure matcha or hojicha with one ingredient is easy to sell.\n\nWhat 2027 costs mean for a café\n\nThe Economist quotes a World Bank forecast of about 7% higher food commodity prices in 2027, after about 10% in 2026. Agree the price of your main bases early in the year. A dry base keeps for 18 months and does not spoil at the end of the day, so the cost per cup holds from the first cup to the last. The calculators show the cost per cup for any recipe.\n\nFAQ\n\nWhich trend should a small café start with?\n\nStart with sour lemonade. One mix works with every purée or syrup you already have, so there is nothing new to stock except the base.\n\nDo these drinks need new equipment?\n\nNo. All three drinks are stirred or whisked in the glass. A scale for the 15 g and 4 g doses is the only tool.\n\nAre the bases halal?\n\nYes. Our factory in the UAE is certified to Halal, HACCP, ISO 22000 and BRCGS.\n\nAsk for free samples of the three bases, or taste them in our Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.",
+      "readingMinutes": 3,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "c7d874c22edd8e34afad270dadfc129b7d6f90a2e98ad3088d46a45ef07c354b",
+      "seo": {
+        "title": "Café Drink Trends 2027: 5 Drinks to Add in January",
+        "description": "5 café drink trends for 2027 from Pinterest, the Global Wellness Institute and The Economist, with doses for the drinks to add in January.",
+        "canonical": "https://thebasebev.com/tpost/tb363c1071-cafe-drink-trends-2027",
+        "openGraphTitle": "Café Drink Trends 2027: 5 Drinks to Add in January",
+        "openGraphDescription": "5 café drink trends for 2027 from Pinterest, the Global Wellness Institute and The Economist, with doses for the drinks to add in January.",
+        "openGraphImage": "https://thebasebev.com/images/hero-cordial.webp"
+      }
+    },
+    {
       "uid": "tb3a7de823",
       "path": "/tpost/tb3a7de823-banana-bread-hojicha-latte-recipe",
       "sourceUrl": "https://thebasebev.com/tpost/tb3a7de823-banana-bread-hojicha-latte-recipe",
@@ -7254,6 +7654,491 @@
         "canonical": "https://thebasebev.com/tpost/tbc5bf53d4-private-label-drink-powder-cafe-chains",
         "openGraphTitle": "Private Label Drink Powder: How It Works for Café Chains",
         "openGraphDescription": "Private label drink powder lets a café chain sell a base under its own brand. What to brief, what the label needs in the UAE and how to test 1 kg against your recipe.",
+        "openGraphImage": "https://thebasebev.com/images/hero-chai-latte.webp"
+      }
+    },
+    {
+      "uid": "tb880fcdfe",
+      "path": "/tpost/tb880fcdfe-how-many-drinks-cafe-menu",
+      "sourceUrl": "https://thebasebev.com/tpost/tb880fcdfe-how-many-drinks-cafe-menu",
+      "title": "How Many Drinks Should a Café Menu Have?",
+      "excerpt": "How many drinks should a café menu have? Most cafés do best with 8 to 12 core drinks, 3 to 5 non-coffee lines and 1 to 2 specials.",
+      "published": "2026-12-18",
+      "topic": {
+        "id": "economics",
+        "label": "Menu economics"
+      },
+      "cover": {
+        "src": "/images/hero-chai-latte.webp",
+        "width": 824,
+        "height": 1190,
+        "alt": "Iced chai latte in a clear glass with ice"
+      },
+      "card": {
+        "src": "/images/blog/how-many-drinks-cafe-menu-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Most cafés do best with 8 to 12 core espresso drinks, 3 to 5 non-coffee lines and 1 to 2 seasonal specials. That is the range "
+            },
+            {
+              "type": "link",
+              "text": "Dripos recommends for an espresso-led café",
+              "href": "https://www.dripos.com/counter-talk/how-to-build-a-coffee-shop-menu"
+            },
+            {
+              "type": "text",
+              "text": ", and it keeps stock, training and prep under control. You can still list 15 or more drinks without new stock if they share a few bases."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "A menu size that fits one bar"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Size the menu by what the bar can make the same way at peak. A practical split for a neighbourhood café:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Core coffee: 8 to 12 drinks, espresso and milk drinks plus one or two iced versions."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Non-coffee: 3 to 5 lines, such as chai latte, matcha, iced tea and hot chocolate."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Blended: 2 to 4 frappes or milkshakes, more in summer."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Seasonal: 1 to 2 at a time, rotated 4 to 6 times a year."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A kiosk with one barista should sit at the low end of each range. A chain with a central SOP can carry the high end."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What a slow drink costs"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Every extra drink adds a par line, a training step and one more pack on the shelf. Using the doses from our barista card, 1 kg of base makes:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Chai latte at 25 g per 8 oz cup: 40 cups."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Iced tea at 20 g per 12 oz cup: 50 cups."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Milkshake at 30 g per 12 oz cup: 33 cups."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Frappe or hot chocolate at 35 g per cup: 28 cups."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A frappe flavour selling 5 cups a day empties a 1 kg pack in under 6 days. A flavour selling 1 cup a week keeps the same pack open for more than half a year, holding cash and shelf space for a drink almost nobody orders."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "One base, several menu lines"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Build the menu as a grid: a few bases down the side, a few accents across the top, and at most two accents in one drink. Here is the chai row as a working card."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Karak Chai Latte, 8 oz cup, 10 ml headroom"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Karak chai latte base 25 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Steamed milk 150 ml"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Iced version, 12 oz cup"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Karak chai latte base 25 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cold milk 150 ml"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ice to 10 to 20 ml below the rim"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Weigh 25 g of base into the cup."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Steam 150 ml of milk, pour it over the base and stir until no powder is left."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "For the iced version, stir the base into 150 ml of cold milk first, then pour over ice."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Serve it plain, with date, with saffron or with cardamom, and you have four menu lines from one pack. Do the same with a "
+            },
+            {
+              "type": "link",
+              "text": "frappe base",
+              "href": "/frappe"
+            },
+            {
+              "type": "text",
+              "text": " at 35 g with 200 ml milk and 150 g ice, blended for 30 seconds, and add vanilla, coffee or caramel. Two bases with three accents each give 8 lines, and the bar stocks two products plus sauces."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The categories worth covering"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Cover the reasons people walk in, not every flavour:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "A hot milk drink without coffee for evenings and children, such as hot chocolate or chai latte."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Iced coffee, which carries the menu for most of the year in the GCC."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "A cold refresher without milk, such as iced tea."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "A blended drink for the afternoon dessert crowd."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "A dairy free option. Milk-based bases work with plant milk and can be served iced."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Check the sales mix every month. A core drink that sits at the bottom for two months running is a candidate to cut. Replace it with a drink built on a base you already stock, so the change costs a recipe card, not a new SKU. Winter in the Gulf suits spiced and chocolate specials. From spring, move the special slot to iced and blended drinks."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Our "
+            },
+            {
+              "type": "link",
+              "text": "chai latte base",
+              "href": "/chai-latte"
+            },
+            {
+              "type": "text",
+              "text": " and frappe base are dosed in grams per cup, and our team helps cafés plan the full drinks menu around them."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "How many drinks should a small coffee kiosk offer?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A one-barista kiosk usually runs well on 8 core drinks, 3 non-coffee lines and one seasonal special. More than that slows the queue at peak."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Is a bigger drinks menu better for sales?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Not by itself. A longer menu adds stock, training and waste, and makes the choice harder for guests. More lines from the same few bases is the cheaper way to add variety."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "How do I test a new drink before adding it?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Run it as a seasonal special for one season on a base you already stock, and keep it only if it beats your weakest core drink."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request "
+            },
+            {
+              "type": "link",
+              "text": "free samples",
+              "href": "/request-samples"
+            },
+            {
+              "type": "text",
+              "text": " or visit the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "chai-latte",
+          "flavor": "Karak"
+        },
+        {
+          "slug": "frappe",
+          "flavor": "Vanilla"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How many drinks should a small coffee kiosk offer?",
+          "a": "A one-barista kiosk usually runs well on 8 core drinks, 3 non-coffee lines and one seasonal special. More than that slows the queue at peak."
+        },
+        {
+          "q": "Is a bigger drinks menu better for sales?",
+          "a": "Not by itself. A longer menu adds stock, training and waste, and makes the choice harder for guests. More lines from the same few bases is the cheaper way to add variety."
+        },
+        {
+          "q": "How do I test a new drink before adding it?",
+          "a": "Run it as a seasonal special for one season on a base you already stock, and keep it only if it beats your weakest core drink."
+        }
+      ],
+      "bodyText": "Most cafés do best with 8 to 12 core espresso drinks, 3 to 5 non-coffee lines and 1 to 2 seasonal specials. That is the range Dripos recommends for an espresso-led café, and it keeps stock, training and prep under control. You can still list 15 or more drinks without new stock if they share a few bases.\n\nA menu size that fits one bar\n\nSize the menu by what the bar can make the same way at peak. A practical split for a neighbourhood café:\n\nCore coffee: 8 to 12 drinks, espresso and milk drinks plus one or two iced versions.\nNon-coffee: 3 to 5 lines, such as chai latte, matcha, iced tea and hot chocolate.\nBlended: 2 to 4 frappes or milkshakes, more in summer.\nSeasonal: 1 to 2 at a time, rotated 4 to 6 times a year.\n\nA kiosk with one barista should sit at the low end of each range. A chain with a central SOP can carry the high end.\n\nWhat a slow drink costs\n\nEvery extra drink adds a par line, a training step and one more pack on the shelf. Using the doses from our barista card, 1 kg of base makes:\n\nChai latte at 25 g per 8 oz cup: 40 cups.\nIced tea at 20 g per 12 oz cup: 50 cups.\nMilkshake at 30 g per 12 oz cup: 33 cups.\nFrappe or hot chocolate at 35 g per cup: 28 cups.\n\nA frappe flavour selling 5 cups a day empties a 1 kg pack in under 6 days. A flavour selling 1 cup a week keeps the same pack open for more than half a year, holding cash and shelf space for a drink almost nobody orders.\n\nOne base, several menu lines\n\nBuild the menu as a grid: a few bases down the side, a few accents across the top, and at most two accents in one drink. Here is the chai row as a working card.\n\nKarak Chai Latte, 8 oz cup, 10 ml headroom\n\nKarak chai latte base 25 g\nSteamed milk 150 ml\n\nIced version, 12 oz cup\n\nKarak chai latte base 25 g\nCold milk 150 ml\nIce to 10 to 20 ml below the rim\n\nWeigh 25 g of base into the cup.\nSteam 150 ml of milk, pour it over the base and stir until no powder is left.\nFor the iced version, stir the base into 150 ml of cold milk first, then pour over ice.\n\nServe it plain, with date, with saffron or with cardamom, and you have four menu lines from one pack. Do the same with a frappe base at 35 g with 200 ml milk and 150 g ice, blended for 30 seconds, and add vanilla, coffee or caramel. Two bases with three accents each give 8 lines, and the bar stocks two products plus sauces.\n\nThe categories worth covering\n\nCover the reasons people walk in, not every flavour:\n\nA hot milk drink without coffee for evenings and children, such as hot chocolate or chai latte.\nIced coffee, which carries the menu for most of the year in the GCC.\nA cold refresher without milk, such as iced tea.\nA blended drink for the afternoon dessert crowd.\nA dairy free option. Milk-based bases work with plant milk and can be served iced.\n\nCheck the sales mix every month. A core drink that sits at the bottom for two months running is a candidate to cut. Replace it with a drink built on a base you already stock, so the change costs a recipe card, not a new SKU. Winter in the Gulf suits spiced and chocolate specials. From spring, move the special slot to iced and blended drinks.\n\nOur chai latte base and frappe base are dosed in grams per cup, and our team helps cafés plan the full drinks menu around them.\n\nFAQ\n\nHow many drinks should a small coffee kiosk offer?\n\nA one-barista kiosk usually runs well on 8 core drinks, 3 non-coffee lines and one seasonal special. More than that slows the queue at peak.\n\nIs a bigger drinks menu better for sales?\n\nNot by itself. A longer menu adds stock, training and waste, and makes the choice harder for guests. More lines from the same few bases is the cheaper way to add variety.\n\nHow do I test a new drink before adding it?\n\nRun it as a seasonal special for one season on a base you already stock, and keep it only if it beats your weakest core drink.\n\nRequest free samples or visit the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 4,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "2e0b868a08f5af6a08cef322f8cb676c72d1c894ed5bb5c2aa67a93b28b91354",
+      "seo": {
+        "title": "How Many Drinks Should a Café Menu Have?",
+        "description": "How many drinks should a café menu have? Most cafés do best with 8 to 12 core drinks, 3 to 5 non-coffee lines and 1 to 2 specials.",
+        "canonical": "https://thebasebev.com/tpost/tb880fcdfe-how-many-drinks-cafe-menu",
+        "openGraphTitle": "How Many Drinks Should a Café Menu Have?",
+        "openGraphDescription": "How many drinks should a café menu have? Most cafés do best with 8 to 12 core drinks, 3 to 5 non-coffee lines and 1 to 2 specials.",
         "openGraphImage": "https://thebasebev.com/images/hero-chai-latte.webp"
       }
     },

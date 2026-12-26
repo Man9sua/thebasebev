@@ -1,0 +1,53 @@
+{
+  "slug": "sour-lemonade-any-puree",
+  "title": "Sour Lemonade",
+  "intro": "A sour lemonade from one mix and any purée or syrup you already use. Built for the 2027 shift from sweet to sour.",
+  "image": "/images/hero-cordial.webp",
+  "image_alt": "Sparkling lemonade over ice with lime and thyme",
+  "line": "cordial",
+  "drink_type": "lemonade",
+  "temperature": "cold",
+  "season": [
+    "all_year",
+    "summer"
+  ],
+  "dairy_free": true,
+  "sugar_free": false,
+  "cup_ml": 355,
+  "prep_time_min": 2,
+  "ingredients": [
+    {
+      "name": "Sweet and Sour Mix",
+      "amount": 15,
+      "unit": "g",
+      "product_slug": "cordial-sweet-and-sour-mix-500g"
+    },
+    {
+      "name": "Purée or syrup",
+      "amount": 25,
+      "unit": "ml"
+    },
+    {
+      "name": "Sparkling water",
+      "amount": 150,
+      "unit": "ml"
+    },
+    {
+      "name": "Ice",
+      "amount": 150,
+      "unit": "g"
+    }
+  ],
+  "sub_recipe": null,
+  "steps": [
+    "Dissolve 15 g Sweet and Sour Mix in 150 ml sparkling water.",
+    "Add 20 to 25 ml purée or syrup and stir.",
+    "Pour over 150 g ice in a 12 oz cup."
+  ],
+  "products": [
+    "cordial-sweet-and-sour-mix-500g"
+  ],
+  "tags": [],
+  "published_at": "2026-12-26",
+  "updated_at": "2026-12-26"
+}
