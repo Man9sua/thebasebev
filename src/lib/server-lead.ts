@@ -8,7 +8,7 @@ import { SITE_ORIGIN } from "./site-paths";
 
 // Server-built leads from the checkout (abandoned carts, paid orders that need a manual quotation).
 // They travel the same route as public forms: the Tilda field mapping, then LEAD_API_URL, then Odoo.
-export type LeadUpstream = { endpoint?: string; apiKey?: string };
+type LeadUpstream = { endpoint?: string; apiKey?: string };
 
 export function leadUpstreamFromEnv(environment: Record<string, unknown> = process.env): LeadUpstream {
   const value = (name: string) => typeof environment[name] === "string" ? (environment[name] as string).trim() : undefined;

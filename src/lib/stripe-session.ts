@@ -7,8 +7,8 @@ import { getShopProduct } from "@/data/shop";
 import { getShopPackLabel } from "./shop-payment";
 import { stripeLineName } from "./checkout-stripe-shape";
 
-export type StripeSessionStatus = Stripe.Checkout.Session;
-export type StripeSessionDependencies = StripePolicy & Readonly<{
+type StripeSessionStatus = Stripe.Checkout.Session;
+type StripeSessionDependencies = StripePolicy & Readonly<{
   secretKey?: string;
   retrieveSession: (secretKey: string, sessionId: string) => Promise<StripeSessionStatus>;
   orders?: OrderStore;

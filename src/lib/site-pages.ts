@@ -16,7 +16,6 @@ import catalogTilesJson from "@/data/catalog-tiles.json";
 import productDetailsJson from "@/data/product-details.json";
 
 export { SITE_ORIGIN } from "@/lib/site-paths";
-export const EXPORT_LAST_MODIFIED = new Date("2026-08-20T20:38:39.000Z");
 
 type RouteDefinition = {
   route: string;
@@ -63,15 +62,15 @@ const friendlyRoutes: RouteDefinition[] = [
 ];
 
 
-export type ProductSpec = { label: string; value: string; icon?: string };
+type ProductSpec = { label: string; value: string; icon?: string };
 
-export type ProductCalculation = {
+type ProductCalculation = {
   title: string;
   columns: string[];
   rows: (string | boolean | null)[][];
 };
 
-export type ProductDetail = {
+type ProductDetail = {
   h1: string | null;
   records: Record<string, string | null>;
   tagline: string | null;
@@ -466,15 +465,6 @@ function legacyText(text: string) {
     .replace(/\bFLAVOR(S)?\b/g, "FLAVOUR$1")
     .replace(/\s+—\s+/g, ", ")
     .replace(/—/g, ", ");
-}
-
-export function hasLegacyShell(bodyHtml: string) {
-  return SHELL_CONTAINERS.every(({ marker, tag }) => {
-    const commentAt = bodyHtml.indexOf(marker);
-    if (commentAt < 0) return false;
-    const openAt = bodyHtml.indexOf(`<${tag} id="t-${tag}"`, commentAt);
-    return openAt >= 0 && openAt - commentAt <= MARKER_PROXIMITY;
-  });
 }
 
 function stripShellRecords(bodyHtml: string) {

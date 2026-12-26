@@ -8,7 +8,7 @@ import {
 
 export const LEAD_HONEYPOT_FIELD = "company_website";
 
-export const LEAD_UTM_KEYS = [
+const LEAD_UTM_KEYS = [
   "utm_source",
   "utm_medium",
   "utm_campaign",
@@ -16,7 +16,7 @@ export const LEAD_UTM_KEYS = [
   "utm_term",
 ] as const;
 
-export type LeadUtmKey = (typeof LEAD_UTM_KEYS)[number];
+type LeadUtmKey = (typeof LEAD_UTM_KEYS)[number];
 
 export type FirstTouchAttribution = {
   landingPage: string;
@@ -28,7 +28,7 @@ export type FirstTouchAttribution = {
   utm_term: string | null;
 };
 
-export type LeadOrderItem = {
+type LeadOrderItem = {
   name: string;
   sku?: string;
   quantity?: number;
@@ -59,12 +59,12 @@ export type LeadPayload = FirstTouchAttribution & {
   honeypotTripped: boolean;
 };
 
-export type LeadValidationIssue = {
+type LeadValidationIssue = {
   field: string;
   message: string;
 };
 
-export type LeadValidationResult =
+type LeadValidationResult =
   | { ok: true; data: LeadPayload }
   | { ok: false; issues: LeadValidationIssue[] };
 

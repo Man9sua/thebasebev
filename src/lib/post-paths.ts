@@ -4,7 +4,7 @@
 
 const LEGACY = /^\/tpost\/([a-z0-9]+)-([a-z0-9-]+)$/i;
 
-export function legacyPostSlug(legacyPath: string) {
+function legacyPostSlug(legacyPath: string) {
   const match = LEGACY.exec(legacyPath);
   return match ? { uid: match[1], slug: match[2].toLowerCase() } : undefined;
 }

@@ -16,7 +16,7 @@ export type ShopQuoteInput = Readonly<{
   shippingMethod: ShopShippingMethod;
   items: readonly ShopPaymentItem[];
 }>;
-export type ShopQuote = Readonly<{
+type ShopQuote = Readonly<{
   ready: boolean;
   subtotal: number | null;
   shipping: number | null;

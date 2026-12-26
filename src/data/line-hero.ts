@@ -1,6 +1,6 @@
 // Line page hero (relaunch spec, point 5): keyword H1, three benefits taken from
 // each line's own "Made for service" figures, and the drink photo for the 3:4 frame.
-export type LineHero = { h1: string; benefits: readonly [string, string, string]; photo?: string };
+type LineHero = { h1: string; benefits: readonly [string, string, string]; photo?: string };
 
 const glass = (slug: string) => `/images/glass-${slug}.webp`;
 

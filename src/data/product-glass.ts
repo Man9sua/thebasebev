@@ -1,8 +1,6 @@
 export type Box = { left: number; top: number; width: number; height: number };
 
-export const PACK_BOX: Box = { left: 106.85, top: 137.73, width: 529.27, height: 676.55 };
-
-export type ProductGlass = {
+type ProductGlass = {
   image: string | null;
   left: number;
   top: number;
@@ -10,10 +8,6 @@ export type ProductGlass = {
   height: number;
   pack?: Box;
 };
-
-export function packBox(slug: string): Box {
-  return productGlass[slug]?.pack ?? PACK_BOX;
-}
 
 export const productGlass: Record<string, ProductGlass> = {
   matcha: { image: "/images/glass-matcha.webp", left: 301.34, top: 280.11, width: 327.14, height: 534.17, pack: { left: 106.85, top: 137.73, width: 529.27, height: 676.55 } },

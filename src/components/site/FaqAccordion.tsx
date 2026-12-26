@@ -5,7 +5,7 @@ import styles from "./FaqAccordion.module.css";
 
 // One questions block for the whole site: title and one link on the left, accordion with a
 // plus in a circle on the right, FAQPage markup, at most 6 questions per page.
-export const FAQ_LIMIT = 6;
+const FAQ_LIMIT = 6;
 
 export type FaqItem = { q: ReactNode; a: ReactNode; text?: string };
 

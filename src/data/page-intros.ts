@@ -7,7 +7,7 @@ export type PageIntro = {
   tone?: "dark";
 };
 
-export const PAGE_INTROS: Record<string, PageIntro> = {
+const PAGE_INTROS: Record<string, PageIntro> = {
   "/private-labeling": {
     title: "Wholesale and Private Labeling",
     tagline: "Your Brand. Our Craft.",
@@ -36,7 +36,7 @@ export type PageOffer = {
   image: string;
 };
 
-export const PAGE_OFFERS: Record<string, PageOffer[]> = {
+const PAGE_OFFERS: Record<string, PageOffer[]> = {
   "/private-labeling": [
     {
       title: "Private Label Premixes",

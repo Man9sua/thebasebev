@@ -166,6 +166,11 @@ The export contained overlapping GA/GTM runtimes. They are removed from compatib
 
 ## Compatibility-layer architecture
 
+The current map of the code, request flow and money flow is in
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). This section describes the
+legacy compatibility layer that still serves pages the site does not render
+itself.
+
 ```text
 Known public or legacy URL
   -> App Router catch-all route
@@ -203,6 +208,7 @@ These hashes validate the export as a visual reference. The Next.js build now ha
 
 Project context, runbooks and component specifications live in [context](./context/). Audit commands write their Markdown reports to `.audit-artifacts/`.
 
+- [Architecture](docs/ARCHITECTURE.md)
 - [Route mapping](context/ROUTE_MAP.md)
 - [SEO parity inventory](context/SEO_PARITY.md)
 - [Migration status, blockers, and extraction plan](context/MIGRATION_NOTES.md)

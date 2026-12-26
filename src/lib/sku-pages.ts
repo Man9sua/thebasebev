@@ -9,7 +9,7 @@ import { keepUnits } from "@/lib/typography";
 // Frames 4 to 6 fall back to shared files: the line's preparation card
 // (_lines/<line>.webp) and, for 500 g pouches, the carton and pallet (_shared/).
 // A frame without any file shows a grey placeholder in preview only.
-export const GALLERY_FRAMES = [
+const GALLERY_FRAMES = [
   "Pack front",
   "Pack back",
   "Nutrition facts",

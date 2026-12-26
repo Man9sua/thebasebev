@@ -19,7 +19,7 @@ const UAE_MOBILE_PREFIXES = new Set(["50", "52", "53", "54", "55", "56", "57", "
 // Accepts what people paste: "+971 50…", "00971…", "050…" or "50…". One digit past
 // the nine is kept, not trimmed: a mistyped number has to show, or the customer
 // corrects nothing and we deliver to a number that does not exist.
-export function uaeMobileDigits(value: string) {
+function uaeMobileDigits(value: string) {
   let digits = asciiDigits(value).replace(/\D/g, "");
   if (digits.startsWith("00971")) digits = digits.slice(5);
   else if (digits.startsWith("971")) digits = digits.slice(3);
@@ -102,7 +102,7 @@ const DEFAULT_PICKS: readonly Pick[] = [["topping", "Classic Cheese Cream"], ["s
 // "Chocolate Hot Chocolate" reads as "Hot Chocolate": the flavour already names the product.
 export { lineTitle } from "./line-title";
 
-export type Suggestion = Readonly<{ product: ShopProduct; flavor: string; unitAmount: number; pack: string | null }>;
+type Suggestion = Readonly<{ product: ShopProduct; flavor: string; unitAmount: number; pack: string | null }>;
 
 export function suggestAddOns(items: readonly CartItem[], max = 3): Suggestion[] {
   const inCart = new Set(items.map(item => `${item.slug}::${item.flavor}`));

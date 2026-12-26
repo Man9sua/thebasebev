@@ -238,5 +238,3 @@ export const SEGMENTS: readonly Segment[] = [
     ],
   },
 ];
-
-export const segmentFor = (route: string) => SEGMENTS.find((segment) => segment.route === route);

@@ -1,4 +1,3 @@
-import { onColor } from "@/lib/contrast";
 
 export type Product = {
   slug: string;
@@ -13,22 +12,6 @@ export type Product = {
   accentColor?: string;
   textColor?: string;
 };
-
-export const DEFAULT_ACCENT = "#e11b22";
-
-export type ResolvedProductColors = {
-  background: string;
-  accent: string;
-  text: string;
-};
-
-export function resolveProductColors(product: Product): ResolvedProductColors {
-  return {
-    background: product.backgroundColor,
-    accent: product.accentColor ?? DEFAULT_ACCENT,
-    text: product.textColor ?? onColor(product.backgroundColor),
-  };
-}
 
 export const PRODUCTS: Product[] = [
   {
@@ -282,13 +265,6 @@ export const BESTSELLER_SLUGS = [
   "iced-tea",
   "chocolate",
   "cream-latte",
-] as const;
-
-export const CATALOG_SLUGS = [
-  "chai-latte",
-  "cordial",
-  "sugar-syrup",
-  "jam",
 ] as const;
 
 export function getProduct(slug: string): Product | undefined {

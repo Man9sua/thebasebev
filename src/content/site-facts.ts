@@ -69,5 +69,3 @@ export const SITE_FACTS = {
     openingHours: ["Mo-Sa 09:00-18:00"],
   },
 } as const;
-
-export type SiteFacts = typeof SITE_FACTS;

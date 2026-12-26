@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export type Partner = { name: string; slug: string };
-export type ShownPartner = Partner & { width: number; height: number };
+type Partner = { name: string; slug: string };
+type ShownPartner = Partner & { width: number; height: number };
 
 // Clients in the logo strip on the home page: the large brands only, best known first.
 // The smaller cafés and roasters keep their logo files in public/images/partners/ for later use.

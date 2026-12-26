@@ -4,7 +4,7 @@ import { useState } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import styles from "./TasteThree.module.css";
 
-export const TASTE_LIMIT = 3;
+const TASTE_LIMIT = 3;
 
 /** Pick up to three flavours of a line and carry them to the free sample form. */
 export function TasteThree({ line, flavours }: { line: string; flavours: readonly string[] }) {

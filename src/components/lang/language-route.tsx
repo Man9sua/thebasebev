@@ -20,7 +20,7 @@ import { LanguageShell } from "./LanguageShell";
 type RouteProps = { params: Promise<{ slug?: string[] }> };
 
 // Title and description of every translated page that is not a product line.
-export const PAGE_META: Readonly<Record<string, readonly [title: string, description: string]>> = {
+const PAGE_META: Readonly<Record<string, readonly [title: string, description: string]>> = {
   "/": ["Drink ingredients for cafés and chains", "Bases for matcha, chocolate, coffee drinks, iced tea and lemonades. 600+ flavours from our own factory in the UAE. Free samples."],
   "/shop": ["Drink bases, syrups and toppings", "24 product lines for cafés: matcha, chocolate, chai latte, frappe, milkshakes, iced tea. Doses, flavours and prices."],
   "/distributors": ["Become a distributor of drink ingredients", "Up to 40% margin, 18 months shelf life, no cold room. Sample kit and training for your team."],

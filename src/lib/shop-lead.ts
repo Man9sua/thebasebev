@@ -9,12 +9,12 @@ import { trackEvent } from "./tracking";
 import { formatShopMoney, getShopQuote, getShopUnitAmount, shopItemKind } from "./shop-payment";
 import { SITE_FACTS } from "@/content/site-facts";
 
-export type ShopCustomer = {
+type ShopCustomer = {
   name: string; email: string; phone: string;
   businessType?: string; company?: string; website?: string; emirate?: string;
   city?: string; street?: string; postalCode?: string; unit?: string; trn?: string; notes?: string;
 };
-export type ShopQuoteRequest = {
+type ShopQuoteRequest = {
   kind: "products"; country: string; items: readonly (CartItem & { kind?: ShopKind })[]; customer: ShopCustomer; consent: boolean;
   shippingMethod?: "standard" | "express";
   // "bank_transfer": a paid order on invoice, created as awaiting payment; the team emails the tax invoice.

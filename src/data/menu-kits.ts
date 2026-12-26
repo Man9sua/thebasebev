@@ -1,7 +1,7 @@
 // Paid recipe kits for cafés: tech cards sold as a PDF on /menu-kits.
 // Prices are in fils (AED 1 = 100 fils), the amount the buyer pays.
 
-export type MenuKit = Readonly<{
+type MenuKit = Readonly<{
   slug: string;
   title: string;
   short: string;

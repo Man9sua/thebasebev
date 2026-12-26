@@ -21,7 +21,6 @@ import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { SITE_FACTS } from "@/content/site-facts";
 import { BLOG_AUTHOR } from "@/data/blog-author";
 
-export { BLOG_AUTHOR };
 
 // Old posts sometimes link with the bare address as the text ("/contacts").
 const LINK_WORDS: Readonly<Record<string, string>> = {

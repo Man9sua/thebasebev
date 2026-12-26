@@ -1,4 +1,4 @@
-export type ProductWash = { from: string; to: string };
+type ProductWash = { from: string; to: string };
 
 export const productWashes: Record<string, ProductWash> = {
   topping: { from: "#ffffff", to: "#e9e6d9" },

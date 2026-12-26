@@ -117,7 +117,7 @@ function legacyFieldNames(type: LeadFormType): LegacyFieldNames {
   return type === "order" ? CAPITALISED_FIELDS : LOWERCASE_FIELDS;
 }
 
-export type LeadAttributionFields = {
+type LeadAttributionFields = {
   landingPage: string;
   referrer: string;
   utm_source: string | null;
@@ -127,7 +127,7 @@ export type LeadAttributionFields = {
   utm_term: string | null;
 };
 
-export type LegacyMappableLead = LeadAttributionFields & {
+type LegacyMappableLead = LeadAttributionFields & {
   formType: LeadFormType;
   formName: string;
   name: string;

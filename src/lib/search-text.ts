@@ -1,5 +1,5 @@
 // Number of single-letter edits between two words: insert, delete, replace, swap neighbours.
-export function editDistance(a: string, b: string, limit: number): number {
+function editDistance(a: string, b: string, limit: number): number {
   if (Math.abs(a.length - b.length) > limit) return limit + 1;
   let beforePrevious: number[] = [];
   let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
@@ -21,13 +21,13 @@ export function editDistance(a: string, b: string, limit: number): number {
 }
 
 // Short words change meaning with one letter, so they must match exactly.
-export function allowedEdits(word: string): number {
+function allowedEdits(word: string): number {
   if (word.length < 4) return 0;
   return word.length < 8 ? 1 : 2;
 }
 
 // Total edits needed to find every query word among the name's words, or Infinity.
-export function fuzzyCost(queryWords: readonly string[], nameWords: readonly string[]): number {
+function fuzzyCost(queryWords: readonly string[], nameWords: readonly string[]): number {
   let total = 0;
   for (const query of queryWords) {
     const limit = allowedEdits(query);

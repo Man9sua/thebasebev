@@ -93,7 +93,3 @@ export function blogProductCard(ref: BlogProductRef): BlogProductCardData | null
     image: { ...info.image, alt: `${info.name}, ${info.pack}` },
   };
 }
-
-export function hasBlogProductCard(ref: BlogProductRef) {
-  return Boolean(PRODUCTS[`${ref.slug}/${ref.flavor}`]) || catalogueCard(ref) !== null;
-}

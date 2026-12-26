@@ -1,4 +1,17 @@
-import type { NutritionSet } from "@/components/product-page/NutritionTabs";
+export type NutritionRow = {
+  label: string;
+  value: string;
+  dv?: string;
+  desktopOnly?: boolean;
+};
+
+export type NutritionSet = {
+  name: string;
+  caption: string;
+  mobileCaption: string;
+  rows: NutritionRow[];
+  note?: string;
+};
 import data from "../../content/line-nutrition.json";
 
 // Nutrition per line, shown in "Inside the pack" on the line page and as the fallback on SKU pages.

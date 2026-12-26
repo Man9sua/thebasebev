@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ArabicShell, arabicStyles as s } from "@/components/arabic/ArabicShell";
+import { ArabicCards, ArabicShell, arabicStyles as s } from "@/components/arabic/ArabicShell";
 import { arabicMetadata } from "@/lib/arabic-metadata";
 import { arabicPath } from "@/lib/arabic-pages";
 
@@ -64,29 +64,13 @@ export default function ArabicProducts() {
 
       <section>
         <h2 className={s.h2}>الأكثر طلباً في المقاهي</h2>
-        <div className={s.cards}>
-          <article className={s.card}>
-            <h3 className={s.h3}>شوكولاتة بدون سكر مضاف</h3>
-            <p className={s.p}>
-              المنتج الأكثر مبيعاً لدينا. يعمل مع أي شراب أو إضافة، ويُحضّر بالحليب البقري أو النباتي،
-              ساخناً أو بارداً.
-            </p>
-          </article>
-          <article className={s.card}>
-            <h3 className={s.h3}>قهوة راف ولاتيه بالكريمة</h3>
-            <p className={s.p}>
-              القاعدة لا تحتوي على قهوة: الباريستا يضيف الإسبريسو الطازج. درجة الحلاوة متوسطة، وتعمل
-              مع الحليب النباتي.
-            </p>
-          </article>
-          <article className={s.card}>
-            <h3 className={s.h3}>فرابيه وميلك شيك</h3>
-            <p className={s.p}>
-              مشروبات باردة سريعة التحضير في الخلاط، مصمّمة لساعات الذروة وللقوائم الصيفية في
-              المملكة.
-            </p>
-          </article>
-        </div>
+        <ArabicCards
+          items={[
+            { title: "شوكولاتة بدون سكر مضاف", body: "المنتج الأكثر مبيعاً لدينا. يعمل مع أي شراب أو إضافة، ويُحضّر بالحليب البقري أو النباتي، ساخناً أو بارداً." },
+            { title: "قهوة راف ولاتيه بالكريمة", body: "القاعدة لا تحتوي على قهوة: الباريستا يضيف الإسبريسو الطازج. درجة الحلاوة متوسطة، وتعمل مع الحليب النباتي." },
+            { title: "فرابيه وميلك شيك", body: "مشروبات باردة سريعة التحضير في الخلاط، مصمّمة لساعات الذروة وللقوائم الصيفية في المملكة." },
+          ]}
+        />
       </section>
 
       <section>

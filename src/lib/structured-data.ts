@@ -22,7 +22,7 @@ export function breadcrumbList(crumbs: readonly Crumb[]) {
   });
 }
 
-export type PriceRange = { min: number; max: number };
+type PriceRange = { min: number; max: number };
 
 const aed = (minor: number) => (minor / 100).toFixed(2);
 

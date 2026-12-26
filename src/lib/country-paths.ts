@@ -20,9 +20,6 @@ export const COUNTRY_REWRITE_PREFIXES = COUNTRY_ALIAS_PREFIXES.filter(
   (prefix) => !SELF_RENDERED_MARKETS.includes(prefix.toUpperCase()),
 );
 
-/** Lower-case prefixes of markets that are built as their own site. */
-export const SELF_RENDERED_PREFIXES = SELF_RENDERED_MARKETS.map((code) => code.toLowerCase());
-
 const countryCodes = new Set(COUNTRY_CODES);
 const countryPrefix = /^\/([a-z]{2})(?=\/|$)/i;
 const reservedSegments = "api|_next|__static_pages|images|css|js|video|files|fonts|checkout";

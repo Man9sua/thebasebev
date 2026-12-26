@@ -4,7 +4,7 @@ import {
   type FirstTouchAttribution,
 } from "@/lib/leads";
 
-export const FIRST_TOUCH_STORAGE_KEY = "thebase:first-touch-attribution:v1";
+const FIRST_TOUCH_STORAGE_KEY = "thebase:first-touch-attribution:v1";
 
 export const FIRST_TOUCH_SCRIPT = `(function(){try{
 var K=${JSON.stringify(FIRST_TOUCH_STORAGE_KEY)};

@@ -2,7 +2,7 @@
 // Change a number or a date here when a certificate is renewed; the page and the Organization schema read this list.
 // BRCGS: the company confirmed on 24 Dec 2026 that it holds its own certificate; its number is not in the Partner Kit yet.
 
-export type Certificate = {
+type Certificate = {
   name: string;
   standard: string;
   number: string | null;

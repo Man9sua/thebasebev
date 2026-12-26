@@ -9,7 +9,7 @@ const SKU_CODES = skuCodeData as Record<string, string>;
 // so GTM triggers listen to these events instead.
 type ContactMethod = "whatsapp" | "phone" | "email";
 
-export type AnalyticsFormType =
+type AnalyticsFormType =
   | "contact"
   | "sample"
   | "tasting"
@@ -29,7 +29,7 @@ type AnalyticsWindow = Window & {
 // until a campaign has been running for a week. So the payloads are declared
 // here and the compiler refuses a call that does not match.
 
-export type AnalyticsItem = {
+type AnalyticsItem = {
   item_id: string;
   item_name: string;
   item_variant?: string;
@@ -43,7 +43,7 @@ type PageContext = { page_path: string; market: string | null; language: string;
 
 type Basket = { currency: "AED"; value?: number; items: AnalyticsItem[] };
 
-export type AnalyticsEvents = {
+type AnalyticsEvents = {
   // Shop and checkout, in the order a buyer meets them.
   add_to_cart: Basket & { source?: string };
   begin_checkout: Basket;
