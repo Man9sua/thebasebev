@@ -90,7 +90,8 @@ export const RECIPES: readonly Recipe[] = FILES.map((data) => {
     ...recipe,
     path: `/recipes/${recipe.slug}`,
     lineName,
-    hasImage: fs.existsSync(path.join(process.cwd(), "public", recipe.image)),
+    // A line's campaign hero is not a photo of this drink, so it does not count as the recipe's own photo.
+    hasImage: !recipe.image.startsWith("/images/hero-") && fs.existsSync(path.join(process.cwd(), "public", recipe.image)),
     productPages: recipe.products.map((slug) => SKU_BY_SLUG.get(slug)!),
   };
 }).sort((a, b) => b.published_at.localeCompare(a.published_at) || a.title.localeCompare(b.title));
@@ -135,13 +136,19 @@ export function amountText(item: RecipeIngredient) {
 
 // Plain data for the client filter grid.
 export type RecipeCardData = {
-  slug: string; path: string; title: string; image: string | null; imageAlt: string; line: string; lineName: string;
+  slug: string; path: string; title: string; image: string | null; imageAlt: string; packImage: string | null; line: string; lineName: string;
   drinkType: string; temperature: string; season: string[]; dairyFree: boolean; sugarFree: boolean;
 };
 
+// Until a drink has its own photo, its card shows the pack of its line.
+function linePack(line: string) {
+  const file = `/images/pack-${line}.webp`;
+  return fs.existsSync(path.join(process.cwd(), "public", file)) ? file : null;
+}
+
 export function recipeCards(list: readonly Recipe[] = RECIPES): RecipeCardData[] {
   return list.map((recipe) => ({
-    slug: recipe.slug, path: recipe.path, title: recipe.title, image: recipe.hasImage ? recipe.image : null, imageAlt: recipe.image_alt,
+    slug: recipe.slug, path: recipe.path, title: recipe.title, image: recipe.hasImage ? recipe.image : null, imageAlt: recipe.image_alt, packImage: linePack(recipe.line),
     line: recipe.line, lineName: recipe.lineName, drinkType: recipe.drink_type, temperature: recipe.temperature,
     season: recipe.season, dairyFree: recipe.dairy_free, sugarFree: recipe.sugar_free,
   }));

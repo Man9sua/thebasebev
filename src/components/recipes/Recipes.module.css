@@ -251,14 +251,20 @@
 .cardPlaceholder {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+}
+
+.cardPlaceholder img {
+  width: 70%;
+  height: auto;
 }
 
 .cardPlaceholder {
   display: grid;
   place-items: center;
-  background: #d6d6d6;
+  background: #f1efec;
   color: var(--rc-muted);
   font-size: 0.875rem;
 }

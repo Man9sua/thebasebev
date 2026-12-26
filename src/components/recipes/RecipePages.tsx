@@ -79,10 +79,8 @@ export function RecipesIndexPage() {
         <h1>Drink Recipes</h1>
         <p>Café drink recipes with exact doses, built on The Base ingredients.</p>
       </header>
-      <RecipeBrowser cards={recipeCards().filter((card) => card.image)} groups={groups} />
-      {/* The browser shows only recipes with a photo and its filters are buttons, so
-          without these links a line page, and any recipe still waiting for its
-          photo, could be reached from nowhere on the site. */}
+      <RecipeBrowser cards={recipeCards().sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)))} groups={groups} />
+      {/* The browser's filters are buttons, so without these links a line page could be reached from nowhere on the site. */}
       <nav className={styles.lineLinks} aria-labelledby="recipe-lines">
         <h2 id="recipe-lines">Recipes by product line</h2>
         <ul>

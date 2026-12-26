@@ -153,7 +153,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
     : SLIDES;
   const structuredData = getLegacyStructuredData("page62361237.html");
   const products = bestsellers();
-  const recipes = recipeCards().filter((card) => card.image).slice(0, 6);
+  const recipes = recipeCards().sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))).slice(0, 4);
 
   return (
     <div className="tbb">

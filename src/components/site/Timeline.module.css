@@ -1,26 +1,17 @@
-.timeline { --vessel: #e5e5e5; display: grid; grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
-.dark { --vessel: rgb(255 255 255 / 0.14); color: #fff; }
+.timeline { display: grid; grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
+.dark { color: #fff; }
 .timeline li { display: grid; align-content: start; gap: 8px; }
 
-/* The rectangle of the logo */
-.vessel { position: relative; display: block; width: 72px; height: 96px; margin-bottom: 16px; overflow: hidden; background: var(--vessel); }
-.level { position: absolute; right: 0; bottom: 0; left: 0; display: block; background: var(--ds-red); }
-.level::before { position: absolute; right: 0; bottom: calc(100% - 1px); left: 0; height: 9px; background: inherit; content: ""; -webkit-mask: var(--ds-wave) 0 0 / 100% 100% no-repeat; mask: var(--ds-wave) 0 0 / 100% 100% no-repeat; }
+.number { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 8px; border-radius: 50%; background: var(--ds-ink, #0e0e0e); color: #fff; font-size: 17px; font-weight: 700; line-height: 1; }
+.dark .number { background: #fff; color: #0e0e0e; }
 
 html :global(.tbb) .title { margin: 0 !important; color: inherit; }
 .body { margin: 0 !important; color: var(--ds-muted); font-size: 15px; line-height: 1.6; max-width: 640px; }
 .dark .body { color: rgb(255 255 255 / 0.75); }
 
-/* The drink pours in once, when the section slides into view. */
-:global(html.v2-reveal [data-reveal]) .level { transform: translateY(calc(100% + 9px)); transition: transform 900ms cubic-bezier(0.45, 0, 0.55, 1) 200ms; }
-:global(html.v2-reveal [data-reveal][data-in]) .level { transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  :global(html.v2-reveal [data-reveal]) .level { transform: none; transition: none; }
-}
-
 @media (max-width: 767px) {
   .timeline { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .timeline li { grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; }
-  .vessel { grid-row: 1 / span 2; width: 48px; height: 64px; margin-bottom: 0; }
+  .timeline li { grid-template-columns: 36px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; }
+  .number { grid-row: 1 / span 2; width: 36px; height: 36px; margin-bottom: 0; font-size: 16px; }
   .body { grid-column: 2; }
 }

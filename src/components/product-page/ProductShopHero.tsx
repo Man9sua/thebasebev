@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { ProductPackshot } from "@/components/product/ProductPackshot";
+import { getProductPackshot } from "@/data/product-packshots";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import { getShopProduct } from "@/data/shop";
@@ -25,20 +26,22 @@ export function ProductShopHero({ slug, title, lead, specification, scene }: {
   const country = useCountryCode();
   if (!product) return null;
   const hero = LINE_HERO[slug];
+  // A line with no photo at all yet: the copy takes the full width instead of an empty grey box.
+  const noPhoto = !scene && !hero?.photo && !getProductPackshot(slug);
   const startingPrice = getShopStartingPriceLabel(slug);
   const fromPrice = startingPrice === "-" || hasLocalDistributor(country) ? null : startingPrice;
   const saudi = saudiLine(country, slug);
   const whatsapp = `${marketContacts(country).whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I have a question about ${product.name}.\nhttps://thebasebev.com/${country.toLowerCase()}${product.route}?utm_source=whatsapp&utm_medium=line_hero`)}`;
 
   return (
-    <section className={`${styles.hero} ${scene ? styles.sceneHero : ""}`} aria-labelledby="product-title" data-product-shop-hero={slug}
+    <section className={`${styles.hero} ${scene ? styles.sceneHero : ""} ${noPhoto ? styles.noPhoto : ""}`} aria-labelledby="product-title" data-product-shop-hero={slug}
       style={{ "--line": `var(--line-${slug})`, "--line-ink": `var(--line-${slug}-ink, var(--ds-ink))` } as CSSProperties}>
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
         <SiteLink href="/">Home</SiteLink><span aria-hidden="true">›</span>
         <SiteLink href="/shop">Products</SiteLink><span aria-hidden="true">›</span>
         <SiteLink href={product.route} aria-current="page">{product.name}</SiteLink>
       </nav>
-      <div className={`${styles.mainPhoto} ${scene ? styles.scenePhoto : hero?.photo ? styles.drinkPhoto : ""}`}>
+      {!noPhoto && <div className={`${styles.mainPhoto} ${scene ? styles.scenePhoto : hero?.photo ? styles.drinkPhoto : ""}`}>
         {scene
           // eslint-disable-next-line @next/next/no-img-element -- pre-sized campaign photo
           ? <img src={scene.src} srcSet={scene.srcSet} sizes="(max-width: 767px) 92vw, 46vw" alt={scene.alt} fetchPriority="high" decoding="async" />
@@ -46,7 +49,7 @@ export function ProductShopHero({ slug, title, lead, specification, scene }: {
           // eslint-disable-next-line @next/next/no-img-element -- pre-sized drink cutout (unoptimized export)
           ? <img src={hero.photo} alt={`${product.name} drink`} fetchPriority="high" decoding="async" />
           : <ProductPackshot slug={slug} sizes="(max-width: 767px) min(76vw, 350px), (max-width: 1440px) 32vw, 500px" eager />}
-      </div>
+      </div>}
       <div className={styles.copy}>
         <h1 className={`${styles.name} ${hero ? styles.keywordName : ""}`} id="product-title">{saudi?.h1 ?? hero?.h1 ?? title}</h1>
         <p className={styles.lead}>{saudi?.intro || lead}</p>
