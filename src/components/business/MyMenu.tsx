@@ -220,10 +220,11 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
         </section>
 
         <div className={styles.actions}>
-          {cards.length > 0 && <button type="button" className={`${base.act} ${base.dark}`} onClick={() => window.print()} data-track="menu_print">Print {cards.length} {cards.length === 1 ? "card" : "cards"}</button>}
-          {cards.length > 0 && <button type="button" className={`${base.act} ${base.light}`} onClick={sendToTeam} data-track="menu_share">Send to your team on WhatsApp</button>}
-          {cards.length > 0 && <button type="button" className={`${base.act} ${base.light}`} onClick={() => void copy()} data-track="menu_share">Copy the link</button>}
+          <button type="button" className={`${base.act} ${base.dark}`} onClick={() => window.print()} disabled={!cards.length} data-track="menu_print">{cards.length ? `Print or save as PDF, ${cards.length} ${cards.length === 1 ? "card" : "cards"}` : "Print or save as PDF"}</button>
+          <button type="button" className={`${base.act} ${base.light}`} onClick={sendToTeam} disabled={!cards.length} data-track="menu_share">Send to your team on WhatsApp</button>
+          <button type="button" className={`${base.act} ${base.light}`} onClick={() => void copy()} disabled={!cards.length} data-track="menu_share">Copy the link</button>
         </div>
+        {cards.length === 0 && <p className={styles.hint}>Pick at least one drink in step 2 and the buttons turn on.</p>}
         <p className={styles.hint} role="status">{note}</p>
         {cards.length > 0 && (
           <p className={styles.next}>

@@ -14,7 +14,7 @@ html :global(.tbb) .page .note { font-size: 16px; }
 .steps ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 .page .tiers { padding-top: var(--gap); }
-.tiers ul { display: grid; gap: 8px; margin: 8px 0 0; padding-inline-start: 20px; list-style: disc; font-size: 16px; line-height: 1.45; }
+.tiers ul { display: grid; gap: 8px; margin: 8px 0 0; padding-inline-start: 20px; list-style-type: "- "; font-size: 16px; line-height: 1.45; }
 
 .lines { padding: 0 var(--ds-page-pad); }
 .lines ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; margin: 32px 0 16px; padding: 0; list-style: none; }

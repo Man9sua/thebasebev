@@ -16,7 +16,7 @@ import { BlogShare, BlogStickySamples } from "./BlogArticleClient";
 import { whatsAppHref } from "./blog-contact";
 import type { BlogProductCardData } from "./BlogProductCard";
 import styles from "./BlogArticlePage.module.css";
-import { ChevronLeft } from "@/components/site/Icons";
+import { Calendar, ChevronLeft, Eye, Tag } from "@/components/site/Icons";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { SITE_FACTS } from "@/content/site-facts";
 import { BLOG_AUTHOR } from "@/data/blog-author";
@@ -299,9 +299,9 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
 
         <header className={styles.header}>
           <div className={styles.meta}>
-            <span>{post.topic.label}</span>
-            <time dateTime={post.published}>{displayDate(post.published)}</time>
-            <span className={styles.readTime}>{post.readingMinutes} min read</span>
+            <span className={styles.metaItem}><Tag size={16} aria-hidden="true" />{post.topic.label}</span>
+            <span className={styles.metaItem}><Calendar size={16} aria-hidden="true" /><time dateTime={post.published}>{displayDate(post.published)}</time></span>
+            <span className={`${styles.metaItem} ${styles.readTime}`}><Eye size={16} aria-hidden="true" />{post.readingMinutes} min read</span>
           </div>
           <h1>{post.title}</h1>
         </header>
