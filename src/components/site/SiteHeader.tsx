@@ -38,6 +38,9 @@ function CartIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M4 8h16l-1.4 12H5.4L4 8ZM8 8V6a4 4 0 0 1 8 0v2" strokeLinejoin="round" /></svg>;
 }
 
+// Always visible on wide screens: the main places a buyer looks for, without opening the menu.
+const MAIN_NAV = [["Shop", "/shop"], ["Price list", "/prices"], ["Recipes", "/recipes"], ["Recipe kits", "/menu-kits"], ["For business", "/horeca"], ["Distributors", "/distributors"]] as const;
+
 export function SiteHeader({
   overHero = false,
   productPage = false,
@@ -120,6 +123,10 @@ export function SiteHeader({
         <SiteLink href="/" className={styles.logo} aria-label="The Base, home">
           <BrandMarkVertical />
         </SiteLink>
+
+        <nav className={styles.mainNav} aria-label="Main">
+          {MAIN_NAV.map(([label, href]) => <SiteLink key={href} href={href}>{label}</SiteLink>)}
+        </nav>
 
         <div className={styles.actions}>
           <SiteLink href="/contacts" className={`${styles.cta} ds-btn-sm`}>

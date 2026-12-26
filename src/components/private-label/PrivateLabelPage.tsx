@@ -48,7 +48,7 @@ export function PrivateLabelPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
 
       <section className={styles.section} aria-labelledby="pl-shelf">
         <div className={styles.head}>
-          <h2 id="pl-shelf">{t("A wide menu from a short shelf")}</h2>
+          <h2 id="pl-shelf">{t("Many drinks from a few bases")}</h2>
           <p>{t("We build the menu around bases that work in several drinks. Here are {packs} pouches and {drinks} drinks. Your barista learns {packs} doses.", { packs: SHELF.length, drinks: SHELF_DRINKS })}</p>
         </div>
         <ul className={styles.shelf}>

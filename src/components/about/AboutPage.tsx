@@ -37,8 +37,8 @@ export function AboutPage({ market = null }: { market?: string | null } = {}) {
     <main id="main" className={styles.page}>
       <section className={styles.hero} aria-labelledby="about-title">
         <div className={styles.intro}>
-          <h1 id="about-title">A drink should taste the same at 8 am and 8 pm</h1>
-          <p className={styles.lead}>Whoever is behind the bar. That is why The Base makes beverage ingredients for cafés, restaurants and hotels.</p>
+          <h1 id="about-title">About The Base</h1>
+          <p className={styles.lead}>We make drink ingredients for cafés, restaurants and hotels, so a drink tastes the same at 8 am and 8 pm, whoever is behind the bar.</p>
           <div className={styles.acts}>
             <SiteLink href="/showroom" className={`${styles.act} ${styles.dark}`} data-location="about_hero">Book a tasting</SiteLink>
             <SiteLink href={SAMPLES} className={`${styles.act} ${styles.light}`} data-location="about_hero">Get a free sample</SiteLink>
