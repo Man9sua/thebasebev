@@ -82,10 +82,11 @@ export function DeliveryReturnsPage({ lang = "en" }: { lang?: LanguageCode } = {
         <section id="returns" className={styles.group} aria-labelledby="returns-title">
           <h2 id="returns-title">{t("Returns")}</h2>
           <div className={styles.text}>
-            <p>{t("You can return a product that is defective or of low quality.")}</p>
+            <p>{t("You can return any product, not only a defective one.")}</p>
             <ul>
               <li>{t(`Contact us within ${RETURN_DAYS} days of receiving it.`)}</li>
               <li>{t("The pack is unopened and in its original condition.")}</li>
+              <li>{t("Return delivery is paid by you, unless the product is defective.")}</li>
             </ul>
             <h3>{t("How to do it")}</h3>
             <ol>

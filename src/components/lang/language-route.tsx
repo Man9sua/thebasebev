@@ -28,7 +28,7 @@ export const PAGE_META: Readonly<Record<string, readonly [title: string, descrip
   "/request-samples": ["Free samples for cafés", "Taste The Base matcha, chocolate, iced tea and other bases before you order. We send samples and recipes with doses."],
   "/contacts": ["Contacts and showroom in Dubai", "WhatsApp, phone and email of The Base. Showroom in Al Quoz, Dubai, Monday to Saturday 9:00 to 18:00."],
   "/faq": ["Questions about orders, delivery and products", "Payment, invoices, delivery in the UAE, returns, ingredients and allergens."],
-  "/delivery-returns": ["Delivery and returns", "Next-day delivery in the UAE, free from AED 200. How to return a product within 7 days."],
+  "/delivery-returns": ["Delivery and returns", "Next-day delivery in the UAE, free from AED 200. How to return a product within 14 days."],
 };
 
 const lineOf = (route: string) => (LINE_PAGES[lineSlug(route)] ? lineSlug(route) : null);

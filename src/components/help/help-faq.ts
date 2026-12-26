@@ -7,7 +7,7 @@ export type HelpQuestion = { question: string; answer: string; link?: { label: s
 
 const DELIVERY = "/delivery-returns";
 
-export const RETURN_DAYS = 7;
+export const RETURN_DAYS = 14;
 
 // Everything a buyer asks before and after an order. Each answer repeats what the checkout and the
 // Terms already do; a rule the company has not confirmed is not written here.
@@ -21,7 +21,7 @@ export const HELP_FAQ: readonly { title: string; items: readonly HelpQuestion[] 
     { question: "How much is delivery?", answer: `${UAE_DELIVERY_FEE_LABEL} per order anywhere in the UAE. Free when the products in your order come to ${UAE_FREE_DELIVERY_FROM_LABEL} or more.`, link: { label: "Delivery and returns", href: DELIVERY } },
     { question: "When will my order arrive?", answer: "The next day for orders placed from Sunday to Friday. Orders placed on Saturday arrive on Monday. Checkout shows the date before you pay." },
     { question: "Do you deliver outside the UAE?", answer: "Online orders are delivered in the UAE only. In other countries you can buy from our distributors.", link: { label: "Find your distributor", href: "/find-your-distributor" } },
-    { question: "Can I return a product?", answer: `Yes, if it is defective or of low quality. Contact us within ${RETURN_DAYS} days of receiving it. The pack must be unopened and in its original condition.`, link: { label: "How to return a product", href: `${DELIVERY}#returns` } },
+    { question: "Can I return a product?", answer: `Yes, any product within ${RETURN_DAYS} days of receiving it, if the pack is unopened and in its original condition. Return delivery is paid by you, unless the product is defective.`, link: { label: "How to return a product", href: `${DELIVERY}#returns` } },
     { question: "Something is wrong with my order. What do I do?", answer: "Message us on WhatsApp with your order number and a photo.", link: { label: "Where to write", href: `${DELIVERY}#returns` } },
   ] },
   { title: "Products and allergens", items: [

@@ -915,7 +915,6 @@
   "When will my order arrive?": "Quand ma commande arrivera-t-elle ?",
   "The next day for orders placed from Sunday to Friday. Orders placed on Saturday arrive on Monday. Checkout shows the date before you pay.": "Le lendemain pour les commandes passées du dimanche au vendredi. Les commandes passées le samedi arrivent le lundi. La date s'affiche avant le paiement.",
   "Can I return a product?": "Puis-je retourner un produit ?",
-  "Yes, if it is defective or of low quality. Contact us within 7 days of receiving it. The pack must be unopened and in its original condition.": "Oui, s'il est défectueux ou de mauvaise qualité. Contactez-nous dans les 7 jours suivant la réception. Le sachet doit être fermé et dans son état d'origine.",
   "Something is wrong with my order. What do I do?": "Il y a un problème avec ma commande. Que faire ?",
   "Message us on WhatsApp with your order number and a photo.": "Écrivez-nous sur WhatsApp avec votre numéro de commande et une photo.",
   "Where can I find ingredients and allergens?": "Où trouver les ingrédients et les allergènes ?",
@@ -960,15 +959,12 @@
   "Other countries": "Autres pays",
   "Order from your distributor": "Commandez auprès de votre distributeur",
   "Returns": "Retours",
-  "You can return a product that is defective or of low quality.": "Vous pouvez retourner un produit défectueux ou de mauvaise qualité.",
-  "Contact us within 7 days of receiving it.": "Contactez-nous dans les 7 jours suivant la réception.",
   "The pack is unopened and in its original condition.": "Le sachet est fermé et dans son état d'origine.",
   "How to do it": "Comment faire",
   "Send your order number and a photo of the problem.": "Envoyez votre numéro de commande et une photo du problème.",
   "We check it and agree the next step with you.": "Nous vérifions et convenons avec vous de la suite.",
   "Wrong or damaged order?": "Commande erronée ou abîmée ?",
   "Send us your order number and a photo as soon as you notice it.": "Envoyez-nous votre numéro de commande et une photo dès que vous le constatez.",
-  "Next-day delivery in the UAE, free from AED 200. How to return a product within 7 days.": "Livraison le lendemain aux EAU, gratuite dès 200 AED. Comment retourner un produit sous 7 jours.",
   "Ready amounts": "Quantités prêtes",
   "1 pouch": "1 sachet",
   "1 pack": "1 boîte",
@@ -1311,6 +1307,11 @@
   "AED 15 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "15 AED par commande partout aux EAU. Gratuite dès que les produits de votre commande atteignent 200 AED.",
   "UAE delivery AED 15, free on product orders from AED 200.": "Livraison aux EAU 15 AED, gratuite dès 200 AED de produits.",
   "UAE delivery AED 15, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "Livraison aux EAU 15 AED, gratuite dès 200 AED de produits. Les commandes passées en semaine sont livrées le lendemain, celles du week-end en 1 à 2 jours.",
-  "AED 15 per order": "15 AED par commande"
+  "AED 15 per order": "15 AED par commande",
+  "Yes, any product within 14 days of receiving it, if the pack is unopened and in its original condition. Return delivery is paid by you, unless the product is defective.": "Oui, tout produit dans les 14 jours suivant la réception, si l'emballage n'est pas ouvert et dans son état d'origine. Les frais de retour sont à votre charge, sauf si le produit est défectueux.",
+  "You can return any product, not only a defective one.": "Vous pouvez retourner tout produit, pas seulement un produit défectueux.",
+  "Contact us within 14 days of receiving it.": "Contactez-nous dans les 14 jours suivant la réception.",
+  "Next-day delivery in the UAE, free from AED 200. How to return a product within 14 days.": "Livraison le lendemain aux EAU, gratuite dès 200 AED. Comment retourner un produit sous 14 jours.",
+  "Return delivery is paid by you, unless the product is defective.": "Les frais de retour sont à votre charge, sauf si le produit est défectueux."
  }
 }

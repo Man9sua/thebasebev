@@ -284,8 +284,8 @@ const TERMS_SECTIONS: { heading: string; paragraphs: string[] }[] = [
   {
     heading: "18. RETURN AND REFUND POLICY",
     paragraphs: [
-      `If a product purchased is defective and/or of low quality, You can return the product in its original condition and packing within (07) days of receipt by contacting the Customer Service at ${SITE_FACTS.phones.office.label}. Any claim brought to the Company:`,
-      "• upon the completion of limitation period of (07) days of receipt,",
+      `You can return any product purchased in its original condition and unopened packing within (14) days of receipt by contacting the Customer Service at ${SITE_FACTS.phones.office.label}. The cost of return delivery shall be borne by You, unless the product is defective and/or of low quality, in which case the Company shall bear it. Any claim brought to the Company:`,
+      "• upon the completion of limitation period of (14) days of receipt,",
       "• for partially used or opened packages, shall not be eligible for Return or Refund.",
       "This Clause 18 sets forth your sole and exclusive right to refund.",
     ],

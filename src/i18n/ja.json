@@ -915,7 +915,6 @@
   "When will my order arrive?": "注文はいつ届きますか？",
   "The next day for orders placed from Sunday to Friday. Orders placed on Saturday arrive on Monday. Checkout shows the date before you pay.": "日曜から金曜のご注文は翌日にお届けします。土曜のご注文は月曜のお届けです。お支払い前に、購入手続きの画面でお届け日をご確認いただけます。",
   "Can I return a product?": "返品はできますか？",
-  "Yes, if it is defective or of low quality. Contact us within 7 days of receiving it. The pack must be unopened and in its original condition.": "はい、不良品または品質に問題がある場合は可能です。受け取りから7日以内にご連絡ください。パックは未開封で、元の状態である必要があります。",
   "Something is wrong with my order. What do I do?": "注文に問題がありました。どうすればいいですか？",
   "Message us on WhatsApp with your order number and a photo.": "注文番号と写真をWhatsAppでお送りください。",
   "Where can I find ingredients and allergens?": "原材料とアレルゲンはどこで確認できますか？",
@@ -960,15 +959,12 @@
   "Other countries": "その他の国",
   "Order from your distributor": "お近くの販売代理店からご注文ください",
   "Returns": "返品",
-  "You can return a product that is defective or of low quality.": "不良品または品質に問題のある製品は返品できます。",
-  "Contact us within 7 days of receiving it.": "受け取りから7日以内にご連絡ください。",
   "The pack is unopened and in its original condition.": "パックが未開封で、元の状態であること。",
   "How to do it": "手順",
   "Send your order number and a photo of the problem.": "注文番号と問題箇所の写真をお送りください。",
   "We check it and agree the next step with you.": "当社で確認し、次の対応をご相談します。",
   "Wrong or damaged order?": "注文と違う、または破損していた場合は？",
   "Send us your order number and a photo as soon as you notice it.": "気づいたらすぐに、注文番号と写真をお送りください。",
-  "Next-day delivery in the UAE, free from AED 200. How to return a product within 7 days.": "UAE国内は翌日配送、AED 200以上で送料無料。7日以内の返品方法。",
   "Ready amounts": "数量のクイック選択",
   "1 pouch": "1パウチ",
   "1 pack": "1パック",
@@ -1311,6 +1307,11 @@
   "AED 15 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "UAE全域でご注文ごとにAED 15です。ご注文の商品金額がAED 200以上の場合は無料です。",
   "UAE delivery AED 15, free on product orders from AED 200.": "UAE送料AED 15、商品金額AED 200以上で無料。",
   "UAE delivery AED 15, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "UAE送料AED 15、商品金額AED 200以上で無料。平日のご注文は翌日、週末のご注文は1〜2日でお届けします。",
-  "AED 15 per order": "ご注文ごとにAED 15"
+  "AED 15 per order": "ご注文ごとにAED 15",
+  "Yes, any product within 14 days of receiving it, if the pack is unopened and in its original condition. Return delivery is paid by you, unless the product is defective.": "はい、受け取りから14日以内であればどの商品でも返品できます。パッケージが未開封で元の状態であることが条件です。不良品でない場合、返送料はお客様のご負担です。",
+  "You can return any product, not only a defective one.": "不良品に限らず、どの商品でも返品できます。",
+  "Contact us within 14 days of receiving it.": "受け取りから14日以内にご連絡ください。",
+  "Next-day delivery in the UAE, free from AED 200. How to return a product within 14 days.": "UAE国内は翌日配送、AED 200以上で送料無料。14日以内の返品方法。",
+  "Return delivery is paid by you, unless the product is defective.": "不良品でない場合、返送料はお客様のご負担です。"
  }
 }
