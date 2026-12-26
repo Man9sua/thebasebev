@@ -68,7 +68,7 @@ test("a lost acknowledgement after Odoo commits retries the same quotation", asy
     const duplicate = upstreamCreated;
     if (!upstreamCreated) quotations++;
     upstreamCreated = true;
-    return { id: 123, name: "TEST-QUOTATION", state: "draft", total: 9030, duplicate };
+    return { id: 123, name: "TEST-QUOTATION", state: "draft", total: 7380, duplicate };
   };
   await assert.rejects(processPaidSession(f.session.id, { ...f.dependencies, createQuotation,
     orders: { ...f.orders, fulfilled: async () => { throw new Error("Connection lost"); } } }), /RETRY_REQUIRED/);
@@ -147,7 +147,7 @@ test("Odoo adapter uses an edge-compatible redirect mode and rejects redirects o
     assert.equal(String(input), "https://odoo.thebasebev.com/json/2/ir.actions.server/run");
     assert.equal(init?.redirect, "manual");
     assert.equal(new Headers(init?.headers).get("Authorization"), "bearer odoo_test_fixture");
-    return Response.json({ res_model: "sale.order", res_id: 123, tb_name: "TEST-QUOTATION", tb_state: "draft", tb_total: 9030, tb_duplicate: false }, { status });
+    return Response.json({ res_model: "sale.order", res_id: 123, tb_name: "TEST-QUOTATION", tb_state: "draft", tb_total: 7380, tb_duplicate: false }, { status });
   };
   const config = { url: "https://odoo.thebasebev.com/web#ignored", apiKey: "odoo_test_fixture" };
   try {
@@ -187,8 +187,8 @@ test("receipt reads the persisted order, discloses no customer and never deliver
   const body = await response.json();
   assert.equal(body.checkout.confirmed, true);
   assert.equal(body.checkout.fulfilled, false);
-  assert.equal(body.checkout.total, 9030);
-  assert.equal(body.checkout.shipping, 3000);
+  assert.equal(body.checkout.total, 7380);
+  assert.equal(body.checkout.shipping, 1429);
   assert.equal(body.checkout.customer, undefined);
   assert.equal(body.checkout.metadata, undefined);
   assert.equal(f.creates(), 0);
@@ -241,7 +241,7 @@ test("sample-only receipt includes VAT and verifies the delivery-only amount", a
   const response = await handleStripeSession(new Request(receiptUrl), dependencies);
   const body = await response.json();
   assert.equal(body.checkout.confirmed, true);
-  assert.equal(body.checkout.total, 3150);
+  assert.equal(body.checkout.total, 1500);
   assert.equal(body.checkout.kind, "samples");
   f.session.amount_total = 3151;
   assert.equal((await handleStripeSession(new Request(receiptUrl), dependencies)).status, 502);
@@ -254,7 +254,7 @@ test("verified Live payments create one durable quotation with real quantities a
   assert.equal((await f.orders.get(f.order.id))?.snapshot.mode, "live");
   assert.deepEqual(await processPaidSession(f.session.id, { ...f.dependencies, orders: testOrderStore(f.database) }), { processed: true, duplicate: true });
   assert.equal(f.creates(), 1);
-  assert.deepEqual(f.snapshot.lines.map(line => [line.kind, line.quantity, line.unitAmount]), [["products", 2, 2800], ["samples", 1, 0], ["delivery", 1, 3000]]);
+  assert.deepEqual(f.snapshot.lines.map(line => [line.kind, line.quantity, line.unitAmount]), [["products", 2, 2800], ["samples", 1, 0], ["delivery", 1, 1429]]);
 });
 
 test("Test snapshots, intents, charges and tax rates cannot satisfy a Live payment", async () => {
@@ -280,7 +280,7 @@ test("Live receipt is read-only, confirms the charged amount and reports the dra
   const body = await response.json();
   assert.equal(response.status, 200);
   assert.equal(body.checkout.testMode, false);
-  assert.equal(body.checkout.total, 3150);
+  assert.equal(body.checkout.total, 1500);
   assert.equal(body.checkout.confirmed, true);
   assert.equal(body.checkout.fulfilled, true);
   assert.equal(body.checkout.quotation, "TEST-QUOTATION");
@@ -303,7 +303,7 @@ test("Live Odoo delivery requires a separate action and never falls back to the 
     assert.deepEqual(payload.ids, [9999]);
     assert.equal(payload.context.tb_stripe_order.test_mode, false);
     assert.equal(payload.context.tb_stripe_order.session_id, "cs_live_verified");
-    return Response.json({ res_model: "sale.order", res_id: 456, tb_name: "S00456", tb_state: "draft", tb_total: 9030, tb_duplicate: false });
+    return Response.json({ res_model: "sale.order", res_id: 456, tb_name: "S00456", tb_state: "draft", tb_total: 7380, tb_duplicate: false });
   };
   const config = { url: "https://odoo.thebasebev.com", apiKey: "odoo_fixture" };
   try {

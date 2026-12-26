@@ -5,7 +5,7 @@ import { useCart } from "@/components/cart/useCart";
 import { SiteLink } from "@/components/site/SiteLink";
 import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { getShopProduct } from "@/data/shop";
-import { formatShopMoney, getShopUnitAmount, lineInclVat, SHOP_PAYMENT_PRICING, withVat } from "@/lib/shop-payment";
+import { formatShopMoney, getShopUnitAmount, lineInclVat, SHOP_PAYMENT_PRICING, uaeFreeDelivery, withVat } from "@/lib/shop-payment";
 import { CART_PANEL_TEXT } from "@/i18n/client-text";
 import { CART_ADDED_EVENT, type CartAddedDetail } from "@/lib/cart-events";
 import { useOverlay } from "@/components/site/useOverlay";
@@ -40,9 +40,9 @@ export function CartAddedPanel({ text = CART_PANEL_TEXT }: { text?: typeof CART_
 
   const count = cart.items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = cart.items.reduce((sum, item) => sum + lineInclVat(getShopUnitAmount(item.slug, undefined, item.flavor) ?? 0, item.quantity), 0);
-  // Same rule as checkout: free delivery from the product subtotal excl. VAT.
+  // Same rule as checkout, shown with VAT like the prices above it.
   const net = cart.items.reduce((sum, item) => sum + (getShopUnitAmount(item.slug, undefined, item.flavor) ?? 0) * item.quantity, 0);
-  const left = Math.max(0, FREE_FROM - net);
+  const { left, shown, target } = uaeFreeDelivery(net);
   const unit = added ? getShopUnitAmount(added.slug, undefined, added.flavor) : null;
   const line = added ? getShopProduct(added.slug) : undefined;
 
@@ -74,8 +74,8 @@ export function CartAddedPanel({ text = CART_PANEL_TEXT }: { text?: typeof CART_
         {FREE_FROM > 0 && (
           <div className={styles.delivery}>
             <p>{left > 0 ? <>{text.left.split("{sum}")[0]}<strong>{formatShopMoney(left, currency)}</strong>{text.left.split("{sum}")[1]}</> : text.free}</p>
-            <div className={styles.track} role="progressbar" aria-label={text.progress} aria-valuemin={0} aria-valuemax={FREE_FROM / 100} aria-valuenow={Math.min(net, FREE_FROM) / 100}>
-              <span style={{ width: `${Math.min(100, (net / FREE_FROM) * 100)}%` }} />
+            <div className={styles.track} role="progressbar" aria-label={text.progress} aria-valuemin={0} aria-valuemax={target / 100} aria-valuenow={shown / 100}>
+              <span style={{ width: `${(shown / target) * 100}%` }} />
             </div>
           </div>
         )}

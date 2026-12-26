@@ -636,7 +636,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
   },
   "/shop": {
     title: "Beverage Ingredients Catalog: Frappe, Matcha, Purées | The Base",
-    description: "Shop The Base drink ingredients for cafés: matcha, chocolate, frappe, chai, iced tea, purées and sauces. Prices incl. VAT, UAE delivery AED 30.",
+    description: "Shop The Base drink ingredients for cafés: matcha, chocolate, frappe, chai, iced tea, purées and sauces. Prices incl. VAT, UAE delivery AED 15.",
   },
   // Search Console, December 2026: "private label beverage manufacturers", 1,857 impressions at position 4.4 and no clicks.
   "/private-labeling": {
@@ -682,7 +682,7 @@ type NativeRoute = { route: string; title: string; description: string };
 const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/electrolyte", title: "Electrolyte Drink Mix for HoReCa & Retail | The Base", description: "Electrolyte drink mixes for hydration menus, hospitality and retail. Explore the range and request specifications or samples from The Base in UAE." },
   { route: "/find-your-distributor", title: "Find Your Distributor | The Base", description: "Find The Base beverage supply contacts across 26 countries. Contact our UAE team, request samples or enquire about distribution in your country." },
-  { route: "/quick-order", title: "Quick Order: All Products and Prices | The Base", description: "Order The Base drink ingredients from one page: every product with a price, quantities next to it. UAE delivery AED 30, free from AED 500." },
+  { route: "/quick-order", title: "Quick Order: All Products and Prices | The Base", description: "Order The Base drink ingredients from one page: every product with a price, quantities next to it. UAE delivery AED 15, free from AED 200." },
   { route: "/flavour-house", title: "Flavour House: Flavours & Plant Extracts for Drinks | The Base", description: "Flavours and 50+ plant extracts for syrups, premixes and drinks: spices, citrus, herbs, hops, berry powders. Samples and specifications from The Base." },
   { route: "/showroom", title: "Showroom & Tasting in Al Quoz, Dubai | The Base", description: "Book a free tasting at The Base showroom in Al Quoz Industrial Area 2, Dubai. Try our ingredients at a working bar. Mon to Sat, 9:00 to 18:00." },
   { route: "/for-coffee-shops", title: "Drink Ingredients for Coffee Shops in the UAE | The Base", description: "Matcha, chocolate, frappe, karak and iced tea bases for coffee shops in the UAE. Order from one pack, free samples, recipes and the cost of each cup." },
@@ -699,13 +699,13 @@ const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/menu-check", title: "Café Menu Check: Which Drinks Make Money | The Base", description: "Enter your drinks, prices, costs and sales. See which to push, where to raise the price and what to replace. Free, nothing is sent to us." },
   { route: "/chain-calculator", title: "Drink Base Calculator for Café Chains | The Base", description: "Count packs, pallets and budget for all your outlets, the cost of a wrong dose, a test in 2 outlets and a launch plan by date. Free tool." },
   { route: "/masterclasses", title: "Free Barista Masterclasses in Dubai | The Base", description: "Free masterclasses in Dubai: Cold Foam, seasonal drinks and barista basics. Taste every drink and take the recipes. Team training from 20 people." },
-  { route: "/prices", title: "Price List for Cafés: Pack and Cup Prices UAE | The Base", description: "Prices of The Base drink powders for cafés in the UAE: every pack incl. VAT and the base cost of one cup. UAE delivery AED 30, free from AED 500." },
+  { route: "/prices", title: "Price List for Cafés: Pack and Cup Prices UAE | The Base", description: "Prices of The Base drink powders for cafés in the UAE: every pack incl. VAT and the base cost of one cup. UAE delivery AED 15, free from AED 200." },
   { route: "/downloads", title: "Product Catalogue and Specifications (PDF) | The Base", description: "Download The Base catalogue and 87 product specifications: ingredients, allergens, nutrition, doses, storage and packing. Free PDF, no registration." },
   { route: "/careers", title: "Careers at The Base | UAE Beverage Manufacturing", description: "Join The Base in UAE. Tell us about your experience in production, quality, logistics, sales, marketing or beverage development." },
   { route: "/request-samples", title: "Free Beverage Samples in UAE | The Base", description: "Request free samples of The Base drink bases for your café, hotel or chain. Doses and recipe cards included. UAE delivery in 2 to 3 working days." },
   { route: "/certificates", title: "Certificates: ISO 22000, HACCP, Halal, BRCGS | The Base", description: "The Base certificate numbers, issuers and dates: ISO 22000 and HACCP to May 2027, Halal to June 2028. PDF copies and specifications on request." },
-  { route: "/faq", title: "Frequently Asked Questions | The Base", description: "How to pay, get a tax invoice and return a product. UAE delivery AED 30, free from AED 500. Plus allergens, samples and private label." },
-  { route: "/delivery-returns", title: "Delivery and Returns in the UAE | The Base", description: "UAE delivery AED 30, free from AED 500, next day for most orders. Return a defective product within 7 days. How to report a problem with your order." },
+  { route: "/faq", title: "Frequently Asked Questions | The Base", description: "How to pay, get a tax invoice and return a product. UAE delivery AED 15, free from AED 200. Plus allergens, samples and private label." },
+  { route: "/delivery-returns", title: "Delivery and Returns in the UAE | The Base", description: "UAE delivery AED 15, free from AED 200, next day for most orders. Return a defective product within 7 days. How to report a problem with your order." },
   { route: "/cookie-policy", title: "Cookie Policy | The Base", description: "How The Base uses necessary storage, analytics and marketing consent. Manage your cookie preferences at any time." },
   {
     route: "/puree",

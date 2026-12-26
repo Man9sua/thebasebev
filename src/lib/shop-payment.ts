@@ -2,7 +2,7 @@ import { SAMPLE_PRODUCTS } from "@/data/sample-flavours";
 import { SITE_FACTS } from "@/content/site-facts";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
 import { isShopQuantity, SHOP_MAX_LINES } from "./shop-limits";
-import { UAE_DELIVERY_FEE_FILS, UAE_FREE_DELIVERY_FROM_FILS, UAE_VAT_RATE_BPS } from "./uae-terms";
+import { UAE_DELIVERY_FEE_FILS, UAE_FREE_DELIVERY_FROM_FILS, UAE_FREE_DELIVERY_FROM_NET_FILS, UAE_VAT_RATE_BPS } from "./uae-terms";
 import priceList from "@/data/shop-prices.json";
 import { formatDisplayMoney, type DisplayCurrency } from "./display-currency";
 import availability from "@/data/shop-payment-availability.json";
@@ -51,7 +51,7 @@ export const SHOP_PAYMENT_PRICING: ShopPaymentPricing = Object.freeze({
   shipping: Object.freeze({}),
   variants: priceList.records,
   vatRateBps: UAE_VAT_RATE_BPS,
-  uaeDelivery: Object.freeze({ amount: UAE_DELIVERY_FEE_FILS, freeFromSubtotal: UAE_FREE_DELIVERY_FROM_FILS, maxSampleWeightGrams: 5000 }),
+  uaeDelivery: Object.freeze({ amount: UAE_DELIVERY_FEE_FILS, freeFromSubtotal: UAE_FREE_DELIVERY_FROM_NET_FILS, maxSampleWeightGrams: 5000 }),
 });
 
 export const SHOP_ORDER_PAYMENTS_READY = true;
@@ -196,4 +196,16 @@ export function getShopQuote(input: ShopQuoteInput, pricing: ShopPaymentPricing 
   const total = subtotal + shipping + vat;
   if (!Number.isSafeInteger(total) || total <= 0) return pending("Please contact us for this order.", subtotal);
   return { ready: true, subtotal, shipping, vat, total, subtotalIncl: subtotal + productsVat, shippingIncl: shipping + shippingVat, reason: null, currency: "aed" };
+}
+
+/**
+ * How far a cart is from free UAE delivery, in the money the customer sees: products with VAT.
+ * Checkout charges by the products before VAT, so "free" is decided on that amount, and the
+ * sums shown never disagree with what is charged.
+ */
+export function uaeFreeDelivery(netSubtotal: number): { free: boolean; left: number; shown: number; target: number } {
+  const target = UAE_FREE_DELIVERY_FROM_FILS;
+  const shown = Math.round((netSubtotal * (10_000 + UAE_VAT_RATE_BPS)) / 10_000);
+  const free = netSubtotal >= UAE_FREE_DELIVERY_FROM_NET_FILS;
+  return { free, left: free ? 0 : Math.max(1, target - shown), shown: Math.min(shown, target), target };
 }

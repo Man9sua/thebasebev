@@ -90,7 +90,8 @@ test("order requests preserve paid packs and the approved VAT total", async () =
       items: [{ slug: "milkshake", flavor: "Vanilla", quantity: 17, kind: "products" }] });
     assert.equal(result.ok, true);
     const payload = capture[0] as { order: { total: number; items: { sku: string; unitPrice: number; quantity: number }[] }; message: string };
-    assert.equal(payload.order.total, 531.3);
+    // 17 x AED 28 = AED 476 before VAT: past the free-delivery line, so no delivery charge.
+    assert.equal(payload.order.total, 499.8);
     assert.deepEqual(payload.order.items.map(item => [item.sku, item.quantity, item.unitPrice]), [["milkshake::Vanilla", 17, 28]]);
     assert.match(payload.message, /VAT \(5%\)/);
   });
