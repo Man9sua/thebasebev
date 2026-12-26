@@ -67,6 +67,7 @@ const COLUMNS = [
     { label: "Recipes", href: "/recipes" },
     { label: "Menu builder", href: "/my-menu" },
     { label: "Recipe kits", href: "/menu-kits" },
+    { label: "Track order", href: "/order/track" },
     { label: "Calculators", href: "/resources/tools" },
     { label: "Delivery and returns", href: "/delivery-returns" },
   ] },

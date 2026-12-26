@@ -56,6 +56,9 @@ const nextConfig: NextConfig = {
       { source: "/raf-cofee", destination: publicPath("/raf-coffee"), statusCode: 301 },
       { source: "/functional-wellness", destination: publicPath("/shop"), statusCode: 301 },
       { source: "/cabinet", destination: publicPath("/"), statusCode: 301 },
+      // The shop sells in the UAE only, so order tracking lives at /ae/order/track for every country site.
+      { source: "/order/track", destination: "/ae/order/track", statusCode: 302 },
+      { source: "/:country((?!ae)[a-z]{2})/order/track", destination: "/ae/order/track", statusCode: 302 },
 
       {
         source: "/tpost/vb9gvbp5m1-the-unmanned-cafe-is-already-here-its-we",

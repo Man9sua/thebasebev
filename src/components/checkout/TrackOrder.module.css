@@ -1,0 +1,14 @@
+.steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.steps li { position: relative; display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 12px; min-height: 48px; color: var(--ds-muted, #676767); font-size: 16px; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 34px; bottom: -14px; width: 2px; background: var(--ds-line, #dedede); }
+.steps li.done:not(:last-child)::after { background: var(--ds-ink, #0e0e0e); }
+.dot { width: 24px; height: 24px; box-sizing: border-box; border: 2px solid var(--ds-line, #dedede); border-radius: 50%; background: var(--ds-white, #fff); }
+.done { color: var(--ds-ink, #0e0e0e) !important; font-weight: 600; }
+.done .dot { border-color: var(--ds-ink, #0e0e0e); background: var(--ds-ink, #0e0e0e); }
+.next .dot { border-color: var(--ds-ink, #0e0e0e); }
+.when { font-size: 14px; font-weight: 400; color: var(--ds-muted, #676767); }
+.saved { display: grid; gap: 12px; }
+html :global(.tbb) .subtitle { margin: 0 !important; font-size: 20px !important; line-height: 1.3 !important; }
+.form { display: grid; gap: 14px; }
+.form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.form input { min-height: 48px; padding: 0 14px; border: 1px solid var(--ds-line, #dedede); border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400; }
