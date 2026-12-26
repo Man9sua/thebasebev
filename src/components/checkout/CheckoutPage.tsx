@@ -18,7 +18,7 @@ import { addCartItem, removeCartItem, setCartItemQuantity } from "@/lib/cart-sto
 import { rememberOrder } from "@/lib/last-order";
 import { rememberPendingCheckout } from "@/lib/checkout-session";
 import { submitShopQuoteRequest } from "@/lib/shop-lead";
-import { formatShopMoney, withVat, lineInclVat, getShopQuote, getShopUnitAmount, getShopPackLabel, hasPayableVariants, SHOP_ORDER_PAYMENTS_READY, SHOP_PAYMENT_PRICING } from "@/lib/shop-payment";
+import { formatShopMoney, withVat, lineInclVat, getShopQuote, getShopUnitAmount, getShopPackLabel, hasPayableVariants, SHOP_ORDER_PAYMENTS_READY, SHOP_PAYMENT_PRICING, uaeFreeDelivery } from "@/lib/shop-payment";
 import { combineShopBaskets, shopBasketKey } from "@/lib/shop-basket";
 import {
   BUSINESS_TYPES, EMIRATES, deliveryEstimate, lineTitle, whatsappOrderText, formatUaeMobile, isEmail, isTrn, isUaeMobile, loadRememberedDetails, normaliseTrn,
@@ -131,6 +131,7 @@ export function CheckoutPage() {
   const requestLines = lines.filter(line => line.unitAmount === null);
   const priceRequests = useMemo(() => requestItems.map(item => ({ productId: getCheckoutProductId(item.slug) ?? item.slug, flavor: item.flavor, quantity: item.quantity })), [requestItems]);
   const quote = useMemo(() => getShopQuote({ kind, country, shippingMethod: "standard", items: pricedItems.length ? pricedItems : items }), [country, pricedItems, items]);
+  const freeDelivery = quote.subtotal === null ? null : uaeFreeDelivery(quote.subtotal);
   const quoteNeeded = !SHOP_ORDER_PAYMENTS_READY || !pricedItems.length || !quote.ready || !hasPayableVariants(kind, pricedItems)
     || pricedItems.length + (quote.shipping ? 1 : 0) > 100 || (quote.total ?? 0) > 99_999_999;
   const empty = ready && lines.length === 0;
@@ -573,12 +574,11 @@ export function CheckoutPage() {
               </section>
 
               <section className={styles.totalsBlock} aria-label="Order total">
-                {uae && quote.subtotal !== null && FREE_FROM > 0 && (
+                {uae && freeDelivery && FREE_FROM > 0 && (
                   <div className={styles.freeBar}>
-                    <p>{quote.subtotal >= FREE_FROM ? "Free delivery on this order" : `${formatShopMoney(FREE_FROM - quote.subtotal)} more for free delivery`}
-                      <span> (products ex VAT)</span></p>
-                    <div className={styles.track} role="progressbar" aria-label="Products towards free delivery" aria-valuemin={0} aria-valuemax={FREE_FROM / 100}
-                      aria-valuenow={Math.min(quote.subtotal, FREE_FROM) / 100}><span style={{ width: `${Math.min(100, (quote.subtotal / FREE_FROM) * 100)}%` }} /></div>
+                    <p>{freeDelivery.free ? "Free delivery on this order" : `${formatShopMoney(freeDelivery.left)} more for free delivery`}</p>
+                    <div className={styles.track} role="progressbar" aria-label="Products towards free delivery" aria-valuemin={0} aria-valuemax={freeDelivery.target / 100}
+                      aria-valuenow={freeDelivery.shown / 100}><span style={{ width: `${(freeDelivery.shown / freeDelivery.target) * 100}%` }} /></div>
                   </div>
                 )}
                 {uae && (

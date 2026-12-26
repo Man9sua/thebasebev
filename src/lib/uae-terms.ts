@@ -4,8 +4,12 @@
 // some pages promising the old one.
 
 export const UAE_DELIVERY_FEE_FILS = 3000;
-export const UAE_FREE_DELIVERY_FROM_FILS = 50_000;
+// Free delivery from AED 200 of products as the customer sees them, with VAT (26 Dec 2026, owner's call,
+// in line with BevArabia at AED 200 and Nespresso at AED 160). The cart compares products before VAT,
+// so the same line is also kept as its pre-VAT amount: AED 190.48, which is AED 200.00 with 5% VAT.
+export const UAE_FREE_DELIVERY_FROM_FILS = 20_000;
 export const UAE_VAT_RATE_BPS = 500;
+export const UAE_FREE_DELIVERY_FROM_NET_FILS = Math.ceil((UAE_FREE_DELIVERY_FROM_FILS * 10_000) / (10_000 + UAE_VAT_RATE_BPS));
 
 const aed = (fils: number) => `AED ${(fils / 100).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
 

@@ -53,8 +53,8 @@ determines what can be selected.
 
 Approved variant prices are in `src/data/shop-prices.json`, in AED minor units
 (fils), with source SKU, pack size and spreadsheet row. `src/lib/shop-payment.ts`
-calculates 5% additional VAT and one UAE delivery charge: AED 30 before VAT below
-AED 500 in paid goods, free from AED 500 before VAT. Samples do not increase that
+calculates 5% additional VAT and one UAE delivery charge: AED 30 before VAT, free
+once paid goods reach AED 200 with VAT (AED 190.48 before VAT). Samples do not increase that
 threshold. Sample-only parcels cost AED 30 before VAT up to 5 kg; unknown weights
 and heavier parcels require a quote. See `context/SHOP_PRICING.md` for unmatched variants.
 HTML demo prices and legacy prices are never substituted. `/api/leads` remains

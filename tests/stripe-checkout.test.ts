@@ -117,7 +117,7 @@ test("valid checkout uses server price, AED and staging return URLs", async () =
   assert.equal(capturedParams?.tax_id_collection?.enabled, true);
   assert.equal(capturedParams?.allow_promotion_codes, true);
   assert.equal(capturedParams?.locale, "auto");
-  assert.equal((capturedParams?.custom_text?.submit || undefined)?.message, "Next working day delivery in the UAE. Free from AED 500");
+  assert.equal((capturedParams?.custom_text?.submit || undefined)?.message, "Next working day delivery in the UAE. Free from AED 200");
   assert.equal(capturedParams?.shipping_address_collection, undefined, "The hosted fallback already has the address from our form");
   assert.equal(capturedParams?.line_items?.length, 1, "Delivery is a shipping option, not a line item");
   assert.equal(capturedParams?.shipping_options?.[0]?.shipping_rate_data?.fixed_amount?.amount, 1234);

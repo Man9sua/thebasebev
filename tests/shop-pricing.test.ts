@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getShopQuote, getShopUnitAmount, lineInclVat, SHOP_PAYMENT_PRICING, withVat, type ShopPaymentPricing } from "../src/lib/shop-payment";
+import { getShopQuote, getShopUnitAmount, lineInclVat, SHOP_PAYMENT_PRICING, uaeFreeDelivery, withVat, type ShopPaymentPricing } from "../src/lib/shop-payment";
 import { combineShopBaskets } from "../src/lib/shop-basket";
 import priceList from "../src/data/shop-prices.json";
 
@@ -23,19 +23,25 @@ test("approved Excel prices preserve variant, pack size and two-decimal AED amou
   assert.equal(getShopUnitAmount("puree", undefined, "Mango"), null);
 });
 
-test("UAE free delivery starts at exactly AED 500 before VAT", () => {
-  assert.deepEqual(quote(48_000), { ready: true, subtotal: 48_000, shipping: 3000, vat: 2550, total: 53_550, subtotalIncl: 50_400, shippingIncl: 3150, reason: null, currency: "aed" });
-  assert.equal(quote(49_999).shipping, 3000);
-  assert.equal(quote(50_000).shipping, 0);
-  assert.equal(quote(50_000).total, 52_500);
-  assert.equal(quote(50_001).shipping, 0);
+test("UAE free delivery starts at AED 200 of products with VAT, which is AED 190.48 before VAT", () => {
+  assert.deepEqual(quote(18_000), { ready: true, subtotal: 18_000, shipping: 3000, vat: 1050, total: 22_050, subtotalIncl: 18_900, shippingIncl: 3150, reason: null, currency: "aed" });
+  assert.equal(quote(19_047).shipping, 3000);
+  assert.equal(quote(19_048).shipping, 0);
+  assert.equal(quote(19_048).subtotalIncl, 20_000);
+  assert.equal(quote(19_049).shipping, 0);
+});
+
+test("the cart's free-delivery line agrees with what checkout charges", () => {
+  assert.deepEqual(uaeFreeDelivery(0), { free: false, left: 20_000, shown: 0, target: 20_000 });
+  assert.deepEqual(uaeFreeDelivery(19_047), { free: false, left: 1, shown: 19_999, target: 20_000 });
+  assert.deepEqual(uaeFreeDelivery(19_048), { free: true, left: 0, shown: 20_000, target: 20_000 });
+  for (const net of [100, 9_999, 19_000, 19_047, 19_048, 25_000]) assert.equal(uaeFreeDelivery(net).free, quote(net).shipping === 0, String(net));
 });
 
 test("goods and samples share one delivery; samples never qualify an order for free delivery", () => {
-  assert.equal(quote(49_999, 3).subtotal, 49_999);
-  assert.equal(quote(49_999, 3).shipping, 3000);
-  assert.equal(quote(50_000, 3).shipping, 0);
-  assert.equal(quote(50_000, 3).total, 52_500);
+  assert.equal(quote(19_047, 3).subtotal, 19_047);
+  assert.equal(quote(19_047, 3).shipping, 3000);
+  assert.equal(quote(19_048, 3).shipping, 0);
   assert.equal(quote(2800, 4).total, 6090);
 });
 
