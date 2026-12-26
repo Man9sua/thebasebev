@@ -915,7 +915,6 @@
   "When will my order arrive?": "주문은 언제 도착하나요?",
   "The next day for orders placed from Sunday to Friday. Orders placed on Saturday arrive on Monday. Checkout shows the date before you pay.": "일요일부터 금요일까지의 주문은 다음 날 도착합니다. 토요일 주문은 월요일에 도착합니다. 결제 전에 결제 화면에서 날짜를 확인할 수 있습니다.",
   "Can I return a product?": "제품을 반품할 수 있나요?",
-  "Yes, if it is defective or of low quality. Contact us within 7 days of receiving it. The pack must be unopened and in its original condition.": "네, 제품에 결함이 있거나 품질이 낮은 경우 가능합니다. 수령 후 7일 이내에 연락해 주세요. 팩은 미개봉이며 원래 상태 그대로여야 합니다.",
   "Something is wrong with my order. What do I do?": "주문에 문제가 있습니다. 어떻게 해야 하나요?",
   "Message us on WhatsApp with your order number and a photo.": "주문 번호와 사진을 WhatsApp으로 보내 주세요.",
   "Where can I find ingredients and allergens?": "원재료와 알레르기 유발 성분은 어디에서 확인하나요?",
@@ -960,15 +959,12 @@
   "Other countries": "그 외 국가",
   "Order from your distributor": "유통 파트너에게 주문하세요",
   "Returns": "반품",
-  "You can return a product that is defective or of low quality.": "결함이 있거나 품질이 낮은 제품은 반품할 수 있습니다.",
-  "Contact us within 7 days of receiving it.": "수령 후 7일 이내에 연락해 주세요.",
   "The pack is unopened and in its original condition.": "팩이 미개봉이며 원래 상태 그대로여야 합니다.",
   "How to do it": "진행 방법",
   "Send your order number and a photo of the problem.": "주문 번호와 문제가 보이는 사진을 보내 주세요.",
   "We check it and agree the next step with you.": "저희가 확인한 뒤 다음 단계를 함께 정합니다.",
   "Wrong or damaged order?": "주문이 잘못 왔거나 파손되었나요?",
   "Send us your order number and a photo as soon as you notice it.": "발견하는 즉시 주문 번호와 사진을 보내 주세요.",
-  "Next-day delivery in the UAE, free from AED 200. How to return a product within 7 days.": "UAE 익일 배송, AED 200부터 무료. 7일 이내 제품 반품 방법.",
   "Ready amounts": "빠른 수량 선택",
   "1 pouch": "파우치 1개",
   "1 pack": "1팩",
@@ -1311,6 +1307,11 @@
   "AED 15 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "UAE 전 지역 주문당 AED 15입니다. 주문 상품 금액이 AED 200 이상이면 무료입니다.",
   "UAE delivery AED 15, free on product orders from AED 200.": "UAE 배송비 AED 15, 상품 금액 AED 200 이상 주문 시 무료.",
   "UAE delivery AED 15, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "UAE 배송비 AED 15, 상품 금액 AED 200 이상 주문 시 무료. 평일 주문은 다음 날, 주말 주문은 1~2일 안에 배송됩니다.",
-  "AED 15 per order": "주문당 AED 15"
+  "AED 15 per order": "주문당 AED 15",
+  "Yes, any product within 14 days of receiving it, if the pack is unopened and in its original condition. Return delivery is paid by you, unless the product is defective.": "네, 수령 후 14일 이내라면 어떤 제품이든 가능합니다. 포장이 개봉되지 않고 원래 상태여야 합니다. 제품에 결함이 없는 경우 반품 배송비는 고객님이 부담합니다.",
+  "You can return any product, not only a defective one.": "결함이 있는 제품뿐 아니라 어떤 제품이든 반품할 수 있습니다.",
+  "Contact us within 14 days of receiving it.": "수령 후 14일 이내에 연락해 주세요.",
+  "Next-day delivery in the UAE, free from AED 200. How to return a product within 14 days.": "UAE 익일 배송, AED 200부터 무료. 14일 이내 제품 반품 방법.",
+  "Return delivery is paid by you, unless the product is defective.": "제품에 결함이 없는 경우 반품 배송비는 고객님이 부담합니다."
  }
 }

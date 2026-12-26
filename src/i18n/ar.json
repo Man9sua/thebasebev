@@ -915,7 +915,6 @@
   "When will my order arrive?": "متى يصل طلبي؟",
   "The next day for orders placed from Sunday to Friday. Orders placed on Saturday arrive on Monday. Checkout shows the date before you pay.": "في اليوم التالي للطلبات من الأحد إلى الجمعة. طلبات السبت تصل يوم الاثنين. ترى التاريخ عند إتمام الطلب قبل الدفع.",
   "Can I return a product?": "هل يمكنني إرجاع منتج؟",
-  "Yes, if it is defective or of low quality. Contact us within 7 days of receiving it. The pack must be unopened and in its original condition.": "نعم، إذا كان معيباً أو منخفض الجودة. تواصل معنا خلال 7 أيام من الاستلام. يجب أن تكون العبوة غير مفتوحة وبحالتها الأصلية.",
   "Something is wrong with my order. What do I do?": "هناك مشكلة في طلبي. ماذا أفعل؟",
   "Message us on WhatsApp with your order number and a photo.": "راسلنا عبر واتساب مع رقم الطلب وصورة.",
   "Where can I find ingredients and allergens?": "أين أجد المكوّنات ومسببات الحساسية؟",
@@ -960,15 +959,12 @@
   "Other countries": "الدول الأخرى",
   "Order from your distributor": "اطلب من موزّعك",
   "Returns": "الإرجاع",
-  "You can return a product that is defective or of low quality.": "يمكنك إرجاع منتج معيب أو منخفض الجودة.",
-  "Contact us within 7 days of receiving it.": "تواصل معنا خلال 7 أيام من الاستلام.",
   "The pack is unopened and in its original condition.": "العبوة غير مفتوحة وبحالتها الأصلية.",
   "How to do it": "كيف تفعل ذلك",
   "Send your order number and a photo of the problem.": "أرسل رقم الطلب وصورة للمشكلة.",
   "We check it and agree the next step with you.": "نتحقق ونتفق معك على الخطوة التالية.",
   "Wrong or damaged order?": "طلب خاطئ أو متضرر؟",
   "Send us your order number and a photo as soon as you notice it.": "أرسل لنا رقم الطلب وصورة فور ملاحظة المشكلة.",
-  "Next-day delivery in the UAE, free from AED 200. How to return a product within 7 days.": "توصيل في اليوم التالي داخل الإمارات، ومجاني من 200 درهم. كيف ترجع منتجاً خلال 7 أيام.",
   "Ready amounts": "كميات جاهزة",
   "1 pouch": "عبوة واحدة",
   "1 pack": "علبة واحدة",
@@ -1311,6 +1307,11 @@
   "AED 15 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "15 درهماً للطلب إلى أي مكان في الإمارات. ومجاناً عندما تبلغ قيمة المنتجات 200 درهم أو أكثر.",
   "UAE delivery AED 15, free on product orders from AED 200.": "التوصيل في الإمارات 15 درهماً، ومجاني لطلبات المنتجات من 200 درهم.",
   "UAE delivery AED 15, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "التوصيل في الإمارات 15 درهماً، ومجاني لطلبات المنتجات من 200 درهم. طلبات أيام العمل تصل في اليوم التالي، وطلبات عطلة نهاية الأسبوع خلال يوم إلى يومين.",
-  "AED 15 per order": "15 درهماً للطلب"
+  "AED 15 per order": "15 درهماً للطلب",
+  "Yes, any product within 14 days of receiving it, if the pack is unopened and in its original condition. Return delivery is paid by you, unless the product is defective.": "نعم، أي منتج خلال 14 يوماً من الاستلام، إذا كانت العبوة غير مفتوحة وبحالتها الأصلية. تدفع أنت تكلفة توصيل الإرجاع، إلا إذا كان المنتج معيباً.",
+  "You can return any product, not only a defective one.": "يمكنك إرجاع أي منتج، وليس المعيب فقط.",
+  "Contact us within 14 days of receiving it.": "تواصل معنا خلال 14 يوماً من الاستلام.",
+  "Next-day delivery in the UAE, free from AED 200. How to return a product within 14 days.": "توصيل في اليوم التالي داخل الإمارات، ومجاني من 200 درهم. كيف ترجع منتجاً خلال 14 يوماً.",
+  "Return delivery is paid by you, unless the product is defective.": "تدفع أنت تكلفة توصيل الإرجاع، إلا إذا كان المنتج معيباً."
  }
 }

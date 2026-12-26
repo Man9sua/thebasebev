@@ -915,7 +915,6 @@
   "When will my order arrive?": "Khi nào đơn hàng của tôi đến?",
   "The next day for orders placed from Sunday to Friday. Orders placed on Saturday arrive on Monday. Checkout shows the date before you pay.": "Hôm sau với đơn đặt từ Chủ nhật đến thứ Sáu. Đơn đặt thứ Bảy đến vào thứ Hai. Trang thanh toán hiển thị ngày giao trước khi bạn trả tiền.",
   "Can I return a product?": "Tôi có thể trả lại sản phẩm không?",
-  "Yes, if it is defective or of low quality. Contact us within 7 days of receiving it. The pack must be unopened and in its original condition.": "Có, nếu sản phẩm bị lỗi hoặc kém chất lượng. Hãy liên hệ trong vòng 7 ngày kể từ khi nhận. Túi phải còn nguyên chưa mở và ở tình trạng ban đầu.",
   "Something is wrong with my order. What do I do?": "Đơn hàng của tôi có vấn đề. Tôi phải làm gì?",
   "Message us on WhatsApp with your order number and a photo.": "Nhắn cho chúng tôi qua WhatsApp kèm số đơn hàng và ảnh.",
   "Where can I find ingredients and allergens?": "Tôi tìm thành phần và chất gây dị ứng ở đâu?",
@@ -960,15 +959,12 @@
   "Other countries": "Các nước khác",
   "Order from your distributor": "Đặt qua nhà phân phối của bạn",
   "Returns": "Đổi trả",
-  "You can return a product that is defective or of low quality.": "Bạn có thể trả lại sản phẩm bị lỗi hoặc kém chất lượng.",
-  "Contact us within 7 days of receiving it.": "Liên hệ trong vòng 7 ngày kể từ khi nhận.",
   "The pack is unopened and in its original condition.": "Túi còn nguyên chưa mở và ở tình trạng ban đầu.",
   "How to do it": "Cách thực hiện",
   "Send your order number and a photo of the problem.": "Gửi số đơn hàng và ảnh chụp vấn đề.",
   "We check it and agree the next step with you.": "Chúng tôi kiểm tra và thống nhất bước tiếp theo với bạn.",
   "Wrong or damaged order?": "Đơn hàng sai hoặc hư hỏng?",
   "Send us your order number and a photo as soon as you notice it.": "Gửi cho chúng tôi số đơn hàng và ảnh ngay khi bạn phát hiện.",
-  "Next-day delivery in the UAE, free from AED 200. How to return a product within 7 days.": "Giao hôm sau tại UAE, miễn phí từ 200 AED. Cách trả lại sản phẩm trong 7 ngày.",
   "Ready amounts": "Số lượng có sẵn",
   "1 pouch": "1 túi",
   "1 pack": "1 hộp",
@@ -1311,6 +1307,11 @@
   "AED 15 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "15 AED mỗi đơn trên toàn UAE. Miễn phí khi giá trị sản phẩm trong đơn từ 200 AED.",
   "UAE delivery AED 15, free on product orders from AED 200.": "Giao hàng tại UAE 15 AED, miễn phí cho đơn sản phẩm từ 200 AED.",
   "UAE delivery AED 15, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "Giao hàng tại UAE 15 AED, miễn phí cho đơn sản phẩm từ 200 AED. Đơn đặt trong tuần được giao hôm sau, đơn cuối tuần giao trong 1 đến 2 ngày.",
-  "AED 15 per order": "15 AED mỗi đơn"
+  "AED 15 per order": "15 AED mỗi đơn",
+  "Yes, any product within 14 days of receiving it, if the pack is unopened and in its original condition. Return delivery is paid by you, unless the product is defective.": "Có, mọi sản phẩm trong vòng 14 ngày kể từ khi nhận, nếu bao bì chưa mở và còn nguyên trạng. Bạn trả phí vận chuyển hoàn hàng, trừ khi sản phẩm bị lỗi.",
+  "You can return any product, not only a defective one.": "Bạn có thể trả lại mọi sản phẩm, không chỉ sản phẩm bị lỗi.",
+  "Contact us within 14 days of receiving it.": "Liên hệ trong vòng 14 ngày kể từ khi nhận.",
+  "Next-day delivery in the UAE, free from AED 200. How to return a product within 14 days.": "Giao hôm sau tại UAE, miễn phí từ 200 AED. Cách trả lại sản phẩm trong 14 ngày.",
+  "Return delivery is paid by you, unless the product is defective.": "Bạn trả phí vận chuyển hoàn hàng, trừ khi sản phẩm bị lỗi."
  }
 }

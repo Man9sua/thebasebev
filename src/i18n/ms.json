@@ -915,7 +915,6 @@
   "When will my order arrive?": "Bila pesanan saya tiba?",
   "The next day for orders placed from Sunday to Friday. Orders placed on Saturday arrive on Monday. Checkout shows the date before you pay.": "Hari berikutnya untuk pesanan dari Ahad hingga Jumaat. Pesanan pada hari Sabtu tiba pada hari Isnin. Tarikh ditunjukkan semasa daftar keluar sebelum anda membayar.",
   "Can I return a product?": "Boleh saya pulangkan produk?",
-  "Yes, if it is defective or of low quality. Contact us within 7 days of receiving it. The pack must be unopened and in its original condition.": "Ya, jika ia rosak atau berkualiti rendah. Hubungi kami dalam 7 hari selepas menerimanya. Pek mesti belum dibuka dan dalam keadaan asal.",
   "Something is wrong with my order. What do I do?": "Ada masalah dengan pesanan saya. Apa perlu dibuat?",
   "Message us on WhatsApp with your order number and a photo.": "Mesej kami di WhatsApp dengan nombor pesanan dan foto.",
   "Where can I find ingredients and allergens?": "Di mana saya boleh cari bahan dan alergen?",
@@ -960,15 +959,12 @@
   "Other countries": "Negara lain",
   "Order from your distributor": "Pesan daripada pengedar anda",
   "Returns": "Pemulangan",
-  "You can return a product that is defective or of low quality.": "Anda boleh memulangkan produk yang rosak atau berkualiti rendah.",
-  "Contact us within 7 days of receiving it.": "Hubungi kami dalam 7 hari selepas menerimanya.",
   "The pack is unopened and in its original condition.": "Pek belum dibuka dan dalam keadaan asal.",
   "How to do it": "Cara melakukannya",
   "Send your order number and a photo of the problem.": "Hantar nombor pesanan dan foto masalah itu.",
   "We check it and agree the next step with you.": "Kami semak dan bersetuju langkah seterusnya dengan anda.",
   "Wrong or damaged order?": "Pesanan salah atau rosak?",
   "Send us your order number and a photo as soon as you notice it.": "Hantar nombor pesanan dan foto sebaik sahaja anda menyedarinya.",
-  "Next-day delivery in the UAE, free from AED 200. How to return a product within 7 days.": "Penghantaran hari berikutnya di UAE, percuma dari AED 200. Cara memulangkan produk dalam 7 hari.",
   "Ready amounts": "Jumlah sedia",
   "1 pouch": "1 pek",
   "1 pack": "1 pek",
@@ -1311,6 +1307,11 @@
   "AED 15 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "AED 15 setiap pesanan ke mana-mana di UAE. Percuma apabila nilai produk dalam pesanan AED 200 atau lebih.",
   "UAE delivery AED 15, free on product orders from AED 200.": "Penghantaran UAE AED 15, percuma untuk pesanan produk dari AED 200.",
   "UAE delivery AED 15, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "Penghantaran UAE AED 15, percuma untuk pesanan produk dari AED 200. Pesanan pada hari bekerja dihantar hari berikutnya, pesanan hujung minggu dalam 1 hingga 2 hari.",
-  "AED 15 per order": "AED 15 setiap pesanan"
+  "AED 15 per order": "AED 15 setiap pesanan",
+  "Yes, any product within 14 days of receiving it, if the pack is unopened and in its original condition. Return delivery is paid by you, unless the product is defective.": "Ya, sebarang produk dalam masa 14 hari selepas diterima, jika pek belum dibuka dan dalam keadaan asal. Kos penghantaran pemulangan ditanggung oleh anda, kecuali jika produk rosak.",
+  "You can return any product, not only a defective one.": "Anda boleh memulangkan sebarang produk, bukan hanya yang rosak.",
+  "Contact us within 14 days of receiving it.": "Hubungi kami dalam 14 hari selepas menerimanya.",
+  "Next-day delivery in the UAE, free from AED 200. How to return a product within 14 days.": "Penghantaran hari berikutnya di UAE, percuma dari AED 200. Cara memulangkan produk dalam 14 hari.",
+  "Return delivery is paid by you, unless the product is defective.": "Kos penghantaran pemulangan ditanggung oleh anda, kecuali jika produk rosak."
  }
 }
