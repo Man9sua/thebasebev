@@ -31,6 +31,7 @@ test("the policy covers what the site actually loads", () => {
   assert.ok(directive("frame-src").includes("https://checkout.stripe.com"));
   assert.ok(directive("connect-src").includes("https://api.stripe.com"));
   assert.ok(directive("frame-src").includes("https://www.youtube-nocookie.com"));
+  assert.ok(directive("frame-src").includes("https://www.google.com"), "Showroom map");
   assert.ok(directive("img-src").includes("https://tile.openstreetmap.org"));
   assert.ok(directive("connect-src").includes("https://nominatim.openstreetmap.org"));
   assert.ok(directive("script-src").includes("https://www.googletagmanager.com"));

@@ -47,7 +47,8 @@ const DIRECTIVES: Record<string, string[]> = {
   "img-src": ["'self'", "data:", "blob:", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, "https://tile.openstreetmap.org", ...ODOO_LIVE_CHAT],
   "font-src": ["'self'", "data:", ...ODOO_LIVE_CHAT],
   "connect-src": ["'self'", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, ...STRIPE, ...OPENSTREETMAP, ...ODOO_LIVE_CHAT, ...ODOO_LIVE_CHAT_SOCKET],
-  "frame-src": ["'self'", ...STRIPE, "https://www.youtube-nocookie.com", ...GOOGLE_TAGS, "https://td.doubleclick.net"],
+  // www.google.com frames the showroom map.
+  "frame-src": ["'self'", ...STRIPE, "https://www.youtube-nocookie.com", "https://www.google.com", ...GOOGLE_TAGS, "https://td.doubleclick.net"],
   "worker-src": ["'self'", "blob:"],
   "media-src": ["'self'", ...ODOO_LIVE_CHAT],
 };
