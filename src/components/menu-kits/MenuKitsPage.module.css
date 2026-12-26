@@ -1,0 +1,56 @@
+.page { --gap: 72px; padding-bottom: var(--gap); }
+html :global(.tbb) .product { margin-top: 32px !important; }
+.product { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); gap: 56px; align-items: start; padding: 40px var(--ds-page-pad) 0; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 24px; border-radius: 6px; background: #f4f4f2; }
+.gallery img { display: block; width: 100%; height: auto; border-radius: 4px; background: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, .08); }
+.cover { grid-column: 1 / -1; width: 62% !important; justify-self: center; }
+.buy { position: sticky; top: 96px; display: flex; flex-direction: column; align-items: flex-start; }
+.kind { margin: 0 0 8px; color: var(--ds-muted); font-size: 14px; font-weight: 600; }
+.buy h1 { margin: 0; }
+html :global(.tbb) .lead { margin: 16px 0 0 !important; font-size: var(--ds-lead); }
+.price { margin: 24px 0 16px; font-size: 32px; font-weight: 700; }
+.price span { margin-left: 8px; color: var(--ds-muted); font-size: 16px; font-weight: 400; }
+.note { margin: 12px 0 0; color: var(--ds-muted); font-size: 14px; }
+.ticks { margin: 28px 0 0; padding: 24px 0 0; border-top: 1px solid var(--ds-line); list-style: none; }
+.ticks li { position: relative; padding: 6px 0 6px 30px; }
+.ticks li::before { content: ""; position: absolute; left: 4px; top: 11px; width: 12px; height: 7px; border-left: 2px solid #000; border-bottom: 2px solid #000; transform: rotate(-45deg); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; border: 1.5px solid #000; border-radius: 6px; font: 600 16px/1.2 var(--ds-font); text-decoration: none !important; cursor: pointer; white-space: nowrap; }
+.btn:focus-visible, .ask:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+.btn:disabled { opacity: .6; cursor: progress; }
+html :global(.tbb) .dark { background: #000; color: #fff !important; }
+html :global(.tbb) .light { background: #fff; color: #000 !important; }
+.buyWrap { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 420px; }
+.buyWrap .btn { width: 100%; }
+.err { font-size: 14px; color: var(--ds-red); }
+.download { margin: 24px var(--ds-page-pad) 0; padding: 32px; border-radius: 6px; background: #eaf5ec; scroll-margin-top: 120px; }
+.download h2 { margin: 0 0 8px; }
+.download p { margin: 0 0 20px; }
+.section { padding: var(--gap) var(--ds-page-pad) 0; scroll-margin-top: 100px; }
+.section h2 { margin: 0; }
+.sub { margin: 12px 0 0; max-width: 720px; color: #333; }
+.link { font-weight: 600; text-decoration: underline !important; text-underline-offset: 4px; }
+.drinks { columns: 3; column-gap: 32px; margin: 24px 0 0; padding-left: 22px; }
+.drinks li { padding: 6px 0; break-inside: avoid; }
+.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.kit { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--ds-line); border-radius: 6px; background: #fff; }
+.kit img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+.kitBody { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; }
+.kitBody h3 { margin: 0; font-size: 18px; }
+.kitBody p { margin: 0 0 auto; color: #333; font-size: 15px; }
+.soon { color: var(--ds-muted); font-size: 13px; font-weight: 600; }
+.ask { color: #000; font-size: 15px; font-weight: 600; text-decoration: underline !important; text-underline-offset: 4px; }
+@media (max-width: 1199px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 899px) {
+  .page { --gap: 56px; }
+  .product { grid-template-columns: 1fr; gap: 28px; padding-top: 20px; }
+  .buy { position: static; }
+  .buyWrap { max-width: none; }
+  html :global(.tbb) .product { margin-top: 12px !important; }
+  .gallery { padding: 16px; gap: 10px; }
+  .page2 { display: none !important; }
+  .cover { width: 46% !important; }
+  .price { margin: 16px 0 12px; }
+  .drinks { columns: 2; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) { .drinks { columns: 1; } .grid { grid-template-columns: 1fr; } }
