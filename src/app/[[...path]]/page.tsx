@@ -23,6 +23,7 @@ import { SEGMENTS } from "@/components/business/segments";
 import { DownloadsPage } from "@/components/business/DownloadsPage";
 import { FactoryPage } from "@/components/business/FactoryPage";
 import { MasterclassesPage } from "@/components/business/MasterclassesPage";
+import { MenuKitsPage } from "@/components/menu-kits/MenuKitsPage";
 import { ChainPlannerPage } from "@/components/business/ChainPlannerPage";
 import { MenuCheckPage } from "@/components/business/MenuCheckPage";
 import { MyMenuPage } from "@/components/business/MyMenuPage";
@@ -362,6 +363,7 @@ const CRUMB_NAMES: Record<string, string> = {
   "/chain-calculator": "Chain calculator",
   "/base-vs-syrup-vs-scratch": "Base, syrup or scratch",
   "/masterclasses": "Masterclasses",
+  "/menu-kits": "Menu kits",
   "/downloads": "Catalogue and specifications",
   "/prices": "Price list",
   "/distributors": "Distributors",
@@ -526,6 +528,7 @@ const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/solutions": { body: (market) => <SolutionsPage market={market} /> },
   "/our-story": { body: () => <StoryPage /> },
   "/masterclasses": { body: () => <MasterclassesPage /> },
+  "/menu-kits": { body: () => <MenuKitsPage /> },
   "/my-menu": { body: () => <MyMenuPage /> },
   "/menu-check": { body: () => <MenuCheckPage /> },
   "/chain-calculator": { body: () => <ChainPlannerPage /> },
