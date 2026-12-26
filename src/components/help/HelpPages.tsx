@@ -77,19 +77,19 @@ export function DeliveryReturnsPage({ lang = "en" }: { lang?: LanguageCode } = {
         <h1>{t("Delivery and returns")}</h1>
         <section id="delivery" className={styles.group} aria-labelledby="delivery-title">
           <h2 id="delivery-title">{t("Delivery in the UAE")}</h2>
-          <dl className={styles.facts}>{DELIVERY.map(([label, value]) => <div key={label}><dt>{t(label)}</dt><dd>{t(value)}</dd></div>)}<div><dt>{t("Other countries")}</dt><dd><SiteLink href="/find-your-distributor">{t("Order from your distributor")}</SiteLink></dd></div></dl>
+          <dl className={styles.factCards}>{DELIVERY.map(([label, value]) => <div key={label}><dt>{t(label)}</dt><dd>{t(value)}</dd></div>)}<div><dt>{t("Other countries")}</dt><dd><SiteLink href="/find-your-distributor">{t("Order from your distributor")}</SiteLink></dd></div></dl>
         </section>
         <section id="returns" className={styles.group} aria-labelledby="returns-title">
           <h2 id="returns-title">{t("Returns")}</h2>
-          <div className={styles.text}>
-            <p>{t("You can return any product, not only a defective one.")}</p>
-            <ul>
+          <div className={`${styles.text} ${styles.boxed}`}>
+            <p className={styles.lead}>{t("You can return any product, not only a defective one.")}</p>
+            <ul className={styles.conditions}>
               <li>{t(`Contact us within ${RETURN_DAYS} days of receiving it.`)}</li>
               <li>{t("The pack is unopened and in its original condition.")}</li>
               <li>{t("Return delivery is paid by you, unless the product is defective.")}</li>
             </ul>
             <h3>{t("How to do it")}</h3>
-            <ol>
+            <ol className={styles.steps}>
               <li>{writeBefore}<a href={RETURN_MESSAGE} target="_blank" rel="noopener noreferrer" dir="ltr">{SITE_FACTS.phones.sales.label}</a>{writeMiddle}<a href={`tel:${SITE_FACTS.phones.office.e164}`} dir="ltr">{SITE_FACTS.phones.office.label}</a>{writeAfter}</li>
               <li>{t("Send your order number and a photo of the problem.")}</li>
               <li>{t("We check it and agree the next step with you.")}</li>

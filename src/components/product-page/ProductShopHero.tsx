@@ -13,11 +13,13 @@ import { Calendar, Mail, WhatsAppIcon } from "@/components/site/Icons";
 import styles from "./ProductShopHero.module.css";
 import { UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-terms";
 
-export function ProductShopHero({ slug, title, lead, specification }: {
+export function ProductShopHero({ slug, title, lead, specification, scene }: {
   slug: string;
   title: ReactNode;
   lead: ReactNode;
   specification?: string;
+  /** A campaign photo instead of the pack on a line colour. */
+  scene?: { src: string; srcSet?: string; alt: string };
 }) {
   const product = getShopProduct(slug);
   const country = useCountryCode();
@@ -29,15 +31,18 @@ export function ProductShopHero({ slug, title, lead, specification }: {
   const whatsapp = `${marketContacts(country).whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I have a question about ${product.name}.\nhttps://thebasebev.com/${country.toLowerCase()}${product.route}?utm_source=whatsapp&utm_medium=line_hero`)}`;
 
   return (
-    <section className={styles.hero} aria-labelledby="product-title" data-product-shop-hero={slug}
+    <section className={`${styles.hero} ${scene ? styles.sceneHero : ""}`} aria-labelledby="product-title" data-product-shop-hero={slug}
       style={{ "--line": `var(--line-${slug})`, "--line-ink": `var(--line-${slug}-ink, var(--ds-ink))` } as CSSProperties}>
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
         <SiteLink href="/">Home</SiteLink><span aria-hidden="true">›</span>
         <SiteLink href="/shop">Products</SiteLink><span aria-hidden="true">›</span>
         <SiteLink href={product.route} aria-current="page">{product.name}</SiteLink>
       </nav>
-      <div className={`${styles.mainPhoto} ${hero?.photo ? styles.drinkPhoto : ""}`}>
-        {hero?.photo
+      <div className={`${styles.mainPhoto} ${scene ? styles.scenePhoto : hero?.photo ? styles.drinkPhoto : ""}`}>
+        {scene
+          // eslint-disable-next-line @next/next/no-img-element -- pre-sized campaign photo
+          ? <img src={scene.src} srcSet={scene.srcSet} sizes="(max-width: 767px) 92vw, 46vw" alt={scene.alt} fetchPriority="high" decoding="async" />
+          : hero?.photo
           // eslint-disable-next-line @next/next/no-img-element -- pre-sized drink cutout (unoptimized export)
           ? <img src={hero.photo} alt={`${product.name} drink`} fetchPriority="high" decoding="async" />
           : <ProductPackshot slug={slug} sizes="(max-width: 767px) min(76vw, 350px), (max-width: 1440px) 32vw, 500px" eager />}

@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { COMPANY } from "@/lib/site-config";
 import { publicPath } from "@/lib/site-paths";
 import { SiteLink } from "@/components/site/SiteLink";
+
+// Applications go to the general inbox, not to sales.
+const CAREERS_EMAIL = "info@thebasebev.com";
 import styles from "./CareersSection.module.css";
 
 const AREAS = ["R&D and lab", "Production", "Sales and distribution", "Marketing", "Supply chain"] as const;
@@ -19,7 +21,7 @@ export function CareersSection({ standalone = false }: { standalone?: boolean })
         <div className={styles.copy}>
           <Heading id="careers-title">Build The Base with us</Heading>
           <p>We are growing across 26 countries and looking for technologists, production specialists, sales and supply chain people who want to build a global ingredient brand from Dubai.</p>
-          <a href={`${COMPANY.emailHref}?subject=Careers`}>{COMPANY.email}</a>
+          <a href={`mailto:${CAREERS_EMAIL}?subject=Careers`}>{CAREERS_EMAIL}</a>
         </div>
         <form id="form909008440" className={`t-form js-form-proccess ${styles.form}`} data-success-url={publicPath("/thank-you-form")}>
           <input type="hidden" name="tildaspec-formname" value="Join Our Team" />
@@ -36,8 +38,8 @@ export function CareersSection({ standalone = false }: { standalone?: boolean })
             </fieldset>
             <div className={`${styles.full} ${styles.upload}`}>
               <span>CV</span>
-              <a className={styles.uploadButton} href={`${COMPANY.emailHref}?subject=Careers%20application`}>Email your CV</a>
-              <p className={styles.cvNote}>After sending this form, email your PDF CV to {COMPANY.email}.</p>
+              <a className={styles.uploadButton} href={`mailto:${CAREERS_EMAIL}?subject=Careers%20application`}>Email your CV</a>
+              <p className={styles.cvNote}>After sending this form, email your PDF CV to {CAREERS_EMAIL}.</p>
             </div>
             <label className={`${styles.full} ${styles.message}`}><span>A few words about you</span><textarea rows={4} placeholder="What you do best and why The Base." value={message} onChange={(event) => setMessage(event.target.value)} /></label>
             <div className={`js-errorbox-all t-form__errorbox-wrapper ${styles.full} ${styles.error}`} style={{ display: "none" }} role="alert"><span className="js-rule-error js-rule-error-all" /></div>

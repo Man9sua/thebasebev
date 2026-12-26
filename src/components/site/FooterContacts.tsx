@@ -27,8 +27,8 @@ export function FooterContacts({ className, text }: { className?: string; text?:
   const phones = local
     ? [{ href: `tel:${contacts.phone.e164}`, label: contacts.phone.label }]
     : [
-        { href: COMPANY.phoneHref, label: SITE_FACTS.phones.sales.label },
-        { href: COMPANY.exportPhoneHref, label: text ? `${text.export} \u2066${SITE_FACTS.phones.export.label}\u2069` : `Export ${SITE_FACTS.phones.export.label}` },
+        { href: COMPANY.phoneHref, label: `${SITE_FACTS.phones.sales.label} UAE` },
+        { href: COMPANY.exportPhoneHref, label: text ? `\u2066${SITE_FACTS.phones.export.label}\u2069 ${text.export}` : `${SITE_FACTS.phones.export.label} Export` },
       ];
 
   return (
