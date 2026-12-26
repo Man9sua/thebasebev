@@ -522,8 +522,8 @@ test("public prices are variant-specific; samples remain free and delivery carri
   const samples = getShopQuote({ ...input, kind: "samples" });
   assert.equal(samples.ready, true);
   assert.equal(samples.subtotal, 0);
-  assert.equal(samples.shipping, 3000);
-  assert.equal(samples.total, 3150);
+  assert.equal(samples.shipping, 1429);
+  assert.equal(samples.total, 1500);
 });
 
 test("a known public total never enables Stripe before the order receiver is ready", async () => {
@@ -558,11 +558,11 @@ test("approved UAE checkout taxes goods and delivery", async () => {
   assert.equal(response.status, 201);
   assert.deepEqual(params?.line_items?.map(line => line.price_data?.unit_amount), [2800]);
   assert.deepEqual(params?.line_items?.map(line => line.tax_rates), [["txr_fixture"]]);
-  assert.equal(params?.metadata?.tb_vat, "430");
-  assert.equal(params?.metadata?.tb_total, "9030");
-  // Delivery AED 30 plus its 5% VAT travels as one shipping option, so the Stripe total stays AED 90.30.
-  assert.equal(params?.shipping_options?.[0]?.shipping_rate_data?.fixed_amount?.amount, 3150);
-  assert.equal(params?.metadata?.tb_shipping_vat, "150");
+  assert.equal(params?.metadata?.tb_vat, "351");
+  assert.equal(params?.metadata?.tb_total, "7380");
+  // Delivery AED 14.29 plus its 5% VAT travels as one AED 15 shipping option, so the Stripe total stays AED 73.80.
+  assert.equal(params?.shipping_options?.[0]?.shipping_rate_data?.fixed_amount?.amount, 1500);
+  assert.equal(params?.metadata?.tb_shipping_vat, "71");
 });
 
 test("consent is required before creating any checkout session", async () => {

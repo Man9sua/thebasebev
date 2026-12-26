@@ -15,7 +15,7 @@ A third path, "Bank transfer on invoice", appears only with "I need a tax invoic
 - `custom_text.submit`: "Next working day delivery in the UAE. Free from AED 200".
 - No `payment_method_types`, so wallets and Link follow the Dashboard.
 - Goods: line items named "Matcha Classic, 500 g" with the pack photo (`product_data.images`), 5% VAT tax rate.
-- Delivery: one `shipping_options` rate, Standard AED 30 or free from AED 200 of products with VAT (AED 190.48 excl. VAT). Stripe cannot attach a manual tax rate to shipping, so the rate amount includes its 5% VAT (AED 31.50). Totals equal the server quote; Odoo receives the same snapshot as before, delivery line included.
+- Delivery: one `shipping_options` rate, Standard AED 15 with VAT or free from AED 200 of products with VAT (AED 190.48 excl. VAT). Stripe cannot attach a manual tax rate to shipping, so the rate amount includes its 5% VAT (AED 31.50). Totals equal the server quote; Odoo receives the same snapshot as before, delivery line included.
 - `expires_at`: 1 hour. Return URL: `/ae/order/thanks?session_id={CHECKOUT_SESSION_ID}`.
 - Branding is set in the Stripe Dashboard and is not touched in code.
 

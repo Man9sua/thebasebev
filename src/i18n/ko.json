@@ -201,7 +201,6 @@
   "Are your products certified?": "제품에 인증이 있나요?",
   "Yes. Products are Halal, HACCP and ISO 22000 certified.": "네. 제품은 Halal, HACCP, ISO 22000 인증을 받았습니다.",
   "How much is delivery in the UAE?": "UAE 내 배송비는 얼마인가요?",
-  "AED 30 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "UAE 전 지역 주문당 AED 30입니다. 주문 상품 금액이 AED 200 이상이면 무료입니다.",
   "Do you deliver outside the UAE?": "UAE 외 지역에도 배송하나요?",
   "Online orders are delivered in the UAE only. In other countries you can buy from our distributors.": "온라인 주문은 UAE 내에서만 배송됩니다. 다른 국가에서는 유통 파트너를 통해 구매할 수 있습니다.",
   "Before you order": "주문 전에",
@@ -300,7 +299,6 @@
   "Add to cart": "장바구니에 담기",
   "Buy now": "바로 구매",
   "Find your distributor": "유통 파트너 찾기",
-  "UAE delivery AED 30, free on product orders from AED 200.": "UAE 배송비 AED 30, 상품 금액 AED 200 이상 주문 시 무료.",
   "{n} more flavours": "그 외 {n}가지 맛",
   "Get price": "가격 문의",
   "How to make one cup": "한 잔 만드는 법",
@@ -309,7 +307,6 @@
   "Describe your flavour": "원하는 맛 설명하기",
   "Your flavour": "원하는 맛",
   "How fast is delivery?": "배송은 얼마나 빠른가요?",
-  "UAE delivery AED 30, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "UAE 배송비 AED 30, 상품 금액 AED 200 이상 주문 시 무료. 평일 주문은 다음 날, 주말 주문은 1~2일 안에 배송됩니다.",
   "Can I taste it first?": "먼저 맛볼 수 있나요?",
   "Yes. Samples are free. Or come to our showroom in Al Quoz Industrial Area 2, Dubai: Mon to Sat 9:00 to 18:00, Sunday closed.": "네. 샘플은 무료입니다. 또는 두바이 Al Quoz Industrial Area 2에 있는 쇼룸으로 오세요: 월~토 9:00~18:00, 일요일 휴무.",
   "What is in one serving?": "한 번 제공량에는 무엇이 들어 있나요?",
@@ -950,7 +947,6 @@
   "The full rules are in section 18 of our {terms}.": "전체 규정은 {terms} 제18조에 있습니다.",
   "Delivery in the UAE": "UAE 내 배송",
   "Price": "가격",
-  "AED 30 per order": "주문당 AED 30",
   "Free delivery": "무료 배송",
   "When the products in your order come to AED 200 or more": "주문 상품 금액이 AED 200 이상일 때",
   "Ordered Sunday to Friday": "일요일~금요일 주문",
@@ -1311,6 +1307,10 @@
   "Doses for one serving.": "1인분 기준 용량.",
   "Does it clump?": "뭉치나요?",
   "No. It dissolves straight in milk, no sifting.": "아니요. 체에 거르지 않아도 우유에 바로 녹습니다.",
-  "Matcha is green tea leaves milled to a fine powder. Our latte base mixes it with creamer and sugar, so the barista adds only milk.": "말차는 녹차 잎을 곱게 간 가루입니다. 저희 라테 베이스는 크리머와 설탕을 섞어 두어 바리스타는 우유만 넣으면 됩니다."
+  "Matcha is green tea leaves milled to a fine powder. Our latte base mixes it with creamer and sugar, so the barista adds only milk.": "말차는 녹차 잎을 곱게 간 가루입니다. 저희 라테 베이스는 크리머와 설탕을 섞어 두어 바리스타는 우유만 넣으면 됩니다.",
+  "AED 15 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "UAE 전 지역 주문당 AED 15입니다. 주문 상품 금액이 AED 200 이상이면 무료입니다.",
+  "UAE delivery AED 15, free on product orders from AED 200.": "UAE 배송비 AED 15, 상품 금액 AED 200 이상 주문 시 무료.",
+  "UAE delivery AED 15, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "UAE 배송비 AED 15, 상품 금액 AED 200 이상 주문 시 무료. 평일 주문은 다음 날, 주말 주문은 1~2일 안에 배송됩니다.",
+  "AED 15 per order": "주문당 AED 15"
  }
 }

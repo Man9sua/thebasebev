@@ -201,7 +201,6 @@
   "Are your products certified?": "Sản phẩm có chứng nhận không?",
   "Yes. Products are Halal, HACCP and ISO 22000 certified.": "Có. Sản phẩm đạt chứng nhận Halal, HACCP và ISO 22000.",
   "How much is delivery in the UAE?": "Phí giao hàng tại UAE là bao nhiêu?",
-  "AED 30 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "30 AED mỗi đơn trên toàn UAE. Miễn phí khi giá trị sản phẩm trong đơn từ 200 AED.",
   "Do you deliver outside the UAE?": "Có giao hàng ngoài UAE không?",
   "Online orders are delivered in the UAE only. In other countries you can buy from our distributors.": "Đơn hàng trực tuyến chỉ giao trong UAE. Ở các nước khác, bạn có thể mua từ nhà phân phối của chúng tôi.",
   "Before you order": "Trước khi đặt hàng",
@@ -300,7 +299,6 @@
   "Add to cart": "Thêm vào giỏ",
   "Buy now": "Mua ngay",
   "Find your distributor": "Tìm nhà phân phối",
-  "UAE delivery AED 30, free on product orders from AED 200.": "Giao hàng tại UAE 30 AED, miễn phí cho đơn sản phẩm từ 200 AED.",
   "{n} more flavours": "Thêm {n} hương vị",
   "Get price": "Nhận báo giá",
   "How to make one cup": "Cách pha một cốc",
@@ -309,7 +307,6 @@
   "Describe your flavour": "Mô tả hương vị của bạn",
   "Your flavour": "Hương vị của bạn",
   "How fast is delivery?": "Giao hàng nhanh thế nào?",
-  "UAE delivery AED 30, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "Giao hàng tại UAE 30 AED, miễn phí cho đơn sản phẩm từ 200 AED. Đơn đặt trong tuần được giao hôm sau, đơn cuối tuần giao trong 1 đến 2 ngày.",
   "Can I taste it first?": "Tôi có thể nếm thử trước không?",
   "Yes. Samples are free. Or come to our showroom in Al Quoz Industrial Area 2, Dubai: Mon to Sat 9:00 to 18:00, Sunday closed.": "Có. Mẫu thử miễn phí. Hoặc ghé showroom của chúng tôi tại Al Quoz Industrial Area 2, Dubai: thứ Hai đến thứ Bảy 9:00 đến 18:00, Chủ nhật nghỉ.",
   "What is in one serving?": "Một khẩu phần có gì?",
@@ -950,7 +947,6 @@
   "The full rules are in section 18 of our {terms}.": "Quy định đầy đủ nằm ở mục 18 trong {terms} của chúng tôi.",
   "Delivery in the UAE": "Giao hàng tại UAE",
   "Price": "Giá",
-  "AED 30 per order": "30 AED mỗi đơn",
   "Free delivery": "Miễn phí giao hàng",
   "When the products in your order come to AED 200 or more": "Khi giá trị sản phẩm trong đơn từ 200 AED",
   "Ordered Sunday to Friday": "Đặt từ Chủ nhật đến thứ Sáu",
@@ -1311,6 +1307,10 @@
   "Doses for one serving.": "Định lượng cho một phần.",
   "Does it clump?": "Có bị vón cục không?",
   "No. It dissolves straight in milk, no sifting.": "Không. Bột tan thẳng trong sữa, không cần rây.",
-  "Matcha is green tea leaves milled to a fine powder. Our latte base mixes it with creamer and sugar, so the barista adds only milk.": "Matcha là lá trà xanh xay thành bột mịn. Bột nền latte của chúng tôi trộn matcha với bột kem và đường, barista chỉ cần thêm sữa."
+  "Matcha is green tea leaves milled to a fine powder. Our latte base mixes it with creamer and sugar, so the barista adds only milk.": "Matcha là lá trà xanh xay thành bột mịn. Bột nền latte của chúng tôi trộn matcha với bột kem và đường, barista chỉ cần thêm sữa.",
+  "AED 15 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "15 AED mỗi đơn trên toàn UAE. Miễn phí khi giá trị sản phẩm trong đơn từ 200 AED.",
+  "UAE delivery AED 15, free on product orders from AED 200.": "Giao hàng tại UAE 15 AED, miễn phí cho đơn sản phẩm từ 200 AED.",
+  "UAE delivery AED 15, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "Giao hàng tại UAE 15 AED, miễn phí cho đơn sản phẩm từ 200 AED. Đơn đặt trong tuần được giao hôm sau, đơn cuối tuần giao trong 1 đến 2 ngày.",
+  "AED 15 per order": "15 AED mỗi đơn"
  }
 }

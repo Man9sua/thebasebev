@@ -39,9 +39,9 @@ test("Live checkout uses approved AED goods, one taxed delivery and its own retu
   assert.equal(response.status, 201);
   assert.equal((await response.json()).checkout.testMode, false);
   assert.equal(captured?.metadata?.integration, "the_base_shop_live");
-  assert.equal(captured?.metadata?.tb_total, "9030");
+  assert.equal(captured?.metadata?.tb_total, "7380");
   assert.deepEqual(captured?.line_items?.map(line => line.price_data?.unit_amount), [2800]);
-  assert.equal(captured?.shipping_options?.[0]?.shipping_rate_data?.fixed_amount?.amount, 3150, "One delivery, VAT included");
+  assert.equal(captured?.shipping_options?.[0]?.shipping_rate_data?.fixed_amount?.amount, 1500, "One delivery, VAT included");
   assert.equal(captured?.success_url, LIVE_ORIGIN + "/ae/order/thanks?session_id={CHECKOUT_SESSION_ID}");
   assert.equal(captured?.adaptive_pricing?.enabled, false);
   assert.equal(captured?.invoice_creation?.enabled, false);

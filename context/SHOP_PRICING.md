@@ -11,9 +11,9 @@ The workbook has 247 price rows. `src/data/shop-prices.json` maps 89 of the 132 
 
 | Selection | Delivery before VAT |
 | --- | ---: |
-| Paid goods below AED 190.48 before VAT (AED 200 with VAT), with or without samples | AED 30 |
+| Paid goods below AED 190.48 before VAT (AED 200 with VAT), with or without samples | AED 14.29 (AED 15 with VAT) |
 | Paid goods at or above AED 190.48 before VAT (AED 200 with VAT), with or without samples | Free |
-| Samples only, known parcel weight up to 5 kg inclusive | AED 30 |
+| Samples only, known parcel weight up to 5 kg inclusive | AED 14.29 (AED 15 with VAT) |
 | Samples only, unknown weight or above 5 kg | Quote required |
 | Outside UAE or an unapproved express method | Quote required |
 
@@ -21,7 +21,7 @@ VAT is 5% additional on paid goods and non-free delivery. Free samples contribut
 
 Orders placed on weekdays are delivered the next day. Weekend orders are delivered in 1–2 days. No calendar date, cutoff time or weekend definition is inferred.
 
-Examples: AED 180 in goods + AED 30 delivery + AED 10.50 VAT = AED 220.50. AED 190.48 in goods + free delivery + AED 9.52 VAT = AED 200. A sample-only parcel within 5 kg is AED 31.50 including VAT.
+Examples: AED 180 in goods + AED 14.29 delivery + AED 9.71 VAT = AED 204. Delivery was AED 30 before VAT until 26 Dec 2026. AED 190.48 in goods + free delivery + AED 9.52 VAT = AED 200. A sample-only parcel within 5 kg is AED 15 including VAT.
 
 ## Payment readiness
 

@@ -20,9 +20,9 @@ Stripe line items. Both baskets share only the transport bounds in `shop-limits.
 - The owner supplied `BaseBev_Master_Price_List_to_01.09.2026 (1).xlsx` and
   confirmed 5% VAT is additional. 89 product/flavour/pack prices are mapped;
   43 site variants remain unresolved and use the quotation path. See `context/SHOP_PRICING.md`.
-- UAE delivery is AED 30 before VAT, free for paid goods from AED 200 with VAT, which is AED 190.48 before VAT (since 26 Dec 2026; AED 500 before VAT until then).
-  Goods and free samples share one delivery. Sample-only parcels cost AED 30
-  before VAT through 5 kg; unknown weights and heavier parcels require a quote.
+- UAE delivery is AED 15 with VAT (AED 14.29 before VAT; AED 30 before VAT until 26 Dec 2026), free for paid goods from AED 200 with VAT, which is AED 190.48 before VAT (since 26 Dec 2026; AED 500 before VAT until then).
+  Goods and free samples share one delivery. Sample-only parcels cost AED 15
+  with VAT through 5 kg; unknown weights and heavier parcels require a quote.
 - Weekday orders are delivered the next day; weekend orders in 1–2 days.
 - Staging accepts Stripe Test Mode only. A manual exclusive 5% UAE VAT rate is
   configured. Goods and delivery use that rate; sample lines remain zero-priced.

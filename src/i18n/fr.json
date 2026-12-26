@@ -201,7 +201,6 @@
   "Are your products certified?": "Vos produits sont-ils certifiés ?",
   "Yes. Products are Halal, HACCP and ISO 22000 certified.": "Oui. Les produits sont certifiés Halal, HACCP et ISO 22000.",
   "How much is delivery in the UAE?": "Combien coûte la livraison aux EAU ?",
-  "AED 30 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "30 AED par commande partout aux EAU. Gratuite dès que les produits de votre commande atteignent 200 AED.",
   "Do you deliver outside the UAE?": "Livrez-vous hors des EAU ?",
   "Online orders are delivered in the UAE only. In other countries you can buy from our distributors.": "Les commandes en ligne sont livrées uniquement aux EAU. Dans les autres pays, vous pouvez acheter auprès de nos distributeurs.",
   "Before you order": "Avant de commander",
@@ -300,7 +299,6 @@
   "Add to cart": "Ajouter au panier",
   "Buy now": "Acheter maintenant",
   "Find your distributor": "Trouver votre distributeur",
-  "UAE delivery AED 30, free on product orders from AED 200.": "Livraison aux EAU 30 AED, gratuite dès 200 AED de produits.",
   "{n} more flavours": "{n} saveurs de plus",
   "Get price": "Obtenir le prix",
   "How to make one cup": "Comment préparer une tasse",
@@ -309,7 +307,6 @@
   "Describe your flavour": "Décrivez votre saveur",
   "Your flavour": "Votre saveur",
   "How fast is delivery?": "Quel est le délai de livraison ?",
-  "UAE delivery AED 30, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "Livraison aux EAU 30 AED, gratuite dès 200 AED de produits. Les commandes passées en semaine sont livrées le lendemain, celles du week-end en 1 à 2 jours.",
   "Can I taste it first?": "Puis-je goûter avant ?",
   "Yes. Samples are free. Or come to our showroom in Al Quoz Industrial Area 2, Dubai: Mon to Sat 9:00 to 18:00, Sunday closed.": "Oui. Les échantillons sont gratuits. Ou venez dans notre showroom à Al Quoz Industrial Area 2, Dubaï : du lundi au samedi de 9h00 à 18h00, fermé le dimanche.",
   "What is in one serving?": "Que contient une portion ?",
@@ -950,7 +947,6 @@
   "The full rules are in section 18 of our {terms}.": "Les règles complètes figurent à la section 18 de nos {terms}.",
   "Delivery in the UAE": "Livraison aux EAU",
   "Price": "Prix",
-  "AED 30 per order": "30 AED par commande",
   "Free delivery": "Livraison gratuite",
   "When the products in your order come to AED 200 or more": "Dès que les produits de votre commande atteignent 200 AED",
   "Ordered Sunday to Friday": "Commandé du dimanche au vendredi",
@@ -1311,6 +1307,10 @@
   "Doses for one serving.": "Doses pour une portion.",
   "Does it clump?": "Fait-elle des grumeaux ?",
   "No. It dissolves straight in milk, no sifting.": "Non. Elle se dissout directement dans le lait, sans tamisage.",
-  "Matcha is green tea leaves milled to a fine powder. Our latte base mixes it with creamer and sugar, so the barista adds only milk.": "Le matcha, ce sont des feuilles de thé vert moulues en poudre fine. Notre base latte le mélange à de la crème en poudre et du sucre : le barista n'ajoute que le lait."
+  "Matcha is green tea leaves milled to a fine powder. Our latte base mixes it with creamer and sugar, so the barista adds only milk.": "Le matcha, ce sont des feuilles de thé vert moulues en poudre fine. Notre base latte le mélange à de la crème en poudre et du sucre : le barista n'ajoute que le lait.",
+  "AED 15 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "15 AED par commande partout aux EAU. Gratuite dès que les produits de votre commande atteignent 200 AED.",
+  "UAE delivery AED 15, free on product orders from AED 200.": "Livraison aux EAU 15 AED, gratuite dès 200 AED de produits.",
+  "UAE delivery AED 15, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "Livraison aux EAU 15 AED, gratuite dès 200 AED de produits. Les commandes passées en semaine sont livrées le lendemain, celles du week-end en 1 à 2 jours.",
+  "AED 15 per order": "15 AED par commande"
  }
 }

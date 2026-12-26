@@ -201,7 +201,6 @@
   "Are your products certified?": "Есть ли у продукции сертификаты?",
   "Yes. Products are Halal, HACCP and ISO 22000 certified.": "Да. Продукция сертифицирована по Halal, HACCP и ISO 22000.",
   "How much is delivery in the UAE?": "Сколько стоит доставка по ОАЭ?",
-  "AED 30 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "AED 30 за заказ в любую точку ОАЭ. Бесплатно, если товаров в заказе на AED 200 и больше.",
   "Do you deliver outside the UAE?": "Доставляете ли вы за пределы ОАЭ?",
   "Online orders are delivered in the UAE only. In other countries you can buy from our distributors.": "Онлайн-заказы доставляем только по ОАЭ. В других странах продукцию можно купить у наших дистрибьюторов.",
   "Before you order": "Перед заказом",
@@ -300,7 +299,6 @@
   "Add to cart": "В корзину",
   "Buy now": "Купить сейчас",
   "Find your distributor": "Найти дистрибьютора",
-  "UAE delivery AED 30, free on product orders from AED 200.": "Доставка по ОАЭ AED 30, бесплатно при заказе от AED 200.",
   "{n} more flavours": "Ещё вкусов: {n}",
   "Get price": "Узнать цену",
   "How to make one cup": "Как приготовить одну чашку",
@@ -309,7 +307,6 @@
   "Describe your flavour": "Описать вкус",
   "Your flavour": "Ваш вкус",
   "How fast is delivery?": "Как быстро доставляете?",
-  "UAE delivery AED 30, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "Доставка по ОАЭ AED 30, бесплатно при заказе от AED 200. Заказы, сделанные в будни, привозим на следующий день, в выходные за 1–2 дня.",
   "Can I taste it first?": "Можно сначала попробовать?",
   "Yes. Samples are free. Or come to our showroom in Al Quoz Industrial Area 2, Dubai: Mon to Sat 9:00 to 18:00, Sunday closed.": "Да. Образцы бесплатные. Или приезжайте в шоурум: Al Quoz Industrial Area 2, Дубай, Пн–Сб с 9:00 до 18:00, воскресенье выходной.",
   "What is in one serving?": "Что в одной порции?",
@@ -950,7 +947,6 @@
   "The full rules are in section 18 of our {terms}.": "Полные правила в разделе 18 документа «{terms}».",
   "Delivery in the UAE": "Доставка по ОАЭ",
   "Price": "Стоимость",
-  "AED 30 per order": "AED 30 за заказ",
   "Free delivery": "Бесплатная доставка",
   "When the products in your order come to AED 200 or more": "Если товаров в заказе на AED 200 и больше",
   "Ordered Sunday to Friday": "Заказ с воскресенья по пятницу",
@@ -1311,6 +1307,10 @@
   "Doses for one serving.": "Дозировки на одну порцию.",
   "Does it clump?": "Даёт ли комки?",
   "No. It dissolves straight in milk, no sifting.": "Нет. Растворяется прямо в молоке, просеивать не нужно.",
-  "Matcha is green tea leaves milled to a fine powder. Our latte base mixes it with creamer and sugar, so the barista adds only milk.": "Матча это листья зелёного чая, смолотые в тонкий порошок. Наша основа для латте смешивает её с сухими сливками и сахаром, бариста добавляет только молоко."
+  "Matcha is green tea leaves milled to a fine powder. Our latte base mixes it with creamer and sugar, so the barista adds only milk.": "Матча это листья зелёного чая, смолотые в тонкий порошок. Наша основа для латте смешивает её с сухими сливками и сахаром, бариста добавляет только молоко.",
+  "AED 15 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "AED 15 за заказ в любую точку ОАЭ. Бесплатно, если товаров в заказе на AED 200 и больше.",
+  "UAE delivery AED 15, free on product orders from AED 200.": "Доставка по ОАЭ AED 15, бесплатно при заказе от AED 200.",
+  "UAE delivery AED 15, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "Доставка по ОАЭ AED 15, бесплатно при заказе от AED 200. Заказы, сделанные в будни, привозим на следующий день, в выходные за 1–2 дня.",
+  "AED 15 per order": "AED 15 за заказ"
  }
 }

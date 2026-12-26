@@ -201,7 +201,6 @@
   "Are your products certified?": "สินค้าของคุณมีใบรับรองไหม",
   "Yes. Products are Halal, HACCP and ISO 22000 certified.": "มี สินค้าได้รับการรับรอง Halal, HACCP และ ISO 22000",
   "How much is delivery in the UAE?": "ค่าจัดส่งใน UAE เท่าไร",
-  "AED 30 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "30 AED ต่อออร์เดอร์ทั่ว UAE ส่งฟรีเมื่อยอดสินค้าในออร์เดอร์ตั้งแต่ 200 AED ขึ้นไป",
   "Do you deliver outside the UAE?": "ส่งนอก UAE ไหม",
   "Online orders are delivered in the UAE only. In other countries you can buy from our distributors.": "ออร์เดอร์ออนไลน์ส่งเฉพาะใน UAE ในประเทศอื่นคุณซื้อได้จากตัวแทนจำหน่ายของเรา",
   "Before you order": "ก่อนสั่งซื้อ",
@@ -300,7 +299,6 @@
   "Add to cart": "เพิ่มลงตะกร้า",
   "Buy now": "ซื้อเลย",
   "Find your distributor": "หาตัวแทนจำหน่ายของคุณ",
-  "UAE delivery AED 30, free on product orders from AED 200.": "ค่าจัดส่งใน UAE 30 AED ส่งฟรีเมื่อยอดสินค้าตั้งแต่ 200 AED",
   "{n} more flavours": "อีก {n} รสชาติ",
   "Get price": "ขอราคา",
   "How to make one cup": "วิธีทำหนึ่งแก้ว",
@@ -309,7 +307,6 @@
   "Describe your flavour": "อธิบายรสชาติของคุณ",
   "Your flavour": "รสชาติของคุณ",
   "How fast is delivery?": "จัดส่งเร็วแค่ไหน",
-  "UAE delivery AED 30, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "ค่าจัดส่งใน UAE 30 AED ส่งฟรีเมื่อยอดสินค้าตั้งแต่ 200 AED ออร์เดอร์ที่สั่งวันธรรมดาส่งถึงวันถัดไป ออร์เดอร์ช่วงสุดสัปดาห์ส่งภายใน 1 ถึง 2 วัน",
   "Can I taste it first?": "ขอชิมก่อนได้ไหม",
   "Yes. Samples are free. Or come to our showroom in Al Quoz Industrial Area 2, Dubai: Mon to Sat 9:00 to 18:00, Sunday closed.": "ได้ ตัวอย่างฟรี หรือมาที่โชว์รูมของเราที่ Al Quoz Industrial Area 2, Dubai จันทร์ถึงเสาร์ 9:00 ถึง 18:00 ปิดวันอาทิตย์",
   "What is in one serving?": "หนึ่งหน่วยบริโภคมีอะไรบ้าง",
@@ -950,7 +947,6 @@
   "The full rules are in section 18 of our {terms}.": "กฎทั้งหมดอยู่ในข้อ 18 ของ{terms}ของเรา",
   "Delivery in the UAE": "การจัดส่งใน UAE",
   "Price": "ราคา",
-  "AED 30 per order": "30 AED ต่อออร์เดอร์",
   "Free delivery": "ส่งฟรี",
   "When the products in your order come to AED 200 or more": "เมื่อยอดสินค้าในออร์เดอร์ตั้งแต่ 200 AED ขึ้นไป",
   "Ordered Sunday to Friday": "สั่งวันอาทิตย์ถึงวันศุกร์",
@@ -1311,6 +1307,10 @@
   "Doses for one serving.": "ปริมาณสำหรับหนึ่งที่",
   "Does it clump?": "จับตัวเป็นก้อนไหม",
   "No. It dissolves straight in milk, no sifting.": "ไม่ ละลายในนมได้ทันที ไม่ต้องร่อน",
-  "Matcha is green tea leaves milled to a fine powder. Our latte base mixes it with creamer and sugar, so the barista adds only milk.": "มัทฉะคือใบชาเขียวที่บดเป็นผงละเอียด เบสลาเต้ของเราผสมกับครีมเทียมและน้ำตาลแล้ว บาริสต้าเพียงเติมนม"
+  "Matcha is green tea leaves milled to a fine powder. Our latte base mixes it with creamer and sugar, so the barista adds only milk.": "มัทฉะคือใบชาเขียวที่บดเป็นผงละเอียด เบสลาเต้ของเราผสมกับครีมเทียมและน้ำตาลแล้ว บาริสต้าเพียงเติมนม",
+  "AED 15 per order anywhere in the UAE. Free when the products in your order come to AED 200 or more.": "15 AED ต่อออร์เดอร์ทั่ว UAE ส่งฟรีเมื่อยอดสินค้าในออร์เดอร์ตั้งแต่ 200 AED ขึ้นไป",
+  "UAE delivery AED 15, free on product orders from AED 200.": "ค่าจัดส่งใน UAE 15 AED ส่งฟรีเมื่อยอดสินค้าตั้งแต่ 200 AED",
+  "UAE delivery AED 15, free on product orders from AED 200. Orders placed on weekdays are delivered the next day, weekend orders in 1 to 2 days.": "ค่าจัดส่งใน UAE 15 AED ส่งฟรีเมื่อยอดสินค้าตั้งแต่ 200 AED ออร์เดอร์ที่สั่งวันธรรมดาส่งถึงวันถัดไป ออร์เดอร์ช่วงสุดสัปดาห์ส่งภายใน 1 ถึง 2 วัน",
+  "AED 15 per order": "15 AED ต่อออร์เดอร์"
  }
 }
