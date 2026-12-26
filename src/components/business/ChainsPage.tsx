@@ -58,7 +58,7 @@ export function ChainsPage({ market = null }: { market?: string | null } = {}) {
       <section className={base.hero} aria-labelledby="ch-title">
         <div className={base.intro}>
           <h1 id="ch-title">Drink bases for café chains</h1>
-          <p className={base.lead}>We work as the brand barista of your chain: the same cup in every outlet, at a cost you agreed, with documents for your quality team.</p>
+          <p className={base.lead}>The same drink in every outlet, at a cost per cup agreed in advance, with documents for your quality team.</p>
           <div className={base.acts}>
             <PageAnchor route={ROUTE} target="brief" className={`${base.act} ${base.dark}`}>Tell us about your menu</PageAnchor>
             <a href={CATALOGUE_FILE} download className={`${base.act} ${base.light}`}>Download the catalogue</a>
@@ -96,7 +96,7 @@ export function ChainsPage({ market = null }: { market?: string | null } = {}) {
       </section>
 
       <section className={shared.section} aria-labelledby="ch-files">
-        <div className={shared.head}><h2 id="ch-files">Something for everyone who has to say yes</h2></div>
+        <div className={shared.head}><h2 id="ch-files">What each team in your company gets</h2></div>
         <div className={`${base.cards} ${styles.files}`}>
           {team.map((item) => (
             <article key={item.title}>

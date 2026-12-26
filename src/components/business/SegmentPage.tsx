@@ -146,7 +146,7 @@ export function SegmentPage({ segment: data, market = null }: { segment: Segment
           <SiteLink href="/solutions" className={base.more}>More tasks: no espresso machine, less sugar, plant milk</SiteLink>
         </section>
       )}
-      {segment.doubts && <FaqAccordion id={id("doubts")} items={OBJECTIONS} title="Before you put a base on the bar" schema={false} tone="white" />}
+      {segment.doubts && <FaqAccordion id={id("doubts")} items={OBJECTIONS} title="Questions before you start" schema={false} tone="white" />}
       <FaqAccordion id={id("faq")} items={[...segment.faq]} title="Before you write" schemaAlso={segment.doubts ? OBJECTIONS : undefined} />
     </main>
   );

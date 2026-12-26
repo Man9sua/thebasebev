@@ -35,7 +35,7 @@ const TASKS: readonly Task[] = [
     title: "New drinks with nothing new to buy but the base",
     text: `${fromTheBar.length} recipes need only the base, milk or water, ice and, for some, espresso. No blender, no syrups, no fresh fruit: a steam wand and a shaker do the work.`,
     list: names(fromTheBar, 12),
-    links: [["/my-menu", "Tick what stands on your bar"], ["/request-samples", "Get free samples"]],
+    links: [["/my-menu", "Build a menu for my equipment"], ["/request-samples", "Get free samples"]],
   },
   {
     id: "no-machine",
@@ -82,7 +82,7 @@ export function SolutionsPage({ market = null }: { market?: string | null } = {}
     <main id="main" className={`${base.page} ${shared.page} ${styles.downloads}`}>
       <section className={styles.top} aria-labelledby="so-title">
         <h1 id="so-title">Drink solutions for your bar</h1>
-        <p>Start from the task, not from the catalogue. Each answer below comes from our tested recipes.</p>
+        <p>Find your problem below. Each answer comes from our tested recipes.</p>
         <nav className={`${styles.jump} ${styles.tasks}`} aria-label="Tasks">
           {tasks.map((task) => <a key={task.id} href={`#${task.id}`}>{task.title}</a>)}
         </nav>

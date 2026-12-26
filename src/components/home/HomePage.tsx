@@ -261,7 +261,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
         <section className={`${styles.section} ${styles.dark}`} aria-labelledby="rnd-title" data-reveal data-wave>
           <div className={styles.head}>
             <h2 id="rnd-title" className={styles.title}>R&amp;D and private label</h2>
-            <SiteLink href="/rnd#rnd-form" className="ds-btn-primary">Brief our lab</SiteLink>
+            <SiteLink href="/rnd#rnd-form" className="ds-btn-primary">Develop a drink with our lab</SiteLink>
           </div>
           <Timeline items={STEPS} tone="dark" />
         </section>
@@ -290,7 +290,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
 
         {/* Customer reviews go here once real reviews are approved. */}
 
-        <FaqAccordion id="home-doubts" items={OBJECTIONS} title="Before you put a base on the bar" schema={false} />
+        <FaqAccordion id="home-doubts" items={OBJECTIONS} title="Questions before you start" schema={false} />
         <FaqAccordion id="home-faq" items={faq} title="FAQ" tone="white" schemaAlso={OBJECTIONS} />
 
         <section className={`${styles.section} ${styles.paper}`} aria-labelledby="lead-title">
