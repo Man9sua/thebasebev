@@ -363,7 +363,7 @@ const CRUMB_NAMES: Record<string, string> = {
   "/chain-calculator": "Chain calculator",
   "/base-vs-syrup-vs-scratch": "Base, syrup or scratch",
   "/masterclasses": "Masterclasses",
-  "/menu-kits": "Menu kits",
+  "/menu-kits": "Recipe kits",
   "/downloads": "Catalogue and specifications",
   "/prices": "Price list",
   "/distributors": "Distributors",

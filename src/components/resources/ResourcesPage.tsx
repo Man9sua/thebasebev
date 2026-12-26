@@ -63,7 +63,7 @@ export function ResourcesPage() {
           <SiteLink href="/downloads"><h2>Catalogue and specifications</h2><span>Product catalogue, ingredients, allergens and nutrition in PDF</span></SiteLink>
           <SiteLink href="/my-menu"><h2>Recipe cards for your bar</h2><span>Choose your drinks and print the cards or save them as a PDF</span></SiteLink>
           <SiteLink href="/masterclasses"><h2>Masterclasses</h2><span>Free sessions for baristas in Dubai</span></SiteLink>
-          <SiteLink href="/menu-kits"><h2>Menu kits</h2><span>Tech cards for a whole season, PDF</span></SiteLink>
+          <SiteLink href="/menu-kits"><h2>Recipe kits</h2><span>Ready drink menus as a PDF</span></SiteLink>
           <a href="/files/barista-guide.pdf" download><h2>Chef Barista Guide</h2><span>Preparation, dosage and flavour pairing standards. PDF, 6 pages.</span></a>
         </nav>
       </div>
