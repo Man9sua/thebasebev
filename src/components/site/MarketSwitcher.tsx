@@ -35,7 +35,7 @@ export function MarketSwitcher({ className, label = "Market" }: { className?: st
 
   return (
     <span className={[styles.wrap, className].filter(Boolean).join(" ")}>
-      <select name="marketswitcher-select"
+      <select name="market" data-quiet
         className={styles.select}
         value={current}
         // The word "Market" is carried by the label rather than printed beside

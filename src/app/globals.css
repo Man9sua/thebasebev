@@ -79,8 +79,8 @@ form label {
 /* House style: list items start with a hyphen, never a dot (recipes, blog, every page). */
 :where(ul) { list-style-type: "- "; }
 
-/* Drop-downs: one chevron with room from the rounded edge, instead of the browser arrow pressed to the border. */
-select:not([multiple]):not([size]) {
+/* Drop-downs (except the quiet header and footer ones marked data-quiet, which draw their own arrow): one chevron with room from the rounded edge, instead of the browser arrow pressed to the border. */
+select:not([multiple]):not([size]):not([data-quiet]) {
   -webkit-appearance: none;
   appearance: none;
   padding-inline-end: 52px !important;
@@ -89,5 +89,5 @@ select:not([multiple]):not([size]) {
   background-position: right 20px center !important;
   background-size: 16px 16px !important;
 }
-[dir="rtl"] select:not([multiple]):not([size]) { background-position: left 20px center !important; }
-@media print { select:not([multiple]):not([size]) { background-image: none !important; padding-inline-end: 0 !important; } }
+[dir="rtl"] select:not([multiple]):not([size]):not([data-quiet]) { background-position: left 20px center !important; }
+@media print { select:not([multiple]):not([size]):not([data-quiet]) { background-image: none !important; padding-inline-end: 0 !important; } }

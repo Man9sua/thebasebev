@@ -86,7 +86,7 @@ export function LanguageShell({ lang, route, children }: { lang: TranslatedLangu
               <CookieSettingsButton label={CONSENT_TEXT[lang].title} />
             </div>
             <div className={footer.controls}>
-              <LanguageLinks label={t("Language")} />
+              <LanguageSelect className={footer.language} label={t("Language")} />
               <MarketSwitcher label={t("Country")} />
               <CurrencyToggle />
             </div>

@@ -22,13 +22,14 @@ const EVENTS = [
 ] as const;
 
 // Our own photos from the stands. Guests are not shown close up.
+// Each photo leads on to the page where the reader can do the thing it shows.
 const SHOTS = [
-  ["gulfood-stand", "The Base stand at Gulfood in Dubai with visitors at the bar", "Our stand at Gulfood 2026, Dubai"],
-  ["gulfood-bar", "Coffee machine and paper cups at The Base stand", "The bar at the stand: every visitor gets a drink"],
-  ["gulfood-range", "The Base chocolate, chai latte and raf packs on lit shelves", "Part of the range on the stand wall"],
-  ["gulfood-barista", "A barista pours steamed milk into a The Base paper cup", "Drinks are made in front of the guest"],
-  ["coffee-show-barista", "A barista pours a drink in front of shelves with The Base packs", "At World of Coffee Dubai"],
-  ["gulfood-entrance", "Gulfood 2026 sign at the entrance to the exhibition in Dubai", "Gulfood 2026, Dubai"],
+  ["gulfood-stand", "The Base stand at Gulfood in Dubai with visitors at the bar", "Our stand at Gulfood 2026, Dubai", "/distributors", "Become a distributor"],
+  ["gulfood-bar", "Coffee machine and paper cups at The Base stand", "The bar at the stand: every visitor gets a drink", "/request-samples", "Get free samples"],
+  ["gulfood-range", "The Base chocolate, chai latte and raf packs on lit shelves", "Part of the range on the stand wall", "/shop", "See the range"],
+  ["gulfood-barista", "A barista pours steamed milk into a The Base paper cup", "Drinks are made in front of the guest", "/recipes", "Recipes with doses"],
+  ["coffee-show-barista", "A barista pours a drink in front of shelves with The Base packs", "At World of Coffee Dubai", "/masterclasses", "Masterclasses for baristas"],
+  ["gulfood-entrance", "Gulfood 2026 sign at the entrance to the exhibition in Dubai", "Gulfood 2026, Dubai", "/contacts", "Meet the team"],
 ] as const;
 
 export function StoryPage() {
@@ -72,24 +73,30 @@ export function StoryPage() {
       <section className={shared.section} aria-labelledby="st-life">
         <div className={shared.head}><h2 id="st-life">Where to meet us</h2><p>We would rather make you a drink than send a presentation.</p></div>
         <div className={styles.life}>
+          <SiteLink href="/showroom" className={styles.photoLink}>
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized photo */}
             <img src="/images/about/showroom-1312.webp" srcSet="/images/about/showroom-750.webp 750w, /images/about/showroom-1312.webp 1312w" sizes="(max-width: 899px) 100vw, 46vw" width={1312} height={984} alt="The Base showroom in Dubai with a working bar" loading="lazy" decoding="async" />
-            <figcaption>The showroom bar in Al Quoz, Dubai</figcaption>
+            <figcaption>The showroom bar in Al Quoz, Dubai<span className={styles.photoMore}>Book a tasting</span></figcaption>
           </figure>
+          </SiteLink>
+          <SiteLink href="/factory" className={styles.photoLink}>
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized photo */}
             <img src="/images/about/warehouse-1400.webp" srcSet="/images/about/warehouse-960.webp 960w, /images/about/warehouse-1400.webp 1400w" sizes="(max-width: 899px) 100vw, 46vw" width={1400} height={1050} alt="The Base cartons ready to ship from our UAE warehouse" loading="lazy" decoding="async" />
-            <figcaption>Cartons ready to ship from our UAE warehouse</figcaption>
+            <figcaption>Cartons ready to ship from our UAE warehouse<span className={styles.photoMore}>Our factory</span></figcaption>
           </figure>
+          </SiteLink>
         </div>
         <div className={styles.shots}>
-          {SHOTS.map(([file, alt, caption]) => (
-            <figure key={file}>
+          {SHOTS.map(([file, alt, caption, href, more]) => (
+            <SiteLink key={file} href={href} className={styles.photoLink}>
+            <figure>
               {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized photo */}
               <img src={`/images/story/${file}-1200.webp`} srcSet={`/images/story/${file}-640.webp 640w, /images/story/${file}-1200.webp 1200w`} sizes="(max-width: 899px) 50vw, 30vw" width={1200} height={900} alt={alt} loading="lazy" decoding="async" />
-              <figcaption>{caption}</figcaption>
+              <figcaption>{caption}<span className={styles.photoMore}>{more}</span></figcaption>
             </figure>
+            </SiteLink>
           ))}
         </div>
         <div className={shared.table}>

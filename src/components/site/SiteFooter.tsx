@@ -2,7 +2,7 @@ import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton"
 import { DistributorNote } from "@/components/site/DistributorNote";
 import { CurrencyToggle } from "@/components/shop/CurrencyToggle";
 import { FooterContacts } from "@/components/site/FooterContacts";
-import { LanguageLinks } from "@/components/lang/LanguageLinks";
+import { LanguageSelect } from "@/components/lang/LanguageSelect";
 import { MarketSwitcher } from "@/components/site/MarketSwitcher";
 import { BrandMarkStacked } from "@/components/site/BrandMarkStacked";
 import { PaymentMethods } from "@/components/site/PaymentMethods";
@@ -143,7 +143,7 @@ export function SiteFooter() {
             <CookieSettingsButton />
           </div>
           <div className={styles.controls}>
-            <LanguageLinks />
+            <LanguageSelect className={styles.language} />
             <MarketSwitcher />
             <CurrencyToggle />
           </div>

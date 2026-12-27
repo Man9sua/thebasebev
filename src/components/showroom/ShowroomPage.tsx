@@ -148,7 +148,10 @@ export function ShowroomPage({ cupPrice }: { cupPrice: string | null }) {
           <p>{SITE_FACTS.showroom.hoursSentence}. Closed on Sunday.</p>
           <a className="ds-btn-secondary ds-btn-sm" href={SITE_FACTS.showroom.directions} target="_blank" rel="noopener">Get directions</a>
         </div>
-        <iframe className={styles.map} src={MAP_EMBED} title="Map: The Base showroom, Al Quoz Industrial Area 2, Dubai" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+        {/* The frame fills a box of fixed proportions, so the map inside always takes the whole box. */}
+        <div className={styles.map}>
+          <iframe src={MAP_EMBED} width="600" height="450" title="Map: The Base showroom, Al Quoz Industrial Area 2, Dubai" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+        </div>
       </div>
       <div className={styles.bar} data-visible={bar || undefined} inert={!bar} data-fab-avoid>
         <button type="button" onClick={() => {
