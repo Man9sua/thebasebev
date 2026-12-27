@@ -47,7 +47,7 @@ const ARABIC_LAST_MODIFIED = "2026-12-24T00:00:00.000Z";
 // Titles, texts and structure rewritten for UAE searches.
 const SEARCH_UPDATE = "2026-12-24T00:00:00.000Z";
 const searchRoutes = new Set(["/", "/about-us", "/rnd", "/resources", "/resources/tools", "/showroom", "/request-samples", "/certificates", ...PRODUCTS.map((product) => product.route)]);
-const NEW_ROUTES = new Set(["/solutions", "/for-restaurants", "/for-bubble-tea-shops", "/less-sugar", "/horeca", "/our-story", "/prices", "/retail", "/for-coffee-shops", "/for-hotels", "/for-chains", "/factory", "/masterclasses", "/menu-kits", "/downloads", "/my-menu", "/menu-check", "/chain-calculator", "/base-vs-syrup-vs-scratch"]);
+const NEW_ROUTES = new Set(["/solutions", "/for-restaurants", "/for-bubble-tea-shops", "/less-sugar", "/karak-premix", "/private-label-matcha", "/horeca", "/our-story", "/prices", "/retail", "/for-coffee-shops", "/for-hotels", "/for-chains", "/factory", "/masterclasses", "/menu-kits", "/downloads", "/my-menu", "/menu-check", "/chain-calculator", "/base-vs-syrup-vs-scratch"]);
 const updatedRoutes = new Set(["/about-us", "/private-labeling", "/resources", "/sitemap", "/distributors", ...PRODUCTS.map((product) => product.route)]);
 
 /** The hreflang list of a page, the same one its own head prints. */

@@ -80,6 +80,8 @@ const COLUMNS = [
     { label: "Hotels", href: "/for-hotels" },
     { label: "Café chains", href: "/for-chains" },
     { label: "Less sugar", href: "/less-sugar" },
+    { label: "Private label matcha", href: "/private-label-matcha" },
+    { label: "Karak premix", href: "/karak-premix" },
     { label: "Retail", href: "/retail" },
     { label: "Distributors", href: "/distributors" },
     { label: "Private label", href: "/private-labeling" },
