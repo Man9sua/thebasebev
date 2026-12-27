@@ -532,5 +532,29 @@
     "flavor": "Matcha",
     "products": true,
     "samples": true
+  },
+  {
+    "slug": "colour-collection",
+    "flavor": "Butterfly Pea",
+    "products": true,
+    "samples": true
+  },
+  {
+    "slug": "colour-collection",
+    "flavor": "Dragon Fruit",
+    "products": true,
+    "samples": true
+  },
+  {
+    "slug": "colour-collection",
+    "flavor": "Hojicha",
+    "products": true,
+    "samples": true
+  },
+  {
+    "slug": "colour-collection",
+    "flavor": "Ube",
+    "products": true,
+    "samples": true
   }
 ]

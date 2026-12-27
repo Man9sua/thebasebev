@@ -805,6 +805,42 @@
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": null
+    },
+    {
+      "slug": "colour-collection",
+      "flavor": "Butterfly Pea",
+      "sku": "PP-002-f100",
+      "unitAmount": 3990,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "colour-collection",
+      "flavor": "Dragon Fruit",
+      "sku": "PP-003-f100",
+      "unitAmount": 3990,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "colour-collection",
+      "flavor": "Hojicha",
+      "sku": "PP-005-f100",
+      "unitAmount": 3990,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "colour-collection",
+      "flavor": "Ube",
+      "sku": "PP-004-f100",
+      "unitAmount": 3990,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
     }
   ]
 }
