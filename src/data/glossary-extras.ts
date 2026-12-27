@@ -253,4 +253,148 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
       { q: "How long does cold brew keep?", a: "About a week in the fridge, sealed. Keep it clean and cold, since there is no heat to kill bacteria." },
     ],
   },
+
+  // Second batch from the same Search Console export.
+  "menu-engineering": {
+    title: "What Is Menu Engineering? Meaning and Example | The Base",
+    description: "Menu engineering sorts every item by how well it sells and how much it earns, then moves prices and places on the menu so guests pick the profitable ones.",
+    links: [["/menu-check", "Check your drinks menu"], ["/resources/tools", "Count the cost of a cup"]],
+    questions: [
+      { q: "What are the four menu engineering groups?", a: "Stars sell well and earn well. Plowhorses sell well but earn little. Puzzles earn well but sell little. Dogs do neither." },
+      { q: "What do you do with each group?", a: "Keep stars in sight. Raise the price or lower the cost of plowhorses. Rename, move or describe puzzles better. Replace dogs." },
+      { q: "What do you need to start?", a: "Sales per item for a month and the cost of each item, down to the cup and lid." },
+    ],
+  },
+  "landed-cost": {
+    title: "What Is Landed Cost? Meaning and How to Count It | The Base",
+    description: "Landed cost is the full cost of goods at your door: product price, freight, insurance, duty, customs clearance and local delivery, divided per unit.",
+    questions: [
+      { q: "What does landed cost mean?", a: "What one unit really costs you once it is in your warehouse, not only what the supplier invoiced." },
+      { q: "How do you calculate landed cost?", a: "Add product price, freight, insurance, duty and clearance fees, and local delivery, then divide by the number of units." },
+      { q: "Why does landed cost matter for a café?", a: "A cheaper imported product can cost more per cup after freight and duty than one made in the same country." },
+    ],
+  },
+  cif: {
+    title: "CIF Meaning in Shipping: Cost, Insurance, Freight | The Base",
+    description: "CIF means cost, insurance and freight: the seller pays goods, sea freight and insurance to the buyer's port. The buyer pays unloading, duty and delivery.",
+    questions: [
+      { q: "What is the difference between CIF and FOB?", a: "With FOB the buyer pays freight and insurance from the seller's port. With CIF the seller pays them to the buyer's port." },
+      { q: "When does the risk pass to the buyer under CIF?", a: "When the goods are loaded on the ship at the port of origin, even though the seller paid the freight." },
+    ],
+  },
+  hygroscopicity: {
+    title: "What Is Hygroscopicity? Why Powders Absorb Water | The Base",
+    description: "Hygroscopicity is how strongly a powder pulls water from the air. Sugar and milk powders are hygroscopic, so they clump in humid air unless sealed.",
+    questions: [
+      { q: "Why do drink powders go hard in the pack?", a: "They take water from humid air each time the pack is open, and the particles stick together." },
+      { q: "How do you keep a hygroscopic powder dry?", a: "Close the pouch right after dosing, keep it below 25 °C away from the steam wand and dishwasher, and use a dry scoop." },
+    ],
+  },
+  dispersibility: {
+    title: "What Is Dispersibility? Meaning for Drink Powders | The Base",
+    description: "Dispersibility is how fast a powder spreads through a liquid without lumps once it is wet. A well dispersing base mixes into milk in seconds.",
+    questions: [
+      { q: "What is the difference between dispersibility and solubility?", a: "Dispersibility is how evenly the powder spreads when it first meets liquid. Solubility is how much of it finally dissolves." },
+      { q: "Why does a powder form lumps?", a: "The outside of a clump gets wet first and seals the dry powder inside. Adding powder to moving liquid helps." },
+    ],
+  },
+  premiumization: {
+    title: "Premiumization Meaning in Restaurants and Cafés | The Base",
+    description: "Premiumization means a better, pricier version of an item guests already buy, such as a pistachio latte next to a latte, to raise the average check.",
+    questions: [
+      { q: "What does premiumization mean in a restaurant context?", a: "Moving guests to a higher priced version of what they already order: a better ingredient, a topping or a signature build." },
+      { q: "How can a café premiumize without new equipment?", a: "Add a cold foam, a premium flavour such as saffron or pistachio, or a seasonal drink made from bases already on the shelf." },
+    ],
+  },
+  "iso-22000": {
+    title: "What Is ISO 22000? Food Safety Certification | The Base",
+    description: "ISO 22000 is the international standard for food safety management. It covers hazard control (HACCP), hygiene, traceability and recalls across a factory.",
+    links: [["/certificates", "Our certificates"]],
+    questions: [
+      { q: "What is the difference between ISO 22000 and HACCP?", a: "HACCP is the method for finding and controlling hazards. ISO 22000 is a full management system built around it, with audits, records and recall plans." },
+      { q: "Who needs ISO 22000?", a: "Any company in the food chain. Chains and distributors often ask suppliers for it before the first order." },
+    ],
+  },
+  genmaicha: {
+    title: "Genmaicha Meaning: Green Tea With Roasted Rice | The Base",
+    description: "Genmaicha is Japanese green tea mixed with roasted brown rice. It tastes toasty, like popcorn, and has less caffeine than plain green tea.",
+    questions: [
+      { q: "Does genmaicha have caffeine?", a: "Yes, but less than plain green tea, because about half of the blend is roasted rice." },
+      { q: "What does genmaicha taste like?", a: "Mild green tea with a nutty, toasted rice note, often called popcorn tea." },
+    ],
+  },
+  odm: {
+    title: "What Is ODM? ODM vs OEM Manufacturing Meaning | The Base",
+    description: "ODM means the manufacturer both develops the formula and produces the product you brand as your own.",
+    links: [["/private-labeling", "Private label and development"]],
+    questions: [
+      { q: "What is the difference between ODM and OEM?", a: "With OEM you bring the recipe and the factory makes it. With ODM the factory develops the recipe too, and you sell it under your brand." },
+      { q: "Who owns the formula under ODM?", a: "It depends on the contract. At The Base the formula of a drink developed for you belongs to you." },
+    ],
+  },
+  overrun: {
+    title: "What Is Overrun in Ice Cream? Meaning and Example | The Base",
+    description: "Overrun is how much air is whipped into ice cream or foam, as a percentage of volume. 100% overrun means a litre of mix becomes two litres.",
+    questions: [
+      { q: "How do you calculate overrun?", a: "Volume of the finished product minus volume of the mix, divided by the volume of the mix, times 100." },
+      { q: "What is a normal overrun?", a: "Premium ice cream is about 25 to 50%, soft serve and cheaper ice cream 60 to 100%." },
+    ],
+  },
+  "thai-tea": {
+    title: "What Is Thai Tea? Why It Is Orange | The Base",
+    description: "Thai tea is strong spiced black tea with condensed and evaporated milk, served over ice. The bright orange colour usually comes from food colouring.",
+    questions: [
+      { q: "Does Thai tea have caffeine?", a: "Yes. It is black tea, so a cup has about as much caffeine as a cup of black tea." },
+      { q: "Why is Thai tea orange?", a: "Most mixes add colouring. Tea and milk alone make it light brown." },
+    ],
+  },
+  "peak-hour": {
+    title: "Peak Hours Meaning in Restaurants and Cafés | The Base",
+    description: "Peak hours are the busiest hours of the day, such as morning coffee or lunch, when most of the day's sales come in and service speed decides the takings.",
+    questions: [
+      { q: "How can a café serve faster at peak hours?", a: "Fewer steps per drink: one base and one dose instead of syrups, sauces and powders, and recipe cards at the station." },
+    ],
+  },
+  "pistachio-latte": {
+    title: "What Is a Pistachio Latte? Taste and Recipe | The Base",
+    description: "A pistachio latte is a latte flavoured with pistachio paste, syrup or powder, nutty and slightly salty sweet, often topped with crushed pistachios.",
+    links: [["/cream-latte/cream-latte-nutty-pistachio-500g", "Cream Latte Nutty Pistachio"], ["/blog/pistachio-drinks-for-cafes-builds", "Pistachio drinks for cafés"]],
+    questions: [
+      { q: "Does a pistachio latte have coffee?", a: "Usually yes, a shot of espresso. Without it, it is a pistachio milk drink." },
+      { q: "Is a pistachio latte sweet?", a: "Yes, medium sweet, with a salty nut note." },
+    ],
+  },
+  "tapioca-pearls": {
+    title: "What Are Tapioca Pearls? Boba Meaning | The Base",
+    description: "Tapioca pearls, or boba, are chewy balls of cassava starch, cooked and soaked in brown sugar syrup, served at the bottom of bubble tea.",
+    links: [["/for-bubble-tea-shops", "Ingredients for bubble tea shops"]],
+    questions: [
+      { q: "What are tapioca pearls made of?", a: "Cassava starch, water and often brown sugar for the colour." },
+      { q: "How long do cooked tapioca pearls last?", a: "About 4 hours at room temperature. After that they turn hard." },
+    ],
+  },
+  sku: {
+    title: "SKU Meaning: What Is an SKU Number? | The Base",
+    description: "SKU means stock keeping unit: an internal code for one exact product, flavour and pack size, so stock and orders are counted without mistakes.",
+    questions: [
+      { q: "What is the difference between an SKU and a barcode?", a: "An SKU is your own code for your stock. A barcode (GTIN) is a global number printed on the pack and is the same for every seller." },
+      { q: "Is each flavour a separate SKU?", a: "Yes. Each flavour and each pack size has its own SKU." },
+    ],
+  },
+  brix: {
+    title: "What Is Brix? °Bx Meaning in Drinks | The Base",
+    description: "Brix (°Bx) is the share of dissolved sugar in a liquid: 1 °Bx is 1 g of sugar in 100 g of drink. Soft drinks are about 10 to 12 °Bx.",
+    questions: [
+      { q: "How is Brix measured?", a: "With a refractometer: a drop of drink on the glass, and it shows the °Bx." },
+      { q: "Why does Brix matter for a café?", a: "The same Brix means the same sweetness in every cup. A fixed dose of base keeps it the same without measuring." },
+    ],
+  },
+  "trade-marketing": {
+    title: "What Is Trade Marketing? Meaning and Examples | The Base",
+    description: "Trade marketing is aimed at distributors, wholesalers and shops, not consumers: margins, displays, samples and training so they stock and sell a product.",
+    questions: [
+      { q: "What is the difference between trade marketing and consumer marketing?", a: "Consumer marketing makes people want the product. Trade marketing makes the shop and the distributor want to sell it." },
+      { q: "What are examples of trade marketing?", a: "Distributor margins, free samples, masterclasses for baristas, recipe cards, displays and joint promotions." },
+    ],
+  },
 };
