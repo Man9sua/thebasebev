@@ -136,7 +136,7 @@ export function RecipeBrowser({ cards, groups }: { cards: RecipeCardData[]; grou
       <div className={styles.toolbar}>
         <label className={styles.search}>
           <span className={styles.visuallyHidden}>Search recipes</span>
-          <input
+          <input name="recipebrowser-search-recipes"
             type="search"
             placeholder="Search recipes"
             value={state.q}
@@ -168,11 +168,11 @@ export function RecipeBrowser({ cards, groups }: { cards: RecipeCardData[]; grou
           <fieldset className={styles.group}>
             <legend>Diet</legend>
             <label className={styles.switch}>
-              <input type="checkbox" checked={state.dairy} onChange={() => update({ ...state, dairy: !state.dairy }, { name: "dairy_free", value: String(!state.dairy) })} />
+              <input name="recipebrowser-checkbox" type="checkbox" checked={state.dairy} onChange={() => update({ ...state, dairy: !state.dairy }, { name: "dairy_free", value: String(!state.dairy) })} />
               Dairy free
             </label>
             <label className={styles.switch}>
-              <input type="checkbox" checked={state.sugar} onChange={() => update({ ...state, sugar: !state.sugar }, { name: "sugar_free", value: String(!state.sugar) })} />
+              <input name="recipebrowser-checkbox" type="checkbox" checked={state.sugar} onChange={() => update({ ...state, sugar: !state.sugar }, { name: "sugar_free", value: String(!state.sugar) })} />
               Sugar free
             </label>
           </fieldset>

@@ -22,7 +22,7 @@ export function LanguageSelect({ className, label = "Language" }: { className?: 
   }
 
   return (
-    <select className={[styles.select, className].filter(Boolean).join(" ")} value={language} aria-label={label} onChange={(event) => go(event.target.value as LanguageCode)}>
+    <select name="languageselect-select" className={[styles.select, className].filter(Boolean).join(" ")} value={language} aria-label={label} onChange={(event) => go(event.target.value as LanguageCode)}>
       {all.map(({ code, name }) => <option key={code} value={code} lang={code}>{name}</option>)}
     </select>
   );

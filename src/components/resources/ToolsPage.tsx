@@ -155,7 +155,7 @@ export function ToolsPage() {
                 const label = row.name.trim() || `${T.ing} ${index + 1}`;
                 return (
                   <div key={row.id} className={styles.row} role="group" aria-label={label} data-calculator-row>
-                    <input
+                    <input name="toolspage-input"
                       className={styles.name}
                       value={row.name}
                       aria-label={`${T.ing} ${index + 1} name`}
@@ -474,7 +474,7 @@ function NumberCell({
     <label className={`${styles.cell} ${className}`}>
       <span className={styles.cellLabel}>{label}</span>
       <span className={styles.box}>
-        <input
+        <input name="toolspage-text"
           type="text"
           inputMode="decimal"
           autoComplete="off"
@@ -539,7 +539,7 @@ function CmpInput({
   return (
     <label className={styles.cmpField}>
       <span className={styles.cmpLabel}>{label}</span>
-      <input
+      <input name="toolspage-text"
         className={dark ? styles.cmpInputDark : styles.cmpInput}
         type="text"
         inputMode={numeric ? "numeric" : "decimal"}

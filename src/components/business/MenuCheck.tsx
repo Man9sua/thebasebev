@@ -55,9 +55,9 @@ export function MenuCheck({ ideas }: { ideas: readonly Idea[] }) {
             const label = row.name.trim() || `Drink ${index + 1}`;
             return (
               <div key={row.id} className={styles.menuRow} role="group" aria-label={label}>
-                <label className={styles.drinkName}><span>Drink</span><input type="text" maxLength={60} autoComplete="off" value={row.name} onChange={(event) => change(row.id, "name", event.target.value)} /></label>
+                <label className={styles.drinkName}><span>Drink</span><input name="menucheck-text" type="text" maxLength={60} autoComplete="off" value={row.name} onChange={(event) => change(row.id, "name", event.target.value)} /></label>
                 {FIELDS.map((field) => (
-                  <label key={field.key}><span>{field.label}</span><input type="text" inputMode="decimal" autoComplete="off" aria-label={`${label}: ${field.label}`} aria-invalid={!isAmount(row[field.key])} value={row[field.key]} onChange={(event) => change(row.id, field.key, event.target.value)} /></label>
+                  <label key={field.key}><span>{field.label}</span><input name="menucheck-text" type="text" inputMode="decimal" autoComplete="off" aria-label={`${label}: ${field.label}`} aria-invalid={!isAmount(row[field.key])} value={row[field.key]} onChange={(event) => change(row.id, field.key, event.target.value)} /></label>
                 ))}
                 <button type="button" className={styles.remove} aria-label={`Remove ${label}`} onClick={() => saveMenu(rows.filter((item) => item.id !== row.id))} data-not-a-button>×</button>
               </div>

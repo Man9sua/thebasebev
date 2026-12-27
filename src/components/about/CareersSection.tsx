@@ -41,7 +41,7 @@ export function CareersSection({ standalone = false }: { standalone?: boolean })
               <a className={styles.uploadButton} href={`mailto:${CAREERS_EMAIL}?subject=Careers%20application`}>Email your CV</a>
               <p className={styles.cvNote}>After sending this form, email your PDF CV to {CAREERS_EMAIL}.</p>
             </div>
-            <label className={`${styles.full} ${styles.message}`}><span>A few words about you</span><textarea rows={4} placeholder="What you do best and why The Base." value={message} onChange={(event) => setMessage(event.target.value)} /></label>
+            <label className={`${styles.full} ${styles.message}`}><span>A few words about you</span><textarea name="careerssection-what-you-do-best" rows={4} placeholder="What you do best and why The Base." value={message} onChange={(event) => setMessage(event.target.value)} /></label>
             <div className={`js-errorbox-all t-form__errorbox-wrapper ${styles.full} ${styles.error}`} style={{ display: "none" }} role="alert"><span className="js-rule-error js-rule-error-all" /></div>
             <label className={`${styles.agreement} ${styles.full}`}><input name="privacy-consent" type="checkbox" value="yes" required /><span>I agree to the <SiteLink href="/privacy">Privacy Policy</SiteLink>.</span></label>
             <button className={`${styles.submit} ${styles.full}`} type="submit">Send application</button>

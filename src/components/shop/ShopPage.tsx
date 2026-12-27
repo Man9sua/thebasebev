@@ -209,7 +209,7 @@ export function ShopPage() {
           <label className={styles.search}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
             <span className="tbb-visually-hidden">Search products or flavours</span>
-            <input type="search" data-shop-search placeholder="Search products or flavours" value={filters.search} maxLength={SHOP_SEARCH_MAX} autoComplete="off" onChange={(event) => changeFilters({ search: event.currentTarget.value })} />
+            <input name="shoppage-search-products-or-flavours" type="search" data-shop-search placeholder="Search products or flavours" value={filters.search} maxLength={SHOP_SEARCH_MAX} autoComplete="off" onChange={(event) => changeFilters({ search: event.currentTarget.value })} />
           </label>
         </section>
         {country === "AE" && <p className={styles.noticeText}>{SITE_FACTS.delivery.uae}</p>}

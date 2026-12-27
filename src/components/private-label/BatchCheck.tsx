@@ -25,10 +25,10 @@ export function BatchCheck({ route, samples, text }: { route: string; samples: s
   return (
     <div className={styles.batch}>
       <div className={styles.inputs}>
-        <label><span>{text.outlets}</span><input type="number" inputMode="numeric" min={1} max={5000} value={outlets || ""} onChange={(event) => setOutlets(Math.min(5000, Math.max(0, Math.floor(Number(event.target.value)))))} /></label>
-        <label><span>{text.cups}</span><input type="number" inputMode="numeric" min={1} max={2000} value={cups || ""} onChange={(event) => setCups(Math.min(2000, Math.max(0, Math.floor(Number(event.target.value)))))} /></label>
-        <label><span>{text.drink}</span><select value={grams} onChange={(event) => setGrams(Number(event.target.value))}>{text.drinks.map((item) => <option key={item.grams} value={item.grams}>{item.name}</option>)}</select></label>
-        <label><span>{text.size}</span><select value={pack} onChange={(event) => setPack(Number(event.target.value))}>{text.sizes.map((item) => <option key={item.grams} value={item.grams}>{item.name}</option>)}</select></label>
+        <label><span>{text.outlets}</span><input name="batchcheck-number" type="number" inputMode="numeric" min={1} max={5000} value={outlets || ""} onChange={(event) => setOutlets(Math.min(5000, Math.max(0, Math.floor(Number(event.target.value)))))} /></label>
+        <label><span>{text.cups}</span><input name="batchcheck-number" type="number" inputMode="numeric" min={1} max={2000} value={cups || ""} onChange={(event) => setCups(Math.min(2000, Math.max(0, Math.floor(Number(event.target.value)))))} /></label>
+        <label><span>{text.drink}</span><select name="batchcheck-select" value={grams} onChange={(event) => setGrams(Number(event.target.value))}>{text.drinks.map((item) => <option key={item.grams} value={item.grams}>{item.name}</option>)}</select></label>
+        <label><span>{text.size}</span><select name="batchcheck-select" value={pack} onChange={(event) => setPack(Number(event.target.value))}>{text.sizes.map((item) => <option key={item.grams} value={item.grams}>{item.name}</option>)}</select></label>
       </div>
       <div className={styles.answer} aria-live="polite">
         <p>{text.sell.replace("{n}", whole(result.perDay))}</p>

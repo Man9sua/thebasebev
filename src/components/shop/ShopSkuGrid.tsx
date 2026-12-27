@@ -143,14 +143,14 @@ export function ShopSkuGrid({ filters, onFilters, purchasable, items }: { filter
         <div className={styles.selects}>
         <label className={styles.packSelect}>
           <span>Show</span>
-          <select value={need} onChange={(event) => setNeed(event.target.value)}>
+          <select name="shopskugrid-select" value={need} onChange={(event) => setNeed(event.target.value)}>
             <option value="all">Everything</option>
             {NEEDS.map((entry) => <option key={entry.id} value={entry.id}>{entry.label}</option>)}
           </select>
         </label>
         <label className={styles.packSelect}>
           <span>Pack size</span>
-          <select value={pack} onChange={(event) => setPack(event.target.value)}>
+          <select name="shopskugrid-select" value={pack} onChange={(event) => setPack(event.target.value)}>
             <option value="all">All packs</option>
             {PACKS.map((value) => <option key={value} value={value}>{value}</option>)}
           </select>

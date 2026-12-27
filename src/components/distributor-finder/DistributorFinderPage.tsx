@@ -51,7 +51,7 @@ export function DistributorFinderPage() {
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
               </svg>
-              <input
+              <input name="distributorfinderpage-search-country"
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}

@@ -94,7 +94,7 @@ export function QuickOrderPage() {
       <div className={styles.tools}>
         <label className={styles.search}>
           <span className="tbb-visually-hidden">Search products or flavours</span>
-          <input type="search" placeholder="Search a product or flavour" value={query} autoComplete="off" onChange={(event) => setQuery(event.currentTarget.value)} />
+          <input name="quickorderpage-search-a-product-or" type="search" placeholder="Search a product or flavour" value={query} autoComplete="off" onChange={(event) => setQuery(event.currentTarget.value)} />
         </label>
         {/* Jump links, not calls to action: they scroll the page rather than
             commit to anything, so they sit outside the button system the way

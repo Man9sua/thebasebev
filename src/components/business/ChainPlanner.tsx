@@ -57,7 +57,7 @@ export function ChainPlanner({ bases, logistics, brief }: { bases: readonly Chai
           <div className={shared.inputs}>
             <Field label="Outlets" value={outlets} onChange={setOutlets} />
             <Field label="Cups of this drink a day in one outlet" value={cups} onChange={setCups} />
-            <label><span>Drink</span><select value={id} onChange={(event) => pick(event.target.value)}>{bases.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+            <label><span>Drink</span><select name="chainplanner-select" value={id} onChange={(event) => pick(event.target.value)}>{bases.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
             <Field label="Base in one cup, g" value={grams} onChange={setGrams} />
           </div>
           <div aria-live="polite">
@@ -129,7 +129,7 @@ export function ChainPlanner({ bases, logistics, brief }: { bases: readonly Chai
           <h2 id="cp-dates">When to start</h2>
           <p>Choose the day the drink must be in every outlet. We count back from it.</p>
         </div>
-        <div className={`${shared.inputs} ${styles.launch}`}><label><span>Launch date</span><input type="date" value={launch} onChange={(event) => setLaunch(event.target.value)} /></label></div>
+        <div className={`${shared.inputs} ${styles.launch}`}><label><span>Launch date</span><input name="chainplanner-date" type="date" value={launch} onChange={(event) => setLaunch(event.target.value)} /></label></div>
         <ol className={styles.dates}>
           {LAUNCH_STEPS.map((step) => {
             const day = stepDate(launch, step.days);
@@ -153,5 +153,5 @@ export function ChainPlanner({ bases, logistics, brief }: { bases: readonly Chai
 }
 
 function Field({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
-  return <label className={styles.field}><span>{label}</span><input type="text" inputMode="decimal" autoComplete="off" aria-invalid={!isAmount(value)} value={value} onChange={(event) => onChange(event.target.value)} /></label>;
+  return <label className={styles.field}><span>{label}</span><input name="chainplanner-text" type="text" inputMode="decimal" autoComplete="off" aria-invalid={!isAmount(value)} value={value} onChange={(event) => onChange(event.target.value)} /></label>;
 }

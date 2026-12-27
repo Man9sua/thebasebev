@@ -22,7 +22,7 @@ export function QuantityInput({ label, value, onChange, min = 0, disabled = fals
   }
 
   return (
-    <input
+    <input name="quantityinput-text"
       className={styles.input}
       type="text"
       inputMode="numeric"
