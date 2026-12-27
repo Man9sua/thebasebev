@@ -344,7 +344,7 @@
   min-height: 3rem;
   align-items: center;
   padding: 0.75rem 1.75rem;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--shelf-red);
   color: #fff !important;
   font-family: var(--tbb-font-button);
@@ -602,7 +602,7 @@
   min-height: 3rem;
   align-items: center;
   padding: 0.75rem 1.5rem;
-  border-radius: 999px;
+  border-radius: 6px;
   font-family: var(--tbb-font-button);
   font-size: 0.875rem;
   font-weight: var(--tbb-font-weight-button);
@@ -789,7 +789,7 @@
   min-height: 2.75rem;
   align-items: center;
   padding: 0.625rem 1.25rem;
-  border-radius: 999px;
+  border-radius: 6px;
   background: #fff;
   color: var(--shelf-ink) !important;
   font-family: var(--tbb-font-button);
@@ -939,4 +939,14 @@
 .post[data-variant="wide"] .art img,
 .post[data-variant="wide"] .art [aria-hidden="true"] {
   --glass-width: min(78cqw, 84cqh / var(--glass-ratio));
+}
+
+/* The site-wide h2 size is for section titles. A card title in the list is read, not shouted:
+   on a phone a 26 px bold title took four lines of a narrow column and pushed the excerpt out. */
+html :global(.tbb) .post h2 { font-size: 1.125rem !important; }
+html :global(.tbb) .post[data-variant="wide"] h2 { font-size: 1.375rem !important; }
+html :global(.tbb) .post[data-variant="featured"] h2 { font-size: clamp(1.5rem, 2.4vw, 2rem) !important; }
+@media (max-width: 47.9375rem) {
+  html :global(.tbb) .post h2, html :global(.tbb) .post[data-variant="wide"] h2 { font-size: 1.0625rem !important; }
+  html :global(.tbb) .post[data-variant="featured"] h2 { font-size: 1.375rem !important; }
 }

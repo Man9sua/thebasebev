@@ -17,6 +17,7 @@ import publicRoutes from "../src/data/public-route-paths.json";
 import legacyPostRedirects from "../src/data/legacy-post-redirects.json";
 import blogRecipeRedirects from "../src/data/blog-recipe-redirects.json";
 import * as oldAddresses from "../src/lib/old-addresses";
+import * as oldStore from "../src/lib/old-store";
 import translatedPages from "../src/data/translated-pages.json";
 import lineRoutes from "../src/data/line-routes.json";
 import notFoundInSearchConsole from "./fixtures/search-console-not-found.json";
@@ -133,6 +134,7 @@ function workerForTest(): TestWorker {
       if (id === "./src/lib/country-paths") return countryPaths;
       if (id === "./src/lib/site-paths") return { publicPath };
       if (id === "./src/lib/old-addresses") return oldAddresses;
+      if (id === "./src/lib/old-store") return oldStore;
       if (id === "./src/lib/cache-policy") return { cacheControlFor };
       if (id === "./src/lib/content-security-policy") return { CONTENT_SECURITY_POLICY_REPORT_ONLY };
       if (id === "./src/data/legacy-route-redirects.json") return retiredRedirects;

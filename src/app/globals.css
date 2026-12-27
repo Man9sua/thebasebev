@@ -24,7 +24,7 @@ body.t-body {
    with no JavaScript, because the banner is on screen before hydration. Its 88px
    is set in CookieConsent.module.css; the two have to agree. */
 @media (max-width: 767px) {
-  body:has(> section[aria-label="Cookies"]) {
+  body:has(> section[data-cookie-banner]) {
     padding-bottom: 88px;
     scroll-padding-bottom: 88px;
   }

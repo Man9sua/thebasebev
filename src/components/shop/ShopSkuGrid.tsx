@@ -75,8 +75,16 @@ export const SHOP_FILTER_CHOICES: ShopFilterChoices = {
 };
 
 // Line card photo: the product pack; lines without one fall back to the drink photo.
+// Lines whose own pouch photo is in public/images/pack-<slug>.webp.
+const LINE_PACKS = new Set(["sugar-syrup", "vending"]);
+
 function LineImage({ product, index, flavor }: { product: ShopProduct; index: number; flavor?: string }) {
   if (flavor && product.slug !== "colour-collection") return <ShopPackImage product={product} flavor={flavor} sizes="(max-width: 719px) 90vw, 400px" eager={index < 4} />;
+  // A line with a pack shot but no front flavour shows the pack like its neighbours, not a glass.
+  if (LINE_PACKS.has(product.slug)) {
+    // eslint-disable-next-line @next/next/no-img-element -- pre-sized pack shot
+    return <img src={`/images/pack-${product.slug}.webp`} alt={`${product.name} pack`} width={720} height={960} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={styles.lineGlass} />;
+  }
   const hero = LINE_HERO[product.slug]?.photo;
   // eslint-disable-next-line @next/next/no-img-element -- pre-sized drink cutouts
   if (hero) return <img src={hero} alt={`${product.name} drink`} width={420} height={560} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={styles.lineGlass} />;

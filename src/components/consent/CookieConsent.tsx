@@ -79,6 +79,7 @@ export function CookieConsent() {
         <section
           className={`${styles.banner} ${visible ? styles.bannerIn : ""}`}
           aria-label={text.cookies}
+          data-cookie-banner=""
           {...locale}
         >
           <div className={styles.copy}>

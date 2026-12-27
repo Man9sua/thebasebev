@@ -7,6 +7,7 @@ import blogRecipeRedirects from "./src/data/blog-recipe-redirects.json";
 import { publicPath } from "./src/lib/site-paths";
 import { retiredRouteRedirect, toDefaultCountryPath } from "./src/lib/country-paths";
 import { oldAddress } from "./src/lib/old-addresses";
+import { oldStoreRedirect } from "./src/lib/old-store";
 import { CONTENT_SECURITY_POLICY_REPORT_ONLY } from "./src/lib/content-security-policy";
 import { cacheControlFor } from "./src/lib/cache-policy";
 
@@ -205,6 +206,8 @@ const worker = {
     environment: WorkerEnvironment,
     context: WorkerExecutionContext,
   ) {
+    const oldStore = oldStoreRedirect(new URL(request.url));
+    if (oldStore) return new Response(null, { status: 301, headers: { Location: oldStore } });
     const response =
       (await staticFastPath(request, environment)) ??
       (await openNextWorker.fetch(request, environment, context));
