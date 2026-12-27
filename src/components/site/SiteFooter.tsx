@@ -79,6 +79,7 @@ const COLUMNS = [
     { label: "Bubble tea shops", href: "/for-bubble-tea-shops" },
     { label: "Hotels", href: "/for-hotels" },
     { label: "Café chains", href: "/for-chains" },
+    { label: "Less sugar", href: "/less-sugar" },
     { label: "Retail", href: "/retail" },
     { label: "Distributors", href: "/distributors" },
     { label: "Private label", href: "/private-labeling" },

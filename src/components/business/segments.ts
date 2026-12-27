@@ -20,7 +20,7 @@ export type Segment = {
   linesTitle: string;
   linesNote: string;
   /** Product line and where it is used. The first product of the line gives the numbers. */
-  lines: readonly { line: string; use: string }[];
+  lines: readonly { line: string; use: string; sku?: string }[];
   startTitle: string;
   start: readonly { title: string; text: string }[];
   proofTitle: string;
@@ -270,7 +270,7 @@ export const SEGMENTS: readonly Segment[] = [
     ],
     briefTitle: "Tell us about your shop",
     proofTitle: "The drinks guests already know from cafés",
-    outside: { label: "See the packs in our shop for home: thebasestore.online", href: "https://thebasestore.online/" },
+    outside: { label: "See the At Home packs in our shop", href: "/at-home" },
     proofText: `Our bases are used in ${SITE_FACTS.pointsOfSale}+ points of sale. A shopper who liked the drink in a café finds the same taste on your shelf.`,
     cards: [
       { title: "For a café with a till shelf", gets: ["Guests take the café drink home", "No extra staff", "Extra revenue from each guest"], link: { label: "See the At Home line", href: "/at-home" } },
@@ -282,8 +282,55 @@ export const SEGMENTS: readonly Segment[] = [
       { q: "How does a shopper make the drink?", a: "The recipe is on the back of each pouch, with a QR code to a video. Most drinks need only milk or water." },
       { q: "Can a café sell the pouches?", a: "Yes. A shelf next to the till needs no extra staff. Ask about shelf stands and price cards." },
       { q: "Do you make products under a retailer's brand?", a: `Yes. ${SITE_FACTS.newProductMinimum}.` },
-      { q: "Is it on sale to shoppers already?", a: "Yes. Our own shop for home, thebasestore.online, sells the 150 g pouches and boxes of 10 sticks with delivery across the UAE." },
+      { q: "Is it on sale to shoppers already?", a: "Yes. The 150 g pouches are on sale in our online shop on this site, with delivery across the UAE." },
       { q: "Where can I see the prices?", a: "Shop prices are on each product page. Send us your volume and we reply with the wholesale price." },
+    ],
+  },
+  {
+    route: "/less-sugar",
+    id: "ls",
+    crumb: "Less sugar",
+    h1: "Less sugar drinks for cafés and chains",
+    lead: "Bases with no added sugar, pure tea powders and flavour sachets with 0 g sugar. The guest gets the café drink, and you decide how sweet the cup is.",
+    image: "hot",
+    imageAlt: "Hot drinks made with The Base",
+    problemsTitle: "What a chain asks us about sugar",
+    problems: [
+      { title: "Guests ask for drinks without sugar", answer: "Chocolate, karak, masala, matcha, raf, frappe, milkshake and iced tea come in a no added sugar version. The dose and the method stay the same as the classic base.", proof: "8 lines with a no added sugar base" },
+      { title: "One flavour, sweet and not sweet", answer: "Sugar Free sachets carry only the flavour: 1 g in the cup, 0 g sugar and no sweeteners. Sugar or syrup goes in only on request.", proof: "Sugar Free sachets, 100 in a box" },
+      { title: "Matcha that is only tea", answer: "Pure powders have nothing added: matcha, hojicha, ube, butterfly pea and dragon fruit. 3 g makes a hot latte.", proof: "Matcha Pure: 166 cups from 500 g" },
+      { title: "The sugar tax raised the price of sweet powders", answer: "Since 1 January 2026 the UAE taxes sweetened drink powders by sugar per 100 ml of the finished drink. Products without added sugar or sweeteners fall outside it.", proof: "Excise tax, tiered since 2026" },
+      { title: "The less sugar drink must not taste thin", answer: "Our technologists test each recipe in the lab before it goes to your menu, and send it with the samples.", proof: "Recipes come with every sample" },
+      { title: "We need a sugar level of our own", answer: "For a chain the lab builds a recipe to the sugar level you set. The formula belongs to you.", proof: SITE_FACTS.newProductMinimumShort },
+    ],
+    linesTitle: "Four products to start a less sugar menu",
+    linesNote: "Price of a pack includes VAT. Other no added sugar bases are priced on request.",
+    lines: [
+      { line: "chocolate", sku: "hot-chocolate-no-sugar-500g", use: "Hot chocolate with any syrup or none" },
+      { line: "matcha", sku: "matcha-pure-500g", use: "Matcha latte with nothing added" },
+      { line: "sugar-free", use: "Flavour in coffee, tea or milk with 0 g sugar" },
+      { line: "vending", sku: "vending-chocolate-no-added-sugar-500g", use: "Chocolate from a vending machine" },
+    ],
+    startTitle: "From a sample to the menu",
+    start: [
+      { title: "Send us your menu", text: "Mark the drinks you want in a less sugar version." },
+      { title: "Taste", text: "Free samples with recipes, or make the drinks at the bar of our showroom in Dubai." },
+      { title: "Train the team", text: "One dose card per drink, the same in every branch." },
+      { title: "Order", text: `From one pack online, or a contract price for the chain. ${delivery}.` },
+    ],
+    proofTitle: `Used in ${SITE_FACTS.pointsOfSale}+ points of sale`,
+    proofText: "Made in our own factory in the UAE. Come and taste the less sugar drinks before you order.",
+    cards: [
+      { title: "Sugar tax", gets: ["Which powders are taxed", "How the tier is counted", "What to ask a supplier"], link: { label: "Read the guide", href: "/blog/uae-sugar-tax-drink-powders-cafes" } },
+      { title: "Sugar free or no added sugar", gets: ["What each label means", "Which one fits which drink", "How to write it on the menu"], link: { label: "Read the difference", href: "/blog/sugar-free-vs-no-added-sugar-cafe-drinks" } },
+      { title: "A recipe for your chain", gets: ["Your sugar level", "The formula belongs to you", SITE_FACTS.newProductMinimumShort], link: { label: "How development works", href: "/private-labeling" } },
+    ],
+    faq: [
+      { q: "What is the difference between sugar free and no added sugar?", a: "Sugar Free sachets have 0 g sugar. A no added sugar base has nothing sweet added, but milk or fruit in the cup still carries its own natural sugar." },
+      { q: "Which drinks can be made without added sugar?", a: "Hot chocolate, karak, masala chai, matcha latte, raf, frappe, milkshake and iced tea, plus any drink with Sugar Free sachets or pure tea powders." },
+      { q: "Is the dose different from the classic base?", a: "No. Hot Chocolate No Sugar is 35 g and 200 ml milk, the same as the classic hot chocolate." },
+      { ...SITE_FACTS.minimumOrderFaq, a: `${SITE_FACTS.minimumOrderFaq.a} ${delivery}.` },
+      { q: "Can you make a less sugar version of our signature drink?", a: `Yes. The lab builds it to your sugar level. ${SITE_FACTS.newProductMinimum}.` },
     ],
   },
 ];

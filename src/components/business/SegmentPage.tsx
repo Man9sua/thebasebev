@@ -17,14 +17,14 @@ import styles from "./Business.module.css";
 import type { Segment } from "./segments";
 
 /** The numbers of a line for the table: its first product on sale, with the dose and the price from the product itself. */
-function lineRow(line: string) {
-  const page = skuPagesForLine(line).find((sku) => sku.sellable && sku.unitAmount !== null);
+function lineRow(line: string, sku?: string) {
+  const page = skuPagesForLine(line).find((item) => item.sellable && item.unitAmount !== null && (!sku || item.path.endsWith(`/${sku}`)));
   const product = getProduct(line);
   if (!page || !product) return null;
   const cups = Number.parseInt(page.content.numbers.cupsPerPack ?? "", 10) || null;
   return {
     name: product.name,
-    href: product.route,
+    href: sku ? page.path : product.route,
     example: page.content.name,
     // The pack says Cold Foam; the dose in the product data still calls it a topping base.
     dose: page.content.numbers.dose?.replace("topping base", "cold foam base"),
@@ -47,7 +47,7 @@ const SWAPS = [
 export function SegmentPage({ segment: data, market = null }: { segment: Segment; market?: string | null }) {
   const segment = market ? withoutUaePrices(data) : data;
   const id = (name: string) => `${segment.id}-${name}`;
-  const rows = segment.lines.flatMap((item) => { const row = lineRow(item.line); return row ? [{ ...row, use: item.use, ...(market ? { pack: null, perCup: null } : {}) }] : []; });
+  const rows = segment.lines.flatMap((item) => { const row = lineRow(item.line, item.sku); return row ? [{ ...row, use: item.use, ...(market ? { pack: null, perCup: null } : {}) }] : []; });
   return (
     <main id="main" className={`${base.page} ${shared.page}`}>
       <section className={base.hero} aria-labelledby={id("title")}>

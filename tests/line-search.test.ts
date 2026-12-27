@@ -72,12 +72,13 @@ test("a page for one kind of buyer shows lines that exist, with numbers from the
     assert.ok(page, segment.route);
     assert.ok(page.title.length <= 60, `${page.title} is ${page.title.length} characters`);
     assert.ok(page.description.length <= 155, `${segment.route} description is ${page.description.length} characters`);
-    for (const { line } of segment.lines) {
+    for (const { line, sku } of segment.lines) {
       assert.ok(getProduct(line), `${segment.route}: no line ${line}`);
-      const example = skuPagesForLine(line).find((sku) => sku.sellable && sku.unitAmount !== null);
+      const example = skuPagesForLine(line).find((item) => item.sellable && item.unitAmount !== null && (!sku || item.path.endsWith(`/${sku}`)));
       assert.ok(example?.content.numbers.dose, `${segment.route}: ${line} has no product with a dose and a price`);
     }
-    for (const card of segment.cards) assert.ok(getSitePage(card.link.href), `${segment.route}: ${card.link.href} does not open`);
+    const routes = new Set<string>((await import("../src/data/public-route-paths.json")).default);
+    for (const card of segment.cards) assert.ok(getSitePage(card.link.href) || routes.has(card.link.href), `${segment.route}: ${card.link.href} does not open`);
   }
 });
 
