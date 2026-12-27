@@ -8,6 +8,403 @@
   },
   "posts": [
     {
+      "uid": "tba2575c81",
+      "path": "/tpost/tba2575c81-hojicha-latte-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tba2575c81-hojicha-latte-recipe",
+      "title": "Hojicha Latte Recipe",
+      "excerpt": "Hojicha latte recipe for cafés: 20 g Matcha Hojicha base and 200 ml milk steamed to 65°C in an 8 oz cup, or 3 g pure hojicha with 40 ml water and 170 ml milk.",
+      "published": "2026-12-28",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/hero-matcha.webp",
+        "width": 824,
+        "height": 1190,
+        "alt": "A hot latte with milk foam next to a The Base Matcha pouch"
+      },
+      "card": {
+        "src": "/images/blog/hojicha-latte-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A hojicha latte is roasted Japanese green tea with milk: nutty, toasty, with less bitterness and less caffeine than matcha. McCormick named hojicha its flavour of 2027, so this is the tea latte guests will ask for next. Here is the bar card we use, hot and iced."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Hojicha Latte"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Hot, 8 oz cup, 10 ml headroom."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Matcha Hojicha base, 20 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Milk, 200 ml"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Iced, 12 oz cup."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Matcha Hojicha base, 30 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Milk, 230 ml"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ice, 100 g"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Pure hojicha paste (for a less sweet latte)"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Pure hojicha powder, 3 g hot or 4 g iced"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Hot water at 70°C, 40 ml"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Then 170 ml of milk for the hot cup, or 210 ml of milk and 80 g of ice for the iced one."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Put 20 g of Matcha Hojicha base and 200 ml of milk in the steaming pitcher."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Steam together to 65°C. The base dissolves in the milk, so there is no whisking."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour into the 8 oz cup and serve."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "For the iced cup, dry shake 30 g of base with 230 ml of cold milk, then pour over 100 g of ice."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "For the pure version, whisk the powder into the 70°C water first, then add steamed milk or pour over cold milk and ice."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Keep the milk at 65°C. Hotter milk tastes cooked and covers the roasted note that makes hojicha worth ordering."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Base or pure powder"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The base already holds the sweetness and milk solids, so every barista makes the same cup from one dose. Pure hojicha is only the tea: the bar decides the sweetness, which suits specialty cafés and guests who want no sugar. Many cafés keep both, the base for speed at peak hours and the pure powder for the menu line \"no added sugar\"."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means for the bar"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "One 500 g pouch of base makes 25 hot lattes at 20 g a cup."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "At 3 g a cup, 100 g of pure hojicha makes 33 hot lattes."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Hojicha works with what the bar already stocks: a 20 ml shot of espresso makes a dirty hojicha, and a spoon of cold foam turns it into a cloud drink."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "It sells after 4 pm, when guests skip coffee, because roasting leaves less caffeine than in matcha."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Matcha Hojicha",
+              "href": "/matcha/matcha-hojicha-500g"
+            },
+            {
+              "type": "text",
+              "text": ": roasted green tea latte base, 20 g with 200 ml milk, hot or iced."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Pure matcha and tea powders",
+              "href": "/matcha"
+            },
+            {
+              "type": "text",
+              "text": ": pure powders for cafés that sweeten to their own taste, 3 to 4 g a cup."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does a hojicha latte have caffeine?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A little. Roasting lowers the caffeine, so a hojicha latte has less than a matcha latte and much less than a coffee."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "What is the difference between hojicha and matcha?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Matcha is shaded green tea ground raw: grassy, bright green and bitter if overdosed. Hojicha is roasted until brown: nutty, toasty and soft."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I make it with oat milk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Keep the same 20 g and 200 ml of oat or almond milk, hot or iced."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Get free samples of Matcha Hojicha, or taste it at our Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "matcha",
+          "flavor": "Hojicha"
+        },
+        {
+          "slug": "matcha",
+          "flavor": "Pure"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does a hojicha latte have caffeine?",
+          "a": "A little. Roasting lowers the caffeine, so a hojicha latte has less than a matcha latte and much less than a coffee."
+        },
+        {
+          "q": "What is the difference between hojicha and matcha?",
+          "a": "Matcha is shaded green tea ground raw: grassy, bright green and bitter if overdosed. Hojicha is roasted until brown: nutty, toasty and soft."
+        },
+        {
+          "q": "Can I make it with oat milk?",
+          "a": "Yes. Keep the same 20 g and 200 ml of oat or almond milk, hot or iced."
+        }
+      ],
+      "bodyText": "A hojicha latte is roasted Japanese green tea with milk: nutty, toasty, with less bitterness and less caffeine than matcha. McCormick named hojicha its flavour of 2027, so this is the tea latte guests will ask for next. Here is the bar card we use, hot and iced.\n\nHojicha Latte\n\nHot, 8 oz cup, 10 ml headroom.\n\nMatcha Hojicha base, 20 g\nMilk, 200 ml\n\nIced, 12 oz cup.\n\nMatcha Hojicha base, 30 g\nMilk, 230 ml\nIce, 100 g\n\nPure hojicha paste (for a less sweet latte)\n\nPure hojicha powder, 3 g hot or 4 g iced\nHot water at 70°C, 40 ml\n\nThen 170 ml of milk for the hot cup, or 210 ml of milk and 80 g of ice for the iced one.\n\nPut 20 g of Matcha Hojicha base and 200 ml of milk in the steaming pitcher.\nSteam together to 65°C. The base dissolves in the milk, so there is no whisking.\nPour into the 8 oz cup and serve.\nFor the iced cup, dry shake 30 g of base with 230 ml of cold milk, then pour over 100 g of ice.\nFor the pure version, whisk the powder into the 70°C water first, then add steamed milk or pour over cold milk and ice.\n\nKeep the milk at 65°C. Hotter milk tastes cooked and covers the roasted note that makes hojicha worth ordering.\n\nBase or pure powder\n\nThe base already holds the sweetness and milk solids, so every barista makes the same cup from one dose. Pure hojicha is only the tea: the bar decides the sweetness, which suits specialty cafés and guests who want no sugar. Many cafés keep both, the base for speed at peak hours and the pure powder for the menu line \"no added sugar\".\n\nWhat it means for the bar\n\nOne 500 g pouch of base makes 25 hot lattes at 20 g a cup.\nAt 3 g a cup, 100 g of pure hojicha makes 33 hot lattes.\nHojicha works with what the bar already stocks: a 20 ml shot of espresso makes a dirty hojicha, and a spoon of cold foam turns it into a cloud drink.\nIt sells after 4 pm, when guests skip coffee, because roasting leaves less caffeine than in matcha.\n\nProducts in this recipe\n\nMatcha Hojicha: roasted green tea latte base, 20 g with 200 ml milk, hot or iced.\n\nPure matcha and tea powders: pure powders for cafés that sweeten to their own taste, 3 to 4 g a cup.\n\nFAQ\n\nDoes a hojicha latte have caffeine?\n\nA little. Roasting lowers the caffeine, so a hojicha latte has less than a matcha latte and much less than a coffee.\n\nWhat is the difference between hojicha and matcha?\n\nMatcha is shaded green tea ground raw: grassy, bright green and bitter if overdosed. Hojicha is roasted until brown: nutty, toasty and soft.\n\nCan I make it with oat milk?\n\nYes. Keep the same 20 g and 200 ml of oat or almond milk, hot or iced.\n\nGet free samples of Matcha Hojicha, or taste it at our Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 3,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "d592db88338ba9e72fd7dfc396629b5b18aff8bd2769178c482620da239f1ae5",
+      "seo": {
+        "title": "Hojicha Latte Recipe: Hot and Iced Doses for Cafés",
+        "description": "Hojicha latte recipe for cafés: 20 g base and 200 ml milk, steamed to 65°C. Iced version, pure powder version and cost per cup.",
+        "canonical": "https://thebasebev.com/tpost/tba2575c81-hojicha-latte-recipe",
+        "openGraphTitle": "Hojicha Latte Recipe: Hot and Iced Doses for Cafés",
+        "openGraphDescription": "Hojicha latte recipe for cafés: 20 g base and 200 ml milk, steamed to 65°C. Iced version, pure powder version and cost per cup.",
+        "openGraphImage": "https://thebasebev.com/images/hero-matcha.webp"
+      }
+    },
+    {
       "uid": "tb363c1071",
       "path": "/tpost/tb363c1071-cafe-drink-trends-2027",
       "sourceUrl": "https://thebasebev.com/tpost/tb363c1071-cafe-drink-trends-2027",
@@ -405,6 +802,766 @@
         "openGraphTitle": "Café Drink Trends 2027: 5 Drinks to Add in January",
         "openGraphDescription": "5 café drink trends for 2027 from Pinterest, the Global Wellness Institute and The Economist, with doses for the drinks to add in January.",
         "openGraphImage": "https://thebasebev.com/images/hero-cordial.webp"
+      }
+    },
+    {
+      "uid": "tbe972b688",
+      "path": "/tpost/tbe972b688-frappe-separating-or-watery-fixes",
+      "sourceUrl": "https://thebasebev.com/tpost/tbe972b688-frappe-separating-or-watery-fixes",
+      "title": "Frappe Separating or Watery: 4 Fixes for Cafés",
+      "excerpt": "Frappe separating or watery? It is usually the ice ratio or blend time. Fix it with 35 g base, 200 ml milk, 150 g ice and a 30 second blend.",
+      "published": "2026-12-24",
+      "topic": {
+        "id": "operations",
+        "label": "Café operations"
+      },
+      "cover": {
+        "src": "/images/hero-frappe.webp",
+        "width": 824,
+        "height": 1190,
+        "alt": "Caramel frappe in a tall glass with caramel sauce on the inside walls"
+      },
+      "card": {
+        "src": "/images/blog/frappe-separating-or-watery-fixes-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A frappe separates or turns watery when the ice, liquid and base are out of ratio, or when the blender runs too long and melts the ice. Weigh every part, load the jug in the same order, blend for 30 seconds and pour at once."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Caramel frappe card for a 14 oz cup"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Salted Caramel Frappe, 14 oz cup, 10 to 20 ml headroom"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Salted Caramel frappe base 35 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Milk 200 ml"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ice 150 g"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Caramel glass finish"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Caramel sauce 15 to 20 g"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Steps for a frappe that holds"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Swirl 15 to 20 g caramel sauce around the inside of the cup before you blend, so the cup is ready when the jug stops."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour 200 ml cold milk into the jug first. Liquid at the bottom lets the blade pull the powder and ice down instead of spinning in air."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Add 35 g frappe base on the milk, then 150 g ice on top."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Blend for 30 seconds, no longer. Every extra second warms the drink and melts ice into water."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour straight into the cup and leave 10 to 20 ml headroom. Serve without waiting."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The 4 causes behind most failed frappes"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Most bad frappes come from one of four habits. Each has a one-line fix."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "| What you see | Cause | Fix | |---|---|---| | Icy chunks, straw blocks | Ice scooped by eye, too much for the liquid | Weigh 150 g ice for 200 ml milk | | Thin and watery | Blended past 30 seconds | Set the blender timer to 30 seconds | | Clear layer at the bottom | Drink left on the pass after blending | Pour and hand over at once | | Weak taste, pale colour | Base under-dosed to save stock | Weigh 35 g every time |"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The ice scoop is the usual problem. A barista who fills a cup with ice \"to the line\" gets a different weight each time, and the drink changes with every shift. A scale on the blender station costs seconds and removes the guess."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Flavour also affects how the drink holds. Keep to two accents at most: caramel in the glass plus one sauce or garnish on top. Each extra sauce adds liquid and sugar, and the blend gets thinner."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "How the frappe fits a busy menu"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A frappe does one job well: it sells in the hot months and on afternoons when guests want something cold and filling. At 35 g per drink, 1 kg of base makes 28 frappes, which makes stock easy to plan from your sales count."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Prep time is the 30 second blend plus the pour, so one barista can run the blender while another builds espresso drinks. The caramel finish is a natural add-on at the till, and the same base works with coffee, chocolate or hazelnut from the pairing list. If a guest wants a creamier, less icy drink, point them to a milkshake, which our "
+            },
+            {
+              "type": "link",
+              "text": "milkshake base",
+              "href": "/milkshake"
+            },
+            {
+              "type": "text",
+              "text": " builds with 100 g ice instead of 150 g."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The Base "
+            },
+            {
+              "type": "link",
+              "text": "frappe base",
+              "href": "/frappe"
+            },
+            {
+              "type": "text",
+              "text": " is made in our UAE factory to the dose above, so the 35 g card gives the same body in every branch. For a custom frappe flavour for your chain, "
+            },
+            {
+              "type": "link",
+              "text": "contact our team",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why does my frappe separate after a few minutes?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The ice melts and the water drops to the bottom of the cup. Blend for 30 seconds only and serve the drink straight away."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I make a frappe with plant milk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Use 200 ml plant milk in place of dairy and keep the same 35 g base and 150 g ice."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Should I add more ice to make it thicker?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "No. Extra ice gives chunks, not body. Keep 150 g ice and check that the base is weighed at 35 g."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Ask for free samples at "
+            },
+            {
+              "type": "link",
+              "text": "request samples",
+              "href": "/request-samples"
+            },
+            {
+              "type": "text",
+              "text": " and run the 35 g card on your own blender."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "frappe",
+          "flavor": "Salted Caramel"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Why does my frappe separate after a few minutes?",
+          "a": "The ice melts and the water drops to the bottom of the cup. Blend for 30 seconds only and serve the drink straight away."
+        },
+        {
+          "q": "Can I make a frappe with plant milk?",
+          "a": "Yes. Use 200 ml plant milk in place of dairy and keep the same 35 g base and 150 g ice."
+        },
+        {
+          "q": "Should I add more ice to make it thicker?",
+          "a": "No. Extra ice gives chunks, not body. Keep 150 g ice and check that the base is weighed at 35 g."
+        }
+      ],
+      "bodyText": "A frappe separates or turns watery when the ice, liquid and base are out of ratio, or when the blender runs too long and melts the ice. Weigh every part, load the jug in the same order, blend for 30 seconds and pour at once.\n\nCaramel frappe card for a 14 oz cup\n\nSalted Caramel Frappe, 14 oz cup, 10 to 20 ml headroom\n\nSalted Caramel frappe base 35 g\nMilk 200 ml\nIce 150 g\n\nCaramel glass finish\n\nCaramel sauce 15 to 20 g\n\nSteps for a frappe that holds\n\nSwirl 15 to 20 g caramel sauce around the inside of the cup before you blend, so the cup is ready when the jug stops.\nPour 200 ml cold milk into the jug first. Liquid at the bottom lets the blade pull the powder and ice down instead of spinning in air.\nAdd 35 g frappe base on the milk, then 150 g ice on top.\nBlend for 30 seconds, no longer. Every extra second warms the drink and melts ice into water.\nPour straight into the cup and leave 10 to 20 ml headroom. Serve without waiting.\n\nThe 4 causes behind most failed frappes\n\nMost bad frappes come from one of four habits. Each has a one-line fix.\n\n| What you see | Cause | Fix | |---|---|---| | Icy chunks, straw blocks | Ice scooped by eye, too much for the liquid | Weigh 150 g ice for 200 ml milk | | Thin and watery | Blended past 30 seconds | Set the blender timer to 30 seconds | | Clear layer at the bottom | Drink left on the pass after blending | Pour and hand over at once | | Weak taste, pale colour | Base under-dosed to save stock | Weigh 35 g every time |\n\nThe ice scoop is the usual problem. A barista who fills a cup with ice \"to the line\" gets a different weight each time, and the drink changes with every shift. A scale on the blender station costs seconds and removes the guess.\n\nFlavour also affects how the drink holds. Keep to two accents at most: caramel in the glass plus one sauce or garnish on top. Each extra sauce adds liquid and sugar, and the blend gets thinner.\n\nHow the frappe fits a busy menu\n\nA frappe does one job well: it sells in the hot months and on afternoons when guests want something cold and filling. At 35 g per drink, 1 kg of base makes 28 frappes, which makes stock easy to plan from your sales count.\n\nPrep time is the 30 second blend plus the pour, so one barista can run the blender while another builds espresso drinks. The caramel finish is a natural add-on at the till, and the same base works with coffee, chocolate or hazelnut from the pairing list. If a guest wants a creamier, less icy drink, point them to a milkshake, which our milkshake base builds with 100 g ice instead of 150 g.\n\nThe Base frappe base is made in our UAE factory to the dose above, so the 35 g card gives the same body in every branch. For a custom frappe flavour for your chain, contact our team.\n\nFAQ\n\nWhy does my frappe separate after a few minutes?\n\nThe ice melts and the water drops to the bottom of the cup. Blend for 30 seconds only and serve the drink straight away.\n\nCan I make a frappe with plant milk?\n\nYes. Use 200 ml plant milk in place of dairy and keep the same 35 g base and 150 g ice.\n\nShould I add more ice to make it thicker?\n\nNo. Extra ice gives chunks, not body. Keep 150 g ice and check that the base is weighed at 35 g.\n\nAsk for free samples at request samples and run the 35 g card on your own blender.",
+      "readingMinutes": 3,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "f22383985763f64a8a1fa69dcd4bf031a8f8d36ac39fdb44f78202fbe9c63b20",
+      "seo": {
+        "title": "Frappe Separating or Watery: 4 Fixes for Cafés",
+        "description": "Frappe separating or watery? It is usually the ice ratio or blend time. Fix it with 35 g base, 200 ml milk, 150 g ice and a 30 second blend.",
+        "canonical": "https://thebasebev.com/tpost/tbe972b688-frappe-separating-or-watery-fixes",
+        "openGraphTitle": "Frappe Separating or Watery: 4 Fixes for Cafés",
+        "openGraphDescription": "Frappe separating or watery? It is usually the ice ratio or blend time. Fix it with 35 g base, 200 ml milk, 150 g ice and a 30 second blend.",
+        "openGraphImage": "https://thebasebev.com/images/hero-frappe.webp"
+      }
+    },
+    {
+      "uid": "tbd04c1e3a",
+      "path": "/tpost/tbd04c1e3a-chai-bubble-tea-recipe-cafes",
+      "sourceUrl": "https://thebasebev.com/tpost/tbd04c1e3a-chai-bubble-tea-recipe-cafes",
+      "title": "Chai Bubble Tea Recipe for Cafés",
+      "excerpt": "Chai bubble tea recipe for cafés: 25 g chai base, 150 ml cold milk and 60 g tapioca in a 12 oz cup, topped with a whipped cream cap.",
+      "published": "2026-12-23",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/hero-chai-latte.webp",
+        "width": 824,
+        "height": 1190,
+        "alt": "Iced chai milk tea in a clear glass with ice"
+      },
+      "card": {
+        "src": "/images/blog/chai-bubble-tea-recipe-cafes-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A chai bubble tea is 25 g of chai latte base stirred into 150 ml of cold milk, poured over ice and 60 g of cooked tapioca in a 12 oz cup. It needs no tea brewing station, so the same barista who pulls espresso can make it."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Recipe card: chai bubble tea, 12 oz"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Masala chai latte base 25 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cold milk 150 ml"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cooked tapioca pearls 60 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ice, to 10 to 20 ml below the rim"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Cream cap (optional crown)"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Whipped topping powder 50 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cold milk 250 ml"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Crown per drink 50 to 60 g"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The base and milk doses are the standard chai serve from our barista card. That serve sits in an 8 oz cup; the 12 oz cup here makes room for ice and pearls, and the dose does not change."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Steps from cup to lid"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Cook the tapioca to the pack's instructions and spoon 60 g into the bottom of a 12 oz cup."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Stir 25 g of chai base into 150 ml of cold milk until no powder is left on the spoon. Cold milk dissolves powder slower than steamed milk, so stir for the full count, not by eye."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Add ice over the pearls. Pearls take room, so take out ice to fit them, never base or milk."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour the chai over the ice and keep 10 to 20 ml headroom."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "For the cream cap, whip 50 g of topping with 250 ml of cold milk, a 1:5 ratio, with a hand frother, electric hand mixer or aerating blender. Spoon 50 to 60 g on top. Serve with a wide straw."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The milk fat in the chai carries the spice through the cold, which is why the drink still tastes spiced over ice. The cream cap adds a second texture without adding a second flavour."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "How it earns its place on the menu"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The drink does one job: it turns a coffee bar into a bubble tea counter for the guests who would otherwise walk to a kiosk. Three numbers make it work:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "40 drinks per kg of chai base at 25 g each."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "One stir and one pour, no brewing, no steaming."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Two paid add-ons from the same build: pearls and the cream cap."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Keep the add-ons separate on the till so you can see how often guests take each one. If the cap sells, try it on the iced chai without pearls next."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Accents stay inside two per drink. Chai pairs with vanilla, honey, date, saffron, cardamom and white chocolate; pick one, and the cream cap counts as the finish. Bubble tea still pulls new guests to cafés years after the first wave, as "
+            },
+            {
+              "type": "link",
+              "text": "UK trade press reports",
+              "href": "https://www.thecaterer.com/indepth/why-bubble-tea-is-still-top-of-the-pops"
+            },
+            {
+              "type": "text",
+              "text": ", so the drink has demand beyond the novelty."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The base for this build is our "
+            },
+            {
+              "type": "link",
+              "text": "chai latte base",
+              "href": "/chai-latte"
+            },
+            {
+              "type": "text",
+              "text": ", medium sweet, and it works with plant milk or water for a dairy free cup. The cap uses our "
+            },
+            {
+              "type": "link",
+              "text": "whipped topping",
+              "href": "/topping"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "How much tapioca goes into one bubble tea?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Our bar standard is 60 g of cooked tapioca per drink, spooned into the cup before the ice."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can a café make chai bubble tea without dairy?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. The chai base works with plant milk or with 150 ml of water for a lighter tea, and the dose stays at 25 g."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "What cup size works for chai bubble tea?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A 12 oz cup fits 150 ml of chai, 60 g of pearls and ice with 10 to 20 ml headroom."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Test the chai base on your own bar with "
+            },
+            {
+              "type": "link",
+              "text": "free samples",
+              "href": "/request-samples"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "chai-latte",
+          "flavor": "Masala"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How much tapioca goes into one bubble tea?",
+          "a": "Our bar standard is 60 g of cooked tapioca per drink, spooned into the cup before the ice."
+        },
+        {
+          "q": "Can a café make chai bubble tea without dairy?",
+          "a": "Yes. The chai base works with plant milk or with 150 ml of water for a lighter tea, and the dose stays at 25 g."
+        },
+        {
+          "q": "What cup size works for chai bubble tea?",
+          "a": "A 12 oz cup fits 150 ml of chai, 60 g of pearls and ice with 10 to 20 ml headroom."
+        }
+      ],
+      "bodyText": "A chai bubble tea is 25 g of chai latte base stirred into 150 ml of cold milk, poured over ice and 60 g of cooked tapioca in a 12 oz cup. It needs no tea brewing station, so the same barista who pulls espresso can make it.\n\nRecipe card: chai bubble tea, 12 oz\n\nMasala chai latte base 25 g\nCold milk 150 ml\nCooked tapioca pearls 60 g\nIce, to 10 to 20 ml below the rim\n\nCream cap (optional crown)\n\nWhipped topping powder 50 g\nCold milk 250 ml\nCrown per drink 50 to 60 g\n\nThe base and milk doses are the standard chai serve from our barista card. That serve sits in an 8 oz cup; the 12 oz cup here makes room for ice and pearls, and the dose does not change.\n\nSteps from cup to lid\n\nCook the tapioca to the pack's instructions and spoon 60 g into the bottom of a 12 oz cup.\nStir 25 g of chai base into 150 ml of cold milk until no powder is left on the spoon. Cold milk dissolves powder slower than steamed milk, so stir for the full count, not by eye.\nAdd ice over the pearls. Pearls take room, so take out ice to fit them, never base or milk.\nPour the chai over the ice and keep 10 to 20 ml headroom.\nFor the cream cap, whip 50 g of topping with 250 ml of cold milk, a 1:5 ratio, with a hand frother, electric hand mixer or aerating blender. Spoon 50 to 60 g on top. Serve with a wide straw.\n\nThe milk fat in the chai carries the spice through the cold, which is why the drink still tastes spiced over ice. The cream cap adds a second texture without adding a second flavour.\n\nHow it earns its place on the menu\n\nThe drink does one job: it turns a coffee bar into a bubble tea counter for the guests who would otherwise walk to a kiosk. Three numbers make it work:\n\n40 drinks per kg of chai base at 25 g each.\nOne stir and one pour, no brewing, no steaming.\nTwo paid add-ons from the same build: pearls and the cream cap.\n\nKeep the add-ons separate on the till so you can see how often guests take each one. If the cap sells, try it on the iced chai without pearls next.\n\nAccents stay inside two per drink. Chai pairs with vanilla, honey, date, saffron, cardamom and white chocolate; pick one, and the cream cap counts as the finish. Bubble tea still pulls new guests to cafés years after the first wave, as UK trade press reports, so the drink has demand beyond the novelty.\n\nThe base for this build is our chai latte base, medium sweet, and it works with plant milk or water for a dairy free cup. The cap uses our whipped topping.\n\nFAQ\n\nHow much tapioca goes into one bubble tea?\n\nOur bar standard is 60 g of cooked tapioca per drink, spooned into the cup before the ice.\n\nCan a café make chai bubble tea without dairy?\n\nYes. The chai base works with plant milk or with 150 ml of water for a lighter tea, and the dose stays at 25 g.\n\nWhat cup size works for chai bubble tea?\n\nA 12 oz cup fits 150 ml of chai, 60 g of pearls and ice with 10 to 20 ml headroom.\n\nTest the chai base on your own bar with free samples.",
+      "readingMinutes": 3,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "75c741964c1c5720c72bf3f1ea0c1d9350ea3207443152af44c5543f1ea581fd",
+      "seo": {
+        "title": "Chai Bubble Tea Recipe for Cafés",
+        "description": "Chai bubble tea recipe for cafés: 25 g chai base, 150 ml cold milk and 60 g tapioca in a 12 oz cup, topped with a whipped cream cap.",
+        "canonical": "https://thebasebev.com/tpost/tbd04c1e3a-chai-bubble-tea-recipe-cafes",
+        "openGraphTitle": "Chai Bubble Tea Recipe for Cafés",
+        "openGraphDescription": "Chai bubble tea recipe for cafés: 25 g chai base, 150 ml cold milk and 60 g tapioca in a 12 oz cup, topped with a whipped cream cap.",
+        "openGraphImage": "https://thebasebev.com/images/hero-chai-latte.webp"
       }
     },
     {
@@ -7654,6 +8811,491 @@
         "canonical": "https://thebasebev.com/tpost/tbc5bf53d4-private-label-drink-powder-cafe-chains",
         "openGraphTitle": "Private Label Drink Powder: How It Works for Café Chains",
         "openGraphDescription": "Private label drink powder lets a café chain sell a base under its own brand. What to brief, what the label needs in the UAE and how to test 1 kg against your recipe.",
+        "openGraphImage": "https://thebasebev.com/images/hero-chai-latte.webp"
+      }
+    },
+    {
+      "uid": "tb880fcdfe",
+      "path": "/tpost/tb880fcdfe-how-many-drinks-cafe-menu",
+      "sourceUrl": "https://thebasebev.com/tpost/tb880fcdfe-how-many-drinks-cafe-menu",
+      "title": "How Many Drinks Should a Café Menu Have?",
+      "excerpt": "How many drinks should a café menu have? Most cafés do best with 8 to 12 core drinks, 3 to 5 non-coffee lines and 1 to 2 specials.",
+      "published": "2026-12-18",
+      "topic": {
+        "id": "economics",
+        "label": "Menu economics"
+      },
+      "cover": {
+        "src": "/images/hero-chai-latte.webp",
+        "width": 824,
+        "height": 1190,
+        "alt": "Iced chai latte in a clear glass with ice"
+      },
+      "card": {
+        "src": "/images/blog/how-many-drinks-cafe-menu-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Most cafés do best with 8 to 12 core espresso drinks, 3 to 5 non-coffee lines and 1 to 2 seasonal specials. That is the range "
+            },
+            {
+              "type": "link",
+              "text": "Dripos recommends for an espresso-led café",
+              "href": "https://www.dripos.com/counter-talk/how-to-build-a-coffee-shop-menu"
+            },
+            {
+              "type": "text",
+              "text": ", and it keeps stock, training and prep under control. You can still list 15 or more drinks without new stock if they share a few bases."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "A menu size that fits one bar"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Size the menu by what the bar can make the same way at peak. A practical split for a neighbourhood café:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Core coffee: 8 to 12 drinks, espresso and milk drinks plus one or two iced versions."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Non-coffee: 3 to 5 lines, such as chai latte, matcha, iced tea and hot chocolate."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Blended: 2 to 4 frappes or milkshakes, more in summer."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Seasonal: 1 to 2 at a time, rotated 4 to 6 times a year."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A kiosk with one barista should sit at the low end of each range. A chain with a central SOP can carry the high end."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What a slow drink costs"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Every extra drink adds a par line, a training step and one more pack on the shelf. Using the doses from our barista card, 1 kg of base makes:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Chai latte at 25 g per 8 oz cup: 40 cups."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Iced tea at 20 g per 12 oz cup: 50 cups."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Milkshake at 30 g per 12 oz cup: 33 cups."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Frappe or hot chocolate at 35 g per cup: 28 cups."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A frappe flavour selling 5 cups a day empties a 1 kg pack in under 6 days. A flavour selling 1 cup a week keeps the same pack open for more than half a year, holding cash and shelf space for a drink almost nobody orders."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "One base, several menu lines"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Build the menu as a grid: a few bases down the side, a few accents across the top, and at most two accents in one drink. Here is the chai row as a working card."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Karak Chai Latte, 8 oz cup, 10 ml headroom"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Karak chai latte base 25 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Steamed milk 150 ml"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Iced version, 12 oz cup"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Karak chai latte base 25 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cold milk 150 ml"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ice to 10 to 20 ml below the rim"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Weigh 25 g of base into the cup."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Steam 150 ml of milk, pour it over the base and stir until no powder is left."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "For the iced version, stir the base into 150 ml of cold milk first, then pour over ice."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Serve it plain, with date, with saffron or with cardamom, and you have four menu lines from one pack. Do the same with a "
+            },
+            {
+              "type": "link",
+              "text": "frappe base",
+              "href": "/frappe"
+            },
+            {
+              "type": "text",
+              "text": " at 35 g with 200 ml milk and 150 g ice, blended for 30 seconds, and add vanilla, coffee or caramel. Two bases with three accents each give 8 lines, and the bar stocks two products plus sauces."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The categories worth covering"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Cover the reasons people walk in, not every flavour:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "A hot milk drink without coffee for evenings and children, such as hot chocolate or chai latte."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Iced coffee, which carries the menu for most of the year in the GCC."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "A cold refresher without milk, such as iced tea."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "A blended drink for the afternoon dessert crowd."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "A dairy free option. Milk-based bases work with plant milk and can be served iced."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Check the sales mix every month. A core drink that sits at the bottom for two months running is a candidate to cut. Replace it with a drink built on a base you already stock, so the change costs a recipe card, not a new SKU. Winter in the Gulf suits spiced and chocolate specials. From spring, move the special slot to iced and blended drinks."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Our "
+            },
+            {
+              "type": "link",
+              "text": "chai latte base",
+              "href": "/chai-latte"
+            },
+            {
+              "type": "text",
+              "text": " and frappe base are dosed in grams per cup, and our team helps cafés plan the full drinks menu around them."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "How many drinks should a small coffee kiosk offer?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A one-barista kiosk usually runs well on 8 core drinks, 3 non-coffee lines and one seasonal special. More than that slows the queue at peak."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Is a bigger drinks menu better for sales?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Not by itself. A longer menu adds stock, training and waste, and makes the choice harder for guests. More lines from the same few bases is the cheaper way to add variety."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "How do I test a new drink before adding it?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Run it as a seasonal special for one season on a base you already stock, and keep it only if it beats your weakest core drink."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request "
+            },
+            {
+              "type": "link",
+              "text": "free samples",
+              "href": "/request-samples"
+            },
+            {
+              "type": "text",
+              "text": " or visit the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "chai-latte",
+          "flavor": "Karak"
+        },
+        {
+          "slug": "frappe",
+          "flavor": "Vanilla"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How many drinks should a small coffee kiosk offer?",
+          "a": "A one-barista kiosk usually runs well on 8 core drinks, 3 non-coffee lines and one seasonal special. More than that slows the queue at peak."
+        },
+        {
+          "q": "Is a bigger drinks menu better for sales?",
+          "a": "Not by itself. A longer menu adds stock, training and waste, and makes the choice harder for guests. More lines from the same few bases is the cheaper way to add variety."
+        },
+        {
+          "q": "How do I test a new drink before adding it?",
+          "a": "Run it as a seasonal special for one season on a base you already stock, and keep it only if it beats your weakest core drink."
+        }
+      ],
+      "bodyText": "Most cafés do best with 8 to 12 core espresso drinks, 3 to 5 non-coffee lines and 1 to 2 seasonal specials. That is the range Dripos recommends for an espresso-led café, and it keeps stock, training and prep under control. You can still list 15 or more drinks without new stock if they share a few bases.\n\nA menu size that fits one bar\n\nSize the menu by what the bar can make the same way at peak. A practical split for a neighbourhood café:\n\nCore coffee: 8 to 12 drinks, espresso and milk drinks plus one or two iced versions.\nNon-coffee: 3 to 5 lines, such as chai latte, matcha, iced tea and hot chocolate.\nBlended: 2 to 4 frappes or milkshakes, more in summer.\nSeasonal: 1 to 2 at a time, rotated 4 to 6 times a year.\n\nA kiosk with one barista should sit at the low end of each range. A chain with a central SOP can carry the high end.\n\nWhat a slow drink costs\n\nEvery extra drink adds a par line, a training step and one more pack on the shelf. Using the doses from our barista card, 1 kg of base makes:\n\nChai latte at 25 g per 8 oz cup: 40 cups.\nIced tea at 20 g per 12 oz cup: 50 cups.\nMilkshake at 30 g per 12 oz cup: 33 cups.\nFrappe or hot chocolate at 35 g per cup: 28 cups.\n\nA frappe flavour selling 5 cups a day empties a 1 kg pack in under 6 days. A flavour selling 1 cup a week keeps the same pack open for more than half a year, holding cash and shelf space for a drink almost nobody orders.\n\nOne base, several menu lines\n\nBuild the menu as a grid: a few bases down the side, a few accents across the top, and at most two accents in one drink. Here is the chai row as a working card.\n\nKarak Chai Latte, 8 oz cup, 10 ml headroom\n\nKarak chai latte base 25 g\nSteamed milk 150 ml\n\nIced version, 12 oz cup\n\nKarak chai latte base 25 g\nCold milk 150 ml\nIce to 10 to 20 ml below the rim\n\nWeigh 25 g of base into the cup.\nSteam 150 ml of milk, pour it over the base and stir until no powder is left.\nFor the iced version, stir the base into 150 ml of cold milk first, then pour over ice.\n\nServe it plain, with date, with saffron or with cardamom, and you have four menu lines from one pack. Do the same with a frappe base at 35 g with 200 ml milk and 150 g ice, blended for 30 seconds, and add vanilla, coffee or caramel. Two bases with three accents each give 8 lines, and the bar stocks two products plus sauces.\n\nThe categories worth covering\n\nCover the reasons people walk in, not every flavour:\n\nA hot milk drink without coffee for evenings and children, such as hot chocolate or chai latte.\nIced coffee, which carries the menu for most of the year in the GCC.\nA cold refresher without milk, such as iced tea.\nA blended drink for the afternoon dessert crowd.\nA dairy free option. Milk-based bases work with plant milk and can be served iced.\n\nCheck the sales mix every month. A core drink that sits at the bottom for two months running is a candidate to cut. Replace it with a drink built on a base you already stock, so the change costs a recipe card, not a new SKU. Winter in the Gulf suits spiced and chocolate specials. From spring, move the special slot to iced and blended drinks.\n\nOur chai latte base and frappe base are dosed in grams per cup, and our team helps cafés plan the full drinks menu around them.\n\nFAQ\n\nHow many drinks should a small coffee kiosk offer?\n\nA one-barista kiosk usually runs well on 8 core drinks, 3 non-coffee lines and one seasonal special. More than that slows the queue at peak.\n\nIs a bigger drinks menu better for sales?\n\nNot by itself. A longer menu adds stock, training and waste, and makes the choice harder for guests. More lines from the same few bases is the cheaper way to add variety.\n\nHow do I test a new drink before adding it?\n\nRun it as a seasonal special for one season on a base you already stock, and keep it only if it beats your weakest core drink.\n\nRequest free samples or visit the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 4,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "2e0b868a08f5af6a08cef322f8cb676c72d1c894ed5bb5c2aa67a93b28b91354",
+      "seo": {
+        "title": "How Many Drinks Should a Café Menu Have?",
+        "description": "How many drinks should a café menu have? Most cafés do best with 8 to 12 core drinks, 3 to 5 non-coffee lines and 1 to 2 specials.",
+        "canonical": "https://thebasebev.com/tpost/tb880fcdfe-how-many-drinks-cafe-menu",
+        "openGraphTitle": "How Many Drinks Should a Café Menu Have?",
+        "openGraphDescription": "How many drinks should a café menu have? Most cafés do best with 8 to 12 core drinks, 3 to 5 non-coffee lines and 1 to 2 specials.",
         "openGraphImage": "https://thebasebev.com/images/hero-chai-latte.webp"
       }
     },
@@ -29377,7 +31019,7 @@
       "readingMinutes": 4,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "311f3a1bd469e7c5284380eaeede4e55c07a73a373b1aefb8d751c4c82338718",
+      "sourceTextHash": "d47eaf07d175b62ff25660c3fc0c1b8aa59037c3560f35987c2f5304ea382d34",
       "seo": {
         "title": "Karak vs Masala Chai: The Difference and 4 Café Builds",
         "description": "Karak vs masala chai: how the two teas differ in spice, milk and strength, and four café builds with exact grams and ml for an 8 oz cup.",
