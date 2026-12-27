@@ -631,8 +631,10 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Cold foam and cheese foam powder for cafés: 18 flavours, 50 g and 250 ml of cold milk make 6 servings, from AED 0.60 each. Free samples.",
   },
   "/": {
-    title: "Beverage Ingredients Manufacturer in UAE | The Base",
-    description: "UAE maker of drink ingredients for cafés and distributors: 600+ flavours, purées and sauces. HACCP, ISO 22000, Halal, BRCGS. Free samples.",
+    // Search Console, Dec 2026: "private label beverage manufacturers" showed the home page 3,145 times
+    // at position 4 with no click, so the title names it.
+    title: "Drink Ingredients & Private Label Maker UAE | The Base",
+    description: "UAE factory of drink ingredients and private label drinks for cafés, chains and brands: 600+ flavours, purées, sauces. HACCP, ISO 22000, Halal, BRCGS.",
   },
   "/shop": {
     title: "Beverage Ingredients Catalog: Frappe, Matcha, Purées | The Base",

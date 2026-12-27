@@ -397,4 +397,170 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
       { q: "What are examples of trade marketing?", a: "Distributor margins, free samples, masterclasses for baristas, recipe cards, displays and joint promotions." },
     ],
   },
+
+  // Third batch: terms with hundreds of impressions that were not typed as questions.
+  "maillard-reaction": {
+    title: "Maillard Reaction: What It Is, With Examples | The Base",
+    description: "The Maillard reaction is the browning of proteins and sugars under heat. It gives the taste of toast, roasted coffee, caramelised milk and cooked karak.",
+    questions: [
+      { q: "What is the difference between the Maillard reaction and caramelisation?", a: "Caramelisation is sugar alone browning. The Maillard reaction needs sugar and protein together, as in milk, bread or coffee." },
+      { q: "At what temperature does the Maillard reaction happen?", a: "It speeds up above about 140 °C, which is why roasting and baking brown food and boiling does not." },
+      { q: "Where do you taste it in drinks?", a: "Roasted coffee, hojicha, toasted milk in karak and dulce de leche all owe their taste to it." },
+    ],
+  },
+  "water-activity": {
+    title: "Water Activity (aw) in Food: Meaning and Values | The Base",
+    description: "Water activity (aw) is how much water in a food is free for microbes to use, from 0 to 1. Below 0.6 nothing can grow, so dry drink powders keep for months.",
+    questions: [
+      { q: "What is the difference between water activity and moisture content?", a: "Moisture is how much water there is. Water activity is how much of it is free. Honey is wet but has low water activity." },
+      { q: "What water activity do drink powders have?", a: "Usually below 0.4, which is why they keep 18 months at room temperature when closed." },
+    ],
+  },
+  "waste-log": {
+    title: "Waste Log: Meaning and What to Record | The Base",
+    description: "A waste log is a daily sheet where staff write down every item thrown away: what, how much, why and who. It shows where food cost goes.",
+    questions: [
+      { q: "What goes in a stockroom waste log?", a: "Date, item, quantity, cost, reason (expired, spilled, wrong order, returned) and the name of the person." },
+      { q: "How does a waste log cut costs?", a: "After two weeks it shows which items expire most. Those are the ones to order less of or replace with a longer shelf life product." },
+    ],
+  },
+  "signature-drink": {
+    title: "What Is a Signature Drink? Meaning and Examples | The Base",
+    description: "A signature drink is one only your café serves, built to be remembered and priced above the standard menu, like a saffron latte or a pistachio raf.",
+    links: [["/private-labeling", "Develop a signature drink"]],
+    questions: [
+      { q: "How do you create a signature drink?", a: "Start from a drink guests already love, add one taste tied to your place or season, keep it to three or four steps, and test the cost per cup." },
+      { q: "Can a signature drink be made from a ready base?", a: "Yes. Two bases in one cup or a base made only for you keeps the drink the same in every outlet." },
+    ],
+  },
+  instantization: {
+    title: "What Is Instantization? Instant Powder Explained | The Base",
+    description: "Instantization makes a powder dissolve fast in water or milk: fine particles are clumped into porous granules that wet and sink at once.",
+    questions: [
+      { q: "Why does instant powder dissolve faster?", a: "Its granules are porous, so liquid gets inside at once instead of forming a dry lump." },
+      { q: "What is agglomeration?", a: "Joining fine particles into larger porous granules, the usual way to instantize a powder." },
+    ],
+  },
+  "beverage-cost": {
+    title: "Beverage Cost Formula and Percentage | The Base",
+    description: "Beverage cost % = cost of drinks sold ÷ drinks sales × 100. Cafés usually aim for 20 to 30%. Count the cup, lid and milk, not only the base.",
+    links: [["/resources/tools", "Count the cost of a cup"]],
+    questions: [
+      { q: "How do you calculate beverage cost?", a: "Opening stock plus purchases minus closing stock, divided by drink sales, times 100." },
+      { q: "What is a good beverage cost percentage?", a: "For coffee shops usually 20 to 30%. Above that, check portion sizes and waste first." },
+      { q: "How do you lower beverage cost?", a: "Fixed doses, less waste from short shelf life products, and a price per cup set from the real cost." },
+    ],
+  },
+  "contract-manufacturing": {
+    title: "Contract Beverage Manufacturing: Meaning | The Base",
+    description: "Contract manufacturing means a factory makes your drink to your recipe and spec, under your brand, so you sell without owning production lines.",
+    links: [["/private-labeling", "Private label and contract production"]],
+    questions: [
+      { q: "What is the difference between contract manufacturing and private label?", a: "In contract manufacturing you bring the recipe. In private label the factory's existing product goes out under your brand." },
+      { q: "What is the minimum order?", a: "At The Base from 300 pouches a flavour for a catalogue product with your label, and 500 kg for a new recipe." },
+    ],
+  },
+  "white-label": {
+    title: "White Label Drinks: Meaning and How It Works | The Base",
+    description: "White label drinks are ready products made by one factory and sold by many brands under their own labels, with no new recipe to develop.",
+    links: [["/private-labeling", "Private label with The Base"]],
+    questions: [
+      { q: "What is the difference between white label and private label?", a: "White label is the same product for many brands. Private label is made for one brand, often with its own changes to the recipe." },
+    ],
+  },
+  "masala-chai": {
+    title: "What Is Masala Chai? Spices and Karak Difference | The Base",
+    description: "Masala chai is Indian black tea simmered with milk, sugar and spices such as cardamom, cinnamon, clove, ginger and black pepper.",
+    links: [["/chai-latte/chai-latte-masala-500g", "Chai Latte Masala"]],
+    questions: [
+      { q: "What is the difference between masala chai and karak?", a: "Karak is cardamom forward, thicker and sweeter. Masala chai has a wider spice blend and is lighter." },
+      { q: "Does masala chai have caffeine?", a: "Yes, from the black tea, a little less than a cup of coffee." },
+    ],
+  },
+
+  // The long tail of the same export: one answer page per term behind many small queries.
+  doypack: {
+    title: "Doypack Meaning: What Is a Doy Pack Pouch? | The Base",
+    description: "A doypack is a stand-up pouch with a flat gusset at the bottom and usually a zip on top. It stands on a shelf, reseals and weighs less than a tin or jar.",
+    questions: [
+      { q: "Why are drink powders sold in doypacks?", a: "The pouch reseals after each dose, keeps moisture out and takes little space on the bar shelf." },
+    ],
+  },
+  moq: {
+    title: "MOQ Meaning: Minimum Order Quantity Explained | The Base",
+    description: "MOQ means minimum order quantity: the smallest order a supplier accepts for one product. At The Base catalogue products are sold from one pack.",
+    questions: [
+      { q: "Why do suppliers set an MOQ?", a: "A production run, a print run of labels or a container has a fixed cost. Below a certain volume each unit costs too much to make." },
+      { q: "What is the MOQ for private label at The Base?", a: "From 300 pouches a flavour with your label on a catalogue product, and from 500 kg for a new recipe made for you." },
+    ],
+  },
+  exw: {
+    title: "EXW Meaning: Ex Works Shipping Term Explained | The Base",
+    description: "EXW, ex works, means the buyer collects the goods at the seller's door and pays all that follows: loading, freight, insurance, export and import clearance.",
+    questions: [
+      { q: "What is the difference between EXW and FOB?", a: "Under FOB the seller also clears export and loads the goods on the ship. Under EXW the buyer does all of that." },
+    ],
+  },
+  "lead-time": {
+    title: "Lead Time Meaning: What Is ARO Lead Time? | The Base",
+    description: "Lead time is the time from order to goods ready or delivered. ARO means after receipt of order: \"15 days ARO\" is 15 days after the order is confirmed.",
+    questions: [
+      { q: "What is the lead time at The Base?", a: "From 15 days for production orders. Catalogue products in stock in the UAE are delivered from the next working day." },
+    ],
+  },
+  astringency: {
+    title: "Astringency Meaning in Drinks: Why Tea Feels Dry | The Base",
+    description: "Astringency is the dry, puckering feeling on the tongue after strong tea, red wine or unripe fruit. It comes from tannins binding the proteins in saliva.",
+    questions: [
+      { q: "Is astringency the same as bitterness?", a: "No. Bitterness is a taste. Astringency is a feeling of dryness in the mouth." },
+      { q: "How do you soften an astringent tea?", a: "Brew it shorter or cooler, or add milk: milk proteins bind the tannins." },
+    ],
+  },
+  caramelization: {
+    title: "What Is Caramelization? Meaning and Temperature | The Base",
+    description: "Caramelization is sugar turning brown and nutty under heat, from about 160 °C for table sugar. It gives caramel, toffee and the colour of brown syrup.",
+    questions: [
+      { q: "What is the difference between caramelization and the Maillard reaction?", a: "Caramelization needs only sugar. The Maillard reaction needs sugar and protein together, as in milk or bread." },
+    ],
+  },
+  oem: {
+    title: "OEM Meaning in the Food Industry | The Base",
+    description: "OEM in food means a factory produces a product to the buyer's own recipe and spec, and the buyer sells it under the buyer's brand.",
+    links: [["/private-labeling", "Private label and OEM at The Base"]],
+    questions: [
+      { q: "What is the difference between OEM and ODM?", a: "With OEM you bring the recipe. With ODM the factory develops it for you as well." },
+    ],
+  },
+  frappe: {
+    title: "What Is a Frappe? Is It Ice Blended? | The Base",
+    description: "A frappe is an iced blended drink: coffee or another flavour blended with milk, ice and a frappe base until thick and smooth, often topped with cream.",
+    links: [["/frappe", "Frappe base for cafés"]],
+    questions: [
+      { q: "Is a frappe ice blended?", a: "Yes. A café frappe is blended with ice. The original Greek frappé is shaken instant coffee with foam." },
+      { q: "What is frappe mix?", a: "A powder that gives the frappe its body, sweetness and flavour, so it does not separate into ice and water in the cup." },
+    ],
+  },
+  "matcha-latte": {
+    title: "What Is a Matcha Latte? Taste and Caffeine | The Base",
+    description: "A matcha latte is powdered Japanese green tea with steamed or cold milk, usually sweetened. Grassy and creamy, with about the caffeine of a small coffee.",
+    links: [["/matcha", "Matcha latte base, 20 g a cup"]],
+    questions: [
+      { q: "Does a matcha latte have coffee?", a: "No. The caffeine comes from the green tea. With a shot of espresso it becomes a dirty matcha." },
+      { q: "Where can I buy matcha powder in Dubai?", a: "From us directly: matcha bases and pure matcha are in stock in Dubai, online or at our Al Quoz showroom." },
+    ],
+  },
+  "stick-pack": {
+    title: "Stick Packs vs Sachets vs Pouches for Drinks | The Base",
+    description: "A stick pack is a narrow single-serve tube of powder. A sachet is a small flat square. A pouch holds many servings. Sticks pour fastest and look neatest.",
+    questions: [
+      { q: "What is the difference between stick packs, sachets and pouches?", a: "Stick packs and sachets are one serving each. Pouches hold many servings and cost less per cup, but the dose is weighed by hand." },
+    ],
+  },
+  stabilizer: {
+    title: "What Is a Stabilizer in Food and Drinks? | The Base",
+    description: "A stabilizer keeps a drink smooth: it stops foam collapsing, solids settling and fat separating. Common ones are guar gum, xanthan and carrageenan.",
+    questions: [
+      { q: "Why do drink powders contain stabilizers?", a: "So the foam holds, the drink does not separate in the cup and the body stays the same from the first sip to the last." },
+    ],
+  },
 };
