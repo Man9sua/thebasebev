@@ -15,6 +15,11 @@ concurrency:
 jobs:
   verify:
     uses: ./.github/workflows/ci.yml
+    # Type, lint, unit and payment checks only: the pull request ran the build
+    # and the local audits, and the deploy job below builds and checks the live
+    # site. This halves the Actions minutes each merge costs.
+    with:
+      fast: true
 
   deploy:
     needs: verify
