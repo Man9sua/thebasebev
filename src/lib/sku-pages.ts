@@ -29,7 +29,7 @@ export type SkuPage = {
   specSheet: string | null;
   missing: string[];
   listable: boolean;
-  complete: boolean;
+  feedReady: boolean;
   title: string;
   description: string;
 };
@@ -129,9 +129,10 @@ function build(raw: SkuContent): SkuPage {
     // sitemap and marked noindex, because their pack shot has not been taken
     // yet. A product that cannot be found is worse than one photographed later.
     listable: Boolean(gallery[0].src) || sellable,
-    // The Merchant Center feed is stricter — a shopping result without a price
-    // or a back-of-pack shot gets disapproved.
-    complete: missing.filter((item) => item !== "nutrition facts").length === 0,
+    // Merchant Center needs a price and one image of the product itself; the
+    // front pack shot is that image. Requiring all seven photos kept 72 of 79
+    // buyable products out of Google Shopping (28 Dec 2026).
+    feedReady: Boolean(gallery[0].src) && sellable,
     title: skuSearchTitle(content),
     description: skuSearchDescription(content),
   };

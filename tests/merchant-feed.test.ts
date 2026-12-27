@@ -10,7 +10,7 @@ function complete(overrides: Partial<SkuPage> = {}): SkuPage {
     ...base,
     unitAmount: 4445,
     sellable: true,
-    complete: true,
+    feedReady: true,
     missing: [],
     gallery: base.gallery.map((frame, index) => ({ ...frame, src: `/images/products/${base.content.id}/0${index + 1}.webp` })),
     ...overrides,
@@ -22,8 +22,8 @@ test("VAT is added with half-up rounding, same as checkout", () => {
   assert.equal(priceInclVat(3081), 3235);
 });
 
-test("only complete, sellable, priced SKUs go into the feed", () => {
-  const feed = buildGoogleFeed([complete(), complete({ complete: false }), complete({ sellable: false }), complete({ unitAmount: null })]);
+test("only feed-ready, priced SKUs go into the feed", () => {
+  const feed = buildGoogleFeed([complete(), complete({ feedReady: false }), complete({ unitAmount: null })]);
   assert.equal((feed.match(/<item>/g) ?? []).length, 1);
   assert.match(feed, /<g:price>46\.67 AED<\/g:price>/);
   assert.match(feed, /<g:brand>The Base<\/g:brand>/);
@@ -32,9 +32,11 @@ test("only complete, sellable, priced SKUs go into the feed", () => {
   assert.equal((feed.match(/<g:additional_image_link>/g) ?? []).length, base.gallery.length - 1);
 });
 
-test("today's catalogue produces a valid empty feed while pages have placeholders", () => {
+test("every buyable SKU with a front pack shot is in the feed", () => {
   const feed = buildGoogleFeed(SKU_PAGES);
-  const expected = SKU_PAGES.filter((page) => page.complete && page.sellable && page.unitAmount !== null).length;
+  const expected = SKU_PAGES.filter((page) => page.sellable && page.gallery[0].src).length;
   assert.equal((feed.match(/<item>/g) ?? []).length, expected);
+  assert.ok(expected >= 60, `only ${expected} products would reach Google Shopping`);
+  for (const id of ["MT-011-f500", "MT-002-f500"]) assert.match(feed, new RegExp(`<g:id>${id}</g:id>`));
   assert.match(feed, /^<\?xml version="1.0" encoding="UTF-8"\?>/);
 });
