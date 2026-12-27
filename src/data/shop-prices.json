@@ -796,6 +796,15 @@
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 41
+    },
+    {
+      "slug": "colour-collection",
+      "flavor": "Matcha",
+      "sku": "PP-001-f100",
+      "unitAmount": 3990,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
     }
   ]
 }

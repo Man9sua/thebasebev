@@ -526,5 +526,11 @@
     "flavor": "Cordial Dates Cola",
     "products": true,
     "samples": false
+  },
+  {
+    "slug": "colour-collection",
+    "flavor": "Matcha",
+    "products": true,
+    "samples": true
   }
 ]

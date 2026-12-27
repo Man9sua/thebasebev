@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { buildGoogleFeed, priceInclVat } from "../src/lib/merchant-feed";
 import { SKU_PAGES, type SkuPage } from "../src/lib/sku-pages";
+import { getShopPackLabel } from "../src/lib/shop-payment";
 
 const base = SKU_PAGES.find((page) => page.content.id === "MT-002-f500") as SkuPage;
 
@@ -39,4 +40,12 @@ test("every buyable SKU with a front pack shot is in the feed", () => {
   assert.ok(expected >= 60, `only ${expected} products would reach Google Shopping`);
   for (const id of ["MT-011-f500", "MT-002-f500"]) assert.match(feed, new RegExp(`<g:id>${id}</g:id>`));
   assert.match(feed, /^<\?xml version="1.0" encoding="UTF-8"\?>/);
+});
+
+test("pure matcha 100 g tin is sold with its Odoo code and reaches the feed", () => {
+  const tin = SKU_PAGES.find((page) => page.path.endsWith("/matcha-powder-100g")) as SkuPage;
+  assert.equal(tin.unitAmount, 3990);
+  assert.equal(priceInclVat(3990), 4190);
+  assert.ok(tin.feedReady);
+  assert.equal(getShopPackLabel("colour-collection", "Matcha"), "100 g tin");
 });
