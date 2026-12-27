@@ -93,7 +93,11 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     ],
     onePouch: true,
     serving: "Classic, 35 g of base, without milk",
-    questions: [VENDING],
+    questions: [
+      { q: "Where can I buy hot chocolate powder wholesale in Dubai?", a: "From us directly. It is made in our factory in the UAE and the stock is in Dubai. Order 500 g pouches online, ask for a wholesale price for larger volumes, or taste it at our Al Quoz showroom first." },
+      { q: "Is there a hot chocolate with less sugar?", a: "Yes. Hot Chocolate No Sugar takes the same 35 g and 200 ml milk, and you add sweetness only if the guest asks." },
+      VENDING,
+    ],
   },
 
   matcha: {
