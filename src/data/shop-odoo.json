@@ -860,6 +860,46 @@
         "id": 2411,
         "sku": "CR-024-F150"
       }
+    },
+    {
+      "slug": "colour-collection",
+      "flavor": "Matcha",
+      "products": {
+        "id": 4151,
+        "sku": "PP-001-F100"
+      }
+    },
+    {
+      "slug": "colour-collection",
+      "flavor": "Butterfly Pea",
+      "products": {
+        "id": 3971,
+        "sku": "PP-002-f100"
+      }
+    },
+    {
+      "slug": "colour-collection",
+      "flavor": "Dragon Fruit",
+      "products": {
+        "id": 3970,
+        "sku": "PP-003-f100"
+      }
+    },
+    {
+      "slug": "colour-collection",
+      "flavor": "Ube",
+      "products": {
+        "id": 4149,
+        "sku": "PP-004-f100"
+      }
+    },
+    {
+      "slug": "colour-collection",
+      "flavor": "Hojicha",
+      "products": {
+        "id": 4127,
+        "sku": "PP-005-f100"
+      }
     }
   ]
 }
