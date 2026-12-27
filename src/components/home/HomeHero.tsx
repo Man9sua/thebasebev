@@ -107,7 +107,7 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
                 </div>
                 {slide.photo && loadImages ? (
                   <picture className={styles.heroPhoto}>
-                    <source media="(max-width: 767px)" srcSet={slide.photo.phone} />
+                    <source media="(max-width: 767px)" srcSet={`${slide.photo.phone.replace(".webp", "-720.webp")} 720w, ${slide.photo.phone} 1000w`} sizes="100vw" width={1000} height={1000} />
                     <img src={slide.photo.src} alt={slide.photo.alt} width={2400} height={1350} loading={slideIndex === 0 ? "eager" : "lazy"} fetchPriority={slideIndex === 0 ? "high" : undefined} decoding="async" draggable={false} />
                   </picture>
                 ) : null}

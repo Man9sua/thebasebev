@@ -848,3 +848,6 @@
   .inlineProduct .productActions { display: grid; grid-template-columns: minmax(0, 1fr); }
   .inlineProduct .productPrimary, .inlineProduct .productSecondary { width: 100%; }
 }
+
+/* The product name is a paragraph now; keep it in the heading face and size over the site-wide p rule. */
+html :global(.tbb) .productName { font-family: var(--tbb-font-heading) !important; font-size: 1.0625rem !important; font-weight: var(--tbb-font-weight-subheading) !important; }

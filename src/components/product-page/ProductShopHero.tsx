@@ -44,7 +44,7 @@ export function ProductShopHero({ slug, title, lead, specification, scene }: {
       {!noPhoto && <div className={`${styles.mainPhoto} ${scene ? styles.scenePhoto : hero?.photo ? styles.drinkPhoto : ""}`}>
         {scene
           // eslint-disable-next-line @next/next/no-img-element -- pre-sized campaign photo
-          ? <img src={scene.src} srcSet={scene.srcSet} sizes="(max-width: 767px) 92vw, 46vw" alt={scene.alt} fetchPriority="high" decoding="async" />
+          ? <img src={scene.src} srcSet={scene.srcSet} sizes="(max-width: 767px) 92vw, 46vw" alt={scene.alt} width={960} height={1200} fetchPriority="high" decoding="async" />
           : hero?.photo
           // eslint-disable-next-line @next/next/no-img-element -- pre-sized drink cutout (unoptimized export)
           ? <img src={hero.photo} alt={`${product.name} drink`} fetchPriority="high" decoding="async" />

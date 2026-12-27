@@ -1,3 +1,4 @@
+import { CERTS } from "@/components/about/AboutPage";
 import base from "@/components/about/AboutPage.module.css";
 import shared from "@/components/private-label/PrivateLabelPage.module.css";
 import { SiteLink } from "@/components/site/SiteLink";
@@ -31,7 +32,6 @@ const FREIGHT = [
   ["Lead time", "Stock ships the next day in the UAE. Production from 15 days"],
 ] as const;
 
-const CERTS = [{ file: "haccp", alt: "HACCP certified" }, { file: "iso22000", alt: "ISO 22000 certified" }, { file: "halal", alt: "Halal certified" }, { file: "brcgs", alt: "BRCGS Food Safety certified" }];
 
 export function FactoryPage() {
   return (
@@ -72,7 +72,7 @@ export function FactoryPage() {
           <h2 id="fa-certs">Certified for food safety and Halal</h2>
           <p className={styles.certs}>
             {/* eslint-disable-next-line @next/next/no-img-element -- small pre-sized marks */}
-            {CERTS.map((cert) => <img key={cert.file} src={`/images/line-pages/shared/cert-${cert.file}.webp`} alt={cert.alt} loading="lazy" decoding="async" />)}
+            {CERTS.map((cert) => <img key={cert.file} src={`/images/line-pages/shared/cert-${cert.file}.webp`} alt={cert.alt} width={cert.width} height={cert.height} loading="lazy" decoding="async" />)}
           </p>
           <SiteLink href="/certificates" className={base.more}>Ask for the certificates</SiteLink>
         </div>

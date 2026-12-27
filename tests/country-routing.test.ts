@@ -473,6 +473,20 @@ test("www answers with one redirect to the site address, also for a page that mo
   }
 });
 
+test("a page asked for with a trailing slash answers with one redirect to the address without it", async () => {
+  const worker = workerForTest();
+  const environment: WorkerEnvironment = {
+    APP_ENV: "staging",
+    ASSETS: { async fetch(request: Request) {
+      const path = new URL(request.url).pathname;
+      return path === "/__static_pages/ae/matcha.html" ? new Response("<html></html>", { status: 200 }) : new Response(null, { status: 404 });
+    } },
+  };
+  const response = await worker.fetch(new Request("https://thebasebev.com/ae/matcha/?utm_source=x"), environment, {});
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get("location"), "https://thebasebev.com/ae/matcha?utm_source=x");
+});
+
 test("a country lists and links only the pages it has in its own version", async () => {
   const { default: sitemap } = await import("../src/app/sitemap");
   const { isSharedAcrossMarkets, pageAlternates } = await import("../src/lib/page-alternates");

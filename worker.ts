@@ -184,6 +184,11 @@ async function staticFastPath(
     requestForAsset(request, staticPageAssetPath(documentPathname)),
   );
   if (pageAsset.status !== 404) {
+    // One address per page: "/ae/matcha/" answers with one 301 to "/ae/matcha", as the canonical says.
+    if (url.pathname !== pathname) {
+      url.pathname = pathname;
+      return new Response(null, { status: 301, headers: { Location: url.toString() } });
+    }
     const status = pathname === "/_not-found" ? 404 : pageAsset.status;
     return new Response(pageAsset.body, {
       status,
