@@ -46,7 +46,7 @@ test("every price in a search description matches the price list", () => {
 
 test("the raf recipe under the glossary term is the recipe of the product page", () => {
   const steps = LINE_PAGES["raf-coffee"].steps.map((step) => step.value);
-  const hot = GLOSSARY_EXTRAS["raf-coffee"].recipe.rows.map((row) => row[1]);
+  const hot = (GLOSSARY_EXTRAS["raf-coffee"].recipe?.rows ?? []).map((row) => row[1]);
   for (const value of ["20 g base", "200 ml milk", "20 ml espresso"]) {
     assert.ok(steps.includes(value), value);
     assert.ok(hot.some((cell) => value.startsWith(cell)), value);

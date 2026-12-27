@@ -131,15 +131,19 @@ export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePa
           {extra && (
             <>
               <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqPage(extra.questions) }} />
-              <h2>{extra.recipe.heading}</h2>
-              <p>{extra.recipe.note}</p>
-              <div className={styles.recipe}>
-                <table>
-                  <thead><tr><td />{extra.recipe.columns.map((name) => <th key={name} scope="col">{name}</th>)}</tr></thead>
-                  <tbody>{extra.recipe.rows.map(([label, ...cells]) => <tr key={label}><th scope="row">{label}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
-                </table>
-              </div>
-              <ul className={styles.reads}>{extra.links.map(([href, label]) => <li key={href}><Link href={href} prefetch={false}>{label}</Link></li>)}</ul>
+              {extra.recipe ? (
+                <>
+                  <h2>{extra.recipe.heading}</h2>
+                  <p>{extra.recipe.note}</p>
+                  <div className={styles.recipe}>
+                    <table>
+                      <thead><tr><td />{extra.recipe.columns.map((name) => <th key={name} scope="col">{name}</th>)}</tr></thead>
+                      <tbody>{extra.recipe.rows.map(([label, ...cells]) => <tr key={label}><th scope="row">{label}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
+                    </table>
+                  </div>
+                </>
+              ) : <h2>Questions people ask</h2>}
+              {extra.links && <ul className={styles.reads}>{extra.links.map(([href, label]) => <li key={href}><Link href={href} prefetch={false}>{label}</Link></li>)}</ul>}
               {extra.questions.map(({ q, a }) => <Fragment key={q}><h3>{q}</h3><p>{a}</p></Fragment>)}
             </>
           )}
