@@ -663,3 +663,11 @@
 .section.glassBand { padding-block: var(--ds-section) !important; }
 /* As specific as the rule that drops the top padding between two white sections, so a white section after a glass band keeps its air. */
 .section.glassBand:not(.paper):not(.dark) + .section:not(.paper):not(.dark) { padding-top: var(--ds-section); }
+
+/* Designing with the Mind in Mind (Johnson), ch. 6 and 13: body text at 16 px, and on a phone
+   the Add buttons are 48 px so a thumb does not miss them. */
+.heroFacts, .rowText { font-size: 16px; }
+.productVat, .productExcl { font-size: 14px; }
+@media (max-width: 767px) {
+  html :global(.tbb) .home :is(a, button):global(.ds-btn-sm.ds-btn-sm.ds-btn-sm.ds-btn-sm) { height: 48px !important; min-height: 48px !important; }
+}
