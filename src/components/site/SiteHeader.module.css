@@ -308,3 +308,6 @@
   .mainNav a:hover { text-decoration: underline; text-underline-offset: 6px; }
   .mainNav a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 }
+
+/* Glass header once the page scrolls, as on apple.com */
+.header::after { background: var(--glass-bg) !important; -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }

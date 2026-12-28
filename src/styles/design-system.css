@@ -333,13 +333,15 @@ html :is(a, button):is([class*="_act__"], [class*="_share__"], [class*="_book__"
   border-radius: 999px !important;
 }
 
-/* Frosted glass: a soft colour photo behind the page, cards of translucent white over it (owner's call, 28 Dec 2026). */
+/* Apple's rule (HIG, Materials): glass is for the layer that floats above content, never for the content.
+   Cards are content, so they are solid, light and quiet. The header, sticky bars, sheets and slider arrows are glass. */
 :root {
-  --frost-page: linear-gradient(rgba(248, 247, 245, .58), rgba(248, 247, 245, .58)), url("/images/frost/backdrop.webp") center / cover fixed #ebe5df;
-  --frost-card-bg: linear-gradient(150deg, rgba(255, 255, 255, .88), rgba(255, 255, 255, .62));
-  --frost-card-border: 1px solid rgba(14, 14, 14, .07);
-  --frost-card-shadow: 0 10px 30px rgba(40, 24, 10, .08), inset 0 1px 0 rgba(255, 255, 255, .9);
-  --frost-blur: blur(22px) saturate(160%);
+  --frost-card-bg: #ffffff;
+  --frost-card-border: 1px solid rgba(14, 14, 14, .06);
+  --frost-card-shadow: none;
+  --frost-blur: none;
+  --glass-bg: rgba(255, 255, 255, .72);
+  --glass-blur: blur(20px) saturate(180%);
 }
 
 /* Round arrows for horizontal rows, the same on every page (owner's call, 28 Dec 2026). */
@@ -351,3 +353,8 @@ html :is(a, button):is([class*="_act__"], [class*="_share__"], [class*="_book__"
 .ds-slide-prev { left: 12px; }
 .ds-slide-next { right: 12px; }
 @media (max-width: 899px) { .ds-slide-arrow, html .tbb .ds-slide-arrow { width: 44px; height: 44px; } .ds-slide-prev { left: 8px; } .ds-slide-next { right: 8px; } }
+
+/* The floating layer: glass, so the page shows through as it scrolls. */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .ds-glass { background: var(--glass-bg) !important; -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+}
