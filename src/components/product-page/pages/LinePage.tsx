@@ -21,6 +21,7 @@ import { cx } from "../blocks";
 import { FlavourPicker, type FlavourOption, type PickerText } from "../FlavourPicker";
 import type { ProductPageProps } from "../types";
 import styles from "./LinePage.module.css";
+import { HeroFrost } from "@/components/product-page/HeroFrost";
 
 // The one page every drink line shares. What differs per line is in src/data/line-pages.ts.
 
@@ -168,6 +169,7 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
 
   return (
     <main id="main" className={cx(styles.page, data.dark && styles.onDark, apple && styles.apple)} style={{ "--deep": data.deep, "--glow": data.glow } as CSSProperties}>
+      {apple && <HeroFrost target="line-hero" />}
       <section id="line-hero" className={styles.hero} aria-labelledby="product-title" data-product-shop-hero={line}>
         <nav className={styles.crumbs} aria-label={t("Breadcrumb")} data-crumbs>
           <SiteLink href={t.href("/")}>{t("Home")}</SiteLink><span aria-hidden="true">›</span>
@@ -202,6 +204,14 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
             <SiteLink href={`${t.href(product.route)}#flavours`} className={cx(styles.act, styles.dark)} data-location="line_hero">{t("Choose a flavour")}</SiteLink>
             <SiteLink href={t.href(SAMPLES)} className={cx(styles.act, styles.glass)} data-location="line_hero">{t("Get a free sample")}</SiteLink>
           </div>
+          {apple && (
+            <nav className={styles.appleChips} aria-label="On this page">
+              <a href="#flavours">Flavours</a>
+              <a href="#how-to-prepare">How to make</a>
+              {data.recipes.length > 0 && <a href="#recipes">Recipes</a>}
+              <a href="#product-faq">Questions</a>
+            </nav>
+          )}
         </div>
       </section>
 
@@ -337,7 +347,7 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
       )}
 
       {data.recipes.length > 0 && (
-        <section className={styles.section} aria-labelledby="recipes-title">
+        <section id="recipes" className={styles.section} aria-labelledby="recipes-title">
           <h2 id="recipes-title" className={styles.title}>{search?.recipes ?? t(data.onePouch ? "{n} drinks from one pouch" : "{n} recipes", { n: count(data.recipes.length) })}</h2>
           <p className={styles.sub}>{data.onePouch ? t("You stock one base and sell {n} drinks.", { n: count(data.recipes.length).toLowerCase() }) : t(portion === "cup" ? "Doses for one cup." : portion === "drink" ? "Doses for one drink." : "Doses for one serving.")}</p>
           <div className={styles.recipes}>
