@@ -662,8 +662,8 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Matcha powder for cafés in Dubai and the UAE: pure matcha, 3 g a cup, and 8 latte flavours with ube and hojicha. 500 g packs, free samples.",
   },
   "/chocolate": {
-    title: "Hot Chocolate Powder for Cafés & Vending UAE | The Base",
-    description: "Hot chocolate powder for cafés in the UAE: Classic, No Added Sugar and 16 more flavours. 14 cups from a 500 g pack, from AED 2.24 a cup. Free samples.",
+    title: "Hot Chocolate Powder & Hot Cocoa Mix UAE | The Base",
+    description: "Hot chocolate powder and hot cocoa mix made in the UAE: Classic, No Added Sugar and 16 more flavours. 14 cups from a 500 g pack, from AED 2.24 a cup.",
   },
   "/milkshake": {
     title: "Milkshake Powder UAE for Cafés | The Base",
