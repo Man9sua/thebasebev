@@ -441,7 +441,7 @@
       "slug": "sugar-free",
       "flavor": "Amaretto",
       "sku": "SF-001-s1-dp100",
-      "unitAmount": 1075,
+      "unitAmount": 3000,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": 149
@@ -450,7 +450,7 @@
       "slug": "sugar-free",
       "flavor": "Cherry",
       "sku": "SF-007-s1-dp100",
-      "unitAmount": 1153,
+      "unitAmount": 3000,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": 155
@@ -459,7 +459,7 @@
       "slug": "sugar-free",
       "flavor": "Mango",
       "sku": "SF-009-s1-dp100",
-      "unitAmount": 997,
+      "unitAmount": 3000,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": 157
@@ -468,7 +468,7 @@
       "slug": "sugar-free",
       "flavor": "Mint",
       "sku": "SF-010-s1-dp100",
-      "unitAmount": 1057,
+      "unitAmount": 3000,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": 158
@@ -477,7 +477,7 @@
       "slug": "sugar-free",
       "flavor": "Black Currant",
       "sku": "SF-011-s1-dp100",
-      "unitAmount": 1143,
+      "unitAmount": 3000,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": 159
@@ -486,7 +486,7 @@
       "slug": "sugar-free",
       "flavor": "Coconut",
       "sku": "SF-012-s1-dp100",
-      "unitAmount": 1078,
+      "unitAmount": 3000,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": 160
@@ -495,7 +495,7 @@
       "slug": "sugar-free",
       "flavor": "Melon",
       "sku": "SF-013-s1-dp100",
-      "unitAmount": 1067,
+      "unitAmount": 3000,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": 161
@@ -504,7 +504,7 @@
       "slug": "sugar-free",
       "flavor": "Peach",
       "sku": "SF-014-s1-dp100",
-      "unitAmount": 1027,
+      "unitAmount": 3000,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": 162
@@ -513,7 +513,7 @@
       "slug": "sugar-free",
       "flavor": "Raspberry",
       "sku": "SF-015-s1-dp100",
-      "unitAmount": 1102,
+      "unitAmount": 3000,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": 163
@@ -522,7 +522,7 @@
       "slug": "sugar-free",
       "flavor": "Hazelnut",
       "sku": "SF-004-s1-dp100",
-      "unitAmount": 1056,
+      "unitAmount": 3000,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": 152

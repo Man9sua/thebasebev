@@ -606,7 +606,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
   },
   "/sugar-free": {
     title: "Sugar Free Flavour Sachets for Coffee UAE | The Base",
-    description: "Sugar free flavour sachets for coffee and tea: 19 flavours, 1 g a drink, 0 g sugar, no sweeteners. 100 sachets from AED 10.47. Free samples.",
+    description: "Sugar free flavour sachets for coffee and tea: 19 flavours, 1 g a drink, 0 g sugar, no sweeteners. 100 sachets from AED 31.50. Free samples.",
   },
   "/tea": {
     title: "Instant Tea Sachets for Cafés & Hotels UAE | The Base",
