@@ -44,8 +44,8 @@ test("every buyable SKU with a front pack shot is in the feed", () => {
 
 test("pure matcha 100 g tin is sold with its Odoo code and reaches the feed", () => {
   const tin = SKU_PAGES.find((page) => page.path.endsWith("/matcha-powder-100g")) as SkuPage;
-  assert.equal(tin.unitAmount, 3990);
-  assert.equal(priceInclVat(3990), 4190);
+  assert.equal(tin.unitAmount, 4562);
+  assert.equal(priceInclVat(4562), 4790);
   assert.ok(tin.feedReady);
   assert.equal(getShopPackLabel("colour-collection", "Matcha"), "100 g tin");
 });
