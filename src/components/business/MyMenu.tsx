@@ -163,10 +163,20 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
             </div>
           )}
           <div className={styles.lines}>
-            {lines.map((line) => (
-              <fieldset key={line}>
-                <legend>{line}</legend>
-                {drinks.filter((drink) => drink.line === line).map((drink) => {
+            {/* One collapsible block per line: the full list was a very long scroll on a phone.
+                The first line is open; the others show how many drinks are ticked. */}
+            {lines.map((line, lineIndex) => {
+              const ofLine = drinks.filter((drink) => drink.line === line);
+              const ticked = ofLine.filter((drink) => menu.picked.includes(drink.id)).length;
+              return (
+              <details key={line} className={styles.lineGroup} open={lineIndex === 0}>
+                <summary>
+                  <span className={styles.lineName}>{line}</span>
+                  <span className={styles.lineCount}>{ticked ? `${ticked} of ${ofLine.length} picked` : `${ofLine.length} drinks`}</span>
+                </summary>
+              <fieldset>
+                <legend className="tbb-visually-hidden">{line}</legend>
+                {ofLine.map((drink) => {
                   const able = canMake(drink, menu.have);
                   return (
                     <label key={drink.id} className={able ? undefined : styles.off}>
@@ -176,7 +186,9 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
                   );
                 })}
               </fieldset>
-            ))}
+              </details>
+              );
+            })}
           </div>
         </section>
 

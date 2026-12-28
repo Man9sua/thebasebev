@@ -170,8 +170,8 @@ html .ds-btn-secondary {
   box-sizing: border-box !important;
   height: var(--ds-btn-h) !important;
   min-height: var(--ds-btn-h) !important;
-  padding: 0 24px !important;
-  border-radius: 6px !important;
+  padding: 0 28px !important;
+  border-radius: 999px !important;
   font-family: var(--ds-font) !important;
   font-size: 15px !important;
   font-weight: 600 !important;
@@ -329,5 +329,5 @@ html .tbb[lang="ja"] :is(h1, h2, h3, h4) {
 /* Page buttons built in their own modules (.act, .share, .book) keep their colours but take the
    brand book's square corners, so a pill never sits next to a square button on another page. */
 html :is(a, button):is([class*="_act__"], [class*="_share__"], [class*="_book__"]) {
-  border-radius: 6px !important;
+  border-radius: 999px !important;
 }

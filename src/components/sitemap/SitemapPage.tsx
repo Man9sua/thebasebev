@@ -37,7 +37,7 @@ const SECTIONS: readonly SitemapSection[] = [
     title: "Quality",
     links: [
       { href: "/about-us#quality-control", label: "Quality control" },
-      { href: "/certificates", label: "Certificates: HACCP and Halal" },
+      { href: "/certificates", label: "Certificates: HACCP, Halal, Saudi Halal, ISO 22000" },
       { href: "/about-us#laboratory", label: "Our lab" },
       { href: "/about-us#manufacturing", label: "Our factory" },
     ],

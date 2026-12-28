@@ -71,7 +71,7 @@ function PostCard({ post, eager, variant = "regular" }: { post: BlogCard; eager:
         </span>
         <h2>{post.title}</h2>
         <span className={styles.excerpt}>{brandCase(post.excerpt)}</span>
-        <span className={styles.readTime}>{post.readingMinutes} min read</span>
+        <span className={styles.readTime}><span className={styles.readMark} aria-hidden="true" />{post.readingMinutes} min<span className={styles.readKind}>{post.section === "drinks" ? "Recipe" : "Article"}</span></span>
       </span>
     </Link>
   );
@@ -172,7 +172,6 @@ export function BlogPage({ page = 1, businessPage, posts, topics }: { page?: num
     <main id="main" className={styles.page} data-blog-page>
       <section className={styles.hero} aria-labelledby="blog-title">
         <div className={styles.channel}>
-          <span className={styles.avatar} aria-hidden="true">BA<br />SE</span>
           <div className={styles.channelText}>
             <h1 id="blog-title">Blog for café owners and baristas</h1>
             <p>Recipes, exact doses and bar fixes from our Dubai lab. A new article every day.</p>

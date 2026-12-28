@@ -55,7 +55,8 @@ export const CERTIFICATES: readonly Certificate[] = [
     scope: "Beverage premix made at The Base Beverage LLC Branch 01, Ajman",
     validUntil: "8 December 2029",
     validUntilIso: "2029-12-08",
-    verify: { label: "halalcertificate.sgs.com", href: "https://halalcertificate.sgs.com/" },
+    // Issued 9 Dec 2026 under the Saudi Halal Center; checked on its portal by certificate number.
+    verify: { label: "halal.gov.sa", href: "https://halal.gov.sa/home" },
   },
   {
     name: "BRCGS",
