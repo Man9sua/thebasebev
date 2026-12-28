@@ -58,7 +58,7 @@ Make ten frappes each way on a normal shift. Record ingredients used, time per d
 
 ### What is a good food cost for a frappe?
 
-It depends on your concept and rent, but most cafés aim to keep drink food cost well below a third of the menu price. Set your own target and measure every drink against it.
+Well below a third of the menu price is the usual aim. Your rent and concept set the exact target, so measure every drink against it.
 
 ### Why does my frappe separate?
 

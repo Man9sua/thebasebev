@@ -74,6 +74,6 @@ No, if portions are kept sealed, dry and used within the shift. It improves cons
 
 ### How many people do I need on the bar at peak?
 
-It depends on volume and menu mix. If stopwatch data shows one station always waiting, give that station its own person first.
+Start with one more person at the station that always waits. Stopwatch data at peak shows which one it is; volume and menu mix decide the rest.
 
 Request free samples at [/contacts](/contacts) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

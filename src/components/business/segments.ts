@@ -182,6 +182,7 @@ export const SEGMENTS: readonly Segment[] = [
     ],
     faq: [
       { q: "Do you supply tapioca pearls?", a: "No. We make the drink part: purées, foam and bases. Pearls and cups come from your packaging supplier." },
+      { q: "Where can I buy bubble tea ingredients wholesale in the UAE?", a: "From us for the drink part: milk tea bases, fruit purées, cheese foam and fruit tea powders, made in our factory in the UAE and delivered next day on weekday orders. Catalogue flavours ship from one pack." },
       { ...SITE_FACTS.minimumOrderFaq, a: `${SITE_FACTS.minimumOrderFaq.a} ${delivery}.` },
       { q: "Does the cheese foam need cream cheese?", a: "No. The powder already has the cheese cream taste. Whisk it with cold milk and spoon it on top." },
       { q: "Can you make a flavour only for our shop?", a: `Yes. The lab develops a recipe for you. ${SITE_FACTS.newProductMinimum}.` },

@@ -70,7 +70,7 @@ const FAQ = [
   SITE_FACTS.minimumOrderFaq,
   { q: "Do you offer exclusive territory rights?", a: "Territory rights may be agreed on the Strategic tier after a pilot. We agree the territory, channels and product lines, alongside sales commitments and regular performance reviews." },
   { q: "Which documents come with a shipment?", a: "Halal and HACCP certificates, certificate of origin, invoice and packing list for every shipment." },
-  { q: "How long does delivery take?", a: "It depends on your market. We confirm production and delivery time together with your wholesale quote." },
+  { q: "How long does delivery take?", a: "Production takes from 15 days after you approve the order. Export orders leave from our warehouse in Ajman, and we give the transit time for your route in the quote." },
   { q: "Can we sell under our own brand?", a: "Yes. We make private label products. The minimum is 500 kg per new product." },
   { q: "Can we get samples before committing?", a: "Yes. Every approved application receives a sample kit before the first order." },
 ];

@@ -80,7 +80,7 @@ No. Orders start from one pack, so a distributor can start with a mixed trial or
 
 ### How many drinks does 1 kg of premix make?
 
-It depends on the dose. At The Base standard doses, 1 kg of chai latte base makes 40 drinks of 8 oz, and 1 kg of iced tea base makes 50 drinks of 12 oz.
+40 to 50 at The Base standard doses: 1 kg of chai latte base makes 40 drinks of 8 oz, and 1 kg of iced tea base makes 50 drinks of 12 oz.
 
 ### Can The Base create a product for one of my key accounts?
 

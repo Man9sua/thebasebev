@@ -75,7 +75,7 @@ It varies by supplier and by product type. Standard catalogue bases tend to have
 
 ### How many drinks does 1 kg of premix make?
 
-It depends on the dose: 50 iced teas at 20 g, 40 chai lattes at 25 g, or about 28 frappes at 35 g.
+About 28 to 50: 50 iced teas at 20 g, 40 chai lattes at 25 g, or about 28 frappes at 35 g.
 
 ### Should I order more to get a better price?
 

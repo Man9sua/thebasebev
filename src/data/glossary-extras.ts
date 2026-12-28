@@ -329,7 +329,7 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
     links: [["/private-labeling", "Private label and development"]],
     questions: [
       { q: "What is the difference between ODM and OEM?", a: "With OEM you bring the recipe and the factory makes it. With ODM the factory develops the recipe too, and you sell it under your brand." },
-      { q: "Who owns the formula under ODM?", a: "It depends on the contract. At The Base the formula of a drink developed for you belongs to you." },
+      { q: "Who owns the formula under ODM?", a: "The contract decides. At The Base the formula of a drink developed for you belongs to you." },
     ],
   },
   overrun: {
