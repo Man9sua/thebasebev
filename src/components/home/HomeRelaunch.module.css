@@ -670,7 +670,9 @@
   .home .drinkArrow { top: 46px; }
   .home .drinkArrowPrev { left: 8px; }
   .home .drinkArrowNext { right: 8px; }
-  .home .drinkRow li { flex-basis: 40%; }
+  /* A third pack shows at the edge, so the row reads as one that scrolls. */
+  .home .drinkRow { gap: 16px; }
+  .home .drinkRow li { flex-basis: 38%; }
   .home .drinkRow .drinkLink { gap: 14px; font-size: 14px; }
   .home .drinkThumb { width: 104px; height: 136px; }
 }
@@ -762,4 +764,5 @@
 .glassBand .glassTiles > li { border-color: rgb(255 255 255 / 0.22); }
 @media (max-width: 767px) { .glassTiles > li { padding: 18px; } .glassBand::before { filter: blur(20px) saturate(1.1); } }
 .section.glassBand { padding-block: var(--ds-section) !important; }
-.section.glassBand + .section:not(.paper):not(.dark) { padding-top: var(--ds-section); }
+/* As specific as the rule that drops the top padding between two white sections, so a white section after a glass band keeps its air. */
+.section.glassBand:not(.paper):not(.dark) + .section:not(.paper):not(.dark) { padding-top: var(--ds-section); }
