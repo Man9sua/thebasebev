@@ -103,6 +103,23 @@ export function CheckoutPage() {
   const [payWith, setPayWith] = useState<PayWith>("card");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  // Removing is one tap, so it can be taken back (Norman, The Design of Everyday Things: make actions reversible).
+  const [removed, setRemoved] = useState<{ slug: string; flavor: string; quantity: number; title: string } | null>(null);
+  useEffect(() => {
+    if (!removed) return;
+    const timer = window.setTimeout(() => setRemoved(null), 10000);
+    return () => window.clearTimeout(timer);
+  }, [removed]);
+  const removeLine = (slug: string, flavor: string, quantity: number, title: string) => {
+    setRemoved({ slug, flavor, quantity, title });
+    removeCartItem(slug, flavor);
+  };
+  const undoLine = removed ? (
+    <p className={styles.undo} role="status" data-not-a-button>
+      {removed.title} removed.{" "}
+      <button type="button" data-not-a-button onClick={() => { addCartItem(removed.slug, removed.flavor, removed.quantity); setRemoved(null); }}>Undo</button>
+    </p>
+  ) : null;
   const [completed, setCompleted] = useState<"quote" | "invoice" | null>(null);
   const [embedded, setEmbedded] = useState<EmbeddedSession | null>(null);
   const [embeddedError, setEmbeddedError] = useState("");
@@ -408,6 +425,7 @@ export function CheckoutPage() {
         {cancelled && <p className={styles.note} role="status">Payment was cancelled. Your basket has been kept.</p>}
         {!ready ? <p role="status">Preparing your basket…</p> : empty ? (
           <section className={styles.empty}>
+            {undoLine}
             <h2>Your basket is empty</h2>
             <p>Choose products, flavours and quantities in the shop.</p>
             <SiteLink href={shopHref} className="ds-btn-primary">Go to shop</SiteLink>
@@ -532,6 +550,7 @@ export function CheckoutPage() {
             <aside ref={summaryRef} className={styles.summary} aria-labelledby="order-summary-title">
               <section className={styles.items} aria-labelledby="order-summary-title">
                 <h2 id="order-summary-title">Your order</h2>
+                {undoLine}
                 <ul className={styles.lines}>
                   {pricedLines.map(line => {
                     const label = lineTitle(line.product.name, line.flavor);
@@ -547,7 +566,7 @@ export function CheckoutPage() {
                               <QuantityInput label={`${label} quantity`} value={line.quantity} disabled={pending} onChange={next => setCartItemQuantity(line.slug, line.flavor, next)} />
                               <button type="button" disabled={pending || line.quantity >= SHOP_MAX_QUANTITY} aria-label={`Increase ${label} quantity`} onClick={() => setCartItemQuantity(line.slug, line.flavor, line.quantity + 1)}>+</button>
                             </div>
-                            <button type="button" className={styles.remove} disabled={pending} aria-label={`Remove ${label}`} onClick={() => removeCartItem(line.slug, line.flavor)}>
+                            <button type="button" className={styles.remove} disabled={pending} aria-label={`Remove ${label}`} onClick={() => removeLine(line.slug, line.flavor, line.quantity, label)}>
                               <Trash size={16} /> Remove
                             </button>
                           </div>
@@ -564,7 +583,7 @@ export function CheckoutPage() {
                       {requestLines.map(line => (
                         <li key={shopBasketKey(line)}>
                           <span>{lineTitle(line.product.name, line.flavor)} x {line.quantity}</span>
-                          <button type="button" className={styles.remove} disabled={pending} aria-label={`Remove ${lineTitle(line.product.name, line.flavor)}`} onClick={() => removeCartItem(line.slug, line.flavor)}><Trash size={16} /> Remove</button>
+                          <button type="button" className={styles.remove} disabled={pending} aria-label={`Remove ${lineTitle(line.product.name, line.flavor)}`} onClick={() => removeLine(line.slug, line.flavor, line.quantity, lineTitle(line.product.name, line.flavor))}><Trash size={16} /> Remove</button>
                         </li>
                       ))}
                     </ul>
