@@ -1,7 +1,7 @@
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 80px); row-gap: 24px; padding: 32px var(--pp-inline) 64px; background: #fff; color: var(--tbb-rd-ink); }
 /* #6a6a6a cleared 4.5 on white by a hair and only reached 4.56 on the jam tint,
    so a 13px breadcrumb sat at the edge of readable on every tinted line page. */
-.breadcrumbs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; color: #5f5f5f; font-size: 13px; }
+.breadcrumbs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; color: #5f5f5f; font-size: var(--ds-caption); }
 .breadcrumbs a { color: inherit; text-decoration: none; }
 .breadcrumbs > :last-child { color: #0e0e0e; }
 .mainPhoto { display: grid; place-items: center; min-width: 0; height: clamp(380px, 39vw, 620px); box-sizing: border-box; padding: clamp(16px, 2vw, 32px); }
@@ -21,19 +21,19 @@
 }
 .copy { display: flex; min-width: 0; flex-direction: column; gap: 24px; padding-top: 8px; }
 .copy .name { margin: 0 !important; font-family: var(--tbb-font-heading); font-size: clamp(42px, 5.2vw, 80px); font-weight: var(--tbb-font-weight-heading) !important; line-height: .95 !important; letter-spacing: -.02em !important; text-transform: uppercase; overflow-wrap: anywhere; }
-.copy .lead { margin: 0 !important; color: #4b4340; font-size: 18px; line-height: 1.5 !important; }
+.copy .lead { margin: 0 !important; color: #4b4340; font-size: var(--ds-lead); line-height: 1.5 !important; }
 .flavors { min-width: 0; margin: 0; padding: 0; border: 0; }
-.flavors legend { width: 100%; margin-bottom: 12px; font-weight: var(--tbb-font-weight-subheading); font-size: 14px; }
+.flavors legend { width: 100%; margin-bottom: 12px; font-weight: var(--tbb-font-weight-subheading); font-size: var(--ds-caption); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips button { min-height: 40px; border: 1px solid #dedede; border-radius: 999px; padding: 9px 15px; background: #fff; color: #0e0e0e; font: var(--tbb-font-weight-button) 12px / 1.3 var(--tbb-font-button); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
 .chips button[aria-pressed="true"] { background: #141212; border-color: #141212; color: #fff; }
-.pack { display: grid; gap: 10px; font-size: 14px; font-weight: var(--tbb-font-weight-subheading); }
-.pack strong { border: 1px solid #141212; border-radius: 14px; padding: 18px; font-size: 16px; font-weight: inherit; }
-.price { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.2; font-weight: var(--tbb-font-weight-subheading); }
+.pack { display: grid; gap: 10px; font-size: var(--ds-caption); font-weight: var(--tbb-font-weight-subheading); }
+.pack strong { border: 1px solid #141212; border-radius: 14px; padding: 18px; font-size: var(--ds-text); font-weight: inherit; }
+.price { font-size: var(--ds-h1); line-height: 1.2; font-weight: var(--tbb-font-weight-subheading); }
 .actions { --action-gap: 8px; --notice-motion: 280ms cubic-bezier(.25, .6, .3, 1); }
 .purchase { display: flex; gap: var(--action-gap); }
 .quantity { display: inline-grid; grid-template-columns: 42px auto 42px; align-items: center; border: 1px solid #141212; border-radius: 999px; text-align: center; font-weight: var(--tbb-font-weight-button); }
-.quantity button { min-height: 52px; border: 0; border-radius: 999px; background: transparent; color: #0e0e0e; font: inherit; font-size: 20px; cursor: pointer; }
+.quantity button { min-height: 52px; border: 0; border-radius: 999px; background: transparent; color: #0e0e0e; font: inherit; font-size: var(--ds-h3); cursor: pointer; }
 .add, .outline { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border: 1px solid transparent; border-radius: 6px; padding: 12px 20px; font: var(--tbb-font-weight-button) 12px / 1.4 var(--tbb-font-button); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; text-align: center; cursor: pointer; }
 .add { flex: 1; background: var(--tbb-rd-red); color: #fff; }
 .add:hover { background: var(--tbb-rd-red-dark); }
@@ -44,14 +44,14 @@
 .status { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--notice-motion); }
 .status[data-visible="true"] { grid-template-rows: 1fr; }
 .statusClip { min-height: 0; overflow: hidden; }
-.notice { display: flex; align-items: center; gap: 8px; margin-top: var(--action-gap); padding: 10px 14px; border-radius: 12px; font-size: 15px; font-weight: 600; opacity: 0; transform: translateY(-8px); transition: transform var(--notice-motion), opacity var(--notice-motion); }
+.notice { display: flex; align-items: center; gap: 8px; margin-top: var(--action-gap); padding: 10px 14px; border-radius: 12px; font-size: var(--ds-small); font-weight: 600; opacity: 0; transform: translateY(-8px); transition: transform var(--notice-motion), opacity var(--notice-motion); }
 .status[data-visible="true"] .notice { opacity: 1; transform: translateY(0); }
 .success { background: #e1f3e6; color: #205435; }
 .success svg { width: 20px; height: 20px; flex: none; }
 .error { background: #ededed; color: #812d23; }
 @media (prefers-reduced-motion: reduce) { .status, .notice { transition: none; } }
-.specification { color: #4b4340; font-size: 14px; text-decoration: underline; }
-.benefits { display: grid; gap: 10px; margin: 0; padding: 20px 0 0; border-top: 1px solid #eaeaea; list-style: none; color: #4b4340; font-size: 14px; }
+.specification { color: #4b4340; font-size: var(--ds-caption); text-decoration: underline; }
+.benefits { display: grid; gap: 10px; margin: 0; padding: 20px 0 0; border-top: 1px solid #eaeaea; list-style: none; color: #4b4340; font-size: var(--ds-caption); }
 .hero :is(button, a):focus-visible { outline: 2px solid var(--tbb-rd-red); outline-offset: 3px; }
 .hero button { -webkit-tap-highlight-color: transparent; }
 .hero button:disabled { opacity: .45; cursor: not-allowed; }
@@ -62,33 +62,33 @@
   .hero[data-product-shop-hero="add-ons"] .mainPhoto { height: 280px; border-radius: 24px; }
   .hero[data-product-shop-hero="electrolyte"] .mainPhoto { width: min(100%, 350px); max-height: 440px; border-radius: 20px; }
   .copy { gap: 20px; padding-top: 0; }
-  .copy .name { font-size: clamp(36px, 11vw, 54px); }
-  .copy .lead { font-size: 16px; }
-  .outline { padding-inline: 12px; font-size: 11px; }
+  .copy .name { font-size: var(--ds-h1); }
+  .copy .lead { font-size: var(--ds-text); }
+  .outline { padding-inline: 12px; font-size: var(--ds-micro); }
 }
 .drinkPhoto { aspect-ratio: 3 / 4; height: auto; max-height: min(680px, var(--photo-height, 680px)); justify-self: center; width: 100%; border-radius: 28px; background: var(--pp-hero-bg, #e8e8e8); }
 .drinkPhoto img { width: 78%; height: 88%; object-fit: contain; filter: drop-shadow(0 18px 24px rgb(0 0 0 / .22)); }
-.heroBenefits { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 15px; font-weight: 600; color: #0e0e0e; }
-.fromPrice { margin: 0; font-size: 20px; font-weight: 700; color: #0e0e0e; }
+.heroBenefits { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: var(--ds-small); font-weight: 600; color: #0e0e0e; }
+.fromPrice { margin: 0; font-size: var(--ds-h3); font-weight: 700; color: #0e0e0e; }
 .heroCtas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .heroCtas .add { flex: none; }
 .whatsapp { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 6px; padding: 12px 20px; background: var(--ds-ink); color: #fff; font: var(--tbb-font-weight-button) 12px / 1.4 var(--tbb-font-button); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
 @media (max-width: 767px) {
   .drinkPhoto { width: min(100%, 320px); height: auto; }
 }
-.copy .keywordName { font-size: clamp(32px, 3.4vw, 54px); line-height: 1; }
-@media (max-width: 767px) { .copy .keywordName { font-size: clamp(28px, 8vw, 38px); } }
+.copy .keywordName { font-size: var(--ds-h1); line-height: 1; }
+@media (max-width: 767px) { .copy .keywordName { font-size: var(--ds-h1); } }
 /* Design system pass */
-.flavorSelect { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: #676767; }
-.flavorSelect select { height: 48px; padding: 0 14px; border: 1px solid #dedede; border-radius: 12px; background: #fff; color: #0e0e0e; font: inherit; font-size: 16px; font-weight: 500; }
+.flavorSelect { display: grid; gap: 6px; font-size: var(--ds-caption); font-weight: 600; color: #676767; }
+.flavorSelect select { height: 48px; padding: 0 14px; border: 1px solid #dedede; border-radius: 12px; background: #fff; color: #0e0e0e; font: inherit; font-size: var(--ds-text); font-weight: 500; }
 .purchase { display: flex; gap: 10px; }
 .purchase .add { flex: 1; }
 .whatsappButton { width: 100%; margin-top: 0; color: #0e0e0e; }
-.textLinks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 6px; font-size: 15px; font-weight: 600; }
+.textLinks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 6px; font-size: var(--ds-small); font-weight: 600; }
 .textLinks a { display: inline-flex; align-items: center; gap: 6px; }
 /* On a phone the links get a 44 px area for a thumb: it must not reach the button above. */
 @media (max-width: 767px) { .textLinks { margin-top: 12px; } }
-.copy .price { font-size: 24px; }
+.copy .price { font-size: var(--ds-h2); }
 
 /* Design V2: on .v2 pages the hero is a full-width band in the line colour, the H1 on the
    left, the drink on the right with no card around it. */

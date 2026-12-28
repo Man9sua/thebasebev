@@ -31,7 +31,7 @@
   align-items: center;
   min-height: 2.75rem;
   color: var(--blog-muted);
-  font-size: 0.875rem;
+  font-size: var(--ds-caption);
   line-height: 1.4;
 }
 
@@ -65,7 +65,7 @@
   gap: 0.5rem 1.5rem;
   align-items: center;
   color: var(--blog-muted);
-  font-size: 0.875rem;
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-medium);
   line-height: 1.4;
 }
@@ -89,7 +89,7 @@
   margin: 0.75rem 0 0 !important;
   overflow-wrap: anywhere;
   font-family: var(--tbb-font-heading);
-  font-size: clamp(1.75rem, 2.5vw, 2.375rem);
+  font-size: var(--ds-h1);
   font-weight: var(--tbb-font-weight-heading);
   letter-spacing: -0.01em;
   line-height: 1.05 !important;
@@ -105,7 +105,7 @@
   justify-content: space-between;
   margin-top: 1.25rem;
   color: var(--blog-muted);
-  font-size: 0.9375rem;
+  font-size: var(--ds-small);
   line-height: 1.45;
 }
 
@@ -123,7 +123,7 @@
 
 .readTime {
   color: var(--blog-muted);
-  font-size: 0.875rem;
+  font-size: var(--ds-caption);
 }
 
 .share {
@@ -142,7 +142,7 @@
   background: #fff;
   color: var(--blog-ink) !important;
   font: inherit;
-  font-size: 0.875rem;
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-medium);
   text-decoration: none !important;
   cursor: pointer;
@@ -196,7 +196,7 @@
 .help h2 {
   margin: 0 !important;
   font-family: var(--tbb-font-heading);
-  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-size: var(--ds-h2);
   font-weight: var(--tbb-font-weight-subheading);
   line-height: 1.15 !important;
 }
@@ -204,7 +204,7 @@
 .help p {
   margin: 0.5rem 0 0 !important;
   color: var(--tbb-rd-on-ink);
-  font-size: 1rem;
+  font-size: var(--ds-text);
   line-height: 1.5 !important;
 }
 
@@ -223,7 +223,7 @@
   padding: 0.75rem 1.5rem;
   border-radius: 999px;
   font-family: var(--tbb-font-button);
-  font-size: 0.8125rem;
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-button);
   letter-spacing: 0.1em;
   text-decoration: none !important;
@@ -271,7 +271,7 @@
 .body {
   padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
   color: var(--blog-body);
-  font-size: 1.125rem;
+  font-size: var(--ds-lead);
   line-height: 1.6;
 }
 
@@ -296,15 +296,15 @@
 }
 
 .heading[data-level="2"] {
-  font-size: clamp(1.375rem, 1.9vw, 1.625rem);
+  font-size: var(--ds-h2);
 }
 
 .heading[data-level="3"] {
-  font-size: clamp(1.1875rem, 1.5vw, 1.3125rem);
+  font-size: var(--ds-h3);
 }
 
 .heading[data-level="4"] {
-  font-size: 1.125rem;
+  font-size: var(--ds-lead);
 }
 
 /* Lists: plain markers in the text colour, no red */
@@ -410,19 +410,19 @@
 }
 
 .recipeTitle {
-  font-size: clamp(1.375rem, 1.9vw, 1.625rem);
+  font-size: var(--ds-h2);
   font-weight: var(--tbb-font-weight-subheading);
 }
 
 .recipeSubtitle {
-  font-size: 1.125rem;
+  font-size: var(--ds-lead);
   font-weight: var(--tbb-font-weight-subheading);
 }
 
 .recipeTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 1.0625rem;
+  font-size: var(--ds-text);
   line-height: 1.4;
 }
 
@@ -483,7 +483,7 @@
 .productName {
   margin: 0 !important;
   font-family: var(--tbb-font-heading);
-  font-size: 1.0625rem;
+  font-size: var(--ds-text);
   font-weight: var(--tbb-font-weight-subheading);
   line-height: 1.25 !important;
 }
@@ -500,14 +500,14 @@
 .productPack {
   margin: 0.25rem 0 0 !important;
   color: var(--blog-muted);
-  font-size: 0.875rem;
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-button);
 }
 
 .productLine {
   margin: 0.5rem 0 0 !important;
   color: var(--blog-body);
-  font-size: 0.9375rem;
+  font-size: var(--ds-small);
   line-height: 1.45 !important;
 }
 
@@ -527,7 +527,7 @@
   padding: 0.5rem 1rem;
   border-radius: 999px;
   font-family: var(--tbb-font-button);
-  font-size: 0.75rem;
+  font-size: var(--ds-micro);
   font-weight: var(--tbb-font-weight-button);
   letter-spacing: 0.1em;
   text-decoration: none !important;
@@ -558,7 +558,7 @@
 
 .productAdded {
   margin: 0.5rem 0 0 !important;
-  font-size: 0.875rem;
+  font-size: var(--ds-caption);
 }
 
 .productAdded a {
@@ -577,7 +577,7 @@
 .relatedHeading {
   margin: 0 !important;
   font-family: var(--tbb-font-heading);
-  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-size: var(--ds-h1);
   font-weight: var(--tbb-font-weight-heading);
   letter-spacing: -0.02em;
   line-height: 1 !important;
@@ -628,7 +628,7 @@
 .relatedTopic {
   display: block;
   color: var(--blog-muted);
-  font-size: 0.75rem;
+  font-size: var(--ds-micro);
   font-weight: var(--tbb-font-weight-button);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -638,7 +638,7 @@
   display: block;
   margin-top: 0.4rem;
   font-family: var(--tbb-font-heading);
-  font-size: 1.0625rem;
+  font-size: var(--ds-text);
   font-weight: var(--tbb-font-weight-subheading);
   line-height: 1.25;
 }
@@ -655,7 +655,7 @@
   border-radius: 999px;
   color: inherit !important;
   font-family: var(--tbb-font-button);
-  font-size: 0.875rem;
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-button);
   letter-spacing: 0.1em;
   text-decoration: none !important;
@@ -716,11 +716,11 @@
   }
 
   .header h1 {
-    font-size: clamp(1.5rem, 6.4vw, 1.875rem);
+    font-size: var(--ds-h2);
   }
 
   .body {
-    font-size: 1.0625rem;
+    font-size: var(--ds-text);
   }
 
   .relatedGrid {
@@ -759,7 +759,7 @@
     background: var(--blog-red);
     color: #fff !important;
     font-family: var(--tbb-font-button);
-    font-size: 0.875rem;
+    font-size: var(--ds-caption);
     font-weight: var(--tbb-font-weight-button);
     letter-spacing: 0;
     text-decoration: none !important;
@@ -794,7 +794,7 @@
 }
 
 .body .productCard {
-  font-size: 1rem;
+  font-size: var(--ds-text);
 }
 
 .recipeLinks {
@@ -802,7 +802,7 @@
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
   margin: 2rem 0 0;
-  font-size: 1rem;
+  font-size: var(--ds-text);
 }
 
 /* Visual audit: the article column is centred, never pressed left with an empty right half. */
@@ -850,4 +850,4 @@
 }
 
 /* The product name is a paragraph now; keep it in the heading face and size over the site-wide p rule. */
-html :global(.tbb) .productName { font-family: var(--tbb-font-heading) !important; font-size: 1.0625rem !important; font-weight: var(--tbb-font-weight-subheading) !important; }
+html :global(.tbb) .productName { font-family: var(--tbb-font-heading) !important; font-size: var(--ds-text) !important; font-weight: var(--tbb-font-weight-subheading) !important; }

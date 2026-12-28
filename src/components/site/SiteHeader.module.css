@@ -131,7 +131,7 @@
   background: var(--tbb-ink);
   color: var(--tbb-on-dark);
   font-family: var(--tbb-font-button);
-  font-size: 14px;
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-button);
   line-height: 50px;
   letter-spacing: 0;
@@ -191,7 +191,7 @@
   border-radius: 50%;
   background: var(--tbb-rd-red);
   color: #fff;
-  font-size: 10px;
+  font-size: var(--ds-micro);
   font-weight: var(--tbb-font-weight-button);
 }
 

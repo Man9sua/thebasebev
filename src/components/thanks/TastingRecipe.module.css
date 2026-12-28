@@ -1,4 +1,4 @@
 .recipe { max-width: 760px; padding: 28px 32px; border-radius: 24px; background: #f3efea; }
-html :global(.tbb) .recipe h2 { margin: 0 !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: 0 !important; text-transform: none !important; }
-html :global(.tbb) .recipe p { margin: 12px 0 0 !important; font-size: 18px; line-height: 1.5 !important; }
+html :global(.tbb) .recipe h2 { margin: 0 !important; font-size: var(--ds-h2) !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: 0 !important; text-transform: none !important; }
+html :global(.tbb) .recipe p { margin: 12px 0 0 !important; font-size: var(--ds-lead); line-height: 1.5 !important; }
 @media (max-width: 599px) { .recipe { padding: 24px 20px; } }

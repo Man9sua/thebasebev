@@ -23,7 +23,7 @@
 
 .bar .text {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--ds-caption);
   line-height: 1.4 !important;
 }
 
@@ -38,7 +38,7 @@
   padding: 0 1rem;
   border-radius: 999px;
   font-family: var(--tbb-font-button);
-  font-size: 0.6875rem;
+  font-size: var(--ds-micro);
   font-weight: var(--tbb-font-weight-button);
   letter-spacing: 0.1em;
   text-transform: uppercase;

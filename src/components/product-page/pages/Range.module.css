@@ -13,7 +13,7 @@
 }
 
 .stats6 > * > :last-child {
-  font-size: calc(15 * var(--u));
+  font-size: var(--ds-small);
   line-height: 1.45;
 }
 
@@ -33,20 +33,20 @@
 }
 
 .useLabel {
-  font-size: calc(15 * var(--u));
+  font-size: var(--ds-small);
   font-weight: var(--tbb-font-weight-subheading);
   color: var(--pp-muted);
 }
 
 .useValue {
   font-weight: var(--tbb-font-weight-heading);
-  font-size: calc(40 * var(--u));
+  font-size: var(--ds-h1);
   line-height: 1;
   text-transform: uppercase;
 }
 
 .useText {
-  font-size: calc(16 * var(--u));
+  font-size: var(--ds-text);
   line-height: 1.55;
   color: var(--pp-muted);
 }
@@ -85,19 +85,19 @@
 }
 
 .bottleName {
-  font-size: calc(28 * var(--u));
+  font-size: var(--ds-h2);
   font-weight: var(--tbb-font-weight-subheading);
   line-height: 1.1;
 }
 
 .bottleText {
-  font-size: calc(16 * var(--u));
+  font-size: var(--ds-text);
   line-height: 1.55;
   color: var(--pp-muted);
 }
 
 .code {
-  font-size: calc(13 * var(--u));
+  font-size: var(--ds-caption);
   color: #868686;
 }
 
@@ -118,13 +118,13 @@
 }
 
 .bandTitle {
-  font-size: calc(28 * var(--u));
+  font-size: var(--ds-h2);
   font-weight: var(--tbb-font-weight-subheading);
   color: var(--pp-paper);
 }
 
 .bandText {
-  font-size: calc(17 * var(--u));
+  font-size: var(--ds-text);
   line-height: 1.5;
   color: #b1b1b1;
 }
@@ -145,12 +145,12 @@
 }
 
 .noteTitle {
-  font-size: calc(22 * var(--u));
+  font-size: var(--ds-h3);
   font-weight: var(--tbb-font-weight-subheading);
 }
 
 .noteText {
-  font-size: calc(17 * var(--u));
+  font-size: var(--ds-text);
   line-height: 1.55;
   color: var(--pp-muted);
 }
@@ -166,11 +166,11 @@
   }
 
   .stats6 > * > :first-child {
-    font-size: 20px;
+    font-size: var(--ds-h3);
   }
 
   .stats6 > * > :last-child {
-    font-size: 13px;
+    font-size: var(--ds-caption);
     line-height: 1.4;
   }
 
@@ -186,15 +186,15 @@
   }
 
   .useLabel {
-    font-size: 13px;
+    font-size: var(--ds-caption);
   }
 
   .useValue {
-    font-size: 26px;
+    font-size: var(--ds-h2);
   }
 
   .useText {
-    font-size: 14px;
+    font-size: var(--ds-caption);
     line-height: 1.5;
   }
 
@@ -220,11 +220,11 @@
   }
 
   .bottleName {
-    font-size: 17px;
+    font-size: var(--ds-text);
   }
 
   .bottleText {
-    font-size: 13px;
+    font-size: var(--ds-caption);
     line-height: 1.45;
   }
 
@@ -250,16 +250,16 @@
   }
 
   .bottlesSingle .bottleName {
-    font-size: 22px;
+    font-size: var(--ds-h3);
   }
 
   .bottlesSingle .bottleText {
-    font-size: 15px;
+    font-size: var(--ds-small);
     line-height: 1.5;
   }
 
   .code {
-    font-size: 12px;
+    font-size: var(--ds-micro);
   }
 
   .band {
@@ -271,11 +271,11 @@
   }
 
   .bandTitle {
-    font-size: 20px;
+    font-size: var(--ds-h3);
   }
 
   .bandText {
-    font-size: 14px;
+    font-size: var(--ds-caption);
   }
 
   .notes {
@@ -290,11 +290,11 @@
   }
 
   .noteTitle {
-    font-size: 17px;
+    font-size: var(--ds-text);
   }
 
   .noteText {
-    font-size: 14px;
+    font-size: var(--ds-caption);
     line-height: 1.5;
   }
 }
