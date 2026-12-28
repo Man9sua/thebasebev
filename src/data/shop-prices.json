@@ -841,6 +841,618 @@
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": null
+    },
+    {
+      "slug": "milkshake",
+      "flavor": "No Added Sugar",
+      "sku": "MS-000-f500",
+      "unitAmount": 5300,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "milkshake",
+      "flavor": "Mango Lassi",
+      "sku": "MS-013-f500",
+      "unitAmount": 3100,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "milkshake",
+      "flavor": "Peanut Butter",
+      "sku": "MS-028-F500",
+      "unitAmount": 3400,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "milkshake",
+      "flavor": "Purple Yum Ube",
+      "sku": "MS-018-f500",
+      "unitAmount": 3700,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "milkshake",
+      "flavor": "Red Velvet",
+      "sku": "MS-024-f500",
+      "unitAmount": 3200,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "milkshake",
+      "flavor": "Saffron",
+      "sku": "MS-019-f500",
+      "unitAmount": 3300,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "milkshake",
+      "flavor": "Salted Caramel Cookies",
+      "sku": "MS-026-F500",
+      "unitAmount": 4200,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "frappe",
+      "flavor": "Green Tea",
+      "sku": "FR-005-f500",
+      "unitAmount": 3800,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "frappe",
+      "flavor": "No Added Sugar",
+      "sku": "FR-000-f500",
+      "unitAmount": 9400,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "frappe",
+      "flavor": "Pistachio",
+      "sku": "FR-010-f500",
+      "unitAmount": 4200,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "frappe",
+      "flavor": "Strawberry",
+      "sku": "FR-006-f500",
+      "unitAmount": 3700,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "frappe",
+      "flavor": "Ube",
+      "sku": "FR-011-f500",
+      "unitAmount": 4300,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "frappe",
+      "flavor": "Chocolate",
+      "sku": "FR-015-f500",
+      "unitAmount": 3700,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "frappe",
+      "flavor": "Spiced Chai",
+      "sku": "FR-003-f500",
+      "unitAmount": 3700,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "iced-tea",
+      "flavor": "Mango",
+      "sku": "IT-019-f500",
+      "unitAmount": 2800,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "iced-tea",
+      "flavor": "No Added Sugar",
+      "sku": "IT-000-f500",
+      "unitAmount": 3400,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "iced-tea",
+      "flavor": "Hibiscus",
+      "sku": "IT-005-f500",
+      "unitAmount": 3099,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "iced-tea",
+      "flavor": "Pineapple",
+      "sku": "IT-004-f500",
+      "unitAmount": 3099,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "iced-tea",
+      "flavor": "Strawberry",
+      "sku": "IT-003-f500",
+      "unitAmount": 3100,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "cordial",
+      "flavor": "Sweet and Sour Mix",
+      "sku": "CR-007-f500",
+      "unitAmount": 4500,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "cordial",
+      "flavor": "Dates Cola",
+      "sku": "CR-024-f500",
+      "unitAmount": 3200,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "cordial",
+      "flavor": "Green Tea Mojito",
+      "sku": "CR-025-f500",
+      "unitAmount": 4000,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Banana Ice Cream Salted Caramel",
+      "sku": "RF-007-f500",
+      "unitAmount": 3000,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Ptichye Moloko",
+      "sku": "RF-002-f500",
+      "unitAmount": 3400,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "No Added Sugar",
+      "sku": "RF-001-f500",
+      "unitAmount": 3200,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Cherry Coconut",
+      "sku": "RF-019-f500",
+      "unitAmount": 3000,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Cola",
+      "sku": "RF-020-F500",
+      "unitAmount": 3000,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Lavender",
+      "sku": "RF-021-F500",
+      "unitAmount": 3000,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Mandarin Caramel",
+      "sku": "RF-022-F500",
+      "unitAmount": 3100,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Mango Coconut",
+      "sku": "RF-018-f500",
+      "unitAmount": 3000,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Orange Sundae",
+      "sku": "RF-003-f500",
+      "unitAmount": 3100,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Pistachio",
+      "sku": "RF-012-f500",
+      "unitAmount": 3000,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Pomegranate",
+      "sku": "RF-010-f500",
+      "unitAmount": 3100,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "chai-latte",
+      "flavor": "Iced Karak",
+      "sku": "CL-004-f500",
+      "unitAmount": 3400,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "chai-latte",
+      "flavor": "Karak Saffron",
+      "sku": "CL-003-f500",
+      "unitAmount": 4400,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "chai-latte",
+      "flavor": "Karak Ginger",
+      "sku": "CL-005-f500",
+      "unitAmount": 4300,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "chai-latte",
+      "flavor": "Karak No Added Sugar",
+      "sku": "CL-000-f500",
+      "unitAmount": 4900,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "chai-latte",
+      "flavor": "Masala No Added Sugar",
+      "sku": "CL-011-f500",
+      "unitAmount": 4800,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "matcha",
+      "flavor": "Pecan Kumquat",
+      "sku": "MT-005-f500",
+      "unitAmount": 4495,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "matcha",
+      "flavor": "No Added Sugar",
+      "sku": "MT-000-f500",
+      "unitAmount": 6600,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "matcha",
+      "flavor": "Yuzu",
+      "sku": "MT-006-f500",
+      "unitAmount": 5000,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "chocolate",
+      "flavor": "Hot Chocolate Pudding",
+      "sku": "CC-020-f500",
+      "unitAmount": 3600,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "chocolate",
+      "flavor": "Hot Chocolate Pistachio",
+      "sku": "CC-003-f500",
+      "unitAmount": 4300,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "chocolate",
+      "flavor": "Hot Chocolate Mint",
+      "sku": "CC-009-f500",
+      "unitAmount": 4300,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "chocolate",
+      "flavor": "Hot Chocolate Orange",
+      "sku": "CC-007-f500",
+      "unitAmount": 4300,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "cream-latte",
+      "flavor": "Cheesy Cream",
+      "sku": "CRL-002-f500",
+      "unitAmount": 3141,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "topping",
+      "flavor": "Cherry",
+      "sku": "TP-021-f500",
+      "unitAmount": 3900,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "topping",
+      "flavor": "Hibiscus",
+      "sku": "TP-024-F500",
+      "unitAmount": 3900,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "topping",
+      "flavor": "Blueberry",
+      "sku": "TP-016-f500",
+      "unitAmount": 3900,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "topping",
+      "flavor": "Coconut",
+      "sku": "TP-010-f500",
+      "unitAmount": 3639,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "topping",
+      "flavor": "Mango",
+      "sku": "TP-014-f500",
+      "unitAmount": 3639,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "topping",
+      "flavor": "Matcha Bliss",
+      "sku": "TP-007-f500",
+      "unitAmount": 4600,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "topping",
+      "flavor": "Saffron",
+      "sku": "TP-023-f500",
+      "unitAmount": 4000,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "topping",
+      "flavor": "Salted Caramel",
+      "sku": "TP-012-f500",
+      "unitAmount": 3639,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "topping",
+      "flavor": "Strawberry",
+      "sku": "TP-018-f500",
+      "unitAmount": 4500,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "topping",
+      "flavor": "Vanilla",
+      "sku": "TP-015-f500",
+      "unitAmount": 3639,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "topping",
+      "flavor": "Chocolate",
+      "sku": "TP-005-f500",
+      "unitAmount": 4000,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "jam",
+      "flavor": "Pomegranate Rose",
+      "sku": "JM-001-f500",
+      "unitAmount": 4600,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Banana",
+      "sku": "SF-002-s1-dp100",
+      "unitAmount": 3000,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Blueberry",
+      "sku": "SF-018-s1-dp100",
+      "unitAmount": 3000,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Caramel",
+      "sku": "SF-003-s1-dp100",
+      "unitAmount": 3000,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Grapefruit",
+      "sku": "SF-019-s1-dp100",
+      "unitAmount": 3000,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Green Apple",
+      "sku": "SF-016-s1-dp100",
+      "unitAmount": 3000,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Pear",
+      "sku": "SF-008-s1-dp100",
+      "unitAmount": 3000,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Peppermint",
+      "sku": "SF-020-s1-dp100",
+      "unitAmount": 3000,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Pistachio",
+      "sku": "SF-006-s1-dp100",
+      "unitAmount": 3000,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Strawberry",
+      "sku": "SF-005-s1-dp100",
+      "unitAmount": 3000,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "vending",
+      "flavor": "Matcha",
+      "sku": "VD-008-f500",
+      "unitAmount": 3900,
+      "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
     }
   ]
 }

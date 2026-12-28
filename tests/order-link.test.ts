@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { SHOP_MAX_LINES } from "../src/lib/shop-limits";
 import { SHOP_PRODUCTS } from "../src/data/shop";
 import { ORDER_LINK_MAX_QUANTITY, orderLinkGaps, orderQuery, readOrderLink } from "../src/lib/order-link";
 import { getShopUnitAmount } from "../src/lib/shop-payment";
@@ -10,7 +11,11 @@ test("every product with a price survives the trip through a link", () => {
   const items = SHOP_PRODUCTS.flatMap((product) => product.flavors.filter((flavor) => getShopUnitAmount(product.slug, undefined, flavor) !== null)
     .map((flavor, index) => ({ slug: product.slug, flavor, quantity: index + 1 })));
   assert.ok(items.length > 50);
-  assert.deepEqual(readOrderLink(`?${orderQuery(items)}`), { items, skipped: 0 });
+  // A link holds at most SHOP_MAX_LINES lines, so the catalogue goes through in cart-sized links.
+  for (let start = 0; start < items.length; start += SHOP_MAX_LINES) {
+    const cart = items.slice(start, start + SHOP_MAX_LINES);
+    assert.deepEqual(readOrderLink(`?${orderQuery(cart)}`), { items: cart, skipped: 0 });
+  }
 });
 
 test("a link carries no price", () => {

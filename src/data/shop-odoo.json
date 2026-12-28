@@ -900,6 +900,550 @@
         "id": 4127,
         "sku": "PP-005-f100"
       }
+    },
+    {
+      "slug": "milkshake",
+      "flavor": "No Added Sugar",
+      "products": {
+        "id": 2283,
+        "sku": "MS-000-f500"
+      }
+    },
+    {
+      "slug": "milkshake",
+      "flavor": "Mango Lassi",
+      "products": {
+        "id": 1386,
+        "sku": "MS-013-f500"
+      }
+    },
+    {
+      "slug": "milkshake",
+      "flavor": "Peanut Butter",
+      "products": {
+        "id": 3555,
+        "sku": "MS-028-F500"
+      }
+    },
+    {
+      "slug": "milkshake",
+      "flavor": "Purple Yum Ube",
+      "products": {
+        "id": 2421,
+        "sku": "MS-018-f500"
+      }
+    },
+    {
+      "slug": "milkshake",
+      "flavor": "Red Velvet",
+      "products": {
+        "id": 2335,
+        "sku": "MS-024-f500"
+      }
+    },
+    {
+      "slug": "milkshake",
+      "flavor": "Saffron",
+      "products": {
+        "id": 2422,
+        "sku": "MS-019-f500"
+      }
+    },
+    {
+      "slug": "milkshake",
+      "flavor": "Salted Caramel Cookies",
+      "products": {
+        "id": 2424,
+        "sku": "MS-026-F500"
+      }
+    },
+    {
+      "slug": "frappe",
+      "flavor": "Green Tea",
+      "products": {
+        "id": 1326,
+        "sku": "FR-005-f500"
+      }
+    },
+    {
+      "slug": "frappe",
+      "flavor": "No Added Sugar",
+      "products": {
+        "id": 2415,
+        "sku": "FR-000-f500"
+      }
+    },
+    {
+      "slug": "frappe",
+      "flavor": "Pistachio",
+      "products": {
+        "id": 1450,
+        "sku": "FR-010-f500"
+      }
+    },
+    {
+      "slug": "frappe",
+      "flavor": "Strawberry",
+      "products": {
+        "id": 1520,
+        "sku": "FR-006-f500"
+      }
+    },
+    {
+      "slug": "frappe",
+      "flavor": "Ube",
+      "products": {
+        "id": 1469,
+        "sku": "FR-011-f500"
+      }
+    },
+    {
+      "slug": "frappe",
+      "flavor": "Chocolate",
+      "products": {
+        "id": 1256,
+        "sku": "FR-015-f500"
+      }
+    },
+    {
+      "slug": "frappe",
+      "flavor": "Spiced Chai",
+      "products": {
+        "id": 1243,
+        "sku": "FR-003-f500"
+      }
+    },
+    {
+      "slug": "iced-tea",
+      "flavor": "Mango",
+      "products": {
+        "id": 1378,
+        "sku": "IT-019-f500"
+      }
+    },
+    {
+      "slug": "iced-tea",
+      "flavor": "No Added Sugar",
+      "products": {
+        "id": 2342,
+        "sku": "IT-000-f500"
+      }
+    },
+    {
+      "slug": "iced-tea",
+      "flavor": "Hibiscus",
+      "products": {
+        "id": 1335,
+        "sku": "IT-005-f500"
+      }
+    },
+    {
+      "slug": "iced-tea",
+      "flavor": "Pineapple",
+      "products": {
+        "id": 1442,
+        "sku": "IT-004-f500"
+      }
+    },
+    {
+      "slug": "iced-tea",
+      "flavor": "Strawberry",
+      "products": {
+        "id": 1517,
+        "sku": "IT-003-f500"
+      }
+    },
+    {
+      "slug": "cordial",
+      "flavor": "Sweet and Sour Mix",
+      "products": {
+        "id": 1531,
+        "sku": "CR-007-f500"
+      }
+    },
+    {
+      "slug": "cordial",
+      "flavor": "Dates Cola",
+      "products": {
+        "id": 2412,
+        "sku": "CR-024-f500"
+      }
+    },
+    {
+      "slug": "cordial",
+      "flavor": "Green Tea Mojito",
+      "products": {
+        "id": 2414,
+        "sku": "CR-025-f500"
+      }
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Banana Ice Cream Salted Caramel",
+      "products": {
+        "id": 1195,
+        "sku": "RF-007-f500"
+      }
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Ptichye Moloko",
+      "products": {
+        "id": 1467,
+        "sku": "RF-002-f500"
+      }
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "No Added Sugar",
+      "products": {
+        "id": 1293,
+        "sku": "RF-001-f500"
+      }
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Cherry Coconut",
+      "products": {
+        "id": 2310,
+        "sku": "RF-019-f500"
+      }
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Cola",
+      "products": {
+        "id": 2438,
+        "sku": "RF-020-F500"
+      }
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Lavender",
+      "products": {
+        "id": 2439,
+        "sku": "RF-021-F500"
+      }
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Mandarin Caramel",
+      "products": {
+        "id": 2440,
+        "sku": "RF-022-F500"
+      }
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Mango Coconut",
+      "products": {
+        "id": 2308,
+        "sku": "RF-018-f500"
+      }
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Orange Sundae",
+      "products": {
+        "id": 1419,
+        "sku": "RF-003-f500"
+      }
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Pistachio",
+      "products": {
+        "id": 1454,
+        "sku": "RF-012-f500"
+      }
+    },
+    {
+      "slug": "raf-coffee",
+      "flavor": "Pomegranate",
+      "products": {
+        "id": 1461,
+        "sku": "RF-010-f500"
+      }
+    },
+    {
+      "slug": "chai-latte",
+      "flavor": "Iced Karak",
+      "products": {
+        "id": 2402,
+        "sku": "CL-004-f500"
+      }
+    },
+    {
+      "slug": "chai-latte",
+      "flavor": "Karak Saffron",
+      "products": {
+        "id": 1355,
+        "sku": "CL-003-f500"
+      }
+    },
+    {
+      "slug": "chai-latte",
+      "flavor": "Karak Ginger",
+      "products": {
+        "id": 2325,
+        "sku": "CL-005-f500"
+      }
+    },
+    {
+      "slug": "chai-latte",
+      "flavor": "Karak No Added Sugar",
+      "products": {
+        "id": 2316,
+        "sku": "CL-000-f500"
+      }
+    },
+    {
+      "slug": "chai-latte",
+      "flavor": "Masala No Added Sugar",
+      "products": {
+        "id": 2965,
+        "sku": "CL-011-f500"
+      }
+    },
+    {
+      "slug": "matcha",
+      "flavor": "Pecan Kumquat",
+      "products": {
+        "id": 1835,
+        "sku": "MT-005-f500"
+      }
+    },
+    {
+      "slug": "matcha",
+      "flavor": "No Added Sugar",
+      "products": {
+        "id": 1878,
+        "sku": "MT-000-f500"
+      }
+    },
+    {
+      "slug": "matcha",
+      "flavor": "Yuzu",
+      "products": {
+        "id": 1836,
+        "sku": "MT-006-f500"
+      }
+    },
+    {
+      "slug": "chocolate",
+      "flavor": "Hot Chocolate Pudding",
+      "products": {
+        "id": 4012,
+        "sku": "CC-020-f500"
+      }
+    },
+    {
+      "slug": "chocolate",
+      "flavor": "Hot Chocolate Pistachio",
+      "products": {
+        "id": 1849,
+        "sku": "CC-003-f500"
+      }
+    },
+    {
+      "slug": "chocolate",
+      "flavor": "Hot Chocolate Mint",
+      "products": {
+        "id": 2338,
+        "sku": "CC-009-f500"
+      }
+    },
+    {
+      "slug": "chocolate",
+      "flavor": "Hot Chocolate Orange",
+      "products": {
+        "id": 2337,
+        "sku": "CC-007-f500"
+      }
+    },
+    {
+      "slug": "cream-latte",
+      "flavor": "Cheesy Cream",
+      "products": {
+        "id": 1245,
+        "sku": "CRL-002-f500"
+      }
+    },
+    {
+      "slug": "topping",
+      "flavor": "Cherry",
+      "products": {
+        "id": 3953,
+        "sku": "TP-021-f500"
+      }
+    },
+    {
+      "slug": "topping",
+      "flavor": "Hibiscus",
+      "products": {
+        "id": 4111,
+        "sku": "TP-024-F500"
+      }
+    },
+    {
+      "slug": "topping",
+      "flavor": "Blueberry",
+      "products": {
+        "id": 2444,
+        "sku": "TP-016-f500"
+      }
+    },
+    {
+      "slug": "topping",
+      "flavor": "Coconut",
+      "products": {
+        "id": 1541,
+        "sku": "TP-010-f500"
+      }
+    },
+    {
+      "slug": "topping",
+      "flavor": "Mango",
+      "products": {
+        "id": 1384,
+        "sku": "TP-014-f500"
+      }
+    },
+    {
+      "slug": "topping",
+      "flavor": "Matcha Bliss",
+      "products": {
+        "id": 1396,
+        "sku": "TP-007-f500"
+      }
+    },
+    {
+      "slug": "topping",
+      "flavor": "Saffron",
+      "products": {
+        "id": 3955,
+        "sku": "TP-023-f500"
+      }
+    },
+    {
+      "slug": "topping",
+      "flavor": "Salted Caramel",
+      "products": {
+        "id": 1491,
+        "sku": "TP-012-f500"
+      }
+    },
+    {
+      "slug": "topping",
+      "flavor": "Strawberry",
+      "products": {
+        "id": 2998,
+        "sku": "TP-018-f500"
+      }
+    },
+    {
+      "slug": "topping",
+      "flavor": "Vanilla",
+      "products": {
+        "id": 1549,
+        "sku": "TP-015-f500"
+      }
+    },
+    {
+      "slug": "topping",
+      "flavor": "Chocolate",
+      "products": {
+        "id": 1259,
+        "sku": "TP-005-f500"
+      }
+    },
+    {
+      "slug": "jam",
+      "flavor": "Pomegranate Rose",
+      "products": {
+        "id": 1463,
+        "sku": "JM-001-f500"
+      }
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Banana",
+      "products": {
+        "id": 1189,
+        "sku": "SF-002-s1-dp100"
+      }
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Blueberry",
+      "products": {
+        "id": 1864,
+        "sku": "SF-018-s1-dp100"
+      }
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Caramel",
+      "products": {
+        "id": 1232,
+        "sku": "SF-003-s1-dp100"
+      }
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Grapefruit",
+      "products": {
+        "id": 1865,
+        "sku": "SF-019-s1-dp100"
+      }
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Green Apple",
+      "products": {
+        "id": 1325,
+        "sku": "SF-016-s1-dp100"
+      }
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Pear",
+      "products": {
+        "id": 1433,
+        "sku": "SF-008-s1-dp100"
+      }
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Peppermint",
+      "products": {
+        "id": 1436,
+        "sku": "SF-020-s1-dp100"
+      }
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Pistachio",
+      "products": {
+        "id": 1453,
+        "sku": "SF-006-s1-dp100"
+      }
+    },
+    {
+      "slug": "sugar-free",
+      "flavor": "Strawberry",
+      "products": {
+        "id": 1513,
+        "sku": "SF-005-s1-dp100"
+      }
+    },
+    {
+      "slug": "vending",
+      "flavor": "Matcha",
+      "products": {
+        "id": 3358,
+        "sku": "VD-008-f500"
+      }
     }
   ]
 }
