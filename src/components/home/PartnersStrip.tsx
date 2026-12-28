@@ -21,7 +21,7 @@ export function PartnersStrip() {
   return (
     <section className={styles.partners} aria-labelledby="partners-title">
       <h2 id="partners-title" className={styles.title}>Cafés and chains in {SITE_FACTS.countries} countries work with us</h2>
-      <p className={styles.sub}>{SITE_FACTS.pointsOfSaleLabel}, from the UAE and Saudi Arabia to Kazakhstan and Kyrgyzstan</p>
+      <p className={styles.sub}>{SITE_FACTS.pointsOfSaleLabel}</p>
       <PartnersTrack seconds={seconds}>
         {/* The copies after the first list of clients only close the loop: hidden from screen readers, with empty alt. */}
         {[...run, ...run].map((partner, index) => {
