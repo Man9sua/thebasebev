@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { blogPageRoutes as blogPageRoutesFor } from "./blog-pages.mjs";
 import path from "node:path";
 import { readNativeRoutes } from "./native-routes.mjs";
 import { readMarketRoutes, readSkuRoutes } from "./sku-routes.mjs";
@@ -14,7 +15,7 @@ const glossaryContent = JSON.parse(fs.readFileSync("src/data/glossary-content.js
 const publicSlug = (value) => value.replace(/^\/tpost\/[a-z0-9]+-/i, "").toLowerCase();
 const glossaryRoutes = glossaryContent.entries.map((entry) => `/glossary/${publicSlug(entry.path)}`);
 const blogContent = JSON.parse(fs.readFileSync("src/data/blog-content.json", "utf8"));
-const blogPageRoutes = Array.from({ length: Math.max(0, Math.ceil(blogContent.posts.length / 12) - 1) }, (_, index) => `/resources/blog/page/${index + 2}`);
+const blogPageRoutes = blogPageRoutesFor(blogContent.posts);
 const blogRoutes = [...blogContent.posts.map((post) => `/blog/${publicSlug(post.path)}`), ...blogPageRoutes];
 const skuPages = readSkuRoutes();
 const skuRoutes = skuPages.map(({ route }) => route);

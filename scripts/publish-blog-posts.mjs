@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { blogPageRoutes } from "./blog-pages.mjs";
 
 const ROOT = process.cwd();
 const SOURCE_DIR = path.join(ROOT, "content", "blog");
@@ -274,8 +275,7 @@ for (const publicRoute of publicPaths) paths.add(publicRoute);
 
 const routes = JSON.parse(await readFile(ROUTES_PATH, "utf8"));
 // The Blog index is split into crawlable pages of 12: /resources/blog/page/2 and on.
-const PAGE_SIZE = 12;
-for (let page = 2; page <= Math.ceil(data.posts.length / PAGE_SIZE); page += 1) paths.add(`/resources/blog/page/${page}`);
+for (const page of blogPageRoutes(data.posts, ROOT)) paths.add(page);
 for (const postPath of paths) {
   if (routes.includes(postPath)) continue;
   const at = routes.findIndex((route) => route > postPath);
