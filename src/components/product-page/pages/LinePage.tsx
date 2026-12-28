@@ -29,7 +29,7 @@ const PICTURES = "/images/line-pages";
 const FACT_ICONS = [Clock, Cup, Leaf, Calendar] as const;
 // Where to start when a line has many flavours (Weinschenk: too many choices stop a decision).
 // Our pick, not a sales ranking: the classic and, where the line has one, the no added sugar base.
-const STARTERS: Record<string, readonly string[]> = { chocolate: ["Classic", "No Sugar"], matcha: ["Classic", "Pure"] };
+const STARTERS: Record<string, readonly string[]> = { chocolate: ["Hot Chocolate", "No Sugar"], matcha: ["Classic", "Pure"] };
 const NUMBERS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
 // "for one cup, ex VAT": the comma is the reader's own, so the join goes through the dictionary too.
@@ -235,8 +235,8 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
         <p className={styles.sub}>{saudi ? "The distributor in Riyadh gives the price and confirms the stock." : data.onRequest ? t("Choose a flavour and ask for the price. We reply with the price, the stock and the delivery day.") : search && options.length > 1 && restCount > 0 ? `${options.length + restCount} flavours. ${options.length} are in the online shop, the other ${restCount} are priced on request.` : options.length === 0 ? t("Order on WhatsApp. We confirm the stock and the delivery day.") : options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{options.length > 0 && groups.length > 0 && !onRequestSaid && ` ${t("Ask us for a price on the rest.")}`}</p>
         {lang === "en" && !saudi && options.length >= 4 && (() => {
           const wanted = STARTERS[line];
-          const picks = (wanted ? wanted.map((word) => options.find((option) => shortName(option.flavour).toLowerCase().includes(word.toLowerCase()))).filter(Boolean) : options.slice(0, 2)).slice(0, 2) as typeof options;
-          return picks.length === 2 ? <p className={styles.start}>New to {name.toLowerCase()}? Start with <strong>{shortName(picks[0].flavour)}</strong> and <strong>{shortName(picks[1].flavour)}</strong>.</p> : null;
+          const picks = (wanted ? wanted.map((word) => options.find((option) => shortName(option.flavour).toLowerCase() === word.toLowerCase()) ?? options.find((option) => shortName(option.flavour).toLowerCase().includes(word.toLowerCase()))).filter(Boolean) : options.slice(0, 2)).slice(0, 2) as typeof options;
+          return picks.length === 2 ? <p className={styles.start}>New to {name.toLowerCase()}? Start with <strong>{shortName(picks[0].flavour).replace(/^Hot Chocolate$/, "Classic")}</strong> and <strong>{shortName(picks[1].flavour)}</strong>.</p> : null;
         })()}
         {options.length > 0 && <FlavourPicker line={line} lineName={data.onRequest ? "" : name} options={options} pack={pack.size} portion={portion} act={styles.act} dark={styles.dark} hero="line-hero" text={lang === "en" ? undefined : pickerText(t, portion)} locale={t.locale} />}
         {groups.length > 0 && (
