@@ -1,7 +1,9 @@
 import { HeroWithFlavours as ProductShopHero } from "../HeroWithFlavours";
 import type { CSSProperties } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
+import { SITE_FACTS } from "@/content/site-facts";
 import skuPaths from "@/data/sku-paths.json";
+import { formatShopMoney, getShopUnitAmount, withVat } from "@/lib/shop-payment";
 import { Faq, cx, productPageStyles as styles } from "../blocks";
 import type { ProductPageProps } from "../types";
 import local from "./AtHome.module.css";
@@ -35,19 +37,20 @@ const BACK = [
 ];
 
 // Retail boxes of sticks, one drink per stick.
-const BOXES: Array<[slug: string, name: string]> = [
-  ["matcha-classic", "Classic Matcha"],
-  ["matcha-blue", "Blue Matcha"],
-  ["matcha-pink", "Pink Matcha"],
-  ["matcha-strawberry", "Strawberry Matcha"],
-  ["matcha-mango-coconut", "Mango Coconut Matcha"],
-  ["chocolate-mocha", "Mocha Choco"],
-  ["chocolate-orange", "Orange Choco"],
-  ["chocolate-strawberry", "Strawberry Choco"],
-  ["karak", "Chai Karak"],
-  ["karak-stevia", "Chai Latte Karak with stevia"],
-  ["iced-tea-lemon", "Lemon Iced Tea"],
-  ["iced-tea-peach", "Peach Iced Tea"],
+// The third field is the box's flavour in the shop: priced boxes go to their own page and cart.
+const BOXES: Array<[slug: string, name: string, flavor: string]> = [
+  ["matcha-classic", "Classic Matcha", "Matcha Classic Sticks"],
+  ["matcha-blue", "Blue Matcha", "Matcha Blue Sticks"],
+  ["matcha-pink", "Pink Matcha", "Matcha Pink Sticks"],
+  ["matcha-strawberry", "Strawberry Matcha", "Matcha Strawberry Sticks"],
+  ["matcha-mango-coconut", "Mango Coconut Matcha", "Matcha Mango Coconut Sticks"],
+  ["chocolate-mocha", "Mocha Choco", "Chocolate Mocha Sticks"],
+  ["chocolate-orange", "Orange Choco", "Chocolate Orange Sticks"],
+  ["chocolate-strawberry", "Strawberry Choco", "Chocolate Strawberry Sticks"],
+  ["karak", "Chai Karak", "Chai Karak Sticks"],
+  ["karak-stevia", "Chai Latte Karak with stevia", "Chai Karak with Stevia Sticks"],
+  ["iced-tea-lemon", "Lemon Iced Tea", "Iced Tea Lemon Sticks"],
+  ["iced-tea-peach", "Peach Iced Tea", "Iced Tea Peach Sticks"],
 ];
 
 const STICK_SCENES: Array<[slug: string, alt: string]> = [
@@ -122,16 +125,24 @@ export function AtHomePage({ product }: ProductPageProps) {
       <section className={local.sticks} aria-labelledby="at-home-sticks">
         <div className={local.scenesHead}>
           <h2 id="at-home-sticks" className={cx(styles.title, local.headTitle)}>One stick,<br /> one drink</h2>
-          <p className={local.headText}>Boxes of 10 sticks for a supermarket shelf, a hotel room or a café till. 12 flavours, calories per stick on the front of the box. Price and stock: ask your distributor.</p>
+          <p className={local.headText}>Boxes of 10 sticks for a supermarket shelf, a hotel room or a café till. 12 flavours, calories per stick on the front of the box. In the UAE, order a box here; outside the UAE, through your distributor.</p>
         </div>
         <ul className={local.boxRail} aria-label="Stick boxes" data-slider>
-          {BOXES.map(([slug, name]) => (
+          {BOXES.map(([slug, name, flavor]) => {
+            const amount = getShopUnitAmount("at-home", undefined, flavor);
+            return (
             <li key={slug} className={local.box}>
               {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized box render */}
               <img src={`${IMG}/box/${slug}-640.webp`} width={434} height={640} alt={`${name} box of 10 sticks`} loading="lazy" decoding="async" />
               <span>{name}</span>
+              {/* A box without an approved price orders on WhatsApp, with the box named. */}
+              {amount !== null && SKU[`at-home|${flavor}`]
+                ? <SiteLink className={local.boxOrder} href={SKU[`at-home|${flavor}`]}>{formatShopMoney(withVat(amount))}, buy</SiteLink>
+                : <a className={local.boxOrder} href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I would like to order ${name}, box of 10 sticks.`)}`}
+                    target="_blank" rel="noopener noreferrer" data-location="at_home_box">Get price on WhatsApp</a>}
             </li>
-          ))}
+            );
+          })}
         </ul>
         <ul className={local.stickScenes} data-slider>
           {STICK_SCENES.map(([slug, alt]) => (

@@ -506,6 +506,15 @@
   height: auto;
 }
 
+.boxOrder {
+  width: fit-content;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pp-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .stickScenes {
   list-style: none;
   margin: 0;

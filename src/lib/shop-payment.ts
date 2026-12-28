@@ -133,6 +133,7 @@ export function shopItemKind(kind: ShopCheckoutKind, item: ShopPaymentItem): Sho
 export function getShopPackLabel(slug: string, flavor: string) {
   const item = variantsByKey.get(`${slug}::${flavor}`);
   if (item?.sku.includes("dp100")) return "100 × 1 g sachets";
+  if (item?.sku.endsWith("-b10")) return "Box of 10 sticks";
   if (item?.slug === "colour-collection") return `${item.packGrams} g tin`;
   return item?.packGrams ? `${item.packGrams} g pouch` : null;
 }

@@ -13,14 +13,17 @@ const quote = (unitAmount: number, samples = 0) => getShopQuote({ kind: "product
 
 test("approved Excel prices preserve variant, pack size and two-decimal AED amounts", () => {
   // 88 rows from the Excel list, the five pure powder tins and 68 flavours with an Odoo product,
-  // all priced at the owner's request on 28 Dec 2026.
-  assert.equal(priceList.records.length, 161);
-  assert.equal(new Set(priceList.records.map(item => `${item.slug}::${item.flavor}`)).size, 161);
+  // all priced at the owner's request on 28 Dec 2026, plus 9 At Home stick boxes at the owner's RSP.
+  assert.equal(priceList.records.length, 170);
+  assert.equal(new Set(priceList.records.map(item => `${item.slug}::${item.flavor}`)).size, 170);
   assert.ok(priceList.records.every(item => Number.isSafeInteger(item.unitAmount) && item.unitAmount > 0));
   assert.equal(getShopUnitAmount("milkshake", undefined, "Vanilla"), 2800);
   assert.equal(getShopUnitAmount("milkshake", undefined, "Banana"), 2706);
   assert.equal(getShopUnitAmount("milkshake", undefined, "Strawberry"), 2835);
-  assert.equal(getShopUnitAmount("at-home", undefined, "Milkshake Cookies & Cream"), 1850);
+  // At Home at the owner's RSP with VAT: AED 14.95 for 150 g, AED 39 for a box of 10 matcha sticks.
+  assert.equal(getShopUnitAmount("at-home", undefined, "Milkshake Cookies & Cream"), 1424);
+  assert.equal(getShopUnitAmount("at-home", undefined, "Matcha Pink Sticks"), 3714);
+  assert.equal(getShopUnitAmount("at-home", undefined, "Chocolate Mocha Sticks"), null);
   assert.equal(getShopUnitAmount("milkshake", undefined, "Cookies & Cream"), 3733);
   assert.equal(getShopUnitAmount("raf-coffee", undefined, "Banana Ice Cream"), null);
   assert.equal(getShopUnitAmount("puree", undefined, "Mango"), null);

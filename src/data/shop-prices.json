@@ -684,7 +684,7 @@
       "slug": "at-home",
       "flavor": "Matcha Mango Coconut",
       "sku": "MT-015-f150",
-      "unitAmount": 2200,
+      "unitAmount": 2852,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 88
@@ -693,7 +693,7 @@
       "slug": "at-home",
       "flavor": "Matcha Blue",
       "sku": "MT-016-f150",
-      "unitAmount": 1650,
+      "unitAmount": 2852,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 89
@@ -702,7 +702,7 @@
       "slug": "at-home",
       "flavor": "Matcha Pink",
       "sku": "MT-017-f150",
-      "unitAmount": 1600,
+      "unitAmount": 2852,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 90
@@ -711,7 +711,7 @@
       "slug": "at-home",
       "flavor": "Matcha Raspberry",
       "sku": "MT-008-f150",
-      "unitAmount": 2300,
+      "unitAmount": 2852,
       "packGrams": 150,
       "sampleWeightGrams": 50,
       "sourceRow": 83
@@ -720,7 +720,7 @@
       "slug": "at-home",
       "flavor": "Matcha Strawberry",
       "sku": "MT-023-f150",
-      "unitAmount": 2300,
+      "unitAmount": 2852,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 93
@@ -756,7 +756,7 @@
       "slug": "at-home",
       "flavor": "Iced Tea Lemon",
       "sku": "IT-021-F150",
-      "unitAmount": 1600,
+      "unitAmount": 1143,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 69
@@ -765,7 +765,7 @@
       "slug": "at-home",
       "flavor": "Iced Tea Peach",
       "sku": "IT-022-f150",
-      "unitAmount": 1500,
+      "unitAmount": 1143,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 70
@@ -774,7 +774,7 @@
       "slug": "at-home",
       "flavor": "Chai Latte Karak",
       "sku": "CL-006-f150",
-      "unitAmount": 1950,
+      "unitAmount": 1143,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 11
@@ -783,7 +783,7 @@
       "slug": "at-home",
       "flavor": "Milkshake Cookies & Cream",
       "sku": "MS-023-f150",
-      "unitAmount": 1850,
+      "unitAmount": 1424,
       "packGrams": 150,
       "sampleWeightGrams": 50,
       "sourceRow": 112
@@ -792,7 +792,7 @@
       "slug": "at-home",
       "flavor": "Cordial Dates Cola",
       "sku": "CR-024-F150",
-      "unitAmount": 1600,
+      "unitAmount": 1143,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 41
@@ -1451,6 +1451,87 @@
       "sku": "VD-008-f500",
       "unitAmount": 3900,
       "packGrams": 500,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Matcha Classic Sticks",
+      "sku": "MT-024-st20-b10",
+      "unitAmount": 3714,
+      "packGrams": 200,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Matcha Blue Sticks",
+      "sku": "MT-020-st20-b10",
+      "unitAmount": 3714,
+      "packGrams": 200,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Matcha Pink Sticks",
+      "sku": "MT-021-st20-b10",
+      "unitAmount": 3714,
+      "packGrams": 200,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Matcha Strawberry Sticks",
+      "sku": "MT-023-st20-b10",
+      "unitAmount": 3714,
+      "packGrams": 200,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Matcha Mango Coconut Sticks",
+      "sku": "MT-022-st20-b10",
+      "unitAmount": 3714,
+      "packGrams": 200,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Chai Karak Sticks",
+      "sku": "CL-007-st25-b10",
+      "unitAmount": 2429,
+      "packGrams": 200,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Chai Karak with Stevia Sticks",
+      "sku": "CL-008-st20-b10",
+      "unitAmount": 2429,
+      "packGrams": 200,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Iced Tea Lemon Sticks",
+      "sku": "IT-023-st20-b10",
+      "unitAmount": 2429,
+      "packGrams": 200,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Iced Tea Peach Sticks",
+      "sku": "IT-024-st20-b10",
+      "unitAmount": 2429,
+      "packGrams": 200,
       "sampleWeightGrams": null,
       "sourceRow": null
     }

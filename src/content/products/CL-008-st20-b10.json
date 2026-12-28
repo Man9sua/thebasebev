@@ -1,0 +1,40 @@
+{
+  "id": "CL-008-st20-b10",
+  "sku": "CL-008-st20-b10",
+  "slug": "at-home-karak-stevia-sticks-box-10",
+  "line": "at-home",
+  "lineName": "At Home",
+  "lineRoute": "/at-home",
+  "flavour": "Chai Karak with Stevia Sticks",
+  "name": "At Home Chai Karak with Stevia Sticks, Box of 10",
+  "pack": "Box of 10 sticks",
+  "packGrams": 200,
+  "gtin": null,
+  "description": [
+    "Chai Karak with Stevia in single-serve sticks of 20 g: one stick, one drink, no scoop or scale.",
+    "Ten sticks in a box, calories per stick on the front, for a home shelf, a hotel room or a café till."
+  ],
+  "numbers": {
+    "dose": "1 stick + 150 ml hot water or milk",
+    "cupsPerPack": "10 drinks",
+    "prepTime": null,
+    "shelfLife": "18 months"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": "Cool, dry place below 25 °C, away from sunlight.",
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": []
+}
