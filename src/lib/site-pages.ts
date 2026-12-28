@@ -588,11 +588,11 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
   },
   "/raf-coffee": {
     title: "Raf Coffee Powder for Cafés UAE | The Base",
-    description: "Raf coffee powder for cafés: 20 g, 200 ml of milk and your espresso, no fresh cream. 25 cups from a 500 g pack, from AED 1.13 a cup. Free samples.",
+    description: "Raf coffee powder for cafés: 20 g, 200 ml of milk and your espresso, no fresh cream. 25 cups from a 500 g pack, from AED 1.22 a cup. Free samples.",
   },
   "/cream-latte": {
     title: "Cream Latte Powder for Cafés UAE | The Base",
-    description: "Cream latte powder for cafés in the UAE: 9 flavours, no fresh cream, 20 g a cup, from AED 1.11 a cup. Free samples.",
+    description: "Cream latte powder for cafés in the UAE: 9 flavours, no fresh cream, 20 g a cup, from AED 1.30 a cup. Free samples.",
   },
   "/cordial": {
     title: "Cordial & Mocktail Powder for Cafés UAE | The Base",
@@ -655,27 +655,27 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
   },
   "/frappe": {
     title: "Frappe Powder UAE for Cafés & Chains | The Base",
-    description: "Frappe powder for cafés in the UAE: 19 flavours with Dubai Chocolate and No Added Sugar, 35 g a cup, from AED 2.21 a cup. Free samples.",
+    description: "Frappe powder for cafés in the UAE: 19 flavours with Dubai Chocolate and No Added Sugar, 35 g a cup, from AED 2.50 a cup. Free samples.",
   },
   "/matcha": {
     title: "Matcha Powder Wholesale in Dubai for Cafés | The Base",
     description: "Matcha powder for cafés in Dubai and the UAE: pure matcha, 3 g a cup, and 8 latte flavours with ube and hojicha. 500 g packs, free samples.",
   },
   "/chocolate": {
-    title: "Hot Chocolate Powder & Hot Cocoa Mix UAE | The Base",
-    description: "Hot chocolate powder and hot cocoa mix made in the UAE: Classic, No Added Sugar and 16 more flavours. 14 cups from a 500 g pack, from AED 2.24 a cup.",
+    title: "Chocolate Powder & Hot Cocoa Mix UAE | The Base",
+    description: "Hot chocolate powder and hot cocoa mix for cafés in the UAE: Classic, No Added Sugar and 16 more flavours. 14 cups from a 500 g pack, from AED 2.47 a cup.",
   },
   "/milkshake": {
     title: "Milkshake Powder UAE for Cafés | The Base",
     description: "Milkshake powder for cafés in the UAE: 16 flavours with Date and Cookies & Cream, 30 g for a 12 oz cup, no ice cream. Packs from AED 28.12.",
   },
   "/iced-tea": {
-    title: "Iced Tea Powder for Cafés & Restaurants UAE | The Base",
-    description: "Iced tea powder for cafés in the UAE: 14 flavours with lemon and peach, 20 g a cup, no brewing, from AED 1.20 a cup. Free samples.",
+    title: "Iced Tea Powder UAE for Cafés & Hotels | The Base",
+    description: "Iced tea powder for cafés in the UAE: 14 flavours with lemon and peach, 20 g a cup, no brewing, from AED 1.28 a cup. Free samples.",
   },
   "/chai-latte": {
-    title: "Karak Tea Powder & Masala Chai Mix for Cafés | The Base",
-    description: "Karak and masala chai latte powder for cafés: 7 flavours with Saffron and No Added Sugar, 25 g a cup, from AED 2.11 a cup. Free samples.",
+    title: "Karak Tea Powder & Chai Latte UAE | The Base",
+    description: "Karak and masala chai latte powder for cafés: 7 flavours with Saffron and No Added Sugar, 25 g a cup, from AED 2.01 a cup. Free samples.",
   },
 };
 

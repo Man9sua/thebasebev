@@ -526,5 +526,35 @@
     "flavor": "Cordial Dates Cola",
     "products": true,
     "samples": false
+  },
+  {
+    "slug": "colour-collection",
+    "flavor": "Matcha",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "colour-collection",
+    "flavor": "Butterfly Pea",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "colour-collection",
+    "flavor": "Dragon Fruit",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "colour-collection",
+    "flavor": "Hojicha",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "colour-collection",
+    "flavor": "Ube",
+    "products": true,
+    "samples": false
   }
 ]

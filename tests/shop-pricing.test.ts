@@ -12,8 +12,9 @@ const sample = { ...paid, kind: "samples" as const };
 const quote = (unitAmount: number, samples = 0) => getShopQuote({ kind: "products", country: "AE", shippingMethod: "standard", items: [paid, ...(samples ? [{ ...sample, quantity: samples }] : [])] }, pricing(unitAmount));
 
 test("approved Excel prices preserve variant, pack size and two-decimal AED amounts", () => {
-  assert.equal(priceList.records.length, 88);
-  assert.equal(new Set(priceList.records.map(item => `${item.slug}::${item.flavor}`)).size, 88);
+  // 88 rows from the Excel list plus the five pure powder tins the owner asked us to price on 28 Dec 2026.
+  assert.equal(priceList.records.length, 93);
+  assert.equal(new Set(priceList.records.map(item => `${item.slug}::${item.flavor}`)).size, 93);
   assert.ok(priceList.records.every(item => Number.isSafeInteger(item.unitAmount) && item.unitAmount > 0));
   assert.equal(getShopUnitAmount("milkshake", undefined, "Vanilla"), 2800);
   assert.equal(getShopUnitAmount("milkshake", undefined, "Banana"), 2706);
