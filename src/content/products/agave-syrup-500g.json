@@ -1,0 +1,40 @@
+{
+  "id": "agave-syrup-500g",
+  "sku": null,
+  "slug": "agave-syrup-500g",
+  "line": "sugar-syrup",
+  "lineName": "Syrup",
+  "lineRoute": "/sugar-syrup",
+  "flavour": "Agave Syrup",
+  "name": "Agave Syrup 500 g",
+  "pack": "500 g pouch",
+  "packGrams": 500,
+  "gtin": null,
+  "description": [
+    "Agave syrup in powder, 500 g pouch, for coffee, tea and lemonades.",
+    "New in the Syrup line. Ask on WhatsApp for the launch date, the price and a sample."
+  ],
+  "numbers": {
+    "dose": null,
+    "cupsPerPack": null,
+    "prepTime": "30 sec",
+    "shelfLife": "18 months"
+  },
+  "recipes": {
+    "hot": null,
+    "iced": null,
+    "frappe": null
+  },
+  "nutrition": null,
+  "ingredients": null,
+  "allergens": null,
+  "storage": null,
+  "packaging": {
+    "unitsPerCarton": null,
+    "cartonWeight": null,
+    "cartonSize": null,
+    "pallet": null
+  },
+  "specSheet": null,
+  "faq": []
+}

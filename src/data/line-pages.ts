@@ -56,6 +56,9 @@ type LinePageData = {
   storage?: string;
   // Not confirmed as made in our UAE factory: the page leaves out the factory line and its certificates.
   outside?: true;
+  // Bigger pouches sold by WhatsApp order until they have their own product in Odoo.
+  // Price in fils ex VAT, the same for every flavour of the line.
+  bulk?: readonly { size: string; portions: number; unitAmount: number }[];
 };
 type LineFact = readonly [title: string, text: string];
 
@@ -375,6 +378,8 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     pack: { size: "100 sachets of 1 g", noun: "pack" },
     portion: "drink",
     plainPack: true,
+    // Owner's call, 28 Dec 2026: every flavour also in 500 g and 1 kg pouches.
+    bulk: [{ size: "500 g pouch", portions: 500, unitAmount: 12000 }, { size: "1 kg pouch", portions: 1000, unitAmount: 21000 }],
     howTo: "How to flavour one drink",
     steps: [{ picture: "milk", value: "150 ml milk", text: "Or water. Coffee and tea work too" }, { picture: "base", value: "1 sachet", text: "1 g, already measured" }, { picture: "stir", value: "Stir or steam", text: "For one 6\u00a0oz cup" }],
     recipes: [],
