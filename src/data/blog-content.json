@@ -1212,6 +1212,751 @@
       }
     },
     {
+      "uid": "tb1cfdd2ca",
+      "path": "/tpost/tb1cfdd2ca-coffee-shop-equipment-list",
+      "sourceUrl": "https://thebasebev.com/tpost/tb1cfdd2ca-coffee-shop-equipment-list",
+      "title": "Coffee Shop Equipment List: What to Buy Before Opening",
+      "excerpt": "Coffee shop equipment list: the 12 things a new café bar needs, from espresso machine and scale to blender, shaker and cups in 8, 12 and 14 oz, tied to the drinks they make.",
+      "published": "2026-12-28",
+      "topic": {
+        "id": "operations",
+        "label": "Café operations"
+      },
+      "cover": {
+        "src": "/images/about/showroom-1312.webp",
+        "width": 1312,
+        "height": 984,
+        "alt": "A café bar counter with an espresso machine, a grinder and bar stools"
+      },
+      "card": {
+        "src": "/images/blog/coffee-shop-equipment-list-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Buy equipment for the menu, not from a catalogue. Write down the 10 drinks you will sell, then buy only what those drinks need. Here is the list we give new cafés, with the drink each item is for."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The bar list"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Espresso machine with a steam wand. Every latte, raf and dirty chai starts here. The steam wand also heats milk-based bases, so one wand covers hot chocolate, matcha and chai."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Coffee grinder, one per blend. Ground coffee loses its aroma fast, so grind for each shot."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Bar scale reading 0.1 g. Every dose on a good menu is in grams: 20 g of matcha base, 35 g of chocolate, 3 g of pure matcha. A scoop is not a dose."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Milk pitchers, 350 ml and 600 ml. The small one for one 8 oz cup, the large one for two."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Blender with a 30 second program. Frappes and milkshakes are blended 30 seconds with 150 g or 100 g of ice."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cocktail shaker. Iced tea, iced matcha and bubble tea are shaken, not blended."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ice machine. A 12 oz iced tea takes 150 g of ice, a frappe 150 g. Count your iced drinks a day and buy for the hottest month."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Hand frother or aerating blender for cold foam. The cap is 50 g of base whipped with 250 ml of milk."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Teapot and glass cups for fruit tea, 150 ml of hot water a serve."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cups in three sizes: 8 oz for hot drinks, 12 oz for iced and shakes, 14 oz for frappe. Buy lids to fit the same three."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Fridge under the counter for milk and cold foam, kept at 5 to 6°C."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Dry shelf for bases. A dry pouch needs no fridge and keeps 18 months below 25°C."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What you can leave out"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "You do not need a tea brewing station, syrup pumps or a separate chocolate machine if the menu runs on dry bases. Each base dissolves in the pitcher or the shaker. That frees counter space for the one thing that earns most, the espresso machine."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Match the drink to the tool"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Hot latte, chocolate, chai: espresso machine and steam wand, 8 oz."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Iced tea and iced matcha: shaker and ice, 12 oz."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Frappe: blender, 150 g of ice, 14 oz. Frappe Coffee is 35 g of base with 200 ml of milk."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cold foam drinks: frother, 50 g of base with 250 ml of milk."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means for the budget"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Spend on the espresso machine and the grinder first. Every coffee drink and every steamed base depends on them."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "A scale costs little and saves the most: at 50 cups a day, an extra 5 g in every cup is 250 g, half a 500 g pouch, gone every day."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Buy cups and lids last, once the menu is fixed. The sizes come from the drinks."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this guide"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Frappe Coffee",
+              "href": "/frappe/frappe-coffee-500g"
+            },
+            {
+              "type": "text",
+              "text": ": frappe base, 35 g with 200 ml of milk and 150 g of ice, blended 30 seconds."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Cold Foam Classic Cheese Cream",
+              "href": "/cold-foam/cold-foam-classic-cheese-cream-500g"
+            },
+            {
+              "type": "text",
+              "text": ": cheese foam cap, 50 g with 250 ml of milk, no cream cheese to prep."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "What is the most important piece of equipment in a coffee shop?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The espresso machine. Most of the menu either uses a shot or the steam wand, so it is the one item not to save on."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Do I need a blender if I do not sell smoothies?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, if you sell frappes or milkshakes. Both are blended 30 seconds, and a shaker cannot crush 150 g of ice."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "How many cup sizes should a new café stock?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Three: 8 oz, 12 oz and 14 oz. More sizes mean more lids, more stock and more mistakes at the bar."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Get free samples of the bases and test them on your own equipment, or try them on our bar in Al Quoz, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "frappe",
+          "flavor": "Coffee"
+        },
+        {
+          "slug": "topping",
+          "flavor": "Classic Cheese Cream"
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the most important piece of equipment in a coffee shop?",
+          "a": "The espresso machine. Most of the menu either uses a shot or the steam wand, so it is the one item not to save on."
+        },
+        {
+          "q": "Do I need a blender if I do not sell smoothies?",
+          "a": "Yes, if you sell frappes or milkshakes. Both are blended 30 seconds, and a shaker cannot crush 150 g of ice."
+        },
+        {
+          "q": "How many cup sizes should a new café stock?",
+          "a": "Three: 8 oz, 12 oz and 14 oz. More sizes mean more lids, more stock and more mistakes at the bar."
+        }
+      ],
+      "bodyText": "Buy equipment for the menu, not from a catalogue. Write down the 10 drinks you will sell, then buy only what those drinks need. Here is the list we give new cafés, with the drink each item is for.\n\nThe bar list\n\nEspresso machine with a steam wand. Every latte, raf and dirty chai starts here. The steam wand also heats milk-based bases, so one wand covers hot chocolate, matcha and chai.\nCoffee grinder, one per blend. Ground coffee loses its aroma fast, so grind for each shot.\nBar scale reading 0.1 g. Every dose on a good menu is in grams: 20 g of matcha base, 35 g of chocolate, 3 g of pure matcha. A scoop is not a dose.\nMilk pitchers, 350 ml and 600 ml. The small one for one 8 oz cup, the large one for two.\nBlender with a 30 second program. Frappes and milkshakes are blended 30 seconds with 150 g or 100 g of ice.\nCocktail shaker. Iced tea, iced matcha and bubble tea are shaken, not blended.\nIce machine. A 12 oz iced tea takes 150 g of ice, a frappe 150 g. Count your iced drinks a day and buy for the hottest month.\nHand frother or aerating blender for cold foam. The cap is 50 g of base whipped with 250 ml of milk.\nTeapot and glass cups for fruit tea, 150 ml of hot water a serve.\nCups in three sizes: 8 oz for hot drinks, 12 oz for iced and shakes, 14 oz for frappe. Buy lids to fit the same three.\nFridge under the counter for milk and cold foam, kept at 5 to 6°C.\nDry shelf for bases. A dry pouch needs no fridge and keeps 18 months below 25°C.\n\nWhat you can leave out\n\nYou do not need a tea brewing station, syrup pumps or a separate chocolate machine if the menu runs on dry bases. Each base dissolves in the pitcher or the shaker. That frees counter space for the one thing that earns most, the espresso machine.\n\nMatch the drink to the tool\n\nHot latte, chocolate, chai: espresso machine and steam wand, 8 oz.\nIced tea and iced matcha: shaker and ice, 12 oz.\nFrappe: blender, 150 g of ice, 14 oz. Frappe Coffee is 35 g of base with 200 ml of milk.\nCold foam drinks: frother, 50 g of base with 250 ml of milk.\n\nWhat it means for the budget\n\nSpend on the espresso machine and the grinder first. Every coffee drink and every steamed base depends on them.\nA scale costs little and saves the most: at 50 cups a day, an extra 5 g in every cup is 250 g, half a 500 g pouch, gone every day.\nBuy cups and lids last, once the menu is fixed. The sizes come from the drinks.\n\nProducts in this guide\n\nFrappe Coffee: frappe base, 35 g with 200 ml of milk and 150 g of ice, blended 30 seconds.\n\nCold Foam Classic Cheese Cream: cheese foam cap, 50 g with 250 ml of milk, no cream cheese to prep.\n\nFAQ\n\nWhat is the most important piece of equipment in a coffee shop?\n\nThe espresso machine. Most of the menu either uses a shot or the steam wand, so it is the one item not to save on.\n\nDo I need a blender if I do not sell smoothies?\n\nYes, if you sell frappes or milkshakes. Both are blended 30 seconds, and a shaker cannot crush 150 g of ice.\n\nHow many cup sizes should a new café stock?\n\nThree: 8 oz, 12 oz and 14 oz. More sizes mean more lids, more stock and more mistakes at the bar.\n\nGet free samples of the bases and test them on your own equipment, or try them on our bar in Al Quoz, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 3,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "59e4c7b26a5a971d55d474a895e8a4c49cb4abeb347bc77da863c54325d41794",
+      "seo": {
+        "title": "Coffee Shop Equipment List: 12 Things to Buy First",
+        "description": "Coffee shop equipment list for a new café: 12 items from espresso machine to blender and cups, and the drinks each one makes. Buy for the menu.",
+        "canonical": "https://thebasebev.com/tpost/tb1cfdd2ca-coffee-shop-equipment-list",
+        "openGraphTitle": "Coffee Shop Equipment List: 12 Things to Buy First",
+        "openGraphDescription": "Coffee shop equipment list for a new café: 12 items from espresso machine to blender and cups, and the drinks each one makes. Buy for the menu.",
+        "openGraphImage": "https://thebasebev.com/images/about/showroom-1312.webp"
+      }
+    },
+    {
+      "uid": "tb7713de3e",
+      "path": "/tpost/tb7713de3e-open-coffee-shop-dubai",
+      "sourceUrl": "https://thebasebev.com/tpost/tb7713de3e-open-coffee-shop-dubai",
+      "title": "How to Open a Coffee Shop in Dubai: Licences, Costs, First Menu",
+      "excerpt": "How to open a coffee shop in Dubai: the trade licence, Ejari, the Dubai Municipality layout approval and food permit, staff health cards, and a first menu from 4 bases.",
+      "published": "2026-12-28",
+      "topic": {
+        "id": "economics",
+        "label": "Menu economics"
+      },
+      "cover": {
+        "src": "/images/about/showroom-1312.webp",
+        "width": 1312,
+        "height": 984,
+        "alt": "A café bar with an espresso machine and stools in The Base showroom in Al Quoz"
+      },
+      "card": {
+        "src": "/images/blog/open-coffee-shop-dubai-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Opening a coffee shop in Dubai takes two approvals, not one: a trade licence with a food activity, and the Dubai Municipality approval of your outlet. The licence alone does not let you serve a cup. Here is the order we see new cafés go through, and the menu we help them start with."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The steps, in order"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Choose where the company sits. A mainland licence from the Department of Economy and Tourism lets you trade anywhere in Dubai. A free zone licence is often cheaper but ties you to its rules for where you can sell."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Reserve the trade name and get the initial approval for a café or cafeteria activity. The activity decides what you may serve and how big the kitchen has to be."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Rent the unit and register the lease in Ejari. "
+              },
+              {
+                "type": "link",
+                "text": "Bestax",
+                "href": "https://bestaxca.com/cafeteria-license-cost-in-dubai/"
+              },
+              {
+                "type": "text",
+                "text": " notes that the licence is then issued with a Dubai Municipality remark that stays on it until the layout is approved."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Send the layout to Dubai Municipality before the fit-out. Building first and asking later is the most expensive mistake: a sink or a drain in the wrong place means building again."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Get the Dubai Municipality approval for the outlet once the licence is issued. "
+              },
+              {
+                "type": "link",
+                "text": "Meydan Free Zone",
+                "href": "https://www.meydanfz.ae/activity-hub/how-to-start-coffee-shop-business-in-dubai"
+              },
+              {
+                "type": "text",
+                "text": " lists this approval as required before serving customers."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Get occupational health cards for every person who handles food, and the Civil Defence and signboard approvals for the unit."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pass the inspection and open."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What the licences cost"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Bestax",
+              "href": "https://bestaxca.com/cafeteria-license-cost-in-dubai/"
+            },
+            {
+              "type": "text",
+              "text": " puts the first year of a cafeteria licence, with the municipality food licence, Civil Defence and signboard permit, at about AED 28,000 to 44,000. That is the paperwork only. Rent, fit-out, the espresso machine and staff come on top and are usually the bigger part. Ask two setup agents for a written quote for your exact activity and area before you sign a lease."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "A first menu from 4 bases"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A new café does not need 40 drinks. It needs 8 to 12 that sell every day and that any barista makes the same way. Four dry bases cover hot, cold and tea, from our bar standard:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Matcha latte: Matcha Classic, 20 g with 200 ml of milk, 8 oz. About AED 1.78 a cup before VAT."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Hot chocolate: Hot Chocolate, 35 g with 200 ml of milk, 8 oz. About AED 2.30 a cup."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Karak: Chai Latte Karak, 25 g with 150 ml of hot water or milk. About AED 1.97 a cup."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Iced tea: Iced Tea Lemon, 20 g with 150 ml of water and 150 g of ice, 12 oz. About AED 1.24 a cup."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Add one flavour to each and the menu doubles: vanilla or date to the karak, coconut or strawberry to the matcha. Keep it to two flavours in one drink."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means before you open"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "A dry base keeps 18 months, so the first order is not lost if the opening slips by a month."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Every drink above is steamed, stirred or shaken. No brewing station, no syrup pumps."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Order from one pack. Catalogue products arrive the next day in the UAE, Monday to Saturday."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this guide"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Matcha Classic",
+              "href": "/matcha/matcha-classic-500g"
+            },
+            {
+              "type": "text",
+              "text": ": sweet matcha latte base, 20 g with 200 ml of milk, hot or iced."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Chai Latte Karak",
+              "href": "/chai-latte/chai-latte-karak-500g"
+            },
+            {
+              "type": "text",
+              "text": ": cardamom karak, 25 g with 150 ml of hot water or milk."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Do I need a Dubai Municipality permit for a small coffee kiosk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Any outlet that serves drinks to the public needs the Municipality approval, whatever its size. A kiosk in a mall also needs the mall's own approval of the unit."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I open a coffee shop on a free zone licence?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "You can, but check where it lets you sell. Many free zone licences cover only units inside that zone."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "What should I buy first, the machine or the ingredients?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The layout approval comes first, then the machine, because it decides the water and power points. Ingredients last: they arrive the next day."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Get free samples of the four bases before you fix your menu, or taste them at our Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "matcha",
+          "flavor": "Classic"
+        },
+        {
+          "slug": "chai-latte",
+          "flavor": "Karak"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I need a Dubai Municipality permit for a small coffee kiosk?",
+          "a": "Yes. Any outlet that serves drinks to the public needs the Municipality approval, whatever its size. A kiosk in a mall also needs the mall's own approval of the unit."
+        },
+        {
+          "q": "Can I open a coffee shop on a free zone licence?",
+          "a": "You can, but check where it lets you sell. Many free zone licences cover only units inside that zone."
+        },
+        {
+          "q": "What should I buy first, the machine or the ingredients?",
+          "a": "The layout approval comes first, then the machine, because it decides the water and power points. Ingredients last: they arrive the next day."
+        }
+      ],
+      "bodyText": "Opening a coffee shop in Dubai takes two approvals, not one: a trade licence with a food activity, and the Dubai Municipality approval of your outlet. The licence alone does not let you serve a cup. Here is the order we see new cafés go through, and the menu we help them start with.\n\nThe steps, in order\n\nChoose where the company sits. A mainland licence from the Department of Economy and Tourism lets you trade anywhere in Dubai. A free zone licence is often cheaper but ties you to its rules for where you can sell.\nReserve the trade name and get the initial approval for a café or cafeteria activity. The activity decides what you may serve and how big the kitchen has to be.\nRent the unit and register the lease in Ejari. Bestax notes that the licence is then issued with a Dubai Municipality remark that stays on it until the layout is approved.\nSend the layout to Dubai Municipality before the fit-out. Building first and asking later is the most expensive mistake: a sink or a drain in the wrong place means building again.\nGet the Dubai Municipality approval for the outlet once the licence is issued. Meydan Free Zone lists this approval as required before serving customers.\nGet occupational health cards for every person who handles food, and the Civil Defence and signboard approvals for the unit.\nPass the inspection and open.\n\nWhat the licences cost\n\nBestax puts the first year of a cafeteria licence, with the municipality food licence, Civil Defence and signboard permit, at about AED 28,000 to 44,000. That is the paperwork only. Rent, fit-out, the espresso machine and staff come on top and are usually the bigger part. Ask two setup agents for a written quote for your exact activity and area before you sign a lease.\n\nA first menu from 4 bases\n\nA new café does not need 40 drinks. It needs 8 to 12 that sell every day and that any barista makes the same way. Four dry bases cover hot, cold and tea, from our bar standard:\n\nMatcha latte: Matcha Classic, 20 g with 200 ml of milk, 8 oz. About AED 1.78 a cup before VAT.\nHot chocolate: Hot Chocolate, 35 g with 200 ml of milk, 8 oz. About AED 2.30 a cup.\nKarak: Chai Latte Karak, 25 g with 150 ml of hot water or milk. About AED 1.97 a cup.\nIced tea: Iced Tea Lemon, 20 g with 150 ml of water and 150 g of ice, 12 oz. About AED 1.24 a cup.\n\nAdd one flavour to each and the menu doubles: vanilla or date to the karak, coconut or strawberry to the matcha. Keep it to two flavours in one drink.\n\nWhat it means before you open\n\nA dry base keeps 18 months, so the first order is not lost if the opening slips by a month.\nEvery drink above is steamed, stirred or shaken. No brewing station, no syrup pumps.\nOrder from one pack. Catalogue products arrive the next day in the UAE, Monday to Saturday.\n\nProducts in this guide\n\nMatcha Classic: sweet matcha latte base, 20 g with 200 ml of milk, hot or iced.\n\nChai Latte Karak: cardamom karak, 25 g with 150 ml of hot water or milk.\n\nFAQ\n\nDo I need a Dubai Municipality permit for a small coffee kiosk?\n\nYes. Any outlet that serves drinks to the public needs the Municipality approval, whatever its size. A kiosk in a mall also needs the mall's own approval of the unit.\n\nCan I open a coffee shop on a free zone licence?\n\nYou can, but check where it lets you sell. Many free zone licences cover only units inside that zone.\n\nWhat should I buy first, the machine or the ingredients?\n\nThe layout approval comes first, then the machine, because it decides the water and power points. Ingredients last: they arrive the next day.\n\nGet free samples of the four bases before you fix your menu, or taste them at our Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 3,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "21b21b234e9c90c844b1a65c7d53c5498eb6352c9a031251b2cf3331867da1be",
+      "seo": {
+        "title": "How to Open a Coffee Shop in Dubai: Licences and Menu",
+        "description": "Open a coffee shop in Dubai in 7 steps: trade licence, Ejari, Dubai Municipality approval, food permit, health cards, and a first menu from AED 1.24 a cup.",
+        "canonical": "https://thebasebev.com/tpost/tb7713de3e-open-coffee-shop-dubai",
+        "openGraphTitle": "How to Open a Coffee Shop in Dubai: Licences and Menu",
+        "openGraphDescription": "Open a coffee shop in Dubai in 7 steps: trade licence, Ejari, Dubai Municipality approval, food permit, health cards, and a first menu from AED 1.24 a cup.",
+        "openGraphImage": "https://thebasebev.com/images/about/showroom-1312.webp"
+      }
+    },
+    {
       "uid": "tb363c1071",
       "path": "/tpost/tb363c1071-cafe-drink-trends-2027",
       "sourceUrl": "https://thebasebev.com/tpost/tb363c1071-cafe-drink-trends-2027",
@@ -17577,7 +18322,7 @@
       "readingMinutes": 4,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "5abaa4d633ccd46aa81a483a4449b5a752e6babc32fe9625ec7f201e4a661e21",
+      "sourceTextHash": "a5caeb24f722b3c08dd5cd8cde50cba27504ca09230ebe5f79db6650d5649eac",
       "seo": {
         "title": "Drink Premix Factory Audit: What Buyers Check on a Site Visit",
         "description": "Drink premix factory audit checklist for café chains, hotels and distributors: documents to review first, what to see on the floor, a traceability test and a tasting.",
@@ -35857,7 +36602,7 @@
       "readingMinutes": 4,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "fde696a20b2f9fa994f65641e871a0db59c6a7698ecadc95352aece08a1818a4",
+      "sourceTextHash": "c4a21b32beb96367e4863de71e999688968ceff2b62e2c466695cb239aee2fba",
       "seo": {
         "title": "How to Speed Up Café Drink Service at Peak Hours",
         "description": "How to speed up café drink service at peak hours: split bar roles, pre-weigh powder doses, stage cups and ice, and keep slow builds off the rush menu.",
@@ -38761,7 +39506,7 @@
       "readingMinutes": 4,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "7e3d4b9c4874d713aa563305624b7a27756bf13a93ad2528a581aa138b807fa6",
+      "sourceTextHash": "166ae387a2469f88642d27fe47c1e9c8cf90574836986266e72726f13446df05",
       "seo": {
         "title": "Drink Premix Minimum Order: What Cafés Should Expect",
         "description": "Drink premix minimum order quantity explained for cafés: why suppliers set MOQs, how to check if an MOQ fits your sales, and what to ask before your first order.",
@@ -45296,7 +46041,7 @@
       "readingMinutes": 4,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "8de1ecd0fef1cf75e1ce7492fe05ad890d8e9e2ad1e9207e8c88ce735685a302",
+      "sourceTextHash": "720fd68996ec69af33ca43746eee34f2e34bb890f82af5be29186409ab23c147",
       "seo": {
         "title": "Drink Bases for Hotels: How F&B Teams Source for Every Outlet",
         "description": "How hotel F&B and procurement teams in Dubai and the GCC choose drink bases for lobby cafés, banquets and pool bars: doses, batch volumes, certificates and supplier checks.",
@@ -46342,7 +47087,7 @@
       "readingMinutes": 4,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "b05a633e1802eeb7e5fb757aa89861db446506464b029e38072b32f44a6437cf",
+      "sourceTextHash": "f6c859f8ce2caf612ed0246862447d71022f432413535dc93aea113a817dfcc4",
       "seo": {
         "title": "Adding a Drink Premix Brand: A Checklist for GCC Distributors",
         "description": "What a GCC food distributor should check before adding a drink premix brand: certificates, range depth, MOQ, lead time, yield per kg, samples and bar support.",
@@ -50289,7 +51034,7 @@
       "readingMinutes": 4,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "a1e1900d8f741775b451edb158182e538a45775b2c252796551064c904187fb1",
+      "sourceTextHash": "a9bf804a86c430fb8d82476842c4d1f5364002e3952d0e36d7ed9f34e9be4f72",
       "seo": {
         "title": "Powder Premix or Syrup: What Should a Café Buy?",
         "description": "Powder premix vs syrup for cafés: which drinks need a dry base, where syrup still fits, how to compare cost per cup and how to test both before you buy.",
@@ -55171,7 +55916,7 @@
       "readingMinutes": 3,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "f644701499a70ca74a82bbbf39a0fc2cb69b764f73193f5ffb56f94461993ffc",
+      "sourceTextHash": "196d9fc82a9417a9f0ca7ee8f82fd90935b7c6bbd4e031ba1bf10925a0718a4b",
       "seo": {
         "title": "Frappe Cost per Cup: Base vs Built From Scratch",
         "description": "How to calculate the real cost of a frappe, line by line, and why the cheapest-looking recipe is often the most expensive one to run.",
