@@ -100,7 +100,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
       { title: "Milk shakes with your own fruit", text: "One pack of Vanilla can hold a whole milkshake menu. Add 60 g of banana purée for a banana milkshake, or 20 g of pistachio sauce for a pistachio one. Milk, powder and ice stay the same: 200 ml, 30 g and 100 g. The barista remembers one dose, and the shelf stays short.",
         links: [["/blog/milkshake-recipes-for-cafes-2027-trends", "More milkshake recipes"], ["/puree", "Fruit purées"], ["/sauce", "Chocolate and caramel sauces"]] },
     ],
-    questions: [{ q: "How much milkshake powder do I need for one cup?", a: "30 g for 200 ml of milk and 100 g of ice, one 12 oz cup. Blend for 30 seconds." }, { q: "How much does one milkshake cost to make?", a: "From about AED 1.70 of powder a cup, ex VAT: most 500 g packs are AED 27 to 32 and make 16 cups at 30 g. Milk, ice and the cup come on top." }],
+    questions: [{ q: "What is a shake base?", a: "A powdered milkshake mix that makes a milkshake without ice cream: blend 30 g with 200 ml of cold milk and 100 g of ice for 30 seconds. The flavour, sweetness and thickness are already in the powder." }, { q: "How much milkshake powder do I need for one cup?", a: "30 g for 200 ml of milk and 100 g of ice, one 12 oz cup. Blend for 30 seconds." }, { q: "How much does one milkshake cost to make?", a: "From about AED 1.70 of powder a cup, ex VAT: most 500 g packs are AED 27 to 32 and make 16 cups at 30 g. Milk, ice and the cup come on top." }],
   },
 
   "chai-latte": {
