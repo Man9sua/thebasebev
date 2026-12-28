@@ -556,5 +556,413 @@
     "flavor": "Ube",
     "products": true,
     "samples": false
+  },
+  {
+    "slug": "milkshake",
+    "flavor": "No Added Sugar",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "milkshake",
+    "flavor": "Mango Lassi",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "milkshake",
+    "flavor": "Peanut Butter",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "milkshake",
+    "flavor": "Purple Yum Ube",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "milkshake",
+    "flavor": "Red Velvet",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "milkshake",
+    "flavor": "Saffron",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "milkshake",
+    "flavor": "Salted Caramel Cookies",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "frappe",
+    "flavor": "Green Tea",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "frappe",
+    "flavor": "No Added Sugar",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "frappe",
+    "flavor": "Pistachio",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "frappe",
+    "flavor": "Strawberry",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "frappe",
+    "flavor": "Ube",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "frappe",
+    "flavor": "Chocolate",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "frappe",
+    "flavor": "Spiced Chai",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "iced-tea",
+    "flavor": "Mango",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "iced-tea",
+    "flavor": "No Added Sugar",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "iced-tea",
+    "flavor": "Hibiscus",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "iced-tea",
+    "flavor": "Pineapple",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "iced-tea",
+    "flavor": "Strawberry",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "cordial",
+    "flavor": "Sweet and Sour Mix",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "cordial",
+    "flavor": "Dates Cola",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "cordial",
+    "flavor": "Green Tea Mojito",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "raf-coffee",
+    "flavor": "Banana Ice Cream Salted Caramel",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "raf-coffee",
+    "flavor": "Ptichye Moloko",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "raf-coffee",
+    "flavor": "No Added Sugar",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "raf-coffee",
+    "flavor": "Cherry Coconut",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "raf-coffee",
+    "flavor": "Cola",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "raf-coffee",
+    "flavor": "Lavender",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "raf-coffee",
+    "flavor": "Mandarin Caramel",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "raf-coffee",
+    "flavor": "Mango Coconut",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "raf-coffee",
+    "flavor": "Orange Sundae",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "raf-coffee",
+    "flavor": "Pistachio",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "raf-coffee",
+    "flavor": "Pomegranate",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "chai-latte",
+    "flavor": "Iced Karak",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "chai-latte",
+    "flavor": "Karak Saffron",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "chai-latte",
+    "flavor": "Karak Ginger",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "chai-latte",
+    "flavor": "Karak No Added Sugar",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "chai-latte",
+    "flavor": "Masala No Added Sugar",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "matcha",
+    "flavor": "Pecan Kumquat",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "matcha",
+    "flavor": "No Added Sugar",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "matcha",
+    "flavor": "Yuzu",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "chocolate",
+    "flavor": "Hot Chocolate Pudding",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "chocolate",
+    "flavor": "Hot Chocolate Pistachio",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "chocolate",
+    "flavor": "Hot Chocolate Mint",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "chocolate",
+    "flavor": "Hot Chocolate Orange",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "cream-latte",
+    "flavor": "Cheesy Cream",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "topping",
+    "flavor": "Cherry",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "topping",
+    "flavor": "Hibiscus",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "topping",
+    "flavor": "Blueberry",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "topping",
+    "flavor": "Coconut",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "topping",
+    "flavor": "Mango",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "topping",
+    "flavor": "Matcha Bliss",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "topping",
+    "flavor": "Saffron",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "topping",
+    "flavor": "Salted Caramel",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "topping",
+    "flavor": "Strawberry",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "topping",
+    "flavor": "Vanilla",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "topping",
+    "flavor": "Chocolate",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "jam",
+    "flavor": "Pomegranate Rose",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "sugar-free",
+    "flavor": "Banana",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "sugar-free",
+    "flavor": "Blueberry",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "sugar-free",
+    "flavor": "Caramel",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "sugar-free",
+    "flavor": "Grapefruit",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "sugar-free",
+    "flavor": "Green Apple",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "sugar-free",
+    "flavor": "Pear",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "sugar-free",
+    "flavor": "Peppermint",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "sugar-free",
+    "flavor": "Pistachio",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "sugar-free",
+    "flavor": "Strawberry",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "vending",
+    "flavor": "Matcha",
+    "products": true,
+    "samples": false
   }
 ]

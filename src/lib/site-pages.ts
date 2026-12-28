@@ -586,7 +586,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
   },
   "/cordial": {
     title: "Cordial & Mocktail Powder for Cafés UAE | The Base",
-    description: "Cordial powder for lemonades and mocktails: 10 flavours with Mojito and Red Rose Lemon, 15 g a glass, from AED 1.16. Free samples.",
+    description: "Cordial powder for lemonades and mocktails: 10 flavours with Mojito and Red Rose Lemon, 15 g a glass, from AED 1.02. Free samples.",
   },
   "/sugar-syrup": {
     title: "Sugar Syrup Powder for Cafés UAE | The Base",
@@ -661,11 +661,11 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
   },
   "/iced-tea": {
     title: "Iced Tea Powder UAE for Cafés & Hotels | The Base",
-    description: "Iced tea powder for cafés in the UAE: 14 flavours with lemon and peach, 20 g a cup, no brewing, from AED 1.28 a cup. Free samples.",
+    description: "Iced tea powder for cafés in the UAE: 14 flavours with lemon and peach, 20 g a cup, no brewing, from AED 1.18 a cup. Free samples.",
   },
   "/chai-latte": {
     title: "Karak Tea Powder & Chai Latte UAE | The Base",
-    description: "Karak and masala chai latte powder for cafés: 7 flavours with Saffron and No Added Sugar, 25 g a cup, from AED 2.01 a cup. Free samples.",
+    description: "Karak and masala chai latte powder for cafés: 7 flavours with Saffron and No Added Sugar, 25 g a cup, from AED 1.78 a cup. Free samples.",
   },
 };
 
