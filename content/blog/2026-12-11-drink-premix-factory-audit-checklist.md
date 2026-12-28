@@ -86,7 +86,7 @@ Yes. Inspection and certification bodies run supplier audits on a buyer's behalf
 
 ### Is ISO 22000 enough, or do we need a GFSI scheme?
 
-It depends on your own customers. Many large retailers and global brands ask for a GFSI recognised scheme. For most cafés and regional chains, HACCP and ISO 22000 with a valid halal certificate meet the requirement.
+For most cafés and regional chains, yes: HACCP and ISO 22000 with a valid halal certificate meet the requirement. Many large retailers and global brands ask for a GFSI recognised scheme such as BRCGS.
 
 ### What is a red flag during an audit?
 

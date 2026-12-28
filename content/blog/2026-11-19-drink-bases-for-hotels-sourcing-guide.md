@@ -58,7 +58,7 @@ Yes. Bases that work hot and iced and with plant milk let a hotel cover the caf√
 
 ### How many drinks does 1 kg of drink base make?
 
-It depends on the dose. At standard bar doses, 1 kg makes about 50 iced teas, 40 chai lattes, 33 milkshakes or 28 hot chocolates.
+About 28 to 50 drinks at standard bar doses: 50 iced teas, 40 chai lattes, 33 milkshakes or 28 hot chocolates.
 
 ### Which certificates should a hotel ask a beverage premix supplier for?
 

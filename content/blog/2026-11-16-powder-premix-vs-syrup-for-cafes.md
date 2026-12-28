@@ -72,7 +72,7 @@ Yes, if the powder is mixed into the liquid first. Dry shake it with the milk, o
 
 ### Is a powder premix sweeter than syrup?
 
-It depends on the product. The Base bases are medium sweet, so taste at the standard dose before adding any syrup.
+Not usually. The Base bases are medium sweet, so taste at the standard dose before adding any syrup.
 
 ### Can a café use only powder bases and no syrups?
 

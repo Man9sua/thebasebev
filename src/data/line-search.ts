@@ -88,7 +88,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
       { title: "Tea powder with sugar or without", text: "This iced tea powder already has black tea, sugar and flavour inside, so the drink is ready after water and ice. If you need tea powder without sugar, take our instant tea in 1 g sachets: black, green or jasmine. It dissolves in cold water too, and the guest adds sugar or honey.",
         links: [["/tea", "Instant tea powder in sachets"], ["/blog/cafe-mocktails-mojito-iced-tea-builds", "Iced tea and mojito recipes"]] },
     ],
-    questions: [{ q: "How much iced tea powder do I need for one cup?", a: "20 g for 150 ml of cold water and 150 g of ice. One 500 g pack makes 25 cups." }],
+    questions: [{ q: "How much iced tea powder do I need for one cup?", a: "20 g for 150 ml of cold water and 150 g of ice. One 500 g pack makes 25 cups." }, { q: "How much does one iced tea cost to make?", a: "AED 1.12 to 1.36 of powder a cup, ex VAT: a 500 g pack is AED 28 to 34 and makes 25 cups of 12 oz. Water and ice are the rest, so the cup is close to the powder cost." }],
   },
 
   milkshake: {
@@ -100,7 +100,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
       { title: "Milk shakes with your own fruit", text: "One pack of Vanilla can hold a whole milkshake menu. Add 60 g of banana purée for a banana milkshake, or 20 g of pistachio sauce for a pistachio one. Milk, powder and ice stay the same: 200 ml, 30 g and 100 g. The barista remembers one dose, and the shelf stays short.",
         links: [["/blog/milkshake-recipes-for-cafes-2027-trends", "More milkshake recipes"], ["/puree", "Fruit purées"], ["/sauce", "Chocolate and caramel sauces"]] },
     ],
-    questions: [{ q: "How much milkshake powder do I need for one cup?", a: "30 g for 200 ml of milk and 100 g of ice, one 12 oz cup. Blend for 30 seconds." }],
+    questions: [{ q: "How much milkshake powder do I need for one cup?", a: "30 g for 200 ml of milk and 100 g of ice, one 12 oz cup. Blend for 30 seconds." }, { q: "How much does one milkshake cost to make?", a: "From about AED 1.70 of powder a cup, ex VAT: most 500 g packs are AED 27 to 32 and make 16 cups at 30 g. Milk, ice and the cup come on top." }],
   },
 
   "chai-latte": {
@@ -117,7 +117,8 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
       { title: "Iced karak, dirty chai and vending", text: "The same powder works over ice: shake 25 g with 150 ml of cold milk and pour it over 100 g of ice. Add 20 ml of espresso and it is a dirty chai. For machines there is a separate Vending Karak, which needs only hot water.",
         links: [["/blog/karak-vs-masala-chai-for-cafes", "Karak and masala chai recipes"], ["/blog/iced-karak-chai-signature-builds-cafes", "Iced karak chai recipes"], ["/blog/dirty-chai-dirty-matcha-cafe-builds", "Dirty chai recipe"], ["/vending", "Karak for vending machines"]] },
     ],
-    questions: [{ q: "How much karak tea powder do I need for one cup?", a: "25 g for 150 ml of milk or hot water, one 8 oz cup. One 500 g pack makes 20 cups." }],
+    questions: [{ q: "How much karak tea powder do I need for one cup?", a: "25 g for 150 ml of milk or hot water, one 8 oz cup. One 500 g pack makes 20 cups." }, { q: "How much does one karak cup cost to make?", a: "From AED 1.70 of powder a cup, ex VAT: a 500 g pack is AED 34 to 49 and makes 20 cups. Milk and the cup come on top; with hot water instead of milk you pay for the powder only." },
+      { q: "Do you sell karak and chai powder wholesale?", a: "Yes. Cafés order from one 500 g pack, with no minimum on catalogue flavours. Distributors and chains get volume prices: send us the flavours and the monthly kilos." }],
   },
 
   vending: {
@@ -193,7 +194,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
       { title: "Raf or cream latte", text: "Both take 20 g of powder, 200 ml of milk and an espresso. The order is different. For a raf you steam everything together, so the coffee becomes part of the foam and the drink is silky. For a cream latte you froth the milk with the base and pour the espresso in, so the layers stay. Take raf if guests ask for it by name, and cream latte if your bar already works with latte.",
         links: [["/blog/what-is-raf-coffee-cafe-guide", "What raf coffee is"], ["/cream-latte", "Cream latte powder"], ["/glossary/raf-coffee", "Raf coffee in the glossary"]] },
     ],
-    questions: [{ q: "Is there coffee in the raf powder?", a: "No. Add 20 ml of your own espresso to each cup. Without espresso the same powder makes a sweet hot milk drink." }],
+    questions: [{ q: "Is there coffee in the raf powder?", a: "No. Add 20 ml of your own espresso to each cup. Without espresso the same powder makes a sweet hot milk drink." }, { q: "How much does one raf cost to make?", a: "AED 1.16 to 1.36 of powder a cup, ex VAT: a 500 g pack is AED 29 to 34 and makes 25 cups at 20 g. Add your espresso, 200 ml of milk and the cup." }],
   },
 
   "cream-latte": {
@@ -228,7 +229,8 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
       { title: "Cold coffee without a coffee machine", text: "The Coffee flavour has instant coffee inside, so a kiosk or a pool bar can sell a cold coffee frappe with a blender and a freezer for ice. With a machine at hand add 30 ml of espresso for a stronger cup. The other flavours have no coffee inside. Vanilla is the one to start with: it takes any syrup, sauce or purée you already have.",
         links: [["/blog/frappe-cost-per-cup-base-vs-scratch", "Frappe cost per cup"], ["/blog/tiramisu-frappe-dessert-builds-cafes", "Tiramisu frappe recipe"], ["/milkshake", "Milkshake powder"]] },
     ],
-    questions: [{ q: "How much frappe powder do I need for one cup?", a: "35 g for 200 ml of milk, 30 ml of espresso and 150 g of ice. One 500 g pack makes 14 cups of 14 oz." }],
+    questions: [{ q: "How much frappe powder do I need for one cup?", a: "35 g for 200 ml of milk, 30 ml of espresso and 150 g of ice. One 500 g pack makes 14 cups of 14 oz." }, { q: "How much does one frappe cost to make?", a: "From AED 2.39 of powder a cup, ex VAT: most 500 g packs are AED 33 to 38 and make 14 cups. Espresso, milk, ice and the cup come on top." },
+      { q: "Which frappe mix should a café use?", a: "One that holds in the heat and needs only a blender. Our frappe base has the stabiliser inside, so ice and milk stay together in the heat. Order a free sample and blend it next to the mix you use now." }],
   },
 
   topping: {

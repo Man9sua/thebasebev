@@ -21,7 +21,8 @@ import { getShopProduct } from "@/data/shop";
 import { getLegacyStructuredData } from "@/lib/legacy-structured-data";
 import { marketContacts } from "@/lib/market-contacts";
 import { recipeCards } from "@/lib/recipes";
-import { formatShopMoney, SHOP_PAYMENT_PRICING, UAE_DELIVERY_TIMING } from "@/lib/shop-payment";
+import { SHOP_PAYMENT_PRICING, UAE_DELIVERY_TIMING } from "@/lib/shop-payment";
+import { UAE_DELIVERY_FEE_LABEL, UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-terms";
 import { Money } from "@/components/shop/Money";
 import { SKU_PAGES, type SkuPage } from "@/lib/sku-pages";
 import { Timeline } from "@/components/site/Timeline";
@@ -107,13 +108,12 @@ const CAFE_STEPS = [
   { title: "Order from one pack", body: `${SITE_FACTS.stockDelivery}. No contract.` },
 ] as const;
 
-const delivery = SHOP_PAYMENT_PRICING.uaeDelivery!;
 const FAQ = [
   SITE_FACTS.minimumOrderFaq,
   { q: "Are your products certified?", a: `Yes: ${SITE_FACTS.certificates.join(", ")}. Everything is made in our own factory in the UAE.` },
   { q: "Can I try the products before ordering?", a: "Yes. Request free samples through the contact form, or book a tasting at our showroom in Al Quoz, Monday to Saturday, 9:00 to 18:00." },
   { q: "Do you make private label and custom drinks?", a: "Yes. Our R&D lab develops signature drinks for chains and private label products for brands, and our factory produces them." },
-  { q: "How much is delivery in the UAE?", a: `${formatShopMoney(delivery.amount)} per order, free on product orders from ${formatShopMoney(delivery.freeFromSubtotal)}. ${UAE_DELIVERY_TIMING}` },
+  { q: "How much is delivery in the UAE?", a: `${UAE_DELIVERY_FEE_LABEL} per order, free when the products come to ${UAE_FREE_DELIVERY_FROM_LABEL} or more. ${UAE_DELIVERY_TIMING}` },
   { q: "Where do you supply?", a: `The Base supplies cafés, chains, hotels, retail and distributors in ${SITE_FACTS.countriesLabel} through ${SITE_FACTS.pointsOfSaleLabel}.` },
 ] as const;
 
