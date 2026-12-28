@@ -6,7 +6,7 @@ import { SELF_RENDERED_MARKETS } from "@/lib/market-contacts";
 import { notFound } from "next/navigation";
 import { AboutPage } from "@/components/about/AboutPage";
 import { DeliveryReturnsPage, FaqPage, FirstOrderPage } from "@/components/help/HelpPages";
-import { helpFaq, priceFaq } from "@/components/help/help-faq";
+import { helpFaq, priceFaq, SUPPLIER_FAQ } from "@/components/help/help-faq";
 import { CareersSection } from "@/components/about/CareersSection";
 import { ABOUT_FAQS } from "@/components/about/about-faqs";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -435,7 +435,7 @@ function breadcrumbsFor(route: string): Crumb[] | null {
   return [HOME, ...parent, { name: crumbName(route), path: route }];
 }
 
-const helpFaqSchema = (market: string | null) => faqPage([...priceFaq(market).items, ...helpFaq(market).flatMap((group) => group.items)].map(({ question, answer }) => ({ q: question, a: answer })));
+const helpFaqSchema = (market: string | null) => faqPage([...priceFaq(market).items, ...SUPPLIER_FAQ.flatMap((group) => group.items), ...helpFaq(market).flatMap((group) => group.items)].map(({ question, answer }) => ({ q: question, a: answer })));
 const ABOUT_FAQ_SCHEMA = faqPage(ABOUT_FAQS.map(({ question, answer }) => ({ q: question, a: answer })));
 
 function productStructuredData(route: string, priced = true) {
