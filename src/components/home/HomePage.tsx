@@ -212,14 +212,14 @@ export function HomePage({ market }: { market?: string | null } = {}) {
         </section>
 
         <section className={`${styles.section} ${styles.glassBand}`} style={{ "--glass-bg": "url(/images/about/warehouse-1400.webp)" } as CSSProperties} aria-labelledby="why-title" data-reveal>
-          <h2 id="why-title" className={styles.title}>Our own factory</h2>
+          <h2 id="why-title" className={styles.title}>3,000 tonnes a year from our UAE factory</h2>
           <ul className={`${styles.numbers} ${styles.glassTiles}`}>
             {NUMBERS.map((item) => <li key={item.unit}><span className="v2-num">{item.value}<span className={styles.unit}>{item.unit}</span></span><span className="v2-cap">{item.caption}</span></li>)}
           </ul>
         </section>
 
         <section className={styles.section} aria-labelledby="business-title" data-reveal>
-          <h2 id="business-title" className={styles.title}>For your business</h2>
+          <h2 id="business-title" className={styles.title}>Coffee shops, chains, hotels, distributors</h2>
           <ul className={styles.rows}>
             {BUSINESS.map((item) => (
               <li key={item.title}>
@@ -235,7 +235,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
 
         <section className={`${styles.section} ${styles.dark} ${styles.glassBand}`} style={{ "--glass-bg": "url(/images/hero/own.webp)" } as CSSProperties} aria-labelledby="rnd-title" data-reveal>
           <div className={styles.head}>
-            <h2 id="rnd-title" className={styles.title}>R&amp;D and private label</h2>
+            <h2 id="rnd-title" className={styles.title}>Your own drink in 4 steps</h2>
             <SiteLink href="/rnd#rnd-form" className={styles.more}>Develop a drink with our lab</SiteLink>
           </div>
           <Timeline items={STEPS} tone="dark" className={styles.glassTiles} />
