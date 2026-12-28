@@ -1,5 +1,5 @@
 // One drink as a 1080 x 1920 picture for Stories, drawn in the browser. Nothing is uploaded.
-export type StoryCard = { cafe: string; logo: string; name: string; serve: string; rows: readonly (readonly [string, string])[]; method: string; template: "clean" | "dark" | "colour"; colour: string };
+type StoryCard = { cafe: string; logo: string; name: string; serve: string; rows: readonly (readonly [string, string])[]; method: string; template: "clean" | "dark" | "colour"; colour: string };
 
 const WIDTH = 1080;
 const HEIGHT = 1920;

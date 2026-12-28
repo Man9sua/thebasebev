@@ -7,7 +7,7 @@ import styles from "./ContactPage.module.css";
 
 // One lead form for the whole site. The request type goes to the lead API as
 // "product" (same field the old Tilda popups used), so leads keep their routing.
-export const REQUEST_TYPES = [
+const REQUEST_TYPES = [
   { key: "order", label: "Wholesale quote", product: "Order" },
   { key: "existing-order", label: "Existing order", product: "Existing order" },
   { key: "other", label: "Something else", product: "Other" },

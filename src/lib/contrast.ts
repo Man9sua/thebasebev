@@ -30,7 +30,7 @@ function ratio(a: number, b: number): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-export function onColor(hex: string): string {
+function onColor(hex: string): string {
   const background = luminance(hex);
   return ratio(background, luminance(LIGHT)) > ratio(background, luminance(DARK))
     ? LIGHT

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import styles from "./SkuPage.module.css";
 
-export type SkuGalleryFrame = { src: string; alt: string; srcSet?: string; sizes?: string; drink?: boolean };
+type SkuGalleryFrame = { src: string; alt: string; srcSet?: string; sizes?: string; drink?: boolean };
 
 // The lead photo plus its thumbnails: a click shows that photo in the large frame.
 // On phones every frame stays in the swipe strip and nothing needs a click.

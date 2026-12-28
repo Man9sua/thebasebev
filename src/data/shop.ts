@@ -26,4 +26,3 @@ export const SHOP_PRODUCTS: readonly ShopProduct[] = [...CATALOG_PRODUCTS]
 
 const productsBySlug = new Map(SHOP_PRODUCTS.map((product) => [product.slug, product]));
 export function getShopProduct(slug: string): ShopProduct | undefined { return productsBySlug.get(slug); }
-export function shopKindForCountry(country: string): ShopKind { return country.toUpperCase() === "AE" ? "products" : "samples"; }

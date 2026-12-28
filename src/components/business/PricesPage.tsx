@@ -24,7 +24,7 @@ function priceLines() {
   });
 }
 
-export const PRICE_COUNT = priceLines().reduce((sum, line) => sum + line.rows.length, 0);
+const PRICE_COUNT = priceLines().reduce((sum, line) => sum + line.rows.length, 0);
 
 /** market: a country with its own distributor. UAE prices are not its prices, so it gets the way to ask instead of the table. */
 export function PricesPage({ market = null }: { market?: string | null }) {

@@ -19,7 +19,6 @@ const aed = (fils: number) => `AED ${(fils / 100).toLocaleString("en-US", { maxi
 
 export const UAE_DELIVERY_FEE_LABEL = aed(UAE_DELIVERY_FEE_INCL_FILS);
 export const UAE_FREE_DELIVERY_FROM_LABEL = aed(UAE_FREE_DELIVERY_FROM_FILS);
-export const UAE_VAT_RATE_LABEL = `${UAE_VAT_RATE_BPS / 100}%`;
 
 // What the fee and the threshold come to as a sentence, for page copy and FAQs.
 export const UAE_DELIVERY_TERMS = `UAE delivery ${UAE_DELIVERY_FEE_LABEL}, free from ${UAE_FREE_DELIVERY_FROM_LABEL}`;

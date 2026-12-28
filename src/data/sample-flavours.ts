@@ -30,13 +30,9 @@ export const SAMPLE_FLAVOURS: Readonly<Record<string, readonly string[]>> = {
   ],
 };
 
-export type SampleProduct = Readonly<{ slug: string; name: string; flavours: readonly string[] }>;
+type SampleProduct = Readonly<{ slug: string; name: string; flavours: readonly string[] }>;
 
 export const SAMPLE_PRODUCTS: readonly SampleProduct[] = PRODUCTS.flatMap((product) => {
   const flavours = SAMPLE_FLAVOURS[product.slug];
   return flavours ? [{ slug: product.slug, name: product.name, flavours }] : [];
 });
-
-export function sampleProductFor(productName: string | undefined): SampleProduct | undefined {
-  return productName ? SAMPLE_PRODUCTS.find((product) => product.name === productName) : undefined;
-}

@@ -31,7 +31,7 @@ function block(source, start, end) {
   return source.slice(startIndex + start.length, endIndex);
 }
 
-const friendlyBlock = block(siteSource, "const friendlyRoutes: RouteDefinition[] = [", "export type ProductSpec");
+const friendlyBlock = block(siteSource, "const friendlyRoutes: RouteDefinition[] = [", "\n];");
 const friendlyRoutes = [...friendlyBlock.matchAll(/\{ route: "([^"]+)", file: "([^"]+)", indexable: (true|false) \}/g)].map(
   (match) => ({ route: match[1], file: match[2], indexable: match[3] === "true" }),
 );

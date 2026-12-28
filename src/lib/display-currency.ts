@@ -11,12 +11,12 @@
  * constant, not a rate to fetch. No feed, nothing to go stale, and the two
  * numbers never disagree.
  */
-export const AED_PER_USD = 3.6725;
+const AED_PER_USD = 3.6725;
 
 export const DISPLAY_CURRENCIES = ["AED", "USD"] as const;
 export type DisplayCurrency = (typeof DISPLAY_CURRENCIES)[number];
 
-export const CURRENCY_COOKIE = "tb_currency";
+const CURRENCY_COOKIE = "tb_currency";
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
 const formatters: Record<DisplayCurrency, Intl.NumberFormat> = {
@@ -32,7 +32,7 @@ const formatters: Record<DisplayCurrency, Intl.NumberFormat> = {
   }),
 };
 
-export function isDisplayCurrency(value: unknown): value is DisplayCurrency {
+function isDisplayCurrency(value: unknown): value is DisplayCurrency {
   return typeof value === "string" && (DISPLAY_CURRENCIES as readonly string[]).includes(value);
 }
 

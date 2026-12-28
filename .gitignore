@@ -51,3 +51,6 @@ whatsappchat/
 /output/whatsapp-review-20261015/
 /output/whatsapp-media-review-20261015/
 /output/product-reference-20261015/
+
+# Screenshots and reports that audit scripts write (smoke-seo-review and the like).
+output/

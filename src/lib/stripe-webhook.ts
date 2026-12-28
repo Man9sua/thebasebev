@@ -3,20 +3,20 @@ import { isAllowedStripeHost, isStripeSessionId, type StripePolicy } from "./str
 
 const MAX_WEBHOOK_BODY_BYTES = 1024 * 1024;
 
-export type VerifiedStripeEvent = Readonly<{
+type VerifiedStripeEvent = Readonly<{
   id: string;
   type: string;
   livemode: boolean;
   sessionId?: string;
 }>;
 
-export type VerifyStripeEvent = (
+type VerifyStripeEvent = (
   payload: string,
   signature: string,
   webhookSecret: string,
 ) => Promise<VerifiedStripeEvent>;
 
-export type StripeWebhookDependencies = StripePolicy & Readonly<{
+type StripeWebhookDependencies = StripePolicy & Readonly<{
   webhookSecret?: string;
   verifyEvent?: VerifyStripeEvent;
   processSession?: (id: string) => Promise<{ processed: boolean; duplicate?: boolean; ignored?: boolean; pending?: boolean; manual?: boolean }>;
@@ -24,7 +24,7 @@ export type StripeWebhookDependencies = StripePolicy & Readonly<{
   processExpired?: (id: string) => Promise<{ processed: boolean; ignored?: boolean; lead?: boolean }>;
 }>;
 
-export async function verifyStripeWebhookEvent(
+async function verifyStripeWebhookEvent(
   payload: string,
   signature: string,
   webhookSecret: string,

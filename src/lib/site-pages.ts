@@ -16,7 +16,6 @@ import catalogTilesJson from "@/data/catalog-tiles.json";
 import productDetailsJson from "@/data/product-details.json";
 
 export { SITE_ORIGIN } from "@/lib/site-paths";
-export const EXPORT_LAST_MODIFIED = new Date("2026-08-20T20:38:39.000Z");
 
 type RouteDefinition = {
   route: string;
@@ -63,15 +62,15 @@ const friendlyRoutes: RouteDefinition[] = [
 ];
 
 
-export type ProductSpec = { label: string; value: string; icon?: string };
+type ProductSpec = { label: string; value: string; icon?: string };
 
-export type ProductCalculation = {
+type ProductCalculation = {
   title: string;
   columns: string[];
   rows: (string | boolean | null)[][];
 };
 
-export type ProductDetail = {
+type ProductDetail = {
   h1: string | null;
   records: Record<string, string | null>;
   tagline: string | null;
@@ -468,15 +467,6 @@ function legacyText(text: string) {
     .replace(/—/g, ", ");
 }
 
-export function hasLegacyShell(bodyHtml: string) {
-  return SHELL_CONTAINERS.every(({ marker, tag }) => {
-    const commentAt = bodyHtml.indexOf(marker);
-    if (commentAt < 0) return false;
-    const openAt = bodyHtml.indexOf(`<${tag} id="t-${tag}"`, commentAt);
-    return openAt >= 0 && openAt - commentAt <= MARKER_PROXIMITY;
-  });
-}
-
 function stripShellRecords(bodyHtml: string) {
   let result = bodyHtml;
 
@@ -658,8 +648,8 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Frappe powder for cafés in the UAE: 19 flavours with Dubai Chocolate and No Added Sugar, 35 g a cup, from AED 2.50 a cup. Free samples.",
   },
   "/matcha": {
-    title: "Matcha Powder Wholesale in Dubai for Cafés | The Base",
-    description: "Matcha powder for cafés in Dubai and the UAE: pure matcha, 3 g a cup, and 8 latte flavours with ube and hojicha. 500 g packs, free samples.",
+    title: "Matcha Powder Wholesale Dubai & UAE for Cafés | The Base",
+    description: "Wholesale matcha powder for cafés in the UAE: pure matcha AED 187.86 for 500 g, 3 g a cup, plus 8 latte flavours and 100 g tins. Free samples.",
   },
   "/chocolate": {
     title: "Chocolate Powder & Hot Cocoa Mix UAE | The Base",

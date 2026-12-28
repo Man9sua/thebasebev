@@ -6,7 +6,7 @@ import { BLOG_PAGE_SIZE, blogPagePath } from "@/lib/blog-paging";
 import { blogBrandCase } from "@/lib/brand";
 import { blogLook, type BlogArt, type BlogSection } from "./blog-look";
 
-export { BLOG_PAGE_SIZE, blogPagePath };
+export { blogPagePath };
 
 export type BlogInline =
   | { type: "text"; text: string; strong?: boolean; em?: boolean }
@@ -152,12 +152,6 @@ export function blogPageFromPath(route: string) {
   return Number.isInteger(page) && page >= 2 && page <= BLOG_PAGE_COUNT ? page : null;
 }
 
-// A recipe post is tagged "recipe". Until older posts are re-tagged, product
-// posts without tags count as recipes, because they are built around recipes.
-export function isRecipePost(post: BlogPost) {
-  return post.tags?.length ? post.tags.includes("recipe") : post.topic.id === "product";
-}
-
 const KIND_WORDS: Readonly<Record<string, RegExp>> = {
   hot: /\bhot\b|winter|warm|steam/i,
   iced: /\biced?\b|cold|frappe|shake|mojito|mocktail|granita/i,
@@ -167,7 +161,7 @@ const KIND_WORDS: Readonly<Record<string, RegExp>> = {
   toppings: /topping|foam|cream|cloud/i,
 };
 
-export function recipeKinds(post: BlogPost) {
+function recipeKinds(post: BlogPost) {
   const text = `${post.title} ${post.excerpt}`;
   return Object.keys(KIND_WORDS).filter((kind) => post.tags?.includes(kind) || (!post.tags?.length && KIND_WORDS[kind].test(text)));
 }

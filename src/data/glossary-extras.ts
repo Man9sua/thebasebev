@@ -1,7 +1,7 @@
 // What Search Console showed in December 2026: a glossary term that people open for a recipe, not for a definition.
 // The term keeps its text from the content file. The recipe, the links and the search snippet live here.
 type Link = readonly [href: string, label: string];
-export type GlossaryExtra = {
+type GlossaryExtra = {
   title: string;
   description: string;
   /** A term searched as a question ("what is ambient storage") gets answers and no recipe. */

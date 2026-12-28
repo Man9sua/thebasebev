@@ -1,5 +1,5 @@
 // Sums for a chain: volume, logistics, money, a wrong dose, a test and the days before a launch.
-export const DAYS_IN_MONTH = 30;
+const DAYS_IN_MONTH = 30;
 export const TEST_DAYS = 28;
 const PACK_GRAMS = 500;
 

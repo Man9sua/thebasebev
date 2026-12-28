@@ -9,7 +9,7 @@ const METHODS = [
   { name: "Google Pay", file: "google-pay" },
 ] as const;
 
-export const PAYMENT_TEXT = {
+const PAYMENT_TEXT = {
   title: "Payment methods",
   note: "Secure card payments via Stripe. Bank transfer available for invoices.",
 } as const;

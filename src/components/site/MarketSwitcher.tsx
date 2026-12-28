@@ -2,7 +2,6 @@
 
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
 import { switchMarket } from "@/i18n/languages";
-import { countryCodeFromPath } from "@/lib/country-paths";
 import { saveMarketPreference } from "@/lib/market-preference";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import styles from "./MarketSwitcher.module.css";
@@ -53,6 +52,3 @@ export function MarketSwitcher({ className, label = "Market" }: { className?: st
     </span>
   );
 }
-
-/** The country the switcher starts on, for anything that needs it in tests. */
-export const marketFromPath = countryCodeFromPath;

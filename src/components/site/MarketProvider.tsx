@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import { DEFAULT_COUNTRY_CODE } from "@/lib/country-paths";
 
 const MarketContext = createContext<string | null>(null);
 
@@ -36,4 +35,3 @@ export function useMarketFromRoute(): string | null {
   return useContext(MarketContext);
 }
 
-export { DEFAULT_COUNTRY_CODE };

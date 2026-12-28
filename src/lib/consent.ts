@@ -3,11 +3,11 @@ export type Consent = {
   marketing: boolean;
 };
 
-export const CONSENT_COOKIE = "tbb-consent";
+const CONSENT_COOKIE = "tbb-consent";
 
-export const CONSENT_MAX_AGE = 60 * 60 * 24 * 365;
+const CONSENT_MAX_AGE = 60 * 60 * 24 * 365;
 
-export const CONSENT_CHANGED = "tbb:consent-changed";
+const CONSENT_CHANGED = "tbb:consent-changed";
 
 export const CONSENT_REQUESTED = "tbb:consent-requested";
 

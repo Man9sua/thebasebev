@@ -111,7 +111,7 @@ const READ_MORE: Readonly<Record<string, string>> = {
 const TERM_BY_TITLE = new Map(entries.map((entry) => [entry.title.toLowerCase(), entry.path]));
 const POST_BY_TITLE = new Map(BLOG_POSTS.map((post) => [post.title.toLowerCase(), post.path]));
 
-export type GlossaryReference = { lead: string; items: { text: string; href?: string }[] };
+type GlossaryReference = { lead: string; items: { text: string; href?: string }[] };
 
 export function glossaryReference(text: string): GlossaryReference | null {
   const [, lead, rest] = /^(Read more|Related terms): (.+)$/.exec(text) ?? [];

@@ -10,8 +10,8 @@ import { isShopQuantity } from "./shop-limits";
 const KEY = "thebase:orders:v1";
 const KEEP = 5;
 
-export type LastOrder = Readonly<{ id: string; at: string; items: readonly CartItem[] }>;
-export type RepeatableOrder = Readonly<{ order: LastOrder; items: readonly CartItem[]; missing: readonly CartItem[] }>;
+type LastOrder = Readonly<{ id: string; at: string; items: readonly CartItem[] }>;
+type RepeatableOrder = Readonly<{ order: LastOrder; items: readonly CartItem[]; missing: readonly CartItem[] }>;
 
 function parse(raw: string | null): LastOrder[] {
   if (!raw) return [];

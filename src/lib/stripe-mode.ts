@@ -1,7 +1,7 @@
 export type StripeMode = "test" | "live";
 export type StripePolicy = Readonly<{ mode?: StripeMode; liveOrigin?: string; liveAdditionalOrigins?: readonly string[] }>;
 
-export const STRIPE_STAGING_ORIGIN = "https://the-base-staging.mansua.workers.dev";
+const STRIPE_STAGING_ORIGIN = "https://the-base-staging.mansua.workers.dev";
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 export function validLiveOrigin(value: string | undefined): string | undefined {

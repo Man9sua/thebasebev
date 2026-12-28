@@ -4,7 +4,7 @@ export const DISTRIBUTOR_GROUPS = [
   "Central Asia & Caucasus",
 ] as const;
 
-export type DistributorMarket = {
+type DistributorMarket = {
   code: string;
   name: string;
   group: (typeof DISTRIBUTOR_GROUPS)[number];

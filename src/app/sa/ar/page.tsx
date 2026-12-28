@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ArabicShell, SAUDI, SAUDI_AR, arabicStyles as s } from "@/components/arabic/ArabicShell";
+import { ArabicCards, ArabicShell, SAUDI, SAUDI_AR, arabicStyles as s } from "@/components/arabic/ArabicShell";
 import { SITE_FACTS } from "@/content/site-facts";
 import { arabicMetadata } from "@/lib/arabic-metadata";
 import { arabicPath } from "@/lib/arabic-pages";
@@ -49,29 +49,13 @@ export default function ArabicHome() {
 
       <section>
         <h2 className={s.h2}>ماذا ننتج</h2>
-        <div className={s.cards}>
-          <article className={s.card}>
-            <h3 className={s.h3}>بودرات المشروبات</h3>
-            <p className={s.p}>
-              ماتشا وشوكولاتة وفرابيه وميلك شيك وشاي مثلج ولاتيه بالكريمة. المشروب يُحضّر بخلط البودرة
-              مع الحليب أو الماء، من دون معدات إضافية في البار.
-            </p>
-          </article>
-          <article className={s.card}>
-            <h3 className={s.h3}>بيوريه وصلصات</h3>
-            <p className={s.p}>
-              بيوريه الفواكه للمشروبات الباردة والكوكتيلات، وصلصات الشوكولاتة والكراميل والشوكولاتة
-              البيضاء للتزيين والطبقات.
-            </p>
-          </article>
-          <article className={s.card}>
-            <h3 className={s.h3}>منتجات بعلامتكم</h3>
-            <p className={s.p}>
-              التركيبة والتعبئة والملصق باسم علامتكم التجارية، بإنتاج من مصنعنا في الإمارات. التفاصيل
-              في صفحة <Link href={arabicPath("private-label")}>التصنيع باسمكم</Link>.
-            </p>
-          </article>
-        </div>
+        <ArabicCards
+          items={[
+            { title: "بودرات المشروبات", body: "ماتشا وشوكولاتة وفرابيه وميلك شيك وشاي مثلج ولاتيه بالكريمة. المشروب يُحضّر بخلط البودرة مع الحليب أو الماء، من دون معدات إضافية في البار." },
+            { title: "بيوريه وصلصات", body: "بيوريه الفواكه للمشروبات الباردة والكوكتيلات، وصلصات الشوكولاتة والكراميل والشوكولاتة البيضاء للتزيين والطبقات." },
+            { title: "منتجات بعلامتكم", body: <>التركيبة والتعبئة والملصق باسم علامتكم التجارية، بإنتاج من مصنعنا في الإمارات. التفاصيل في صفحة <Link href={arabicPath("private-label")}>التصنيع باسمكم</Link>.</> },
+          ]}
+        />
       </section>
 
       <section>

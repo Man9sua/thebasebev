@@ -4,18 +4,18 @@
 // Doses come from the line's "How to prepare" and the recipes in our blog.
 // Everything optional stays hidden on the page until it is filled in.
 
-export type ClientLogo = { name: string; src: string; width: number; height: number };
-export type ClientReview = { quote: string; person: string; place: string; photo?: string };
-export type LabFacts = { ingredients: string; contains: string; traces?: string };
+type ClientLogo = { name: string; src: string; width: number; height: number };
+type ClientReview = { quote: string; person: string; place: string; photo?: string };
+type LabFacts = { ingredients: string; contains: string; traces?: string };
 export type StepPicture = "milk" | "base" | "steam" | "espresso" | "ice" | "water" | "sparkling" | "blend" | "stir";
-export type LineStep = { picture: StepPicture; value: string; text: string };
-export type LineRecipeCard = {
+type LineStep = { picture: StepPicture; value: string; text: string };
+type LineRecipeCard = {
   name: string;
   serve: string;
   rows: readonly (readonly [string, string])[];
   method: string;
 };
-export type LinePageData = {
+type LinePageData = {
   // The ground of the line's Product_Card in Figma and the light behind the pack.
   deep: string;
   glow: string;
@@ -57,7 +57,7 @@ export type LinePageData = {
   // Not confirmed as made in our UAE factory: the page leaves out the factory line and its certificates.
   outside?: true;
 };
-export type LineFact = readonly [title: string, text: string];
+type LineFact = readonly [title: string, text: string];
 
 // Clients who agreed to be shown. Transparent background, six at most.
 export const CLIENT_LOGOS: readonly ClientLogo[] = [];
