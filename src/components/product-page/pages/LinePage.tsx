@@ -26,6 +26,7 @@ import styles from "./LinePage.module.css";
 
 const SAMPLES = "/request-samples";
 const PICTURES = "/images/line-pages";
+const APPLE_LINES = new Set(["chocolate"]);
 const FACT_ICONS = [Clock, Cup, Leaf, Calendar] as const;
 const NUMBERS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
@@ -162,9 +163,11 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
   const restCount = groups.reduce((sum, group) => sum + group.pages.length, 0);
   // The flavour count already names the flavours priced on request.
   const onRequestSaid = Boolean(search && options.length > 1 && restCount > 0);
+  // Apple-style layout, tried on Chocolate first (owner, 28 Dec 2026): one idea per screen, big type, long reads folded.
+  const apple = APPLE_LINES.has(line) && lang === "en" && !saudi;
 
   return (
-    <main id="main" className={cx(styles.page, data.dark && styles.onDark)} style={{ "--deep": data.deep, "--glow": data.glow } as CSSProperties}>
+    <main id="main" className={cx(styles.page, data.dark && styles.onDark, apple && styles.apple)} style={{ "--deep": data.deep, "--glow": data.glow } as CSSProperties}>
       <section id="line-hero" className={styles.hero} aria-labelledby="product-title" data-product-shop-hero={line}>
         <nav className={styles.crumbs} aria-label={t("Breadcrumb")} data-crumbs>
           <SiteLink href={t.href("/")}>{t("Home")}</SiteLink><span aria-hidden="true">›</span>
@@ -183,7 +186,10 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
           <p className={styles.name}>{name}</p>
           <h1 className={styles.keyword} id="product-title">{saudi?.h1 ?? t(LINE_HERO[line].h1)}</h1>
           <p className={styles.lead}>{data.lead}</p>
-          {headline?.unitAmount && (
+          {apple && headline?.unitAmount && (
+            <p className={styles.applePrice}>{`From ${formatShopMoney(withVat(headline.unitAmount))} incl. VAT${pouchCups ? ` for ${pouchCups} cups` : ""}${perCup ? `. One cup ${perCup} ex VAT` : ""}`}</p>
+          )}
+          {!apple && headline?.unitAmount && (
             <div className={styles.price}>
               <p className={styles.priceNote}>{t("Price from")}</p>
               <dl className={styles.plaque}>
@@ -301,7 +307,24 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
         </ol>
       </section>
 
-      {search && (
+      {search && apple && (
+        <section className={cx(styles.section, styles.appleReads)} aria-label="More about the drink">
+          <details>
+            <summary>{`More about ${name.toLowerCase()} powder`}</summary>
+            <div className={styles.reads}>
+              {search.blocks.map((block) => (
+                <div key={block.title}>
+                  <h2 className={styles.title}>{block.title}</h2>
+                  <p className={styles.sub}>{block.text}</p>
+                  <ul>{block.links.map(([href, label]) => <li key={href}><SiteLink href={href}>{label}</SiteLink></li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </details>
+        </section>
+      )}
+
+      {search && !apple && (
         <section className={cx(styles.section, styles.reads)} aria-label="More about the drink">
           {search.blocks.map((block) => (
             <div key={block.title}>
