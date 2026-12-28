@@ -28,5 +28,4 @@
 }
 
 /* Frosted cards */
-.faq, .white { background: var(--frost-page); }
 .item, .white .item { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }

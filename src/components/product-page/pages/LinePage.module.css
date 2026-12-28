@@ -215,5 +215,4 @@ html :global(.tbb) .wide { max-width: 760px; font-size: 18px; }
 /* Frosted cards (line and product pages) */
 .recipes article, .certs > span { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }
 .plaque dd { background: rgba(255, 255, 255, .7); }
-.page { --ground: transparent; background: var(--frost-page); }
 .review { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }

@@ -996,5 +996,4 @@ html :global(.tbb) .post h2, html :global(.tbb) .post[data-variant="wide"] h2, h
 }
 
 /* Frosted cards */
-.page { background: var(--frost-page); }
 .post { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }

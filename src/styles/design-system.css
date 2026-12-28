@@ -336,9 +336,9 @@ html :is(a, button):is([class*="_act__"], [class*="_share__"], [class*="_book__"
 /* Frosted glass: a soft colour photo behind the page, cards of translucent white over it (owner's call, 28 Dec 2026). */
 :root {
   --frost-page: linear-gradient(rgba(248, 247, 245, .58), rgba(248, 247, 245, .58)), url("/images/frost/backdrop.webp") center / cover fixed #ebe5df;
-  --frost-card-bg: rgba(255, 255, 255, .6);
-  --frost-card-border: 1px solid rgba(255, 255, 255, .85);
-  --frost-card-shadow: 0 10px 30px rgba(40, 24, 10, .08);
+  --frost-card-bg: linear-gradient(150deg, rgba(255, 255, 255, .88), rgba(255, 255, 255, .62));
+  --frost-card-border: 1px solid rgba(14, 14, 14, .07);
+  --frost-card-shadow: 0 10px 30px rgba(40, 24, 10, .08), inset 0 1px 0 rgba(255, 255, 255, .9);
   --frost-blur: blur(22px) saturate(160%);
 }
 

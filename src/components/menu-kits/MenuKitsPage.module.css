@@ -60,4 +60,3 @@ html :global(.tbb) .light { background: #fff; color: #000 !important; }
 
 /* Frosted cards */
 .kit { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }
-.page { background: var(--frost-page); }

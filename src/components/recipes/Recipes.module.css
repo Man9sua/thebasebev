@@ -497,6 +497,5 @@ html :global(.tbb) .lineLinks h2 { margin: 0 0 0.75rem !important; font-size: 1.
 .lineLinks ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; }
 
 /* Frosted cards */
-.page { background: var(--frost-page); }
 .card { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }
 .cardPlaceholder { background: rgba(255, 255, 255, .35); }
