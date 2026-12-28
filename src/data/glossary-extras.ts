@@ -457,7 +457,7 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
     links: [["/private-labeling", "Private label and contract production"]],
     questions: [
       { q: "What is the difference between contract manufacturing and private label?", a: "In contract manufacturing you bring the recipe. In private label the factory's existing product goes out under your brand." },
-      { q: "What is the minimum order?", a: "At The Base from 300 pouches a flavour for a catalogue product with your label, and 500 kg for a new recipe." },
+      { q: "What is the minimum order?", a: "At The Base from 300 pouches a flavour with your label, for a catalogue product and for a new recipe. 300 doypacks of 500 g are about 150 kg." },
     ],
   },
   "white-label": {
@@ -491,7 +491,7 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
     description: "MOQ means minimum order quantity: the smallest order a supplier accepts for one product. At The Base catalogue products are sold from one pack.",
     questions: [
       { q: "Why do suppliers set an MOQ?", a: "A production run, a print run of labels or a container has a fixed cost. Below a certain volume each unit costs too much to make." },
-      { q: "What is the MOQ for private label at The Base?", a: "From 300 pouches a flavour with your label on a catalogue product, and from 500 kg for a new recipe made for you." },
+      { q: "What is the MOQ for private label at The Base?", a: "It depends on the pack: from 300 doypacks a flavour (about 150 kg in 500 g packs), 20,000 sachets, 500 to 3,000 tins or 100 kg of sticks. The same for a catalogue product and a new recipe." },
     ],
   },
   exw: {

@@ -24,7 +24,7 @@ const PAGE_META: Readonly<Record<string, readonly [title: string, description: s
   "/": ["Drink ingredients for cafés and chains", "Bases for matcha, chocolate, coffee drinks, iced tea and lemonades. 600+ flavours from our own factory in the UAE. Free samples."],
   "/shop": ["Drink bases, syrups and toppings", "24 product lines for cafés: matcha, chocolate, chai latte, frappe, milkshakes, iced tea. Doses, flavours and prices."],
   "/distributors": ["Become a distributor of drink ingredients", "Up to 40% margin, 18 months shelf life, no cold room. Sample kit and training for your team."],
-  "/private-labeling": ["Drinks under your brand", "Development and production of drink bases for your brand in the UAE. From 500 kg per new product, production from 15 days after the sample is approved."],
+  "/private-labeling": ["Drinks under your brand", "Development and production of drink bases for your brand in the UAE. From 300 doypacks per flavour, production from 15 days after the sample is approved."],
   "/request-samples": ["Free samples for cafés", "Taste The Base matcha, chocolate, iced tea and other bases before you order. We send samples and recipes with doses."],
   "/contacts": ["Contacts and showroom in Dubai", "WhatsApp, phone and email of The Base. Showroom in Al Quoz, Dubai, Monday to Saturday 9:00 to 18:00."],
   "/faq": ["Questions about orders, delivery and products", "Payment, invoices, delivery in the UAE, returns, ingredients and allergens."],

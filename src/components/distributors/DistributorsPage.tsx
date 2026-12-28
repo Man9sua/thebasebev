@@ -43,7 +43,7 @@ const HELP = [
 // Said before the form, so the wrong visitor finds the right page and the right one feels chosen.
 const FIT = [
   { title: "A good fit", items: ["You already supply cafés, hotels or restaurants.", "You have a warehouse and people who visit clients.", "You sell coffee, syrups, dairy or packaging and want one more line in the same delivery."] },
-  { title: "Not a fit yet", items: ["You buy for one café. The shop is faster for that.", "You sell only on a retail shelf. That is a different offer.", "You want only your own brand. That is private label, from 500 kg per new product."] },
+  { title: "Not a fit yet", items: ["You buy for one café. The shop is faster for that.", "You sell only on a retail shelf. That is a different offer.", "You want only your own brand. That is private label, from 300 doypacks per flavour."] },
 ];
 
 const STEPS = [
@@ -71,7 +71,7 @@ const FAQ = [
   { q: "Do you offer exclusive territory rights?", a: "Territory rights may be agreed on the Strategic tier after a pilot. We agree the territory, channels and product lines, alongside sales commitments and regular performance reviews." },
   { q: "Which documents come with a shipment?", a: "Halal and HACCP certificates, certificate of origin, invoice and packing list for every shipment." },
   { q: "How long does delivery take?", a: "Production takes from 15 days after you approve the order. Export orders leave from our warehouse in Ajman, and we give the transit time for your route in the quote." },
-  { q: "Can we sell under our own brand?", a: "Yes. We make private label products. The minimum is 500 kg per new product." },
+  { q: "Can we sell under our own brand?", a: "Yes. We make private label products. The minimum is 300 doypacks per flavour, about 150 kg in 500 g packs." },
   { q: "Can we get samples before committing?", a: "Yes. Every approved application receives a sample kit before the first order." },
 ];
 

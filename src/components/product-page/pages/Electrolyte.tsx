@@ -31,8 +31,8 @@ const preparation = [
 const faq = [
   { q: "Where can I find ingredients and nutrition?", a: "Request the specification sheet for your chosen flavour from our team." },
   { q: "Can we add it to hot or milk drinks?", a: "No. Electrolytes work in cold, non-dairy drinks: water, juice, lemonades, smoothies and iced coffee." },
-  { q: "What is the minimum order?", a: "None for catalogue formats: sticks, 500 g and 1 kg packs and 25 kg bulk bags ship from one pack. A 500 kg minimum applies only to a new formula we develop for your brand." },
-  { q: "Can you produce it under our brand?", a: "Yes. Private label is available for sticks, packs and bulk, from 500 kg." },
+  { q: "What is the minimum order?", a: "None for catalogue formats: sticks, 500 g and 1 kg packs and 25 kg bulk bags ship from one pack. Under your brand: from 100 kg of sticks or 300 packs per flavour." },
+  { q: "Can you produce it under our brand?", a: "Yes. Private label is available for sticks from 100 kg and for packs from 300 per flavour." },
   { q: "Where can I buy it?", a: "Through your local The Base distributor. Contact our team and we will connect you." },
 ];
 
@@ -56,7 +56,7 @@ export function ElectrolytePage({ product }: ProductPageProps) {
         </div>
         <div className={local.privateLabel}>
           <div>
-            <span className={local.privateTitle}>Private label from 500 kg</span>
+            <span className={local.privateTitle}>Private label from 100 kg of sticks</span>
             <span className={cx(local.text, styles.desktopOnly)}>Your brand on sticks, packs or bulk. Your flavour on request.</span>
           </div>
           <SiteLink href="/rnd#rnd-form" className={cx(styles.button, styles.outline)}>Talk to R&amp;D</SiteLink>

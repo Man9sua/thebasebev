@@ -344,7 +344,7 @@ export const SEGMENTS: readonly Segment[] = [
     imageAlt: "Drinks in a private label pack made by The Base",
     problemsTitle: "What a brand asks us before a matcha launch",
     problems: [
-      { title: "How small can the first run be?", answer: "Our matcha in your pack starts at 300 pouches per flavour. A new flavour made only for you starts at 500 kg.", proof: "From 300 pouches per flavour" },
+      { title: "How small can the first run be?", answer: "Our matcha in your pack starts at 300 pouches per flavour. A new flavour made only for you starts at the same 300 pouches.", proof: "From 300 pouches per flavour" },
       { title: "Pure matcha or a latte base?", answer: "Pure matcha is only tea: 3 g makes a hot latte. A matcha latte base already holds the milk taste and sweetness: 20 g and 200 ml milk, no whisk.", proof: "Both made in the UAE" },
       { title: "Flavoured matcha for the shelf", answer: "Strawberry, mango coconut, raspberry, blue and pink matcha are already made for home use in 150 g pouches. Your label can go on the same products.", proof: "At Home line, 150 g" },
       { title: "Which certificates come with it?", answer: `The factory holds ${SITE_FACTS.certificates.join(", ")}. Specifications and export documents come with every product.`, proof: SITE_FACTS.certificates.join(", ") },
@@ -374,7 +374,7 @@ export const SEGMENTS: readonly Segment[] = [
     ],
     faq: [
       { q: "Is there a private label matcha manufacturer in Dubai?", a: "Yes. The Base makes matcha latte bases and flavoured matcha in its own factory in the UAE and packs them under your brand, from 300 pouches per flavour." },
-      { q: "What is the minimum order for private label matcha?", a: "300 pouches per flavour for our matcha in your pack. A new flavour made only for you: 500 kg." },
+      { q: "What is the minimum order for private label matcha?", a: "300 pouches per flavour, for our matcha and for a new flavour made only for you. In 100 g tins: from 3,000 tins." },
       { q: "What is the difference between pure matcha and a matcha latte base?", a: "Pure matcha is only tea and needs water and milk: 3 g, 40 ml water at 70°C and 170 ml milk. A latte base is mixed with milk only: 20 g and 200 ml." },
       { q: "Can you make a sugar free or no added sugar matcha?", a: "Yes. Matcha Pure has nothing added, and the matcha line has a no added sugar base." },
       { q: "Do you ship private label matcha outside the UAE?", a: `Yes, we supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
