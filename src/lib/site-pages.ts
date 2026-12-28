@@ -567,6 +567,12 @@ export function marketFromParams(parts?: string[]): string {
 // Owner-approved (Dec 2026) titles and descriptions that replace the Tilda
 // export values: The Base is positioned as a beverage ingredients manufacturer.
 const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: string }>> = {
+  // AI assistants answer "where can I find beverage terms defined" from dictionaries and
+  // glossaries (Semrush AI visibility, Dec 2026): name the page for that question.
+  "/resources/glossary": {
+    title: "Beverage Terms Glossary: 100 Drink Definitions | The Base",
+    description: "Beverage terms defined for cafés and HoReCa: 100 entries from frappe base and cold foam to shelf life, written by drink technologists in Dubai.",
+  },
   // Not indexed, but the title is what a buyer sees in the tab and in the history.
   "/thank-you-form": {
     title: "Thank You | The Base",
