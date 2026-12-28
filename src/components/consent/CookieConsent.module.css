@@ -356,3 +356,27 @@
 @media (min-width: 768px) {
   .shortText { display: none; }
 }
+
+/* Dark frosted glass for the cookie banner and settings: the page stays visible
+   behind it, so the choice reads as a light layer, not a wall. */
+.banner, .dialog {
+  background: rgb(24 24 24 / 0.62) !important;
+  color: #fff !important;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 24px 60px rgb(0 0 0 / 0.4);
+}
+.scrim { background: rgb(11 14 20 / 0.35); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.banner .title, .dialog .dialogTitle, .rowTitle { color: #fff !important; }
+.banner .text, .rowCopy, .always, .banner .text a, .settingsLink, .policy { color: rgb(255 255 255 / 0.78) !important; }
+.row { background: rgb(255 255 255 / 0.08) !important; border: 1px solid rgb(255 255 255 / 0.1); }
+.close { background: rgb(255 255 255 / 0.12) !important; color: #fff !important; }
+.close:hover { background: rgb(255 255 255 / 0.22) !important; }
+.primaryAction { background: #fff !important; border-color: #fff !important; color: #0e0e0e !important; }
+.primaryAction:hover { background: var(--tbb-rd-red) !important; border-color: var(--tbb-rd-red) !important; color: #fff !important; }
+.secondaryAction { border-color: rgb(255 255 255 / 0.7) !important; color: #fff !important; }
+.secondaryAction:hover { background: rgb(255 255 255 / 0.14) !important; color: #fff !important; }
+.switch { background: rgb(255 255 255 / 0.22) !important; }
+.switch:has(input:checked) { background: var(--tbb-rd-red) !important; }
+.rowBody { color: rgb(255 255 255 / 0.72) !important; }

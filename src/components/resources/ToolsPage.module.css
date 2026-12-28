@@ -843,3 +843,14 @@ html :global(.tbb) .more h2 {
 .cmpGrey .cmpInput {
   background: #ffffff;
 }
+
+/* Results on dark glass over a blurred drink photo: the number the café came for
+   stands out from the white input table at once. */
+.panel { isolation: isolate; overflow: hidden; background: #1a1a1a; color: #fff; border: 1px solid rgb(255 255 255 / 0.14); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 24px 60px -30px rgb(0 0 0 / 0.6); }
+.panel::before { content: ""; position: absolute; z-index: -2; inset: -40px; background: url(/images/hero/hot.webp) center / cover no-repeat; filter: blur(30px) saturate(1.2); transform: scale(1.05); }
+.panel::after { content: ""; position: absolute; z-index: -1; inset: 0; background: rgb(16 16 16 / 0.62); }
+.panel .panelLabel, .panel .small, .panel :global(.ds-link) { color: rgb(255 255 255 / 0.78) !important; }
+.panel .big, .panel .mid, .panel .verdict:not(.alert) { color: #fff; }
+.panel .block { border-top-color: rgb(255 255 255 / 0.18); }
+.panel .priceInput { border-color: rgb(255 255 255 / 0.6); background: rgb(255 255 255 / 0.92); color: #0e0e0e; }
+.panel input { color: #0e0e0e; }
