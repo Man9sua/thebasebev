@@ -104,3 +104,57 @@ export function DeliveryReturnsPage({ lang = "en" }: { lang?: LanguageCode } = {
     </main>
   );
 }
+
+/** What a café serves, and the line that makes it. The first question of a first order. */
+const FIRST_ORDER_PICKS: readonly [string, string, string][] = [
+  ["Hot chocolate", "/chocolate", "35 g and 200 ml milk"],
+  ["Matcha latte", "/matcha", "20 g and 200 ml milk"],
+  ["Karak and masala chai", "/chai-latte", "25 g and 150 ml milk"],
+  ["Frappe", "/frappe", "Blended with milk and ice"],
+  ["Milkshake", "/milkshake", "Blended with milk and ice"],
+  ["Iced tea", "/iced-tea", "Water and ice, no brewing"],
+  ["Raf and cream latte", "/raf-coffee", "Your espresso, our base"],
+  ["Flavour with 0 g sugar", "/sugar-free", "1 g sachet in any cup"],
+  ["Cold foam and cheese foam", "/cold-foam", "Topping for iced drinks"],
+];
+
+const FIRST_ORDER_STEPS: readonly [string, string][] = [
+  ["Choose the drink", "Open the line, read the dose and how many cups one pack makes."],
+  ["Pick the flavour and pack", "Add it to the cart. One pack is enough, there is no minimum order."],
+  ["Pay", "By card, Apple Pay or Google Pay. For a tax invoice, pay by bank transfer."],
+  ["Get it the next day", "Orders from Sunday to Friday arrive the next day anywhere in the UAE. Checkout shows the date before you pay."],
+];
+
+export function FirstOrderPage() {
+  return (
+    <main id="main" className={styles.page}>
+      <div className={styles.inner}>
+        <h1>Your first order</h1>
+        <p className={styles.lead}>How to choose drink bases for your menu and order them online. Five minutes, from one pack.</p>
+        <section id="choose" className={styles.group} aria-labelledby="choose-title">
+          <h2 id="choose-title">What do you serve?</h2>
+          <div><dl className={styles.factCards}>{FIRST_ORDER_PICKS.map(([drink, href, dose]) => <div key={href}><dt><SiteLink href={href}>{drink}</SiteLink></dt><dd>{dose}</dd></div>)}</dl>
+          <p className={styles.after}>Not sure which line? <SiteLink href="/my-menu">Build your menu</SiteLink> and see the drinks with their cost per cup.</p></div>
+        </section>
+        <section id="steps" className={styles.group} aria-labelledby="steps-title">
+          <h2 id="steps-title">How to order</h2>
+          <div><div className={styles.text}><ol className={styles.steps}>{FIRST_ORDER_STEPS.map(([title, text]) => <li key={title}><strong>{title}.</strong> {text}</li>)}</ol></div>
+          <p className={styles.after}>Ordering many products at once? <SiteLink href="/quick-order">Quick order</SiteLink> lists every product with its price on one page.</p></div>
+        </section>
+        <section id="terms" className={styles.group} aria-labelledby="terms-title">
+          <h2 id="terms-title">What to know before you pay</h2>
+          <div><dl className={styles.factCards}>
+            <div><dt>Minimum order</dt><dd>None, from one pack</dd></div>
+            <div><dt>Delivery in the UAE</dt><dd>{UAE_DELIVERY_FEE_LABEL}, free from {UAE_FREE_DELIVERY_FROM_LABEL}</dd></div>
+            <div><dt>Returns</dt><dd>Any unopened pack within {RETURN_DAYS} days</dd></div>
+            <div><dt>Tax invoice</dt><dd>Add your company name and TRN at checkout</dd></div>
+          </dl>
+          <p className={styles.after}><SiteLink href="/delivery-returns">Delivery and returns in detail</SiteLink></p></div>
+        </section>
+        <Help title="Want to taste first?" text={`Free samples for cafés, or make the drinks yourself at our showroom bar in Al Quoz, ${SITE_FACTS.showroom.hoursSentence}.`}>
+          <SiteLink className="ds-btn-secondary" href="/request-samples">Get free samples</SiteLink>
+        </Help>
+      </div>
+    </main>
+  );
+}

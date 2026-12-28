@@ -61,6 +61,7 @@ function SocialIcon({ label }: { label: string }) {
 const COLUMNS = [
   { title: "Shop", links: [
     { label: "All products", href: SHOP_URL },
+    { label: "Your first order", href: "/first-order" },
     { label: "Quick order", href: "/quick-order" },
     { label: "Price list", href: "/prices" },
     { label: "Free samples", href: "/request-samples" },

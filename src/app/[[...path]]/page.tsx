@@ -5,7 +5,7 @@ import { isSharedAcrossMarkets, marketPath, pageAlternates } from "@/lib/page-al
 import { SELF_RENDERED_MARKETS } from "@/lib/market-contacts";
 import { notFound } from "next/navigation";
 import { AboutPage } from "@/components/about/AboutPage";
-import { DeliveryReturnsPage, FaqPage } from "@/components/help/HelpPages";
+import { DeliveryReturnsPage, FaqPage, FirstOrderPage } from "@/components/help/HelpPages";
 import { helpFaq, priceFaq } from "@/components/help/help-faq";
 import { CareersSection } from "@/components/about/CareersSection";
 import { ABOUT_FAQS } from "@/components/about/about-faqs";
@@ -350,6 +350,7 @@ const CRUMB_NAMES: Record<string, string> = {
   "/about-us": "About Us",
   "/contacts": "Contacts",
   "/quick-order": "Quick order",
+  "/first-order": "Your first order",
   "/delivery-returns": "Delivery and returns",
   "/showroom": "Showroom",
   "/for-chains": "For chains",
@@ -519,6 +520,7 @@ const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/careers": { body: () => <main id="main"><CareersSection standalone /></main> },
   "/flavour-house": { body: () => <FlavourHousePage /> },
   "/quick-order": { body: () => <QuickOrderPage /> },
+  "/first-order": { body: () => <FirstOrderPage /> },
   "/showroom": { body: (market) => <main id="main"><ShowroomPage cupPrice={market ? null : CUP_EXAMPLE.perCup} /></main> },
   "/for-chains": { body: (market) => <ChainsPage market={market} /> },
   ...Object.fromEntries(SEGMENTS.map((segment) => [segment.route, { body: (market: string | null) => <SegmentPage segment={segment} market={market} /> }])),
