@@ -581,6 +581,8 @@
 .heroDot::before { background: color-mix(in srgb, currentColor 35%, transparent); }
 .heroDot[data-active]::before { background: currentColor; }
 .heroNav { color: #fff; }
+/* A button keeps the browser's own text colour (system blue on iPhone), so the dots take the nav's. */
+.heroDot { color: inherit; }
 
 
 /* Shop by drink: each thumbnail on its line tint, no ring. */
@@ -668,7 +670,9 @@
   .home .drinkArrow { top: 46px; }
   .home .drinkArrowPrev { left: 8px; }
   .home .drinkArrowNext { right: 8px; }
-  .home .drinkRow li { flex-basis: 40%; }
+  /* A third pack shows at the edge, so the row reads as one that scrolls. */
+  .home .drinkRow { gap: 16px; }
+  .home .drinkRow li { flex-basis: 38%; }
   .home .drinkRow .drinkLink { gap: 14px; font-size: 14px; }
   .home .drinkThumb { width: 104px; height: 136px; }
 }
@@ -697,7 +701,8 @@
   .hero .heroPhotoSlide { min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; padding: 0 0 56px; background: var(--floor) !important; }
   .heroPhoto { position: static; order: -1; width: 100%; }
   .heroPhoto img { width: 100%; height: auto; aspect-ratio: 1; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
-  .hero .heroPhotoSlide .heroCopy { max-width: none; align-self: stretch; padding: 0 16px; }
+  /* Slides share the height of the tallest one: the words sit on the dots, the spare room goes above the headline. */
+  .hero .heroPhotoSlide .heroCopy { max-width: none; align-self: stretch; margin-top: auto; padding: 0 16px; }
   .hero .heroPhotoSlide .heroTitle { font-size: 34px !important; }
 }
 /* Upright tablet: the text column is as wide as the empty left of the photo and no wider. If the slide grew past its own
@@ -759,4 +764,5 @@
 .glassBand .glassTiles > li { border-color: rgb(255 255 255 / 0.22); }
 @media (max-width: 767px) { .glassTiles > li { padding: 18px; } .glassBand::before { filter: blur(20px) saturate(1.1); } }
 .section.glassBand { padding-block: var(--ds-section) !important; }
-.section.glassBand + .section:not(.paper):not(.dark) { padding-top: var(--ds-section); }
+/* As specific as the rule that drops the top padding between two white sections, so a white section after a glass band keeps its air. */
+.section.glassBand:not(.paper):not(.dark) + .section:not(.paper):not(.dark) { padding-top: var(--ds-section); }

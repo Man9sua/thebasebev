@@ -84,19 +84,18 @@ html :global(.tbb) .pause {
   to { transform: translateX(-50%); }
 }
 
-/* Phone: nothing moves. Six clients in a grid of two columns. */
+/* Phone: the same running line with smaller tiles, so every client passes by, not only the first six.
+   The pitch shrinks with the tile, so the line runs a little slower here, about 25 px a second. */
 @media (max-width: 599px) {
-  .partners { padding: 32px 0 40px; }
-  .viewport { -webkit-mask-image: none; mask-image: none; padding: 0 var(--ds-gutter); box-sizing: border-box; }
-  .track { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: auto; animation: none; }
-  .item { padding: 0; }
-  .item:nth-child(n + 7) { display: none; }
-  .tile { width: 100%; height: 96px; }
-  html :global(.tbb) .pause { display: none !important; }
+  .partners { padding: 32px 0 32px; }
+  .item { padding: 0 8px; }
+  .tile { width: 160px; height: 88px; border-radius: 14px; }
+  /* Three quarters of the desktop logo, so every logo keeps the same share of its tile. */
+  .tile img { transform: scale(0.75); }
 }
 
 /* No motion: every client once, in rows. */
-@media (prefers-reduced-motion: reduce) and (min-width: 600px) {
+@media (prefers-reduced-motion: reduce) {
   .viewport { -webkit-mask-image: none; mask-image: none; }
   .track { width: auto; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; justify-content: center; row-gap: 16px; padding: 0 var(--ds-gutter); animation: none; }
   .item[data-repeat] { display: none; }
