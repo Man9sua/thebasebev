@@ -29,3 +29,6 @@ html :global(.tbb) .related h3 { margin: 0 !important; font-size: 24px !importan
 }
 
 @media (prefers-reduced-motion: reduce) { .related img { transition: none; } }
+
+/* Frosted cards (line and product pages) */
+.related a { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }
