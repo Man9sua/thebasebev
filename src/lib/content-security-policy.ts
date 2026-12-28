@@ -49,7 +49,10 @@ const DIRECTIVES: Record<string, string[]> = {
   "form-action": ["'self'"],
   // Next.js inlines its hydration payload, and the pages are static, so there
   // is no per-request nonce to give it.
-  "script-src": ["'self'", "'unsafe-inline'", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, "https://js.stripe.com", ...ODOO_LIVE_CHAT, ...CLOUDFLARE_INSIGHTS],
+  // The live chat bundle compiles its templates at run time (eval in
+  // im_livechat/assets_embed.js, seen in the reports on 28 Dec 2026), so an
+  // enforced policy without 'unsafe-eval' would break the chat.
+  "script-src": ["'self'", "'unsafe-inline'", "'unsafe-eval'", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, "https://js.stripe.com", ...ODOO_LIVE_CHAT, ...CLOUDFLARE_INSIGHTS],
   // The live chat loads its own stylesheet.
   "style-src": ["'self'", "'unsafe-inline'", ...ODOO_LIVE_CHAT],
   "img-src": ["'self'", "data:", "blob:", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, "https://tile.openstreetmap.org", ...ODOO_LIVE_CHAT],
