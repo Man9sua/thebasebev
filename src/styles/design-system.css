@@ -363,3 +363,9 @@ html :is(a, button):is([class*="_act__"], [class*="_share__"], [class*="_book__"
 [data-reveal] { transition: opacity .4s cubic-bezier(.2, .7, .2, 1), transform .4s cubic-bezier(.2, .7, .2, 1); }
 [data-reveal]:not([data-shown]) { opacity: 0; transform: translateY(16px); }
 @media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1 !important; transform: none !important; transition: none; } }
+
+/* A sent form shows that it is working (Norman: every action gets feedback). */
+button.is-loading, input.is-loading { cursor: progress; opacity: .72; }
+button.is-loading::after { content: ""; display: inline-block; width: 14px; height: 14px; margin-left: 10px; vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: ds-spin .7s linear infinite; }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { button.is-loading::after { animation-duration: 2s; } }
