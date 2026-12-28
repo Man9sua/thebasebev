@@ -200,6 +200,17 @@ export function HomePage({ market }: { market?: string | null } = {}) {
           </ul>
         </section>
 
+        {/* The tasting right after the products (Weinschenk: people take the first good option, so it comes before the long part of the page). */}
+        <section className={`${styles.section} ${styles.glassBand}`} style={{ "--glass-bg": "url(/images/about/showroom-1312.webp)" } as CSSProperties} aria-labelledby="showroom-title" data-reveal>
+          <div className={`${styles.showroom} ${styles.glassPanel}`}>
+            <div>
+              <h2 id="showroom-title" className={styles.title}>Book a tasting in Al Quoz</h2>
+              <p>Taste the bases on a working bar and leave with recipes for your menu. {SITE_FACTS.showroom.address}. {SITE_FACTS.showroom.hoursSentence}.</p>
+            </div>
+            <SiteLink href="/showroom" className="ds-btn-secondary">Book a tasting</SiteLink>
+          </div>
+        </section>
+
         <section className={`${styles.section} ${styles.glassBand}`} style={{ "--glass-bg": "url(/images/about/warehouse-1400.webp)" } as CSSProperties} aria-labelledby="why-title" data-reveal>
           <h2 id="why-title" className={styles.title}>Our own factory</h2>
           <ul className={`${styles.numbers} ${styles.glassTiles}`}>
@@ -241,16 +252,6 @@ export function HomePage({ market }: { market?: string | null } = {}) {
             </ul>
           </section>
         )}
-
-        <section className={`${styles.section} ${styles.glassBand}`} style={{ "--glass-bg": "url(/images/about/showroom-1312.webp)" } as CSSProperties} aria-labelledby="showroom-title" data-reveal>
-          <div className={`${styles.showroom} ${styles.glassPanel}`}>
-            <div>
-              <h2 id="showroom-title" className={styles.title}>Book a tasting in Al Quoz</h2>
-              <p>Taste the bases on a working bar and leave with recipes for your menu. {SITE_FACTS.showroom.address}. {SITE_FACTS.showroom.hoursSentence}.</p>
-            </div>
-            <SiteLink href="/showroom" className="ds-btn-secondary">Book a tasting</SiteLink>
-          </div>
-        </section>
 
         {/* Customer reviews go here once real reviews are approved. */}
 
