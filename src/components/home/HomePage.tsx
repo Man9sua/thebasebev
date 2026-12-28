@@ -77,8 +77,8 @@ const HOME_FAQ = new Set(["What is the minimum order?", "Can I try the products 
 // "Our own factory": four big numbers, no cards.
 const NUMBERS = [
   { value: "3,000", unit: "t", caption: "Produced a year in our UAE factory" },
-  { value: "15", unit: "days", caption: "From the approved sample to production" },
-  { value: String(SITE_FACTS.productLines), unit: "lines", caption: `${SITE_FACTS.flavoursLabel}, made and packed by us` },
+  { value: "15", unit: "days", caption: "To make your own recipe, after you approve the sample" },
+  { value: String(SITE_FACTS.productLines), unit: "ranges", caption: `${SITE_FACTS.flavoursLabel}, made and packed by us` },
   { value: "26", unit: "countries", caption: `Supplied by us, ${SITE_FACTS.distributorCountriesLabel}` },
 ] as const;
 
@@ -100,7 +100,7 @@ const STEPS = [
 const CAFE_STEPS = [
   { title: "Get free samples", body: "Choose the drinks you want to taste. We send the bases with recipe cards." },
   { title: "Try them on your bar", body: "Your milk, your cups, your team. We help with doses and with the menu." },
-  { title: "Order from one pack", body: `${SITE_FACTS.stockDelivery}. No contract.` },
+  { title: "Order from one pack", body: `Catalogue products: ${SITE_FACTS.stockDelivery.charAt(0).toLowerCase()}${SITE_FACTS.stockDelivery.slice(1)}. No contract.` },
 ] as const;
 
 const FAQ = [

@@ -66,7 +66,7 @@ export function ChainPlanner({ bases, logistics, brief }: { bases: readonly Chai
               <div><dt>Weight</dt><dd>{whole(plan.kilos)} kg</dd></div>
               <div><dt>Delivery</dt><dd>{count(plan.cartons, "carton", "cartons")}<small>{palletText(plan.pallets)}</small></dd></div>
               {uaePrices && <>
-                <div><dt>Base for one cup, ex VAT</dt><dd>{aed(plan.perCup)}</dd></div>
+                <div><dt>One cup costs you, ex VAT</dt><dd>{aed(plan.perCup)}</dd></div>
                 <div data-sum="budget"><dt>Budget at the UAE price list, ex VAT</dt><dd>{wholeAed(plan.budget)}</dd></div>
               </>}
             </dl>

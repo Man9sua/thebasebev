@@ -37,7 +37,10 @@
 /* Visual audit: two filter rows, pack size as a select, lines grouped by default. */
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 4px 0 16px; }
 .bar .count { margin: 0; }
-.selects { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.selects { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.selects:not([open]) { display: block; }
+.selects summary { font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.selects[open] summary { flex-basis: 100%; }
 .needNote { margin: 0 0 16px; color: var(--ds-muted); font-size: 16px; line-height: 1.5; }
 .packSelect { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ds-muted); }
 .packSelect select { min-height: 40px; padding: 0 36px 0 14px; border: 1px solid var(--ds-line); border-radius: 999px; background: var(--ds-white); color: var(--ds-ink); font: inherit; font-size: 16px; }
@@ -91,3 +94,6 @@
 /* Add and Get price stay on one line across a row. */
 .card { display: flex; flex-direction: column; }
 .card > :last-child { margin-top: auto; }
+
+/* What the range is, for names a newcomer cannot guess. */
+.lineWhat { color: var(--ds-ink); font-size: 14px; line-height: 1.35; }

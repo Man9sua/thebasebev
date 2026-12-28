@@ -67,7 +67,7 @@ export function SkuBuyBox(props: Props) {
       <p className={props.price ? styles.price : styles.priceOnRequest}>
         {/* "Price coming soon" in the largest type on the page read as a refusal.
             Without a price the line is a plain note and the button does the asking. */}
-        <strong>{props.price ?? (desk.company ? "Price from our distributor" : "Price on request")}</strong>
+        <strong>{props.price ?? (desk.company ? "Price from our distributor" : "Get price on WhatsApp")}</strong>
         {props.priceExcl && <span className={styles.priceExcl}>{props.priceExcl}</span>}
       </p>
       <p className={styles.stock}>{desk.company ? `Sold in ${desk.country} by our distributor in ${desk.city}` : props.sellable ? "Available to order in the UAE" : "Availability: on request"}</p>

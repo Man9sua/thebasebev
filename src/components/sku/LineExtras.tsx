@@ -41,7 +41,7 @@ export function LineExtras({ line, name, customFlavour = true }: { line: string;
                     // eslint-disable-next-line @next/next/no-img-element -- pre-sized front photo of the line's first flavour
                     : front && <img src={front} alt={`${product.name} by The Base`} width={400} height={400} loading="lazy" decoding="async" />}
                   <h3>{product.name}</h3>
-                  <span>{price === "-" ? "Price on request" : <UaePrice otherwise="Price on request">{price}</UaePrice>}</span>
+                  <span>{price === "-" ? "Get price" : <UaePrice otherwise="Get price">{price}</UaePrice>}</span>
                 </SiteLink>
               </li>
             );

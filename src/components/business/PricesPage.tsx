@@ -56,14 +56,14 @@ export function PricesPage({ market = null }: { market?: string | null }) {
           <div className={shared.head}><h2 id={`pr-${line.slug}-title`}><SiteLink href={line.route}>{line.name}</SiteLink></h2></div>
           <div className={shared.table}>
             <table>
-              <thead><tr><th scope="col">Product</th><th scope="col">Pack, incl. VAT</th><th scope="col">From one pack</th><th scope="col">Base for one cup, ex VAT</th></tr></thead>
+              <thead><tr><th scope="col">Product</th><th scope="col">Pack, incl. VAT</th><th scope="col">From one pack</th><th scope="col">One cup costs you, ex VAT</th></tr></thead>
               <tbody>
                 {line.rows.map((row) => (
                   <tr key={row.href}>
                     <th scope="row"><SiteLink href={row.href} className="ds-link">{row.name}</SiteLink></th>
                     <td data-label="Pack, incl. VAT"><Money minor={row.pack} /></td>
                     <td data-label="From one pack">{row.yield ?? "See the product page"}</td>
-                    <td data-label="Base for one cup, ex VAT">{row.perCup ? <><Money minor={row.perCup.exVat} /> <span className={styles.vat}>(<Money minor={row.perCup.inclVat} /> incl. VAT)</span></> : "See the product page"}</td>
+                    <td data-label="One cup costs you, ex VAT">{row.perCup ? <><Money minor={row.perCup.exVat} /> <span className={styles.vat}>(<Money minor={row.perCup.inclVat} /> incl. VAT)</span></> : "See the product page"}</td>
                   </tr>
                 ))}
               </tbody>
