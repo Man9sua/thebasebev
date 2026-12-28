@@ -657,7 +657,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
   },
   "/matcha": {
     title: "Matcha Powder Wholesale UAE for Cafés | The Base",
-    description: "Wholesale matcha powder for cafés in the UAE: pure matcha AED 139.85 for 500 g, 3 g a cup, plus 8 latte flavours and 100 g tins. Free samples.",
+    description: "Wholesale matcha powder for cafés in the UAE: pure matcha AED 187.86 for 500 g, 3 g a cup, plus 8 latte flavours and 100 g tins. Free samples.",
   },
   "/chocolate": {
     title: "Chocolate Powder & Hot Chocolate Powder UAE | The Base",

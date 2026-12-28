@@ -69,8 +69,8 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
       { q: "What is the difference between matcha powder and matcha latte powder?", a: "Matcha powder is only ground green tea. Matcha latte powder has matcha together with creamer and sugar, so you add only milk." },
       { q: "Which matcha powder is best for a latte in a café?", a: "For speed and the same taste on every shift take the latte powder. If your guests know matcha and choose their own sweetness, take Matcha Pure. Many bars keep both. We send free samples of each." },
       { q: "Is your matcha powder halal?", a: "Yes. Our factory is Halal certified. We send a current copy of the certificate on request." },
-      { q: "Do you sell matcha powder wholesale in the UAE?", a: "Yes. Matcha Pure is AED 139.85 for 500 g with VAT, about AED 280 a kg, and you can order from one pack. Distributors buy at their own price with a margin of up to 40%. Delivery in the UAE is next day, free from AED 200." },
-      { q: "How much does one matcha latte cost to make?", a: "Matcha Pure takes 3 g a cup, so one 500 g pack makes 166 cups at about AED 0.84 of matcha each. Matcha latte powder takes 20 g, 25 cups a pack, about AED 1.87 a cup with creamer and sugar inside. Add the cost of your milk and cup." },
+      { q: "Do you sell matcha powder wholesale in the UAE?", a: "Yes. Matcha Pure is AED 187.86 for 500 g with VAT, about AED 376 a kg, and you can order from one pack. Distributors buy at their own price with a margin of up to 40%. Delivery in the UAE is next day, free from AED 200." },
+      { q: "How much does one matcha latte cost to make?", a: "Matcha Pure takes 3 g a cup, so one 500 g pack makes 166 cups at about AED 1.13 of matcha each. Matcha latte powder takes 20 g, 25 cups a pack, about AED 1.87 a cup with creamer and sugar inside. Add the cost of your milk and cup." },
     ],
   },
 
