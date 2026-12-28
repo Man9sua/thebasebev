@@ -5,6 +5,7 @@ import { LiveChat } from "@/components/site/LiveChat";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { CookieConsent } from "@/components/consent/CookieConsent";
 import { SliderArrows } from "@/components/site/SliderArrows";
+import { ScrollReveal } from "@/components/site/ScrollReveal";
 import { LeadAttributionBridge } from "@/components/forms/LeadAttributionBridge";
 import { MarketPrompt } from "@/components/site/MarketPrompt";
 import { FIRST_TOUCH_SCRIPT } from "@/components/forms/first-touch";
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             the move changes nothing on screen. */}
         <CookieConsent />
         <SliderArrows />
+        <ScrollReveal />
         {children}
         <LeadAttributionBridge />
         <MarketPrompt />

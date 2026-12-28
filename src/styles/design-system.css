@@ -358,3 +358,8 @@ html :is(a, button):is([class*="_act__"], [class*="_share__"], [class*="_book__"
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .ds-glass { background: var(--glass-bg) !important; -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
 }
+
+/* Sections rise into place on scroll (ScrollReveal). Only sections below the first screen are marked. */
+[data-reveal] { transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+[data-reveal]:not([data-shown]) { opacity: 0; transform: translateY(32px); }
+@media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1 !important; transform: none !important; transition: none; } }
