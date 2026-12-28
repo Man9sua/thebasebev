@@ -84,3 +84,7 @@ html .page .fields button { border: 0; cursor: pointer; }
 @media (min-width: 900px) { .page > section:first-child > div { padding-block: 16px; } }
 /* The text keeps its top line when the font arrives and the heading takes fewer rows. */
 @media (min-width: 900px) and (max-width: 1279px) { .page > section:first-child > div { align-self: start; padding-block: 56px 16px; } }
+
+/* Frosted cards */
+.apply form, .shelf > li, .batch, .proof { background: var(--frost-card-bg) !important; border: var(--frost-card-border); box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }
+.fields :is(input, select, textarea) { background: rgba(255, 255, 255, .75); }

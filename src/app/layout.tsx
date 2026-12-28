@@ -4,6 +4,7 @@ import { Analytics } from "@/components/analytics/Analytics";
 import { LiveChat } from "@/components/site/LiveChat";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { CookieConsent } from "@/components/consent/CookieConsent";
+import { SliderArrows } from "@/components/site/SliderArrows";
 import { LeadAttributionBridge } from "@/components/forms/LeadAttributionBridge";
 import { MarketPrompt } from "@/components/site/MarketPrompt";
 import { FIRST_TOUCH_SCRIPT } from "@/components/forms/first-touch";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             It is fixed with z-index 120, above every other overlay here, so
             the move changes nothing on screen. */}
         <CookieConsent />
+        <SliderArrows />
         {children}
         <LeadAttributionBridge />
         <MarketPrompt />

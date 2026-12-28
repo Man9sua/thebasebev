@@ -55,3 +55,7 @@ html :global(.tbb) .title {
 /* A flavour still without a photo keeps a card of its own, not text running into the next row. */
 .grid:not(:has(.thumb)) { row-gap: 28px; }
 .cardLink:not(:has(.thumb)) { grid-template-columns: minmax(0, 1fr); }
+
+/* Frosted cards */
+.section { background: var(--frost-page); }
+.card { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }

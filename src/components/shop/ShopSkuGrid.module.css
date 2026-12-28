@@ -97,3 +97,6 @@
 
 /* What the range is, for names a newcomer cannot guess. */
 .lineWhat { color: var(--ds-ink); font-size: 14px; line-height: 1.35; }
+
+/* Frosted cards */
+.card, .lineCard { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); border-radius: var(--ds-radius, 16px); padding: 12px; }

@@ -463,7 +463,6 @@
 .heroActions > * { color: #fff; }
 .heroText { font-size: 17px; line-height: 1.6; }
 
-/* The circle is the frame; the glass sits centred inside it with 10% margins, never cropped. */
 
 /* Section rhythm: adjacent white sections share one gap (112 desktop, 64 mobile), not two paddings. */
 .section:not(.paper):not(.dark) + .section:not(.paper):not(.dark) { padding-top: 0; }

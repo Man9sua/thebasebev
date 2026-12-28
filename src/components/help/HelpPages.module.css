@@ -66,3 +66,7 @@ html :global(.tbb) .boxed .lead { font-size: 18px; font-weight: 600; }
   .factCards, .text ul.conditions { grid-template-columns: minmax(0, 1fr); }
 }
 .after { margin: 16px 0 0 !important; }
+
+/* Frosted cards */
+.page { background: var(--frost-page); }
+.list details, .help, .factCards > div, .conditions li, .steps li { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }

@@ -82,3 +82,7 @@ html :global(.tbb) .page > .visit p { margin-top: 12px !important; }
   .cards article, .sum { padding: 24px 20px; }
   .certs img { height: 52px; }
 }
+
+/* Frosted cards */
+.page { background: var(--frost-page); }
+.cards article { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }
