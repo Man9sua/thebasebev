@@ -223,7 +223,9 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
 
       {(content.nutrition || lineNutrition || specs.some(([, value]) => filled(value))) && (
         <section className={styles.block}>
-          <h2>Nutrition facts and ingredients</h2>
+          {/* Folded (Weinschenk, 100 Things: people take in information in small chunks). The decision numbers stay above. */}
+          <details className={styles.fold}>
+          <summary><h2>Nutrition facts and ingredients</h2></summary>
           {content.nutrition ? (
             <table className={styles.table}>
               <thead><tr><th scope="col">Nutrient</th><th scope="col">Per 100 g</th>{content.nutrition.some((row) => row.perServing) && <th scope="col">Per serving of base</th>}</tr></thead>
@@ -244,6 +246,7 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
           )}
           <dl className={styles.facts}><Rows rows={specs} /></dl>
           {page.specSheet && <a className={`${styles.specFile} ds-btn-secondary`} href={page.specSheet} download>Download the specification (PDF)</a>}
+          </details>
         </section>
       )}
 
@@ -262,11 +265,13 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
 
       {packaging.some(([, value]) => filled(value)) ? (
         <section className={styles.block}>
-          <h2>Packaging</h2>
-          <dl className={styles.specs}>
-            <div><dt>Pack</dt><dd>{content.pack}</dd></div>
-            <Rows rows={packaging} />
-          </dl>
+          <details className={styles.fold}>
+            <summary><h2>Packaging</h2></summary>
+            <dl className={styles.specs}>
+              <div><dt>Pack</dt><dd>{content.pack}</dd></div>
+              <Rows rows={packaging} />
+            </dl>
+          </details>
         </section>
       ) : null}
 

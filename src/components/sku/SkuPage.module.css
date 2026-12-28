@@ -603,3 +603,12 @@ html :global(.tbb) .textLink { color: var(--sku-ink, #0e0e0e); text-decoration: 
 
 /* Frosted cards (line and product pages) */
 .buy, .numbers, .recipe, .specs, .pairedCard { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }
+
+/* Folded detail blocks: a row with a plus that opens, like the FAQ. */
+.fold { border-top: 1px solid var(--ds-line, #ececec); border-bottom: 1px solid var(--ds-line, #ececec); }
+.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; cursor: pointer; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary h2 { margin: 0 !important; }
+.fold > summary::after { content: "+"; flex: none; font-size: 26px; font-weight: 400; line-height: 1; }
+.fold[open] > summary::after { content: "\2212"; }
+.fold[open] { padding-bottom: 20px; }
