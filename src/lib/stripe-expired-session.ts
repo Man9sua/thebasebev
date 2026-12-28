@@ -3,7 +3,7 @@ import type { OrderStore } from "./shop-order";
 import { CHECKOUT_PROTOCOL } from "./checkout-stripe-shape";
 import { isStripeSessionId, stripeIntegration, type StripeMode } from "./stripe-mode";
 
-export type ExpiredSessionDependencies = {
+type ExpiredSessionDependencies = {
   mode?: StripeMode;
   orders: OrderStore;
   retrieveSession(id: string): Promise<Stripe.Checkout.Session>;

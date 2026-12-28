@@ -1,4 +1,4 @@
-export type RateLimitDecision = {
+type RateLimitDecision = {
   allowed: boolean;
   retryAfterSeconds: number;
 };

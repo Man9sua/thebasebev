@@ -1,4 +1,4 @@
-export type ProductMargin = {
+type ProductMargin = {
   legacyLabel: string;
   legacy: string;
   base: string;

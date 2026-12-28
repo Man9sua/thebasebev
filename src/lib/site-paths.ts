@@ -1,6 +1,6 @@
 import retiredRoutes from "../data/retired-routes.json";
 
-export const PUBLIC_PREFIX = "/ae";
+const PUBLIC_PREFIX = "/ae";
 export const SITE_ORIGIN = "https://thebasebev.com";
 
 const MOVED: Readonly<Record<string, string>> = retiredRoutes;

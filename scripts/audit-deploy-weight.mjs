@@ -85,7 +85,7 @@ const nextConfig = read("next.config.ts");
 const friendlyBlock = block(
   sitePages,
   "const friendlyRoutes: RouteDefinition[] = [",
-  "export type ProductSpec",
+  "\n];",
 );
 const friendlyRoutes = [
   ...friendlyBlock.matchAll(

@@ -1,7 +1,7 @@
 import { readLanguagePath } from "@/i18n/languages";
 import { COUNTRY_CODES, countryCodeFromPath } from "@/lib/country-paths";
 
-export const MARKET_COOKIE = "tb_market";
+const MARKET_COOKIE = "tb_market";
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
 const known = new Set(COUNTRY_CODES);

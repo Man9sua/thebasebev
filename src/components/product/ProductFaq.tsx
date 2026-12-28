@@ -3,7 +3,7 @@
 import { useState } from "react";
 import styles from "./ProductFaq.module.css";
 
-export type FaqEntry = { question: string; answer: string };
+type FaqEntry = { question: string; answer: string };
 
 function Chevron() {
   return (

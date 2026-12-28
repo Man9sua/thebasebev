@@ -4,7 +4,7 @@ import { NO_PHOTO_LINES } from "./line-order";
 import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
 import { countryPath } from "@/lib/country-paths";
 
-export type Market = {
+type Market = {
   code: string;
   name: string;
   label: string;
@@ -19,8 +19,6 @@ export const MARKETS: readonly Market[] = DISTRIBUTOR_MARKETS.map((market) => ({
   language: "EN",
   href: countryPath("/", market.code),
 }));
-
-export const CURRENT_MARKET = MARKETS.find((market) => market.code === "AE")!;
 
 export const SHOP_URL = "/shop";
 
@@ -45,8 +43,8 @@ export const SITE_NAV_SECONDARY = [
 
 // Mega menu (relaunch spec, point 4). Thumbnails live in public/images/menu-<key>.webp;
 // lines without a drink or pack photo (sauces, purées, add-ons) show a letter until one exists.
-export type MenuItem = { label: string; href: string; thumb?: string };
-export type MenuGroup = { label: string; items: readonly MenuItem[] };
+type MenuItem = { label: string; href: string; thumb?: string };
+type MenuGroup = { label: string; items: readonly MenuItem[] };
 
 const line = (label: string, slug: string): MenuItem => ({ label, href: lineRoute(slug), thumb: NO_PHOTO_LINES.has(slug) ? undefined : `/images/line-${slug}.webp` });
 

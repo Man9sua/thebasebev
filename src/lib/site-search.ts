@@ -7,7 +7,7 @@ import { lineTitle } from "@/lib/line-title";
 import { matchByWords, searchWords } from "@/lib/search-text";
 import { SITE_NAV, SITE_NAV_SECONDARY } from "@/lib/site-config";
 
-export type SearchHit = { href: string; name: string; kind: "Page" | "Product" | "Flavour"; image: string | null };
+type SearchHit = { href: string; name: string; kind: "Page" | "Product" | "Flavour"; image: string | null };
 type Entry = { hit: SearchHit; name: string; flavour: string; text: string; words: readonly string[] };
 
 export const MAX_RESULTS = 12;

@@ -1,7 +1,7 @@
 const GROUND =
   "radial-gradient(closest-side, rgba(204, 196, 167, 0.52) 0%, rgba(204, 196, 167, 0.364) 45%, rgba(204, 196, 167, 0) 100%)";
 
-export type SceneLayer = {
+type SceneLayer = {
   src?: string;
   paint?: string;
   m: [number, number, number, number, number, number];

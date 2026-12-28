@@ -1,6 +1,6 @@
 import type { Box } from "./product-glass";
 
-export type DesktopCard = {
+type DesktopCard = {
   pouch: Box;
   washIn?: string;
   washOut?: string;

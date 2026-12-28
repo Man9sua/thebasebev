@@ -7,7 +7,7 @@ import { isAllowedStripeHost, isStripeKey, isStripeSessionId, stripeIntegration,
 const FIELDS = { business_type: 80, company: 160, trn: 64, notes: 500 } as const;
 type Field = keyof typeof FIELDS;
 
-export type SessionDetailsDependencies = StripePolicy & Readonly<{
+type SessionDetailsDependencies = StripePolicy & Readonly<{
   secretKey?: string;
   retrieveSession: (id: string) => Promise<Stripe.Checkout.Session>;
   updateSessionMetadata: (id: string, metadata: Record<string, string>) => Promise<unknown>;

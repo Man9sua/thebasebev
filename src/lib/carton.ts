@@ -1,7 +1,7 @@
 import { SITE_FACTS } from "@/content/site-facts";
 
 // How packs travel. Numbers come from the warehouse; a pack without a confirmed number has no box here.
-export type Carton = { unit: "pouch" | "pack"; box: number; half?: number; pallet?: number };
+type Carton = { unit: "pouch" | "pack"; box: number; half?: number; pallet?: number };
 
 const { cartons, pouchesPerCarton } = SITE_FACTS.pallet;
 const POUCH_500: Carton = { unit: "pouch", box: pouchesPerCarton, half: pouchesPerCarton / 2, pallet: cartons * pouchesPerCarton };

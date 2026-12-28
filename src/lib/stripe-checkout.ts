@@ -44,7 +44,7 @@ export type StripeCheckoutClient = Readonly<{
   retrieveTaxRate?: (id: string) => Promise<Stripe.TaxRate>;
   retrieveSession?: (id: string) => Promise<StripeCheckoutSessionResult & { status: string | null; payment_status: string }>;
 }>;
-export type StripeCheckoutDependencies = StripePolicy & Readonly<{
+type StripeCheckoutDependencies = StripePolicy & Readonly<{
   secretKey?: string;
   createClient: (secretKey: string) => StripeCheckoutClient;
   createRequestId?: () => string;

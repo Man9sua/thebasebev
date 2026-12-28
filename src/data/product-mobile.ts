@@ -2,7 +2,7 @@ import type { Box } from "./product-glass";
 
 export const WASH_SHAPE = "42.6% 41.5% at 64.1% 41.7%";
 
-export type MobileCard = {
+type MobileCard = {
   washIn?: string;
   washOut?: string;
   washShape?: string;

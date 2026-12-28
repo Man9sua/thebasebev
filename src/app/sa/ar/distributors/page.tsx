@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ArabicShell, SAUDI, arabicStyles as s } from "@/components/arabic/ArabicShell";
+import { ArabicCards, ArabicShell, SAUDI, arabicStyles as s } from "@/components/arabic/ArabicShell";
 import { SITE_FACTS } from "@/content/site-facts";
 import { arabicMetadata } from "@/lib/arabic-metadata";
 import { arabicPath } from "@/lib/arabic-pages";
@@ -22,33 +22,14 @@ export default function ArabicDistributors() {
 
       <section>
         <h2 className={s.h2}>ما نقدّمه للموزّع</h2>
-        <div className={s.cards}>
-          <article className={s.card}>
-            <h3 className={s.h3}>هامش حتى 40%</h3>
-            <p className={s.p}>
-              أسعار جملة تتيح هامشاً يصل إلى 40%، مع أسعار منفصلة للكميات الكبيرة والسلاسل.
-            </p>
-          </article>
-          <article className={s.card}>
-            <h3 className={s.h3}>دعم فني</h3>
-            <p className={s.p}>
-              تطوير قوائم المشروبات لعملائك، وصفات جاهزة، وتدريب الباريستا، وورش عمل للمجموعات من 20
-              شخصاً فأكثر.
-            </p>
-          </article>
-          <article className={s.card}>
-            <h3 className={s.h3}>مواد تسويقية</h3>
-            <p className={s.p}>
-              صور المنتجات، الكتالوج، بطاقات الوصفات، ومحتوى جاهز للنشر، بالإنجليزية والعربية.
-            </p>
-          </article>
-          <article className={s.card}>
-            <h3 className={s.h3}>منتجات بعلامتك</h3>
-            <p className={s.p}>
-              إمكانية بناء علامة خاصة بك على خطوطنا، بدل إعادة بيع العلامة نفسها التي يبيعها غيرك.
-            </p>
-          </article>
-        </div>
+        <ArabicCards
+          items={[
+            { title: "هامش حتى 40%", body: "أسعار جملة تتيح هامشاً يصل إلى 40%، مع أسعار منفصلة للكميات الكبيرة والسلاسل." },
+            { title: "دعم فني", body: "تطوير قوائم المشروبات لعملائك، وصفات جاهزة، وتدريب الباريستا، وورش عمل للمجموعات من 20 شخصاً فأكثر." },
+            { title: "مواد تسويقية", body: "صور المنتجات، الكتالوج، بطاقات الوصفات، ومحتوى جاهز للنشر، بالإنجليزية والعربية." },
+            { title: "منتجات بعلامتك", body: "إمكانية بناء علامة خاصة بك على خطوطنا، بدل إعادة بيع العلامة نفسها التي يبيعها غيرك." },
+          ]}
+        />
       </section>
 
       <section>

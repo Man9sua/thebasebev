@@ -2,7 +2,7 @@ import { parseAmount } from "@/lib/digits";
 import { getShopUnitAmount } from "@/lib/shop-payment";
 import { UAE_VAT_MULTIPLIER } from "@/lib/uae-terms";
 
-export const DAYS = 30;
+const DAYS = 30;
 
 export type Unit = "g" | "ml" | "pc";
 
@@ -16,7 +16,7 @@ export type Row = {
 };
 
 type PresetRow = [name: string, price: number, pack: number, unit: Unit, use: number];
-export type PresetBase = { line: string; flavour: string; name: string; grams: number };
+type PresetBase = { line: string; flavour: string; name: string; grams: number };
 type Preset = { base: PresetBase; rest: readonly PresetRow[] };
 
 const BASE_PACK_GRAMS = 500;
@@ -138,10 +138,10 @@ export const T = {
 // cost built on a value we quietly dropped.
 // Above this a number is a slip of the finger, not a café. Twelve nines in a
 // field used to print "AED 4.000000000392e+22" as the cost of a cup.
-export const MAX_AMOUNT = 1_000_000;
+const MAX_AMOUNT = 1_000_000;
 // Waste and commission are shares of one cup and one sale. At 100% commission
 // the price to charge is infinite, so the fields stop short of it.
-export const MAX_PERCENT = 95;
+const MAX_PERCENT = 95;
 
 export function num(value: string | number): number {
   if (typeof value === "number") return Number.isFinite(value) ? value : 0;
@@ -178,7 +178,7 @@ export function lineCost(row: Row): number {
   return num(row.pack) ? (num(row.price) / num(row.pack)) * num(row.use) : 0;
 }
 
-export type CalcInput = {
+type CalcInput = {
   rows: Row[];
   waste: string;
   price: string;

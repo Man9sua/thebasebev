@@ -3,8 +3,8 @@
 // has its own recipe in src/content/products/<sku>.json. Only what the line
 // page states is here; a missing slot stays "Coming soon".
 
-export type LineRecipe = { steps: string[]; yield?: string };
-export type LineRecipes = Partial<Record<"hot" | "iced" | "frappe", LineRecipe>>;
+type LineRecipe = { steps: string[]; yield?: string };
+type LineRecipes = Partial<Record<"hot" | "iced" | "frappe", LineRecipe>>;
 
 export const LINE_RECIPES: Readonly<Record<string, LineRecipes>> = {
   matcha: {

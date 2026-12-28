@@ -351,10 +351,6 @@
   text-transform: uppercase;
 }
 
-.inside {
-  gap: calc(40 * var(--u));
-}
-
 .tabs {
   display: flex;
   gap: 4px;
@@ -388,61 +384,6 @@
 .tab:focus-visible {
   outline: 2px solid var(--pp-ink);
   outline-offset: 2px;
-}
-
-.insideGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: calc(16 * var(--u));
-}
-
-.nutrition {
-  background: #fff;
-  border-radius: calc(24 * var(--u));
-  padding: calc(40 * var(--u));
-  display: flex;
-  flex-direction: column;
-  gap: calc(6 * var(--u));
-}
-
-.nutritionHead {
-  line-height: normal;
-  display: flex;
-  justify-content: space-between;
-  font-size: calc(15 * var(--u));
-  color: var(--pp-muted);
-  padding-bottom: calc(12 * var(--u));
-}
-
-.nutritionRow {
-  display: grid;
-  grid-template-columns: 1fr calc(140 * var(--u)) calc(80 * var(--u));
-  padding: calc(12 * var(--u)) 0;
-  font-size: calc(17 * var(--u));
-  line-height: normal;
-  border-top: 1px solid var(--pp-line);
-}
-
-.nutritionRow > :first-child {
-  font-weight: 600;
-}
-
-.nutritionRow > :last-child {
-  text-align: right;
-  color: var(--pp-muted);
-}
-
-.nutritionNote {
-  font-size: calc(14 * var(--u));
-  line-height: normal;
-  color: var(--pp-muted);
-  padding-top: calc(12 * var(--u));
-}
-
-.insideSide {
-  display: flex;
-  flex-direction: column;
-  gap: calc(16 * var(--u));
 }
 
 .info {
@@ -774,39 +715,6 @@
     line-height: 1.05;
   }
 
-  .inside {
-    gap: 16px;
-  }
-
-  .insideGrid,
-  .insideSide {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .nutrition {
-    border-radius: 18px;
-    padding: 20px;
-    gap: 0;
-  }
-
-  .nutritionHead {
-    font-size: 13px;
-    padding-bottom: 8px;
-  }
-
-  .nutritionRow {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 0;
-    font-size: 15px;
-  }
-
-  .nutritionRow > :last-child {
-    display: none;
-  }
-
   .info,
   .shelf {
     border-radius: 18px;
@@ -899,76 +807,6 @@
     order: 99;
   }
 }
-.nutritionTableTitle {
-  margin: 0 !important;
-  font-size: calc(28 * var(--u));
-  font-weight: var(--tbb-font-weight-subheading) !important;
-  line-height: 1.1 !important;
-  letter-spacing: 0 !important;
-  text-transform: uppercase;
-}
-
-.nutritionFullMobile {
-  gap: 0;
-  border-radius: calc(28 * var(--u));
-  padding: calc(36 * var(--u)) calc(40 * var(--u));
-}
-
-.nutritionFullMobile .nutritionHead {
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: calc(8 * var(--u));
-  padding-bottom: calc(16 * var(--u));
-  border-bottom: 2px solid var(--pp-ink);
-  font-size: calc(13 * var(--u));
-}
-
-.nutritionFullMobile .nutritionRow {
-  grid-template-columns: minmax(0, 1fr) calc(90 * var(--u)) calc(70 * var(--u));
-  gap: calc(12 * var(--u));
-  align-items: baseline;
-  padding-block: calc(var(--nutrition-row-pad, 12) * var(--u));
-  font-size: calc(16 * var(--u));
-}
-
-.nutritionFullMobile .nutritionRow > :nth-child(2) {
-  text-align: right;
-  white-space: nowrap;
-  font-weight: 700;
-}
-
-@media (max-width: 1023px) {
-  .nutritionFullMobile {
-    padding: 18px;
-    border-radius: 18px;
-  }
-
-  .nutritionFullMobile .nutritionHead {
-    gap: 8px;
-    padding-bottom: 12px;
-    font-size: 11px;
-  }
-  .nutritionFullMobile .nutritionRow {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 70px 36px;
-    gap: 8px;
-    font-size: 13px;
-    padding-block: 10px;
-  }
-
-  .nutritionFullMobile .nutritionRow > :last-child {
-    display: block;
-  }
-
-  .nutritionTableTitle {
-    font-size: 22px;
-  }
-
-  .nutritionFullMobile .nutritionNote {
-    font-size: 11px;
-    line-height: 1.4;
-  }
-}
 
 /* ---------- Design V2 (.v2 on the page) ---------- */
 .page { --pp-bg: var(--ds-white); }
@@ -988,8 +826,6 @@ html :global(.tbb) .page .title { text-transform: none !important; font-weight: 
 .page .step, .page .stepDark { background: none; color: var(--pp-ink); border-radius: 0; padding: 24px 20px 0 0; }
 .page .stepDark .stepLabel { color: var(--pp-muted); }
 .page .stepValue { font-size: clamp(28px, 2.6vw, 44px); font-weight: 700; }
-/* Inside the pack: type and thin lines instead of coloured boxes and a black card. */
-.page .insideSide { gap: 0; }
 .page .info, .page .shelf { background: none !important; color: var(--pp-ink); border-radius: 0; padding: 24px 0; border-top: 1px solid var(--ds-line); }
 .page .info :is(span) { color: inherit !important; }
 .page .infoTitle { font-weight: 700; }

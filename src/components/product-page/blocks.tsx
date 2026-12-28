@@ -1,8 +1,6 @@
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import type { CSSProperties, ReactNode } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
-import { faqPage } from "@/lib/structured-data";
-import { NutritionTabs, type NutritionSet } from "./NutritionTabs";
 import { HeroWithFlavours } from "./HeroWithFlavours";
 import styles from "./ProductPage.module.css";
 import { ChevronRight } from "@/components/site/Icons";
@@ -11,7 +9,7 @@ export const cx = (...names: Array<string | false | null | undefined>) => names.
 
 type WithClass = { className?: string; style?: CSSProperties };
 
-export function Responsive({ desktop, mobile }: { desktop: ReactNode; mobile?: ReactNode }) {
+function Responsive({ desktop, mobile }: { desktop: ReactNode; mobile?: ReactNode }) {
   if (mobile === undefined) return <>{desktop}</>;
   return (
     <>
@@ -21,19 +19,7 @@ export function Responsive({ desktop, mobile }: { desktop: ReactNode; mobile?: R
   );
 }
 
-export function OwnFlavourButton({ className }: { className?: string }) {
-  return <FlavourEnquiryLink className={cx("ds-btn-secondary", className)}>My own flavour</FlavourEnquiryLink>;
-}
-
-export function DistributorLink({ className, children = "Find your distributor" }: { className?: string; children?: ReactNode }) {
-  return (
-    <SiteLink href="/find-your-distributor" className={cx(styles.button, styles.outline, className)}>
-      {children}
-    </SiteLink>
-  );
-}
-
-export function FlavourEnquiryLink({ className, children = <>Talk to R&amp;D <ChevronRight className="ds-chevron" /></> }: { className?: string; children?: ReactNode }) {
+function FlavourEnquiryLink({ className, children = <>Talk to R&amp;D <ChevronRight className="ds-chevron" /></> }: { className?: string; children?: ReactNode }) {
   return (
     <SiteLink href="/rnd#rnd-form" className={className ?? styles.textLink}>
       {children}
@@ -74,7 +60,7 @@ export function Hero({ slug, title, lead }: {
 
 // Big figure, small lowercase unit: "30" + "sec", "18" + "months". Text values ("No whisk")
 // stay as words in sentence case.
-export function Figure({ value }: { value: ReactNode }) {
+function Figure({ value }: { value: ReactNode }) {
   if (typeof value !== "string") return <>{value}</>;
   const match = /^(\d[\d.,+]*)(?:\s*([A-Za-z°%][A-Za-z°% ]*))?$/.exec(value.trim());
   if (!match) return <>{value}</>;
@@ -83,7 +69,7 @@ export function Figure({ value }: { value: ReactNode }) {
   return <>{number}{unit !== undefined && <span className={styles.figureUnit}>{"\u00a0"}{unit.toLowerCase().replace(/^°c$/, "°C")}</span>}</>;
 }
 
-export type Stat = { value: ReactNode; label: ReactNode };
+type Stat = { value: ReactNode; label: ReactNode };
 
 export function Stats({ items, columns = 3, className }: { items: Stat[]; columns?: number; className?: string }) {
   return (
@@ -98,114 +84,8 @@ export function Stats({ items, columns = 3, className }: { items: Stat[]; column
   );
 }
 
-export type Tile = { src: string; srcSet?: string; alt: string; name?: string; href?: string };
 
-export type Step = { label: ReactNode; value: ReactNode; dark?: boolean };
-
-export function Steps({ items, columns, className }: { items: Step[]; columns?: number; className?: string }) {
-  return (
-    <div className={cx(styles.steps, className)} style={{ "--cols": columns ?? items.length } as CSSProperties}>
-      {items.map((step, i) => (
-        <div key={i} className={cx(styles.step, step.dark && styles.stepDark)}>
-          <span className={styles.stepLabel}>{step.label}</span>
-          <span className={styles.stepValue}><Figure value={step.value} /></span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export type { NutritionSet };
-
-export function Info({
-  title,
-  text,
-  mobile,
-  background,
-  titleColor,
-  textColor,
-}: {
-  title: ReactNode;
-  text: ReactNode;
-  mobile?: ReactNode;
-  background: string;
-  titleColor: string;
-  textColor: string;
-}) {
-  return (
-    <div className={styles.info} style={{ background }}>
-      <span className={cx(styles.infoTitle, mobile !== undefined && styles.desktopOnly)} style={{ color: titleColor }}>
-        {title}
-      </span>
-      <span className={cx(styles.infoText, mobile !== undefined && styles.desktopOnly)} style={{ color: textColor }}>
-        {text}
-      </span>
-      {mobile !== undefined && (
-        <span className={cx(styles.infoMobile, styles.mobileOnly)} style={{ color: textColor }}>
-          {mobile}
-        </span>
-      )}
-    </div>
-  );
-}
-
-export function Shelf({
-  value,
-  text,
-  mobileText,
-  certifications,
-  specHref,
-  className,
-}: {
-  value: ReactNode;
-  text: ReactNode;
-  mobileText?: ReactNode;
-  certifications?: ReactNode;
-  specHref?: string;
-  className?: string;
-}) {
-  return (
-    <div className={cx(styles.shelf, className)}>
-      <span className={styles.shelfValue}><Figure value={value} /></span>
-      <span className={styles.shelfText}>
-        <Responsive desktop={text} mobile={mobileText} />
-      </span>
-      {certifications && <span className={cx(styles.shelfCerts, styles.desktopOnly)}>{certifications}</span>}
-      {specHref && (
-        <a href={specHref} className={cx(styles.textLink, styles.desktopOnly)}>
-          Download specification (PDF) <ChevronRight className="ds-chevron" />
-        </a>
-      )}
-    </div>
-  );
-}
-
-export function Inside({
-  sets,
-  side,
-  className,
-  title = "Inside the pack",
-  tableTitle,
-  fullMobile,
-}: {
-  sets: NutritionSet[];
-  side: ReactNode;
-  className?: string;
-  title?: ReactNode;
-  tableTitle?: string;
-  fullMobile?: boolean;
-}) {
-  return (
-    <NutritionTabs title={title} sets={sets} side={side} className={className} tableTitle={tableTitle} fullMobile={fullMobile} />
-  );
-}
-
-export type Question = { q: ReactNode; a: ReactNode };
-
-export function FaqSchema({ items }: { items: Question[] }) {
-  if (!items.every((item) => typeof item.q === "string" && typeof item.a === "string")) return null;
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqPage(items as { q: string; a: string }[]) }} />;
-}
+type Question = { q: ReactNode; a: ReactNode };
 
 // Line pages use the site-wide questions block; the left column carries one text link.
 export function Faq({

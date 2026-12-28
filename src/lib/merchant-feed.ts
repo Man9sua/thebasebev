@@ -30,7 +30,7 @@ function absolute(href: string) {
   return `${SITE_ORIGIN}${publicPath(href)}`;
 }
 
-export function feedEligible(page: SkuPage) {
+function feedEligible(page: SkuPage) {
   return page.feedReady && page.unitAmount !== null;
 }
 

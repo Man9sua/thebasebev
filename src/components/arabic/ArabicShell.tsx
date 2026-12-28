@@ -90,4 +90,18 @@ export function ArabicShell({
   );
 }
 
+// The card grid every Arabic page uses for its short "what we offer" lists.
+export function ArabicCards({ items }: { items: readonly { title: string; body: React.ReactNode }[] }) {
+  return (
+    <div className={styles.cards}>
+      {items.map((item) => (
+        <article key={item.title} className={styles.card}>
+          <h3 className={styles.h3}>{item.title}</h3>
+          <p className={styles.p}>{item.body}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export { styles as arabicStyles };

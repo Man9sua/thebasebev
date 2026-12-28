@@ -2,7 +2,7 @@
 // Doses are copied from the sheet as they stand. A recipe the sheet marks "Check", one that names
 // another company's brand, one with no cup size or no amount of ice, or one whose list and method
 // disagree is left out until the lab confirms it.
-export type SignatureRecipe = {
+type SignatureRecipe = {
   name: string;
   /** Product line of the base. */
   line: string;

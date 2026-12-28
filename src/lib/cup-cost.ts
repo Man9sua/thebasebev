@@ -2,7 +2,7 @@ import { formatShopMoney, withVat } from "./shop-payment";
 import { skuPageFor, type SkuPage } from "./sku-pages";
 
 /** The base for one serving, in fils: counted from the pack price without VAT, and the same serving with VAT. */
-export type CupPrice = { exVat: number; inclVat: number };
+type CupPrice = { exVat: number; inclVat: number };
 
 /** The price list keeps pack prices without VAT. Each figure is rounded half up to the fils. */
 export function cupPrice(unitAmount: number, cups: number): CupPrice {

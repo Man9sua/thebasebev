@@ -8,7 +8,7 @@ import { getShopUnitAmount } from "./shop-payment";
 // It carries codes and quantities only. Prices always come from today's price
 // list, so a link cannot promise an old price or invent a new one.
 
-export const ORDER_PARAM = "order";
+const ORDER_PARAM = "order";
 // A typo in a link must not turn into a truckload at the checkout, but a pallet
 // is 1,080 packs and the product page offers one, so the limit sits above that.
 export const ORDER_LINK_MAX_QUANTITY = 9_999;
