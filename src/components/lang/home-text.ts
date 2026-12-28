@@ -20,7 +20,7 @@ export const HOME_BUSINESS = [
 export const HOME_FAQ = [
   // One answer about the minimum order for every page and every language.
   SITE_FACTS.minimumOrderFaq,
-  { q: "Are your products certified?", a: "Yes. Products are Halal, HACCP and ISO 22000 certified." },
+  { q: "Are your products certified?", a: "Yes. Products are Halal, HACCP, ISO 22000 and BRCGS certified." },
   { q: "How much is delivery in the UAE?", a: `${UAE_DELIVERY_FEE_LABEL} per order anywhere in the UAE. Free when the products in your order come to ${UAE_FREE_DELIVERY_FROM_LABEL} or more.` },
   { q: "Do you deliver outside the UAE?", a: "Online orders are delivered in the UAE only. In other countries you can buy from our distributors." },
 ];
