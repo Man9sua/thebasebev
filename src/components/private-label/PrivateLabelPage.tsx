@@ -85,8 +85,8 @@ export function PrivateLabelPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
 
       <section className={styles.section} id="batch" aria-labelledby="pl-batch">
         <div className={styles.head}>
-          <h2 id="pl-batch">{t("Do you need your own flavour yet?")}</h2>
-          <p>{t("There is a smaller step before it: our ready base in your pack. Count how long each order will last you.")}</p>
+          <h2 id="pl-batch">{t("How long will your first order last?")}</h2>
+          <p>{t("The first order is 300 pouches of one flavour, for our base and for your own. Count how many days they last you.")}</p>
         </div>
         <BatchCheck route={t.href(ROUTE)} samples={t.href("/request-samples")} text={batchText(t)} />
       </section>
@@ -94,7 +94,7 @@ export function PrivateLabelPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
       <section className={styles.section} id="packs" aria-labelledby="pl-packs">
         <div className={styles.head}>
           <h2 id="pl-packs">{t("Your pack: sizes and first order")}</h2>
-          <p>{t("For our ready bases under your brand. The quantity is for one flavour.")}</p>
+          <p>{t("For our bases and for a new flavour under your brand. The quantity is for one flavour.")}</p>
         </div>
         <div className={styles.table}>
           <table>

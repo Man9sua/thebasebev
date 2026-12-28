@@ -1,10 +1,9 @@
-// Three ways to start, from the smallest first order to the biggest.
-// 300 pouches is the smallest run in a client's pack, whatever the pouch holds. 500 kg is the smallest batch of a new flavour.
+// Two ways to start: ready bases from one pack, or 300 pouches of one flavour in your pack.
+// 300 pouches is the smallest run in a client's pack, whatever the pouch holds, for our base and for a new flavour alike.
 export const PACK_POUCHES = 300;
 // Pouch and doypack sizes from the "Your pack" table, in grams.
 export const PACK_SIZES = [50, 100, 150, 500, 750, 1000] as const;
 export const DEFAULT_PACK_GRAMS = 500;
-export const FLAVOUR_KG = 500;
 const DAYS_IN_MONTH = 365 / 12;
 // Half of the 18 months of shelf life: the rest is freight, storage and slow months.
 const COMFORTABLE_MONTHS = 9;
@@ -27,9 +26,8 @@ export function batchFor(outlets: number, cupsPerDay: number, doseGrams: number,
     return { kg: grams / 1000, cups: Math.floor(grams / doseGrams), days, months: days / DAYS_IN_MONTH };
   };
   const pack = run(PACK_POUCHES * packGrams);
-  const flavour = run(FLAVOUR_KG * 1000);
-  const advice = flavour.months <= COMFORTABLE_MONTHS ? "flavour" : pack.months <= COMFORTABLE_MONTHS ? "pack" : "ready";
-  return { perDay, pack, flavour, advice } as const;
+  const advice = pack.months <= COMFORTABLE_MONTHS ? "pack" : "ready";
+  return { perDay, pack, advice } as const;
 }
 
 const IN_ENGLISH = { day: "{n} day", days: "{n} days", months: "{n} months" };

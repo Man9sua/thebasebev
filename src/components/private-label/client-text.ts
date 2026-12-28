@@ -1,5 +1,5 @@
 import type { Translator } from "@/i18n/translate";
-import { BATCH_DRINKS, FLAVOUR_KG, PACK_POUCHES, PACK_SIZES, packLabel } from "./batch";
+import { BATCH_DRINKS, PACK_POUCHES, PACK_SIZES, packLabel } from "./batch";
 
 // The calculator and the form run in the browser. They get ready words, so the dictionaries stay on the server.
 export const batchText = (t: Translator) => ({
@@ -13,11 +13,9 @@ export const batchText = (t: Translator) => ({
   pack: t("Our base in your pack, {n} pouches", { n: PACK_POUCHES }),
   // {size} and {kg} are filled in the browser, when the visitor picks a pack.
   assumed: t("Calculated for {n} pouches of {size} ({kg} kg)", { n: PACK_POUCHES }),
-  flavour: t("Your own flavour, {n} kg", { n: FLAVOUR_KG }),
   lasts: { day: t("lasts {n} day"), days: t("lasts {n} days"), months: t("lasts {n} months") },
   advice: {
-    flavour: { title: t("Your own flavour makes sense"), text: t("You sell a batch well within its 18 months of shelf life.") },
-    pack: { title: t("Start with our base in your pack"), text: t("The taste is ready, the pack is yours. Your own flavour comes when sales grow.") },
+    pack: { title: t("Your own pack makes sense"), text: t("You sell 300 pouches well within their 18 months of shelf life. Take our base, or ask the lab for your own flavour from the same 300 pouches.") },
     ready: { title: t("Start with ready bases"), text: t("Order from one pack and make the drink yours with the recipe.") },
   },
   samples: t("Get free samples"),

@@ -34,7 +34,6 @@ export function BatchCheck({ route, samples, text }: { route: string; samples: s
         <p>{text.sell.replace("{n}", whole(result.perDay))}</p>
         <dl className={styles.lasts}>
           <div><dt>{text.pack}</dt><dd>{duration(result.pack, text.lasts)}</dd></div>
-          <div><dt>{text.flavour}</dt><dd>{duration(result.flavour, text.lasts)}</dd></div>
         </dl>
         <p className={styles.assumed}>{text.assumed.replace("{size}", size.name).replace("{kg}", whole(result.pack.kg))}</p>
         <h3>{advice.title}</h3>

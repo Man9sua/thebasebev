@@ -19,14 +19,15 @@ export const SITE_FACTS = {
   distributorCountries: 17,
   distributorCountriesLabel: "distributors in 17 countries",
 
-  // Catalogue products: no minimum. A minimum applies only to new products we develop for a client.
+  // Catalogue products: no minimum. Under the client's brand the minimum depends on the pack (PACKS on /private-labeling),
+  // the same for our base and for a new flavour: 300 doypacks of 500 g are 150 kg.
   minimumOrder: "Order from one pack",
-  newProductMinimum: "Minimum order 500 kg per new product",
-  newProductMinimumShort: "500 kg per new product",
+  newProductMinimum: "Minimum order from 300 doypacks per flavour, about 150 kg in 500 g packs",
+  newProductMinimumShort: "From 300 doypacks per flavour",
   // The one answer to "What is the minimum order?" on every page. Edit it here, never in a page.
   minimumOrderFaq: {
     q: "What is the minimum order?",
-    a: "Catalogue products ship from one pack. Our base in your pack: from 300 pouches per flavour with your sticker. A new flavour made only for you: from 500 kg.",
+    a: "Catalogue products ship from one pack. Under your brand, our base or a new flavour: from 300 doypacks per flavour with your sticker (about 150 kg in 500 g packs), 20,000 sachets, 500 to 3,000 tins or 100 kg of sticks.",
   },
   annualProduction: "3,000 tons annual production",
   annualProductionValue: "3,000 tons",

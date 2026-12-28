@@ -44,7 +44,7 @@ const START = [
 
 const FAQ = [
   { q: "Can we start with one outlet?", a: `Yes. ${SITE_FACTS.minimumOrder}, so a test does not need a contract or a large stock.` },
-  { q: "Can the taste be only ours?", a: "Yes. The lab makes a flavour for you from 500 kg, and the formula belongs to you after you approve it." },
+  { q: "Can the taste be only ours?", a: "Yes. The lab makes a flavour for you from 300 doypacks, about 150 kg in 500 g packs, and the formula belongs to you after you approve it." },
   { q: "Will it work with our milk and machines?", a: "We test the drink with your milk, cups and equipment. Milk-based lines also work with plant milk, but most bases contain milk protein, so check the specification for allergens." },
   { q: "Which documents does our quality team get?", a: `A specification for every product with ingredients, allergens, nutrition and storage, and ${SITE_FACTS.certificates.join(", ")} certificates. Export shipments add a certificate of origin, invoice and packing list.` },
   { q: "Do you train our bar team?", a: "Yes. We train your team in groups from 20 people and give you recipe cards for every drink. A matcha latte from our base takes about 30 seconds." },
