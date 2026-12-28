@@ -859,5 +859,4 @@ html :global(.tbb) .page .title { text-transform: none !important; font-weight: 
 .textLinks a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Frosted cards (line and product pages) */
-.page { background: var(--frost-page) !important; }
 .stat, .step, .ownFlavour, .faqItem { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }

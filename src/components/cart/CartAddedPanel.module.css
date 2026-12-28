@@ -30,3 +30,6 @@ html :global(.tbb) .title, .title { margin: 0 !important; font-size: 22px !impor
 .delivery strong { color: var(--ds-ink); font-weight: 700; }
 .track { height: 6px; border-radius: 999px; background: var(--ds-cream); overflow: hidden; }
 .track span { display: block; height: 100%; border-radius: inherit; background: var(--ds-ink); transition: width 400ms cubic-bezier(0.45, 0, 0.55, 1); }
+
+/* Glass sheet */
+.panel { background: rgba(255, 255, 255, .86) !important; -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); }
