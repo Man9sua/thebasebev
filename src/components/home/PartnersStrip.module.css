@@ -1,5 +1,5 @@
 .partners {
-  padding: 48px 0 56px;
+  padding: 48px 0 32px;
   background: #161616;
   overflow: hidden;
 }
@@ -22,7 +22,7 @@ html :global(.tbb) .sub {
 .strip {
   display: grid;
   justify-items: center;
-  gap: 24px;
+  gap: 12px;
 }
 
 .viewport {
