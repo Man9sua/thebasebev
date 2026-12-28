@@ -405,6 +405,813 @@
       }
     },
     {
+      "uid": "tbe9a52045",
+      "path": "/tpost/tbe9a52045-chai-latte-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tbe9a52045-chai-latte-recipe",
+      "title": "Chai Latte Recipe",
+      "excerpt": "Chai latte recipe for cafés: 25 g Chai Latte base and 150 ml hot milk or water in an 8 oz cup, ready in 40 seconds. Karak, masala and saffron versions.",
+      "published": "2026-12-28",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-chai-latte.webp",
+        "width": 578,
+        "height": 944,
+        "alt": "A chai latte with milk foam, cinnamon and star anise in a clear glass"
+      },
+      "card": {
+        "src": "/images/blog/chai-latte-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A chai latte is spiced black tea with milk. Brewed from leaves it takes 5 to 8 minutes, a pot and someone watching it. From a base it is one dose and one stir: 25 g and 150 ml, 40 seconds a cup, the same taste from the first barista to the last."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Chai Latte"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Chai Latte Karak, 8 oz",
+          "sections": [
+            {
+              "title": "Chai Latte Karak, 8 oz",
+              "rows": [
+                {
+                  "name": "Chai Latte Karak base",
+                  "amount": "25 g"
+                },
+                {
+                  "name": "Hot water or milk",
+                  "amount": "150 ml"
+                }
+              ]
+            },
+            {
+              "title": "Garnish",
+              "rows": [
+                {
+                  "name": "Crushed cardamom pods",
+                  "amount": "a pinch"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Put 25 g of Chai Latte Karak in the pitcher."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Add 150 ml of hot water and stir until it dissolves, or steam it with 150 ml of milk."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour into an 8 oz cup, leaving 10 to 20 ml of headroom."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Finish with crushed cardamom."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Karak is made for water: the base already holds the milk and sugar, so hot water gives the classic Gulf karak and milk gives a richer latte. Masala is made for milk: steam 25 g with milk and dust the top with cinnamon."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Three bases, one dose"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Karak: cardamom forward, the tea people drink at the counter in the UAE. Water or milk."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Masala: cardamom, ginger, cinnamon and cloves. Best with milk."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Karak Saffron: karak with saffron, for a premium line on the menu. Water or milk."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "All three take 25 g for 150 ml, so the bar keeps one scoop and one card for the whole chai section."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Flavours that work with chai"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Our pairing list for chai: vanilla, honey, date, saffron, cardamom and white chocolate. Keep it to two accents in one drink. A date chai with honey sells in Ramadan, a white chocolate chai sells in winter, and both start from the same 25 g."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means for the bar"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "One 500 g pouch makes 20 cups at 25 g."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Karak works out to about AED 1.97 a cup before VAT, masala to about AED 1.92."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "No tea leaves, no strainer, no pot on the stove: the station is a pitcher and a steam wand."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "The base keeps 18 months dry, so slow days waste nothing."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Chai Latte Karak",
+              "href": "/chai-latte/chai-latte-karak-500g"
+            },
+            {
+              "type": "text",
+              "text": ": cardamom karak, 25 g with 150 ml hot water or milk."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Chai Latte Masala",
+              "href": "/chai-latte/chai-latte-masala-500g"
+            },
+            {
+              "type": "text",
+              "text": ": cardamom, ginger, cinnamon and clove chai, 25 g with 150 ml milk."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "What is the difference between a chai latte and karak?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Karak is strong, sweet tea with milk and cardamom, the way it is drunk in the Gulf. A chai latte is the café version with steamed milk. With a base, the same pouch makes both."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I make a chai latte with oat milk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Keep 25 g of base and steam it with 150 ml of oat or almond milk."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does chai latte have coffee in it?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "No. It is tea and spices. Add a 20 ml shot of espresso and it becomes a dirty chai."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Get free samples of Chai Latte Karak and Masala, or taste them at our Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "chai-latte",
+          "flavor": "Karak"
+        },
+        {
+          "slug": "chai-latte",
+          "flavor": "Masala"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Put 25 g of Chai Latte Karak in the pitcher.",
+          "Add 150 ml of hot water and stir until it dissolves, or steam it with 150 ml of milk.",
+          "Pour into an 8 oz cup, leaving 10 to 20 ml of headroom.",
+          "Finish with crushed cardamom."
+        ]
+      },
+      "faq": [
+        {
+          "q": "What is the difference between a chai latte and karak?",
+          "a": "Karak is strong, sweet tea with milk and cardamom, the way it is drunk in the Gulf. A chai latte is the café version with steamed milk. With a base, the same pouch makes both."
+        },
+        {
+          "q": "Can I make a chai latte with oat milk?",
+          "a": "Yes. Keep 25 g of base and steam it with 150 ml of oat or almond milk."
+        },
+        {
+          "q": "Does chai latte have coffee in it?",
+          "a": "No. It is tea and spices. Add a 20 ml shot of espresso and it becomes a dirty chai."
+        }
+      ],
+      "bodyText": "A chai latte is spiced black tea with milk. Brewed from leaves it takes 5 to 8 minutes, a pot and someone watching it. From a base it is one dose and one stir: 25 g and 150 ml, 40 seconds a cup, the same taste from the first barista to the last.\n\nChai Latte\n\nChai Latte Karak, 8 oz\nChai Latte Karak base 25 g\nHot water or milk 150 ml\nGarnish\nCrushed cardamom pods a pinch\n\nPut 25 g of Chai Latte Karak in the pitcher.\nAdd 150 ml of hot water and stir until it dissolves, or steam it with 150 ml of milk.\nPour into an 8 oz cup, leaving 10 to 20 ml of headroom.\nFinish with crushed cardamom.\n\nKarak is made for water: the base already holds the milk and sugar, so hot water gives the classic Gulf karak and milk gives a richer latte. Masala is made for milk: steam 25 g with milk and dust the top with cinnamon.\n\nThree bases, one dose\n\nKarak: cardamom forward, the tea people drink at the counter in the UAE. Water or milk.\nMasala: cardamom, ginger, cinnamon and cloves. Best with milk.\nKarak Saffron: karak with saffron, for a premium line on the menu. Water or milk.\n\nAll three take 25 g for 150 ml, so the bar keeps one scoop and one card for the whole chai section.\n\nFlavours that work with chai\n\nOur pairing list for chai: vanilla, honey, date, saffron, cardamom and white chocolate. Keep it to two accents in one drink. A date chai with honey sells in Ramadan, a white chocolate chai sells in winter, and both start from the same 25 g.\n\nWhat it means for the bar\n\nOne 500 g pouch makes 20 cups at 25 g.\nKarak works out to about AED 1.97 a cup before VAT, masala to about AED 1.92.\nNo tea leaves, no strainer, no pot on the stove: the station is a pitcher and a steam wand.\nThe base keeps 18 months dry, so slow days waste nothing.\n\nProducts in this recipe\n\nChai Latte Karak: cardamom karak, 25 g with 150 ml hot water or milk.\n\nChai Latte Masala: cardamom, ginger, cinnamon and clove chai, 25 g with 150 ml milk.\n\nFAQ\n\nWhat is the difference between a chai latte and karak?\n\nKarak is strong, sweet tea with milk and cardamom, the way it is drunk in the Gulf. A chai latte is the café version with steamed milk. With a base, the same pouch makes both.\n\nCan I make a chai latte with oat milk?\n\nYes. Keep 25 g of base and steam it with 150 ml of oat or almond milk.\n\nDoes chai latte have coffee in it?\n\nNo. It is tea and spices. Add a 20 ml shot of espresso and it becomes a dirty chai.\n\nGet free samples of Chai Latte Karak and Masala, or taste them at our Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 2,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "033bc3a243c5133a3d5eb9906d345fd673b3a5e17e8e98f58130498e8e939f8a",
+      "seo": {
+        "title": "Chai Latte Recipe: 25 g Base, 150 ml Milk, 40 Seconds",
+        "description": "Chai latte recipe for cafés: 25 g base and 150 ml milk or water in an 8 oz cup, 40 seconds. Karak and masala doses, cost per cup about AED 1.97.",
+        "canonical": "https://thebasebev.com/tpost/tbe9a52045-chai-latte-recipe",
+        "openGraphTitle": "Chai Latte Recipe: 25 g Base, 150 ml Milk, 40 Seconds",
+        "openGraphDescription": "Chai latte recipe for cafés: 25 g base and 150 ml milk or water in an 8 oz cup, 40 seconds. Karak and masala doses, cost per cup about AED 1.97.",
+        "openGraphImage": "https://thebasebev.com/images/glass-chai-latte.webp"
+      }
+    },
+    {
+      "uid": "tb3fd2a939",
+      "path": "/tpost/tb3fd2a939-matcha-bubble-tea-recipe-cafes",
+      "sourceUrl": "https://thebasebev.com/tpost/tb3fd2a939-matcha-bubble-tea-recipe-cafes",
+      "title": "Matcha Bubble Tea Recipe for Cafés",
+      "excerpt": "Matcha bubble tea recipe for cafés: 80 g tapioca, 5 g pure matcha, 150 ml milk and 35 ml cane syrup in a 500 ml cup, topped with 70 g cheese foam.",
+      "published": "2026-12-28",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-matcha.webp",
+        "width": 655,
+        "height": 1069,
+        "alt": "Iced matcha milk with a cheese foam cap in a clear glass"
+      },
+      "card": {
+        "src": "/images/blog/matcha-bubble-tea-recipe-cafes-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Matcha bubble tea is shaken matcha milk over ice and tapioca pearls, with a salty cheese foam on top. It is the easiest bubble tea to add if the bar already sells matcha: no tea brewing, one shaker, one minute a cup. Here is the card we use for a 500 ml cup."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Matcha Bubble Tea"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Matcha Bubble Tea, 500 ml",
+          "sections": [
+            {
+              "title": "Matcha Bubble Tea, 500 ml",
+              "rows": [
+                {
+                  "name": "Tapioca pearls, cooked",
+                  "amount": "80 g"
+                },
+                {
+                  "name": "Pure matcha powder",
+                  "amount": "5 g"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "150 ml"
+                },
+                {
+                  "name": "Cane sugar syrup",
+                  "amount": "35 ml"
+                },
+                {
+                  "name": "Ice",
+                  "amount": "2/3 of the cup"
+                },
+                {
+                  "name": "Cheese foam",
+                  "amount": "70 g"
+                }
+              ]
+            },
+            {
+              "title": "Tapioca pearls (batch)",
+              "rows": [
+                {
+                  "name": "Tapioca pearls, dry",
+                  "amount": "500 g"
+                },
+                {
+                  "name": "Water",
+                  "amount": "3 l"
+                },
+                {
+                  "name": "Cane sugar syrup",
+                  "amount": "250 g"
+                },
+                {
+                  "name": "Cold water",
+                  "amount": "150 ml"
+                }
+              ]
+            },
+            {
+              "title": "Cheese foam (batch, 500 g)",
+              "rows": [
+                {
+                  "name": "Cream cheese",
+                  "amount": "150 g"
+                },
+                {
+                  "name": "Cream 33%",
+                  "amount": "300 ml"
+                },
+                {
+                  "name": "Icing sugar",
+                  "amount": "70 g"
+                },
+                {
+                  "name": "Salt",
+                  "amount": "4 g"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Bring 3 l of water to the boil, add the dry pearls, wait until they float and cook 25 minutes."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Drain, leaving 100 to 150 ml of the water, add 250 g of cane syrup and simmer 10 minutes. Keep at 5 to 6°C."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "For the foam, whip the cream cheese, cream, icing sugar and salt for about 2 minutes, then rest it 30 minutes in the fridge."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Put 80 g of pearls in the cup and coat the walls with cane sugar."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Shake 150 ml of milk, 5 g of matcha and 35 ml of cane syrup until smooth. Fill the cup 2/3 with ice and pour."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Top with 70 g of cheese foam."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Three cup sizes"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "350 ml: tapioca 50 g, matcha 4 g, milk 100 ml, cane syrup 25 ml, foam 70 g."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "500 ml: tapioca 80 g, matcha 5 g, milk 150 ml, cane syrup 35 ml, foam 70 g."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "650 ml: tapioca 100 g, matcha 6 g, milk 200 ml, cane syrup 45 ml, foam 70 g."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The foam stays at 70 g in every size, so the cap looks the same across the menu and the barista does not switch scoops."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Faster foam and sweeter matcha"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Scratch cheese foam needs cream cheese, a mixer and a fridge for 30 minutes. Cold Foam Classic Cheese Cream replaces it: 50 g of base whipped with 250 ml of milk, ratio 1 to 5, with a hand frother or an aerating blender. It holds its shape on a cold drink the same way."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Pure matcha keeps the bar in control of sweetness, which is why the card has cane syrup. If you would rather skip the syrup bottle, Matcha Classic base already carries the sugar and milk solids. Reduce or drop the cane syrup and taste before you set the dose."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means for the bar"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "One 500 g pouch of pure matcha makes 100 cups at 5 g, about AED 1.79 of matcha a cup before VAT."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cooked pearls go into a closed container at 5 to 6°C, and the foam too, so both are ready at opening."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "The same pearls, foam and ice work for chai, taro or mango bubble tea, so a second flavour costs one new base."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Pure Matcha",
+              "href": "/matcha/matcha-pure-500g"
+            },
+            {
+              "type": "text",
+              "text": ": green tea powder with only matcha inside, 4 to 6 g a cup."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Cold Foam Classic Cheese Cream",
+              "href": "/cold-foam/cold-foam-classic-cheese-cream-500g"
+            },
+            {
+              "type": "text",
+              "text": ": salty cheese cream cap, 50 g with 250 ml milk, no cream cheese to prep."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "How much tapioca goes in one bubble tea?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "80 g of cooked pearls in a 500 ml cup, 50 g in 350 ml and 100 g in 650 ml."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I make it with oat milk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Keep the same 150 ml and shake it with the matcha and syrup. Oat milk gives a thicker body under the foam."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I use a matcha base instead of pure matcha?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Matcha Classic base is already sweet, so cut the 35 ml of cane syrup down or leave it out, then taste before you fix the dose."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Get free samples of Pure Matcha and Cold Foam Classic Cheese Cream, or taste them at our Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "matcha",
+          "flavor": "Pure"
+        },
+        {
+          "slug": "topping",
+          "flavor": "Classic Cheese Cream"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Bring 3 l of water to the boil, add the dry pearls, wait until they float and cook 25 minutes.",
+          "Drain, leaving 100 to 150 ml of the water, add 250 g of cane syrup and simmer 10 minutes. Keep at 5 to 6°C.",
+          "For the foam, whip the cream cheese, cream, icing sugar and salt for about 2 minutes, then rest it 30 minutes in the fridge.",
+          "Put 80 g of pearls in the cup and coat the walls with cane sugar.",
+          "Shake 150 ml of milk, 5 g of matcha and 35 ml of cane syrup until smooth. Fill the cup 2/3 with ice and pour.",
+          "Top with 70 g of cheese foam."
+        ]
+      },
+      "faq": [
+        {
+          "q": "How much tapioca goes in one bubble tea?",
+          "a": "80 g of cooked pearls in a 500 ml cup, 50 g in 350 ml and 100 g in 650 ml."
+        },
+        {
+          "q": "Can I make it with oat milk?",
+          "a": "Yes. Keep the same 150 ml and shake it with the matcha and syrup. Oat milk gives a thicker body under the foam."
+        },
+        {
+          "q": "Can I use a matcha base instead of pure matcha?",
+          "a": "Yes. Matcha Classic base is already sweet, so cut the 35 ml of cane syrup down or leave it out, then taste before you fix the dose."
+        }
+      ],
+      "bodyText": "Matcha bubble tea is shaken matcha milk over ice and tapioca pearls, with a salty cheese foam on top. It is the easiest bubble tea to add if the bar already sells matcha: no tea brewing, one shaker, one minute a cup. Here is the card we use for a 500 ml cup.\n\nMatcha Bubble Tea\n\nMatcha Bubble Tea, 500 ml\nTapioca pearls, cooked 80 g\nPure matcha powder 5 g\nMilk 150 ml\nCane sugar syrup 35 ml\nIce 2/3 of the cup\nCheese foam 70 g\nTapioca pearls (batch)\nTapioca pearls, dry 500 g\nWater 3 l\nCane sugar syrup 250 g\nCold water 150 ml\nCheese foam (batch, 500 g)\nCream cheese 150 g\nCream 33% 300 ml\nIcing sugar 70 g\nSalt 4 g\n\nBring 3 l of water to the boil, add the dry pearls, wait until they float and cook 25 minutes.\nDrain, leaving 100 to 150 ml of the water, add 250 g of cane syrup and simmer 10 minutes. Keep at 5 to 6°C.\nFor the foam, whip the cream cheese, cream, icing sugar and salt for about 2 minutes, then rest it 30 minutes in the fridge.\nPut 80 g of pearls in the cup and coat the walls with cane sugar.\nShake 150 ml of milk, 5 g of matcha and 35 ml of cane syrup until smooth. Fill the cup 2/3 with ice and pour.\nTop with 70 g of cheese foam.\n\nThree cup sizes\n\n350 ml: tapioca 50 g, matcha 4 g, milk 100 ml, cane syrup 25 ml, foam 70 g.\n500 ml: tapioca 80 g, matcha 5 g, milk 150 ml, cane syrup 35 ml, foam 70 g.\n650 ml: tapioca 100 g, matcha 6 g, milk 200 ml, cane syrup 45 ml, foam 70 g.\n\nThe foam stays at 70 g in every size, so the cap looks the same across the menu and the barista does not switch scoops.\n\nFaster foam and sweeter matcha\n\nScratch cheese foam needs cream cheese, a mixer and a fridge for 30 minutes. Cold Foam Classic Cheese Cream replaces it: 50 g of base whipped with 250 ml of milk, ratio 1 to 5, with a hand frother or an aerating blender. It holds its shape on a cold drink the same way.\n\nPure matcha keeps the bar in control of sweetness, which is why the card has cane syrup. If you would rather skip the syrup bottle, Matcha Classic base already carries the sugar and milk solids. Reduce or drop the cane syrup and taste before you set the dose.\n\nWhat it means for the bar\n\nOne 500 g pouch of pure matcha makes 100 cups at 5 g, about AED 1.79 of matcha a cup before VAT.\nCooked pearls go into a closed container at 5 to 6°C, and the foam too, so both are ready at opening.\nThe same pearls, foam and ice work for chai, taro or mango bubble tea, so a second flavour costs one new base.\n\nProducts in this recipe\n\nPure Matcha: green tea powder with only matcha inside, 4 to 6 g a cup.\n\nCold Foam Classic Cheese Cream: salty cheese cream cap, 50 g with 250 ml milk, no cream cheese to prep.\n\nFAQ\n\nHow much tapioca goes in one bubble tea?\n\n80 g of cooked pearls in a 500 ml cup, 50 g in 350 ml and 100 g in 650 ml.\n\nCan I make it with oat milk?\n\nYes. Keep the same 150 ml and shake it with the matcha and syrup. Oat milk gives a thicker body under the foam.\n\nCan I use a matcha base instead of pure matcha?\n\nYes. Matcha Classic base is already sweet, so cut the 35 ml of cane syrup down or leave it out, then taste before you fix the dose.\n\nGet free samples of Pure Matcha and Cold Foam Classic Cheese Cream, or taste them at our Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 3,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "5d559d11e5560efd586f6cabcf32f28ddee12ecc0e1782cf61a7c360e26067b4",
+      "seo": {
+        "title": "Matcha Bubble Tea Recipe: 350, 500 and 650 ml Doses",
+        "description": "Matcha bubble tea recipe for cafés: 5 g pure matcha, 150 ml milk, 80 g tapioca and 70 g cheese foam in a 500 ml cup. Doses for 3 cup sizes.",
+        "canonical": "https://thebasebev.com/tpost/tb3fd2a939-matcha-bubble-tea-recipe-cafes",
+        "openGraphTitle": "Matcha Bubble Tea Recipe: 350, 500 and 650 ml Doses",
+        "openGraphDescription": "Matcha bubble tea recipe for cafés: 5 g pure matcha, 150 ml milk, 80 g tapioca and 70 g cheese foam in a 500 ml cup. Doses for 3 cup sizes.",
+        "openGraphImage": "https://thebasebev.com/images/glass-matcha.webp"
+      }
+    },
+    {
       "uid": "tb363c1071",
       "path": "/tpost/tb363c1071-cafe-drink-trends-2027",
       "sourceUrl": "https://thebasebev.com/tpost/tb363c1071-cafe-drink-trends-2027",
