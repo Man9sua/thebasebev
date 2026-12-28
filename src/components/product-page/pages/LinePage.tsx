@@ -252,6 +252,30 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
         )}
       </section>
 
+      {data.bulk && !saudi && (
+        <section className={styles.section} aria-labelledby="bulk-title">
+          <h2 id="bulk-title" className={styles.title}>{t("Bulk pouches")}</h2>
+          <p className={styles.sub}>{t("Every flavour also comes loose, for bars that weigh 1 g per drink. Order on WhatsApp, we confirm the stock and the delivery day.")}</p>
+          <div className={styles.guide}>
+            <table>
+              <thead><tr><th scope="col">{t("Pack")}</th><th scope="col">{t("Drinks")}</th><th scope="col">{t("Price")}</th><th scope="col">{t("One drink")}</th></tr></thead>
+              <tbody>{data.bulk.map((row) => (
+                <tr key={row.size}>
+                  <th scope="row">{t(row.size)}</th>
+                  <td>{row.portions}</td>
+                  <td>{formatShopMoney(withVat(row.unitAmount))} <small>{t("incl. VAT")}</small></td>
+                  <td>{formatShopMoney(Math.round(row.unitAmount / row.portions))} <small>{t("ex VAT")}</small></td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <div className={styles.acts}>
+            <a href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I would like ${name} in bulk pouches. Flavour:\nhttps://thebasebev.com/ae${product.route}?utm_source=whatsapp&utm_medium=line_bulk`)}`}
+              className={cx(styles.act, styles.dark)} target="_blank" rel="noopener noreferrer" data-location="line_bulk">{t("Order bulk on WhatsApp")}</a>
+          </div>
+        </section>
+      )}
+
       {search?.guide && (
         <section className={styles.section} aria-labelledby="guide-title">
           <h2 id="guide-title" className={styles.title}>{search.guide.title}</h2>
