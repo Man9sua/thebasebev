@@ -1444,6 +1444,78 @@
         "id": 3358,
         "sku": "VD-008-f500"
       }
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Matcha Classic Sticks",
+      "products": {
+        "id": 3424,
+        "sku": "MT-024-st20-b10"
+      }
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Matcha Blue Sticks",
+      "products": {
+        "id": 3420,
+        "sku": "MT-020-st20-b10"
+      }
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Matcha Pink Sticks",
+      "products": {
+        "id": 3421,
+        "sku": "MT-021-st20-b10"
+      }
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Matcha Strawberry Sticks",
+      "products": {
+        "id": 3423,
+        "sku": "MT-023-st20-b10"
+      }
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Matcha Mango Coconut Sticks",
+      "products": {
+        "id": 3422,
+        "sku": "MT-022-st20-b10"
+      }
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Chai Karak Sticks",
+      "products": {
+        "id": 2405,
+        "sku": "CL-007-st25-b10"
+      }
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Chai Karak with Stevia Sticks",
+      "products": {
+        "id": 2408,
+        "sku": "CL-008-st20-b10"
+      }
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Iced Tea Lemon Sticks",
+      "products": {
+        "id": 3418,
+        "sku": "IT-023-st20-b10"
+      }
+    },
+    {
+      "slug": "at-home",
+      "flavor": "Iced Tea Peach Sticks",
+      "products": {
+        "id": 3419,
+        "sku": "IT-024-st20-b10"
+      }
     }
   ]
 }

@@ -964,5 +964,59 @@
     "flavor": "Matcha",
     "products": true,
     "samples": false
+  },
+  {
+    "slug": "at-home",
+    "flavor": "Matcha Classic Sticks",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "at-home",
+    "flavor": "Matcha Blue Sticks",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "at-home",
+    "flavor": "Matcha Pink Sticks",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "at-home",
+    "flavor": "Matcha Strawberry Sticks",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "at-home",
+    "flavor": "Matcha Mango Coconut Sticks",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "at-home",
+    "flavor": "Chai Karak Sticks",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "at-home",
+    "flavor": "Chai Karak with Stevia Sticks",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "at-home",
+    "flavor": "Iced Tea Lemon Sticks",
+    "products": true,
+    "samples": false
+  },
+  {
+    "slug": "at-home",
+    "flavor": "Iced Tea Peach Sticks",
+    "products": true,
+    "samples": false
   }
 ]

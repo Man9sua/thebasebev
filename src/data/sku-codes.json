@@ -227,5 +227,17 @@
   "vending|Chocolate": "VD-002-f500",
   "vending|Chocolate No Added Sugar": "VD-000-f500",
   "vending|Karak": "VD-004-f500",
-  "vending|Matcha": "vending-matcha-500g"
+  "vending|Matcha": "vending-matcha-500g",
+  "at-home|Matcha Classic Sticks": "MT-024-st20-b10",
+  "at-home|Matcha Blue Sticks": "MT-020-st20-b10",
+  "at-home|Matcha Pink Sticks": "MT-021-st20-b10",
+  "at-home|Matcha Strawberry Sticks": "MT-023-st20-b10",
+  "at-home|Matcha Mango Coconut Sticks": "MT-022-st20-b10",
+  "at-home|Chocolate Mocha Sticks": "CC-013-st25-b10",
+  "at-home|Chocolate Orange Sticks": "CC-015-st25-b10",
+  "at-home|Chocolate Strawberry Sticks": "CC-014-st25-b10",
+  "at-home|Chai Karak Sticks": "CL-007-st25-b10",
+  "at-home|Chai Karak with Stevia Sticks": "CL-008-st20-b10",
+  "at-home|Iced Tea Lemon Sticks": "IT-023-st20-b10",
+  "at-home|Iced Tea Peach Sticks": "IT-024-st20-b10"
 }
