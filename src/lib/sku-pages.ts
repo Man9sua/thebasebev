@@ -3,6 +3,7 @@ import path from "node:path";
 import { SKU_CONTENT, type SkuContent } from "@/content/products";
 import prices from "@/data/shop-prices.json";
 import availability from "@/data/shop-payment-availability.json";
+import { priceInclVat } from "@/lib/merchant-feed";
 import { keepUnits } from "@/lib/typography";
 
 // Gallery order. Own files go to public/images/products/<sku id>/01.webp … 06.webp.
@@ -78,6 +79,11 @@ const POWDER_LINES = new Set(["matcha", "chocolate", "chai-latte", "raf-coffee",
  * from the UAE one, so for a long name the word Powder goes first, then our name, and the country stays.
  */
 export function skuSearchTitle({ line, name }: Pick<SkuContent, "line" | "name">, country = "UAE") {
+  // The 100 g tins sell to home buyers too, who search "premium hojicha powder Dubai".
+  if (line === "colour-collection" && country === "UAE") {
+    const premium = name.replace(/^Pure /, "Premium ");
+    return [`${premium}, Dubai UAE | The Base`, `${premium} | The Base`].find((title) => title.length <= 60) ?? clip(`${premium} | The Base`, 60);
+  }
   const size = name.match(/\s\d+(?:\.\d+)?\sk?g$/)?.[0] ?? "";
   const product = POWDER_LINES.has(line) && size && !/powder/i.test(name) ? `${name.slice(0, -size.length)} Powder${size}` : name;
   const abroad = country === "UAE" ? [] : [`${name}, ${country} | The Base`, `${name}, ${country}`];
@@ -89,7 +95,12 @@ export function skuSearchTitle({ line, name }: Pick<SkuContent, "line" | "name">
  * The search snippet of a product page. The Saudi copy of a page is indexed on its own, so it says
  * what is true there: the price and the stock come from the distributor in Riyadh, not the UAE shop.
  */
-export function skuSearchDescription(content: Pick<SkuContent, "line" | "name" | "pack" | "numbers">, country = "UAE") {
+export function skuSearchDescription(content: Pick<SkuContent, "line" | "name" | "pack" | "numbers">, country = "UAE", unitAmount: number | null = null) {
+  // A tin in the online shop: the price with VAT and the delivery terms are what the searcher compares.
+  if (content.line === "colour-collection" && country === "UAE" && unitAmount !== null) {
+    const price = (priceInclVat(unitAmount) / 100).toFixed(2);
+    return `${content.name.replace(/^Pure /, "Premium ").replace(/\s\d+\s?g$/, "")}, ${content.pack}, AED ${price} with VAT. 100% pure, no added sugar. UAE delivery, free from AED 200.`;
+  }
   const dose = content.numbers.dose ? `Dose: ${content.numbers.dose}.` : "";
   const made = `Made in ${madeIn(content.line)} by The Base.`;
   // Whole sentences only: a sentence that does not fit is left out, never cut in the middle.
@@ -134,7 +145,7 @@ function build(raw: SkuContent): SkuPage {
     // buyable products out of Google Shopping (28 Dec 2026).
     feedReady: Boolean(gallery[0].src) && sellable,
     title: skuSearchTitle(content),
-    description: skuSearchDescription(content),
+    description: skuSearchDescription(content, "UAE", unitAmount),
   };
 }
 
