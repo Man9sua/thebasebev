@@ -206,10 +206,10 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
           </div>
           {apple && (
             <nav className={styles.appleChips} aria-label="On this page">
-              <a href="#flavours">Flavours</a>
-              <a href="#how-to-prepare">How to make</a>
-              {data.recipes.length > 0 && <a href="#recipes">Recipes</a>}
-              <a href="#product-faq">Questions</a>
+              <a data-chip href="#flavours">Flavours</a>
+              <a data-chip href="#how-to-prepare">How to make</a>
+              {data.recipes.length > 0 && <a data-chip href="#recipes">Recipes</a>}
+              <a data-chip href="#product-faq">Questions</a>
             </nav>
           )}
         </div>
