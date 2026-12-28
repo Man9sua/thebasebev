@@ -123,7 +123,7 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
     <main id="main" className={`${base.page} ${styles.page}`}>
       <div className={styles.choose}>
         <h1>Build your drinks menu</h1>
-        <p>Tick what stands on your bar, pick the drinks or let us shuffle them. You get recipe cards with your name and logo, ready to print and to send to your team.</p>
+        <p>Choose the equipment on your bar, pick the drinks or let us shuffle them. You get recipe cards with your name and logo, ready to print and to send to your team.</p>
 
         <section className={styles.step} aria-labelledby="menu-tools">
           <h2 id="menu-tools">1. What is on your bar</h2>

@@ -9,7 +9,7 @@ const { cartons, pouchesPerCarton, cartonKg } = SITE_FACTS.pallet;
 const BATCH = [
   { title: "Raw materials", text: "Cocoa, matcha, tea, coffee, milk powder and flavourings are checked before they enter the factory." },
   { title: "Mixing", text: "The batch is made to the recipe our lab approved. The process is checked on the line." },
-  { title: "Comparison", text: "The finished product is compared with the sample the client approved." },
+  { title: "Check against the sample", text: "The finished product is compared with the sample the client approved." },
   { title: "Packing", text: "Pouches, sachets, sticks or tins. The box is checked before it ships." },
 ];
 

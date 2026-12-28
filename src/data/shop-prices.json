@@ -81,7 +81,7 @@
       "slug": "milkshake",
       "flavor": "Rainbow Unicorn",
       "sku": "MS-012-f500",
-      "unitAmount": 6040,
+      "unitAmount": 4456,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 104
@@ -90,7 +90,7 @@
       "slug": "frappe",
       "flavor": "Coffee",
       "sku": "FR-018-f500",
-      "unitAmount": 3568,
+      "unitAmount": 3766,
       "packGrams": 500,
       "sampleWeightGrams": null,
       "sourceRow": 62
@@ -99,7 +99,7 @@
       "slug": "frappe",
       "flavor": "Salted Caramel",
       "sku": "FR-008-f500",
-      "unitAmount": 3505,
+      "unitAmount": 3700,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 57
@@ -108,7 +108,7 @@
       "slug": "frappe",
       "flavor": "Vanilla",
       "sku": "FR-009-f500",
-      "unitAmount": 2947,
+      "unitAmount": 3340,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 58
@@ -126,7 +126,7 @@
       "slug": "matcha",
       "flavor": "Pure",
       "sku": "MT-011-f500",
-      "unitAmount": 13319,
+      "unitAmount": 17891,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 85
@@ -135,7 +135,7 @@
       "slug": "matcha",
       "flavor": "Mango Coconut",
       "sku": "MT-007-f500",
-      "unitAmount": 4295,
+      "unitAmount": 4495,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 82
@@ -144,7 +144,7 @@
       "slug": "matcha",
       "flavor": "Anchan Blueberry",
       "sku": "MT-001-f500",
-      "unitAmount": 3179,
+      "unitAmount": 3378,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 78
@@ -153,7 +153,7 @@
       "slug": "matcha",
       "flavor": "Pink",
       "sku": "MT-004-f500",
-      "unitAmount": 3081,
+      "unitAmount": 3180,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 81
@@ -162,7 +162,7 @@
       "slug": "matcha",
       "flavor": "Raspberry",
       "sku": "MT-008-f500",
-      "unitAmount": 4527,
+      "unitAmount": 4625,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 84
@@ -180,7 +180,7 @@
       "slug": "matcha",
       "flavor": "Purple Yum Ube",
       "sku": "MT-012-f500",
-      "unitAmount": 3611,
+      "unitAmount": 3904,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 86
@@ -189,7 +189,7 @@
       "slug": "matcha",
       "flavor": "Hojicha",
       "sku": "MT-028-f500",
-      "unitAmount": 3663,
+      "unitAmount": 5742,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 95
@@ -198,7 +198,7 @@
       "slug": "chai-latte",
       "flavor": "Karak",
       "sku": "CL-001-f500",
-      "unitAmount": 4141,
+      "unitAmount": 3944,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 6
@@ -207,7 +207,7 @@
       "slug": "chai-latte",
       "flavor": "Masala",
       "sku": "CL-002-f500",
-      "unitAmount": 4026,
+      "unitAmount": 3830,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 7
@@ -216,7 +216,7 @@
       "slug": "chocolate",
       "flavor": "Hot Chocolate",
       "sku": "CC-006-f500",
-      "unitAmount": 2992,
+      "unitAmount": 3291,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 25
@@ -225,7 +225,7 @@
       "slug": "chocolate",
       "flavor": "Hot Chocolate No Sugar",
       "sku": "CC-001-f500",
-      "unitAmount": 4070,
+      "unitAmount": 7842,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 20
@@ -252,7 +252,7 @@
       "slug": "iced-tea",
       "flavor": "Lemon",
       "sku": "IT-002-f500",
-      "unitAmount": 3002,
+      "unitAmount": 3099,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 66
@@ -261,7 +261,7 @@
       "slug": "iced-tea",
       "flavor": "Peach",
       "sku": "IT-001-f500",
-      "unitAmount": 2860,
+      "unitAmount": 3057,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 65
@@ -270,7 +270,7 @@
       "slug": "iced-tea",
       "flavor": "Green",
       "sku": "IT-009-f500",
-      "unitAmount": 3042,
+      "unitAmount": 3140,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 68
@@ -279,7 +279,7 @@
       "slug": "raf-coffee",
       "flavor": "Vanilla",
       "sku": "RF-011-f500",
-      "unitAmount": 2695,
+      "unitAmount": 2994,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 128
@@ -333,7 +333,7 @@
       "slug": "cream-latte",
       "flavor": "Citrus Sundae",
       "sku": "CRL-003-f500",
-      "unitAmount": 3057,
+      "unitAmount": 3156,
       "packGrams": 500,
       "sampleWeightGrams": null,
       "sourceRow": 48
@@ -342,7 +342,7 @@
       "slug": "cream-latte",
       "flavor": "Tropical Berry",
       "sku": "CRL-004-f500",
-      "unitAmount": 2940,
+      "unitAmount": 3136,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 49
@@ -351,7 +351,7 @@
       "slug": "cream-latte",
       "flavor": "Salty Caramel Sunset",
       "sku": "CRL-005-f500",
-      "unitAmount": 2907,
+      "unitAmount": 3101,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 50
@@ -360,7 +360,7 @@
       "slug": "cream-latte",
       "flavor": "Golden Caramel Banana",
       "sku": "CRL-006-f500",
-      "unitAmount": 2850,
+      "unitAmount": 3145,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 51
@@ -369,7 +369,7 @@
       "slug": "cream-latte",
       "flavor": "Vanilla Sky",
       "sku": "CRL-007-f500",
-      "unitAmount": 2650,
+      "unitAmount": 3141,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 52
@@ -378,7 +378,7 @@
       "slug": "cream-latte",
       "flavor": "Nutty Pistachio",
       "sku": "CRL-008-f500",
-      "unitAmount": 3002,
+      "unitAmount": 3099,
       "packGrams": 500,
       "sampleWeightGrams": 50,
       "sourceRow": 53
@@ -423,7 +423,7 @@
       "slug": "topping",
       "flavor": "Coffee Crème",
       "sku": "TP-009-f500",
-      "unitAmount": 3772,
+      "unitAmount": 3871,
       "packGrams": 500,
       "sampleWeightGrams": null,
       "sourceRow": 193
@@ -585,7 +585,7 @@
       "slug": "garnish",
       "flavor": "Strawberry Cubes",
       "sku": "GR-016-f100",
-      "unitAmount": 2080,
+      "unitAmount": 2800,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": null
@@ -594,7 +594,7 @@
       "slug": "garnish",
       "flavor": "Banana Cubes",
       "sku": "GR-018-f100",
-      "unitAmount": 2080,
+      "unitAmount": 2500,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": null
@@ -603,7 +603,7 @@
       "slug": "garnish",
       "flavor": "Dragon Fruit Cubes",
       "sku": "GR-019-f100",
-      "unitAmount": 2080,
+      "unitAmount": 3300,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": null
@@ -612,7 +612,7 @@
       "slug": "garnish",
       "flavor": "Kiwi Cubes",
       "sku": "GR-020-f100",
-      "unitAmount": 2080,
+      "unitAmount": 2800,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": null
@@ -621,7 +621,7 @@
       "slug": "garnish",
       "flavor": "Mango Cubes",
       "sku": "GR-021-f100",
-      "unitAmount": 2080,
+      "unitAmount": 2500,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": null
@@ -630,7 +630,7 @@
       "slug": "garnish",
       "flavor": "Raspberry Cubes",
       "sku": "GR-024-f100",
-      "unitAmount": 2080,
+      "unitAmount": 3300,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": null
@@ -639,7 +639,7 @@
       "slug": "garnish",
       "flavor": "Honey Peach Cubes",
       "sku": "GR-025-f100",
-      "unitAmount": 2080,
+      "unitAmount": 2800,
       "packGrams": 100,
       "sampleWeightGrams": null,
       "sourceRow": null
@@ -796,6 +796,51 @@
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 41
+    },
+    {
+      "slug": "colour-collection",
+      "flavor": "Matcha",
+      "sku": "PP-001-F100",
+      "unitAmount": 4562,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "colour-collection",
+      "flavor": "Butterfly Pea",
+      "sku": "PP-002-f100",
+      "unitAmount": 4276,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "colour-collection",
+      "flavor": "Dragon Fruit",
+      "sku": "PP-003-f100",
+      "unitAmount": 4276,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "colour-collection",
+      "flavor": "Hojicha",
+      "sku": "PP-005-f100",
+      "unitAmount": 4562,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
+    },
+    {
+      "slug": "colour-collection",
+      "flavor": "Ube",
+      "sku": "PP-004-f100",
+      "unitAmount": 4276,
+      "packGrams": 100,
+      "sampleWeightGrams": null,
+      "sourceRow": null
     }
   ]
 }

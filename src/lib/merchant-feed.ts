@@ -1,6 +1,6 @@
 // Google Merchant Center feed for the UAE store (/feeds/google-ae.xml).
-// Only SKU pages that are complete (all 7 photos, price, nutrition facts) and
-// can be bought online go in. Prices are AED incl. 5% VAT, as UAE rules and
+// Every SKU that can be bought online and has its front pack shot goes in;
+// the other photos follow as additional images. Prices are AED incl. 5% VAT, as UAE rules and
 // Merchant Center require; they come from the same price list as the cart.
 import { SHOP_PAYMENT_PRICING } from "@/lib/shop-payment";
 import { publicPath, SITE_ORIGIN } from "@/lib/site-paths";
@@ -31,7 +31,7 @@ function absolute(href: string) {
 }
 
 function feedEligible(page: SkuPage) {
-  return page.complete && page.sellable && page.unitAmount !== null;
+  return page.feedReady && page.unitAmount !== null;
 }
 
 function item(page: SkuPage) {

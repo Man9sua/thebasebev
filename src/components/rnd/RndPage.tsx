@@ -111,13 +111,11 @@ export function RndPage() {
         <div className={styles.inner}>
           <div className={styles.sectionHead}>
             <h2 id="rnd-value" className={styles.sectionTitle}>
-              Engineered for taste,
-              <br />
-              costed for the till
+              Every formula comes with its cost per cup
             </h2>
             <p className={styles.sectionLede}>
-              Every formula leaves the lab with its cost per cup, prep steps and storage terms
-              signed off, so you know the margin before launch.
+              Cost per cup, prep steps and storage terms are signed off in the lab,
+              so you know the margin before launch.
             </p>
           </div>
 
