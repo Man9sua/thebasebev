@@ -10,7 +10,8 @@ html :global(.tbb) .problem.problem { width: 30%; }
 .last.last { padding-bottom: var(--gap); }
 .files.files { margin-top: 0; }
 /* Four files: two by two, not three and one left alone. */
-@media (min-width: 768px) { .files.files { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* As many columns as cards, so three cards never leave one alone on a second row. */
+@media (min-width: 768px) { .files.files { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
 .files article > a { margin-top: auto; }
 html :global(.tbb) .files article p { margin: 8px 0 20px !important; color: var(--soft); }
 
@@ -92,3 +93,9 @@ html :global(.tbb) .prices h2 a { color: inherit; text-decoration: none !importa
 html :global(.tbb) .links a { margin: 0 !important; }
 .task { scroll-margin-top: 90px; }
 @media (max-width: 699px) { .task ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* A photo in the story is a way on: the whole card is the link, the line under the caption says where. */
+html :global(.tbb) .photoLink { display: block; color: inherit; text-decoration: none !important; }
+.photoLink img { transition: opacity 300ms ease-in-out; }
+.photoLink:hover img { opacity: 0.88; }
+.photoMore { display: block; margin-top: 4px; color: var(--ds-ink, #0e0e0e); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

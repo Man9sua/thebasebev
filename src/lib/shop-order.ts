@@ -27,6 +27,8 @@ export interface OrderStore {
   reserve(key: string, snapshot: OrderSnapshot): Promise<StoredOrder>;
   get(id: string): Promise<StoredOrder | null>;
   bySession(sessionId: string): Promise<StoredOrder | null>;
+  // The Odoo order number shown to the buyer (S00123); used by the order lookup form.
+  byOrderName?(name: string): Promise<StoredOrder | null>;
   attachSession(id: string, sessionId: string): Promise<void>;
   paid(id: string, paymentIntent: string): Promise<void>;
   fulfilled(id: string, orderId: number, orderName: string): Promise<void>;

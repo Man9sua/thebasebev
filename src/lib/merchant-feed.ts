@@ -52,7 +52,6 @@ function item(page: SkuPage) {
     ...(content.gtin ? [["g:gtin", content.gtin] as [string, string]] : [["g:identifier_exists", "no"] as [string, string]]),
     ...(content.sku ? [["g:mpn", content.sku] as [string, string]] : []),
     ["g:product_type", `${content.lineName} > ${content.flavour}`],
-    ["g:item_group_id", content.line],
   ];
   return `    <item>\n${fields.map(([name, value]) => `      <${name}>${xml(value)}</${name}>`).join("\n")}\n    </item>`;
 }

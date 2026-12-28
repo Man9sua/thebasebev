@@ -12,7 +12,7 @@ export const metadata: Metadata = arabicMetadata("");
 // time belongs in the text below, where it needs a sentence anyway.
 const FIGURES = [
   { value: "+600", label: "نكهة في الكتالوج" },
-  { value: "24", label: "خط إنتاج" },
+  { value: "24", label: "خط منتجات" },
   { value: "+5000", label: "نقطة بيع" },
   { value: "26", label: "دولة نورّد إليها" },
 ];

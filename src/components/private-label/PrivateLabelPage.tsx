@@ -27,7 +27,7 @@ export function PrivateLabelPage({ lang = "en" }: { lang?: LanguageCode } = {}) 
           </div>
         </div>
         <picture>
-          <source media="(max-width: 899px)" srcSet="/images/hero/own-phone.webp" width={1000} height={1000} />
+          <source media="(max-width: 899px)" srcSet="/images/hero/own-phone-720.webp 720w, /images/hero/own-phone.webp 1000w" sizes="100vw" width={1000} height={1000} />
           <img src="/images/hero/own.webp" alt={t("The Base pouches in a beverage laboratory")} width={2400} height={1350} fetchPriority="high" decoding="async" />
         </picture>
       </section>

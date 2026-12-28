@@ -37,11 +37,11 @@
    resting heights move above it; the selector lasts exactly as long as the
    banner is in the document, with no JavaScript. */
 @media (max-width: 900px) {
-  :global(body):has(> section[aria-label="Cookies"]) .button {
+  :global(body):has(> section[data-cookie-banner]) .button {
     bottom: calc(104px + env(safe-area-inset-bottom, 0px));
   }
 
-  :global(body):has(> section[aria-label="Cookies"]) .raised {
+  :global(body):has(> section[data-cookie-banner]) .raised {
     bottom: calc(184px + env(safe-area-inset-bottom, 0px));
   }
 }

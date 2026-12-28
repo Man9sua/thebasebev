@@ -131,7 +131,7 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
           {[TOOLS.filter((tool) => tool.id !== "pantry"), TOOLS.filter((tool) => tool.id === "pantry")].map((row) => (
             <div key={row[0].id} className={styles.chips}>
               {row.map((tool) => (
-                <label key={tool.id}><input type="checkbox" checked={menu.have.includes(tool.id)} onChange={() => toggleTool(tool.id)} /><span>{tool.name}</span></label>
+                <label key={tool.id}><input name="equipment" type="checkbox" checked={menu.have.includes(tool.id)} onChange={() => toggleTool(tool.id)} /><span>{tool.name}</span></label>
               ))}
             </div>
           ))}
@@ -170,7 +170,7 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
                   const able = canMake(drink, menu.have);
                   return (
                     <label key={drink.id} className={able ? undefined : styles.off}>
-                      <input type="checkbox" checked={menu.picked.includes(drink.id)} disabled={!able} onChange={() => toggle(drink.id)} />
+                      <input name="drink" type="checkbox" checked={menu.picked.includes(drink.id)} disabled={!able} onChange={() => toggle(drink.id)} />
                       <span>{drink.name}<small>{able ? drink.serve : `Needs: ${missingFor(drink, menu.have).join(", ")}`}</small></span>
                     </label>
                   );
@@ -188,18 +188,18 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
             {SIZES.map((size) => <label key={size}><input type="radio" name="menu-size" checked={menu.size === size} onChange={() => change({ size })} /><span>{size} oz</span></label>)}
           </fieldset>
           <p className={styles.hint}>Doses are recalculated in proportion from the cup the recipe was tested in. Taste one cup before you print.</p>
-          <label className={styles.check}><input type="checkbox" checked={costs} onChange={(event) => setCosts(event.target.checked)} /><span>Show what the base costs in each cup. For the owner, not for the bar.</span></label>
-          {costs && <label className={styles.cafe}><span>Your menu price for a drink, AED</span><input type="text" inputMode="decimal" value={price} onChange={(event) => setPrice(event.target.value)} /></label>}
+          <label className={styles.check}><input name="show-costs" type="checkbox" checked={costs} onChange={(event) => setCosts(event.target.checked)} /><span>Show what the base costs in each cup. For the owner, not for the bar.</span></label>
+          {costs && <label className={styles.cafe}><span>Your menu price for a drink, AED</span><input name="menu-price" type="text" inputMode="decimal" value={price} onChange={(event) => setPrice(event.target.value)} /></label>}
         </section>
 
         <section className={styles.step} aria-labelledby="menu-brand">
           <h2 id="menu-brand">4. Your name on the cards</h2>
           <div className={styles.brand}>
-            <label className={styles.cafe}><span>Name of your café</span><input type="text" maxLength={60} value={menu.cafe} onChange={(event) => change({ cafe: event.target.value })} /></label>
+            <label className={styles.cafe}><span>Name of your café</span><input name="cafe-name" type="text" autoComplete="organization" maxLength={60} value={menu.cafe} onChange={(event) => change({ cafe: event.target.value })} /></label>
             <div className={styles.logo}>
               <span>Logo</span>
               <div>
-                <label className={`${base.act} ${base.light}`}>{logo ? "Change the logo" : "Add your logo"}<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(event) => { void addLogo(event.target.files?.[0]); event.target.value = ""; }} /></label>
+                <label className={`${base.act} ${base.light}`}>{logo ? "Change the logo" : "Add your logo"}<input name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(event) => { void addLogo(event.target.files?.[0]); event.target.value = ""; }} /></label>
                 {logo && <button type="button" className={styles.clear} onClick={removeLogo}>Remove</button>}
               </div>
               <small>It stays in this browser. We do not upload it.</small>
@@ -220,10 +220,11 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
         </section>
 
         <div className={styles.actions}>
-          {cards.length > 0 && <button type="button" className={`${base.act} ${base.dark}`} onClick={() => window.print()} data-track="menu_print">Print {cards.length} {cards.length === 1 ? "card" : "cards"}</button>}
-          {cards.length > 0 && <button type="button" className={`${base.act} ${base.light}`} onClick={sendToTeam} data-track="menu_share">Send to your team on WhatsApp</button>}
-          {cards.length > 0 && <button type="button" className={`${base.act} ${base.light}`} onClick={() => void copy()} data-track="menu_share">Copy the link</button>}
+          <button type="button" className={`${base.act} ${base.dark}`} onClick={() => window.print()} disabled={!cards.length} data-track="menu_print">{cards.length ? `Print or save as PDF, ${cards.length} ${cards.length === 1 ? "card" : "cards"}` : "Print or save as PDF"}</button>
+          <button type="button" className={`${base.act} ${base.light}`} onClick={sendToTeam} disabled={!cards.length} data-track="menu_share">Send to your team on WhatsApp</button>
+          <button type="button" className={`${base.act} ${base.light}`} onClick={() => void copy()} disabled={!cards.length} data-track="menu_share">Copy the link</button>
         </div>
+        {cards.length === 0 && <p className={styles.hint}>Pick at least one drink in step 2 and the buttons turn on.</p>}
         <p className={styles.hint} role="status">{note}</p>
         {cards.length > 0 && (
           <p className={styles.next}>

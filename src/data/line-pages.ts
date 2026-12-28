@@ -93,7 +93,11 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     ],
     onePouch: true,
     serving: "Classic, 35 g of base, without milk",
-    questions: [VENDING],
+    questions: [
+      { q: "Where can I buy hot chocolate powder wholesale in Dubai?", a: "From us directly. It is made in our factory in the UAE and the stock is in Dubai. Order 500 g pouches online, ask for a wholesale price for larger volumes, or taste it at our Al Quoz showroom first." },
+      { q: "Is there a hot chocolate with less sugar?", a: "Yes. Hot Chocolate No Sugar takes the same 35 g and 200 ml milk, and you add sweetness only if the guest asks." },
+      VENDING,
+    ],
   },
 
   matcha: {
@@ -116,6 +120,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     questions: [
       { q: "Does it clump?", a: "No. It dissolves straight in milk, no sifting." },
       { q: "Will the colour and taste be the same in every outlet?", a: "Yes. Each cup gets the same 20 g, so the drink looks and tastes the same across a franchise." },
+      { q: "Where can I buy matcha in bulk in Dubai?", a: "From us directly. The stock is in Dubai, so there is no import wait. Order 500 g pouches online, ask for a wholesale price for larger volumes, or taste every flavour at our Al Quoz showroom first." },
       { q: "Does it contain milk?", a: "Yes, it contains milk protein. Plant milk works for the drink, but the base itself is not dairy-free." },
     ],
   },
@@ -140,6 +145,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     questions: [
       { q: "How is it different from a liquid chai concentrate?", a: "It needs no fridge, keeps 18 months and you dose it by the gram, so every cup tastes the same." },
       { q: "Can I make it with water only?", a: "Yes. Mix 25 g with 150 ml of hot water and stir. Milk is already in the base." },
+      { q: "How is karak different from masala chai?", a: "Karak is cardamom forward, sometimes with saffron, thick and sweet. Masala chai adds cinnamon, clove, ginger and pepper and is lighter. We make both, at the same 25 g a cup." },
       { q: "Does it contain milk?", a: "Yes, it contains whole milk powder. It is not suitable for guests with a milk allergy." },
     ],
   },

@@ -17,6 +17,7 @@ import publicRoutes from "../src/data/public-route-paths.json";
 import legacyPostRedirects from "../src/data/legacy-post-redirects.json";
 import blogRecipeRedirects from "../src/data/blog-recipe-redirects.json";
 import * as oldAddresses from "../src/lib/old-addresses";
+import * as oldStore from "../src/lib/old-store";
 import translatedPages from "../src/data/translated-pages.json";
 import lineRoutes from "../src/data/line-routes.json";
 import notFoundInSearchConsole from "./fixtures/search-console-not-found.json";
@@ -133,6 +134,7 @@ function workerForTest(): TestWorker {
       if (id === "./src/lib/country-paths") return countryPaths;
       if (id === "./src/lib/site-paths") return { publicPath };
       if (id === "./src/lib/old-addresses") return oldAddresses;
+      if (id === "./src/lib/old-store") return oldStore;
       if (id === "./src/lib/cache-policy") return { cacheControlFor };
       if (id === "./src/lib/content-security-policy") return { CONTENT_SECURITY_POLICY_REPORT_ONLY };
       if (id === "./src/data/legacy-route-redirects.json") return retiredRedirects;
@@ -469,6 +471,20 @@ test("www answers with one redirect to the site address, also for a page that mo
     assert.equal(response.status, 301, from);
     assert.equal(response.headers.get("location"), to, from);
   }
+});
+
+test("a page asked for with a trailing slash answers with one redirect to the address without it", async () => {
+  const worker = workerForTest();
+  const environment: WorkerEnvironment = {
+    APP_ENV: "staging",
+    ASSETS: { async fetch(request: Request) {
+      const path = new URL(request.url).pathname;
+      return path === "/__static_pages/ae/matcha.html" ? new Response("<html></html>", { status: 200 }) : new Response(null, { status: 404 });
+    } },
+  };
+  const response = await worker.fetch(new Request("https://thebasebev.com/ae/matcha/?utm_source=x"), environment, {});
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get("location"), "https://thebasebev.com/ae/matcha?utm_source=x");
 });
 
 test("a country lists and links only the pages it has in its own version", async () => {

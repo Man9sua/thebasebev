@@ -54,3 +54,6 @@ html :global(.tbb) .light { background: #fff; color: #000 !important; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 599px) { .drinks { columns: 1; } .grid { grid-template-columns: 1fr; } }
+
+.kitDrinks { color: var(--tbb-muted, #666) !important; font-size: 0.875rem !important; line-height: 1.45 !important; margin: 0 0 12px !important; }
+.kitPrice { font-weight: 600 !important; font-size: 1.125rem !important; margin: 0 0 12px !important; }

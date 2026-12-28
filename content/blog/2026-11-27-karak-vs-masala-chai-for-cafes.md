@@ -49,7 +49,7 @@ A water based karak with pear and star anise. Light, aromatic and good for guest
 3. Stir in the pear juice and vanilla syrup until combined.
 4. Pour into an 8 oz glass and garnish with a fresh star anise on top.
 
-## How to make a Spiced Essence
+## How to make a Apple Cinnamon Karak
 
 An apple and cinnamon karak tea. It uses 12 g of base instead of the standard 25 g, so the apple comes through; raise the dose for a stronger cup.
 

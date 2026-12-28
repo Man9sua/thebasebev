@@ -31,7 +31,7 @@ html :global(.tbb) :is(.facts, .text) a { color: #0e0e0e; text-decoration: under
 html :global(.tbb) .text p { margin: 0 !important; font-size: 16px; line-height: 1.55 !important; }
 html :global(.tbb) .text :is(ul, ol) + p { margin-top: 24px !important; }
 .text :is(ul, ol) { display: grid; gap: 8px; margin: 12px 0 0; padding-inline-start: 22px; }
-.text ul { list-style: disc; }
+.text ul { list-style-type: "- "; }
 .text ol { list-style: decimal; }
 
 .help { display: flex; align-items: center; justify-content: space-between; gap: 20px 48px; margin-top: 64px; padding: 32px 40px; border-radius: 24px; background: #ebe6e0; }
@@ -46,3 +46,23 @@ html :global(.tbb) .help p { margin: 8px 0 0 !important; font-size: 16px; line-h
   .help { flex-direction: column; align-items: stretch; padding: 24px 20px; }
 }
 .text a[href^="tel:"], .text a[href^="https://wa.me"] { white-space: nowrap; }
+
+/* Delivery and returns: each fact and each step in its own card, so the page scans. */
+.factCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.factCards > div { display: grid; align-content: start; gap: 6px; padding: 20px 22px; border: 1px solid #e4dfd9; border-radius: 16px; background: #fff; }
+.factCards dt { color: #4b4340; font-size: 14px; line-height: 1.4; }
+.factCards dd { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; }
+html :global(.tbb) .factCards a { color: #0e0e0e; text-decoration: underline !important; text-underline-offset: 3px; }
+.boxed { max-width: none; }
+html :global(.tbb) .boxed .lead { font-size: 18px; font-weight: 600; }
+.text ul.conditions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; padding: 0; list-style: none; }
+.conditions li { padding: 18px 20px; border: 1px solid #e4dfd9; border-radius: 16px; background: #fff; font-weight: 500; }
+.text ol.steps { gap: 12px; margin-top: 12px; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; padding: 18px 20px 18px 64px; border: 1px solid #e4dfd9; border-radius: 16px; background: #fff; counter-increment: step; }
+.steps li::before { position: absolute; top: 16px; left: 20px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #0e0e0e; color: #fff; font-size: 15px; font-weight: 700; content: counter(step); }
+[dir="rtl"] .steps li { padding: 18px 64px 18px 20px; }
+[dir="rtl"] .steps li::before { right: 20px; left: auto; }
+@media (max-width: 767px) {
+  .factCards, .text ul.conditions { grid-template-columns: minmax(0, 1fr); }
+}
+.after { margin: 16px 0 0 !important; }

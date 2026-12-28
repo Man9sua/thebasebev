@@ -9,7 +9,8 @@ import { useLanguages } from "./useLanguages";
  * The language of the page as one control for the header.
  *
  * A row of names stopped fitting beside the menu once there were more than a few of them.
- * The footer and the phone menu still list every language as a link.
+ * The footer uses it too; the phone menu still lists every language as a link,
+ * and every page names its other languages in its hreflang links for search engines.
  */
 export function LanguageSelect({ className, label = "Language" }: { className?: string; label?: string }) {
   const { pathname, language, all } = useLanguages();
@@ -22,7 +23,7 @@ export function LanguageSelect({ className, label = "Language" }: { className?: 
   }
 
   return (
-    <select className={[styles.select, className].filter(Boolean).join(" ")} value={language} aria-label={label} onChange={(event) => go(event.target.value as LanguageCode)}>
+    <select name="language" data-quiet className={[styles.select, className].filter(Boolean).join(" ")} value={language} aria-label={label} onChange={(event) => go(event.target.value as LanguageCode)}>
       {all.map(({ code, name }) => <option key={code} value={code} lang={code}>{name}</option>)}
     </select>
   );

@@ -13,7 +13,7 @@ export function NotFoundSearch() {
   }, [query]);
   return (
     <div className={styles.search}>
-      <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search the site" aria-label="Search the site" autoComplete="off" />
+      <input name="notfoundsearch-search-the-site" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search the site" aria-label="Search the site" autoComplete="off" />
       {query.trim() && (
         results.length ? (
           <ul className={styles.results}>

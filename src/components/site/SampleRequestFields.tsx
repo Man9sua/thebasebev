@@ -87,7 +87,7 @@ export function SampleRequestFields({ lines }: { lines: readonly SampleLine[] })
 
       <label className={styles.field}>
         <span>Anything else (optional)</span>
-        <textarea
+        <textarea name="samplerequestfields-flavours-your-city-how"
           rows={3}
           value={note}
           onChange={(event) => setNote(event.target.value)}

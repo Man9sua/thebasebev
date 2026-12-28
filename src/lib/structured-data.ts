@@ -60,9 +60,20 @@ export function productSchema({
     itemCondition: "https://schema.org/NewCondition",
     seller: { "@id": ORGANIZATION_ID },
   };
+  // The pack size is the last number in the name: "Matcha Classic 500 g", "Purées Mango 950 ml".
+  const size = name.match(/(\d+(?:[.,]\d+)?)\s?(g|kg|ml|l)\b(?![\s\S]*\d+\s?(?:g|kg|ml|l)\b)/i);
+  const unit = size ? ({ g: "GRM", kg: "KGM", ml: "MLT", l: "LTR" } as const)[size[2].toLowerCase() as "g" | "kg" | "ml" | "l"] : null;
+  const amount = size ? Number(size[1].replace(",", ".")) : null;
   return jsonLd({
     "@type": "Product",
     name,
+    ...(size && unit && (unit === "GRM" || unit === "KGM")
+      ? { weight: { "@type": "QuantitativeValue", value: amount, unitCode: unit } }
+      : {}),
+    ...(size && unit && { additionalProperty: [
+      { "@type": "PropertyValue", name: "Pack size", value: `${size[1]} ${size[2]}` },
+      { "@type": "PropertyValue", name: "Minimum order", value: "One pack" },
+    ] }),
     description,
     url: absolute(path),
     ...(sku && { sku }),

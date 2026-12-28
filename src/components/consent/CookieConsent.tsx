@@ -79,6 +79,7 @@ export function CookieConsent() {
         <section
           className={`${styles.banner} ${visible ? styles.bannerIn : ""}`}
           aria-label={text.cookies}
+          data-cookie-banner=""
           {...locale}
         >
           <div className={styles.copy}>
@@ -148,7 +149,7 @@ export function CookieConsent() {
                     <span className={styles.rowBody}>{text[`${category}Text`]}</span>
                   </span>
                   <span className={styles.switch}>
-                    <input
+                    <input name="cookieconsent-checkbox"
                       type="checkbox"
                       checked={draft[category]}
                       onChange={(event) => {

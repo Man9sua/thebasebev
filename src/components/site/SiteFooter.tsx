@@ -2,7 +2,7 @@ import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton"
 import { DistributorNote } from "@/components/site/DistributorNote";
 import { CurrencyToggle } from "@/components/shop/CurrencyToggle";
 import { FooterContacts } from "@/components/site/FooterContacts";
-import { LanguageLinks } from "@/components/lang/LanguageLinks";
+import { LanguageSelect } from "@/components/lang/LanguageSelect";
 import { MarketSwitcher } from "@/components/site/MarketSwitcher";
 import { BrandMarkStacked } from "@/components/site/BrandMarkStacked";
 import { PaymentMethods } from "@/components/site/PaymentMethods";
@@ -61,12 +61,14 @@ function SocialIcon({ label }: { label: string }) {
 const COLUMNS = [
   { title: "Shop", links: [
     { label: "All products", href: SHOP_URL },
+    { label: "Your first order", href: "/first-order" },
     { label: "Quick order", href: "/quick-order" },
     { label: "Price list", href: "/prices" },
     { label: "Free samples", href: "/request-samples" },
     { label: "Recipes", href: "/recipes" },
     { label: "Menu builder", href: "/my-menu" },
     { label: "Recipe kits", href: "/menu-kits" },
+    { label: "Track order", href: "/order/track" },
     { label: "Calculators", href: "/resources/tools" },
     { label: "Delivery and returns", href: "/delivery-returns" },
   ] },
@@ -75,8 +77,12 @@ const COLUMNS = [
     { label: "Solutions", href: "/solutions" },
     { label: "Coffee shops", href: "/for-coffee-shops" },
     { label: "Restaurants", href: "/for-restaurants" },
+    { label: "Bubble tea shops", href: "/for-bubble-tea-shops" },
     { label: "Hotels", href: "/for-hotels" },
     { label: "Café chains", href: "/for-chains" },
+    { label: "Less sugar", href: "/less-sugar" },
+    { label: "Private label matcha", href: "/private-label-matcha" },
+    { label: "Karak premix", href: "/karak-premix" },
     { label: "Retail", href: "/retail" },
     { label: "Distributors", href: "/distributors" },
     { label: "Private label", href: "/private-labeling" },
@@ -142,7 +148,7 @@ export function SiteFooter() {
             <CookieSettingsButton />
           </div>
           <div className={styles.controls}>
-            <LanguageLinks />
+            <LanguageSelect className={styles.language} />
             <MarketSwitcher />
             <CurrencyToggle />
           </div>

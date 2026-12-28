@@ -70,8 +70,18 @@ export function MenuKitsPage() {
               <div className={styles.kitBody}>
                 <h3>{kit.title}</h3>
                 <p>{kit.short}</p>
-                <span className={styles.soon}>Coming soon</span>
-                <a className={styles.ask} href={`${WHATSAPP}?text=${encodeURIComponent(`Tell me when the ${kit.title} is ready`)}`}>Notify me on WhatsApp</a>
+                {kit.price === null ? (
+                  <>
+                    <span className={styles.soon}>Coming soon</span>
+                    <a className={styles.ask} href={`${WHATSAPP}?text=${encodeURIComponent(`Tell me when the ${kit.title} is ready`)}`}>Notify me on WhatsApp</a>
+                  </>
+                ) : (
+                  <>
+                    {kit.drinks && <p className={styles.kitDrinks}>{kit.drinks.join(", ")}</p>}
+                    <p className={styles.kitPrice}>{menuKitPrice(kit)}</p>
+                    <BuyKitButton kit={kit.slug} label="Buy and download" />
+                  </>
+                )}
               </div>
             </article>
           ))}

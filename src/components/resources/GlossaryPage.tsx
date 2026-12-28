@@ -71,7 +71,7 @@ export function GlossaryPage({ entries }: { entries: readonly GlossaryCard[] }) 
               <circle cx="10.5" cy="10.5" r="6.75" />
               <path d="m15.5 15.5 5 5" />
             </svg>
-            <input
+            <input name="glossarypage-search-terms-definitions-or"
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}

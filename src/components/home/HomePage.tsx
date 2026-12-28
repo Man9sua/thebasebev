@@ -26,7 +26,7 @@ import { Money } from "@/components/shop/Money";
 import { SKU_PAGES, type SkuPage } from "@/lib/sku-pages";
 import { Timeline } from "@/components/site/Timeline";
 import styles from "./HomeRelaunch.module.css";
-import { ArrowRight, Store } from "@/components/site/Icons";
+import { ArrowRight } from "@/components/site/Icons";
 import type { CSSProperties } from "react";
 
 const tint = (line: string) => ({ "--tint": `var(--line-${line}-tint, var(--ds-cream))` }) as CSSProperties;
@@ -72,9 +72,9 @@ const SLIDES: readonly HeroSlide[] = [
 ];
 
 // The countries are in the heading of the logo strip right above, so this row does not repeat them.
-const TRUST = [
-  { label: SITE_FACTS.pointsOfSaleLabel, Icon: Store },
-];
+// Order terms that join the doubts in the one questions block. Certificates, private label and markets
+// have their own sections higher on the page, and the rest is on /faq.
+const HOME_FAQ = new Set(["What is the minimum order?", "Can I try the products before ordering?", "How much is delivery in the UAE?"]);
 
 const DRINKS = LINE_ORDER.filter((slug) => !NO_PHOTO_LINES.has(slug)).flatMap((slug) => PRODUCTS.filter((product) => product.slug === slug));
 
@@ -153,7 +153,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
     : SLIDES;
   const structuredData = getLegacyStructuredData("page62361237.html");
   const products = bestsellers();
-  const recipes = recipeCards().filter((card) => card.image).slice(0, 6);
+  const recipes = recipeCards().sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))).slice(0, 3);
 
   return (
     <div className="tbb">
@@ -166,12 +166,6 @@ export function HomePage({ market }: { market?: string | null } = {}) {
         <HomeHero slides={slides} />
 
         <PartnersStrip />
-
-        <section className={styles.trust} aria-label="The Base in numbers">
-          <ul className={styles.trustList}>
-            {TRUST.map(({ label, Icon }) => <li key={label}><Icon size={20} />{label}</li>)}
-          </ul>
-        </section>
 
         <section className={styles.section} aria-labelledby="start-title" data-reveal>
           <div className={styles.head}>
@@ -290,8 +284,8 @@ export function HomePage({ market }: { market?: string | null } = {}) {
 
         {/* Customer reviews go here once real reviews are approved. */}
 
-        <FaqAccordion id="home-doubts" items={OBJECTIONS} title="Questions before you start" schema={false} />
-        <FaqAccordion id="home-faq" items={faq} title="FAQ" tone="white" schemaAlso={OBJECTIONS} />
+        {/* One questions block, not two in a row: the doubts a café has first, then the order terms. */}
+        <FaqAccordion id="home-faq" items={[...OBJECTIONS, ...faq.filter((item) => HOME_FAQ.has(item.q) || item.q.startsWith("Who delivers"))]} title="Questions before you start" link={<SiteLink href="/faq">All questions</SiteLink>} />
 
         <section className={`${styles.section} ${styles.paper}`} aria-labelledby="lead-title">
           <div className={styles.lead}>

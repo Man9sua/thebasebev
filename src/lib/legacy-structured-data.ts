@@ -14,11 +14,18 @@ const exportRoot = path.join(process.cwd(), "tilda_export", "project12027355");
 // corrected here without touching the export itself.
 const ORGANIZATION_PROFILE = {
   description:
-    "UAE manufacturer of dry beverage bases (premix powders) and drink ingredients for cafes, coffee chains, " +
-    "hotels, restaurants, vending operators, distributors and private label brands. Own factory in the UAE and " +
+    "UAE manufacturer of drink ingredients for cafes, coffee chains, hotels, restaurants, vending operators, " +
+    "distributors and private label brands: powder bases, fruit purées, sauces, syrups and cold foam. Own factory in the UAE and " +
     "R&D lab in Dubai, team of beverage technologists with 20 years of experience. Works with large chains in " +
     "the GCC and worldwide; exclusive UAE distribution partner Bidfood (Bidcorp). 600+ flavours across 24 product lines, 5000+ points of sale in 26 countries. " +
-    "Halal, HACCP and ISO 22000 certified. Order from one pack, lead time from 15 days, free samples.",
+    "Halal, HACCP, ISO 22000 and BRCGS certified. Order from one pack, lead time from 15 days, free samples.",
+  // The export carried a slogan; the site has none.
+  slogan: undefined,
+  knowsAbout: [
+    "drink ingredients manufacturing", "powder drink bases", "matcha latte base", "hot chocolate powder", "karak and chai latte base",
+    "raf coffee base", "milkshake and frappe powder", "iced tea powder", "cold foam powder", "fruit purées", "sauces",
+    "vending machine powders", "private label beverage production", "custom beverage R&D", "HoReCa ingredient supply",
+  ],
   telephone: SITE_FACTS.phones.sales.e164,
   email: SITE_FACTS.email,
   contactPoint: [

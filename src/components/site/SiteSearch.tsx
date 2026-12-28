@@ -60,7 +60,7 @@ export function SiteSearch({
             <circle cx="11" cy="11" r="6" />
             <path d="m15.5 15.5 4 4" strokeLinecap="round" />
           </svg>
-          <input
+          <input name="sitesearch-search-the-site"
             ref={inputRef}
             className={styles.searchInput}
             type="search"

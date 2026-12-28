@@ -11,7 +11,7 @@ const decode = (row: Row): StoredOrder => ({ id: row.id, checkoutKey: row.checko
   sessionId: row.session_id, state: row.state, paymentIntent: row.payment_intent, odooOrderId: row.odoo_order_id, odooOrderName: row.odoo_order_name, createdAt: row.created_at, lastError: row.last_error ?? null });
 
 export function createOrderStore(database: OrderDatabase): OrderStore {
-  const read = async (column: "id" | "checkout_key" | "session_id", value: string) => {
+  const read = async (column: "id" | "checkout_key" | "session_id" | "odoo_order_name", value: string) => {
     const row = await database.prepare(`SELECT * FROM shop_orders WHERE ${column} = ?`).bind(value).first<Row>();
     return row ? decode(row) : null;
   };
@@ -31,6 +31,7 @@ export function createOrderStore(database: OrderDatabase): OrderStore {
     },
     get: id => read("id", id),
     bySession: id => read("session_id", id),
+    byOrderName: name => read("odoo_order_name", name),
     attachSession: (id, sessionId) => update("UPDATE shop_orders SET session_id = ?, updated_at = ? WHERE id = ? AND (session_id IS NULL OR session_id = ?)", [sessionId, Date.now(), id, sessionId]),
     paid: (id, paymentIntent) => update("UPDATE shop_orders SET payment_intent = ?, state = CASE WHEN state = 'fulfilled' THEN state ELSE 'paid' END, updated_at = ? WHERE id = ? AND (payment_intent IS NULL OR payment_intent = ?)", [paymentIntent, Date.now(), id, paymentIntent]),
     fulfilled: (id, orderId, orderName) => update("UPDATE shop_orders SET state = 'fulfilled', odoo_order_id = ?, odoo_order_name = ?, last_error = NULL, updated_at = ? WHERE id = ? AND payment_intent IS NOT NULL AND (odoo_order_id IS NULL OR odoo_order_id = ?)", [orderId, orderName, Date.now(), id, orderId]),

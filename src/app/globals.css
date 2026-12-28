@@ -24,7 +24,7 @@ body.t-body {
    with no JavaScript, because the banner is on screen before hydration. Its 88px
    is set in CookieConsent.module.css; the two have to agree. */
 @media (max-width: 767px) {
-  body:has(> section[aria-label="Cookies"]) {
+  body:has(> section[data-cookie-banner]) {
     padding-bottom: 88px;
     scroll-padding-bottom: 88px;
   }
@@ -75,3 +75,19 @@ summary,
 form label {
   -webkit-tap-highlight-color: transparent !important;
 }
+
+/* House style: list items start with a hyphen, never a dot (recipes, blog, every page). */
+:where(ul) { list-style-type: "- "; }
+
+/* Drop-downs (except the quiet header and footer ones marked data-quiet, which draw their own arrow): one chevron with room from the rounded edge, instead of the browser arrow pressed to the border. */
+select:not([multiple]):not([size]):not([data-quiet]) {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-inline-end: 52px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e0e0e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 20px center !important;
+  background-size: 16px 16px !important;
+}
+[dir="rtl"] select:not([multiple]):not([size]):not([data-quiet]) { background-position: left 20px center !important; }
+@media print { select:not([multiple]):not([size]):not([data-quiet]) { background-image: none !important; padding-inline-end: 0 !important; } }

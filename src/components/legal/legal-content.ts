@@ -222,8 +222,8 @@ const TERMS_SECTIONS: { heading: string; paragraphs: string[] }[] = [
     heading: "9. ORDERS PLACED/DELAYED ORDERS",
     paragraphs: [
       "Kindly note that:",
-      "• Deliveries are subjected to certain delays in the event the information is incorrect/incomplete.",
-      "• Orders may be put on hold in case the bank raises concerns for authentication of the transaction.",
+      "- Deliveries are subjected to certain delays in the event the information is incorrect/incomplete.",
+      "- Orders may be put on hold in case the bank raises concerns for authentication of the transaction.",
     ],
   },
   {
@@ -248,13 +248,13 @@ const TERMS_SECTIONS: { heading: string; paragraphs: string[] }[] = [
     heading: "13. PROHIBITED USES",
     paragraphs: [
       "The Site may only be used for lawful purposes, and in accordance with these Terms and Conditions. You agree not to use the Site:",
-      "• In a way which violates prevalent federal, state, local, and/or international laws and regulations.",
-      "• To impersonate (or attempt to impersonate) the Company or its employees, another user, person or entity.",
-      "• To transmit advertising or promoting material, or any other similar solicitation.",
-      "• To engage in any other conduct which prevents or constricts anyone’s enjoyment or use of the Site, or which, as may be determined by the Company, may damage/harm the Company or users of the Site, or expose them to liability.",
-      "• In a manner which could overburden, disable, impair, or damage the Site, or interfere with any other party’s use of the Site, which includes their ability to engage in real time activities through the Site.",
-      "• Vide a spider, robot or other automatic means, processes, devices to access the Site for any purpose, including copying or monitoring the Site.",
-      "• By attempting to gain unauthorized access, interfere with, disrupt, or damage any parts of the Site or the service on which the Site is stored, or any database, computer or server connected to the Site.",
+      "- In a way which violates prevalent federal, state, local, and/or international laws and regulations.",
+      "- To impersonate (or attempt to impersonate) the Company or its employees, another user, person or entity.",
+      "- To transmit advertising or promoting material, or any other similar solicitation.",
+      "- To engage in any other conduct which prevents or constricts anyone’s enjoyment or use of the Site, or which, as may be determined by the Company, may damage/harm the Company or users of the Site, or expose them to liability.",
+      "- In a manner which could overburden, disable, impair, or damage the Site, or interfere with any other party’s use of the Site, which includes their ability to engage in real time activities through the Site.",
+      "- Vide a spider, robot or other automatic means, processes, devices to access the Site for any purpose, including copying or monitoring the Site.",
+      "- By attempting to gain unauthorized access, interfere with, disrupt, or damage any parts of the Site or the service on which the Site is stored, or any database, computer or server connected to the Site.",
     ],
   },
   {
@@ -285,8 +285,8 @@ const TERMS_SECTIONS: { heading: string; paragraphs: string[] }[] = [
     heading: "18. RETURN AND REFUND POLICY",
     paragraphs: [
       `You can return any product purchased in its original condition and unopened packing within (14) days of receipt by contacting the Customer Service at ${SITE_FACTS.phones.office.label}. The cost of return delivery shall be borne by You, unless the product is defective and/or of low quality, in which case the Company shall bear it. Any claim brought to the Company:`,
-      "• upon the completion of limitation period of (14) days of receipt,",
-      "• for partially used or opened packages, shall not be eligible for Return or Refund.",
+      "- upon the completion of limitation period of (14) days of receipt,",
+      "- for partially used or opened packages, shall not be eligible for Return or Refund.",
       "This Clause 18 sets forth your sole and exclusive right to refund.",
     ],
   },

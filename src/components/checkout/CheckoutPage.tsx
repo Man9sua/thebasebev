@@ -449,7 +449,7 @@ export function CheckoutPage() {
                   </div>
                 </fieldset>
                 <label className={styles.toggle}>
-                  <input type="checkbox" role="switch" checked={fields.invoice} disabled={pending}
+                  <input name="checkoutpage-checkbox" type="checkbox" role="switch" checked={fields.invoice} disabled={pending}
                     onChange={event => { update("invoice", event.target.checked); if (!event.target.checked) setPayWith("card"); }} />
                   <span>I need a tax invoice</span>
                 </label>
@@ -496,7 +496,7 @@ export function CheckoutPage() {
                     placeholder="Gate, floor, opening hours" onChange={event => update("notes", event.target.value)} />
                 </label>
                 <label className={styles.remember}>
-                  <input type="checkbox" checked={remember} disabled={pending} onChange={event => setRemember(event.target.checked)} />
+                  <input name="checkoutpage-checkbox" type="checkbox" checked={remember} disabled={pending} onChange={event => setRemember(event.target.checked)} />
                   <span>Remember my details on this device</span>
                 </label>
               </section>

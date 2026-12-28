@@ -44,9 +44,10 @@ export function BlogProductCard({ product, article, source = "article", recipeSl
         <img src={product.image.src} srcSet={product.image.srcSet} sizes="7rem" alt={product.image.alt} width={560} height={560} loading="lazy" />
       </SiteLink>
       <div className={styles.productCopy}>
-        <h3 className={styles.productName}>
+        {/* A product name, not a section of the article: a heading here broke the article's h1, h2, h3 order. */}
+        <p className={styles.productName}>
           <SiteLink href={product.route} onClick={onProduct}>{product.name}</SiteLink>
-        </h3>
+        </p>
         <p className={styles.productPack}>{inShop ? <strong>{formatInclVat(unitAmount)}</strong> : product.pack}</p>
         <p className={styles.productLine}>{product.line}</p>
         <div className={styles.productActions}>

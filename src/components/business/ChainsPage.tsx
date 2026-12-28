@@ -65,7 +65,7 @@ export function ChainsPage({ market = null }: { market?: string | null } = {}) {
           </div>
         </div>
         <picture>
-          <source media="(max-width: 899px)" srcSet="/images/hero/cold-phone.webp" width={1000} height={1000} />
+          <source media="(max-width: 899px)" srcSet="/images/hero/cold-phone-720.webp 720w, /images/hero/cold-phone.webp 1000w" sizes="100vw" width={1000} height={1000} />
           <img src="/images/hero/cold.webp" alt="Cold drinks made with The Base" width={2400} height={1350} fetchPriority="high" decoding="async" />
         </picture>
       </section>

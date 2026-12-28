@@ -86,11 +86,10 @@ html :global(.tbb) .mail h2 {
   border-bottom: 1px solid var(--ds-line);
 }
 
+/* Label on top, note under it, the same for every row whatever its length. */
 .reasonLink {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 1rem;
+  display: grid;
+  gap: 0.25rem;
   padding: 0.9375rem 0;
   color: inherit;
   font-size: 1.0625rem;

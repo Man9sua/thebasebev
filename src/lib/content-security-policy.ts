@@ -15,6 +15,7 @@
 
 const GOOGLE_TAGS = ["https://www.googletagmanager.com"];
 const GOOGLE_ANALYTICS = [
+  "https://analytics.google.com",
   "https://www.google-analytics.com",
   "https://*.google-analytics.com",
   "https://*.analytics.google.com",
@@ -24,7 +25,13 @@ const GOOGLE_ADS = [
   "https://www.googleadservices.com",
   "https://googleads.g.doubleclick.net",
   "https://*.g.doubleclick.net",
+  // Remarketing lists are sent to the Google domain of the visitor's country.
+  "https://www.google.ae",
+  "https://www.google.com.sa",
 ];
+// Cloudflare Web Analytics: the beacon script and where it reports.
+const CLOUDFLARE_INSIGHTS = ["https://static.cloudflareinsights.com"];
+const CLOUDFLARE_INSIGHTS_REPORT = ["https://cloudflareinsights.com"];
 // Embedded checkout: the script, the frames it opens and the calls it makes.
 const STRIPE = ["https://js.stripe.com", "https://checkout.stripe.com", "https://api.stripe.com"];
 // The delivery pin: tiles and reverse geocoding.
@@ -42,14 +49,16 @@ const DIRECTIVES: Record<string, string[]> = {
   "form-action": ["'self'"],
   // Next.js inlines its hydration payload, and the pages are static, so there
   // is no per-request nonce to give it.
-  "script-src": ["'self'", "'unsafe-inline'", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, "https://js.stripe.com", ...ODOO_LIVE_CHAT],
-  "style-src": ["'self'", "'unsafe-inline'"],
+  "script-src": ["'self'", "'unsafe-inline'", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, "https://js.stripe.com", ...ODOO_LIVE_CHAT, ...CLOUDFLARE_INSIGHTS],
+  // The live chat loads its own stylesheet.
+  "style-src": ["'self'", "'unsafe-inline'", ...ODOO_LIVE_CHAT],
   "img-src": ["'self'", "data:", "blob:", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, "https://tile.openstreetmap.org", ...ODOO_LIVE_CHAT],
   "font-src": ["'self'", "data:", ...ODOO_LIVE_CHAT],
-  "connect-src": ["'self'", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, ...STRIPE, ...OPENSTREETMAP, ...ODOO_LIVE_CHAT, ...ODOO_LIVE_CHAT_SOCKET],
+  "connect-src": ["'self'", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, ...STRIPE, ...OPENSTREETMAP, ...ODOO_LIVE_CHAT, ...ODOO_LIVE_CHAT_SOCKET, ...CLOUDFLARE_INSIGHTS_REPORT],
   // www.google.com frames the showroom map.
   "frame-src": ["'self'", ...STRIPE, "https://www.youtube-nocookie.com", "https://www.google.com", ...GOOGLE_TAGS, "https://td.doubleclick.net"],
-  "worker-src": ["'self'", "blob:"],
+  // The live chat starts its worker from a data: URL.
+  "worker-src": ["'self'", "blob:", "data:"],
   "media-src": ["'self'", ...ODOO_LIVE_CHAT],
 };
 

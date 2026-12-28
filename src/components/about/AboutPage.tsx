@@ -24,11 +24,12 @@ const MADE = [
 
 const CHECKS = ["Raw materials, before they enter the factory", "The process, on the production line", "The finished product, against the approved sample", "The box, before it ships"];
 
-const CERTS = [
-  { file: "haccp", alt: "HACCP certified" },
-  { file: "iso22000", alt: "ISO 22000 certified" },
-  { file: "halal", alt: "Halal certified" },
-  { file: "brcgs", alt: "BRCGS Food Safety certified" },
+// The size of each logo file, so the row keeps its place while the logos load.
+export const CERTS = [
+  { file: "haccp", alt: "HACCP certified", width: 360, height: 208 },
+  { file: "iso22000", alt: "ISO 22000 certified", width: 360, height: 208 },
+  { file: "halal", alt: "Halal certified", width: 219, height: 219 },
+  { file: "brcgs", alt: "BRCGS Food Safety certified", width: 346, height: 82 },
 ];
 
 /** market: a country with its own distributor, where the UAE price list is not the price. */
@@ -97,7 +98,7 @@ export function AboutPage({ market = null }: { market?: string | null } = {}) {
           <ol>{CHECKS.map((check) => <li key={check}>{check}</li>)}</ol>
           <p className={styles.certs}>
             {/* eslint-disable-next-line @next/next/no-img-element -- small pre-sized marks */}
-            {CERTS.map((cert) => <img key={cert.file} src={`/images/line-pages/shared/cert-${cert.file}.webp`} alt={cert.alt} loading="lazy" decoding="async" />)}
+            {CERTS.map((cert) => <img key={cert.file} src={`/images/line-pages/shared/cert-${cert.file}.webp`} alt={cert.alt} width={cert.width} height={cert.height} loading="lazy" decoding="async" />)}
           </p>
           <SiteLink href="/factory" className={styles.more}>See how the factory works</SiteLink>
         </div>

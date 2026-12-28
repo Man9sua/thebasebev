@@ -174,7 +174,6 @@ export function BlogPage({ page = 1, businessPage, posts, topics }: { page?: num
         <div className={styles.channel}>
           <span className={styles.avatar} aria-hidden="true">BA<br />SE</span>
           <div className={styles.channelText}>
-            <span className={styles.channelName}>The Base Bar Notes</span>
             <h1 id="blog-title">Blog for café owners and baristas</h1>
             <p>Recipes, exact doses and bar fixes from our Dubai lab. A new article every day.</p>
           </div>
@@ -197,7 +196,7 @@ export function BlogPage({ page = 1, businessPage, posts, topics }: { page?: num
               <circle cx="10.5" cy="10.5" r="6.75" />
               <path d="m15.5 15.5 5 5" />
             </svg>
-            <input
+            <input name="blogpage-search-articles"
               type="search"
               value={query}
               onChange={(event) => {

@@ -21,7 +21,7 @@ function Lines({ t }: PageProps) {
           <SiteLink href={t.href(lineRoute(slug))}>
             <span className={styles.photo} data-pack={PACK_ONLY.has(slug) || undefined} style={{ background: `var(--line-${slug}-tint, var(--ds-cream))` }}>
               {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized cutout */}
-              <img src={PACK_ONLY.has(slug) ? `/images/pack-${slug}.webp` : `/images/glass-${slug}-480.webp`} alt={`${t(getProduct(slug)!.name)}, The Base`} aria-hidden loading="lazy" decoding="async" />
+              <img src={PACK_ONLY.has(slug) ? `/images/pack-${slug}.webp` : `/images/glass-${slug}-480.webp`} width={PACK_ONLY.has(slug) ? 720 : 480} height={PACK_ONLY.has(slug) ? 960 : 783} alt={`${t(getProduct(slug)!.name)}, The Base`} aria-hidden loading="lazy" decoding="async" />
             </span>
             <span className={styles.lineName}>{t(getProduct(slug)!.name)}</span>
           </SiteLink>
@@ -45,7 +45,7 @@ export function LanguageHome({ t }: PageProps) {
     <main id="main" className={styles.page}>
       <section className={styles.hero}>
         <picture>
-          <source media="(max-width: 767px)" srcSet="/images/hero/hot-phone.webp" width={1000} height={1000} />
+          <source media="(max-width: 767px)" srcSet="/images/hero/hot-phone-720.webp 720w, /images/hero/hot-phone.webp 1000w" sizes="100vw" width={1000} height={1000} />
           <img src="/images/hero/hot.webp" alt={t("The Base chocolate, matcha and chai latte pouches")} width={2400} height={1350} fetchPriority="high" decoding="async" />
         </picture>
         <div>

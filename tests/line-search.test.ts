@@ -46,7 +46,7 @@ test("every price in a search description matches the price list", () => {
 
 test("the raf recipe under the glossary term is the recipe of the product page", () => {
   const steps = LINE_PAGES["raf-coffee"].steps.map((step) => step.value);
-  const hot = GLOSSARY_EXTRAS["raf-coffee"].recipe.rows.map((row) => row[1]);
+  const hot = (GLOSSARY_EXTRAS["raf-coffee"].recipe?.rows ?? []).map((row) => row[1]);
   for (const value of ["20 g base", "200 ml milk", "20 ml espresso"]) {
     assert.ok(steps.includes(value), value);
     assert.ok(hot.some((cell) => value.startsWith(cell)), value);
@@ -72,12 +72,13 @@ test("a page for one kind of buyer shows lines that exist, with numbers from the
     assert.ok(page, segment.route);
     assert.ok(page.title.length <= 60, `${page.title} is ${page.title.length} characters`);
     assert.ok(page.description.length <= 155, `${segment.route} description is ${page.description.length} characters`);
-    for (const { line } of segment.lines) {
+    for (const { line, sku } of segment.lines) {
       assert.ok(getProduct(line), `${segment.route}: no line ${line}`);
-      const example = skuPagesForLine(line).find((sku) => sku.sellable && sku.unitAmount !== null);
+      const example = skuPagesForLine(line).find((item) => item.sellable && item.unitAmount !== null && (!sku || item.path.endsWith(`/${sku}`)));
       assert.ok(example?.content.numbers.dose, `${segment.route}: ${line} has no product with a dose and a price`);
     }
-    for (const card of segment.cards) assert.ok(getSitePage(card.link.href), `${segment.route}: ${card.link.href} does not open`);
+    const routes = new Set<string>((await import("../src/data/public-route-paths.json")).default);
+    for (const card of segment.cards) assert.ok(getSitePage(card.link.href) || routes.has(card.link.href), `${segment.route}: ${card.link.href} does not open`);
   }
 });
 

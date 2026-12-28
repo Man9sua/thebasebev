@@ -267,7 +267,7 @@
 }
 
 .terms li::before {
-  content: "•";
+  content: "-";
   margin-right: 0.5rem;
 }
 
@@ -595,3 +595,8 @@
 @media (min-width: 900px) and (max-width: 1199px) {
   html :global(.tbb) h1.title { font-size: 38px !important; }
 }
+
+/* A link under the certificates reads as a link, like every other text link on the site. */
+html :global(.tbb) .textLink { color: var(--sku-ink, #0e0e0e); text-decoration: underline !important; text-underline-offset: 3px; }
+/* Numbers stay with their unit: "350.1 kcal" on one line. */
+.table td { white-space: nowrap; }

@@ -1,3 +1,4 @@
+import { getProductPackshot } from "@/data/product-packshots";
 import type { CSSProperties } from "react";
 import { HomeAddToCart } from "@/components/home/HomeAddToCart";
 import { ProductPackshot } from "@/components/product/ProductPackshot";
@@ -29,7 +30,7 @@ export function SkuGrid({ line, name }: { line: string; name: string }) {
         {pages.map((page) => (
           <li key={page.path} className={styles.card}>
             <SiteLink href={page.path} className={styles.cardLink}>
-              <span className={styles.thumb} aria-hidden="true">
+              {(page.gallery[0].src || (!showsOneFlavour(line) && getProductPackshot(line))) && <span className={styles.thumb} aria-hidden="true">
                 {page.gallery[0].src
                   // eslint-disable-next-line @next/next/no-img-element -- the flavour's own pack front, 400 px
                   ? <img src={page.gallery[0].src.replace(/01\.webp$/, "01-400.webp")} srcSet={`${page.gallery[0].src.replace(/01\.webp$/, "01-400.webp")} 400w, ${page.gallery[0].src} 1200w`} sizes="(max-width: 599px) 46vw, 260px" alt={`${page.content.name} by The Base`} width={400} height={400} loading="lazy" decoding="async" className={styles.packPhoto} />
@@ -38,7 +39,7 @@ export function SkuGrid({ line, name }: { line: string; name: string }) {
                   // pouch whose name contradicts the one under it.
                   : showsOneFlavour(line) ? null
                   : <ProductPackshot slug={line} sizes="(max-width: 599px) 46vw, 260px" alt={`${page.content.name} by The Base`} />}
-              </span>
+              </span>}
               <span className={styles.name}>{page.content.flavour}</span>
               <span className={styles.meta}>{page.content.pack}</span>
               <span className={styles.price}>{page.unitAmount === null ? "Price on request" : <UaePrice otherwise="Price on request">{formatInclVat(page.unitAmount)}</UaePrice>}</span>

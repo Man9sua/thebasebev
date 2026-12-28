@@ -10,7 +10,13 @@ export function RecipeCard({ card }: { card: RecipeCardData }) {
         // eslint-disable-next-line @next/next/no-img-element -- static export, images ship pre-sized
         <img className={styles.cardImage} src={card.image} alt={card.imageAlt} width={600} height={750} loading="lazy" />
       ) : (
-        <span className={styles.cardPlaceholder} role="img" aria-label={`${card.title}, photo coming soon`}>Photo coming soon</span>
+        // No photo of this drink yet: the pack of its line on a plain card, not an empty grey box.
+        <span className={styles.cardPlaceholder}>
+          {card.packImage && (
+          // eslint-disable-next-line @next/next/no-img-element -- pre-sized pack shot
+          <img src={card.packImage} alt={`${card.lineName} base by The Base`} width={720} height={960} loading="lazy" />
+          )}
+        </span>
       )}
       <span className={styles.cardBody}>
         <span className={styles.cardTitle}>{card.title}</span>

@@ -2,7 +2,8 @@ import Link from "next/link";
 
 import { SITE_FACTS } from "@/content/site-facts";
 import { marketContacts } from "@/lib/market-contacts";
-import { ARABIC_PAGES, arabicPath, type ArabicPage } from "@/lib/arabic-pages";
+import { ARABIC_PAGES, arabicPath, arabicUrl, type ArabicPage } from "@/lib/arabic-pages";
+import { jsonLd, ORGANIZATION_ID } from "@/lib/structured-data";
 import styles from "./ArabicShell.module.css";
 
 export const SAUDI = marketContacts("SA");
@@ -52,6 +53,18 @@ export function ArabicShell({
       </header>
 
       <main id="main" className={`${styles.main} ${styles.container}`}>{children}</main>
+      {/* The Saudi Arabic pages are built apart from the rest of the site, so they name the maker and
+          their place in the section themselves, as every other page does. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({
+        "@graph": [
+          { "@type": ["Organization", "Manufacturer"], "@id": ORGANIZATION_ID, name: "The Base Beverage LLC", alternateName: "ذا بيس", url: arabicUrl("") },
+          { "@type": "WebPage", "@id": `${arabicUrl(slug)}#page`, url: arabicUrl(slug), name: current?.title, inLanguage: "ar-SA", publisher: { "@id": ORGANIZATION_ID } },
+          { "@type": "BreadcrumbList", itemListElement: [
+            { "@type": "ListItem", position: 1, name: "ذا بيس", item: arabicUrl("") },
+            ...(slug ? [{ "@type": "ListItem", position: 2, name: current?.nav, item: arabicUrl(slug) }] : []),
+          ] },
+        ],
+      }) }} />
 
       <footer className={styles.footer}>
         <div className={`${styles.footerInner} ${styles.container}`}>

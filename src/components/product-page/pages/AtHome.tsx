@@ -72,6 +72,7 @@ export function AtHomePage({ product }: ProductPageProps) {
   return (
     <main id="main" className={styles.page} style={{ "--pp-bg": "#f4f4f4" } as CSSProperties}>
       <ProductShopHero slug={product.slug} title={<>Made for cafés,<br /> now at home</>}
+        scene={{ src: `${IMG}/scene/matcha-blue-960.webp`, srcSet: `${IMG}/scene/matcha-blue-480.webp 480w, ${IMG}/scene/matcha-blue-960.webp 960w`, alt: "Blue Matcha pouch next to an iced blue latte and blueberries" }}
         lead="The same café recipes in 150 g pouches and boxes of sticks. Guests pick one up with their coffee and make the drink at home in a minute." />
 
       <section className={local.scenes} aria-labelledby="at-home-flavours">

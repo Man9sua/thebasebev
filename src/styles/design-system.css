@@ -325,3 +325,9 @@ html .tbb[lang="ja"] {
 html .tbb[lang="ja"] :is(h1, h2, h3, h4) {
   word-break: auto-phrase;
 }
+
+/* Page buttons built in their own modules (.act, .share, .book) keep their colours but take the
+   brand book's square corners, so a pill never sits next to a square button on another page. */
+html :is(a, button):is([class*="_act__"], [class*="_share__"], [class*="_book__"]) {
+  border-radius: 6px !important;
+}

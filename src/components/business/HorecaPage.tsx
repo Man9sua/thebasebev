@@ -8,6 +8,7 @@ import styles from "./Business.module.css";
 // One door for every kind of HoReCa buyer. Each card leads to the page written for that buyer.
 const WHO = [
   { title: "Coffee shops", text: "Matcha, chocolate, frappe, karak and iced tea from one base and one dose. Free samples and recipes for your bar.", href: "/for-coffee-shops", label: "For coffee shops" },
+  { title: "Bubble tea shops", text: "Fruit purées, cheese foam and milk tea bases from one factory in the UAE.", href: "/for-bubble-tea-shops", label: "For bubble tea shops" },
   { title: "Restaurants", text: "Lemonades, mocktails, iced tea and hot drinks without a bartender on shift.", href: "/for-restaurants", label: "For restaurants" },
   { title: "Hotels", text: "One supplier for the breakfast machine, the lobby café, the pool bar and the room tray.", href: "/for-hotels", label: "For hotels" },
   { title: "Chains", text: "A signature drink that tastes the same in every branch, at a cost agreed before the launch.", href: "/for-chains", label: "For chains" },

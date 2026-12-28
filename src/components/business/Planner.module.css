@@ -43,7 +43,7 @@ html :global(.tbb) .page .note { max-width: 680px; margin: 24px 0 !important; co
 .pair article > a { margin-top: auto; }
 html :global(.tbb) .page .sum { margin: 0 !important; font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; line-height: 1.15 !important; }
 .testSize { display: grid; align-content: start; gap: 16px; }
-.ticks { display: grid; gap: 12px; margin: 18px 0 0; padding-inline-start: 20px; list-style: disc; font-size: 16px; line-height: 1.5; }
+.ticks { display: grid; gap: 12px; margin: 18px 0 0; padding-inline-start: 20px; list-style-type: "- "; font-size: 16px; line-height: 1.5; }
 .launch { max-width: 320px; }
 .dates { display: grid; gap: 20px; max-width: 820px; margin: 32px 0 0; padding: 0; list-style: none; }
 .dates li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px 24px; }

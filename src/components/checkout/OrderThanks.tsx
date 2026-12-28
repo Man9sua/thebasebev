@@ -122,8 +122,9 @@ export function OrderThanks() {
             <p className={styles.note}>Questions about delivery or the invoice? Message us on WhatsApp with your order number. <SiteLink href={`/${country}/delivery-returns`}>Delivery and returns</SiteLink></p>
             <div className={styles.actions}>
               <a className="ds-btn-primary" href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(whatsappText)}`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> WhatsApp us about this order</a>
-              <SiteLink href={`/${country}/shop`} className="ds-btn-secondary">Back to shop</SiteLink>
+              <SiteLink href={`/${country}/order/track?session_id=${encodeURIComponent(sessionId)}`} className="ds-btn-secondary">Track this order</SiteLink>
             </div>
+            <p className={styles.note}>Save this page or open <SiteLink href={`/${country}/order/track`}>Track order</SiteLink> any time to see the status.</p>
           </section>
         )}
       </main>

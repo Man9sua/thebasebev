@@ -49,7 +49,7 @@ const TASKS: readonly Task[] = [
     title: "Less sugar on the menu",
     text: "Three ways, from the lightest change to a separate line on the menu.",
     list: ["Sugar Free sachets: flavour with 0 g sugar and no sweeteners, the guest sweetens the cup", "Chocolate No Added Sugar: a hot chocolate that takes any syrup or none", "Tea sachets: tea only, no sugar in the sachet"],
-    links: [["/sugar-free", "Sugar Free"], ["/chocolate", "Chocolate"], ["/tea", "Tea"]],
+    links: [["/less-sugar", "Less sugar menu"], ["/sugar-free", "Sugar Free"], ["/chocolate", "Chocolate"], ["/tea", "Tea"]],
   },
   {
     id: "plant-milk",

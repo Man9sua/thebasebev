@@ -37,3 +37,4 @@
 @media (max-width: 899px) {
   .select { min-height: 44px; }
 }
+.select { field-sizing: content; }

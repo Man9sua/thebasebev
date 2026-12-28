@@ -116,5 +116,5 @@ export const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/the-base-beverage-llc/" },
   { label: "YouTube", href: "https://youtube.com/@thebasebev" },
   // The founder writes on Threads as the voice of The Base. The Facebook page stays in the company data for search engines.
-  { label: "Threads", href: "https://www.threads.com/@azamat.fnb" },
+  { label: "Threads", href: "https://www.threads.com/@thebasebev" },
 ] as const;
