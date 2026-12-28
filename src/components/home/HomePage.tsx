@@ -2,10 +2,7 @@ import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { HomeAddToCart } from "@/components/home/HomeAddToCart";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { HomeHero, type HeroSlide } from "@/components/home/HomeHero";
-import { HomeDrinkRow } from "./HomeDrinkRow";
 import { PartnersStrip } from "./PartnersStrip";
-import { PRODUCTS } from "@/data/products";
-import { LINE_ORDER, NO_PHOTO_LINES, SHORT_LINE_NAMES } from "@/lib/line-order";
 import { RecipeCard } from "@/components/recipes/RecipeCard";
 import { ShopPackImage } from "@/components/shop/ShopPackImage";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -76,8 +73,6 @@ const SLIDES: readonly HeroSlide[] = [
 // Order terms that join the doubts in the one questions block. Certificates, private label and markets
 // have their own sections higher on the page, and the rest is on /faq.
 const HOME_FAQ = new Set(["What is the minimum order?", "Can I try the products before ordering?", "How much is delivery in the UAE?"]);
-
-const DRINKS = LINE_ORDER.filter((slug) => !NO_PHOTO_LINES.has(slug)).flatMap((slug) => PRODUCTS.filter((product) => product.slug === slug));
 
 // "Our own factory": four big numbers, no cards.
 const NUMBERS = [
@@ -174,36 +169,12 @@ export function HomePage({ market }: { market?: string | null } = {}) {
           <Timeline items={steps} />
         </section>
 
-        <section className={styles.section} aria-labelledby="drinks-title" data-reveal>
-          <div className={styles.head}>
-            <h2 id="drinks-title" className={styles.title}>Shop products</h2>
-            <SiteLink href="/shop" className={styles.more}>Shop all</SiteLink>
-          </div>
-          <p className={styles.startLine}>Start with <SiteLink href="/chocolate">Chocolate</SiteLink>, our flagship base, or <SiteLink href="/matcha">Matcha</SiteLink>.</p>
-          <HomeDrinkRow>
-            {DRINKS.map((drink) => (
-              <li key={drink.slug}>
-                <SiteLink href={drink.route} className={styles.drinkLink}>
-                  <span className={`${styles.drinkThumb} v2-zoom`} aria-hidden="true">
-                    {NO_PHOTO_LINES.has(drink.slug) ? (
-                      drink.name.slice(0, 1)
-                    ) : (
-                      // eslint-disable-next-line @next/next/no-img-element -- 128 px thumbnails ship pre-sized
-                      <img src={`/images/line-${drink.slug}.webp`} alt={`${drink.name} drink`} width={160} height={160} loading="lazy" decoding="async" />
-                    )}
-                  </span>
-                  <span>{SHORT_LINE_NAMES[drink.slug] ?? drink.name}</span>
-                </SiteLink>
-              </li>
-            ))}
-          </HomeDrinkRow>
-        </section>
-
         <section id="bestsellers" className={styles.section} aria-labelledby="bestsellers-title" data-reveal>
           <div className={styles.head}>
             <h2 id="bestsellers-title" className={styles.title}>Bestsellers</h2>
             <SiteLink href="/shop" className={styles.more}>Shop all</SiteLink>
           </div>
+          <p className={styles.startLine}>Start with <SiteLink href="/chocolate">Chocolate</SiteLink>, our flagship base, or <SiteLink href="/matcha">Matcha</SiteLink>.</p>
           <ul className={styles.productGrid}>
             {products.map((page) => {
               const shop = getShopProduct(page.content.line);
@@ -221,7 +192,6 @@ export function HomePage({ market }: { market?: string | null } = {}) {
                   <SiteLink href={page.path} className={styles.productName}>{page.content.name}</SiteLink>
                   <UaePrice otherwise={<span className={styles.productExcl}>Price from our distributor</span>}>
                     <span className={styles.productPrice}><Money minor={inclVat(amount)} /><span className={styles.productVat}> incl. VAT</span></span>
-                    <span className={styles.productExcl}><Money minor={amount} /> ex VAT</span>
                     <HomeAddToCart line={page.content.line} flavour={page.content.flavour} name={page.content.name} sku={page.content.sku ?? page.content.id} />
                   </UaePrice>
                 </li>
@@ -255,7 +225,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
         <section className={`${styles.section} ${styles.dark} ${styles.glassBand}`} style={{ "--glass-bg": "url(/images/hero/own.webp)" } as CSSProperties} aria-labelledby="rnd-title" data-reveal>
           <div className={styles.head}>
             <h2 id="rnd-title" className={styles.title}>R&amp;D and private label</h2>
-            <SiteLink href="/rnd#rnd-form" className="ds-btn-primary">Develop a drink with our lab</SiteLink>
+            <SiteLink href="/rnd#rnd-form" className={styles.more}>Develop a drink with our lab</SiteLink>
           </div>
           <Timeline items={STEPS} tone="dark" className={styles.glassTiles} />
         </section>
@@ -278,7 +248,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
               <h2 id="showroom-title" className={styles.title}>Book a tasting in Al Quoz</h2>
               <p>Taste the bases on a working bar and leave with recipes for your menu. {SITE_FACTS.showroom.address}. {SITE_FACTS.showroom.hoursSentence}.</p>
             </div>
-            <SiteLink href="/showroom" className="ds-btn-primary">Book a tasting</SiteLink>
+            <SiteLink href="/showroom" className="ds-btn-secondary">Book a tasting</SiteLink>
           </div>
         </section>
 
