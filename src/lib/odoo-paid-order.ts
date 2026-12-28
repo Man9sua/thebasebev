@@ -2,7 +2,7 @@ import type Stripe from "stripe";
 import { sha256, type StoredOrder } from "./shop-order";
 import mapping from "@/data/shop-odoo.json";
 
-type OdooPaymentConfig = { url: string; apiKey: string; database?: string; actionId?: number };
+export type OdooPaymentConfig = { url: string; apiKey: string; database?: string; actionId?: number };
 export type QuotationResult = { id: number; name: string; state: string; total: number; duplicate: boolean };
 const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 
