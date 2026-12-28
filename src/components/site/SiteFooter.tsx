@@ -88,6 +88,7 @@ const COLUMNS = [
     { label: "Private label", href: "/private-labeling" },
     { label: "R&D", href: "/rnd" },
     { label: "Flavour House", href: "/flavour-house" },
+    { label: "Academy", href: "/academy" },
     { label: "Masterclasses", href: "/masterclasses" },
     { label: "Showroom", href: "/showroom" },
   ] },

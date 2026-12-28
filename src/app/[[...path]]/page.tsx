@@ -4,6 +4,7 @@ import { MarketProvider } from "@/components/site/MarketProvider";
 import { isSharedAcrossMarkets, marketPath, pageAlternates } from "@/lib/page-alternates";
 import { SELF_RENDERED_MARKETS } from "@/lib/market-contacts";
 import { notFound } from "next/navigation";
+import { AcademyPage } from "@/components/academy/AcademyPage";
 import { AboutPage } from "@/components/about/AboutPage";
 import { DeliveryReturnsPage, FaqPage, FirstOrderPage } from "@/components/help/HelpPages";
 import { helpFaq, priceFaq, SUPPLIER_FAQ } from "@/components/help/help-faq";
@@ -363,6 +364,7 @@ const CRUMB_NAMES: Record<string, string> = {
   "/menu-check": "Menu check",
   "/chain-calculator": "Chain calculator",
   "/base-vs-syrup-vs-scratch": "Base, syrup or scratch",
+  "/academy": "Academy",
   "/masterclasses": "Masterclasses",
   "/menu-kits": "Recipe kits",
   "/downloads": "Catalogue and specifications",
@@ -529,6 +531,7 @@ const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/horeca": { body: () => <HorecaPage /> },
   "/solutions": { body: (market) => <SolutionsPage market={market} /> },
   "/our-story": { body: () => <StoryPage /> },
+  "/academy": { body: () => <AcademyPage /> },
   "/masterclasses": { body: () => <MasterclassesPage /> },
   "/menu-kits": { body: () => <MenuKitsPage /> },
   "/my-menu": { body: () => <MyMenuPage /> },
