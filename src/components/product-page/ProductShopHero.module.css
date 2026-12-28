@@ -121,3 +121,7 @@ html :global(.tbb) .actions > a { width: 100%; min-width: 0; }
 @media (max-width: 767px) { .scenePhoto { width: min(100%, 420px); max-height: none; border-radius: 20px; } }
 .noPhoto { grid-template-columns: minmax(0, 1fr); }
 .noPhoto .copy { max-width: 760px; }
+
+/* Breadcrumb links get a 44 px tall touch area (Fitts's law). */
+.breadcrumbs a { position: relative; }
+.breadcrumbs a::after { content: ""; position: absolute; inset: -6px -4px; }

@@ -174,3 +174,6 @@
 /* "Removed. Undo" line above the order, for ten seconds after a remove. */
 .undo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; padding: 12px 16px; border-radius: 14px; background: #f1efec; font-size: 15px; }
 .undo button { min-height: 0; padding: 0; border: 0; background: none; color: #0e0e0e; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* 44 px touch area on the small back arrow (Fitts's law). */
+.back { position: relative; }
+.back::after { content: ""; position: absolute; inset: -11px -8px; }
