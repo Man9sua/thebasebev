@@ -230,9 +230,9 @@ export function HomePage({ market }: { market?: string | null } = {}) {
           </ul>
         </section>
 
-        <section className={`${styles.section} ${styles.paper}`} aria-labelledby="why-title" data-reveal>
+        <section className={`${styles.section} ${styles.glassBand}`} style={{ "--glass-bg": "url(/images/about/warehouse-1400.webp)" } as CSSProperties} aria-labelledby="why-title" data-reveal>
           <h2 id="why-title" className={styles.title}>Our own factory</h2>
-          <ul className={styles.numbers}>
+          <ul className={`${styles.numbers} ${styles.glassTiles}`}>
             {NUMBERS.map((item) => <li key={item.unit}><span className="v2-num">{item.value}<span className={styles.unit}>{item.unit}</span></span><span className="v2-cap">{item.caption}</span></li>)}
           </ul>
         </section>
@@ -252,12 +252,12 @@ export function HomePage({ market }: { market?: string | null } = {}) {
           </ul>
         </section>
 
-        <section className={`${styles.section} ${styles.dark}`} aria-labelledby="rnd-title" data-reveal data-wave>
+        <section className={`${styles.section} ${styles.dark} ${styles.glassBand}`} style={{ "--glass-bg": "url(/images/hero/own.webp)" } as CSSProperties} aria-labelledby="rnd-title" data-reveal>
           <div className={styles.head}>
             <h2 id="rnd-title" className={styles.title}>R&amp;D and private label</h2>
             <SiteLink href="/rnd#rnd-form" className="ds-btn-primary">Develop a drink with our lab</SiteLink>
           </div>
-          <Timeline items={STEPS} tone="dark" />
+          <Timeline items={STEPS} tone="dark" className={styles.glassTiles} />
         </section>
 
         {recipes.length >= 3 && (
@@ -272,8 +272,8 @@ export function HomePage({ market }: { market?: string | null } = {}) {
           </section>
         )}
 
-        <section className={`${styles.section} ${styles.paper}`} aria-labelledby="showroom-title" data-reveal>
-          <div className={styles.showroom}>
+        <section className={`${styles.section} ${styles.glassBand}`} style={{ "--glass-bg": "url(/images/about/showroom-1312.webp)" } as CSSProperties} aria-labelledby="showroom-title" data-reveal>
+          <div className={`${styles.showroom} ${styles.glassPanel}`}>
             <div>
               <h2 id="showroom-title" className={styles.title}>Book a tasting in Al Quoz</h2>
               <p>Taste the bases on a working bar and leave with recipes for your menu. {SITE_FACTS.showroom.address}. {SITE_FACTS.showroom.hoursSentence}.</p>
