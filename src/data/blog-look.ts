@@ -45,7 +45,9 @@ const GLASS_RULES: readonly (readonly [RegExp, string, string])[] = [
   [/dirty chai|spanish latte|fruit latte|ube|butterfly pea/i, "cream-latte", "Latte"],
   [/coconut|avocado|yogurt/i, "vending", "Milk drinks"],
   [/iced chocolate|salted caramel|tiramisu/i, "topping", "Iced & caramel"],
-  [/hojicha|banana|pistachio|raf coffee/i, "raf-coffee", "Raf Coffee"],
+  // Hojicha drinks borrow the warm RAF glass but are not RAF: label them by the tea.
+  [/hojicha/i, "raf-coffee", "Hojicha"],
+  [/banana|pistachio|raf coffee/i, "raf-coffee", "Raf Coffee"],
   [/chocolate|cocoa|winter menu/i, "chocolate", "Chocolate"],
   [/matcha|trends/i, "matcha", "Matcha"],
   [/fruit tea/i, "jam", "Fruit tea"],

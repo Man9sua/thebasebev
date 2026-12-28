@@ -26,7 +26,7 @@ function ArticleCard({ post, featured = false }: { post: Omit<BlogPost, "topic">
         <div className={styles.meta}><span>{post.topic}</span><time dateTime={post.published}>{displayDate(post.published)}</time></div>
         <h2>{post.title}</h2>
         <p>{post.excerpt}</p>
-        {featured && <span className={styles.readMore}>Read the article <ChevronRight className="ds-chevron" /></span>}
+        <span className={styles.readTime}><span className={styles.readMark} aria-hidden="true" />{post.readingMinutes} min<span className={styles.readKind}>Article</span></span>
       </div>
     </SiteLink>
   );
@@ -49,8 +49,7 @@ export function ResourcesPage() {
           </nav>
         </header>
         <section aria-label="Featured articles">
-          {lead && <ArticleCard post={lead} featured />}
-          <div className={styles.grid}>{rest.map((post) => <ArticleCard post={post} key={post.uid} />)}</div>
+          <div className={styles.grid}>{[lead, ...rest].filter(Boolean).map((post, index) => <ArticleCard post={post} featured={index === 0} key={post.uid} />)}</div>
           <SiteLink className={styles.allArticles} href="/resources/blog">All articles <ChevronRight className="ds-chevron" /></SiteLink>
         </section>
         <nav className={styles.resources} aria-label="More resources">

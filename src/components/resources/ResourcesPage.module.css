@@ -44,3 +44,26 @@
   .meta { font-size: 13px; }
   .resources { gap: 28px; margin-top: 64px; }
 }
+
+/* Three even cards in the Semrush manner: one photo tile size, one title size, a quiet
+   "6 min  Article" line at the bottom. The site-wide h2 made these titles 56 px. */
+.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin-top: 0; }
+.featured { display: flex; grid-template-columns: none; gap: 0; }
+.article .image { aspect-ratio: 4 / 3; border-radius: 24px; border: 1px solid #e6e3de; background: #ece9e4; transition: transform var(--tbb-dur-fast) var(--tbb-ease); }
+@media (hover: hover) { .article:hover .image { transform: translateY(-4px); } .article:hover h2 { text-decoration: underline; text-underline-offset: 0.15em; } }
+.grid .articleBody { display: flex; flex: 1 1 auto; flex-direction: column; margin-top: 20px; }
+html :global(.tbb) .article h2, html :global(.tbb) .featured h2 { margin: 12px 0 0 !important; font-size: 22px !important; font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: -0.01em; text-wrap: balance; }
+.article p { display: -webkit-box; margin: 12px 0 0; overflow: hidden; font-size: 16px; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+.readTime { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 18px; color: #0e0e0e; font-size: 15px; }
+.readMark { width: 10px; height: 10px; background: var(--ds-red, #e3141b); }
+.readKind { margin-left: 12px; }
+@media (max-width: 1023px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .grid { grid-template-columns: 1fr; gap: 36px; }
+  html :global(.tbb) .article h2, html :global(.tbb) .featured h2 { font-size: 20px !important; }
+  .article p { display: -webkit-box; }
+}
+html :global(.tbb) .resources h2 { margin: 0 0 8px !important; font-size: 20px !important; font-weight: 600 !important; line-height: 1.25 !important; }
+.resources a { display: block; padding: 24px; border: 1px solid #e6e3de; border-radius: 24px; background: #fff; transition: transform var(--tbb-dur-fast) var(--tbb-ease); }
+@media (hover: hover) { .resources a:hover { transform: translateY(-3px); } }
+.resources { padding-top: 0; border-top: 0; gap: 16px; margin-top: 72px; }

@@ -344,7 +344,7 @@
   min-height: 3rem;
   align-items: center;
   padding: 0.75rem 1.75rem;
-  border-radius: 6px;
+  border-radius: 999px;
   background: var(--shelf-red);
   color: #fff !important;
   font-family: var(--tbb-font-button);
@@ -602,7 +602,7 @@
   min-height: 3rem;
   align-items: center;
   padding: 0.75rem 1.5rem;
-  border-radius: 6px;
+  border-radius: 999px;
   font-family: var(--tbb-font-button);
   font-size: 0.875rem;
   font-weight: var(--tbb-font-weight-button);
@@ -949,4 +949,48 @@ html :global(.tbb) .post[data-variant="featured"] h2 { font-size: clamp(1.5rem, 
 @media (max-width: 47.9375rem) {
   html :global(.tbb) .post h2, html :global(.tbb) .post[data-variant="wide"] h2 { font-size: 1.0625rem !important; }
   html :global(.tbb) .post[data-variant="featured"] h2 { font-size: 1.375rem !important; }
+}
+
+/* Cards in the Semrush manner: no white box, the photo sits in a soft rounded tile,
+   a larger title, two lines of text and one quiet line "3 min  Recipe" at the bottom.
+   Every card is the same shape, so the grid reads as one even row. */
+.feed .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 2.4vw, 2.5rem) clamp(1rem, 2vw, 2rem); }
+.post, .post[data-variant="featured"], .post[data-variant="wide"] {
+  grid-column: auto;
+  flex-direction: column;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+}
+@media (hover: hover) { .post:hover { box-shadow: none; transform: none; } .post:hover .art { transform: translateY(-4px); } }
+.post .art, .post[data-variant="featured"] .art, .post[data-variant="wide"] .art {
+  flex: 0 0 auto;
+  align-self: stretch;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+  border-radius: 1.5rem;
+  transition: transform var(--tbb-dur-fast) var(--tbb-ease);
+}
+.post .postBody, .post[data-variant="featured"] .postBody { justify-content: flex-start; padding: 1.25rem 0.25rem 0; }
+html :global(.tbb) .post h2, html :global(.tbb) .post[data-variant="wide"] h2, html :global(.tbb) .post[data-variant="featured"] h2 {
+  font-size: 1.375rem !important;
+  font-weight: 600;
+  line-height: 1.25 !important;
+}
+.post .excerpt, .post[data-variant="featured"] .excerpt, .post[data-variant="wide"] .excerpt {
+  margin-top: 0.75rem;
+  color: var(--shelf-body);
+  font-size: 1rem;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.readTime { display: flex; align-items: center; gap: 0.6rem; padding-top: 1rem; color: var(--shelf-ink); font-size: 0.9375rem; }
+.readMark { width: 0.6rem; height: 0.6rem; background: var(--shelf-red); }
+.post[data-blog-section="business"] .readMark { background: var(--shelf-ink); }
+.readKind { margin-left: 0.75rem; }
+@media (max-width: 74.9375rem) { .feed .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 47.9375rem) {
+  .feed .grid { grid-template-columns: minmax(0, 1fr); }
+  .post .art, .post[data-variant="wide"] .art { aspect-ratio: 4 / 3; flex: 0 0 auto; }
+  html :global(.tbb) .post h2, html :global(.tbb) .post[data-variant="wide"] h2, html :global(.tbb) .post[data-variant="featured"] h2 { font-size: 1.25rem !important; }
 }
