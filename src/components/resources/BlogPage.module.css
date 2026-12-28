@@ -994,3 +994,7 @@ html :global(.tbb) .post h2, html :global(.tbb) .post[data-variant="wide"] h2, h
   .post .art, .post[data-variant="wide"] .art { aspect-ratio: 4 / 3; flex: 0 0 auto; }
   html :global(.tbb) .post h2, html :global(.tbb) .post[data-variant="wide"] h2, html :global(.tbb) .post[data-variant="featured"] h2 { font-size: 1.25rem !important; }
 }
+
+/* Frosted cards */
+.page { background: var(--frost-page); }
+.post { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }
