@@ -1,6 +1,7 @@
 import { HeroWithFlavours as ProductShopHero } from "../HeroWithFlavours";
 import type { CSSProperties } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
+import { SITE_FACTS } from "@/content/site-facts";
 import skuPaths from "@/data/sku-paths.json";
 import { Faq, cx, productPageStyles as styles } from "../blocks";
 import type { ProductPageProps } from "../types";
@@ -122,7 +123,7 @@ export function AtHomePage({ product }: ProductPageProps) {
       <section className={local.sticks} aria-labelledby="at-home-sticks">
         <div className={local.scenesHead}>
           <h2 id="at-home-sticks" className={cx(styles.title, local.headTitle)}>One stick,<br /> one drink</h2>
-          <p className={local.headText}>Boxes of 10 sticks for a supermarket shelf, a hotel room or a café till. 12 flavours, calories per stick on the front of the box. Price and stock: ask your distributor.</p>
+          <p className={local.headText}>Boxes of 10 sticks for a supermarket shelf, a hotel room or a café till. 12 flavours, calories per stick on the front of the box. Order a box on WhatsApp: we reply with the price and the delivery day. Outside the UAE, through your distributor.</p>
         </div>
         <ul className={local.boxRail} aria-label="Stick boxes" data-slider>
           {BOXES.map(([slug, name]) => (
@@ -130,6 +131,9 @@ export function AtHomePage({ product }: ProductPageProps) {
               {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized box render */}
               <img src={`${IMG}/box/${slug}-640.webp`} width={434} height={640} alt={`${name} box of 10 sticks`} loading="lazy" decoding="async" />
               <span>{name}</span>
+              {/* No cart until the boxes have their own product in Odoo: the order goes to WhatsApp with the box named. */}
+              <a className={local.boxOrder} href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I would like to order ${name}, box of 10 sticks.`)}`}
+                target="_blank" rel="noopener noreferrer" data-location="at_home_box">Order on WhatsApp</a>
             </li>
           ))}
         </ul>
