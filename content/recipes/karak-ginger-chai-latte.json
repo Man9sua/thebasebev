@@ -3,7 +3,7 @@
   "title": "Karak Ginger Chai Latte",
   "intro": "Karak chai with ginger, steamed with milk in under two minutes. 25 g of base per 8 oz cup.",
   "image": "/images/recipes/karak-ginger-chai-latte.webp",
-  "image_alt": "Karak ginger chai latte in a clear glass",
+  "image_alt": "Karak ginger chai latte in a clear glass next to a The Base Chai Latte Karak Ginger pouch and fresh ginger",
   "line": "chai-latte",
   "drink_type": "chai",
   "temperature": "hot",
@@ -38,5 +38,5 @@
   ],
   "tags": [],
   "published_at": "2026-12-24",
-  "updated_at": "2026-12-24"
+  "updated_at": "2026-12-28"
 }
