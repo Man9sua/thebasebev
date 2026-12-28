@@ -124,7 +124,7 @@ export function AtHomePage({ product }: ProductPageProps) {
           <h2 id="at-home-sticks" className={cx(styles.title, local.headTitle)}>One stick,<br /> one drink</h2>
           <p className={local.headText}>Boxes of 10 sticks for a supermarket shelf, a hotel room or a café till. 12 flavours, calories per stick on the front of the box. Price and stock: ask your distributor.</p>
         </div>
-        <ul className={local.boxRail} aria-label="Stick boxes">
+        <ul className={local.boxRail} aria-label="Stick boxes" data-slider>
           {BOXES.map(([slug, name]) => (
             <li key={slug} className={local.box}>
               {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized box render */}
@@ -133,7 +133,7 @@ export function AtHomePage({ product }: ProductPageProps) {
             </li>
           ))}
         </ul>
-        <ul className={local.stickScenes}>
+        <ul className={local.stickScenes} data-slider>
           {STICK_SCENES.map(([slug, alt]) => (
             <li key={slug}>
               {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized campaign photo */}
