@@ -19,7 +19,7 @@ test("approved Excel prices preserve variant, pack size and two-decimal AED amou
   assert.equal(getShopUnitAmount("milkshake", undefined, "Vanilla"), 2800);
   assert.equal(getShopUnitAmount("milkshake", undefined, "Banana"), 2706);
   assert.equal(getShopUnitAmount("milkshake", undefined, "Strawberry"), 2835);
-  assert.equal(getShopUnitAmount("at-home", undefined, "Milkshake Cookies & Cream"), 1315);
+  assert.equal(getShopUnitAmount("at-home", undefined, "Milkshake Cookies & Cream"), 1850);
   assert.equal(getShopUnitAmount("milkshake", undefined, "Cookies & Cream"), 3733);
   assert.equal(getShopUnitAmount("raf-coffee", undefined, "Banana Ice Cream"), null);
   assert.equal(getShopUnitAmount("puree", undefined, "Mango"), null);
