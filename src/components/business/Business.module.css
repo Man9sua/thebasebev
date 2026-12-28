@@ -99,3 +99,7 @@ html :global(.tbb) .photoLink { display: block; color: inherit; text-decoration:
 .photoLink img { transition: opacity 300ms ease-in-out; }
 .photoLink:hover img { opacity: 0.88; }
 .photoMore { display: block; margin-top: 4px; color: var(--ds-ink, #0e0e0e); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Price list: each line's table on a frosted panel */
+.prices > div:last-child { padding: 8px 24px; border-radius: 20px; background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }
+@media (max-width: 599px) { .prices > div:last-child { padding: 4px 16px; } }

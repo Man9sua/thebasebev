@@ -91,3 +91,6 @@
 /* Add and Get price stay on one line across a row. */
 .card { display: flex; flex-direction: column; }
 .card > :last-child { margin-top: auto; }
+
+/* Frosted cards */
+.card, .lineCard { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); border-radius: var(--ds-radius, 16px); padding: 12px; }

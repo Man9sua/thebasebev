@@ -148,3 +148,6 @@
   line-height: 1.4;
   color: var(--ds-muted, rgba(0, 0, 0, 0.6));
 }
+
+/* Frosted cards */
+.page { background: var(--frost-page); }
