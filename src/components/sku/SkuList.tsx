@@ -42,7 +42,7 @@ export function SkuGrid({ line, name }: { line: string; name: string }) {
               </span>}
               <span className={styles.name}>{page.content.flavour}</span>
               <span className={styles.meta}>{page.content.pack}</span>
-              <span className={styles.price}>{page.unitAmount === null ? "Price on request" : <UaePrice otherwise="Price on request">{formatInclVat(page.unitAmount)}</UaePrice>}</span>
+              <span className={styles.price}>{page.unitAmount === null ? "Get price" : <UaePrice otherwise="Get price">{formatInclVat(page.unitAmount)}</UaePrice>}</span>
             </SiteLink>
             {page.sellable
               ? <UaePrice otherwise={getPrice(page)}><HomeAddToCart line={line} flavour={page.content.flavour} name={page.content.name} sku={page.content.sku ?? page.content.id} source="line_flavours" /></UaePrice>

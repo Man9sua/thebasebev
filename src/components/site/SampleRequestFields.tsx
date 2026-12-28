@@ -68,43 +68,44 @@ export function SampleRequestFields({ lines }: { lines: readonly SampleLine[] })
         </div>
       </fieldset>
 
-      <div className={styles.twoColumns}>
+      <label className={styles.field}>
+        <span>Your business</span>
+        <select name="business-type" value={business} onChange={(event) => setBusiness(event.target.value)} required>
+          <option value="" disabled>Choose</option>
+          {BUSINESS_TYPES.map((item) => <option key={item}>{item}</option>)}
+        </select>
+      </label>
+
+      {/* What a specialist can ask later stays folded: the visible form is the lines, the business and the contacts. */}
+      <details className={styles.more} open={Boolean(note)}>
+        <summary>Add details (optional)</summary>
         <label className={styles.field}>
-          <span>Your business</span>
-          <select name="business-type" value={business} onChange={(event) => setBusiness(event.target.value)} required>
-            <option value="" disabled>Choose</option>
-            {BUSINESS_TYPES.map((item) => <option key={item}>{item}</option>)}
-          </select>
-        </label>
-        <label className={styles.field}>
-          <span>Cups a day (optional)</span>
+          <span>Cups a day</span>
           <select name="cups-a-day" value={cups} onChange={(event) => setCups(event.target.value)}>
             <option value="">Choose</option>
             {CUPS_A_DAY.map((item) => <option key={item}>{item}</option>)}
           </select>
         </label>
-      </div>
-
-      <label className={styles.field}>
-        <span>Anything else (optional)</span>
-        <textarea name="samplerequestfields-flavours-your-city-how"
-          rows={3}
-          value={note}
-          onChange={(event) => setNote(event.target.value)}
-          placeholder="Flavours, your city, how many outlets."
-        />
-      </label>
-
-      <label className={styles.field}>
-        <span>Country (optional)</span>
-        <input
-          name="country"
-          type="text"
-          autoComplete="country-name"
-          value={country}
-          onChange={(event) => setCountry(event.target.value)}
-        />
-      </label>
+        <label className={styles.field}>
+          <span>Anything else</span>
+          <textarea name="samplerequestfields-flavours-your-city-how"
+            rows={3}
+            value={note}
+            onChange={(event) => setNote(event.target.value)}
+            placeholder="Flavours, your city, how many outlets."
+          />
+        </label>
+        <label className={styles.field}>
+          <span>Country</span>
+          <input
+            name="country"
+            type="text"
+            autoComplete="country-name"
+            value={country}
+            onChange={(event) => setCountry(event.target.value)}
+          />
+        </label>
+      </details>
 
       <input type="hidden" name="text" value={message} />
     </>

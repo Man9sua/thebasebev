@@ -129,8 +129,9 @@ export function SiteHeader({
         </nav>
 
         <div className={styles.actions}>
-          <SiteLink href="/contacts" className={`${styles.cta} ds-btn-sm`}>
-            Get a quote
+          {/* One main action on every page: free samples. A quote stays in the menu and on the contacts page. */}
+          <SiteLink href="/request-samples" className={`${styles.cta} ds-btn-sm`} data-location="header">
+            Free samples
           </SiteLink>
           <SiteLink
             href={`${SHOP_URL}?cart=open`}

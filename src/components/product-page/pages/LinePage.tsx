@@ -35,7 +35,7 @@ const exVat = (t: Translator, text: string) => t("{text}, {vat}", { text, vat: t
 const pickerText = (t: Translator, portion: string): PickerText => ({
   amounts: Object.fromEntries(Object.entries(PACK_AMOUNT_TEXT).map(([key, value]) => [key, t(value)])) as typeof PACK_AMOUNT_TEXT,
   arrives: t("Arrives {date}"), stock: t(SITE_FACTS.stockDelivery), elsewhere: t("UAE price. Other countries order through a distributor"),
-  abroad: t("Sold by our distributor in your country"), onRequest: t("Price on request"), askPrice: t("Get price on WhatsApp"), sample: t("Get a free sample"),
+  abroad: t("Sold by our distributor in your country"), onRequest: t("Get price"), askPrice: t("Get price on WhatsApp"), sample: t("Get a free sample"),
   flavour: t("Flavour"), per: exVat(t, t(`{price} per ${portion}`)), details: t("Details"), packs: t("Number of packs"), less: t("One pack less"), more: t("One pack more"),
   add: t("Add to cart"), buy: t("Buy now"), distributor: t("Find your distributor"),
   vat: `${t("Pack prices include VAT.")} ${t(`${SITE_FACTS.delivery.uae.split(". ")[0].replace(/\.$/, "")}.`)}`,
@@ -81,7 +81,7 @@ function lineView(line: string, t: Translator) {
       { title: t("More"), pages: rest.filter((page) => !grouped.has(page.content.flavour)) },
     ]
     : [
-      { title: t("Price on request"), pages: rest },
+      { title: t("Get price on WhatsApp"), pages: rest },
     ]).filter((group) => group.pages.length);
 
   const cupsIn = (page: SkuPage) => (

@@ -16,7 +16,7 @@ test("the hot slide repeats the dose and the time of Matcha Classic", () => {
   const { dose, prepTime } = skuPageFor("matcha", "Classic")!.content.numbers;
   const [grams, milk] = numbers(dose);
   const [seconds] = numbers(prepTime);
-  assert.equal(HERO_COPY.hot.fact, `${grams} g of matcha base, ${milk} ml of milk, ${seconds} seconds.`);
+  assert.equal(HERO_COPY.hot.fact, `A matcha latte in ${seconds} seconds: ${grams} g of base and ${milk} ml of milk.`);
 });
 
 test("the cold slide repeats the dose of Iced Tea Lemon", () => {

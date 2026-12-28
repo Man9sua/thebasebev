@@ -261,8 +261,6 @@
   text-decoration: none;
 }
 
-/* Shop by drink */
-.drinkGrid,
 .productGrid,
 .recipeGrid,
 .cards4,
@@ -272,41 +270,6 @@
   margin: 0 auto;
   padding: 0;
   list-style: none;
-}
-
-.drinkGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-.drinkTile {
-  position: relative;
-  display: flex;
-  aspect-ratio: 3 / 4;
-  align-items: flex-end;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 16px;
-  color: #fff;
-  text-decoration: none;
-}
-
-.drinkTile img {
-  position: absolute;
-  top: 10%;
-  left: 50%;
-  width: auto;
-  height: 72%;
-  transform: translateX(-50%);
-  object-fit: contain;
-  filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.25));
-  transition: transform 0.4s ease;
-}
-
-.drinkTile:hover img { transform: translateX(-50%) scale(1.04); }
-
-.drinkTile span {
-  position: relative;
-  padding: 0 12px 16px;
-  font-size: clamp(16px, 1.4vw, 20px);
-  font-weight: 700;
 }
 
 /* Bestsellers */
@@ -474,7 +437,6 @@
   .heroGlass { height: 100%; }
   .heroGlass[data-position="0"],
   .heroGlass[data-position="2"] { height: 80%; }
-  .drinkGrid,
   .productGrid,
   .recipeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards4,
@@ -501,22 +463,6 @@
 .heroActions > * { color: #fff; }
 .heroText { font-size: 17px; line-height: 1.6; }
 
-/* Shop by drink: round thumbnails in one scrolling row. */
-/* Shop by drink: all lines in one row, aligned to the container, arrows at the edges. */
-.drinkScroller { position: relative; }
-.drinkRow { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
-.drinkRow::-webkit-scrollbar { display: none; }
-.drinkRow li { flex: none; scroll-snap-align: start; }
-.drinkRow a { display: grid; justify-items: center; gap: 8px; width: 112px; color: var(--ds-ink); font-size: 15px; font-weight: 600; text-align: center; text-decoration: none; }
-/* The circle is the frame; the glass sits centred inside it with 10% margins, never cropped. */
-.drinkThumb { display: grid; place-items: center; box-sizing: border-box; width: 96px; height: 96px; padding: 9.6px; border: 1px solid var(--ds-line); border-radius: 50%; background: var(--ds-white); color: var(--ds-muted); font-size: 28px; font-weight: 600; }
-.drinkThumb img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
-.drinkArrow { position: absolute; top: 28px; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: rgba(232, 232, 237, .82); color: #1d1d1f; box-shadow: none; -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); cursor: pointer; transition: background-color .2s ease; }
-.drinkArrow[hidden] { display: none; }
-.drinkArrow:hover { background: rgba(210, 210, 215, .92); }
-.drinkArrow svg { width: 26px; height: 26px; stroke-width: 2.6; }
-.drinkArrowPrev { left: -20px; }
-.drinkArrowNext { right: -20px; }
 
 /* Section rhythm: adjacent white sections share one gap (112 desktop, 64 mobile), not two paddings. */
 .section:not(.paper):not(.dark) + .section:not(.paper):not(.dark) { padding-top: 0; }
@@ -539,15 +485,7 @@
   .heroActions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
   .longLabel { display: none; }
   .heroActions > * { width: 100%; padding: 0 12px !important; }
-  .drinkScroller { margin-inline: calc(var(--ds-gutter) * -1); }
-  .drinkRow { gap: 16px; padding-inline: var(--ds-gutter); scroll-padding-inline: var(--ds-gutter); }
-  .drinkRow a { width: 84px; font-size: 14px; }
-  .drinkThumb { width: 72px; height: 72px; padding: 7.2px; font-size: 22px; }
-  /* Arrows stay on phones too: not everyone knows the row swipes. They sit
-     inside the screen edge, over the photo, where a thumb reaches them. */
-  .drinkArrow { width: 44px; height: 44px; }
-  .drinkArrowPrev { left: 8px; }
-  .drinkArrowNext { right: 8px; }
+
   .product { padding: 8px; }
 }
 
@@ -566,7 +504,6 @@
   .home .trustList { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; font-size: 14px; }
   .home .trustList li { justify-content: flex-start; text-align: left; }
 }
-.home .drinkRow a span:last-child { white-space: nowrap; }
 
 /* ---------- Design V2 ---------- */
 /* Hero: a full-width band in the slide's line colour, no rounded card. */
@@ -583,10 +520,6 @@
 .heroNav { color: #fff; }
 /* A button keeps the browser's own text colour (system blue on iPhone), so the dots take the nav's. */
 .heroDot { color: inherit; }
-
-
-/* Shop by drink: each thumbnail on its line tint, no ring. */
-.drinkThumb { border: 0; background: var(--tint, var(--ds-cream)); }
 
 /* Product cards: line tint behind the pack, no frame. */
 .product { padding: 0; border: 0; background: transparent; display: flex; flex-direction: column; gap: 6px; }
@@ -653,39 +586,6 @@
 .rows li { padding-block: 8px; }
 .home .trust .trustList { border: 0; }
 
-/* Shop products: the pack itself, six to a page, names without underlines, air on both sides. */
-.home .drinkRow { gap: 32px; scroll-snap-type: x mandatory; }
-.home .drinkRow li { flex: 0 0 calc((100% - 5 * 32px) / 6); }
-.home .drinkRow .drinkLink { width: 100%; gap: 20px; font-size: 16px; text-decoration: none !important; }
-.home .drinkThumb { width: 128px; height: 168px; padding: 0; border: 0; border-radius: 0; background: transparent; }
-.home .drinkArrow { top: 64px; }
-@media (min-width: 1400px) {
-  .home .drinkArrowPrev { left: -56px; }
-  .home .drinkArrowNext { right: -56px; }
-}
-@media (max-width: 1099px) {
-  .home .drinkRow li { flex-basis: calc((100% - 3 * 32px) / 4); }
-}
-@media (max-width: 760px) {
-  .home .drinkArrow { top: 46px; }
-  .home .drinkArrowPrev { left: 8px; }
-  .home .drinkArrowNext { right: 8px; }
-  /* A third pack shows at the edge, so the row reads as one that scrolls. */
-  .home .drinkRow { gap: 16px; }
-  .home .drinkRow li { flex-basis: 38%; }
-  .home .drinkRow .drinkLink { gap: 14px; font-size: 14px; }
-  .home .drinkThumb { width: 104px; height: 136px; }
-}
-
-/* Shop products hover, as on the shop page. */
-.home .drinkThumb img { transition: transform 300ms ease; }
-.home .drinkThumb + span { transition: opacity 300ms ease; }
-@media (hover: hover) {
-  .home .drinkRow .drinkLink:hover .drinkThumb img { transform: scale(1.05); }
-  .home .drinkRow .drinkLink:hover .drinkThumb + span { opacity: 0.6; }
-}
-@media (prefers-reduced-motion: reduce) { .home .drinkRow .drinkLink:hover .drinkThumb img { transform: none; } }
-
 /* Photo slide: the studio shot keeps its own shape, anchored right; its gradient runs on to the left. */
 .hero .heroPhotoSlide { position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr); min-height: clamp(520px, 50vw, 724px); }
 .heroPhoto { position: absolute; z-index: -1; inset: 0 0 0 auto; }
@@ -720,9 +620,6 @@
 .home .product > :last-child { margin-top: auto; }
 /* Certificates moved to the footer: only reach stays here, client logos above it. */
 .home .trustList { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 64px; }
-/* Shop products sits close to its neighbours. */
-.home section[aria-labelledby="drinks-title"] { padding-block: 32px; }
-@media (max-width: 760px) { .home section[aria-labelledby="drinks-title"] { padding-block: 24px; } }
 
 /* One button per screen: the second action is a link. */
 .home .heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }

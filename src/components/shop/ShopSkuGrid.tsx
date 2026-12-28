@@ -98,12 +98,23 @@ function whatsappHref(name: string, whatsapp: string) {
   return `${whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
+// One line under the names a newcomer cannot guess: what is in the pouch and what it makes.
+const WHAT_IT_IS: Readonly<Record<string, string>> = {
+  "raf-coffee": "Creamy base without coffee, add espresso",
+  "cream-latte": "Latte base without coffee, add espresso",
+  "sugar-syrup": "Flavour syrup in powder, no bottles",
+  topping: "Whipped foam to top cold drinks",
+  cordial: "Lemonade and mocktail base",
+  garnish: "Freeze-dried fruit to top drinks",
+  vending: "Bases for vending machines",
+  "colour-collection": "Pure matcha, ube and hojicha, nothing added",
+};
+
 export function ShopSkuGrid({ filters, onFilters, purchasable, items }: { filters: ShopFilters; onFilters: (change: Partial<ShopFilters>) => void; purchasable: boolean; items: readonly CartItem[] }) {
   const uaePrices = useUaePrices();
   const contacts = marketContacts(useCountryCode());
   // Lines grouped by default; every flavour as its own card with "All flavours", a line, a pack size or a search.
   const { line, type, pack, need, allFlavours } = filters;
-  const setLine = (value: string) => onFilters({ line: value });
   const setType = (value: string) => onFilters({ type: value });
   const setPack = (value: string) => onFilters({ pack: value });
   const setNeed = (value: string) => onFilters({ need: value });
@@ -137,33 +148,38 @@ export function ShopSkuGrid({ filters, onFilters, purchasable, items }: { filter
           <button type="button" aria-pressed={type === "all"} onClick={() => setType("all")}>All</button>
           {TYPES.map((entry) => <button key={entry.id} type="button" aria-pressed={type === entry.id} onClick={() => setType(entry.id)}>{entry.label}</button>)}
         </div>
-        <div className={`${styles.types} ds-chip-row`} role="group" aria-label="Line">
-          <button type="button" aria-pressed={line === "all" && !allFlavours} onClick={() => onFilters({ line: "all", allFlavours: false })}>All lines</button>
-          <button type="button" aria-pressed={line === "all" && allFlavours} onClick={() => onFilters({ line: "all", allFlavours: true })}>All flavours</button>
-          {LISTED.map((product) => <button key={product.slug} type="button" aria-pressed={line === product.slug} onClick={() => setLine(product.slug)}>{product.name}</button>)}
-        </div>
       </div>
 
       <div className={styles.bar}>
         {/* "218 flavours in stock online" contradicted every one of the 129 SKU
             pages that say price on request. The count now says what is buyable. */}
-        <p className={styles.count} role="status">{grouped ? `${lines.length} lines, ${lines.reduce((sum, entry) => sum + entry.skus.length, 0)} flavours, ${uaePrices ? `${lines.reduce((sum, entry) => sum + entry.skus.filter((sku) => sku.amount !== null).length, 0)} priced online` : "prices from our distributor"}` : `${visible.length} ${visible.length === 1 ? "product" : "products"}`}</p>
-        <div className={styles.selects}>
-        <label className={styles.packSelect}>
-          <span>Show</span>
-          <select name="shopskugrid-select" value={need} onChange={(event) => setNeed(event.target.value)}>
-            <option value="all">Everything</option>
-            {NEEDS.map((entry) => <option key={entry.id} value={entry.id}>{entry.label}</option>)}
-          </select>
-        </label>
-        <label className={styles.packSelect}>
-          <span>Pack size</span>
-          <select name="shopskugrid-select" value={pack} onChange={(event) => setPack(event.target.value)}>
-            <option value="all">All packs</option>
-            {PACKS.map((value) => <option key={value} value={value}>{value}</option>)}
-          </select>
-        </label>
-        </div>
+        <p className={styles.count} role="status">{grouped ? `${lines.reduce((sum, entry) => sum + entry.skus.length, 0)} flavours in ${lines.length} ranges${uaePrices ? `, ${lines.reduce((sum, entry) => sum + entry.skus.filter((sku) => sku.amount !== null).length, 0)} with a price online` : ", prices from our distributor"}` : `${visible.length} ${visible.length === 1 ? "product" : "products"}`}</p>
+        {/* Two ways in: the drink type above and the search. The rest waits under one link, so nobody has to decide on five filters first. */}
+        <details className={styles.selects} open={allFlavours || line !== "all" || need !== "all" || pack !== "all"}>
+          <summary>More filters</summary>
+          <label className={styles.packSelect}>
+            <span>Range</span>
+            <select name="shopskugrid-select" value={allFlavours ? "flavours" : line} onChange={(event) => onFilters(event.target.value === "flavours" ? { line: "all", allFlavours: true } : { line: event.target.value, allFlavours: false })}>
+              <option value="all">All ranges</option>
+              <option value="flavours">Every flavour</option>
+              {LISTED.map((product) => <option key={product.slug} value={product.slug}>{product.name}</option>)}
+            </select>
+          </label>
+          <label className={styles.packSelect}>
+            <span>Show</span>
+            <select name="shopskugrid-select" value={need} onChange={(event) => setNeed(event.target.value)}>
+              <option value="all">Everything</option>
+              {NEEDS.map((entry) => <option key={entry.id} value={entry.id}>{entry.label}</option>)}
+            </select>
+          </label>
+          <label className={styles.packSelect}>
+            <span>Pack size</span>
+            <select name="shopskugrid-select" value={pack} onChange={(event) => setPack(event.target.value)}>
+              <option value="all">All packs</option>
+              {PACKS.map((value) => <option key={value} value={value}>{value}</option>)}
+            </select>
+          </label>
+        </details>
       </div>
       {need === "no-milk" && <p className={styles.needNote}>These products can have traces of milk. Check the specification if a guest has an allergy.</p>}
 
@@ -174,7 +190,8 @@ export function ShopSkuGrid({ filters, onFilters, purchasable, items }: { filter
               <SiteLink href={product.route} className={styles.lineImage} tabIndex={-1} aria-hidden="true"><LineImage product={product} index={index} flavor={skus.find((sku) => sku.front)?.flavor} /></SiteLink>
               <div className={styles.lineCopy}>
                 <SiteLink href={product.route} className={styles.lineName}>{product.name}</SiteLink>
-                <span className={styles.pack}>{skus.length} {skus.length === 1 ? "flavour" : "flavours"}{!uaePrices ? ", price from our distributor" : from !== null ? `, from ${formatInclVat(from)}` : ", wholesale price on request"}</span>
+                {WHAT_IT_IS[product.slug] && <span className={styles.lineWhat}>{WHAT_IT_IS[product.slug]}</span>}
+                <span className={styles.pack}>{skus.length} {skus.length === 1 ? "flavour" : "flavours"}{!uaePrices ? ", price from our distributor" : from !== null ? `, from ${formatInclVat(from)}` : ", get price on WhatsApp"}</span>
               </div>
             </li>
           ))}

@@ -73,8 +73,8 @@ const COLUMNS = [
     { label: "Delivery and returns", href: "/delivery-returns" },
   ] },
   { title: "For business", links: [
-    { label: "HoReCa", href: "/horeca" },
-    { label: "Solutions", href: "/solutions" },
+    { label: "Cafés, hotels, restaurants", href: "/horeca" },
+    { label: "What we do for you", href: "/solutions" },
     { label: "Coffee shops", href: "/for-coffee-shops" },
     { label: "Restaurants", href: "/for-restaurants" },
     { label: "Bubble tea shops", href: "/for-bubble-tea-shops" },

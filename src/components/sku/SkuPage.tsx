@@ -90,7 +90,7 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
   if (drinkLead && drinkPhoto) preload(drinkPhoto, { as: "image", imageSrcSet: drinkSrcSet, imageSizes: drinkSizes, fetchPriority: "high" });
   const cup = distributor ? null : cupCost(page);
   // The cup leads with the price without VAT, the figure a café sets against its margin. With VAT follows in brackets.
-  const numbers = ([["Base for one cup", cup && `${formatShopMoney(cup.exVat)} ex VAT`, cup && `(${formatShopMoney(cup.inclVat)} incl. VAT)`], ["Dose", content.numbers.dose], ["Cups per pack", content.numbers.cupsPerPack], ["Prep time", content.numbers.prepTime], ["Shelf life", content.numbers.shelfLife]] as const)
+  const numbers = ([["One cup costs you", cup && `${formatShopMoney(cup.exVat)} ex VAT`, cup && `(${formatShopMoney(cup.inclVat)} incl. VAT)`], ["Dose", content.numbers.dose], ["Cups per pack", content.numbers.cupsPerPack], ["Prep time", content.numbers.prepTime], ["Shelf life", content.numbers.shelfLife]] as const)
     .filter(([, value]) => filled(value));
   // Dose, cups and shelf life already stand in the numbers strip above the text.
   const description = content.description

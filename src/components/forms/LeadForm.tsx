@@ -43,16 +43,14 @@ export function LeadForm({ id = "form860957415", title = "What can we make toget
             <MarketCountryField />
           </>
         ) : (
+          // Four things to fill: the request, name, phone and email. The country comes from the page's market.
           <>
             <div className={styles.twoColumns}>
               <label className={styles.field}><span>Full name</span><input name="name" type="text" autoComplete="name" required /></label>
-              <label className={styles.field}><span>Company</span><input name="company" type="text" autoComplete="organization" /></label>
-            </div>
-            <div className={styles.twoColumns}>
-              <label className={styles.field}><span>Email</span><input name="email" type="email" autoComplete="email" required /></label>
               <label className={styles.field}><span>Phone / WhatsApp</span><input name="Phone" type="tel" autoComplete="tel" placeholder="+971" required /></label>
             </div>
-            <label className={styles.field}><span>Country</span><input name="country" type="text" autoComplete="country-name" required /></label>
+            <label className={styles.field}><span>Email</span><input name="email" type="email" autoComplete="email" required /></label>
+            <MarketCountryField />
           </>
         )}
         <label className={styles.consent}>
