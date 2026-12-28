@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
@@ -9,7 +8,6 @@ import { AmountTotal, PackAmounts, palletMessage } from "@/components/product/Pa
 import { QuantityInput } from "@/components/shop/QuantityInput";
 import { isPallet } from "@/lib/carton";
 import { SHOP_MAX_QUANTITY } from "@/lib/shop-limits";
-import { CHECKOUT_HREF, readyToBuy } from "@/lib/buy-now";
 import { addCartItem } from "@/lib/cart-store";
 import { CART_ADDED_EVENT } from "@/lib/cart-events";
 import { trackAddToCart, trackEvent } from "@/lib/tracking";
@@ -47,16 +45,12 @@ function whatsAppText({ name, sku, path }: Props, quantity: number, country: str
 
 export function SkuBuyBox(props: Props) {
   const country = useCountryCode();
-  const router = useRouter();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const inShop = country === "AE" && props.price !== null && props.sellable;
   // The desk that answers this country: ours in Dubai, the export desk, or the local distributor.
   const desk = marketContacts(country);
   const pallet = isPallet(props.line, quantity);
-  const buyNow = () => {
-    if (readyToBuy(props, quantity)) router.push(CHECKOUT_HREF);
-  };
   const ask = () => {
     trackEvent("whatsapp_click", { item_id: props.sku ?? `${props.line}/${props.flavour}`, page_path: props.path });
     window.open(`${desk.whatsapp.href}?text=${encodeURIComponent(pallet ? palletMessage(props.name, quantity, `/${country.toLowerCase()}${props.path}`) : whatsAppText(props, quantity, country))}`, "_blank", "noopener,noreferrer");
@@ -113,7 +107,6 @@ export function SkuBuyBox(props: Props) {
           // WhatsApp with the same message and only made the choice look real.
           <button type="button" className={styles.primary} onClick={ask}>{pallet ? "Get a pallet price" : props.price ? "Order on WhatsApp" : "Get price on WhatsApp"}</button>
         )}
-        {inShop && !pallet && <button type="button" className={styles.secondary} onClick={buyNow}>Buy now</button>}
         {inShop && !pallet && <button type="button" className={styles.ask} onClick={ask}>Ask on WhatsApp</button>}
       </div>
       {added && (

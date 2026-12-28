@@ -46,10 +46,10 @@ export function PricesPage({ market = null }: { market?: string | null }) {
       <section className={styles.top} aria-labelledby="pr-title">
         <h1 id="pr-title">Price list for cafés in the UAE</h1>
         <p>{PRICE_COUNT} products you can order today: the price of a pack, incl. VAT, and the cost of the base for one cup, ex VAT first. {UAE_DELIVERY_TERMS}. {SITE_FACTS.minimumOrder}.</p>
-        <nav className={styles.jump} aria-label="Product lines">
-          {lines.map((line) => <a key={line.slug} href={`#pr-${line.slug}`}>{line.name}</a>)}
-        </nav>
       </section>
+      <nav className={`${styles.jump} ${styles.priceJump}`} aria-label="Product lines">
+        {lines.map((line) => <a key={line.slug} href={`#pr-${line.slug}`}>{line.name}</a>)}
+      </nav>
 
       {lines.map((line) => (
         <section key={line.slug} id={`pr-${line.slug}`} className={`${shared.section} ${styles.prices}`} aria-labelledby={`pr-${line.slug}-title`}>

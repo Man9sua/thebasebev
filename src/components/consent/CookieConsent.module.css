@@ -380,3 +380,6 @@
 .switch { background: rgb(255 255 255 / 0.22) !important; }
 .switch:has(input:checked) { background: var(--tbb-rd-red) !important; }
 .rowBody { color: rgb(255 255 255 / 0.72) !important; }
+/* Red stays for the page's own main action (Johnson, ch. 4: colour signals only while it is rare). */
+.banner .primaryAction, .dialog .primaryAction, .banner .primaryAction.primaryAction { background: #fff !important; border-color: #fff !important; color: #0e0e0e !important; }
+.banner .primaryAction:hover, .dialog .primaryAction:hover { background: rgb(255 255 255 / .85) !important; border-color: #fff !important; color: #0e0e0e !important; }

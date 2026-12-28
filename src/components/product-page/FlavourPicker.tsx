@@ -1,7 +1,6 @@
 "use client";
 
 import { LINE_KEYWORDS } from "@/data/line-keywords";
-import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
@@ -11,7 +10,6 @@ import { QuantityInput } from "@/components/shop/QuantityInput";
 import { isPallet } from "@/lib/carton";
 import { SHOP_MAX_QUANTITY } from "@/lib/shop-limits";
 import { PACK_AMOUNT_TEXT } from "@/i18n/client-text";
-import { CHECKOUT_HREF, readyToBuy } from "@/lib/buy-now";
 import { CART_ADDED_EVENT } from "@/lib/cart-events";
 import { addCartItem } from "@/lib/cart-store";
 import { deliveryEstimate } from "@/lib/checkout-form";
@@ -54,7 +52,6 @@ export function FlavourPicker({ line, lineName, options, pack, portion, act, dar
   const powder = text ? undefined : LINE_KEYWORDS[line];
   const amountText = text?.amounts ?? PACK_AMOUNT_TEXT;
   const group = useId();
-  const router = useRouter();
   const useCountry = useCountryCode();
   const buying = useCountry === "AE" && options.some((item) => item.price);
   const delivery = useSyncExternalStore(never, () => (text ? localArrival(text, locale) : arrival()), () => words.stock);
@@ -139,9 +136,8 @@ export function FlavourPicker({ line, lineName, options, pack, portion, act, dar
                 <a className={`${act} ${dark} ${styles.main} ${styles.wide}`} target="_blank" rel="noopener noreferrer" data-track="whatsapp"
                   href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(palletMessage(option.name, quantity, option.href.startsWith("/ae") ? option.href : `/ae${option.href}`))}`}>{amountText.ask}</a>
               ) : <>
-              <button type="button" data-cart-add className={`${act} ${dark} ${styles.main}`} onClick={() => add("line_picker")}>{words.add}</button>
-              <button type="button" className={`${act} ${styles.now}`} data-fab-avoid
-                onClick={() => { if (readyToBuy({ line, flavour: option.flavour, name: option.name }, quantity)) router.push(CHECKOUT_HREF); }}>{words.buy}</button>
+              {/* One main action per screen (Johnson, Designing with the Mind in Mind, ch. 7): Buy now is gone, checkout is one tap from the cart. */}
+              <button type="button" data-cart-add className={`${act} ${dark} ${styles.main} ${styles.wide}`} onClick={() => add("line_picker")}>{words.add}</button>
               </>}
             </>
           ) : ask ? (
