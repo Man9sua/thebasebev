@@ -9,6 +9,14 @@ on:
         description: Exact commit to verify for a prepared blog release
         type: string
         required: false
+      fast:
+        description: >-
+          Skip the build and the local route, analytics and design audits. The
+          deploy workflow sets it: the pull request already ran them, and the
+          deploy job builds again and smoke-tests the live site.
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -48,11 +56,15 @@ jobs:
       - run: npm run test:consent-settings
       - run: npm run test:seo-structured-data
       - run: npm run build
+        if: ${{ !inputs.fast }}
       - run: npm run check:copy
+        if: ${{ !inputs.fast }}
       - run: npm run check:assets
+        if: ${{ !inputs.fast }}
       - run: npm audit --audit-level=high
 
       - name: Local route and HTTP audits
+        if: ${{ !inputs.fast }}
         shell: bash
         run: |
           npm run start -- --hostname 127.0.0.1 --port 3000 > /tmp/the-base-next.log 2>&1 &

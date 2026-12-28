@@ -10,7 +10,7 @@ GitHub собирает обе таблицы данных существующ�
 
 У задачи редактора в Claude должен быть подключён `Man9sua/thebasebev` с правом push в рабочую ветку. В Settings → Actions → General включено создание PR для Actions. Значение разрешений токена по умолчанию — read. Правило защиты `main` продолжает действовать.
 
-1. `main` — боевая ветка. Каждый push в `main` запускает CI (`.github/workflows/ci.yml`). Если все проверки зелёные, `.github/workflows/deploy.yml` выполняет `npm run deploy:production` и выкатывает воркер `the-base-production`, который обслуживает https://thebasebev.com.
+1. `main` — боевая ветка. Каждый push в `main` запускает CI (`.github/workflows/ci.yml`) в быстром режиме: типы, линтер, тесты и проверки оплаты, без сборки и локальных аудитов, потому что PR их уже прошёл, а джоб деплоя сам собирает сайт и проверяет живой адрес. Так слияние тратит вдвое меньше минут Actions. Если все проверки зелёные, `.github/workflows/deploy.yml` выполняет `npm run deploy:production` и выкатывает воркер `the-base-production`, который обслуживает https://thebasebev.com.
 2. `develop` — тестовая ветка. Push в `develop` проходит тот же CI и выкатывает только `the-base-staging` (https://the-base-staging.mansua.workers.dev, всегда noindex).
 3. После деплоя workflow прогоняет `smoke:http` и `audit:crawlers` по адресу, на который выкатил.
 4. Деплой меняет только код воркера. Маршрут thebasebev.com в панели Cloudflare, DNS, GoDaddy и Tilda не трогаются: в `wrangler.jsonc` нет routes и custom domains.
