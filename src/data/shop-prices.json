@@ -684,7 +684,7 @@
       "slug": "at-home",
       "flavor": "Matcha Mango Coconut",
       "sku": "MT-015-f150",
-      "unitAmount": 1486,
+      "unitAmount": 2200,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 88
@@ -693,7 +693,7 @@
       "slug": "at-home",
       "flavor": "Matcha Blue",
       "sku": "MT-016-f150",
-      "unitAmount": 1148,
+      "unitAmount": 1650,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 89
@@ -702,7 +702,7 @@
       "slug": "at-home",
       "flavor": "Matcha Pink",
       "sku": "MT-017-f150",
-      "unitAmount": 1118,
+      "unitAmount": 1600,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 90
@@ -711,7 +711,7 @@
       "slug": "at-home",
       "flavor": "Matcha Raspberry",
       "sku": "MT-008-f150",
-      "unitAmount": 1553,
+      "unitAmount": 2300,
       "packGrams": 150,
       "sampleWeightGrams": 50,
       "sourceRow": 83
@@ -720,7 +720,7 @@
       "slug": "at-home",
       "flavor": "Matcha Strawberry",
       "sku": "MT-023-f150",
-      "unitAmount": 1598,
+      "unitAmount": 2300,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 93
@@ -729,7 +729,7 @@
       "slug": "at-home",
       "flavor": "Chocolate Strawberry",
       "sku": "CC-011-f150",
-      "unitAmount": 1443,
+      "unitAmount": 2100,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 31
@@ -738,7 +738,7 @@
       "slug": "at-home",
       "flavor": "Chocolate Orange",
       "sku": "CC-012-f150",
-      "unitAmount": 1436,
+      "unitAmount": 2100,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 32
@@ -747,7 +747,7 @@
       "slug": "at-home",
       "flavor": "Chocolate Mocha",
       "sku": "CC-010-f150",
-      "unitAmount": 1266,
+      "unitAmount": 1600,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 30
@@ -756,7 +756,7 @@
       "slug": "at-home",
       "flavor": "Iced Tea Lemon",
       "sku": "IT-021-F150",
-      "unitAmount": 1096,
+      "unitAmount": 1600,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 69
@@ -765,7 +765,7 @@
       "slug": "at-home",
       "flavor": "Iced Tea Peach",
       "sku": "IT-022-f150",
-      "unitAmount": 1053,
+      "unitAmount": 1500,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 70
@@ -774,7 +774,7 @@
       "slug": "at-home",
       "flavor": "Chai Latte Karak",
       "sku": "CL-006-f150",
-      "unitAmount": 1437,
+      "unitAmount": 1950,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 11
@@ -783,7 +783,7 @@
       "slug": "at-home",
       "flavor": "Milkshake Cookies & Cream",
       "sku": "MS-023-f150",
-      "unitAmount": 1315,
+      "unitAmount": 1850,
       "packGrams": 150,
       "sampleWeightGrams": 50,
       "sourceRow": 112
@@ -792,7 +792,7 @@
       "slug": "at-home",
       "flavor": "Cordial Dates Cola",
       "sku": "CR-024-F150",
-      "unitAmount": 1066,
+      "unitAmount": 1600,
       "packGrams": 150,
       "sampleWeightGrams": null,
       "sourceRow": 41
