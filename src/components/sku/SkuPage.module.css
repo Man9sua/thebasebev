@@ -600,3 +600,7 @@
 html :global(.tbb) .textLink { color: var(--sku-ink, #0e0e0e); text-decoration: underline !important; text-underline-offset: 3px; }
 /* Numbers stay with their unit: "350.1 kcal" on one line. */
 .table td { white-space: nowrap; }
+
+/* Frosted cards (line and product pages) */
+.page { background: var(--frost-page) !important; }
+.buy, .numbers, .recipe, .specs, .pairedCard { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }
