@@ -8,6 +8,7 @@ import { createPaidQuotation } from "@/lib/odoo-paid-order";
 import { isStripeKey } from "@/lib/stripe-mode";
 import { processExpiredSession } from "@/lib/stripe-expired-session";
 import { deliverAbandonedCheckout, deliverManualPaidOrder, deliverPriceRequests, leadUpstreamFromEnv } from "@/lib/server-lead";
+import { sendAbandonedCartEmail } from "@/lib/abandoned-cart";
 
 export const dynamic = "force-dynamic";
 
@@ -26,7 +27,12 @@ export async function POST(request: Request) {
     }) : undefined,
     processExpired: client && runtime.orders ? id => processExpiredSession(id, {
       mode: runtime.mode, orders: runtime.orders!, retrieveSession: client.retrieveSession,
-      deliverLead: (order, session) => deliverAbandonedCheckout(order, session, leadUpstreamFromEnv(runtime.environment)),
+      // The manager's lead first (its failure makes Stripe retry), then one reminder to the buyer (best effort, off unless switched on).
+      deliverLead: async (order, session) => {
+        const lead = await deliverAbandonedCheckout(order, session, leadUpstreamFromEnv(runtime.environment));
+        await sendAbandonedCartEmail(order, session, runtime.environment);
+        return lead;
+      },
     }) : undefined,
   });
 }
