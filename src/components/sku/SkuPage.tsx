@@ -117,6 +117,9 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
     ? [...productFaq, sellerFaq, ...factFaq.filter((item) => !/minimum order|delivery in the UAE|sample first/.test(item.q))].slice(0, 4)
     : [...productFaq, ...factFaq].slice(0, 4);
   const productRecipes = recipesForProduct(page);
+  // A recipe post goes under recipes; a guide (opening a kiosk, pricing) is not a recipe and gets its own heading.
+  const recipePosts = recipes.filter((post) => /recipe/i.test(post.title));
+  const guidePosts = recipes.filter((post) => !/recipe/i.test(post.title));
   const lineDrinks = productRecipes.length === 0 ? (LINE_PAGES[content.line]?.recipes ?? []).slice(0, 2) : [];
   const paired = pairedSkuPages(page);
 
@@ -287,15 +290,23 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
         </div>
       </section>
 
-      {(productRecipes.length > 0 || recipes.length > 0) && (
+      {(productRecipes.length > 0 || recipePosts.length > 0) && (
         <section className={styles.block}>
           <h2>Recipes with this product</h2>
           <ProductRecipes recipes={productRecipes} line={content.line} lineName={content.lineName} />
-          {recipes.length > 0 && (
+          {recipePosts.length > 0 && (
             <ul className={styles.links}>
-              {recipes.map((post) => <li key={post.path}><SiteLink href={post.path}>{post.title}</SiteLink></li>)}
+              {recipePosts.map((post) => <li key={post.path}><SiteLink href={post.path}>{post.title}</SiteLink></li>)}
             </ul>
           )}
+        </section>
+      )}
+      {guidePosts.length > 0 && (
+        <section className={styles.block}>
+          <h2>Guides with this product</h2>
+          <ul className={styles.links}>
+            {guidePosts.map((post) => <li key={post.path}><SiteLink href={post.path}>{post.title}</SiteLink></li>)}
+          </ul>
         </section>
       )}
 
