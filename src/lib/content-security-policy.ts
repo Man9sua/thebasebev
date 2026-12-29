@@ -29,6 +29,8 @@ const GOOGLE_ADS = [
   "https://www.google.ae",
   "https://www.google.com.sa",
 ];
+// Microsoft Clarity: the tag, its script host and where it sends recordings.
+const CLARITY = ["https://www.clarity.ms", "https://*.clarity.ms"];
 // Cloudflare Web Analytics: the beacon script and where it reports.
 const CLOUDFLARE_INSIGHTS = ["https://static.cloudflareinsights.com"];
 const CLOUDFLARE_INSIGHTS_REPORT = ["https://cloudflareinsights.com"];
@@ -52,12 +54,12 @@ const DIRECTIVES: Record<string, string[]> = {
   // The live chat bundle compiles its templates at run time (eval in
   // im_livechat/assets_embed.js, seen in the reports on 28 Dec 2026), so an
   // enforced policy without 'unsafe-eval' would break the chat.
-  "script-src": ["'self'", "'unsafe-inline'", "'unsafe-eval'", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, "https://js.stripe.com", ...ODOO_LIVE_CHAT, ...CLOUDFLARE_INSIGHTS],
+  "script-src": ["'self'", "'unsafe-inline'", "'unsafe-eval'", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, "https://js.stripe.com", ...ODOO_LIVE_CHAT, ...CLOUDFLARE_INSIGHTS, ...CLARITY],
   // The live chat loads its own stylesheet.
   "style-src": ["'self'", "'unsafe-inline'", ...ODOO_LIVE_CHAT],
-  "img-src": ["'self'", "data:", "blob:", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, "https://tile.openstreetmap.org", ...ODOO_LIVE_CHAT],
+  "img-src": ["'self'", "data:", "blob:", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, "https://tile.openstreetmap.org", ...ODOO_LIVE_CHAT, ...CLARITY],
   "font-src": ["'self'", "data:", ...ODOO_LIVE_CHAT],
-  "connect-src": ["'self'", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, ...STRIPE, ...OPENSTREETMAP, ...ODOO_LIVE_CHAT, ...ODOO_LIVE_CHAT_SOCKET, ...CLOUDFLARE_INSIGHTS_REPORT],
+  "connect-src": ["'self'", ...GOOGLE_TAGS, ...GOOGLE_ANALYTICS, ...GOOGLE_ADS, ...STRIPE, ...OPENSTREETMAP, ...ODOO_LIVE_CHAT, ...ODOO_LIVE_CHAT_SOCKET, ...CLOUDFLARE_INSIGHTS_REPORT, ...CLARITY],
   // www.google.com frames the showroom map.
   "frame-src": ["'self'", ...STRIPE, "https://www.youtube-nocookie.com", "https://www.google.com", ...GOOGLE_TAGS, "https://td.doubleclick.net"],
   // The live chat starts its worker from a data: URL.
