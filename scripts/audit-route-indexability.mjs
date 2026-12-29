@@ -259,11 +259,13 @@ const selfRenderedMarkets = JSON.parse(fs.readFileSync("src/data/self-rendered-m
 const arabicPageCount = JSON.parse(fs.readFileSync("src/data/arabic-pages.json", "utf8")).length;
 const translated = JSON.parse(fs.readFileSync("src/data/translated-pages.json", "utf8"));
 const translatedPageCount = translated.codes.length * (translated.pages.length + translated.lines.length);
+// Product pages written in Arabic only (src/data/ar-sku.ts), one URL each under /ae/ar.
+const arabicSkuCount = JSON.parse(fs.readFileSync("src/data/arabic-sku-routes.json", "utf8")).length;
 // A country lists only what it has in its own version: the pages and product lines written for it
 // and the products of those lines. Everything else is listed once, under /ae.
 const uaeRoutes = 28 + nativeRoutes.length + glossaryRoutes.length + blogRoutes.length + listableSkuRoutes.length + recipeRoutes.length;
 const ownRoutes = readMarketRoutes().length;
-const expectedSitemapRoutes = arabicPageCount + translatedPageCount + uaeRoutes + ownRoutes * selfRenderedMarkets.length;
+const expectedSitemapRoutes = arabicPageCount + translatedPageCount + arabicSkuCount + uaeRoutes + ownRoutes * selfRenderedMarkets.length;
 if (sitemapResponse.status !== 200 || sitemapPaths.size !== expectedSitemapRoutes) {
   throw new Error(
     `Expected HTTP 200 with ${expectedSitemapRoutes} target sitemap URLs; received HTTP ${sitemapResponse.status} with ${sitemapPaths.size}.`,
