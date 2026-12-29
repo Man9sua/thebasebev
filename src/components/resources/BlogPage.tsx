@@ -225,8 +225,9 @@ export function BlogPage({ page = 1, businessPage, posts, topics }: { page?: num
           </nav>
         </div>
 
-        {!search && (
-          <div className={styles.subFilters} role="group" aria-label={section === "drinks" ? "Drink type" : "Article topic"}>
+        {/* Drinks already have the picture filters below; two rows of the same choice read as clutter. */}
+        {!search && section !== "drinks" && (
+          <div className={styles.subFilters} role="group" aria-label="Article topic">
             {options.map((option) => (
               <button
                 key={option.id}
