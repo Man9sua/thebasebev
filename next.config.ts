@@ -59,6 +59,9 @@ const nextConfig: NextConfig = {
       // The shop sells in the UAE only, so order tracking lives at /ae/order/track for every country site.
       { source: "/order/track", destination: "/ae/order/track", statusCode: 302 },
       { source: "/:country((?!ae)[a-z]{2})/order/track", destination: "/ae/order/track", statusCode: 302 },
+      // The customer account reads UAE orders and invoices, so it lives at /ae/account for every country site.
+      { source: "/account", destination: "/ae/account", statusCode: 302 },
+      { source: "/:country((?!ae)[a-z]{2})/account", destination: "/ae/account", statusCode: 302 },
 
       {
         source: "/tpost/vb9gvbp5m1-the-unmanned-cafe-is-already-here-its-we",
