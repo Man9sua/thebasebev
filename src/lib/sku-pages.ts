@@ -78,16 +78,71 @@ const POWDER_LINES = new Set(["matcha", "chocolate", "chai-latte", "raf-coffee",
  * A country with its own pages passes its name ("KSA"). There the country is what tells the page
  * from the UAE one, so for a long name the word Powder goes first, then our name, and the country stays.
  */
-export function skuSearchTitle({ line, name }: Pick<SkuContent, "line" | "name">, country = "UAE") {
+// What people type into Google for each line: "vanilla syrup", "mint hot chocolate",
+// "peach iced tea". The pack name ("Syrup Vanilla", "Hot Chocolate Mint") reads
+// back to front for a searcher, so the title leads with the search words instead.
+export function skuSearchName(line: string, flavour: string): string | null {
+  const f = flavour.trim().replace(/\b[a-z]/g, (c) => c.toUpperCase());
+  switch (line) {
+    case "chocolate": {
+      if (f === "Hot Chocolate") return "Hot Chocolate Powder";
+      const rest = f.replace(/^Hot Chocolate\s+/, "").replace(/\s*Chocolate$/, "");
+      return `${rest} Hot Chocolate Powder`;
+    }
+    case "chai-latte": {
+      if (/^Masala/.test(f)) return `${f.replace(/^Masala\s*/, "")} Masala Chai Powder`.trim();
+      if (f === "Iced Karak") return "Iced Karak Tea Powder";
+      return `${f.replace(/^Karak\s*/, "")} Karak Tea Powder`.trim();
+    }
+    case "matcha":
+      if (f === "Pure") return "Pure Matcha Powder";
+      if (f === "Classic") return "Matcha Latte Powder";
+      if (f === "Hojicha") return "Hojicha Latte Powder";
+      return `${f} Matcha Latte Powder`;
+    case "cream-latte": return `${f} Latte Powder`;
+    case "raf-coffee": return `${f} Raf Coffee Powder`;
+    case "frappe": return `${f} Frappe Powder`;
+    case "milkshake": return `${f} Milkshake Powder`;
+    case "iced-tea": return `${f} Iced Tea Powder`;
+    case "cordial": return /mix$/i.test(f) ? `${f} Powder` : `${f} Mocktail Mix`;
+    case "puree": return `${f} Purée`;
+    case "sauce": return `${f} Sauce`;
+    case "tea": return `${f} Tea Sachets`;
+    case "jam": return `${f} Drink Jam`;
+    case "electrolyte": return `${f} Electrolyte Drink Powder`;
+    case "topping": return `${f} Cold Foam Powder`;
+    case "sugar-syrup": return /syrup$/i.test(f) ? `${f} Powder` : `${f} Syrup Powder`;
+    case "sugar-free": return `Sugar Free ${f} Syrup Sachets`;
+    case "vending": return `${f} Vending Powder`;
+    default: return null;
+  }
+}
+
+/**
+ * "Vanilla Syrup Powder 500 g, UAE | The Base": the search words first, then the pack,
+ * the longest version that Google shows whole. A country with its own pages passes its
+ * name ("KSA"); there the country tells the page from the UAE one, so it stays.
+ */
+export function skuSearchTitle({ line, name, flavour }: Pick<SkuContent, "line" | "name"> & { flavour?: string }, country = "UAE") {
   // The 100 g tins sell to home buyers too, who search "premium hojicha powder Dubai".
   if (line === "colour-collection" && country === "UAE") {
     const premium = name.replace(/^Pure /, "Premium ");
     return [`${premium}, Dubai UAE | The Base`, `${premium} | The Base`].find((title) => title.length <= 60) ?? clip(`${premium} | The Base`, 60);
   }
   const size = name.match(/\s\d+(?:\.\d+)?\sk?g$/)?.[0] ?? "";
-  const product = POWDER_LINES.has(line) && size && !/powder/i.test(name) ? `${name.slice(0, -size.length)} Powder${size}` : name;
-  const abroad = country === "UAE" ? [] : [`${name}, ${country} | The Base`, `${name}, ${country}`];
-  const versions = [`${product}, ${country} | The Base`, ...abroad, `${product} | The Base`, `${name} | The Base`];
+  const search = flavour ? skuSearchName(line, flavour) : null;
+  const legacy = POWDER_LINES.has(line) && size && !/powder/i.test(name) ? `${name.slice(0, -size.length)} Powder${size}` : name;
+  const unit = name.match(/\s\d+(?:\.\d+)?\s(?:k?g|ml|l)$/i)?.[0] ?? "";
+  const product = search ? `${search}${line === "sugar-free" || line === "tea" ? "" : unit}` : legacy;
+  const abroad = country === "UAE" ? [] : [`${search ?? name}, ${country} | The Base`, `${search ?? name}, ${country}`];
+  const versions = [
+    `${product}, ${country} | The Base`,
+    ...(search ? [`${search}, ${country} | The Base`] : []),
+    ...abroad,
+    `${product} | The Base`,
+    ...(search ? [`${search} | The Base`] : []),
+    `${name} | The Base`,
+  ];
   return versions.find((title) => title.length <= 60) ?? clip(versions.at(-1)!, 60);
 }
 
@@ -95,7 +150,7 @@ export function skuSearchTitle({ line, name }: Pick<SkuContent, "line" | "name">
  * The search snippet of a product page. The Saudi copy of a page is indexed on its own, so it says
  * what is true there: the price and the stock come from the distributor in Riyadh, not the UAE shop.
  */
-export function skuSearchDescription(content: Pick<SkuContent, "line" | "name" | "pack" | "numbers">, country = "UAE", unitAmount: number | null = null) {
+export function skuSearchDescription(content: Pick<SkuContent, "line" | "name" | "pack" | "numbers"> & { flavour?: string }, country = "UAE", unitAmount: number | null = null) {
   // A tin in the online shop: the price with VAT and the delivery terms are what the searcher compares.
   if (content.line === "colour-collection" && country === "UAE" && unitAmount !== null) {
     const price = (priceInclVat(unitAmount) / 100).toFixed(2);
@@ -106,7 +161,7 @@ export function skuSearchDescription(content: Pick<SkuContent, "line" | "name" |
   // Whole sentences only: a sentence that does not fit is left out, never cut in the middle.
   const parts = country === "KSA"
     ? [`${content.name} for cafés in Saudi Arabia: price and stock from our Riyadh distributor, free samples.`, made, dose]
-    : [`${content.name}, ${content.pack}.`, made, dose, "Order from one pack, lead time from 15 days."];
+    : [`${(content.flavour && skuSearchName(content.line, content.flavour)) || content.name}, ${content.pack}.`, made, dose, "Order from one pack, lead time from 15 days."];
   const fits = parts.filter(Boolean).reduce((text, part) => (text ? `${text} ${part}` : part).length <= 155 ? (text ? `${text} ${part}` : part) : text, "");
   return fits || clip(parts[0], 155);
 }
