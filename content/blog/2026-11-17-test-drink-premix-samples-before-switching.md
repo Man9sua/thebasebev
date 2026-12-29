@@ -8,6 +8,7 @@ cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup with foam on top, ready for a side by side tasting
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
 modified: 2026-12-24
+description: "How to test drink premix samples before switching supplier: what to request, how to run a fair side by side trial."
 ---
 To test drink premix samples properly, prepare every sample at the supplier's standard dose next to your current product, then score each cup blind on flavour, texture, solubility and consistency. A single tasting at the bar tells you little. A short structured trial, including a busy shift, shows whether the product will hold up on your menu.
 

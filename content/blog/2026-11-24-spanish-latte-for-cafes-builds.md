@@ -8,6 +8,7 @@ cover: /images/hero-cream-latte.webp
 coverAlt: A creamy latte in a glass with layers of espresso and milk on a café counter
 products: raf-coffee/Spanish Peach, cream-latte/Vanilla Sky
 modified: 2026-12-24
+description: "What is a Spanish latte and how do cafés make it? The classic condensed milk build."
 ---
 
 A Spanish latte is an espresso drink made with milk and sweetened condensed milk, served hot or iced. It is sweeter and creamier than a regular latte and is one of the best selling coffee drinks in the UAE and Saudi Arabia. A café can run the classic condensed milk version, or build sweet variations on a dry Raf base with one weighed dose.

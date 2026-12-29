@@ -8,6 +8,7 @@ cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte in a glass cup on a café bar counter
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
 modified: 2026-12-24
+description: "Opening a café in Dubai? How to set up your drinks supply: which bases to stock, how much to order for opening."
 ---
 When you open a café in Dubai, the drinks supply comes down to four decisions: which bases to stock, how much to order for the first weeks, which supplier documents to keep on file, and when to order so samples and stock arrive before opening day. Start sourcing about six weeks before launch, lock every dose on a recipe card during training, and order opening stock for two to three weeks of trade, not a full quarter.
 

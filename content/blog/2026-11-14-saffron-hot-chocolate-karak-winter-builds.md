@@ -8,6 +8,7 @@ cover: /images/hero-chocolate.webp
 coverAlt: Hot chocolate in a cup with a dusting of cinnamon on a café counter
 products: chai-latte/Karak Saffron, chocolate/Hot Chocolate
 modified: 2026-12-24
+seoTitle: "Saffron Hot Chocolate: 4 Karak Spiced Winter Builds"
 ---
 
 Saffron hot chocolate is a chocolate drink spiced with the saffron profile of Gulf karak tea. A café can build it from two dry bases, a chocolate base and a saffron karak chai latte base, steamed together with milk on the espresso machine wand. Below are four winter builds for an 8 oz cup with exact doses.

@@ -8,6 +8,7 @@ cover: /images/hero-cream-latte.webp
 coverAlt: A hot milky latte in a cup with a light foam crown
 products: colour-collection/Hojicha, milkshake/Banana
 modified: 2026-12-24
+description: "Banana bread hojicha latte recipe for cafés: 5 g hojicha powder, 10 g banana salted caramel RAF base and 180 ml milk steamed to 65°C."
 ---
 
 A banana bread hojicha latte is roasted green tea steamed with milk and a banana caramel base, finished with a small cold foam crown. Our winter bar card uses 5 g of hojicha powder, 10 g of Banana Ice Cream Salted Caramel RAF base and 180 ml of milk, steamed to 65°C in an 8 oz cup and topped with 20 g of Banana Bread Cold Foam. It tastes like toasted tea and warm banana cake, with no espresso in the cup.

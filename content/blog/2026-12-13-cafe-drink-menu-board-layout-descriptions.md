@@ -8,6 +8,7 @@ cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, the kind of drink featured at the top of a menu board
 products: frappe/Salted Caramel, chocolate/Hot Chocolate
 modified: 2026-12-24
+description: "How to design a café drink menu board: group drinks by how guests choose, write short descriptions from the recipe card."
 ---
 
 A café drink menu board sells best when guests can find their category in seconds, read a short description that tells them what the drink tastes like, and see a clear, VAT inclusive price. Group drinks by how guests choose (hot, iced, blended, no coffee), keep each section short, put your best margin drinks first in each section, and write every description from the recipe card so the board matches what the barista makes.

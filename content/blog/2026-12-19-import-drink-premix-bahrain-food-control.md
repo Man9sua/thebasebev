@@ -8,6 +8,8 @@ cover: /images/hero-iced-tea.webp
 coverAlt: An iced tea in a tall glass with ice on a café counter
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
 modified: 2026-12-24
+description: "How to import drink premix into Bahrain: Sijilat registration, the health surveillance certificate."
+seoTitle: "Import Drink Premix to Bahrain: Licences, Labels, Checks"
 ---
 
 To import drink premix into Bahrain, a distributor needs a commercial registration for food trade through **Sijilat**, a health surveillance certificate from the Public Health Directorate, and labels that meet **GSO 9** with all mandatory text in Arabic. Regular dry beverage bases do not need product registration before import, but every shipment is inspected at the port and can be sampled.

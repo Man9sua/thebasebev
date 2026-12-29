@@ -8,6 +8,8 @@ cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte in a glass cup, made with a dry chai base, on a café counter
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
 modified: 2026-12-24
+description: "Which Incoterms should a distributor use for drink premix orders from the UAE?"
+seoTitle: "Incoterms for Drink Premix: EXW, FCA, FOB, CIF, DAP"
 ---
 
 For most distributors importing drink premix from the UAE, **FCA** (goods handed to your forwarder at the supplier's door or a named warehouse) or **CFR/CIF** (supplier books sea freight to your port) are the practical choices. **EXW** puts loading and UAE export clearance on you, and **DAP** moves almost everything to the supplier but hides freight inside the unit price.

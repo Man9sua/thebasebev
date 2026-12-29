@@ -8,6 +8,8 @@ cover: /images/hero-iced-tea.webp
 coverAlt: Tall glass of iced tea with ice cubes on a bar counter
 products: chocolate/Hot Chocolate, iced-tea/Peach
 modified: 2026-12-24
+description: "How hotel F&B and procurement teams in Dubai and the GCC choose drink bases for lobby cafés, banquets and pool bars: doses, batch volumes."
+seoTitle: "Drink Bases for Hotels: Sourcing for Every Outlet"
 ---
 
 Hotels source drink bases differently from single cafés because one product has to work in several outlets at once: the lobby café, banquet coffee breaks, the pool bar and in room dining. The right approach is to pick a small set of **dry bases with fixed doses**, check certificates once at contract stage, and calculate orders from covers rather than from habit. Below is a practical framework for F&B managers and procurement teams in Dubai and the GCC.

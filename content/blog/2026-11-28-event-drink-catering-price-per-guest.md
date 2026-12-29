@@ -8,6 +8,8 @@ cover: /images/hero-iced-tea.webp
 coverAlt: Iced tea in tall glasses with ice, ready to be served at a catered event
 products: chocolate/Hot Chocolate, iced-tea/Peach
 modified: 2026-12-24
+description: "How to price drinks for event catering as a café: drinks per guest, barista capacity per hour."
+seoTitle: "Event Drink Catering: Plan and Price per Guest"
 ---
 
 To price drinks for an event, start from volume, not from your café menu price. Estimate drinks per guest from the event length, cost each drink from a fixed recipe, add staff hours and fixed costs, then quote per head, per cup or as a guest paid stand. For a 3 hour event, plan about 1.3 to 1.5 drinks per guest and one barista for every 50 drinks per hour.

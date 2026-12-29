@@ -8,6 +8,7 @@ cover: /images/hero-chocolate.webp
 coverAlt: A hot chocolate in a cup with a thick milk foam on a café counter
 products: chocolate/Hot Chocolate, topping/Cherry
 modified: 2026-12-24
+description: "Cherry chocolate drinks for cafés: a hot cherry mocha, an iced cherry chocolate with cold foam, a cherry chocolate milkshake and a cherry Raf."
 ---
 
 Cherry chocolate drinks pair a chocolate or Raf base with a cherry accent, the flavour of a Black Forest cake in a cup. A café can run four of them from bases it already stocks plus one cherry ingredient: a hot cherry mocha, an iced cherry chocolate with cold foam, a cherry chocolate milkshake and a cherry Raf. Below are the builds with exact doses.

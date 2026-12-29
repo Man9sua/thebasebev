@@ -8,6 +8,7 @@ cover: /images/hero-cream-latte.webp
 coverAlt: Cream latte in a glass cup on a café bar counter
 products: chocolate/Hot Chocolate, frappe/Vanilla
 modified: 2026-12-24
+description: "How to train a new barista on your café drinks menu in 5 days: group drinks by method, teach exact doses in grams."
 ---
 
 A new barista can learn a full non-coffee drinks menu in five working days if you teach it by **preparation method**, not drink by drink, and every recipe uses a fixed dose in grams. Day 1 covers measuring, days 2 to 4 cover hot, iced and blended builds, and day 5 is a timed test on a real shift.

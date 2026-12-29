@@ -8,6 +8,7 @@ cover: /images/hero-cordial.webp
 coverAlt: A sparkling cordial drink with ice in a tall glass on a café counter
 products: chocolate/Hot Chocolate No Sugar, sugar-free/Hazelnut
 modified: 2026-12-24
+description: "The UAE sugar tax on drink powders, explained for cafés: which products are taxed, how powders are measured."
 ---
 
 Since 1 January 2026, the UAE taxes sweetened drinks by sugar content per 100 ml, and the rule covers powders, concentrates and premixes, not only bottled drinks. The tax is paid by the producer or importer when the product enters the market, so a café usually meets it in the price of the powder it buys. Drinks a café prepares and serves in open cups for immediate consumption are excluded from the definition of a sweetened drink.

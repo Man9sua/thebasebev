@@ -8,6 +8,7 @@ cover: /images/glass-topping.webp
 coverAlt: A café drink finished with a thick layer of cold foam topping
 products: topping/Classic Cheese Cream, topping/Coffee Crème
 modified: 2026-12-24
+description: "How to increase the average ticket in a café with drink add-ons: which modifiers to offer, standard doses in grams."
 ---
 
 The fastest way to increase the average ticket in a café is to sell add-ons on drinks guests already order: a size upgrade, a cold foam topping, a sauce, a fruit purée or a garnish. Each add-on needs a fixed dose, its own price and one sentence the barista says at the till. Track how often guests say yes, and keep only the add-ons that earn their place.

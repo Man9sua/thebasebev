@@ -8,6 +8,7 @@ cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, the kind of drink checked against a reference cup during a branch audit
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
 modified: 2026-12-24
+description: "How to keep drinks consistent across café branches: a monthly drink quality audit that checks dose, liquid, cup."
 ---
 
 To keep drinks consistent across café branches, audit them against numbers, not opinions. Once a month, have each branch make the same short list of drinks, then weigh the dose, measure the liquid, check the cup and temperature, and taste every cup against a reference made to the recipe card. Any gap becomes a named fix with a retest date.

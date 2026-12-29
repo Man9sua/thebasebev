@@ -8,6 +8,7 @@ cover: /images/hero-matcha.webp
 coverAlt: A milk latte in a glass on a café counter, the serve used for a butterfly pea latte
 products: colour-collection/Butterfly Pea, matcha/Anchan Blueberry
 modified: 2026-12-24
+description: "Butterfly pea latte for café menus: exact doses for hot and iced serves, why the blue turns purple with acid."
 ---
 
 A butterfly pea latte is a milk drink coloured with powdered butterfly pea flower, the plant behind the bright blue drinks on café menus. From a pure powder it takes **3 g for a hot 8 oz cup** or **4 g for an iced 12 oz cup**, whisked first in 40 ml of water at 70°C. The flower is caffeine free and mild in taste, and it turns purple when acid touches it, which is the one thing the bar team has to control.

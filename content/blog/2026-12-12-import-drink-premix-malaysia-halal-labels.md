@@ -8,6 +8,7 @@ cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte in a glass cup made from a powdered drink base, ready for a café menu
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
 modified: 2026-12-24
+description: "How to import drink premix into Malaysia: FoSIM importer registration, JAKIM recognised halal certificates."
 ---
 
 To import drink premix into Malaysia, the Malaysian importer and its customs agent register on **FoSIM** (the Ministry of Health food import system), notify every shipment through it, and clear MOH inspection at the port. The product label must meet the **Food Regulations 1985**, and any halal claim must come from a certifier recognised by **JAKIM**. Most paperwork sits with the importer, so the distributor's job is to pick a supplier whose documents already fit.

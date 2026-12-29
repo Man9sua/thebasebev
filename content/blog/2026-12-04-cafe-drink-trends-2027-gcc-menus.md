@@ -8,6 +8,7 @@ cover: /images/hero-matcha.webp
 coverAlt: An iced matcha latte in a tall glass with milk and ice on a café counter
 products: matcha/Pink, colour-collection/Ube
 modified: 2026-12-24
+description: "Café drink trends 2027 for UAE and GCC menus: matcha and cold foam, banana, citrus, tropical and roasted tea flavours."
 ---
 
 The café drink trends for 2027 that matter most for UAE and GCC menus are matcha in new formats, cold foam toppings, banana, bright citrus, tropical fruit and roasted or earthy flavours such as hojicha, ube and black sesame. Most can be tested with bases a café already stocks. Below: the forecasts and one build per trend with exact doses.

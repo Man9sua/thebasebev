@@ -8,6 +8,7 @@ cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass with a light foam crown on a café counter
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
 modified: 2026-12-24
+description: "Private label drink powder lets a café chain sell a base under its own brand."
 ---
 
 Private label drink powder is a base made by a manufacturer and packed under the café chain's own brand. The chain owns the name, the pack and the menu; the factory owns the formula work, production and food safety system. It suits chains that want a signature drink nobody else can copy, or a retail pack to sell at the counter.

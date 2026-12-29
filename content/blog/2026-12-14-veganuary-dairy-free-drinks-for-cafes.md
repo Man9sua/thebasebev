@@ -8,6 +8,7 @@ cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte in a glass made with plant milk, ready for a dairy free café menu
 products: matcha/Classic, iced-tea/Peach
 modified: 2026-12-24
+description: "Veganuary drinks for cafés: dairy free chai, matcha, iced tea, cordial and fruit tea builds with exact doses."
 ---
 
 A Veganuary drinks menu for a café needs five or six dairy free drinks that the bar already knows how to make: a plant milk chai, a plant milk matcha, an iced tea, a cordial soda and a hot fruit tea. Keep the standard dose of each base, swap dairy milk for plant milk or water, and check every base's ingredient list for milk solids before the drink goes on the board as vegan.

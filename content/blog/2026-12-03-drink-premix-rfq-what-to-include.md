@@ -8,6 +8,7 @@ cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup on a café counter, made from a dry beverage base
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
 modified: 2026-12-24
+description: "What to include in a drink premix RFQ: drink specs, doses, volumes, documents, packaging, lead time and sample terms."
 ---
 
 A drink premix RFQ (request for quotation) should describe the finished drink, the dose per cup, the monthly volume, the documents you need and the commercial terms you expect. If those five things are in writing, every supplier quotes on the same basis and you can compare offers line by line instead of comparing price per kilogram alone.

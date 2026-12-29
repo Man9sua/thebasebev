@@ -8,6 +8,8 @@ cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup with milk foam on top, the base for a dirty chai
 products: chai-latte/Karak, matcha/Classic
 modified: 2026-12-24
+description: "What is a dirty chai or dirty matcha? Espresso poured over a cold chai, matcha or hojicha base."
+seoTitle: "Dirty Chai and Dirty Matcha: Layered Builds for Cafés"
 ---
 
 A **dirty drink** is a milk drink with a shot of espresso poured on top, so the coffee sits as a dark layer over a cold chai, matcha or plain milk base. A **dirty chai** is chai latte plus espresso; a **dirty matcha** is matcha latte plus espresso. For a café, both are built from bases already on the bar: a weighed powder, milk, ice and one shot.

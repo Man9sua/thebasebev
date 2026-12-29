@@ -8,6 +8,7 @@ cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, made with a dry beverage premix
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
 modified: 2026-12-24
+description: "How to choose a beverage premix supplier in the UAE: which certificates to ask for, how to check registration, how to test samples."
 ---
 
 To choose a beverage premix supplier in the UAE, check four things in this order: valid food safety and Halal certificates, legal registration of the products for sale in the UAE, a blind sample test at your own doses, and commercial terms (minimum order, lead time, support). A supplier that passes all four can be trialled in one outlet before it goes chain wide.

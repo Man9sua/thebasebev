@@ -8,6 +8,7 @@ cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass cup with steamed milk foam on a café bar counter
 products: chocolate/Hot Chocolate No Sugar, topping/Classic Cheese Cream
 modified: 2026-12-24
+description: "How to cut drink waste in a café: measure milk and powder by weight, match pitchers to cup sizes, batch toppings to demand and log remakes."
 ---
 
 To cut drink waste in a café, measure before you prepare: weigh every powder dose, pour milk to a marked line or a scale before steaming, match the pitcher to the cup and prepare toppings in batches sized to the next hour of sales. Then log every remake and every pour down the sink for two weeks, because most bars cannot see their waste until someone writes it down.

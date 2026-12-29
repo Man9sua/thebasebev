@@ -8,6 +8,8 @@ cover: /images/hero-iced-tea.webp
 coverAlt: Iced tea in a tall glass with ice on a café counter, made from a dry drink base
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
 modified: 2026-12-24
+description: "How to import drink premix into Qatar and Kuwait: importer licences, product registration in Watheq and Raqeb, Arabic labels."
+seoTitle: "Import Drink Premix to Qatar and Kuwait: 5 Steps"
 ---
 
 To import drink premix into Qatar or Kuwait, the importer is licensed and registered first, and then every product is registered on the national food platform before it ships: **Watheq** in Qatar and **Raqeb** in Kuwait. Shipments also need Arabic labels, halal documentation and a health certificate, and registered products can still be inspected and sampled at the port. Most of the paperwork comes from the manufacturer, so a distributor should collect it before placing the first order.

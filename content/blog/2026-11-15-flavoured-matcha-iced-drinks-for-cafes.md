@@ -8,6 +8,7 @@ cover: /images/hero-matcha.webp
 coverAlt: An iced matcha latte in a tall glass with milk and ice on a café counter
 products: matcha/Strawberry, matcha/Mango Coconut
 modified: 2026-12-24
+description: "Flavoured matcha drinks for café menus: four iced signature builds with raspberry, pink, strawberry and blueberry matcha bases."
 ---
 
 Flavoured matcha drinks are iced or hot matcha lattes built on a dry matcha base that already carries a fruit or dessert flavour, such as raspberry, strawberry or blueberry. A café can run a full signature matcha menu from one standard: 25 g base, 230 ml milk and 100 g ice in a 12 oz cup, dry shaken. Below are four builds with exact doses.

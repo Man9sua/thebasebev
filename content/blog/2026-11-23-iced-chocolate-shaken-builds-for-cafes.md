@@ -8,6 +8,7 @@ cover: /images/hero-chocolate.webp
 coverAlt: "Chocolate drink in a glass with a creamy top on a café counter"
 products: chocolate/Hot Chocolate, topping/Classic Cheese Cream
 modified: 2026-12-24
+description: "How to make iced chocolate for cafés: 45 g chocolate base, 200 ml milk, dry shake, pour over ice in a 12 oz cup."
 ---
 
 To make iced chocolate for a café menu, dry shake **45 g of chocolate base with 200 ml of cold milk**, then pour it over 100 to 120 g of ice in a 12 oz cup. That is 10 g more base than a hot chocolate, because ice dilutes the drink and cold mutes sweetness. Shaking instead of steaming keeps the texture smooth and the drink fully cold from the first sip.

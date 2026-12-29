@@ -8,6 +8,7 @@ cover: /images/hero-matcha.webp
 coverAlt: A matcha latte in a glass cup with a layer of milk foam on a café counter
 products: matcha/Classic, colour-collection/Matcha
 modified: 2026-12-24
+description: "How to make a hot matcha latte for a café menu: standard doses for base and pure powder, steaming at 60 to 65°C."
 ---
 
 A hot matcha latte for a café is made in one of two ways: steam a dry matcha base with milk in the pitcher, or whisk pure matcha powder in water and add steamed milk. Our standard for a base is **20 g with 200 ml milk in an 8 oz cup**, steamed to 60 to 65°C. Below are the doses for both methods and three winter builds that run on the same routine.

@@ -1,6 +1,5 @@
 ---
-title: "Ube Latte Recipe"
-seoTitle: "Ube Latte Recipe: 5 g Pure Ube, Hot or Iced"
+title: Ube Latte, Explained for Café Owners
 slug: ube-latte-explained-for-cafe-owners
 excerpt: What ube is, why the purple latte keeps trending, and how a café can add it with 5 g of pure powder per drink and no new equipment.
 topic: product
@@ -8,24 +7,9 @@ published: 2026-11-13
 cover: images/ube-premium-tin.jpg
 coverAlt: The Base Ube Premium 100 g tin, 100% purple yam powder
 products: colour-collection/Ube, matcha/Purple Yum Ube
-modified: 2026-12-29
+modified: 2026-12-24
 ---
 Ube is purple yam (*Dioscorea alata*), a root from the Philippines with a mild, nutty, vanilla-like taste and a colour no syrup can fake. In a café it works the way matcha does: a small dose of powder, whisked and topped with milk, gives a drink guests photograph before they taste it. If your menu already runs matcha, you can add an ube latte this week with the same bar tools.
-
-
-## Ube Latte
-
-:::recipe Iced Ube Latte, 8 oz
-Pure ube powder | 5 g
-Hot water, 70°C | 20 ml
-Milk | 220 ml
-Ice | 80 g
-:::
-
-1. Place 5 g of pure ube powder in a matcha bowl.
-2. Add 20 ml of hot water at 70°C and whisk until fully dissolved.
-3. Fill the cup with 80 g of ice and 220 ml of milk.
-4. Pour the ube over the top.
 
 ## Why everyone is ordering ube right now
 

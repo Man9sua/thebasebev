@@ -8,6 +8,8 @@ cover: /images/hero-iced-tea.webp
 coverAlt: Iced tea poured over ice in a tall glass on a café counter, prepared from a batched base
 products: topping/Classic Cheese Cream, iced-tea/Peach
 modified: 2026-12-24
+description: "Batching café drinks: which bases to pre-weigh or pre-mix before a rush, batch sizes in grams and ml."
+seoTitle: "Batching Café Drinks: What to Prep Ahead and Hold Times"
 ---
 
 Batching café drinks means preparing part of each drink before service so the bar only finishes it at the counter. The safest and simplest batch is a **pre-weighed dry dose**, which holds all day in a lidded cup. Liquid batches such as dissolved iced tea or whipped toppings save more time but need cold storage at **5°C or below** and a short, written hold time.

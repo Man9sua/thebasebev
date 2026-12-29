@@ -8,6 +8,7 @@ cover: /images/hero-frappe.webp
 coverAlt: A blended frappe in a tall glass on a café counter, made from a dry powder base
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
 modified: 2026-12-24
+description: "How to switch drink premix supplier without disrupting your menu: a 4 week plan covering stock run down, recipe cards, allergen updates."
 ---
 
 To switch drink premix supplier without disrupting your menu, run the change as a short project: about four weeks from the signed decision to the last old bag leaving the shelf. Lock the new recipe cards first, run old and new stock down in a planned order, update allergen and calorie information before launch day, and train every shift before the new base reaches the bar.

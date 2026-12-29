@@ -8,6 +8,7 @@ cover: /images/hero-milkshake.webp
 coverAlt: A row of café drinks on a counter, ready for a menu review
 products: chocolate/Hot Chocolate No Sugar, frappe/Salted Caramel
 modified: 2026-12-24
+description: "Menu engineering for café drinks: how to sort every drink by margin and popularity, what to do with stars, plowhorses, puzzles and dogs."
 ---
 
 Menu engineering for café drinks means sorting every drink on your menu by two numbers: how many cups it sells and how much profit each cup leaves after ingredient cost. That gives four groups (stars, plowhorses, puzzles and dogs), and each group gets one clear action: protect, fix, promote or remove. A café can run the full exercise in an afternoon with three months of POS data and a recipe card for every drink.

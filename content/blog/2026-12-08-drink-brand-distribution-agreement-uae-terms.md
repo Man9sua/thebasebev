@@ -8,6 +8,8 @@ cover: /images/hero-iced-tea.webp
 coverAlt: An iced tea in a tall glass with ice on a café counter, made from a dry drink base
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
 modified: 2026-12-24
+description: "Distribution agreement for a drink brand in the UAE: registered agency or ordinary contract, exclusivity, territory, minimum purchase targets, pricing."
+seoTitle: "Drink Brand Distribution Agreement: Key UAE Terms"
 ---
 
 A distribution agreement for a drink brand in the UAE should settle seven things in writing: whether it is a registered commercial agency or an ordinary contract, exclusivity, territory and channels, minimum purchase targets, pricing and payment, stock and quality, and how the deal ends. Most disputes start in the exclusivity or termination clauses.

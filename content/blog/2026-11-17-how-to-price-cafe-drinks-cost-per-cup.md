@@ -8,6 +8,7 @@ cover: /images/hero-cordial.webp
 coverAlt: A sparkling cordial drink with ice in a tall glass on a café counter
 products: chocolate/Hot Chocolate No Sugar, frappe/Coffee
 modified: 2026-12-24
+description: "How to price café drinks in the UAE: cost every gram and millilitre, divide by a target beverage cost of 20 to 30%."
 ---
 
 To price a café drink, cost it first and price it second. Add up every gram and millilitre in the cup, plus packaging and a waste allowance, then divide that cost per cup by your target beverage cost, which for most specialty cafés sits between 20 and 30%. In the UAE, add 5% VAT on top, because the price on the menu board has to include it.
