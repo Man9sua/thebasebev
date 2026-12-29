@@ -8,6 +8,7 @@ cover: /images/hero-raf-coffee.webp
 coverAlt: A creamy Raf style latte in a glass cup with a thick milk foam on a café counter
 products: milkshake/Banana, cream-latte/Golden Caramel Banana
 modified: 2026-12-24
+description: "Banana drinks for cafés: why banana lattes are trending, plus three builds with exact doses, a hot banana Raf."
 ---
 
 Banana is the flavour cafés are adding to lattes, chai and milkshakes right now. The simplest way to run it at the bar is to put the banana in a dry base or a measured purée, so every cup is weighed rather than built from fruit that changes with ripeness. Below are three builds with exact doses: a hot banana Raf, an iced banana spice chai and a banana milkshake.

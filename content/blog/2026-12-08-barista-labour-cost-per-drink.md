@@ -8,6 +8,7 @@ cover: /images/hero-frappe.webp
 coverAlt: "Blended frappe in a tall glass on a café bar, a drink with more hands-on barista time than a stirred or built drink"
 products: frappe/Coffee, chocolate/Hot Chocolate
 modified: 2026-12-24
+description: "How to calculate barista labour cost per drink: cost per minute, hands-on time per build, idle time and labour as a percentage of sales."
 ---
 
 Labour cost per drink is the barista's loaded cost per minute multiplied by the minutes of hands-on time a drink takes, plus a share of the time the barista is paid but not making drinks. Most cafés only track ingredient cost per cup, so a blended drink and a built-in-glass drink look equally profitable on paper when they are not. Two numbers fix that: cost per minute and real drinks per paid hour.

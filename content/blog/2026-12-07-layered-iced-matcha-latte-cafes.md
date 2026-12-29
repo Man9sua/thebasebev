@@ -8,6 +8,7 @@ cover: /images/hero-matcha.webp
 coverAlt: An iced matcha latte in a clear glass with a green matcha layer resting on white milk over ice
 products: matcha/Classic, colour-collection/Matcha
 modified: 2026-12-24
+description: "How to make a layered iced matcha latte for a café menu: pour order, why some layers hold and others cascade."
 ---
 
 A layered iced matcha latte is built in the cup, not in the shaker: ice first, then cold milk, then a freshly whisked matcha shot poured slowly over the ice so it rests on top of the milk. With a fixed dose of 4 g pure matcha, 40 ml water, 210 ml milk and 80 g ice, a café can serve the same two tone drink in a 12 oz cup on every shift.

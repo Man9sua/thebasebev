@@ -8,6 +8,8 @@ cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte in a glass cup on a café counter, made from a powder drink base
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
 modified: 2026-12-24
+description: "What a GCC food distributor should check before adding a drink premix brand: certificates, range depth, MOQ, lead time, yield per kg."
+seoTitle: "Drink Premix Brand Checklist for GCC Distributors"
 ---
 
 Before a distributor adds a drink premix brand, it should check five things: food safety and Halal certification, range depth across the drink categories its accounts sell, minimum order and lead time, yield per kilo at the bar, and the support the brand gives baristas after the first order. A brand that passes all five can be listed, sampled and reordered without the distributor carrying the risk alone.

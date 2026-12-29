@@ -8,6 +8,7 @@ cover: /images/hero-frappe.webp
 coverAlt: A blended frappe in a tall glass on a café counter
 products: chocolate/Hot Chocolate No Sugar, frappe/Coffee
 modified: 2026-12-24
+description: "How many drinks a day does a café need to break even? Divide monthly fixed costs by the margin each cup leaves after ingredients and packaging."
 ---
 
 A café breaks even when the margin left on every drink, after ingredients and packaging, adds up to its monthly fixed costs. Divide fixed costs by the average contribution margin per cup, then by the days you trade, and you have your daily target. The result is only as accurate as the cost per cup behind it.

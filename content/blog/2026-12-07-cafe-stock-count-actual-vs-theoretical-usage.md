@@ -8,6 +8,7 @@ cover: /images/hero-frappe.webp
 coverAlt: A blended frappe in a tall glass on a café counter, one of the drinks tracked in a monthly stock count
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
 modified: 2026-12-24
+description: "How to compare actual vs theoretical usage of drink bases in a café: count stock, multiply cups sold by the recipe dose."
 ---
 
 To find out where your drink stock goes, compare two numbers for each base: **theoretical usage** (cups sold × recipe dose) and **actual usage** (opening stock + deliveries − closing stock). The gap between them is your variance. A monthly check with a scale, a POS report and one recipe card per drink shows which drink is leaking money.

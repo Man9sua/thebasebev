@@ -8,6 +8,7 @@ cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, ready for the first service of the day
 products: chocolate/Hot Chocolate No Sugar, topping/Classic Cheese Cream
 modified: 2026-12-24
+description: "A café bar opening and closing checklist for drinks: fridge temperatures, milk and base prep, dose checks, topping batches and end of day cleaning."
 ---
 
 A café bar opening and closing checklist is a short list of checks the first and last barista on shift complete every day: temperatures, stock, tools, doses and cleaning. Opening should leave the bar ready for a rush with no gaps. Closing should leave the bar clean, stocked and logged, so the next opener starts from a known state.

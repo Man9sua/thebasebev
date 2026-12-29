@@ -8,6 +8,7 @@ cover: /images/hero-chai-latte.webp
 coverAlt: "Chai latte in a glass cup on a café bar"
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
 modified: 2026-12-24
+description: "Which drink premix supplier documents a café or distributor in the UAE should request before ordering: spec sheet, COA."
 ---
 
 Before a first order, ask a drink premix supplier for six documents: a product specification sheet, a certificate of analysis for the batch you receive, a valid Halal certificate, a food safety certificate such as HACCP or ISO 22000, a label that meets UAE rules, and written shelf life and storage conditions. Together they show what is in the powder, that each batch matches it, and that it can be sold legally in the UAE.

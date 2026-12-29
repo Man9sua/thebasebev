@@ -8,6 +8,7 @@ cover: /images/hero-raf-coffee.webp
 coverAlt: Creamy raf coffee in a glass cup with a thick, silky milk foam on top
 products: raf-coffee/Vanilla, raf-coffee/Spanish Peach
 modified: 2026-12-24
+description: "What is raf coffee? A creamy espresso drink steamed together with milk and a sweet base."
 ---
 
 **Raf coffee** is an espresso drink in which the espresso, the dairy and a sweet vanilla base are steamed together in one pitcher, instead of pouring espresso into separately steamed milk. The result is thicker, sweeter and more dessert-like than a latte. For a café, it is a premium milk drink that sells well to guests who find a latte too plain.

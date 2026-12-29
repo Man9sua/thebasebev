@@ -8,6 +8,7 @@ cover: /images/hero-chocolate.webp
 coverAlt: A cup of hot chocolate on a café counter
 products: chocolate/Hot Chocolate No Sugar, sugar-free/Hazelnut
 modified: 2026-12-24
+description: "Sugar free and no added sugar mean different things on a drink powder label."
 ---
 
 **Sugar free** and **no added sugar** are two different claims. Sugar free is a limit on how much sugar the finished product contains, whatever its source. No added sugar means nothing sweet was added during production, but the product can still contain natural sugars from milk or fruit. It matters when you read a supplier's label and when you write your menu.

@@ -8,6 +8,7 @@ cover: /images/hero-chai-latte.webp
 coverAlt: Spiced chai latte with a light milk foam in a glass cup on a café counter
 products: milkshake/Date, chai-latte/Karak
 modified: 2026-12-24
+description: "How to plan a Ramadan drinks menu for cafés in the UAE: a 12 week timeline, iftar and suhoor builds with exact doses."
 ---
 
 A café should start building its Ramadan drinks menu about 12 weeks before the first fast, which for Ramadan 2027 means now. Pick four to six drinks, test them by mid December, train staff and stock up in January, and plan for two peaks a day: iftar and suhoor.

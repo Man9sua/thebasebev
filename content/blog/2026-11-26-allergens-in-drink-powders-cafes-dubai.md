@@ -8,6 +8,7 @@ cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, a milk based drink that carries a dairy allergen
 products: chocolate/Hot Chocolate No Sugar, matcha/Classic
 modified: 2026-12-24
+description: "Allergens in drink powders: which ones hide in café premixes, what Dubai and GCC rules require."
 ---
 
 Drink powders often contain allergens guests do not expect: milk solids in chai, frappe and milkshake bases, soy based emulsifiers, nut ingredients in flavoured lines and cereal ingredients such as malt. In Dubai, food establishments have to give guests allergen information for what they serve, either displayed or on request. That means a café needs allergen data for every base it buys and a matrix that maps it to every drink on the menu.

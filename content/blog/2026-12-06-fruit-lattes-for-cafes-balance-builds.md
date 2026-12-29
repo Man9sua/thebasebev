@@ -8,6 +8,7 @@ cover: /images/hero-raf-coffee.webp
 coverAlt: A hot RAF coffee in a glass cup with a layer of milk foam on top
 products: matcha/Strawberry, raf-coffee/Raspberry Coconut
 modified: 2026-12-24
+description: "A fruit latte adds a fruit syrup, purée or fruit RAF base to espresso and milk."
 ---
 
 A fruit latte is a standard latte with one fruit element added: a fruit syrup or purée built into the cup before the espresso, or a fruit flavoured RAF base steamed together with the milk. A typical café serve is one shot of espresso, 200 to 250 ml of milk and either 20 ml of fruit syrup or 20 g of RAF base. The skill is in the balance: fruit brings acidity, espresso brings bitterness, and the milk has to hold both together.

@@ -8,6 +8,8 @@ cover: /images/hero-frappe.webp
 coverAlt: A blended frappe in a tall glass on a café counter, made from a dry powder base
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
 modified: 2026-12-24
+description: "Drink premix factory audit checklist for café chains, hotels and distributors: documents to review first, what to see on the floor."
+seoTitle: "Drink Premix Factory Audit: What Buyers Check on Site"
 ---
 
 A drink premix factory audit is a structured visit where a buyer checks that a supplier's certificates match what actually happens on the production floor. Review the documents before you travel, then use the visit for three things: walk the process from raw material to finished pack, run a traceability test on one real batch, and taste the product at the supplier's standard dose. A half day visit is usually enough for a single dry powder line.
