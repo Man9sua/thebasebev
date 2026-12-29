@@ -349,6 +349,7 @@
 
 /* Recipes */
 .recipeGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.recipeGrid > li:nth-child(4) { display: none; }
 
 /* Showroom */
 .showroom {
@@ -439,6 +440,7 @@
   .heroGlass[data-position="2"] { height: 80%; }
   .productGrid,
   .recipeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recipeGrid > li:nth-child(4) { display: block; }
   .cards4,
   .steps,
   .lead,
