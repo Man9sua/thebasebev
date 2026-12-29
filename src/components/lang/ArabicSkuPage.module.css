@@ -1,8 +1,8 @@
-.page { max-width: 72rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2rem) 4rem; }
+.page { max-width: 72rem; margin: 0 auto; padding: clamp(5.5rem, 9vw, 7rem) clamp(1rem, 4vw, 2rem) 4rem; }
 .crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; color: var(--shelf-muted, #6b6b6b); font-size: var(--ds-caption); }
 .crumbs a { color: inherit; }
 .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; margin-top: 1.5rem; }
-.pack { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; border-radius: 1rem; background: #f4f2ef; }
+.pack { display: block; width: 100%; max-width: 26rem; height: auto; margin-inline: auto; }
 .text h1 { margin: 0 0 1rem; font-size: var(--ds-h2); line-height: 1.25; }
 .text p { margin: 0 0 0.75rem; font-size: var(--ds-text); line-height: 1.7; }
 .numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1.5rem; margin: 1.5rem 0; }
@@ -17,6 +17,9 @@
 .block ol { margin: 0; padding-inline-start: 1.25rem; line-height: 1.8; }
 .block p { line-height: 1.7; }
 .faq { border-top: 1px solid rgba(0, 0, 0, 0.1); padding: 0.875rem 0; }
-.faq summary { cursor: pointer; font-weight: 600; }
+.faq summary { display: flex; justify-content: space-between; gap: 1rem; cursor: pointer; font-weight: 600; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font-weight: 400; }
+.faq[open] summary::after { content: "−"; }
 .faq p { margin: 0.5rem 0 0; }
 @media (max-width: 47.9375rem) { .top { grid-template-columns: minmax(0, 1fr); } }
