@@ -32,6 +32,7 @@ import { PrivateLabelPage } from "@/components/private-label/PrivateLabelPage";
 import { ResourcesPage } from "@/components/resources/ResourcesPage";
 import { CertificatesPage, CookiePolicyPage, RequestSamplesPage } from "@/components/site/SupportPages";
 import { QuickOrderPage } from "@/components/quick-order/QuickOrderPage";
+import { LinksPage } from "@/components/links/LinksPage";
 import { ShopPage } from "@/components/shop/ShopPage";
 import { ShowroomPage } from "@/components/showroom/ShowroomPage";
 import { CUP_EXAMPLE } from "@/lib/cup-example";
@@ -351,6 +352,7 @@ const CRUMB_NAMES: Record<string, string> = {
   "/about-us": "About Us",
   "/contacts": "Contacts",
   "/quick-order": "Quick order",
+  "/links": "Links",
   "/first-order": "Your first order",
   "/delivery-returns": "Delivery and returns",
   "/showroom": "Showroom",
@@ -522,6 +524,7 @@ const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/careers": { body: () => <main id="main"><CareersSection standalone /></main> },
   "/flavour-house": { body: () => <FlavourHousePage /> },
   "/quick-order": { body: () => <QuickOrderPage /> },
+  "/links": { body: () => <LinksPage /> },
   "/first-order": { body: () => <FirstOrderPage /> },
   "/showroom": { body: (market) => <main id="main"><ShowroomPage cupPrice={market ? null : CUP_EXAMPLE.perCup} /></main> },
   "/for-chains": { body: (market) => <ChainsPage market={market} /> },
