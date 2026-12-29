@@ -150,6 +150,15 @@
   margin: 0;
 }
 
+/* The cup price is what a café sets against its menu price, so it stands
+   right under the pack price instead of only in the numbers strip below. */
+.cupLine {
+  margin: 0.5rem 0 0;
+  font-size: var(--ds-lead);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
 .priceOnRequest strong {
   font-size: var(--ds-text);
   font-weight: 600;

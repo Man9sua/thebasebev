@@ -165,6 +165,7 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
             sku={content.sku}
             price={price}
             priceExcl={priceExcl}
+            cup={cup && `${formatShopMoney(cup.exVat)} a cup ex VAT${filled(content.numbers.cupsPerPack) ? `, ${content.numbers.cupsPerPack} in a pack` : ""}`}
             sellable={!distributor && page.sellable}
             packs={packs}
             path={page.path}

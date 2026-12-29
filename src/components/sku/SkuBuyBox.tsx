@@ -23,6 +23,8 @@ type Props = {
   sku: string | null;
   price: string | null;
   priceExcl: string | null;
+  /** One cup, e.g. "AED 1.78 a cup ex VAT, 25 cups in a pack"; the figure a café compares. */
+  cup?: string | null;
   sellable: boolean;
   packs: Pack[];
   path: string;
@@ -64,6 +66,7 @@ export function SkuBuyBox(props: Props) {
         <strong>{props.price ?? (desk.company ? "Price from our distributor" : "Get price on WhatsApp")}</strong>
         {props.priceExcl && <span className={styles.priceExcl}>{props.priceExcl}</span>}
       </p>
+      {props.cup && <p className={styles.cupLine}>{props.cup}</p>}
       <p className={styles.stock}>{desk.company ? `Sold in ${desk.country} by our distributor in ${desk.city}` : props.sellable ? "Available to order in the UAE" : "Availability: on request"}</p>
 
       <div className={styles.field}>

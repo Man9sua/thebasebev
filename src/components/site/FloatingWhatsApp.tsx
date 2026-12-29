@@ -91,10 +91,36 @@ function useFloatingState(pathname: string, raised: boolean) {
   return { suppressed, covering };
 }
 
+// Reading a paragraph is not the moment for a chat button over its last words:
+// the button steps aside while the page scrolls down and comes back on the first
+// scroll up, the way the browser's own toolbar does.
+function useScrollingDown() {
+  const [down, setDown] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setDown(y > last && y > 200);
+      last = y;
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(read); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+  return down;
+}
+
 export function FloatingWhatsApp() {
   const pathname = usePathname() || "/";
   const raised = /^\/shop(?:\/|$)/.test(route(pathname).rest);
-  const { suppressed, covering } = useFloatingState(pathname, raised);
+  const { suppressed, covering: overControl } = useFloatingState(pathname, raised);
+  const covering = useScrollingDown() || overControl;
   if (HIDDEN_ROUTES.test(route(pathname).rest) || suppressed) return null;
   const target = whatsappTarget(pathname);
 
