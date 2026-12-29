@@ -18,6 +18,7 @@ import { cupPrice as cupPriceOf } from "@/lib/cup-cost";
 import { formatShopMoney, withVat } from "@/lib/shop-payment";
 import { skuPageFor, skuPagesForLine, type SkuPage } from "@/lib/sku-pages";
 import { cx } from "../blocks";
+import { CupCalculator, type CalculatorFlavour } from "../CupCalculator";
 import { FlavourPicker, type FlavourOption, type PickerText } from "../FlavourPicker";
 import type { ProductPageProps } from "../types";
 import styles from "./LinePage.module.css";
@@ -259,6 +260,22 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
           </div>
         )}
       </section>
+
+      {lang === "en" && !saudi && (() => {
+        // English pages only for now: the calculator's labels are not in the translation books yet.
+        const flavours = view.options.flatMap((option): CalculatorFlavour[] => {
+          const page = skuPageFor(line, option.flavour);
+          const cups = page && cupsIn(page);
+          return page && cups && page.unitAmount !== null ? [{ label: shortName(option.flavour), cups, cupFils: cupPriceOf(page.unitAmount, cups).exVat }] : [];
+        });
+        return flavours.length > 0 && (
+          <section className={styles.section} aria-labelledby="calc-title">
+            <h2 id="calc-title" className={styles.title}>{`What a ${portion} costs you`}</h2>
+            <p className={styles.sub}>{`Enter how many ${portion}s you sell a day and your menu price. The base cost comes from today's shop price.`}</p>
+            <CupCalculator flavours={flavours} portion={portion} pack={noun} />
+          </section>
+        );
+      })()}
 
       {data.bulk && !saudi && (
         <section className={styles.section} aria-labelledby="bulk-title">
