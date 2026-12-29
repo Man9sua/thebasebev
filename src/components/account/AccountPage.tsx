@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { WhatsAppIcon } from "@/components/site/Icons";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -28,20 +29,26 @@ async function post(body: Record<string, string>) {
   return { ok: response.ok && data?.ok === true, code: data?.error?.code, message: data?.error?.message ?? "Something went wrong. Please try again." };
 }
 
+async function fetchAccount(): Promise<State> {
+  const response = await fetch("/api/account", { cache: "no-store" }).catch(() => null);
+  const data = await response?.json().catch(() => null);
+  if (!response || response.status === 503) return { kind: "off" };
+  if (!data?.ok) return { kind: "error", message: data?.error?.message ?? "We could not load your account." };
+  return data.signedIn ? { kind: "in", email: data.email, name: data.name, orders: data.orders, invoices: data.invoices } : { kind: "email" };
+}
+
 export function AccountPage() {
   const [state, setState] = useState<State>({ kind: "loading" });
   const [busy, setBusy] = useState(false);
   const [repeated, setRepeated] = useState<number | null>(null);
 
-  const load = useCallback(async () => {
-    const response = await fetch("/api/account", { cache: "no-store" }).catch(() => null);
-    const data = await response?.json().catch(() => null);
-    if (!response || response.status === 503) return setState({ kind: "off" });
-    if (!data?.ok) return setState({ kind: "error", message: data?.error?.message ?? "We could not load your account." });
-    setState(data.signedIn ? { kind: "in", email: data.email, name: data.name, orders: data.orders, invoices: data.invoices } : { kind: "email" });
-  }, []);
+  const load = useCallback(() => fetchAccount().then(setState), []);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    let live = true;
+    fetchAccount().then((next) => { if (live) setState(next); });
+    return () => { live = false; };
+  }, []);
 
   async function askCode(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -123,7 +130,7 @@ export function AccountPage() {
                     <p className={styles.note}>{order.lines.map((line) => `${line.name} × ${line.quantity}`).join(", ")}</p>
                     <div className={styles.row}><span>{money(order.total, order.currency)}</span>
                       {canRepeat && (repeated === order.id
-                        ? <a className="ds-btn-primary ds-btn-sm" href="/checkout">In the basket, go to checkout</a>
+                        ? <Link className="ds-btn-primary ds-btn-sm" href="/checkout">In the basket, go to checkout</Link>
                         : <button type="button" className="ds-btn-secondary ds-btn-sm" onClick={() => repeat(order)}>Order again</button>)}
                     </div>
                   </li>
