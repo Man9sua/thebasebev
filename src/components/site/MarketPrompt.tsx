@@ -32,6 +32,9 @@ const LANGUAGE_OFFER: Record<TranslatedLanguage, { text: string; yes: string; st
   pt: { text: "O site também está em português. Mudamos para português?", yes: "Sim, em português", stay: "English" },
   de: { text: "Die Website gibt es auch auf Deutsch. Zu Deutsch wechseln?", yes: "Ja, auf Deutsch", stay: "English" },
   fr: { text: "Le site existe en français. Passer à la version française ?", yes: "Oui, en français", stay: "English" },
+  tr: { text: "Site Türkçe olarak da var. Türkçeye geçelim mi?", yes: "Evet, Türkçe", stay: "English" },
+  id: { text: "Situs ini juga tersedia dalam bahasa Indonesia. Ganti ke bahasa Indonesia?", yes: "Ya, bahasa Indonesia", stay: "English" },
+  tl: { text: "Mayroon ding Filipino ang site. Lumipat sa Filipino?", yes: "Oo, sa Filipino", stay: "English" },
 };
 
 export function MarketPrompt() {
