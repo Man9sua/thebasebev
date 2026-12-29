@@ -18,7 +18,8 @@ export type BlogBlock =
   | { type: "list"; ordered: boolean; items: BlogInline[][] }
   | { type: "image"; src: string; alt: string; width?: number; height?: number }
   | { type: "video"; provider: "youtube"; id: string }
-  | { type: "recipe"; title: string; sections: BlogRecipeSection[] };
+  | { type: "recipe"; title: string; sections: BlogRecipeSection[] }
+  | { type: "table"; head: BlogInline[][]; rows: BlogInline[][][] };
 
 export type BlogRecipeSection = { title: string; rows: { name: string; amount: string }[] };
 export type BlogProductRef = { slug: string; flavor: string };

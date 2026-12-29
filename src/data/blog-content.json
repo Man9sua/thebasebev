@@ -15108,12 +15108,268 @@
           ]
         },
         {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "| Supply | Dose a cup | Cups from 500 g | Keep | | --- | --- | --- | --- | | Hot chocolate base | 35 g with 200 ml milk | 14 | Dry shelf | | Matcha latte base | 20 g with 200 ml milk | 25 | Dry shelf | | Pure matcha powder | 3 g with 40 ml water and 170 ml milk | 166 | Dry shelf | | Chai latte base | 25 g with 150 ml water or milk | 20 | Dry shelf | | Raf or cream latte base | 20 g with 200 ml milk and 20 ml espresso | 25 | Dry shelf | | Frappe base | 35 g with 200 ml milk and 150 g ice | 14 | Dry shelf | | Iced tea base | 20 g with 150 ml water and 150 g ice | 25 | Dry shelf | | Cordial base | 15 g with 150 ml sparkling water and 150 g ice | 33 | Dry shelf | | Cold foam base | 50 g with 250 ml milk, ratio 1 to 5 | 10 batches | Dry shelf, foam in the fridge |"
-            }
+          "type": "table",
+          "head": [
+            [
+              {
+                "type": "text",
+                "text": "Supply"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Dose a cup"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cups from 500 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Keep"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Hot chocolate base"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "35 g with 200 ml milk"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "14"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Dry shelf"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Matcha latte base"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20 g with 200 ml milk"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "25"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Dry shelf"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Pure matcha powder"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "3 g with 40 ml water and 170 ml milk"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "166"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Dry shelf"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Chai latte base"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "25 g with 150 ml water or milk"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Dry shelf"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Raf or cream latte base"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20 g with 200 ml milk and 20 ml espresso"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "25"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Dry shelf"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Frappe base"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "35 g with 200 ml milk and 150 g ice"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "14"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Dry shelf"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Iced tea base"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20 g with 150 ml water and 150 g ice"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "25"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Dry shelf"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Cordial base"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "15 g with 150 ml sparkling water and 150 g ice"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "33"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Dry shelf"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Cold foam base"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "50 g with 250 ml milk, ratio 1 to 5"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "10 batches"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Dry shelf, foam in the fridge"
+                }
+              ]
+            ]
           ]
         },
         {
@@ -15345,11 +15601,11 @@
           "a": "No. Dry bases keep on a shelf below 25°C. Only milk and whipped cold foam go in the fridge."
         }
       ],
-      "bodyText": "Order ingredients for the menu you wrote, and for one month, not for every drink you might sell one day. Here is the supplies list we build with new cafés, grouped by what goes in the cup, with the dose and how far one pouch goes.\n\nThe supplies list\n\n| Supply | Dose a cup | Cups from 500 g | Keep | | --- | --- | --- | --- | | Hot chocolate base | 35 g with 200 ml milk | 14 | Dry shelf | | Matcha latte base | 20 g with 200 ml milk | 25 | Dry shelf | | Pure matcha powder | 3 g with 40 ml water and 170 ml milk | 166 | Dry shelf | | Chai latte base | 25 g with 150 ml water or milk | 20 | Dry shelf | | Raf or cream latte base | 20 g with 200 ml milk and 20 ml espresso | 25 | Dry shelf | | Frappe base | 35 g with 200 ml milk and 150 g ice | 14 | Dry shelf | | Iced tea base | 20 g with 150 ml water and 150 g ice | 25 | Dry shelf | | Cordial base | 15 g with 150 ml sparkling water and 150 g ice | 33 | Dry shelf | | Cold foam base | 50 g with 250 ml milk, ratio 1 to 5 | 10 batches | Dry shelf, foam in the fridge |\n\nAdd the fresh side yourself: coffee beans, milk, a plant milk, ice and cups. Sauces go 15 to 20 g a drink and fruit purée 60 to 70 g.\n\nHow much to order for month one\n\nCount cups, not kilos. A café selling 20 hot chocolates a day uses 700 g a day, about one and a half pouches. A café selling 20 iced teas uses 400 g, under one pouch. Take your daily cups for each drink, multiply by the dose and by 30, and round up to whole pouches.\n\nStart with four or five bases, not all nine. Hot chocolate, matcha, chai and iced tea cover hot, cold and tea, and most first menus can run on them.\n\nWhat saves money\n\nDry bases keep 18 months, so a slow first month wastes nothing.\nNo syrup pumps and no brewing: each base dissolves in the pitcher or shaker in about 30 seconds.\nOne dose per drink means the cost per cup is the same every day. Iced tea lemon works out to about AED 1.24 a cup before VAT, hot chocolate to about AED 2.30.\n\nOrder from one pack\n\nYou do not need a big first order. Catalogue products are sold from one pack, and they arrive the next day in the UAE, Monday to Saturday. Free delivery starts at AED 200 with VAT.\n\nProducts in this guide\n\nHot Chocolate: classic hot chocolate base, 35 g with 200 ml of milk, 14 cups a pouch.\n\nIced Tea Lemon: lemon iced tea base, 20 g with 150 ml of water and 150 g of ice, 25 cups a pouch.\n\nFAQ\n\nWhat supplies does a coffee shop need to open?\n\nCoffee beans, milk, ice, cups and lids, plus three to five drink bases for the non-coffee menu: chocolate, matcha, chai and iced tea are the usual start.\n\nHow do I calculate how much stock to buy?\n\nDaily cups of a drink times its dose in grams times 30 days, rounded up to whole pouches.\n\nDo drink bases need a fridge?\n\nNo. Dry bases keep on a shelf below 25°C. Only milk and whipped cold foam go in the fridge.\n\nGet free samples of the four starter bases, or taste them at our Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "bodyText": "Order ingredients for the menu you wrote, and for one month, not for every drink you might sell one day. Here is the supplies list we build with new cafés, grouped by what goes in the cup, with the dose and how far one pouch goes.\n\nThe supplies list\n\nSupply | Dose a cup | Cups from 500 g | Keep\nHot chocolate base | 35 g with 200 ml milk | 14 | Dry shelf\nMatcha latte base | 20 g with 200 ml milk | 25 | Dry shelf\nPure matcha powder | 3 g with 40 ml water and 170 ml milk | 166 | Dry shelf\nChai latte base | 25 g with 150 ml water or milk | 20 | Dry shelf\nRaf or cream latte base | 20 g with 200 ml milk and 20 ml espresso | 25 | Dry shelf\nFrappe base | 35 g with 200 ml milk and 150 g ice | 14 | Dry shelf\nIced tea base | 20 g with 150 ml water and 150 g ice | 25 | Dry shelf\nCordial base | 15 g with 150 ml sparkling water and 150 g ice | 33 | Dry shelf\nCold foam base | 50 g with 250 ml milk, ratio 1 to 5 | 10 batches | Dry shelf, foam in the fridge\n\nAdd the fresh side yourself: coffee beans, milk, a plant milk, ice and cups. Sauces go 15 to 20 g a drink and fruit purée 60 to 70 g.\n\nHow much to order for month one\n\nCount cups, not kilos. A café selling 20 hot chocolates a day uses 700 g a day, about one and a half pouches. A café selling 20 iced teas uses 400 g, under one pouch. Take your daily cups for each drink, multiply by the dose and by 30, and round up to whole pouches.\n\nStart with four or five bases, not all nine. Hot chocolate, matcha, chai and iced tea cover hot, cold and tea, and most first menus can run on them.\n\nWhat saves money\n\nDry bases keep 18 months, so a slow first month wastes nothing.\nNo syrup pumps and no brewing: each base dissolves in the pitcher or shaker in about 30 seconds.\nOne dose per drink means the cost per cup is the same every day. Iced tea lemon works out to about AED 1.24 a cup before VAT, hot chocolate to about AED 2.30.\n\nOrder from one pack\n\nYou do not need a big first order. Catalogue products are sold from one pack, and they arrive the next day in the UAE, Monday to Saturday. Free delivery starts at AED 200 with VAT.\n\nProducts in this guide\n\nHot Chocolate: classic hot chocolate base, 35 g with 200 ml of milk, 14 cups a pouch.\n\nIced Tea Lemon: lemon iced tea base, 20 g with 150 ml of water and 150 g of ice, 25 cups a pouch.\n\nFAQ\n\nWhat supplies does a coffee shop need to open?\n\nCoffee beans, milk, ice, cups and lids, plus three to five drink bases for the non-coffee menu: chocolate, matcha, chai and iced tea are the usual start.\n\nHow do I calculate how much stock to buy?\n\nDaily cups of a drink times its dose in grams times 30 days, rounded up to whole pouches.\n\nDo drink bases need a fridge?\n\nNo. Dry bases keep on a shelf below 25°C. Only milk and whipped cold foam go in the fridge.\n\nGet free samples of the four starter bases, or taste them at our Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
       "readingMinutes": 3,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "dc28ce7b8a1577f51ee7440177bca2bbc19b782bd5083ccc7a1f9e41d1ba847d",
+      "sourceTextHash": "ad82a2a90a590fb8bd1393b8f53726b5abf05e3a1e52ea353e10d966aa0b5714",
       "seo": {
         "title": "Coffee Shop Supplies List: Ingredients for a New Café",
         "description": "Coffee shop supplies list for a new café: 9 ingredient groups, doses in grams and cups per 500 g pouch, from AED 1.24 a cup. What to order for month one.",
@@ -16323,12 +16579,108 @@
           ]
         },
         {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "| What you see | Cause | Fix | |---|---|---| | Icy chunks, straw blocks | Ice scooped by eye, too much for the liquid | Weigh 150 g ice for 200 ml milk | | Thin and watery | Blended past 30 seconds | Set the blender timer to 30 seconds | | Clear layer at the bottom | Drink left on the pass after blending | Pour and hand over at once | | Weak taste, pale colour | Base under-dosed to save stock | Weigh 35 g every time |"
-            }
+          "type": "table",
+          "head": [
+            [
+              {
+                "type": "text",
+                "text": "What you see"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cause"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Fix"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Icy chunks, straw blocks"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Ice scooped by eye, too much for the liquid"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Weigh 150 g ice for 200 ml milk"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Thin and watery"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Blended past 30 seconds"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Set the blender timer to 30 seconds"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Clear layer at the bottom"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Drink left on the pass after blending"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Pour and hand over at once"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Weak taste, pale colour"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Base under-dosed to save stock"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Weigh 35 g every time"
+                }
+              ]
+            ]
           ]
         },
         {
@@ -16519,11 +16871,11 @@
           "a": "No. Extra ice gives chunks, not body. Keep 150 g ice and check that the base is weighed at 35 g."
         }
       ],
-      "bodyText": "A frappe separates or turns watery when the ice, liquid and base are out of ratio, or when the blender runs too long and melts the ice. Weigh every part, load the jug in the same order, blend for 30 seconds and pour at once.\n\nCaramel frappe card for a 14 oz cup\n\nSalted Caramel Frappe, 14 oz cup, 10 to 20 ml headroom\n\nSalted Caramel frappe base 35 g\nMilk 200 ml\nIce 150 g\n\nCaramel glass finish\n\nCaramel sauce 15 to 20 g\n\nSteps for a frappe that holds\n\nSwirl 15 to 20 g caramel sauce around the inside of the cup before you blend, so the cup is ready when the jug stops.\nPour 200 ml cold milk into the jug first. Liquid at the bottom lets the blade pull the powder and ice down instead of spinning in air.\nAdd 35 g frappe base on the milk, then 150 g ice on top.\nBlend for 30 seconds, no longer. Every extra second warms the drink and melts ice into water.\nPour straight into the cup and leave 10 to 20 ml headroom. Serve without waiting.\n\nThe 4 causes behind most failed frappes\n\nMost bad frappes come from one of four habits. Each has a one-line fix.\n\n| What you see | Cause | Fix | |---|---|---| | Icy chunks, straw blocks | Ice scooped by eye, too much for the liquid | Weigh 150 g ice for 200 ml milk | | Thin and watery | Blended past 30 seconds | Set the blender timer to 30 seconds | | Clear layer at the bottom | Drink left on the pass after blending | Pour and hand over at once | | Weak taste, pale colour | Base under-dosed to save stock | Weigh 35 g every time |\n\nThe ice scoop is the usual problem. A barista who fills a cup with ice \"to the line\" gets a different weight each time, and the drink changes with every shift. A scale on the blender station costs seconds and removes the guess.\n\nFlavour also affects how the drink holds. Keep to two accents at most: caramel in the glass plus one sauce or garnish on top. Each extra sauce adds liquid and sugar, and the blend gets thinner.\n\nHow the frappe fits a busy menu\n\nA frappe does one job well: it sells in the hot months and on afternoons when guests want something cold and filling. At 35 g per drink, 1 kg of base makes 28 frappes, which makes stock easy to plan from your sales count.\n\nPrep time is the 30 second blend plus the pour, so one barista can run the blender while another builds espresso drinks. The caramel finish is a natural add-on at the till, and the same base works with coffee, chocolate or hazelnut from the pairing list. If a guest wants a creamier, less icy drink, point them to a milkshake, which our milkshake base builds with 100 g ice instead of 150 g.\n\nThe Base frappe base is made in our UAE factory to the dose above, so the 35 g card gives the same body in every branch. For a custom frappe flavour for your chain, contact our team.\n\nFAQ\n\nWhy does my frappe separate after a few minutes?\n\nThe ice melts and the water drops to the bottom of the cup. Blend for 30 seconds only and serve the drink straight away.\n\nCan I make a frappe with plant milk?\n\nYes. Use 200 ml plant milk in place of dairy and keep the same 35 g base and 150 g ice.\n\nShould I add more ice to make it thicker?\n\nNo. Extra ice gives chunks, not body. Keep 150 g ice and check that the base is weighed at 35 g.\n\nAsk for free samples at request samples and run the 35 g card on your own blender.",
+      "bodyText": "A frappe separates or turns watery when the ice, liquid and base are out of ratio, or when the blender runs too long and melts the ice. Weigh every part, load the jug in the same order, blend for 30 seconds and pour at once.\n\nCaramel frappe card for a 14 oz cup\n\nSalted Caramel Frappe, 14 oz cup, 10 to 20 ml headroom\n\nSalted Caramel frappe base 35 g\nMilk 200 ml\nIce 150 g\n\nCaramel glass finish\n\nCaramel sauce 15 to 20 g\n\nSteps for a frappe that holds\n\nSwirl 15 to 20 g caramel sauce around the inside of the cup before you blend, so the cup is ready when the jug stops.\nPour 200 ml cold milk into the jug first. Liquid at the bottom lets the blade pull the powder and ice down instead of spinning in air.\nAdd 35 g frappe base on the milk, then 150 g ice on top.\nBlend for 30 seconds, no longer. Every extra second warms the drink and melts ice into water.\nPour straight into the cup and leave 10 to 20 ml headroom. Serve without waiting.\n\nThe 4 causes behind most failed frappes\n\nMost bad frappes come from one of four habits. Each has a one-line fix.\n\nWhat you see | Cause | Fix\nIcy chunks, straw blocks | Ice scooped by eye, too much for the liquid | Weigh 150 g ice for 200 ml milk\nThin and watery | Blended past 30 seconds | Set the blender timer to 30 seconds\nClear layer at the bottom | Drink left on the pass after blending | Pour and hand over at once\nWeak taste, pale colour | Base under-dosed to save stock | Weigh 35 g every time\n\nThe ice scoop is the usual problem. A barista who fills a cup with ice \"to the line\" gets a different weight each time, and the drink changes with every shift. A scale on the blender station costs seconds and removes the guess.\n\nFlavour also affects how the drink holds. Keep to two accents at most: caramel in the glass plus one sauce or garnish on top. Each extra sauce adds liquid and sugar, and the blend gets thinner.\n\nHow the frappe fits a busy menu\n\nA frappe does one job well: it sells in the hot months and on afternoons when guests want something cold and filling. At 35 g per drink, 1 kg of base makes 28 frappes, which makes stock easy to plan from your sales count.\n\nPrep time is the 30 second blend plus the pour, so one barista can run the blender while another builds espresso drinks. The caramel finish is a natural add-on at the till, and the same base works with coffee, chocolate or hazelnut from the pairing list. If a guest wants a creamier, less icy drink, point them to a milkshake, which our milkshake base builds with 100 g ice instead of 150 g.\n\nThe Base frappe base is made in our UAE factory to the dose above, so the 35 g card gives the same body in every branch. For a custom frappe flavour for your chain, contact our team.\n\nFAQ\n\nWhy does my frappe separate after a few minutes?\n\nThe ice melts and the water drops to the bottom of the cup. Blend for 30 seconds only and serve the drink straight away.\n\nCan I make a frappe with plant milk?\n\nYes. Use 200 ml plant milk in place of dairy and keep the same 35 g base and 150 g ice.\n\nShould I add more ice to make it thicker?\n\nNo. Extra ice gives chunks, not body. Keep 150 g ice and check that the base is weighed at 35 g.\n\nAsk for free samples at request samples and run the 35 g card on your own blender.",
       "readingMinutes": 3,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "f22383985763f64a8a1fa69dcd4bf031a8f8d36ac39fdb44f78202fbe9c63b20",
+      "sourceTextHash": "ceb438fceea16b10ebb2361c30bd210b878b81a363f31d6c35f28a5f2ddd10e4",
       "seo": {
         "title": "Frappe Separating or Watery: 4 Fixes for Cafés",
         "description": "Frappe separating or watery? It is usually the ice ratio or blend time. Fix it with 35 g base, 200 ml milk, 150 g ice and a 30 second blend.",
@@ -18837,12 +19189,264 @@
           ]
         },
         {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "| Drink | Cups | Base per day | Milk per day | Ice per day | |---|---|---|---|---| | RAF | 30 | 600 g | 6.0 L | 0 | | Chai latte | 25 | 625 g | 3.75 L | 0 | | Hot chocolate | 15 | 525 g | 3.0 L | 0 | | Iced tea | 20 | 400 g | 0 | 3.0 kg | | Cordial | 10 | 150 g | 0 | 1.5 kg | | Frappe | 20 | 700 g | 4.0 L | 3.0 kg | | Total | 120 | 3.0 kg | 16.75 L | 7.5 kg |"
-            }
+          "type": "table",
+          "head": [
+            [
+              {
+                "type": "text",
+                "text": "Drink"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cups"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Base per day"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Milk per day"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ice per day"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "RAF"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "30"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "600 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "6.0 L"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "0"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Chai latte"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "25"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "625 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "3.75 L"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "0"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Hot chocolate"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "15"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "525 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "3.0 L"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "0"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Iced tea"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "400 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "0"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "3.0 kg"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Cordial"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "10"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "0"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "1.5 kg"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Frappe"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "700 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "4.0 L"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "3.0 kg"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Total"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "120"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "3.0 kg"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "16.75 L"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "7.5 kg"
+                }
+              ]
+            ]
           ]
         },
         {
@@ -19096,11 +19700,11 @@
           "a": "No. Dry bases are stored closed in a cool, dry place below 25°C. Only the milk and any purée go in the fridge."
         }
       ],
-      "bodyText": "A coffee kiosk drink menu works best with 6 to 8 drinks built from as few bases as possible: one espresso machine, one blender, one shaker and a short shelf of dry bases. The menu below runs 7 drinks, each from one dry base with its dose taken from our bar standard, and two of the cold drinks need no milk at all. That keeps the fridge small, the queue short and the stock count simple.\n\nWhy a kiosk menu has to be short\n\nA kiosk has one or two people behind a counter of a few metres, a single under counter fridge and limited ice storage. Every extra drink adds a bottle, a step and a training card. One industry guide to coffee truck menus puts it simply: space is limited, so stick to best sellers and a few unique items, and review the menu every 3 to 4 months.\n\nThe 7 drink kiosk menu\n\nHot, 8 oz cup:\n\nRAF: 20 g RAF base, 200 ml milk, 20 ml espresso, steamed\nChai latte: 25 g chai base, 150 ml milk, steamed\nHot chocolate: 35 g chocolate base, 200 ml milk, steamed\n\nCold, 12 oz cup:\n\nIced tea: 20 g iced tea base, 150 ml water, 150 g ice, shaken\nSparkling cordial: 15 g cordial base, 150 ml sparkling water, 150 g ice, built in the cup\nIced matcha: 30 g matcha base, 230 ml milk, 100 g ice, dry shaken\n\nBlended, 14 oz cup:\n\nFrappe: 35 g frappe base, 200 ml milk, 150 g ice, blended 30 sec\n\nLeave 10 to 20 ml headroom in every cup. Our RAF base contains no coffee, so the espresso machine stays the only coffee source and the RAF line can also be sold caffeine free by skipping the shot.\n\nFlavours without new bottles\n\nRotate one flavour per base each season, with a maximum of two accents per drink:\n\nRAF with caramel or pistachio\nChocolate with orange or salted caramel\nIced tea with peach or passion fruit\nCordial with mint and lime\n\nSauces go at 15 to 20 g per drink, freeze dried garnish at 1 to 2 g. A blended drink like the frappe is the slowest item at 30 sec, so keep the blender at the end of the counter.\n\nDaily stock for a 120 cup kiosk\n\nTake a kiosk selling 120 drinks a day in this mix: 30 RAF, 25 chai, 15 hot chocolate, 20 iced tea, 10 cordial and 20 frappe.\n\n| Drink | Cups | Base per day | Milk per day | Ice per day | |---|---|---|---|---| | RAF | 30 | 600 g | 6.0 L | 0 | | Chai latte | 25 | 625 g | 3.75 L | 0 | | Hot chocolate | 15 | 525 g | 3.0 L | 0 | | Iced tea | 20 | 400 g | 0 | 3.0 kg | | Cordial | 10 | 150 g | 0 | 1.5 kg | | Frappe | 20 | 700 g | 4.0 L | 3.0 kg | | Total | 120 | 3.0 kg | 16.75 L | 7.5 kg |\n\nThree things follow from the table:\n\nDry stock is light. About 3 kg of base a day, or 21 kg a week, fits on one shelf and does not need the fridge.\nMilk is the bottleneck. Close to 17 L a day means a mid shift milk delivery or a bigger fridge. Every iced tea or cordial sold instead of a milk drink saves 150 to 230 ml of milk space.\nIce decides the cold menu. At 7.5 kg a day, a kiosk without its own ice machine should plan bagged ice before adding more cold drinks.\n\nCups per kilo for reordering\n\nFrom the doses above, 1 kg of base makes:\n\nRAF: 50 cups\nIced tea: 50 cups\nChai latte: 40 cups\nIced matcha: 33 cups\nHot chocolate and frappe: 28 cups each\nCordial: 66 cups\n\nMultiply weekly cup sales by the dose and add one week of safety stock.\n\nProducts in this menu\n\nRAF: dry RAF base from The Base, medium sweet, no coffee inside. 20 g with 200 ml milk and a 20 ml espresso shot, hot or iced, works with plant milk.\n\nIced Tea: dry iced tea base from The Base. 20 g with 150 ml water and 150 g ice in a 12 oz cup, shaken, no milk needed.\n\nFAQ\n\nHow many drinks should a coffee kiosk sell?\n\nSix to eight is enough for most kiosks. Cover hot milk drinks, one or two cold drinks without milk and one blended drink, then rotate flavours by season.\n\nCan a kiosk serve iced drinks without an ice machine?\n\nYes, with bagged ice and a good ice bin. At 150 g per iced tea or cordial, 100 cold drinks need about 15 kg of ice a day, so plan deliveries around that number.\n\nDo powder bases need refrigeration?\n\nNo. Dry bases are stored closed in a cool, dry place below 25°C. Only the milk and any purée go in the fridge.\n\nRequest free samples for your kiosk menu on our contacts page, or taste the range at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "bodyText": "A coffee kiosk drink menu works best with 6 to 8 drinks built from as few bases as possible: one espresso machine, one blender, one shaker and a short shelf of dry bases. The menu below runs 7 drinks, each from one dry base with its dose taken from our bar standard, and two of the cold drinks need no milk at all. That keeps the fridge small, the queue short and the stock count simple.\n\nWhy a kiosk menu has to be short\n\nA kiosk has one or two people behind a counter of a few metres, a single under counter fridge and limited ice storage. Every extra drink adds a bottle, a step and a training card. One industry guide to coffee truck menus puts it simply: space is limited, so stick to best sellers and a few unique items, and review the menu every 3 to 4 months.\n\nThe 7 drink kiosk menu\n\nHot, 8 oz cup:\n\nRAF: 20 g RAF base, 200 ml milk, 20 ml espresso, steamed\nChai latte: 25 g chai base, 150 ml milk, steamed\nHot chocolate: 35 g chocolate base, 200 ml milk, steamed\n\nCold, 12 oz cup:\n\nIced tea: 20 g iced tea base, 150 ml water, 150 g ice, shaken\nSparkling cordial: 15 g cordial base, 150 ml sparkling water, 150 g ice, built in the cup\nIced matcha: 30 g matcha base, 230 ml milk, 100 g ice, dry shaken\n\nBlended, 14 oz cup:\n\nFrappe: 35 g frappe base, 200 ml milk, 150 g ice, blended 30 sec\n\nLeave 10 to 20 ml headroom in every cup. Our RAF base contains no coffee, so the espresso machine stays the only coffee source and the RAF line can also be sold caffeine free by skipping the shot.\n\nFlavours without new bottles\n\nRotate one flavour per base each season, with a maximum of two accents per drink:\n\nRAF with caramel or pistachio\nChocolate with orange or salted caramel\nIced tea with peach or passion fruit\nCordial with mint and lime\n\nSauces go at 15 to 20 g per drink, freeze dried garnish at 1 to 2 g. A blended drink like the frappe is the slowest item at 30 sec, so keep the blender at the end of the counter.\n\nDaily stock for a 120 cup kiosk\n\nTake a kiosk selling 120 drinks a day in this mix: 30 RAF, 25 chai, 15 hot chocolate, 20 iced tea, 10 cordial and 20 frappe.\n\nDrink | Cups | Base per day | Milk per day | Ice per day\nRAF | 30 | 600 g | 6.0 L | 0\nChai latte | 25 | 625 g | 3.75 L | 0\nHot chocolate | 15 | 525 g | 3.0 L | 0\nIced tea | 20 | 400 g | 0 | 3.0 kg\nCordial | 10 | 150 g | 0 | 1.5 kg\nFrappe | 20 | 700 g | 4.0 L | 3.0 kg\nTotal | 120 | 3.0 kg | 16.75 L | 7.5 kg\n\nThree things follow from the table:\n\nDry stock is light. About 3 kg of base a day, or 21 kg a week, fits on one shelf and does not need the fridge.\nMilk is the bottleneck. Close to 17 L a day means a mid shift milk delivery or a bigger fridge. Every iced tea or cordial sold instead of a milk drink saves 150 to 230 ml of milk space.\nIce decides the cold menu. At 7.5 kg a day, a kiosk without its own ice machine should plan bagged ice before adding more cold drinks.\n\nCups per kilo for reordering\n\nFrom the doses above, 1 kg of base makes:\n\nRAF: 50 cups\nIced tea: 50 cups\nChai latte: 40 cups\nIced matcha: 33 cups\nHot chocolate and frappe: 28 cups each\nCordial: 66 cups\n\nMultiply weekly cup sales by the dose and add one week of safety stock.\n\nProducts in this menu\n\nRAF: dry RAF base from The Base, medium sweet, no coffee inside. 20 g with 200 ml milk and a 20 ml espresso shot, hot or iced, works with plant milk.\n\nIced Tea: dry iced tea base from The Base. 20 g with 150 ml water and 150 g ice in a 12 oz cup, shaken, no milk needed.\n\nFAQ\n\nHow many drinks should a coffee kiosk sell?\n\nSix to eight is enough for most kiosks. Cover hot milk drinks, one or two cold drinks without milk and one blended drink, then rotate flavours by season.\n\nCan a kiosk serve iced drinks without an ice machine?\n\nYes, with bagged ice and a good ice bin. At 150 g per iced tea or cordial, 100 cold drinks need about 15 kg of ice a day, so plan deliveries around that number.\n\nDo powder bases need refrigeration?\n\nNo. Dry bases are stored closed in a cool, dry place below 25°C. Only the milk and any purée go in the fridge.\n\nRequest free samples for your kiosk menu on our contacts page, or taste the range at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
       "readingMinutes": 4,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "e7a67ef0767690550627399cd2f58a3197f23c4979e6d7c2b9ab7956894c83b3",
+      "sourceTextHash": "7e02dbf27d5e97dcc73a309d005b59edb49d4a9a3ba54c8dff643d9cc02e6757",
       "seo": {
         "title": "Coffee Kiosk Drink Menu: 7 Drinks From a Small Counter",
         "description": "Coffee kiosk drink menu: 7 drinks, one powder base each, exact doses in g and ml, and the daily milk, ice and stock a 120 cup kiosk needs.",
@@ -19289,12 +19893,198 @@
           ]
         },
         {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "| Drink | Base dose | Liquid | Ice | Cup | Method | |---|---|---|---|---|---| | Chai latte | 25 g | 150 ml milk or water | none | 8 oz | Steam or stir | | Iced tea | 20 g | 150 ml water | 150 g | 12 oz | Shake | | Frappe | 35 g | 200 ml milk | 150 g | 14 oz | Blend 30 sec | | Cordial | 15 g | 150 ml sparkling water | 150 g | 12 oz | Build in glass |"
-            }
+          "type": "table",
+          "head": [
+            [
+              {
+                "type": "text",
+                "text": "Drink"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Base dose"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Liquid"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ice"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cup"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Method"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Chai latte"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "25 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 ml milk or water"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "none"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "8 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Steam or stir"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Iced tea"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 ml water"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "12 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Shake"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Frappe"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "35 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "200 ml milk"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "14 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Blend 30 sec"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Cordial"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "15 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 ml sparkling water"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "12 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Build in glass"
+                }
+              ]
+            ]
           ]
         },
         {
@@ -19526,11 +20316,11 @@
           "a": "Yes. Milk based bases work with plant milk; ask the supplier to test the build with the plant milk you stock, since foam and sweetness change between brands."
         }
       ],
-      "bodyText": "Menu development support from a drink supplier should end with drinks your team can make the same way on every shift: a tasted shortlist, written recipe cards with doses in g and ml, a cost per cup you can check against your own prices, and trained baristas. If a supplier offers \"menu help\" but hands over only a catalogue and a price list, you are doing the development yourself.\n\nStart with a brief, not a catalogue\n\nA supplier can only build a menu that fits your bar if it knows the bar. Before any tasting, send five facts:\n\nConcept and customer: specialty café, kiosk, hotel lobby, dessert shop\nCup sizes you already stock, for example 8 oz hot and 12 oz cold\nEquipment: espresso machine, blender, shaker, ice machine, fridge space\nPeak hour volume and how many baristas are on the bar\nThe gaps: no caffeine free option, weak cold menu, nothing seasonal\n\nA trade guide on café menu development says the same: concept drives the menu, and every drink is tested before it goes on the board.\n\nThe 6 things good support includes\n\nA shortlist matched to your equipment. A blended drink needs a blender and about 30 sec per cup. If you have no ice machine, a supplier pushing five iced drinks has not read your brief.\nA tasting at your bar or theirs. Your team should taste each drink made with your milk and your espresso, not only the supplier's demo version.\nRecipe cards with exact doses. Grams of base, ml of liquid, grams of ice, cup size and method. \"Two scoops\" is not a recipe.\nCost per cup inputs. The supplier gives dose per drink and cups per pack; you add your own milk, cup and labour costs.\nStaff training on every build, ideally on your own machines, with one person on each shift signed off.\nA plan for seasonal updates, so the menu changes two or three times a year without new equipment.\n\nWhat a usable recipe card looks like\n\nThese are standard builds from our bar manual. Each line has everything a new barista needs.\n\n| Drink | Base dose | Liquid | Ice | Cup | Method | |---|---|---|---|---|---| | Chai latte | 25 g | 150 ml milk or water | none | 8 oz | Steam or stir | | Iced tea | 20 g | 150 ml water | 150 g | 12 oz | Shake | | Frappe | 35 g | 200 ml milk | 150 g | 14 oz | Blend 30 sec | | Cordial | 15 g | 150 ml sparkling water | 150 g | 12 oz | Build in glass |\n\nTwo rules sit under every card: leave 10 to 20 ml headroom in the cup, and use a maximum of two flavour accents per drink. Chai with vanilla and honey works; add saffron and cardamom and the build slows down.\n\nFrom these doses you can count stock without guessing. 1 kg of chai base makes 40 cups, 1 kg of iced tea base makes 50, and 1 kg of frappe base makes 28.\n\nSigns the support is only a sales pitch\n\nDoses given in scoops or \"to taste\"\nNo allergen or ingredient information for the drinks proposed\nTraining offered once, at launch, with no follow up for new staff\n\nHow long it takes\n\nFor a single café, a realistic path is about four weeks: brief and samples in week 1, tasting and changes in week 2, final recipe cards and costing in week 3, training and first order in week 4. Production lead time with us starts from 15 days, so place the first order once the recipe cards are signed off, not on launch week.\n\nHow The Base handles menu development\n\nProducts in this menu\n\nChai Latte: dry chai latte base from The Base, medium sweet. 25 g with 150 ml milk or water in an 8 oz cup, steamed or stirred, works with plant milk and can be served iced.\n\nFrappe: dry frappe base from The Base for blended drinks. 35 g with 200 ml milk and 150 g ice in a 14 oz cup, blended 30 sec.\n\nFAQ\n\nShould a drink supplier charge for menu development?\n\nMany suppliers include it when you buy their bases, because the menu is how the product gets used. Ask in writing what is included: tastings, recipe cards, training and seasonal updates.\n\nHow many drinks should come out of a menu development project?\n\nFor a café, 4 to 6 new drinks is a workable launch. More than that slows training and makes the first stock order harder to plan.\n\nCan recipe cards be adapted for plant milk?\n\nYes. Milk based bases work with plant milk; ask the supplier to test the build with the plant milk you stock, since foam and sweetness change between brands.\n\nRequest free samples and a menu tasting on our contacts page, or visit the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "bodyText": "Menu development support from a drink supplier should end with drinks your team can make the same way on every shift: a tasted shortlist, written recipe cards with doses in g and ml, a cost per cup you can check against your own prices, and trained baristas. If a supplier offers \"menu help\" but hands over only a catalogue and a price list, you are doing the development yourself.\n\nStart with a brief, not a catalogue\n\nA supplier can only build a menu that fits your bar if it knows the bar. Before any tasting, send five facts:\n\nConcept and customer: specialty café, kiosk, hotel lobby, dessert shop\nCup sizes you already stock, for example 8 oz hot and 12 oz cold\nEquipment: espresso machine, blender, shaker, ice machine, fridge space\nPeak hour volume and how many baristas are on the bar\nThe gaps: no caffeine free option, weak cold menu, nothing seasonal\n\nA trade guide on café menu development says the same: concept drives the menu, and every drink is tested before it goes on the board.\n\nThe 6 things good support includes\n\nA shortlist matched to your equipment. A blended drink needs a blender and about 30 sec per cup. If you have no ice machine, a supplier pushing five iced drinks has not read your brief.\nA tasting at your bar or theirs. Your team should taste each drink made with your milk and your espresso, not only the supplier's demo version.\nRecipe cards with exact doses. Grams of base, ml of liquid, grams of ice, cup size and method. \"Two scoops\" is not a recipe.\nCost per cup inputs. The supplier gives dose per drink and cups per pack; you add your own milk, cup and labour costs.\nStaff training on every build, ideally on your own machines, with one person on each shift signed off.\nA plan for seasonal updates, so the menu changes two or three times a year without new equipment.\n\nWhat a usable recipe card looks like\n\nThese are standard builds from our bar manual. Each line has everything a new barista needs.\n\nDrink | Base dose | Liquid | Ice | Cup | Method\nChai latte | 25 g | 150 ml milk or water | none | 8 oz | Steam or stir\nIced tea | 20 g | 150 ml water | 150 g | 12 oz | Shake\nFrappe | 35 g | 200 ml milk | 150 g | 14 oz | Blend 30 sec\nCordial | 15 g | 150 ml sparkling water | 150 g | 12 oz | Build in glass\n\nTwo rules sit under every card: leave 10 to 20 ml headroom in the cup, and use a maximum of two flavour accents per drink. Chai with vanilla and honey works; add saffron and cardamom and the build slows down.\n\nFrom these doses you can count stock without guessing. 1 kg of chai base makes 40 cups, 1 kg of iced tea base makes 50, and 1 kg of frappe base makes 28.\n\nSigns the support is only a sales pitch\n\nDoses given in scoops or \"to taste\"\nNo allergen or ingredient information for the drinks proposed\nTraining offered once, at launch, with no follow up for new staff\n\nHow long it takes\n\nFor a single café, a realistic path is about four weeks: brief and samples in week 1, tasting and changes in week 2, final recipe cards and costing in week 3, training and first order in week 4. Production lead time with us starts from 15 days, so place the first order once the recipe cards are signed off, not on launch week.\n\nHow The Base handles menu development\n\nProducts in this menu\n\nChai Latte: dry chai latte base from The Base, medium sweet. 25 g with 150 ml milk or water in an 8 oz cup, steamed or stirred, works with plant milk and can be served iced.\n\nFrappe: dry frappe base from The Base for blended drinks. 35 g with 200 ml milk and 150 g ice in a 14 oz cup, blended 30 sec.\n\nFAQ\n\nShould a drink supplier charge for menu development?\n\nMany suppliers include it when you buy their bases, because the menu is how the product gets used. Ask in writing what is included: tastings, recipe cards, training and seasonal updates.\n\nHow many drinks should come out of a menu development project?\n\nFor a café, 4 to 6 new drinks is a workable launch. More than that slows training and makes the first stock order harder to plan.\n\nCan recipe cards be adapted for plant milk?\n\nYes. Milk based bases work with plant milk; ask the supplier to test the build with the plant milk you stock, since foam and sweetness change between brands.\n\nRequest free samples and a menu tasting on our contacts page, or visit the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
       "readingMinutes": 4,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "bf6002b44668885f9d99ad2c8ff9b733dfcd48ffec7129fd4ad4290068f5ca5a",
+      "sourceTextHash": "dab01927ce93697b9f87ef0ac0a0f6f425a2d32cb55087bc77a4487c1f655479",
       "seo": {
         "title": "Drink Menu Development Support: What Cafés Should Ask For",
         "description": "Drink menu development support from a supplier: 6 things a café should get, from tasting to recipe cards with doses in g and ml, costing and training.",
@@ -20504,12 +21294,296 @@
           ]
         },
         {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "| Drink | Dose | Liquid | Ice | Cup | |---|---|---|---|---| | Chai latte, hot | 25 g | 150 ml milk or water | none | 8 oz | | Hot chocolate | 35 g | 200 ml milk | none | 8 oz | | RAF | 20 g | 200 ml milk + 20 ml espresso | none | 8 oz | | Iced tea | 20 g | 150 ml water | 150 g | 12 oz | | Cordial | 15 g | 150 ml sparkling water | 150 g | 12 oz | | Milkshake | 30 g | 200 ml milk | 100 g | 12 oz | | Iced matcha | 30 g | 230 ml milk | 100 g | 12 oz | | Frappe | 35 g | 200 ml milk | 150 g | 14 oz |"
-            }
+          "type": "table",
+          "head": [
+            [
+              {
+                "type": "text",
+                "text": "Drink"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Dose"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Liquid"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ice"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cup"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Chai latte, hot"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "25 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 ml milk or water"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "none"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "8 oz"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Hot chocolate"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "35 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "200 ml milk"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "none"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "8 oz"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "RAF"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "200 ml milk + 20 ml espresso"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "none"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "8 oz"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Iced tea"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 ml water"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "12 oz"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Cordial"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "15 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 ml sparkling water"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "12 oz"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Milkshake"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "30 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "200 ml milk"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "100 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "12 oz"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Iced matcha"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "30 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "230 ml milk"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "100 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "12 oz"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Frappe"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "35 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "200 ml milk"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "14 oz"
+                }
+              ]
+            ]
           ]
         },
         {
@@ -20803,11 +21877,11 @@
           "a": "Our frappe build is 35 g base, 200 ml milk and 150 g ice, blended 30 seconds, served in a 14 oz cup with 10 to 20 ml headroom."
         }
       ],
-      "bodyText": "Since 1 January 2026, single use plastic beverage cups and their lids can no longer be imported, made or traded in the UAE. For a café this means two jobs: move every takeaway drink to a compliant cup and lid, and use the change to cut the number of cup sizes you stock. Most drinks menus run on three sizes: 8 oz for hot drinks, 12 oz for iced and shaken drinks, and 14 oz for blended frappes.\n\nWhat the 2026 ban covers\n\nDubai Municipality confirmed the final phase from 1 January 2026: plastic plates, plastic cutlery and plastic beverage cups and their lids. Polystyrene cups and food containers, single use plastic straws and stirrers were already banned from 1 January 2025. The federal rule behind it is Ministerial Decision No. 380 of 2022, and Gulf News lists the exemptions, mainly products made only for export and items made from recycled material in the UAE.\n\nA clear cold cup, a dome lid and a flat lid are all covered if they are single use plastic. Ask your packaging supplier for a written material statement for each cup and lid, keep it with your supplier documents, and check guidance with the authority in each emirate where you trade.\n\nMatching cup size to the recipe\n\nA cup is part of the recipe. Too small, and the barista cuts milk or ice to make it fit. Too big, and the drink looks underfilled. Our bar card fixes the cup for each base:\n\n| Drink | Dose | Liquid | Ice | Cup | |---|---|---|---|---| | Chai latte, hot | 25 g | 150 ml milk or water | none | 8 oz | | Hot chocolate | 35 g | 200 ml milk | none | 8 oz | | RAF | 20 g | 200 ml milk + 20 ml espresso | none | 8 oz | | Iced tea | 20 g | 150 ml water | 150 g | 12 oz | | Cordial | 15 g | 150 ml sparkling water | 150 g | 12 oz | | Milkshake | 30 g | 200 ml milk | 100 g | 12 oz | | Iced matcha | 30 g | 230 ml milk | 100 g | 12 oz | | Frappe | 35 g | 200 ml milk | 150 g | 14 oz |\n\nAn 8 oz cup holds about 237 ml, a 12 oz cup about 355 ml and a 14 oz cup about 414 ml. Every build on the card leaves 10 to 20 ml headroom below the rim. That gap is what stops a hot drink spilling when the lid goes on and stops a frappe pushing the lid off on the way to the car.\n\nThree sizes instead of six\n\nMany cafés stock 8, 10, 12, 14, 16 and 20 oz cups, each with its own lid, and one size is always out. If you are already changing material, cut the range at the same time:\n\nMap every drink on the menu to one of three cups using the table above.\nDrop sizes that only one or two drinks use, and rebuild those recipes for the nearest size.\nBuy one lid style per cup diameter. Many 12 oz and 14 oz cold cups share a rim, so one lid can serve both. Confirm it on samples before you order.\nSet par levels per size based on drinks sold per day, not per box.\n\nFewer sizes means fewer stock outs, less shelf space and a simpler recipe card for new staff.\n\nTesting the new cups before launch\n\nPaper and fibre cups behave differently from the plastic they replace. Test each one before the old stock runs out:\n\nLeave a frappe in a 14 oz cup for 20 minutes and check the seam and base for softening.\nLid an iced tea shaken with 150 g of ice and tip it on its side for 5 seconds to check the seal.\nHold a lidded hot chocolate steamed to 60 to 65°C for a minute to see if it needs a sleeve.\nTest paper straws in the frappe and milkshake, where thick drinks soften them fastest.\n\nProducts in this guide\n\nIced Tea: dry iced tea base from The Base, made in our UAE factory. Dose 20 g with 150 ml water and 150 g ice, shaken, in a 12 oz cup.\n\nFrappe: blended frappe base from The Base. Dose 35 g with 200 ml milk and 150 g ice, blended 30 seconds, in a 14 oz cup.\n\nFAQ\n\nAre paper cups with a plastic lining allowed in the UAE?\n\nThe published lists name plastic beverage cups and lids without detail on lined paper. Ask your packaging supplier for a written material statement and confirm it with the municipality in your emirate.\n\nAre plastic straws banned for café drinks?\n\nYes. Single use plastic straws and stirrers have been banned since 1 January 2025 in Dubai and are covered by the federal phase from 1 January 2026.\n\nWhich cup size should a frappe go in?\n\nOur frappe build is 35 g base, 200 ml milk and 150 g ice, blended 30 seconds, served in a 14 oz cup with 10 to 20 ml headroom.\n\nRequest free samples on our contacts page, or visit the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "bodyText": "Since 1 January 2026, single use plastic beverage cups and their lids can no longer be imported, made or traded in the UAE. For a café this means two jobs: move every takeaway drink to a compliant cup and lid, and use the change to cut the number of cup sizes you stock. Most drinks menus run on three sizes: 8 oz for hot drinks, 12 oz for iced and shaken drinks, and 14 oz for blended frappes.\n\nWhat the 2026 ban covers\n\nDubai Municipality confirmed the final phase from 1 January 2026: plastic plates, plastic cutlery and plastic beverage cups and their lids. Polystyrene cups and food containers, single use plastic straws and stirrers were already banned from 1 January 2025. The federal rule behind it is Ministerial Decision No. 380 of 2022, and Gulf News lists the exemptions, mainly products made only for export and items made from recycled material in the UAE.\n\nA clear cold cup, a dome lid and a flat lid are all covered if they are single use plastic. Ask your packaging supplier for a written material statement for each cup and lid, keep it with your supplier documents, and check guidance with the authority in each emirate where you trade.\n\nMatching cup size to the recipe\n\nA cup is part of the recipe. Too small, and the barista cuts milk or ice to make it fit. Too big, and the drink looks underfilled. Our bar card fixes the cup for each base:\n\nDrink | Dose | Liquid | Ice | Cup\nChai latte, hot | 25 g | 150 ml milk or water | none | 8 oz\nHot chocolate | 35 g | 200 ml milk | none | 8 oz\nRAF | 20 g | 200 ml milk + 20 ml espresso | none | 8 oz\nIced tea | 20 g | 150 ml water | 150 g | 12 oz\nCordial | 15 g | 150 ml sparkling water | 150 g | 12 oz\nMilkshake | 30 g | 200 ml milk | 100 g | 12 oz\nIced matcha | 30 g | 230 ml milk | 100 g | 12 oz\nFrappe | 35 g | 200 ml milk | 150 g | 14 oz\n\nAn 8 oz cup holds about 237 ml, a 12 oz cup about 355 ml and a 14 oz cup about 414 ml. Every build on the card leaves 10 to 20 ml headroom below the rim. That gap is what stops a hot drink spilling when the lid goes on and stops a frappe pushing the lid off on the way to the car.\n\nThree sizes instead of six\n\nMany cafés stock 8, 10, 12, 14, 16 and 20 oz cups, each with its own lid, and one size is always out. If you are already changing material, cut the range at the same time:\n\nMap every drink on the menu to one of three cups using the table above.\nDrop sizes that only one or two drinks use, and rebuild those recipes for the nearest size.\nBuy one lid style per cup diameter. Many 12 oz and 14 oz cold cups share a rim, so one lid can serve both. Confirm it on samples before you order.\nSet par levels per size based on drinks sold per day, not per box.\n\nFewer sizes means fewer stock outs, less shelf space and a simpler recipe card for new staff.\n\nTesting the new cups before launch\n\nPaper and fibre cups behave differently from the plastic they replace. Test each one before the old stock runs out:\n\nLeave a frappe in a 14 oz cup for 20 minutes and check the seam and base for softening.\nLid an iced tea shaken with 150 g of ice and tip it on its side for 5 seconds to check the seal.\nHold a lidded hot chocolate steamed to 60 to 65°C for a minute to see if it needs a sleeve.\nTest paper straws in the frappe and milkshake, where thick drinks soften them fastest.\n\nProducts in this guide\n\nIced Tea: dry iced tea base from The Base, made in our UAE factory. Dose 20 g with 150 ml water and 150 g ice, shaken, in a 12 oz cup.\n\nFrappe: blended frappe base from The Base. Dose 35 g with 200 ml milk and 150 g ice, blended 30 seconds, in a 14 oz cup.\n\nFAQ\n\nAre paper cups with a plastic lining allowed in the UAE?\n\nThe published lists name plastic beverage cups and lids without detail on lined paper. Ask your packaging supplier for a written material statement and confirm it with the municipality in your emirate.\n\nAre plastic straws banned for café drinks?\n\nYes. Single use plastic straws and stirrers have been banned since 1 January 2025 in Dubai and are covered by the federal phase from 1 January 2026.\n\nWhich cup size should a frappe go in?\n\nOur frappe build is 35 g base, 200 ml milk and 150 g ice, blended 30 seconds, served in a 14 oz cup with 10 to 20 ml headroom.\n\nRequest free samples on our contacts page, or visit the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
       "readingMinutes": 4,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "ff43a461a6534ff9656eaeef2f89257ab408fcb68c7297002f219abd03fd2d0b",
+      "sourceTextHash": "61dd8fd564399ac099c41914a09d27dbd2122904a1b5178cc199275eac8db888",
       "seo": {
         "title": "Takeaway Drink Cups: Sizes and the UAE Plastic Ban",
         "description": "Takeaway drink cups for UAE cafés: which cup size fits each drink, how much headroom to leave.",
@@ -41217,12 +42291,112 @@
           ]
         },
         {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "| Drink | 8 oz | 12 oz | 16 oz | |---|---|---|---| | Chai Latte | 25 g + 150 ml | 38 g + 225 ml | 50 g + 300 ml | | Chocolate | 35 g + 200 ml | 53 g + 300 ml | 70 g + 400 ml | | Iced Tea | n/a | 20 g + 150 ml + 150 g ice | 27 g + 200 ml + 200 g ice |"
-            }
+          "type": "table",
+          "head": [
+            [
+              {
+                "type": "text",
+                "text": "Drink"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "8 oz"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "12 oz"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "16 oz"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Chai Latte"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "25 g + 150 ml"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "38 g + 225 ml"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "50 g + 300 ml"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Chocolate"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "35 g + 200 ml"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "53 g + 300 ml"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "70 g + 400 ml"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Iced Tea"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "n/a"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20 g + 150 ml + 150 g ice"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "27 g + 200 ml + 200 g ice"
+                }
+              ]
+            ]
           ]
         },
         {
@@ -41499,11 +42673,11 @@
           "a": "It is better not to. Blended drinks are built for one cup, and scaling changes the texture."
         }
       ],
-      "bodyText": "Most cafés do well with two or three cup sizes, usually 8, 12 and 16 oz. To scale a drink to a bigger cup, keep the ratio of base to liquid the same and scale both by the volume increase, so a 12 oz drink uses about 1.5 times the base of an 8 oz one. Price each size from its own cost per cup, not a flat upcharge, so the larger cup earns more cash margin.\n\nHow many cup sizes a café should offer\n\nAlmost every coffee shop prices by portion, and supply catalogues treat 8, 12 and 16 oz as the core three for hot drinks. A practical split for a GCC café:\n\nTwo sizes (8 and 12 oz) if your bar is small or your menu is long. Fewer cups, lids and recipe cards.\nThree sizes (8, 12, 16 oz) if takeaway and iced drinks are a large share of sales.\nOne fixed size for blended drinks. Frappe and milkshake recipes are built for one cup, and scaling them changes texture.\n\nHow to scale a drink recipe to a bigger cup\n\nStart from your tested standard. The Base standard builds:\n\nChai Latte: 25 g base + 150 ml milk or water, 8 oz cup\nChocolate: 35 g base + 200 ml milk, 8 oz cup, steamed\nIced Tea: 20 g base + 150 ml water + 150 g ice, 12 oz cup, shaken\nFrappe: 35 g base + 200 ml milk + 150 g ice, 14 oz cup, blended 30 sec\n\nThe scaling rule:\n\nWork out the multiplier from the liquid. 8 to 12 oz is ×1.5; 12 to 16 oz is ×1.33.\nMultiply both the base and the liquid by it, and ice too for iced drinks. Round the base to the nearest gram.\nKeep 10 to 20 ml headroom under the lid.\nTaste the new size side by side with the standard before it goes on the menu.\n\nThe common mistake is adding more milk to the same dose. A 12 oz chai made with 25 g of base tastes thin, and guests notice.\n\nHow much more base each size uses\n\nScaled from the standard doses above:\n\n| Drink | 8 oz | 12 oz | 16 oz | |---|---|---|---| | Chai Latte | 25 g + 150 ml | 38 g + 225 ml | 50 g + 300 ml | | Chocolate | 35 g + 200 ml | 53 g + 300 ml | 70 g + 400 ml | | Iced Tea | n/a | 20 g + 150 ml + 150 g ice | 27 g + 200 ml + 200 g ice |\n\nFor stock planning, 1 kg of chai base gives about 40 cups at 8 oz, 26 at 12 oz and 20 at 16 oz. 1 kg of iced tea base gives 50 cups at 12 oz and about 37 at 16 oz. If your size mix shifts toward large, move your reorder point with it. See the Chai Latte and Iced Tea ranges.\n\nPricing small, medium and large\n\nPrice each size from its own cost per cup:\n\nbase powder\nmilk or water, and ice\ncup, lid and sleeve for that size\na share of labour and overhead\n\nLabour barely changes between sizes and the cup costs only slightly more, while base and milk rise with volume. The gap between sizes should cover the extra ingredients plus your target margin, so the large cup earns more cash per sale than the small one.\n\nThree rules that work:\n\nMake the middle size the one you want sold. Placing or highlighting the target size in the middle nudges guests toward it.\nKeep the steps even. A large jump at one step pushes guests down, not up.\nRecheck after every cost change. When milk or cup prices move, update all sizes.\n\nBlended drinks are the exception: keep frappe at its 14 oz standard and raise the ticket with flavour or topping add ons instead of a bigger cup.\n\nFAQ\n\nWhat is the most common café cup size?\n\n12 oz is the most popular size across markets. 8 oz suits small milk drinks; 16 oz suits iced and takeaway drinks.\n\nShould a large drink have more base or just more milk?\n\nMore base. Keep the base to liquid ratio constant, or the larger drink tastes weaker than the small one.\n\nHow much chai base do I need for a 12 oz cup?\n\nUsing the standard of 25 g per 150 ml, a 12 oz chai latte takes about 38 g of base with 225 ml of milk or water.\n\nCan I offer frappe in three sizes?\n\nIt is better not to. Blended drinks are built for one cup, and scaling changes the texture.\n\nRequest free samples at /contacts or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.",
+      "bodyText": "Most cafés do well with two or three cup sizes, usually 8, 12 and 16 oz. To scale a drink to a bigger cup, keep the ratio of base to liquid the same and scale both by the volume increase, so a 12 oz drink uses about 1.5 times the base of an 8 oz one. Price each size from its own cost per cup, not a flat upcharge, so the larger cup earns more cash margin.\n\nHow many cup sizes a café should offer\n\nAlmost every coffee shop prices by portion, and supply catalogues treat 8, 12 and 16 oz as the core three for hot drinks. A practical split for a GCC café:\n\nTwo sizes (8 and 12 oz) if your bar is small or your menu is long. Fewer cups, lids and recipe cards.\nThree sizes (8, 12, 16 oz) if takeaway and iced drinks are a large share of sales.\nOne fixed size for blended drinks. Frappe and milkshake recipes are built for one cup, and scaling them changes texture.\n\nHow to scale a drink recipe to a bigger cup\n\nStart from your tested standard. The Base standard builds:\n\nChai Latte: 25 g base + 150 ml milk or water, 8 oz cup\nChocolate: 35 g base + 200 ml milk, 8 oz cup, steamed\nIced Tea: 20 g base + 150 ml water + 150 g ice, 12 oz cup, shaken\nFrappe: 35 g base + 200 ml milk + 150 g ice, 14 oz cup, blended 30 sec\n\nThe scaling rule:\n\nWork out the multiplier from the liquid. 8 to 12 oz is ×1.5; 12 to 16 oz is ×1.33.\nMultiply both the base and the liquid by it, and ice too for iced drinks. Round the base to the nearest gram.\nKeep 10 to 20 ml headroom under the lid.\nTaste the new size side by side with the standard before it goes on the menu.\n\nThe common mistake is adding more milk to the same dose. A 12 oz chai made with 25 g of base tastes thin, and guests notice.\n\nHow much more base each size uses\n\nScaled from the standard doses above:\n\nDrink | 8 oz | 12 oz | 16 oz\nChai Latte | 25 g + 150 ml | 38 g + 225 ml | 50 g + 300 ml\nChocolate | 35 g + 200 ml | 53 g + 300 ml | 70 g + 400 ml\nIced Tea | n/a | 20 g + 150 ml + 150 g ice | 27 g + 200 ml + 200 g ice\n\nFor stock planning, 1 kg of chai base gives about 40 cups at 8 oz, 26 at 12 oz and 20 at 16 oz. 1 kg of iced tea base gives 50 cups at 12 oz and about 37 at 16 oz. If your size mix shifts toward large, move your reorder point with it. See the Chai Latte and Iced Tea ranges.\n\nPricing small, medium and large\n\nPrice each size from its own cost per cup:\n\nbase powder\nmilk or water, and ice\ncup, lid and sleeve for that size\na share of labour and overhead\n\nLabour barely changes between sizes and the cup costs only slightly more, while base and milk rise with volume. The gap between sizes should cover the extra ingredients plus your target margin, so the large cup earns more cash per sale than the small one.\n\nThree rules that work:\n\nMake the middle size the one you want sold. Placing or highlighting the target size in the middle nudges guests toward it.\nKeep the steps even. A large jump at one step pushes guests down, not up.\nRecheck after every cost change. When milk or cup prices move, update all sizes.\n\nBlended drinks are the exception: keep frappe at its 14 oz standard and raise the ticket with flavour or topping add ons instead of a bigger cup.\n\nFAQ\n\nWhat is the most common café cup size?\n\n12 oz is the most popular size across markets. 8 oz suits small milk drinks; 16 oz suits iced and takeaway drinks.\n\nShould a large drink have more base or just more milk?\n\nMore base. Keep the base to liquid ratio constant, or the larger drink tastes weaker than the small one.\n\nHow much chai base do I need for a 12 oz cup?\n\nUsing the standard of 25 g per 150 ml, a 12 oz chai latte takes about 38 g of base with 225 ml of milk or water.\n\nCan I offer frappe in three sizes?\n\nIt is better not to. Blended drinks are built for one cup, and scaling changes the texture.\n\nRequest free samples at /contacts or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.",
       "readingMinutes": 4,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "9a78d354a085123b277900e877bf76c35d9627a53eda6e362ae8ce614baa82e5",
+      "sourceTextHash": "4633dae4430f3efb99d8e6952297fcbd837f9460df9e0d7dc3279ac8e5af1fd5",
       "seo": {
         "title": "Café Cup Sizes: How to Scale Recipes and Price Each Size",
         "description": "How to choose café cup sizes, scale drink recipes from 8 oz to 12 and 16 oz without losing taste, and price each size so the bigger cup earns more margin.",
@@ -56051,12 +57225,122 @@
           ]
         },
         {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "| Drink | Base | Liquid | Ice | Cup | Method | |---|---|---|---|---|---| | Cordial mojito | 15 g | Sparkling water 150 ml | 150 g | 12 oz | Build in glass | | Iced tea | 20 g | Water 150 ml | 150 g | 12 oz | Shake |"
-            }
+          "type": "table",
+          "head": [
+            [
+              {
+                "type": "text",
+                "text": "Drink"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Base"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Liquid"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ice"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cup"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Method"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Cordial mojito"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "15 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Sparkling water 150 ml"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "12 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Build in glass"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Iced tea"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Water 150 ml"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "12 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Shake"
+                }
+              ]
+            ]
           ]
         },
         {
@@ -56603,11 +57887,11 @@
           "a": "Yes. All The Base products are Halal certified and made in the UAE under HACCP and ISO 22000."
         }
       ],
-      "bodyText": "A café can run a full mocktail menu with two dry bases: a cordial base for sparkling mojitos and an iced tea base for shaken teas. Each drink takes 15 to 20 g of base, 150 ml of water and 150 g of ice in a 12 oz cup, plus fresh fruit or herbs for the signature touch. Below are five tested builds with exact doses.\n\nWhy cafés are adding mocktails now\n\nAlcohol free drinks are no longer a bar niche. In the UAE, restaurants and cafés increasingly list considered non-alcoholic menus alongside coffee, and US trade press reports that coffee shops are building mocktail programmes priced closer to cocktails than to sodas.\n\nFor a GCC café the timing is practical:\n\nTerrace season brings guests outdoors in the evening.\nFestive season and New Year create demand for a celebratory drink that is not a latte.\nHalal menus need a drink that feels like a cocktail with no alcohol at all.\n\nStandard dose for a cordial mojito and an iced tea\n\nFrom The Base barista standard card:\n\n| Drink | Base | Liquid | Ice | Cup | Method | |---|---|---|---|---|---| | Cordial mojito | 15 g | Sparkling water 150 ml | 150 g | 12 oz | Build in glass | | Iced tea | 20 g | Water 150 ml | 150 g | 12 oz | Shake |\n\nTwo rules keep these drinks consistent across shifts:\n\nNever shake sparkling water. Dissolve the cordial base by stirring, then build over ice.\nMaximum two flavour accents per drink. Base, flavour, finish.\n\nMocktail build 1: Mango Passion Fruit Mojito\n\n12 oz, cold, Cordial line.\n\nMojito cordial base 15 g\nSparkling water 150 ml\nPassion fruit 40 g\nFresh mango 30 g\nMint leaves 8 pcs\nIce 150 g\n\nStir the base into the sparkling water until dissolved. In the serving glass, lightly muddle mango, passion fruit and mint. Add ice, pour the sparkling mix and stir. Garnish with mango cubes, passion fruit, a lemon and lime slice and 2 mint sprigs.\n\nMocktail build 2: StrawRazz Mojito\n\n12 oz, cold, Cordial line.\n\nMojito cordial base 15 g\nSparkling water 150 ml\nStrawberries and raspberries 60 g\nBasil 2 g, plus mint leaves\nIce 150 g\n\nAdd base, berries, basil and mint to the glass and muddle gently. Add ice, pour sparkling water and stir. Garnish with a lemon and lime wheel, a mint sprig and a strawberry.\n\nMocktail build 3: LyPeach Basil Iced Tea\n\n12 oz, cold, Iced Tea line.\n\nPeach iced tea base 20 g\nWater 150 ml\nFresh lychee 40 g\nBasil leaves 5 pcs\nIce 150 g\n\nAdd water and base to a shaker. Muddle the lychee and basil, then dry shake. Pour over ice in the serving glass. Top with lychee and a basil sprig.\n\nMocktail build 4: Iced Pandan Tea\n\n12 oz, cold, Iced Tea line.\n\nGreen iced tea base 20 g\nWater 150 ml\nPandan syrup 10 ml\nIce 150 g\n\nDry shake water, base and pandan syrup without ice until fully mixed and slightly frothy. Pour over ice. Garnish with one knotted pandan leaf.\n\nMocktail build 5: Green Tropic\n\n12 oz, cold, Iced Tea line.\n\nGreen iced tea base 20 g\nWater 150 ml\nPineapple syrup 30 ml\nLemongrass syrup 10 ml\nIce 150 g\n\nDry shake everything except the ice, then pour over ice. Optional garnish: a lemongrass stalk or pineapple wedge.\n\nHow many mocktails 1 kg of base makes\n\nCalculated from the standard doses:\n\nCordial base at 15 g: about 66 drinks per kg.\nIced tea base at 20 g: 50 drinks per kg.\n\nPrep fruit before service and keep herbs chilled so a mocktail takes no longer to build than an iced latte.\n\nFAQ\n\nWhat is the difference between a mojito and a mocktail?\n\nA classic mojito contains rum. A café mojito is a mocktail: cordial base, sparkling water, citrus, mint and ice, with no alcohol at all.\n\nCan I shake a mojito made with sparkling water?\n\nNo. Shaking releases the carbonation and the drink goes flat. Stir the cordial base into the sparkling water and build the drink in the glass over ice.\n\nCan iced tea mocktails be batched before service?\n\nYes. Dissolve the iced tea base in water at the 20 g to 150 ml ratio, chill, then shake individual portions with fruit or syrup to order.\n\nAre The Base cordial and iced tea bases Halal?\n\nYes. All The Base products are Halal certified and made in the UAE under HACCP and ISO 22000.\n\nRequest free samples of cordial and iced tea bases at /contacts or taste them at the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.",
+      "bodyText": "A café can run a full mocktail menu with two dry bases: a cordial base for sparkling mojitos and an iced tea base for shaken teas. Each drink takes 15 to 20 g of base, 150 ml of water and 150 g of ice in a 12 oz cup, plus fresh fruit or herbs for the signature touch. Below are five tested builds with exact doses.\n\nWhy cafés are adding mocktails now\n\nAlcohol free drinks are no longer a bar niche. In the UAE, restaurants and cafés increasingly list considered non-alcoholic menus alongside coffee, and US trade press reports that coffee shops are building mocktail programmes priced closer to cocktails than to sodas.\n\nFor a GCC café the timing is practical:\n\nTerrace season brings guests outdoors in the evening.\nFestive season and New Year create demand for a celebratory drink that is not a latte.\nHalal menus need a drink that feels like a cocktail with no alcohol at all.\n\nStandard dose for a cordial mojito and an iced tea\n\nFrom The Base barista standard card:\n\nDrink | Base | Liquid | Ice | Cup | Method\nCordial mojito | 15 g | Sparkling water 150 ml | 150 g | 12 oz | Build in glass\nIced tea | 20 g | Water 150 ml | 150 g | 12 oz | Shake\n\nTwo rules keep these drinks consistent across shifts:\n\nNever shake sparkling water. Dissolve the cordial base by stirring, then build over ice.\nMaximum two flavour accents per drink. Base, flavour, finish.\n\nMocktail build 1: Mango Passion Fruit Mojito\n\n12 oz, cold, Cordial line.\n\nMojito cordial base 15 g\nSparkling water 150 ml\nPassion fruit 40 g\nFresh mango 30 g\nMint leaves 8 pcs\nIce 150 g\n\nStir the base into the sparkling water until dissolved. In the serving glass, lightly muddle mango, passion fruit and mint. Add ice, pour the sparkling mix and stir. Garnish with mango cubes, passion fruit, a lemon and lime slice and 2 mint sprigs.\n\nMocktail build 2: StrawRazz Mojito\n\n12 oz, cold, Cordial line.\n\nMojito cordial base 15 g\nSparkling water 150 ml\nStrawberries and raspberries 60 g\nBasil 2 g, plus mint leaves\nIce 150 g\n\nAdd base, berries, basil and mint to the glass and muddle gently. Add ice, pour sparkling water and stir. Garnish with a lemon and lime wheel, a mint sprig and a strawberry.\n\nMocktail build 3: LyPeach Basil Iced Tea\n\n12 oz, cold, Iced Tea line.\n\nPeach iced tea base 20 g\nWater 150 ml\nFresh lychee 40 g\nBasil leaves 5 pcs\nIce 150 g\n\nAdd water and base to a shaker. Muddle the lychee and basil, then dry shake. Pour over ice in the serving glass. Top with lychee and a basil sprig.\n\nMocktail build 4: Iced Pandan Tea\n\n12 oz, cold, Iced Tea line.\n\nGreen iced tea base 20 g\nWater 150 ml\nPandan syrup 10 ml\nIce 150 g\n\nDry shake water, base and pandan syrup without ice until fully mixed and slightly frothy. Pour over ice. Garnish with one knotted pandan leaf.\n\nMocktail build 5: Green Tropic\n\n12 oz, cold, Iced Tea line.\n\nGreen iced tea base 20 g\nWater 150 ml\nPineapple syrup 30 ml\nLemongrass syrup 10 ml\nIce 150 g\n\nDry shake everything except the ice, then pour over ice. Optional garnish: a lemongrass stalk or pineapple wedge.\n\nHow many mocktails 1 kg of base makes\n\nCalculated from the standard doses:\n\nCordial base at 15 g: about 66 drinks per kg.\nIced tea base at 20 g: 50 drinks per kg.\n\nPrep fruit before service and keep herbs chilled so a mocktail takes no longer to build than an iced latte.\n\nFAQ\n\nWhat is the difference between a mojito and a mocktail?\n\nA classic mojito contains rum. A café mojito is a mocktail: cordial base, sparkling water, citrus, mint and ice, with no alcohol at all.\n\nCan I shake a mojito made with sparkling water?\n\nNo. Shaking releases the carbonation and the drink goes flat. Stir the cordial base into the sparkling water and build the drink in the glass over ice.\n\nCan iced tea mocktails be batched before service?\n\nYes. Dissolve the iced tea base in water at the 20 g to 150 ml ratio, chill, then shake individual portions with fruit or syrup to order.\n\nAre The Base cordial and iced tea bases Halal?\n\nYes. All The Base products are Halal certified and made in the UAE under HACCP and ISO 22000.\n\nRequest free samples of cordial and iced tea bases at /contacts or taste them at the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.",
       "readingMinutes": 4,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "023d19043e9db3fa894dde3a8a0ff30569e4a6af9103be04c2499ee90d69a19c",
+      "sourceTextHash": "0815286d3710cda2ab6873ddf907651b5222f056768c3e9dbe82416e97042def",
       "seo": {
         "title": "Café Mocktails: 5 Mojito and Iced Tea Builds",
         "description": "Café mocktails without a bartender: five alcohol free mojito and iced tea builds with exact doses in grams and ml.",
@@ -59008,12 +60292,268 @@
           ]
         },
         {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "| Base | Dose per drink | Cup | Drinks per 1 kg | |---|---|---|---| | Chai Latte | 25 g | 8 oz | 40 | | Raf | 20 g | 8 oz | 50 | | Chocolate | 35 g | 8 oz | 28 | | Matcha base, hot | 20 g | 8 oz | 50 | | Matcha base, iced | 30 g | 12 oz | 33 | | Milkshake | 30 g | 12 oz | 33 | | Frappe | 35 g | 14 oz | 28 | | Iced Tea | 20 g | 12 oz | 50 | | Cordial | 15 g | 12 oz | 66 |"
-            }
+          "type": "table",
+          "head": [
+            [
+              {
+                "type": "text",
+                "text": "Base"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Dose per drink"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cup"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Drinks per 1 kg"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Chai Latte"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "25 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "8 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "40"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Raf"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "8 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "50"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Chocolate"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "35 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "8 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "28"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Matcha base, hot"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "8 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "50"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Matcha base, iced"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "30 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "12 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "33"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Milkshake"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "30 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "12 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "33"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Frappe"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "35 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "14 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "28"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Iced Tea"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "12 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "50"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Cordial"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "15 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "12 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "66"
+                }
+              ]
+            ]
           ]
         },
         {
@@ -59440,11 +60980,11 @@
           "a": "No. You can order from one pack, lead time starts from 15 days and free samples are available."
         }
       ],
-      "bodyText": "A café should order drink premix by working back from three numbers: grams per cup, cups sold per day and the supplier's lead time. Multiply daily usage by lead time, add a few days of safety stock, and you have the stock level at which to reorder. Then order enough to bring each base back up to par, and no more.\n\nPar level and reorder point for a café\n\nTwo terms do most of the work:\n\nPar level: the quantity you want on the shelf after a delivery is put away. Your \"full\" point.\nReorder point: the stock count that triggers the next order, set so the new delivery arrives before you run out.\n\nThe standard formula, used across hospitality inventory guides such as Sage's reorder point explainer, is:\n\nReorder point = average daily usage × lead time in days + safety stock\n\nFor premixes this is easier than for milk, because every drink uses a fixed dose.\n\nHow many drinks 1 kg of premix makes\n\nStart with the dose. These are the standard doses we train baristas on:\n\n| Base | Dose per drink | Cup | Drinks per 1 kg | |---|---|---|---| | Chai Latte | 25 g | 8 oz | 40 | | Raf | 20 g | 8 oz | 50 | | Chocolate | 35 g | 8 oz | 28 | | Matcha base, hot | 20 g | 8 oz | 50 | | Matcha base, iced | 30 g | 12 oz | 33 | | Milkshake | 30 g | 12 oz | 33 | | Frappe | 35 g | 14 oz | 28 | | Iced Tea | 20 g | 12 oz | 50 | | Cordial | 15 g | 12 oz | 66 |\n\nPure powders go much further. Matcha, ube, butterfly pea and hojicha use 3 g for a hot 8 oz drink and 4 g for an iced 12 oz drink. A 100 g tin of Ube Premium makes 20 drinks at 5 g per 300 ml.\n\nToppings follow a ratio rather than a cup dose: 50 g topping to 250 ml milk (1:5).\n\nHow to calculate daily usage\n\nUse POS data, not memory. Take the last 30 days of sales per drink, divide by 30, then multiply by the dose.\n\nWorked example for a café selling chai lattes:\n\nAverage sales: 20 chai lattes a day\nDaily usage: 20 × 25 g = 500 g a day\nLead time: 15 days\nLead time demand: 500 g × 15 = 7.5 kg\nSafety stock: 5 days × 500 g = 2.5 kg\nReorder point: 7.5 kg + 2.5 kg = 10 kg\n\nWhen the shelf count for chai drops to 10 kg, place the order. If your par is 15 kg, you order about 5 kg plus whatever is used before the delivery is booked.\n\nRepeat for every base: eight bases means eight lines.\n\nHow much safety stock to keep\n\nSafety stock covers two risks: a busier week than average and a late delivery. A practical rule:\n\n3 to 5 days of usage for stable, year round bases such as chai, chocolate and iced tea\n5 to 7 days for drinks driven by promotions, social posts or weather\nMore ahead of known demand shifts, for example the move to iced drinks in spring or the evening peak during Ramadan\n\nIf your busiest day is far above average, set safety stock as (maximum minus average daily usage) × lead time.\n\nHow often to count and review par levels\n\nWeekly count for drink bases, toppings and sauces.\nMonthly review of par levels against actual sales, especially after menu changes.\nSeasonal reset twice a year in the Gulf. Iced tea, cordial and frappe rise in summer; chai, chocolate and Raf rise in winter.\n\nStore bases sealed and dry, and rotate stock first in, first out.\n\nCommon ordering mistakes\n\nOrdering by feel. Orders swing with how busy the last shift felt.\nDose drift. Over scooping 5 g on a 25 g dose raises usage 20%. Fix the recipe card first; see our frappe page for a standard build.\nOne par for all outlets. Each location needs its own numbers.\n\nFAQ\n\nHow much chai latte powder does a café need per month?\n\nAt 25 g per 8 oz drink, 20 drinks a day uses 500 g a day, or about 15 kg a month. Scale the figure to your own daily sales.\n\nIs par level the same as reorder point?\n\nNo. Par level is the stock you want after a delivery; reorder point is the lower level that triggers the next order.\n\nHow long do powdered drink bases last?\n\nShelf life depends on the product, so follow the best before date on each pack and keep it sealed and dry.\n\nIs there a minimum order with The Base?\n\nNo. You can order from one pack, lead time starts from 15 days and free samples are available.\n\nRequest free samples at /contacts or visit the The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.",
+      "bodyText": "A café should order drink premix by working back from three numbers: grams per cup, cups sold per day and the supplier's lead time. Multiply daily usage by lead time, add a few days of safety stock, and you have the stock level at which to reorder. Then order enough to bring each base back up to par, and no more.\n\nPar level and reorder point for a café\n\nTwo terms do most of the work:\n\nPar level: the quantity you want on the shelf after a delivery is put away. Your \"full\" point.\nReorder point: the stock count that triggers the next order, set so the new delivery arrives before you run out.\n\nThe standard formula, used across hospitality inventory guides such as Sage's reorder point explainer, is:\n\nReorder point = average daily usage × lead time in days + safety stock\n\nFor premixes this is easier than for milk, because every drink uses a fixed dose.\n\nHow many drinks 1 kg of premix makes\n\nStart with the dose. These are the standard doses we train baristas on:\n\nBase | Dose per drink | Cup | Drinks per 1 kg\nChai Latte | 25 g | 8 oz | 40\nRaf | 20 g | 8 oz | 50\nChocolate | 35 g | 8 oz | 28\nMatcha base, hot | 20 g | 8 oz | 50\nMatcha base, iced | 30 g | 12 oz | 33\nMilkshake | 30 g | 12 oz | 33\nFrappe | 35 g | 14 oz | 28\nIced Tea | 20 g | 12 oz | 50\nCordial | 15 g | 12 oz | 66\n\nPure powders go much further. Matcha, ube, butterfly pea and hojicha use 3 g for a hot 8 oz drink and 4 g for an iced 12 oz drink. A 100 g tin of Ube Premium makes 20 drinks at 5 g per 300 ml.\n\nToppings follow a ratio rather than a cup dose: 50 g topping to 250 ml milk (1:5).\n\nHow to calculate daily usage\n\nUse POS data, not memory. Take the last 30 days of sales per drink, divide by 30, then multiply by the dose.\n\nWorked example for a café selling chai lattes:\n\nAverage sales: 20 chai lattes a day\nDaily usage: 20 × 25 g = 500 g a day\nLead time: 15 days\nLead time demand: 500 g × 15 = 7.5 kg\nSafety stock: 5 days × 500 g = 2.5 kg\nReorder point: 7.5 kg + 2.5 kg = 10 kg\n\nWhen the shelf count for chai drops to 10 kg, place the order. If your par is 15 kg, you order about 5 kg plus whatever is used before the delivery is booked.\n\nRepeat for every base: eight bases means eight lines.\n\nHow much safety stock to keep\n\nSafety stock covers two risks: a busier week than average and a late delivery. A practical rule:\n\n3 to 5 days of usage for stable, year round bases such as chai, chocolate and iced tea\n5 to 7 days for drinks driven by promotions, social posts or weather\nMore ahead of known demand shifts, for example the move to iced drinks in spring or the evening peak during Ramadan\n\nIf your busiest day is far above average, set safety stock as (maximum minus average daily usage) × lead time.\n\nHow often to count and review par levels\n\nWeekly count for drink bases, toppings and sauces.\nMonthly review of par levels against actual sales, especially after menu changes.\nSeasonal reset twice a year in the Gulf. Iced tea, cordial and frappe rise in summer; chai, chocolate and Raf rise in winter.\n\nStore bases sealed and dry, and rotate stock first in, first out.\n\nCommon ordering mistakes\n\nOrdering by feel. Orders swing with how busy the last shift felt.\nDose drift. Over scooping 5 g on a 25 g dose raises usage 20%. Fix the recipe card first; see our frappe page for a standard build.\nOne par for all outlets. Each location needs its own numbers.\n\nFAQ\n\nHow much chai latte powder does a café need per month?\n\nAt 25 g per 8 oz drink, 20 drinks a day uses 500 g a day, or about 15 kg a month. Scale the figure to your own daily sales.\n\nIs par level the same as reorder point?\n\nNo. Par level is the stock you want after a delivery; reorder point is the lower level that triggers the next order.\n\nHow long do powdered drink bases last?\n\nShelf life depends on the product, so follow the best before date on each pack and keep it sealed and dry.\n\nIs there a minimum order with The Base?\n\nNo. You can order from one pack, lead time starts from 15 days and free samples are available.\n\nRequest free samples at /contacts or visit the The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.",
       "readingMinutes": 4,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "299e9bb799194c8d512f53f68dd0cc923d4ca90c100e6ff5498246d8ad92270a",
+      "sourceTextHash": "1930b467f892869d8564fb36d69c8d2780119d5de0ec5070eb4e19a08af90771",
       "seo": {
         "title": "How Much Drink Premix Should a Café Order? A Par Level Guide",
         "description": "How much drink premix should a café order? Use dose per cup, daily sales and lead time to set par levels and reorder points for chai, chocolate.",
@@ -59624,12 +61164,200 @@
           ]
         },
         {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "| Drink | Dose per cup | Liquid per cup | Base for 100 cups | Drinks per 1 kg | |---|---|---|---|---| | Iced tea, 12 oz | 20 g | 150 ml water + 150 g ice | 2.0 kg | 50 | | Cordial, 12 oz | 15 g | 150 ml sparkling water + 150 g ice | 1.5 kg | about 66 | | Chai latte, 8 oz | 25 g | 150 ml milk or water | 2.5 kg | 40 | | Hot chocolate, 8 oz | 35 g | 200 ml milk | 3.5 kg | about 28 | | Milkshake, 12 oz | 30 g | 200 ml milk + 100 g ice | 3.0 kg | about 33 |"
-            }
+          "type": "table",
+          "head": [
+            [
+              {
+                "type": "text",
+                "text": "Drink"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Dose per cup"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Liquid per cup"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Base for 100 cups"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Drinks per 1 kg"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Iced tea, 12 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 ml water + 150 g ice"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "2.0 kg"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "50"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Cordial, 12 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "15 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 ml sparkling water + 150 g ice"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "1.5 kg"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "about 66"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Chai latte, 8 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "25 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "150 ml milk or water"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "2.5 kg"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "40"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Hot chocolate, 8 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "35 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "200 ml milk"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "3.5 kg"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "about 28"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Milkshake, 12 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "30 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "200 ml milk + 100 g ice"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "3.0 kg"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "about 33"
+                }
+              ]
+            ]
           ]
         },
         {
@@ -59841,11 +61569,11 @@
           "a": "Yes. The Base develops signature drinks and custom bases for chains and properties, starting from a flavour brief and samples."
         }
       ],
-      "bodyText": "Hotels source drink bases differently from single cafés because one product has to work in several outlets at once: the lobby café, banquet coffee breaks, the pool bar and in room dining. The right approach is to pick a small set of dry bases with fixed doses, check certificates once at contract stage, and calculate orders from covers rather than from habit. Below is a practical framework for F&B managers and procurement teams in Dubai and the GCC.\n\nWhy hotels are rethinking how they buy drinks\n\nVolume is coming back. Dubai hotel occupancy reached 66% in August 2026, its highest monthly level since February, with about 869,000 international overnight visitors that month and 6.97 million from January to August (Gulf News, DET data).\n\nMore guests means more banquet breaks, more welcome drinks and more non alcoholic menu items. At the same time, hotel F&B teams are under pressure to treat beverages as a profit line, not an amenity, which puts cost per cup and staff time in focus.\n\nWhat a hotel should look for in a drink base supplier\n\nUse the same checklist for every supplier before a trial:\n\nCertificates on file: Halal, HACCP and ISO 22000 at minimum for most GCC hotel groups. Ask for current copies, not a logo on a brochure.\nOne dose per drink: a fixed gram dose per cup, so a banquet attendant and a trained barista get the same result.\nCross outlet use: bases that work hot, iced and with plant milk, so one SKU covers several menus.\nOrder flexibility: a low minimum order, so a single property can trial without a chain wide commitment.\nLead time you can plan around: a stated lead time lets you set par levels before peak season.\nCustom development: the option to build a signature drink for the property or brand.\n\nBase needed for a banquet of 100 guests\n\nDry bases make batch planning simple because the dose per cup is fixed. Using standard bar doses, here is what 100 servings require:\n\n| Drink | Dose per cup | Liquid per cup | Base for 100 cups | Drinks per 1 kg | |---|---|---|---|---| | Iced tea, 12 oz | 20 g | 150 ml water + 150 g ice | 2.0 kg | 50 | | Cordial, 12 oz | 15 g | 150 ml sparkling water + 150 g ice | 1.5 kg | about 66 | | Chai latte, 8 oz | 25 g | 150 ml milk or water | 2.5 kg | 40 | | Hot chocolate, 8 oz | 35 g | 200 ml milk | 3.5 kg | about 28 | | Milkshake, 12 oz | 30 g | 200 ml milk + 100 g ice | 3.0 kg | about 33 |\n\nFor iced tea that also means 15 litres of water and 15 kg of ice per 100 cups. Plan ice separately; it is the item banquet teams most often under order.\n\nDrinks for each hotel outlet\n\nLobby café: Raf at 20 g base with 200 ml milk and a 20 ml espresso shot, chai latte and matcha. The Raf base contains no coffee, so the barista controls espresso quality.\nBanquets and coffee breaks: chai latte and hot chocolate in winter; iced tea and cordial in summer. Both cold drinks are built without blenders, which matters at 300 covers.\nPool bar: cordial with sparkling water as a mocktail base, frappe at 35 g with 200 ml milk and 150 g ice, blended 30 seconds.\nKids menu and in room dining: milkshake at 30 g with 200 ml milk and 100 g ice, blended 30 seconds.\n\nFAQ\n\nCan one drink base be used in several hotel outlets?\n\nYes. Bases that work hot and iced and with plant milk let a hotel cover the café, banquets and pool bar with fewer SKUs, which simplifies stock and training.\n\nHow many drinks does 1 kg of drink base make?\n\nAbout 28 to 50 drinks at standard bar doses: 50 iced teas, 40 chai lattes, 33 milkshakes or 28 hot chocolates.\n\nWhich certificates should a hotel ask a beverage premix supplier for?\n\nAsk for current Halal, HACCP and ISO 22000 certificates. Many hotel groups also ask for specification sheets and allergen information during approval.\n\nCan a hotel get a signature drink developed for its brand?\n\nYes. The Base develops signature drinks and custom bases for chains and properties, starting from a flavour brief and samples.\n\nRequest free samples at /contacts or visit the The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.",
+      "bodyText": "Hotels source drink bases differently from single cafés because one product has to work in several outlets at once: the lobby café, banquet coffee breaks, the pool bar and in room dining. The right approach is to pick a small set of dry bases with fixed doses, check certificates once at contract stage, and calculate orders from covers rather than from habit. Below is a practical framework for F&B managers and procurement teams in Dubai and the GCC.\n\nWhy hotels are rethinking how they buy drinks\n\nVolume is coming back. Dubai hotel occupancy reached 66% in August 2026, its highest monthly level since February, with about 869,000 international overnight visitors that month and 6.97 million from January to August (Gulf News, DET data).\n\nMore guests means more banquet breaks, more welcome drinks and more non alcoholic menu items. At the same time, hotel F&B teams are under pressure to treat beverages as a profit line, not an amenity, which puts cost per cup and staff time in focus.\n\nWhat a hotel should look for in a drink base supplier\n\nUse the same checklist for every supplier before a trial:\n\nCertificates on file: Halal, HACCP and ISO 22000 at minimum for most GCC hotel groups. Ask for current copies, not a logo on a brochure.\nOne dose per drink: a fixed gram dose per cup, so a banquet attendant and a trained barista get the same result.\nCross outlet use: bases that work hot, iced and with plant milk, so one SKU covers several menus.\nOrder flexibility: a low minimum order, so a single property can trial without a chain wide commitment.\nLead time you can plan around: a stated lead time lets you set par levels before peak season.\nCustom development: the option to build a signature drink for the property or brand.\n\nBase needed for a banquet of 100 guests\n\nDry bases make batch planning simple because the dose per cup is fixed. Using standard bar doses, here is what 100 servings require:\n\nDrink | Dose per cup | Liquid per cup | Base for 100 cups | Drinks per 1 kg\nIced tea, 12 oz | 20 g | 150 ml water + 150 g ice | 2.0 kg | 50\nCordial, 12 oz | 15 g | 150 ml sparkling water + 150 g ice | 1.5 kg | about 66\nChai latte, 8 oz | 25 g | 150 ml milk or water | 2.5 kg | 40\nHot chocolate, 8 oz | 35 g | 200 ml milk | 3.5 kg | about 28\nMilkshake, 12 oz | 30 g | 200 ml milk + 100 g ice | 3.0 kg | about 33\n\nFor iced tea that also means 15 litres of water and 15 kg of ice per 100 cups. Plan ice separately; it is the item banquet teams most often under order.\n\nDrinks for each hotel outlet\n\nLobby café: Raf at 20 g base with 200 ml milk and a 20 ml espresso shot, chai latte and matcha. The Raf base contains no coffee, so the barista controls espresso quality.\nBanquets and coffee breaks: chai latte and hot chocolate in winter; iced tea and cordial in summer. Both cold drinks are built without blenders, which matters at 300 covers.\nPool bar: cordial with sparkling water as a mocktail base, frappe at 35 g with 200 ml milk and 150 g ice, blended 30 seconds.\nKids menu and in room dining: milkshake at 30 g with 200 ml milk and 100 g ice, blended 30 seconds.\n\nFAQ\n\nCan one drink base be used in several hotel outlets?\n\nYes. Bases that work hot and iced and with plant milk let a hotel cover the café, banquets and pool bar with fewer SKUs, which simplifies stock and training.\n\nHow many drinks does 1 kg of drink base make?\n\nAbout 28 to 50 drinks at standard bar doses: 50 iced teas, 40 chai lattes, 33 milkshakes or 28 hot chocolates.\n\nWhich certificates should a hotel ask a beverage premix supplier for?\n\nAsk for current Halal, HACCP and ISO 22000 certificates. Many hotel groups also ask for specification sheets and allergen information during approval.\n\nCan a hotel get a signature drink developed for its brand?\n\nYes. The Base develops signature drinks and custom bases for chains and properties, starting from a flavour brief and samples.\n\nRequest free samples at /contacts or visit the The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.",
       "readingMinutes": 4,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "720fd68996ec69af33ca43746eee34f2e34bb890f82af5be29186409ab23c147",
+      "sourceTextHash": "01c8fcb7d9e393c88084d19fe39c0e08311bb1e737b15fe40b416bca4df1cb0c",
       "seo": {
         "title": "Drink Bases for Hotels: Sourcing for Every Outlet",
         "description": "How hotel F&B and procurement teams in Dubai and the GCC choose drink bases for lobby cafés, banquets and pool bars: doses, batch volumes.",
@@ -60688,12 +62416,200 @@
           ]
         },
         {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "| Base | Dose | Liquid | Cup | Drinks per 1 kg | |---|---|---|---|---| | Chai Latte | 25 g | Milk or water 150 ml | 8 oz | 40 | | Chocolate | 35 g | Milk 200 ml | 8 oz | about 28 | | Frappe | 35 g | Milk 200 ml, ice 150 g | 14 oz | about 28 | | Iced Tea | 20 g | Water 150 ml, ice 150 g | 12 oz | 50 | | Cordial | 15 g | Sparkling water 150 ml, ice 150 g | 12 oz | about 66 |"
-            }
+          "type": "table",
+          "head": [
+            [
+              {
+                "type": "text",
+                "text": "Base"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Dose"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Liquid"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cup"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Drinks per 1 kg"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Chai Latte"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "25 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Milk or water 150 ml"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "8 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "40"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Chocolate"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "35 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Milk 200 ml"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "8 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "about 28"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Frappe"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "35 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Milk 200 ml, ice 150 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "14 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "about 28"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Iced Tea"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "20 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Water 150 ml, ice 150 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "12 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "50"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Cordial"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "15 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Sparkling water 150 ml, ice 150 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "12 oz"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "about 66"
+                }
+              ]
+            ]
           ]
         },
         {
@@ -60887,11 +62803,11 @@
           "a": "Yes. The Base develops custom bases and signature drinks for chains, and the request can come through the distributor."
         }
       ],
-      "bodyText": "Before a distributor adds a drink premix brand, it should check five things: food safety and Halal certification, range depth across the drink categories its accounts sell, minimum order and lead time, yield per kilo at the bar, and the support the brand gives baristas after the first order. A brand that passes all five can be listed, sampled and reordered without the distributor carrying the risk alone.\n\nCertificates a premix supplier should have\n\nFor HoReCa accounts in the Gulf, Halal is not optional. Market entry guides describe it as effectively table stakes in most foodservice venues, and the same source notes that import registration in the UAE is lodged by a licensed local importer, so the distributor is usually the party that clears the product.\n\nAsk the brand for:\n\nA valid Halal certificate from a recognised body, with the product names matching your SKU list.\nA food safety system certificate, such as HACCP and ISO 22000.\nSpecification sheets and labels for each SKU, ready for registration in your market.\nShelf life and storage conditions in writing, so your warehouse team can plan stock rotation.\n\nIf the certificates name a different factory from the one that will ship, ask why before you sign.\n\nHow deep the range should be\n\nOne hero flavour rarely keeps a café account. Coffee shops, hotels and restaurant chains buy across several drink formats, and they prefer one supplier for most of them. Check whether the brand covers:\n\nHot milk drinks: chai latte, chocolate, matcha, coffee bases such as Raf and Cream Latte.\nBlended drinks: frappe and milkshake.\nCold drinks: iced tea, cordial, jam and fruit tea.\nFinishing products: toppings for cold foam, sauces, freeze dried garnish.\n\nMOQ and lead time a distributor can live with\n\nHigh minimum orders push stock risk onto the distributor. When you are testing a new brand in a new market, you want to order small, see sell through at a few accounts, then scale.\n\nAsk for:\n\nThe real minimum order per SKU and per shipment.\nLead time from purchase order to dispatch.\nWhether mixed SKUs can share one pallet.\nWho pays for samples used in account trials.\n\nHow to calculate yield per kilo\n\nPrice per kilo means little until you convert it into drinks. Use the brand's own standard dose. Here are the doses from The Base bar standard and what they give per 1 kg bag:\n\n| Base | Dose | Liquid | Cup | Drinks per 1 kg | |---|---|---|---|---| | Chai Latte | 25 g | Milk or water 150 ml | 8 oz | 40 | | Chocolate | 35 g | Milk 200 ml | 8 oz | about 28 | | Frappe | 35 g | Milk 200 ml, ice 150 g | 14 oz | about 28 | | Iced Tea | 20 g | Water 150 ml, ice 150 g | 12 oz | 50 | | Cordial | 15 g | Sparkling water 150 ml, ice 150 g | 12 oz | about 66 |\n\nWith these numbers your sales team can show an account its cost per cup on the spot. A brand without a fixed dose per cup size will produce inconsistent drinks.\n\nSupport the brand should give your accounts\n\nDistributors win reorders when the drink tastes the same in every outlet. Check whether the brand provides:\n\nWritten recipe cards with doses, cup sizes and method for each product.\nMenu development help for chains and larger accounts.\nTraining for your sales team and for client baristas.\nCustom or signature drinks for key accounts that want something no one else on the street sells.\n\nFAQ\n\nDo I need a separate Halal certificate for each SKU?\n\nCheck how the certificate is issued. Many certificates list products by name, so confirm every SKU you plan to import appears on it before the first shipment.\n\nIs there a minimum order to start distributing The Base?\n\nNo. Orders start from one pack, so a distributor can start with a mixed trial order and scale by SKU once accounts reorder.\n\nHow many drinks does 1 kg of premix make?\n\n40 to 50 at The Base standard doses: 1 kg of chai latte base makes 40 drinks of 8 oz, and 1 kg of iced tea base makes 50 drinks of 12 oz.\n\nCan The Base create a product for one of my key accounts?\n\nYes. The Base develops custom bases and signature drinks for chains, and the request can come through the distributor.\n\nRequest free samples at /contacts, or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday from 9:00 to 18:00.",
+      "bodyText": "Before a distributor adds a drink premix brand, it should check five things: food safety and Halal certification, range depth across the drink categories its accounts sell, minimum order and lead time, yield per kilo at the bar, and the support the brand gives baristas after the first order. A brand that passes all five can be listed, sampled and reordered without the distributor carrying the risk alone.\n\nCertificates a premix supplier should have\n\nFor HoReCa accounts in the Gulf, Halal is not optional. Market entry guides describe it as effectively table stakes in most foodservice venues, and the same source notes that import registration in the UAE is lodged by a licensed local importer, so the distributor is usually the party that clears the product.\n\nAsk the brand for:\n\nA valid Halal certificate from a recognised body, with the product names matching your SKU list.\nA food safety system certificate, such as HACCP and ISO 22000.\nSpecification sheets and labels for each SKU, ready for registration in your market.\nShelf life and storage conditions in writing, so your warehouse team can plan stock rotation.\n\nIf the certificates name a different factory from the one that will ship, ask why before you sign.\n\nHow deep the range should be\n\nOne hero flavour rarely keeps a café account. Coffee shops, hotels and restaurant chains buy across several drink formats, and they prefer one supplier for most of them. Check whether the brand covers:\n\nHot milk drinks: chai latte, chocolate, matcha, coffee bases such as Raf and Cream Latte.\nBlended drinks: frappe and milkshake.\nCold drinks: iced tea, cordial, jam and fruit tea.\nFinishing products: toppings for cold foam, sauces, freeze dried garnish.\n\nMOQ and lead time a distributor can live with\n\nHigh minimum orders push stock risk onto the distributor. When you are testing a new brand in a new market, you want to order small, see sell through at a few accounts, then scale.\n\nAsk for:\n\nThe real minimum order per SKU and per shipment.\nLead time from purchase order to dispatch.\nWhether mixed SKUs can share one pallet.\nWho pays for samples used in account trials.\n\nHow to calculate yield per kilo\n\nPrice per kilo means little until you convert it into drinks. Use the brand's own standard dose. Here are the doses from The Base bar standard and what they give per 1 kg bag:\n\nBase | Dose | Liquid | Cup | Drinks per 1 kg\nChai Latte | 25 g | Milk or water 150 ml | 8 oz | 40\nChocolate | 35 g | Milk 200 ml | 8 oz | about 28\nFrappe | 35 g | Milk 200 ml, ice 150 g | 14 oz | about 28\nIced Tea | 20 g | Water 150 ml, ice 150 g | 12 oz | 50\nCordial | 15 g | Sparkling water 150 ml, ice 150 g | 12 oz | about 66\n\nWith these numbers your sales team can show an account its cost per cup on the spot. A brand without a fixed dose per cup size will produce inconsistent drinks.\n\nSupport the brand should give your accounts\n\nDistributors win reorders when the drink tastes the same in every outlet. Check whether the brand provides:\n\nWritten recipe cards with doses, cup sizes and method for each product.\nMenu development help for chains and larger accounts.\nTraining for your sales team and for client baristas.\nCustom or signature drinks for key accounts that want something no one else on the street sells.\n\nFAQ\n\nDo I need a separate Halal certificate for each SKU?\n\nCheck how the certificate is issued. Many certificates list products by name, so confirm every SKU you plan to import appears on it before the first shipment.\n\nIs there a minimum order to start distributing The Base?\n\nNo. Orders start from one pack, so a distributor can start with a mixed trial order and scale by SKU once accounts reorder.\n\nHow many drinks does 1 kg of premix make?\n\n40 to 50 at The Base standard doses: 1 kg of chai latte base makes 40 drinks of 8 oz, and 1 kg of iced tea base makes 50 drinks of 12 oz.\n\nCan The Base create a product for one of my key accounts?\n\nYes. The Base develops custom bases and signature drinks for chains, and the request can come through the distributor.\n\nRequest free samples at /contacts, or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday from 9:00 to 18:00.",
       "readingMinutes": 4,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "f6c859f8ce2caf612ed0246862447d71022f432413535dc93aea113a817dfcc4",
+      "sourceTextHash": "1715ee24f46d5776b1a3b42171a21ec30d78559c80d0f7055abd3944a746e7d4",
       "seo": {
         "title": "Drink Premix Brand Checklist for GCC Distributors",
         "description": "What a GCC food distributor should check before adding a drink premix brand: certificates, range depth, MOQ, lead time, yield per kg.",

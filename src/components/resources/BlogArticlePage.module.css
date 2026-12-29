@@ -851,3 +851,10 @@
 
 /* The product name is a paragraph now; keep it in the heading face and size over the site-wide p rule. */
 html :global(.tbb) .productName { font-family: var(--tbb-font-heading) !important; font-size: var(--ds-text) !important; font-weight: var(--tbb-font-weight-subheading) !important; }
+
+/* Tables in articles: a supplies list, a cup size chart. Scrolls sideways on a phone instead of squeezing. */
+.tableWrap { margin: 1.75rem 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table { width: 100%; min-width: 32rem; border-collapse: collapse; font-size: var(--ds-small); line-height: 1.45; }
+.table th, .table td { padding: 0.7rem 0.875rem; border-bottom: 1px solid rgba(0, 0, 0, 0.1); text-align: start; vertical-align: top; }
+.table thead th { border-bottom: 2px solid currentColor; font-weight: 600; white-space: nowrap; }
+.table tbody th { font-weight: 600; }
