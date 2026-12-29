@@ -1,4 +1,5 @@
 import translatedPages from "@/data/translated-pages.json";
+import { AR_SKU } from "@/data/ar-sku";
 import { ARABIC_PAGES, arabicPageForEnglish, arabicPath } from "@/lib/arabic-pages";
 import { countryCodeFromPath, switchCountryPath } from "@/lib/country-paths";
 import { lineRoute } from "@/lib/line-routes";
@@ -74,7 +75,7 @@ export function switchMarket(href: string, code: string): string {
 export function switchLanguage(pathname: string, target: LanguageCode): string {
   const { country, route } = readLanguagePath(pathname);
   if (target === "en") return `/${country}${route === "/" ? "" : route}`;
-  const twin = isTranslated(route) ? route : "/";
+  const twin = isTranslated(route) || (target === "ar" && AR_SKU[route]) ? route : "/";
   // Saudi Arabia keeps its own Arabic pages with the local distributor's contacts.
   if (country === "sa") return arabicPath(arabicPageForEnglish(route)?.slug ?? "");
   return `/${country}/${target}${twin === "/" ? "" : twin}`;
@@ -94,6 +95,8 @@ export function missingPageHome(address: string): string {
 
 /** hreflang entries of one English route: every language that has it. */
 export function languageAlternates(route: string, origin: string): Record<string, string> {
+  // Product pages written in Arabic only: the pair is English and Arabic.
+  if (AR_SKU[route]) return { ar: `${origin}${languagePath(route, "ar")}` };
   if (!isTranslated(route)) return {};
   return Object.fromEntries(LANGUAGES.map(({ code }) => [code, `${origin}${languagePath(route, code)}`]));
 }

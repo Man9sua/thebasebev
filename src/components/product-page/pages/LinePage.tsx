@@ -1,3 +1,5 @@
+import { AR_SKU } from "@/data/ar-sku";
+import { languagePath } from "@/i18n/languages";
 import type { CSSProperties } from "react";
 import { FaqAccordion, type FaqItem } from "@/components/site/FaqAccordion";
 import { Calendar, Clock, Cup, Leaf } from "@/components/site/Icons";
@@ -112,7 +114,8 @@ function lineView(line: string, t: Translator) {
       label: lead?.label ?? t.flavour(page.content.flavour.replace(/ Cubes$/, "")),
       name: page.content.name,
       note: lead?.note,
-      href: page.path,
+      // Flavours written in Arabic open their Arabic page from the Arabic line page.
+      href: t.locale.startsWith("ar") && AR_SKU[page.path] ? languagePath(page.path, "ar") : page.path,
       image: front
         ? { src: front, srcSet: `${front.replace(/01\.webp$/, "01-400.webp")} 400w, ${front} 1200w`, pouch: false }
         : packshot ? { src: packshot.src, srcSet: packshot.srcSet, pouch: true } : null,

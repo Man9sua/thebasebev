@@ -16,6 +16,9 @@ import { SITE_ORIGIN } from "@/lib/site-paths";
 import { breadcrumbList, faqPage } from "@/lib/structured-data";
 import { LanguageContacts, LanguageHome, LanguageSamples, LanguageShop } from "./LanguagePages";
 import { LanguageShell } from "./LanguageShell";
+import { ArabicSkuPage } from "./ArabicSkuPage";
+import { AR_SKU, AR_SKU_ROUTES } from "@/data/ar-sku";
+import { findSkuPage } from "@/lib/sku-pages";
 
 type RouteProps = { params: Promise<{ slug?: string[] }> };
 
@@ -47,6 +50,17 @@ function metadataFor(t: Translator, lang: TranslatedLanguage, route: string): Me
   };
 }
 
+function arabicSkuMetadata(route: string, sku: (typeof AR_SKU)[string]): Metadata {
+  const url = `${SITE_ORIGIN}${languagePath(route, "ar")}`;
+  const image = findSkuPage(route)?.gallery[0].src;
+  return {
+    title: `${sku.title} | The Base`,
+    description: sku.description,
+    alternates: { canonical: url, languages: pageAlternates(route) },
+    openGraph: { title: sku.title, description: sku.description, url, siteName: "The Base", locale: "ar_AE", images: image ? [image] : [] },
+  };
+}
+
 function content(t: Translator, lang: TranslatedLanguage, route: string) {
   const line = lineOf(route);
   if (line) return <LinePage product={getProduct(line)!} lang={lang} />;
@@ -67,17 +81,30 @@ export function languageRoute(lang: TranslatedLanguage) {
   const t = translator(lang);
   const read = async (props: RouteProps) => {
     const route = `/${((await props.params).slug ?? []).join("/")}`;
-    return TRANSLATED_ROUTES.includes(route) ? route : null;
+    return TRANSLATED_ROUTES.includes(route) || (lang === "ar" && AR_SKU[route]) ? route : null;
   };
   return {
-    generateStaticParams: () => TRANSLATED_ROUTES.map((route) => ({ slug: route.split("/").filter(Boolean) })),
+    generateStaticParams: () => [...TRANSLATED_ROUTES, ...(lang === "ar" ? AR_SKU_ROUTES : [])].map((route) => ({ slug: route.split("/").filter(Boolean) })),
     async generateMetadata(props: RouteProps): Promise<Metadata> {
       const route = await read(props);
-      return route ? metadataFor(t, lang, route) : {};
+      if (!route) return {};
+      const sku = lang === "ar" ? AR_SKU[route] : undefined;
+      return sku ? arabicSkuMetadata(route, sku) : metadataFor(t, lang, route);
     },
     async Page(props: RouteProps) {
       const route = await read(props);
       if (!route) notFound();
+      const arabicSku = lang === "ar" ? AR_SKU[route] : undefined;
+      const skuPage = arabicSku ? findSkuPage(route) : undefined;
+      if (arabicSku && skuPage) {
+        const crumbs = [{ name: t("Home"), path: languagePath("/", lang) }, { name: t(getProduct("chai-latte")!.name), path: languagePath("/chai-latte", lang) }, { name: arabicSku.h1, path: languagePath(route, lang) }];
+        return (
+          <LanguageShell lang={lang} route={route}>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbList(crumbs) }} />
+            <ArabicSkuPage sku={arabicSku} page={skuPage} />
+          </LanguageShell>
+        );
+      }
       const line = lineOf(route);
       const crumbs = [{ name: t("Home"), path: languagePath("/", lang) }, ...(line ? [{ name: t("Products"), path: languagePath("/shop", lang) }] : [])];
       const name = line ? t(getProduct(line)!.name) : t(PAGE_META[route][0]);

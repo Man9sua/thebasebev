@@ -3,6 +3,7 @@ import { BLOG_PAGE_COUNT, BLOG_POSTS, blogPagePath } from "@/data/blog";
 import { GLOSSARY_ENTRIES } from "@/data/glossary";
 import { PRODUCTS } from "@/data/products";
 import { LANGUAGES, languagePath, TRANSLATED_ROUTES } from "@/i18n/languages";
+import { AR_SKU_ROUTES } from "@/data/ar-sku";
 import { ARABIC_PAGES, arabicUrl } from "@/lib/arabic-pages";
 import { SELF_RENDERED_MARKETS } from "@/lib/markets";
 import { isSharedAcrossMarkets, pageAlternates } from "@/lib/page-alternates";
@@ -140,6 +141,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: languages(`${SITE_ORIGIN}${publicPath(route)}`),
   })));
 
+  // Product pages that exist in Arabic only, next to their English original.
+  const arabicSkuPages = AR_SKU_ROUTES.map((route) => ({
+    url: `${SITE_ORIGIN}${languagePath(route, "ar")}`,
+    lastModified: "2026-12-30T00:00:00.000Z",
+    alternates: { languages: { en: `${SITE_ORIGIN}${publicPath(route)}`, ar: `${SITE_ORIGIN}${languagePath(route, "ar")}` } },
+  }));
+
   const uae = [...publicPages, ...nativePages, ...skuPages, ...recipePages, ...glossaryArticles, ...blogArticles, ...blogPages];
-  return [...uae, ...marketEntries(uae), ...arabicPages, ...translatedPages].map((entry) => ({ ...entry, lastModified: new Date(entry.lastModified ?? UPDATED_LAST_MODIFIED).toISOString() }));
+  return [...uae, ...marketEntries(uae), ...arabicPages, ...translatedPages, ...arabicSkuPages].map((entry) => ({ ...entry, lastModified: new Date(entry.lastModified ?? UPDATED_LAST_MODIFIED).toISOString() }));
 }

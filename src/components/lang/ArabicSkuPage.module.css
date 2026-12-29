@@ -1,0 +1,22 @@
+.page { max-width: 72rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2rem) 4rem; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; color: var(--shelf-muted, #6b6b6b); font-size: var(--ds-caption); }
+.crumbs a { color: inherit; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; margin-top: 1.5rem; }
+.pack { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; border-radius: 1rem; background: #f4f2ef; }
+.text h1 { margin: 0 0 1rem; font-size: var(--ds-h2); line-height: 1.25; }
+.text p { margin: 0 0 0.75rem; font-size: var(--ds-text); line-height: 1.7; }
+.numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1.5rem; margin: 1.5rem 0; }
+.numbers dt { color: var(--shelf-muted, #6b6b6b); font-size: var(--ds-caption); }
+.numbers dd { margin: 0.15rem 0 0; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.primary, .secondary { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.5rem; border-radius: 999px; font-weight: 600; text-decoration: none; }
+.primary { background: var(--shelf-red, #e30613); color: #fff; }
+.secondary { border: 1px solid currentColor; color: inherit; }
+.block { max-width: 46rem; margin-top: 3rem; }
+.block h2 { margin: 0 0 1rem; font-size: var(--ds-h3); }
+.block ol { margin: 0; padding-inline-start: 1.25rem; line-height: 1.8; }
+.block p { line-height: 1.7; }
+.faq { border-top: 1px solid rgba(0, 0, 0, 0.1); padding: 0.875rem 0; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq p { margin: 0.5rem 0 0; }
+@media (max-width: 47.9375rem) { .top { grid-template-columns: minmax(0, 1fr); } }
