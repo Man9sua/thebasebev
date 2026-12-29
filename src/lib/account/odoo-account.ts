@@ -6,7 +6,8 @@ import type { OdooPaymentConfig } from "@/lib/odoo-paid-order";
 export type AccountOrder = Readonly<{ id: number; name: string; date: string | null; total: number; currency: string; state: string;
   lines: readonly { name: string; quantity: number; slug: string | null; flavor: string | null }[] }>;
 export type AccountInvoice = Readonly<{ id: number; name: string; date: string | null; due: string | null; total: number; open: number; currency: string; paid: string }>;
-export type AccountData = Readonly<{ name: string | null; orders: readonly AccountOrder[]; invoices: readonly AccountInvoice[] }>;
+// pricelist: the company's own Odoo price list when it is not the shop's list (id from shop-odoo.json); the site still charges list prices online.
+export type AccountData = Readonly<{ name: string | null; pricelist: string | null; orders: readonly AccountOrder[]; invoices: readonly AccountInvoice[] }>;
 
 const ODOO_ORIGIN = "https://odoo.thebasebev.com";
 const byProduct = new Map(mapping.records.flatMap((row) => row.products ? [[row.products.id, { slug: row.slug, flavor: row.flavor }] as const] : []));
@@ -37,15 +38,16 @@ const rows = (value: unknown) => (Array.isArray(value) ? value : []) as Record<s
 
 /** Company partners that belong to this email; empty when Odoo does not know it. */
 export async function partnersFor(config: OdooPaymentConfig, email: string) {
-  const found = rows(await call(config, "res.partner", "search_read", { domain: [["email", "=ilike", email]], fields: ["id", "name", "commercial_partner_id"], limit: 10 }));
+  const found = rows(await call(config, "res.partner", "search_read", { domain: [["email", "=ilike", email]], fields: ["id", "name", "commercial_partner_id", "property_product_pricelist"], limit: 10 }));
   const companies = [...new Set(found.map((row) => many2one(row.commercial_partner_id)?.id ?? (row.id as number)).filter(Number.isSafeInteger))];
   const name = found.map((row) => many2one(row.commercial_partner_id)?.name || String(row.name ?? "")).find(Boolean) ?? null;
-  return { companies, name };
+  const own = found.map((row) => many2one(row.property_product_pricelist)).find((list) => list && list.id !== mapping.pricelistId);
+  return { companies, name, pricelist: own?.name || null };
 }
 
 export async function readAccount(config: OdooPaymentConfig, email: string): Promise<AccountData> {
-  const { companies, name } = await partnersFor(config, email);
-  if (!companies.length) return { name: null, orders: [], invoices: [] };
+  const { companies, name, pricelist } = await partnersFor(config, email);
+  if (!companies.length) return { name: null, pricelist: null, orders: [], invoices: [] };
   const scope = ["partner_id", "child_of", companies];
   const [orderRows, invoiceRows] = await Promise.all([
     call(config, "sale.order", "search_read", { domain: [scope, ["state", "in", ["sale", "done"]]], fields: ["name", "date_order", "amount_total", "currency_id", "state", "order_line"], order: "date_order desc", limit: 30 }).then(rows),
@@ -64,7 +66,7 @@ export async function readAccount(config: OdooPaymentConfig, email: string): Pro
     linesByOrder.set(order, list);
   }
   return {
-    name,
+    name, pricelist,
     orders: orderRows.map((row) => ({ id: row.id as number, name: String(row.name ?? ""), date: day(row.date_order), total: Number(row.amount_total) || 0,
       currency: many2one(row.currency_id)?.name || "AED", state: String(row.state ?? ""), lines: linesByOrder.get(row.id as number) ?? [] })),
     invoices: invoiceRows.map((row) => ({ id: row.id as number, name: String(row.name ?? ""), date: day(row.invoice_date), due: day(row.invoice_date_due),
