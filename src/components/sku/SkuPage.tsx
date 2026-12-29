@@ -178,6 +178,9 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
               <li><SiteLink href="/delivery-returns">{UAE_DELIVERY_TERMS}</SiteLink></li>
               <li>{SITE_FACTS.minimumOrder}</li>
               <li>{page.sellable ? SITE_FACTS.stockDelivery : SITE_FACTS.leadTime}</li>
+              {/* Risk reversal and authority beside the button (Cialdini, Influence): real policy and real certificates only. */}
+              {page.sellable && <li><SiteLink href="/delivery-returns">{SITE_FACTS.returns}</SiteLink></li>}
+              <li>{SITE_FACTS.certificatesLine}</li>
             </ul>
           )}
         </div>

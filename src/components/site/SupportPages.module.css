@@ -160,3 +160,6 @@
   font-weight: 400;
   font-size: var(--ds-caption);
 }
+
+/* One proof line above the samples form. */
+.proof { margin: 24px 0 0; color: var(--ds-muted); font-size: var(--ds-small, 15px); line-height: 1.5; }
