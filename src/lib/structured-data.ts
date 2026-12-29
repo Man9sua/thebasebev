@@ -50,7 +50,9 @@ export function productSchema({
   gtin?: string;
   price: PriceRange | null;
 }) {
-  if (!price) return null;
+  // A merchant listing also needs a photo: eight packs without their own photo were
+  // reported as invalid items, so those pages keep breadcrumbs and text only.
+  if (!price || !image) return null;
   // UAE prices are published incl. 5% VAT, as on the page and in the Merchant Center feed.
   const vat = (minor: number) => minor + Math.round(minor * 0.05);
   const offer = {
