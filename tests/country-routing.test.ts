@@ -137,6 +137,7 @@ function workerForTest(): TestWorker {
       if (id === "./src/lib/old-store") return oldStore;
       if (id === "./src/lib/cache-policy") return { cacheControlFor };
       if (id === "./src/lib/content-security-policy") return { CONTENT_SECURITY_POLICY_REPORT_ONLY };
+      if (id === "./src/lib/reorder-reminder") return { sendDueReminders: async () => 0 };
       if (id === "./src/data/legacy-route-redirects.json") return retiredRedirects;
       if (id === "./src/data/public-route-paths.json") return publicRoutes;
       if (id === "./src/data/legacy-post-redirects.json") return legacyPostRedirects;
