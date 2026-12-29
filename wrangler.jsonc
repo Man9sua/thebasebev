@@ -51,7 +51,9 @@
       ],
       "vars": {
         "APP_ENV": "production"
-      }
+      },
+      // 06:00 UTC = 10:00 in Dubai: reorder reminders go out once a day.
+      "triggers": { "crons": ["0 6 * * *"] }
     }
   }
 }

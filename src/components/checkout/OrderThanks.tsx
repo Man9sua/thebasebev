@@ -15,6 +15,7 @@ import { formatShopMoney, withVat } from "@/lib/shop-payment";
 import { combineShopBaskets } from "@/lib/shop-basket";
 import { stripeSessionMode } from "@/lib/stripe-mode";
 import { trackEvent } from "@/lib/tracking";
+import { ReorderReminder } from "./ReorderReminder";
 import styles from "./OrderThanks.module.css";
 
 type Item = { slug: string; flavor: string; quantity: number; unitAmount: number; sku: string; name: string };
@@ -118,6 +119,7 @@ export function OrderThanks() {
                 <li key={`${item.slug}-${item.flavor}`}><span>{item.name}</span><span>x {item.quantity}</span></li>
               ))}
             </ul>
+            {receipt?.kind === "products" && !receipt.testMode && <ReorderReminder sessionId={sessionId} />}
             {receipt?.kind === "products" && <p className={styles.note}>Need the same again? Open <SiteLink href={`/${country}/quick-order`}>Quick order</SiteLink> on this device and press Repeat last order.</p>}
             <p className={styles.note}>Questions about delivery or the invoice? Message us on WhatsApp with your order number. <SiteLink href={`/${country}/delivery-returns`}>Delivery and returns</SiteLink></p>
             <div className={styles.actions}>

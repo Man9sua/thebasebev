@@ -9,6 +9,7 @@ import { retiredRouteRedirect, toDefaultCountryPath } from "./src/lib/country-pa
 import { oldAddress } from "./src/lib/old-addresses";
 import { oldStoreRedirect } from "./src/lib/old-store";
 import { CONTENT_SECURITY_POLICY_REPORT_ONLY } from "./src/lib/content-security-policy";
+import { sendDueReminders } from "./src/lib/reorder-reminder";
 import { cacheControlFor } from "./src/lib/cache-policy";
 
 type WorkerEnvironment = {
@@ -217,6 +218,10 @@ const worker = {
       (await staticFastPath(request, environment)) ??
       (await openNextWorker.fetch(request, environment, context));
     return withDeploymentHeaders(request, response, environment);
+  },
+  // Daily cron (wrangler.jsonc, production): reorder reminders whose day has come.
+  async scheduled(_event: unknown, environment: WorkerEnvironment, context: WorkerExecutionContext) {
+    context.waitUntil(sendDueReminders(environment as unknown as Record<string, unknown>));
   },
 };
 
