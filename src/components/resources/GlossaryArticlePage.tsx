@@ -52,6 +52,10 @@ function GlossaryInlineContent({ content }: { content: GlossaryInline[] }) {
 }
 
 /** A paragraph of the term. "Read more: X" and "Related terms: A, B" get links to the pages that exist. */
+function inlineText(content: GlossaryInline[]): string {
+  return content.map((node) => ("text" in node && typeof node.text === "string" ? node.text : "content" in node && Array.isArray(node.content) ? inlineText(node.content as GlossaryInline[]) : "")).join("");
+}
+
 function GlossaryParagraph({ content }: { content: GlossaryInline[] }) {
   const reference = content.length === 1 && content[0].type === "text" ? glossaryReference(content[0].text) : null;
   if (!reference) return <GlossaryInlineContent content={content} />;
@@ -109,7 +113,7 @@ export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePa
               {displayDate(entry.published)}
             </time>
           </div>
-          {entry.excerpt && <p>{brandCase(entry.excerpt)}</p>}
+          {extra?.answer ? <p>{extra.answer}</p> : entry.excerpt && <p>{brandCase(entry.excerpt)}</p>}
         </header>
 
         <div className={styles.body} data-glossary-article-body>
@@ -119,7 +123,8 @@ export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePa
               <p>This glossary entry does not currently include published article copy.</p>
             </div>
           ) : (
-            entry.body.map((paragraph, index) => (
+            // The first body paragraph often repeats the excerpt word for word; it is shown once.
+            entry.body.filter((paragraph, index) => !(index === 0 && entry.excerpt && inlineText(paragraph.content).trim() === entry.excerpt.trim())).map((paragraph, index) => (
               <p key={`${entry.uid}-paragraph-${index}`}>
                 <GlossaryParagraph content={paragraph.content} />
               </p>
