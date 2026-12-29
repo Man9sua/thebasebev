@@ -15,7 +15,7 @@ export type LineSearch = {
 
 export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   chocolate: {
-    intro: { title: "One powder, three drinks", text: "Our chocolate powder is made for drinks, in our own factory in the UAE. Weigh one dose, steam it with milk and the cup is ready in 40 seconds. The same pack makes hot chocolate, iced chocolate and a mocha." },
+    intro: { title: "A cup in 40 seconds, made for drinks", text: "Our chocolate powder is made for drinks, in our own factory in the UAE. Weigh one dose, steam it with milk and the cup is ready in 40 seconds. The same pack makes hot chocolate, iced chocolate and a mocha." },
     flavours: "Choose your chocolate powder",
     prepare: "How to make hot chocolate with our powder",
     guide: {
