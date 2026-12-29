@@ -671,3 +671,11 @@
 @media (max-width: 767px) {
   html :global(.tbb) .home :is(a, button):global(.ds-btn-sm.ds-btn-sm.ds-btn-sm.ds-btn-sm) { height: 48px !important; min-height: 48px !important; }
 }
+
+/* Fitts's law (Universal Principles of Design): small controls keep their look
+   but get a 44 px touch area, so a thumb does not miss them. */
+.heroPause::after, .more::after { content: ""; position: absolute; }
+.heroPause { position: relative; }
+.heroPause::after { inset: -6px; }
+.more { position: relative; }
+.more::after { inset: -10px -4px; }

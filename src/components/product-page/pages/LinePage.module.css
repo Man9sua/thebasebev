@@ -218,3 +218,7 @@ html :global(.tbb) .wide { max-width: 760px; font-size: var(--ds-lead); }
 .review { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }
 
 html :global(.tbb) .start { margin: 4px 0 24px !important; font-size: var(--ds-text); }
+
+/* Breadcrumb links get a 44 px tall touch area (Fitts's law). */
+.crumbs a { position: relative; }
+.crumbs a::after { content: ""; position: absolute; inset: -6px -4px; }
