@@ -8,7 +8,7 @@ cover: /images/glass-iced-tea.webp
 coverAlt: A peach iced tea with orange slices, mint and ice in a tall glass
 products: iced-tea/Peach, chai-latte/Karak
 seoTitle: "How to Open a Coffee Kiosk in the UAE: Licence and Costs"
-description: "Open a coffee kiosk in the UAE in 6 steps: licence, mall approval, Dubai Municipality layout, health cards, and a menu from AED 1.16 a cup."
+description: "Open a coffee kiosk in the UAE in 6 steps: licence, mall approval, Dubai Municipality layout, health cards, and a menu from AED 1.22 a cup."
 ---
 
 A coffee kiosk in the UAE is licensed as a small coffee shop, not as a separate kind of business. That changes the plan: the kiosk still needs a food activity on the licence, a layout approval and health cards, plus the approval of the mall that rents you the space. Here is the order we see kiosk owners go through.
@@ -49,7 +49,7 @@ With water, the karak needs no fridge space either. The rest of the menu, with d
 
 ## The numbers per cup
 
-- The peach iced tea uses about AED 1.16 of base a cup and the karak about AED 1.88, both without VAT. Cup, lid and ice come on top.
+- The peach iced tea uses about AED 1.22 of base a cup and the karak about AED 1.97, both without VAT. Cup, lid and ice come on top.
 - 1 kg of iced tea base makes 50 cups, 1 kg of karak base makes 40. A week of 300 cold and 300 hot drinks needs 6 kg and 7.5 kg, which fits on one shelf.
 - Dry bases keep for months at room temperature, so you order once a month instead of every few days.
 
