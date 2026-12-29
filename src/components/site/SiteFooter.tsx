@@ -112,7 +112,8 @@ const CERTIFICATES = [
 ] as const;
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
+  // "2023-2027": founded 2023; pages are built ahead of time, so the end year is at least 2027 (owner, 29 Dec 2026) and moves on with later builds.
+  const year = Math.max(new Date().getFullYear(), 2027);
 
   return (
     <>
@@ -143,7 +144,7 @@ export function SiteFooter() {
         <div className={styles.bottom}>
           <div className={styles.mark} aria-hidden="true"><BrandMarkStacked className={styles.wordmark} /></div>
           <div className={styles.meta}>
-            <span className={styles.copyright}>{year} © {COMPANY.legalName}. All rights reserved.</span>
+            <span className={styles.copyright}>2023-{year} © {COMPANY.legalName}. All rights reserved.</span>
             <DistributorNote className={styles.copyright} />
             {FOOTER_LINKS.legal.map((item) => <SiteLink key={item.href} href={item.href}>{item.label}</SiteLink>)}
             <CookieSettingsButton />

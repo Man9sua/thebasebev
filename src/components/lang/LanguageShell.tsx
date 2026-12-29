@@ -82,7 +82,7 @@ export function LanguageShell({ lang, route, children }: { lang: TranslatedLangu
           <div className={footer.bottom}>
             <div className={footer.mark} aria-hidden="true"><BrandMarkStacked className={footer.wordmark} /></div>
             <div className={footer.meta}>
-              <span className={footer.copyright}>{new Date().getFullYear()} © {COMPANY.legalName}. {t("All rights reserved.")}</span>
+              <span className={footer.copyright}>2023-{Math.max(new Date().getFullYear(), 2027)} © {COMPANY.legalName}. {t("All rights reserved.")}</span>
               <CookieSettingsButton label={CONSENT_TEXT[lang].title} />
             </div>
             <div className={footer.controls}>

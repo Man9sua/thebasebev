@@ -679,3 +679,7 @@
 .heroPause::after { inset: -6px; }
 .more { position: relative; }
 .more::after { inset: -10px -4px; }
+
+/* Tasting invite as a plain light card (Apple HIG: glass only on the floating layer; and it must not merge with the dark factory band). */
+.showroomCard { padding: clamp(24px, 4vw, 48px); border: 1px solid rgba(14, 14, 14, .06); border-radius: 28px; background: #fff; }
+.showroomCard p { color: var(--ds-muted); }

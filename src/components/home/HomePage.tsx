@@ -201,8 +201,9 @@ export function HomePage({ market }: { market?: string | null } = {}) {
         </section>
 
         {/* The tasting right after the products (Weinschenk: people take the first good option, so it comes before the long part of the page). */}
-        <section className={`${styles.section} ${styles.glassBand}`} style={{ "--glass-bg": "url(/images/about/showroom-1312.webp)" } as CSSProperties} aria-labelledby="showroom-title" data-reveal>
-          <div className={`${styles.showroom} ${styles.glassPanel}`}>
+        {/* Light, not a dark glass band: the factory band follows it, and two dark bands in a row read as one block. */}
+        <section className={styles.section} aria-labelledby="showroom-title" data-reveal>
+          <div className={`${styles.showroom} ${styles.showroomCard}`}>
             <div>
               <h2 id="showroom-title" className={styles.title}>Book a tasting in Al Quoz</h2>
               <p>Taste the bases on a working bar and leave with recipes for your menu. {SITE_FACTS.showroom.address}. {SITE_FACTS.showroom.hoursSentence}.</p>
