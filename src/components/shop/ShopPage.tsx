@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { trackAddToCart } from "@/lib/tracking";
 import { useCart } from "@/components/cart/useCart";
+import { RepeatOrder } from "@/components/quick-order/RepeatOrder";
 import { Bolt } from "@/components/site/Icons";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
@@ -212,6 +213,8 @@ export function ShopPage() {
             <input name="shoppage-search-products-or-flavours" type="search" data-shop-search placeholder="Search products or flavours" value={filters.search} maxLength={SHOP_SEARCH_MAX} autoComplete="off" onChange={(event) => changeFilters({ search: event.currentTarget.value })} />
           </label>
         </section>
+        {/* A returning café sees its last order first and repeats it in one tap (Eyal, Hooked). New visitors see nothing here. */}
+        {country === "AE" && <RepeatOrder cart={cart.items} ready={cart.ready} />}
         {country === "AE" && <p className={styles.noticeText}>{SITE_FACTS.delivery.uae}</p>}
         {country !== "AE" && <SiteLink className={`${styles.control} ${styles.outline}`} href="/find-your-distributor">Find your distributor</SiteLink>}
         <ShopSkuGrid filters={filters} onFilters={changeFilters} purchasable={country === "AE"} items={country === "AE" ? cart.items : []} />
