@@ -5,6 +5,7 @@ import oldPostIds from "../data/old-post-ids.json";
 import publicRoutes from "../data/public-route-paths.json";
 import retiredRoutes from "../data/retired-routes.json";
 import translatedPages from "../data/translated-pages.json";
+import { DISTRIBUTOR_MARKETS } from "../data/distributor-markets";
 
 /**
  * Addresses of the first site that Google and old links still ask for.
@@ -20,7 +21,10 @@ const RETIRED: Readonly<Record<string, string>> = retiredRoutes;
 const LINE_ROUTES: Readonly<Record<string, string>> = lineRoutes;
 const LEGACY = new Map(legacyRoutes.map(({ source, destination }) => [source, destination]));
 const ROUTES = new Set<string>(publicRoutes);
-const LANGUAGES = translatedPages.codes.join("|");
+// A language code that is also a market's country code (uz is Uzbekistan) is a country folder,
+// /uz/matcha, never an old language folder.
+const MARKETS = new Set(DISTRIBUTOR_MARKETS.map(({ code }) => code.toLowerCase()));
+const LANGUAGES = translatedPages.codes.filter((code) => !MARKETS.has(code)).join("|");
 const TRANSLATED = new Set([...translatedPages.pages, ...translatedPages.lines.map((line) => LINE_ROUTES[line] ?? `/${line}`)]);
 
 // Tilda kept the id of a post and rebuilt the rest of its address from the title.
