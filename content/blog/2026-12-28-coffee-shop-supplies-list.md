@@ -39,7 +39,7 @@ Start with four or five bases, not all nine. Hot chocolate, matcha, chai and ice
 
 - Dry bases keep 18 months, so a slow first month wastes nothing.
 - No syrup pumps and no brewing: each base dissolves in the pitcher or shaker in about 30 seconds.
-- One dose per drink means the cost per cup is the same every day. Iced tea lemon works out to about AED 1.24 a cup before VAT, hot chocolate to about AED 2.30.
+- One dose per drink means the cost per cup is the same every day. Iced tea lemon works out to about AED 1.24 a cup before VAT, hot chocolate to about AED 2.35.
 
 ## Order from one pack
 
