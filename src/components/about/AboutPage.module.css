@@ -21,7 +21,7 @@ html :global(.tbb) .page .more { display: inline-block; padding: 8px 0; color: #
 
 .story { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); gap: 32px 64px; align-items: center; padding: var(--gap) var(--ds-page-pad); }
 .story > img { display: block; width: 100%; height: auto; border-radius: 24px; }
-.story > div { display: grid; gap: 18px; }
+.story > div { display: grid; gap: 16px; }
 .signed { display: grid; }
 .signed strong { font-size: 19px; font-weight: 700; }
 .signed span { color: var(--soft); font-size: 16px; }
@@ -33,7 +33,7 @@ html :global(.tbb) .band p { margin-top: 10px !important; color: #d6d2cf; font-s
 html :global(.tbb) .band :is(h2, h3) { color: #fff; }
 
 .chains { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px 64px; align-items: center; padding: var(--gap) var(--ds-page-pad) 0; }
-.chains > div:first-child { display: grid; justify-items: start; gap: 18px; }
+.chains > div:first-child { display: grid; justify-items: start; gap: 16px; }
 .sum { padding: 32px; border-radius: 24px; background: #fff; }
 .sum dl { display: grid; gap: 14px; margin: 20px 0; }
 .sum dl > div { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; }

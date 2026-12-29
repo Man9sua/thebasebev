@@ -141,7 +141,7 @@
 .panel .lead {
   font-size: 16px;
   line-height: 1.55 !important;
-  color: #3a3835;
+  color: var(--ds-muted);
 }
 
 .group {
@@ -347,7 +347,7 @@
 .label {
   font-size: 14px;
   font-weight: 600;
-  color: #3a3835;
+  color: var(--ds-muted);
 }
 
 .field input,
@@ -475,7 +475,7 @@
 .panel .thanks {
   font-size: 17px;
   line-height: 1.6 !important;
-  color: #3a3835;
+  color: var(--ds-muted);
 }
 
 .summary {

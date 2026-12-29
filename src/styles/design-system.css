@@ -7,7 +7,7 @@
   --ds-white: #ffffff;
   --ds-line: #ececec;
   /* Grey body text: 7.8:1 on white. #676767 passed 4.5:1, but in the light Exo 2 at 15 px it read as faint on phones. */
-  --ds-muted: #4f4f4f;
+  --ds-muted: #4b4340; /* one warm grey for all secondary text (Refactoring UI) */
   --ds-whatsapp: var(--ds-ink);
   --ds-font: var(--tbb-font-exo, "Exo 2"), "Helvetica Neue", Arial, sans-serif;
   /* Type scale: phone here, desktop below. Sized for a 13 to 15 inch laptop, where the browser shows about 750 px of height. */

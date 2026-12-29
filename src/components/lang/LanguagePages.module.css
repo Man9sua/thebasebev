@@ -44,7 +44,7 @@ html :global(.tbb) .page .business :is(h2, h3) { font-size: 20px !important; lin
 
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; align-items: start; }
 .form { box-sizing: border-box; padding: 32px; border-radius: 24px; background: #fff; }
-.form :global(.t-form__inputsbox) { display: grid; gap: 18px; }
+.form :global(.t-form__inputsbox) { display: grid; gap: 16px; }
 .form label:not(.agree) { display: grid; gap: 6px; font-size: 15px; font-weight: 600; }
 .form :is(input:not([type="checkbox"]), textarea, select) { box-sizing: border-box; width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #8a8582; border-radius: 12px; background: #fff; color: #0e0e0e; font: 400 16px/1.4 var(--ds-font); text-align: start; }
 .form :is(input, textarea, select):focus-visible { outline: 3px solid #000; outline-offset: 2px; }
