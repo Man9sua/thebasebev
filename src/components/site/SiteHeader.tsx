@@ -39,6 +39,16 @@ function CartIcon() {
 }
 
 // Always visible on wide screens: the main places a buyer looks for, without opening the menu.
+// Which menu item a page belongs to, so the menu shows "you are here" (Krug, Don't Make Me Think).
+const SECTION_OF: readonly (readonly [string, RegExp])[] = [
+  ["/shop", /^\/shop(\/|$)/],
+  ["/prices", /^\/prices(\/|$)/],
+  ["/recipes", /^\/recipes(\/|$)/],
+  ["/menu-kits", /^\/menu-kits(\/|$)/],
+  ["/horeca", /^\/(horeca|for-coffee-shops|for-chains|for-hotels)(\/|$)/],
+  ["/distributors", /^\/distributors(\/|$)/],
+];
+
 const MAIN_NAV = [["Shop", "/shop"], ["Price list", "/prices"], ["Recipes", "/recipes"], ["Recipe kits", "/menu-kits"], ["For business", "/horeca"], ["Distributors", "/distributors"]] as const;
 
 export function SiteHeader({
@@ -56,6 +66,8 @@ export function SiteHeader({
   const country = useCountryCode();
   const cart = useCart();
   const basketCount = country === "AE" ? cart.items.reduce((sum, item) => sum + item.quantity, 0) : 0;
+  const plainPath = pathname.replace(/^\/[a-z]{2}(?=\/|$)/i, "") || "/";
+  const currentSection = SECTION_OF.find(([, test]) => test.test(plainPath))?.[0];
   const onShop = pathname.replace(/^\/[a-z]{2}(?=\/)/i, "").replace(/\/$/, "") === SHOP_URL;
   const [pastHero, setPastHero] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -125,7 +137,7 @@ export function SiteHeader({
         </SiteLink>
 
         <nav className={styles.mainNav} aria-label="Main">
-          {MAIN_NAV.map(([label, href]) => <SiteLink key={href} href={href}>{label}</SiteLink>)}
+          {MAIN_NAV.map(([label, href]) => <SiteLink key={href} href={href} aria-current={currentSection === href ? "page" : undefined}>{label}</SiteLink>)}
         </nav>
 
         <div className={styles.actions}>
