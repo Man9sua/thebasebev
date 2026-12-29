@@ -101,7 +101,7 @@
 
 .mapSection > :first-child > p {
   max-width: calc(620 * var(--u));
-  color: #3a3835;
+  color: var(--ds-muted);
 }
 
 .map {

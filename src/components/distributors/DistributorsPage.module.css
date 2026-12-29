@@ -1,6 +1,6 @@
 /* Layout, type and buttons come from the About page. Only what is new here lives in this file. */
 .people, .apply { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 64px; padding: var(--gap) var(--ds-page-pad) 0; }
-.people > div, .apply > div { display: grid; align-content: start; justify-items: start; gap: 18px; }
+.people > div, .apply > div { display: grid; align-content: start; justify-items: start; gap: 16px; }
 .people dl { display: grid; gap: 24px; margin: 0; }
 .people dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 24px; font-size: var(--ds-text); line-height: 1.5; }
 .people dt { font-weight: 700; }

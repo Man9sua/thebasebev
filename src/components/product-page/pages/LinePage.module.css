@@ -51,7 +51,7 @@ html :global(.tbb) .priceNote { margin: 0 0 14px !important; font-size: var(--ds
 }
 @media (prefers-reduced-transparency: reduce) { .plaque, .glass { background: #ece7e4; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .plaque { display: flex; gap: 12px; max-width: 372px; box-sizing: border-box; margin: 0; padding: 18px 24px 22px; border-radius: 22px; }
-.plaque > div { flex: 1 1 0; display: grid; align-content: end; gap: 9px; }
+.plaque > div { flex: 1 1 0; display: grid; align-content: end; gap: 8px; }
 .plaque dt { font-size: var(--ds-text); font-weight: 500; }
 .plaque dd { margin: 0; padding: 9px 8px; border-radius: 8px; background: #fff; font-size: var(--ds-text); font-weight: 700; text-align: center; white-space: nowrap; }
 /* Which side of VAT the number is on, under the number: the words are long in some languages. */
@@ -114,7 +114,7 @@ html :global(.tbb) .steps p { margin: 6px 0 0 !important; color: var(--soft); fo
 /* Recipes */
 .recipe { padding: 24px 24px 28px; }
 html :global(.tbb) .recipe p { margin: 4px 0 0 !important; color: var(--soft); font-size: var(--ds-text); line-height: 1.5 !important; }
-.recipe dl { display: grid; gap: 7px; margin: 16px 0; font-size: var(--ds-text); }
+.recipe dl { display: grid; gap: 8px; margin: 16px 0; font-size: var(--ds-text); }
 .recipe dl div { display: flex; justify-content: space-between; gap: 12px; }
 .recipe dd { margin: 0; font-weight: 700; white-space: nowrap; }
 
