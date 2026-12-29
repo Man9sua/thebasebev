@@ -42,6 +42,9 @@ export const SITE_FACTS = {
   stockDelivery: "Next-day UAE delivery, Monday to Saturday",
   factory: "Own factory in the UAE",
   certificates: ["HACCP", "ISO 22000", "Halal", "BRCGS"] as const,
+  certificatesLine: "Halal, HACCP, ISO 22000 and BRCGS certified",
+  // UAE online shop, owner's call 26 Dec 2026.
+  returns: "Return any unopened pack within 14 days",
 
   phones: {
     sales: { label: "+971 52 966 0133", e164: "+971529660133", digits: "971529660133" },

@@ -3,6 +3,7 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { hasLocalDistributor, marketContacts } from "@/lib/market-contacts";
 import { COMPANY } from "@/lib/site-config";
 import styles from "./SupportPages.module.css";
+import { SITE_FACTS } from "@/content/site-facts";
 import { ChevronRight } from "@/components/site/Icons";
 import { SampleRequestForm } from "@/components/site/SampleRequestForm";
 import business from "@/components/business/Business.module.css";
@@ -31,6 +32,8 @@ export function RequestSamplesPage({ market = null }: { market?: string | null }
       ? `Tell us which lines you want to taste in your café. Samples are free, and in ${local.country} they come from our distributor in ${local.city}.`
       : "Tell us which lines you want to taste. Samples are free; you pay nothing for the products and nothing for the recipes that come with them."}</p>
     <div className={`${styles.cards} ${styles.trio}`}>{facts.map(({ title, text }) => <section key={title} className={styles.card}><h2>{title}</h2><p>{text}</p></section>)}</div>
+    {/* Proof right above the form (Cialdini, Influence): real numbers and certificates, no testimonials until clients approve them. */}
+    <p className={styles.proof}>Used at {SITE_FACTS.pointsOfSaleLabel} in {SITE_FACTS.countriesLabel}. {SITE_FACTS.certificatesLine}.</p>
     <SampleRequestForm />
     {local ? (
       <div className={styles.copy}>
