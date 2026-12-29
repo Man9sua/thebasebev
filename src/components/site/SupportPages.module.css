@@ -148,7 +148,7 @@
   }
 
   .trio .card h2 {
-    font-size: 1.05rem;
+    font-size: var(--ds-lead);
     text-transform: none;
   }
 
