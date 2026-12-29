@@ -22,8 +22,8 @@ const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-P99PF655";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim() || "";
 // Microsoft Clarity (session recordings and heatmaps). Loads only after the
 // visitor allows analytics; form fields stay masked (Clarity's default).
-// Empty until the company's Clarity project ID is set in the build env.
-const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID?.trim() || "";
+// The company project "The Base" in Clarity; build env may override it.
+const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID?.trim() || "100lyj6k2h3";
 
 function loadClarity(window: AnalyticsWindow & { clarity?: ((...args: unknown[]) => void) & { q?: unknown[] } }) {
   if (!/^[a-z0-9]{6,16}$/i.test(CLARITY_ID) || document.getElementById("thebase-clarity")) return;
