@@ -168,3 +168,6 @@
 .searchField { border: 1px solid var(--tbb-rd-ink, #0e0e0e); border-radius: 999px; padding: 14px 28px; }
 .searchInput { min-height: 48px; }
 .searchInput::placeholder { color: #8a8a8a; }
+
+/* The browser's clear button is blue by default; ink, like the rest of the header. */
+.searchInput::-webkit-search-cancel-button { filter: grayscale(1) brightness(0); cursor: pointer; }
