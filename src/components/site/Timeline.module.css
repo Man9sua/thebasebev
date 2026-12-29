@@ -2,16 +2,16 @@
 .dark { color: #fff; }
 .timeline li { display: grid; align-content: start; gap: 8px; }
 
-.number { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 8px; border-radius: 50%; background: var(--ds-ink, #0e0e0e); color: #fff; font-size: 17px; font-weight: 700; line-height: 1; }
+.number { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 8px; border-radius: 50%; background: var(--ds-ink, #0e0e0e); color: #fff; font-size: var(--ds-text); font-weight: 700; line-height: 1; }
 .dark .number { background: #fff; color: #0e0e0e; }
 
 html :global(.tbb) .title { margin: 0 !important; color: inherit; }
-.body { margin: 0 !important; color: var(--ds-muted); font-size: 15px; line-height: 1.6; max-width: 640px; }
+.body { margin: 0 !important; color: var(--ds-muted); font-size: var(--ds-small); line-height: 1.6; max-width: 640px; }
 .dark .body { color: rgb(255 255 255 / 0.75); }
 
 @media (max-width: 767px) {
   .timeline { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .timeline li { grid-template-columns: 36px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; }
-  .number { grid-row: 1 / span 2; width: 36px; height: 36px; margin-bottom: 0; font-size: 16px; }
+  .number { grid-row: 1 / span 2; width: 36px; height: 36px; margin-bottom: 0; font-size: var(--ds-text); }
   .body { grid-column: 2; }
 }

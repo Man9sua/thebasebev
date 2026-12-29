@@ -24,7 +24,7 @@
 .field {
   display: grid;
   gap: 6px;
-  font-size: 0.95rem;
+  font-size: var(--ds-small);
   color: var(--tbb-ink-soft);
 }
 
@@ -55,7 +55,7 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 0.95rem;
+  font-size: var(--ds-small);
   color: var(--tbb-ink-soft);
 }
 
@@ -74,7 +74,7 @@
 
 .error {
   color: var(--tbb-accent);
-  font-size: 0.95rem;
+  font-size: var(--ds-small);
 }
 
 .success {

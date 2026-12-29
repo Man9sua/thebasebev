@@ -4,23 +4,23 @@
 .intro { display: flex; align-items: center; gap: 16px; }
 .mark { display: grid; flex: none; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #e3141b; color: #fff; }
 html :global(.tbb) .title { margin: 0 !important; font-size: var(--ds-h1) !important; font-weight: 700 !important; line-height: 1.1 !important; text-transform: none !important; }
-html :global(.tbb) .lede { margin: 6px 0 0 !important; font-size: 17px; line-height: 1.45 !important; color: #4b4340; }
-html :global(.tbb) .away { margin: 20px auto 0 !important; font-size: 17px; }
+html :global(.tbb) .lede { margin: 6px 0 0 !important; font-size: var(--ds-text); line-height: 1.45 !important; color: #4b4340; }
+html :global(.tbb) .away { margin: 20px auto 0 !important; font-size: var(--ds-text); }
 .away a, .request a, .nothing a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Search and line jumps stay under the header while the list scrolls. */
 .tools { position: sticky; z-index: 5; top: var(--tbb-header-h); display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 20px; padding: 12px 0; background: #f8f7f5; }
-.search input { box-sizing: border-box; width: 100%; height: 48px; padding: 0 18px; border: 1px solid #8b8683; border-radius: 999px; background: #fff; color: inherit; font: inherit; font-size: 16px; }
+.search input { box-sizing: border-box; width: 100%; height: 48px; padding: 0 18px; border: 1px solid #8b8683; border-radius: 999px; background: #fff; color: inherit; font: inherit; font-size: var(--ds-text); }
 .jumps { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
 .jumps::-webkit-scrollbar { display: none; }
-.jumps a { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px 0 8px; border-radius: 999px; background: #fff; color: inherit; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.jumps a { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px 0 8px; border-radius: 999px; background: #fff; color: inherit; font-size: var(--ds-small); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .jumpPack { position: relative; overflow: hidden; display: grid; place-items: center; width: 30px; height: 34px; }
 html .page .jumpPack img { position: static; width: 100%; height: 100%; padding: 0; object-fit: contain; transform: none; }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; margin-top: 12px; }
 .group { scroll-margin-top: calc(var(--tbb-header-h) + 84px); }
 .group + .group { margin-top: 36px; }
-html :global(.tbb) .groupTitle, html :global(.tbb) .basketTitle { margin: 0 0 12px !important; font-size: 22px !important; font-weight: 700 !important; line-height: 1.2 !important; text-transform: none !important; }
+html :global(.tbb) .groupTitle, html :global(.tbb) .basketTitle { margin: 0 0 12px !important; font-size: var(--ds-h3) !important; font-weight: 700 !important; line-height: 1.2 !important; text-transform: none !important; }
 .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 10px 12px; border-radius: 16px; background: #fff; }
 .row[data-chosen] { box-shadow: inset 0 0 0 2px #000; }
@@ -30,27 +30,27 @@ html .page .pack img { position: static; width: 100%; height: 100%; padding: 0; 
 /* Pouch fronts are square photos with air around the pack. */
 html .page .pack img[src*="/products/"] { transform: scale(1.32); }
 .words { display: grid; gap: 2px; min-width: 0; }
-.words strong { font-size: 16px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
-.words span { color: #4b4340; font-size: 14px; }
+.words strong { font-size: var(--ds-text); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.words span { color: #4b4340; font-size: var(--ds-caption); }
 .product:hover strong { text-decoration: underline; text-underline-offset: 3px; }
-.price { justify-self: end; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.price { justify-self: end; font-size: var(--ds-small); font-weight: 600; white-space: nowrap; }
 .stepper { display: flex; align-items: center; justify-content: flex-end; min-width: 44px; height: 44px; }
-.stepper button { position: relative; width: 36px; height: 36px; padding: 0; border: 1px solid #8b8683; border-radius: 50%; background: #fff; color: #0e0e0e; font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.stepper button { position: relative; width: 36px; height: 36px; padding: 0; border: 1px solid #8b8683; border-radius: 50%; background: #fff; color: #0e0e0e; font: inherit; font-size: var(--ds-h3); line-height: 1; cursor: pointer; }
 .stepper button::after { position: absolute; inset: -5px; content: ""; }
 .stepper .more { border-color: #000; background: #000; color: #fff; }
-.stepper .box { width: auto; margin-inline-start: 8px; padding: 0 12px; border-radius: 18px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.stepper .box { width: auto; margin-inline-start: 8px; padding: 0 12px; border-radius: 18px; font-size: var(--ds-caption); font-weight: 600; white-space: nowrap; }
 .stepper button:disabled { opacity: 0.4; cursor: default; }
-.stepper input { min-width: 32px; height: 36px; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; font-weight: 700; text-align: center; }
-html :global(.tbb) .request { margin: 12px 4px 0 !important; font-size: 15px; color: #4b4340; }
-.nothing { font-size: 17px; }
+.stepper input { min-width: 32px; height: 36px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--ds-text); font-weight: 700; text-align: center; }
+html :global(.tbb) .request { margin: 12px 4px 0 !important; font-size: var(--ds-small); color: #4b4340; }
+.nothing { font-size: var(--ds-text); }
 
 .basket { position: sticky; top: calc(var(--tbb-header-h) + 84px); max-height: calc(100vh - var(--tbb-header-h) - 100px); padding: 24px; overflow-y: auto; border-radius: 24px; background: #fff; box-sizing: border-box; }
-html :global(.tbb) .hint { margin: 0 !important; font-size: 15px; line-height: 1.5 !important; color: #4b4340; }
-.chosen { display: grid; gap: 10px; margin: 0 0 20px; padding: 0; list-style: none; font-size: 15px; line-height: 1.35; }
+html :global(.tbb) .hint { margin: 0 !important; font-size: var(--ds-small); line-height: 1.5 !important; color: #4b4340; }
+.chosen { display: grid; gap: 10px; margin: 0 0 20px; padding: 0; list-style: none; font-size: var(--ds-small); line-height: 1.35; }
 .chosen li, .totals div { display: flex; justify-content: space-between; gap: 16px; }
 .chosen li > :last-child, .totals dd { flex: none; margin: 0; font-weight: 600; }
-.totals { display: grid; gap: 8px; margin: 16px 0 20px; font-size: 15px; }
-.total { font-size: 20px; font-weight: 700; }
+.totals { display: grid; gap: 8px; margin: 16px 0 20px; font-size: var(--ds-small); }
+.total { font-size: var(--ds-h3); font-weight: 700; }
 .shareRow { margin-top: 8px; text-align: center; }
 .go > p { display: none; }
 .go a { box-sizing: border-box; width: 100%; }
@@ -73,9 +73,9 @@ html :global(.tbb) .hint { margin: 0 !important; font-size: 15px; line-height: 1
   .go > a { order: 2; }
   .shareRow [role="status"] { position: absolute; inset: auto 0 100%; padding: 10px; background: #fff; text-align: center; }
   .go { position: fixed; z-index: 20; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 12px var(--ds-page-pad) calc(12px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -6px 24px rgb(0 0 0 / 0.1); }
-  html :global(.tbb) .go > p { display: grid; margin: 0 !important; font-size: 15px; line-height: 1.3 !important; }
+  html :global(.tbb) .go > p { display: grid; margin: 0 !important; font-size: var(--ds-small); line-height: 1.3 !important; }
   .go strong { font-weight: 500; }
-  .go > p > :last-child { font-size: 18px; font-weight: 700; }
+  .go > p > :last-child { font-size: var(--ds-lead); font-weight: 700; }
   .go a { width: auto; min-width: 116px; }
   /* Plus and minus at thumb size; the hit area no longer needs to reach past the circle. */
   .stepper button { width: 44px; height: 44px; }

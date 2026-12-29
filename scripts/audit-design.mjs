@@ -54,7 +54,8 @@ function inPage() {
     }
     const issues = [];
     if (px(s.borderTopLeftRadius) < 100) issues.push(`radius ${s.borderTopLeftRadius}`);
-    if (s.fontSize !== "15px") issues.push(`font ${s.fontSize}`);
+    // --ds-small: 15 px on a phone to 16 px on a laptop.
+    if (px(s.fontSize) < 14.9 || px(s.fontSize) > 16.1) issues.push(`font ${s.fontSize}`);
     if (s.fontWeight !== "600") issues.push(`weight ${s.fontWeight}`);
     if (s.textTransform !== "none") issues.push(s.textTransform);
     if (![40, 48, 52].includes(Math.round(h))) issues.push(`height ${Math.round(h)}`);
@@ -96,7 +97,8 @@ function inPage() {
     const issues = [];
     // 36 px with a mouse, 44 px on a phone where a thumb presses it (design-system.css).
     if (h !== (window.innerWidth <= 767 ? 44 : 36)) issues.push(`height ${h}`);
-    if (s.fontSize !== "14px") issues.push(`font ${s.fontSize}`);
+    // --ds-caption: 13 px on a phone to 14 px on a laptop.
+    if (px(s.fontSize) < 12.9 || px(s.fontSize) > 14.1) issues.push(`font ${s.fontSize}`);
     if (s.textTransform !== "none") issues.push(s.textTransform);
     if (px(s.borderTopLeftRadius) < 100) issues.push(`radius ${s.borderTopLeftRadius}`);
     if (issues.length) problems.push(`chip ${label(el)}: ${issues.join(", ")}`);

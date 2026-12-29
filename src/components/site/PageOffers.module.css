@@ -38,7 +38,7 @@
 .title {
   align-self: start;
   font-family: var(--tbb-font-display);
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-size: var(--ds-lead);
   font-weight: var(--tbb-font-weight-subheading);
   line-height: 1.2;
   color: var(--tbb-ink);
@@ -53,7 +53,7 @@
 }
 
 .body {
-  font-size: 0.8125rem;
+  font-size: var(--ds-caption);
   line-height: 1.5;
   color: var(--tbb-muted);
 }

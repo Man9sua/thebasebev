@@ -35,7 +35,7 @@
 
 .banner .title {
   font-family: var(--tbb-font-heading);
-  font-size: 1.25rem;
+  font-size: var(--ds-h3);
   font-weight: var(--tbb-font-weight-subheading);
   line-height: 1.2;
 }
@@ -43,7 +43,7 @@
 .banner .text {
   margin: 0;
   color: var(--tbb-rd-body-soft);
-  font-size: 0.9375rem;
+  font-size: var(--ds-small);
   line-height: 1.5 !important;
 }
 
@@ -69,7 +69,7 @@
   border: 1.5px solid var(--tbb-rd-ink);
   border-radius: 999px;
   font-family: var(--tbb-font-button);
-  font-size: 0.8125rem;
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-button);
   letter-spacing: 0.1em;
   line-height: 1.1;
@@ -108,7 +108,7 @@
   padding: 0;
   color: var(--tbb-rd-ink);
   font-family: var(--tbb-font-button);
-  font-size: 0.875rem;
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-button);
   text-align: center;
   cursor: pointer;
@@ -168,7 +168,7 @@
 .dialog .dialogTitle {
   margin: 0;
   font-family: var(--tbb-font-heading);
-  font-size: 1.5rem;
+  font-size: var(--ds-h2);
   font-weight: var(--tbb-font-weight-subheading);
   line-height: 1.2;
 }
@@ -185,7 +185,7 @@
   border-radius: 999px;
   background: var(--tbb-rd-card);
   color: var(--tbb-rd-ink);
-  font-size: 1.125rem;
+  font-size: var(--ds-lead);
   line-height: 1;
   cursor: pointer;
   transition: background-color var(--tbb-dur-fast) var(--tbb-ease);
@@ -223,20 +223,20 @@
 }
 
 .rowTitle {
-  font-size: 1rem;
+  font-size: var(--ds-text);
   font-weight: var(--tbb-font-weight-subheading);
 }
 
 .rowBody {
   color: var(--tbb-rd-body-soft);
-  font-size: 0.875rem;
+  font-size: var(--ds-caption);
   line-height: 1.45;
 }
 
 .always {
   flex: none;
   color: var(--tbb-rd-dim);
-  font-size: 0.8125rem;
+  font-size: var(--ds-caption);
   font-weight: 600;
 }
 
@@ -350,7 +350,7 @@
   }
   .banner .title { display: none; }
   /* One line of text, then the two buttons in a row: 10 + 20 + 8 + 40 + 10 = 88 px. */
-  .banner .text { overflow: hidden; font-size: 14px; line-height: 20px !important; white-space: nowrap; text-overflow: ellipsis; }
+  .banner .text { overflow: hidden; font-size: var(--ds-caption); line-height: 20px !important; white-space: nowrap; text-overflow: ellipsis; }
   .longText { display: none; }
 }
 @media (min-width: 768px) {

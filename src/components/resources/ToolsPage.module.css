@@ -78,7 +78,7 @@ html :global(.tbb) .page .title {
 
 .page .lead {
   margin: 0;
-  font-size: clamp(16px, 1.6vw, 20px);
+  font-size: var(--ds-h3);
   line-height: 1.55 !important;
   font-weight: var(--tbb-font-weight-body) !important;
   color: var(--calc-soft);
@@ -93,7 +93,7 @@ html :global(.tbb) .page .title {
 
 .startLabel,
 .panelLabel {
-  font-size: 15px;
+  font-size: var(--ds-small);
   font-weight: 700;
   color: var(--calc-soft);
 }
@@ -112,7 +112,7 @@ html :global(.tbb) .page .title {
   border-radius: 24px;
   border: 1.5px solid var(--calc-chip-line);
   background: transparent;
-  font-size: 15px;
+  font-size: var(--ds-small);
   font-weight: 700;
 }
 
@@ -171,7 +171,7 @@ html :global(.tbb) .page .title {
   border: 0;
   padding: 1px 2px;
   background: transparent;
-  font-size: 17px;
+  font-size: var(--ds-text);
   font-weight: 700;
 }
 
@@ -185,7 +185,7 @@ html :global(.tbb) .page .title {
 }
 
 .lineCost {
-  font-size: 17px;
+  font-size: var(--ds-text);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -198,7 +198,7 @@ html :global(.tbb) .page .title {
   border-radius: 20px;
   background: #ffffff;
   color: var(--calc-soft);
-  font-size: 20px;
+  font-size: var(--ds-h3);
   line-height: 1;
 }
 
@@ -214,7 +214,7 @@ html :global(.tbb) .page .title {
 }
 
 .cellLabel {
-  font-size: 12px;
+  font-size: var(--ds-micro);
   font-weight: 700;
   color: var(--calc-soft);
 }
@@ -242,7 +242,7 @@ html :global(.tbb) .page .title {
   border: 0;
   padding: 0;
   background: transparent;
-  font-size: 16px;
+  font-size: var(--ds-text);
 }
 
 .box input:focus-visible,
@@ -256,7 +256,7 @@ html :global(.tbb) .page .title {
 
 .unit {
   flex: none;
-  font-size: 14px;
+  font-size: var(--ds-caption);
   color: var(--calc-faint);
 }
 
@@ -275,7 +275,7 @@ html :global(.tbb) .page .title {
   border-radius: 999px;
   border: 1.5px dashed var(--calc-chip-line);
   background: transparent;
-  font-size: 14px;
+  font-size: var(--ds-caption);
   font-weight: 700;
 }
 
@@ -298,7 +298,7 @@ html :global(.tbb) .page .title {
   .tableHead {
     padding-bottom: 12px;
     border-bottom: 1.5px solid var(--calc-ink);
-    font-size: 13px;
+    font-size: var(--ds-caption);
     font-weight: 700;
     color: var(--calc-soft);
   }
@@ -353,7 +353,7 @@ html :global(.tbb) .page .title {
   }
 
   .box input {
-    font-size: 17px;
+    font-size: var(--ds-text);
   }
 
   .box .unit {
@@ -393,7 +393,7 @@ html :global(.tbb) .page .title {
 
 .optionTitle {
   font-family: var(--tbb-font-heading);
-  font-size: 16px;
+  font-size: var(--ds-text);
   font-weight: var(--tbb-font-weight-subheading);
 }
 
@@ -416,13 +416,13 @@ html :global(.tbb) .page .title {
   border: 0;
   padding: 0;
   background: transparent;
-  font-size: 17px;
+  font-size: var(--ds-text);
   font-weight: 700;
   text-align: right;
 }
 
 .note {
-  font-size: 14px;
+  font-size: var(--ds-caption);
   line-height: 1.5;
   color: var(--calc-soft);
 }
@@ -435,7 +435,7 @@ html :global(.tbb) .page .title {
   background: transparent;
   padding: 0;
   font-family: var(--tbb-font-heading);
-  font-size: 16px;
+  font-size: var(--ds-text);
   font-weight: var(--tbb-font-weight-subheading);
   text-align: left;
 }
@@ -503,7 +503,7 @@ html :global(.tbb) .page .title {
 }
 
 .small {
-  font-size: 14px;
+  font-size: var(--ds-caption);
   color: var(--calc-soft);
 }
 
@@ -513,7 +513,7 @@ html :global(.tbb) .page .title {
   border-radius: 14px;
   background: #ffffff;
   padding: 0 18px;
-  font-size: 26px;
+  font-size: var(--ds-h2);
   font-weight: 700;
 }
 
@@ -526,12 +526,12 @@ html :global(.tbb) .page .title {
 .mid {
   font-family: var(--tbb-font-heading);
   font-weight: var(--tbb-font-weight-heading);
-  font-size: 36px;
+  font-size: var(--ds-h1);
   line-height: 1;
 }
 
 .verdict {
-  font-size: 14px;
+  font-size: var(--ds-caption);
   font-weight: 700;
 }
 
@@ -570,7 +570,7 @@ html :global(.tbb) .page .title {
   border-radius: 18px;
   border: 0;
   background: #ffffff;
-  font-size: 14px;
+  font-size: var(--ds-caption);
   font-weight: 700;
 }
 
@@ -587,13 +587,13 @@ html :global(.tbb) .page .title {
 }
 
 .lineLabel {
-  font-size: 17px;
+  font-size: var(--ds-text);
 }
 
 .lineValue {
   font-family: var(--tbb-font-heading);
   font-weight: var(--tbb-font-weight-heading);
-  font-size: 28px;
+  font-size: var(--ds-h2);
   white-space: nowrap;
 }
 
@@ -605,7 +605,7 @@ html :global(.tbb) .page .title {
   border: 1.5px solid var(--calc-ink);
   background: transparent;
   /* Sentence case at 15 px like every other button on the site; it was the only one in capitals. */
-  font-size: 15px;
+  font-size: var(--ds-small);
   font-weight: var(--tbb-font-weight-button);
 }
 
@@ -621,7 +621,7 @@ html :global(.tbb) .page .title {
   border-radius: 10px;
   background: #ffffff;
   padding: 0 12px;
-  font-size: 18px;
+  font-size: var(--ds-lead);
   font-weight: 700;
   text-align: right;
 }
@@ -632,7 +632,7 @@ html :global(.tbb) .page .title {
   border-radius: 999px;
   background: var(--calc-ink);
   color: #ffffff;
-  font-size: 15px;
+  font-size: var(--ds-small);
   font-weight: var(--tbb-font-weight-button);
   white-space: nowrap;
   transition: background 0.15s ease;
@@ -661,7 +661,7 @@ html :global(.tbb) .page .title {
   margin: 0;
   font-family: var(--tbb-font-heading);
   font-weight: var(--tbb-font-weight-heading);
-  font-size: clamp(32px, 4vw, 56px);
+  font-size: var(--ds-h1);
   line-height: 0.9;
   letter-spacing: -0.02em;
   text-transform: uppercase;
@@ -669,7 +669,7 @@ html :global(.tbb) .page .title {
 
 .page .compareLead {
   margin: 0;
-  font-size: clamp(16px, 1.5vw, 18px);
+  font-size: var(--ds-lead);
   line-height: 1.55 !important;
   font-weight: var(--tbb-font-weight-body) !important;
   color: var(--calc-soft);
@@ -705,7 +705,7 @@ html :global(.tbb) .page .title {
 
 .cmpTitle {
   font-family: var(--tbb-font-heading);
-  font-size: 18px;
+  font-size: var(--ds-lead);
   font-weight: var(--tbb-font-weight-subheading);
 }
 
@@ -717,7 +717,7 @@ html :global(.tbb) .page .title {
 
 .cmpLabel,
 .cmpNote {
-  font-size: 14px;
+  font-size: var(--ds-caption);
   color: var(--calc-soft);
 }
 
@@ -733,7 +733,7 @@ html :global(.tbb) .page .title {
 .cmpValue {
   font-family: var(--tbb-font-heading);
   font-weight: var(--tbb-font-weight-heading);
-  font-size: 30px;
+  font-size: var(--ds-h2);
 }
 
 .cmpField {
@@ -752,7 +752,7 @@ html :global(.tbb) .page .title {
   border-radius: 10px;
   padding: 0 12px;
   background: var(--calc-wash);
-  font-size: 20px;
+  font-size: var(--ds-h3);
   font-weight: 700;
 }
 
@@ -768,7 +768,7 @@ html :global(.tbb) .page .title {
 .page .foot {
   margin: 0;
   max-width: 820px;
-  font-size: 14px;
+  font-size: var(--ds-caption);
   line-height: 1.55 !important;
   font-weight: var(--tbb-font-weight-body) !important;
   color: var(--calc-faint);
@@ -791,14 +791,14 @@ html :global(.tbb) .page .title {
 html :global(.tbb) .page .textLink {
   padding: 8px 0;
   color: var(--calc-ink);
-  font-size: 16px;
+  font-size: var(--ds-text);
   font-weight: 600;
   text-decoration: underline !important;
   text-underline-offset: 4px;
 }
 
 .waiting {
-  font-size: 18px;
+  font-size: var(--ds-lead);
   font-weight: 600;
   color: var(--calc-soft);
 }
@@ -836,7 +836,7 @@ html :global(.tbb) .more h2 {
 
 .more span {
   color: var(--calc-soft);
-  font-size: 16px;
+  font-size: var(--ds-text);
   line-height: 1.5;
 }
 

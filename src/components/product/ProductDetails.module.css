@@ -43,7 +43,7 @@
   max-width: 13rem;
   margin: 0;
   font-family: var(--tbb-font-heading);
-  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  font-size: var(--ds-h3);
   font-weight: var(--tbb-font-weight-subheading);
   line-height: 1.2;
 }
@@ -51,7 +51,7 @@
 .metricValue {
   margin: 0.65rem 0 0;
   color: var(--tbb-muted);
-  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  font-size: var(--ds-text);
   line-height: 1.45;
 }
 
@@ -64,7 +64,7 @@
   border-radius: 6px;
   background: var(--product-panel);
   color: var(--product-panel-ink);
-  font-size: 0.82rem;
+  font-size: var(--ds-caption);
   font-weight: 700;
   line-height: 1.2;
 }
@@ -84,7 +84,7 @@
 .title {
   margin: 0;
   font-family: var(--tbb-font-heading);
-  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  font-size: var(--ds-h1);
   font-weight: var(--tbb-font-weight-heading);
   line-height: 1.12;
   letter-spacing: -0.025em;
@@ -94,7 +94,7 @@
 .eyebrow {
   margin: 0;
   color: var(--tbb-muted);
-  font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+  font-size: var(--ds-small);
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -144,7 +144,7 @@
 
 .table thead th {
   color: var(--tbb-muted);
-  font-size: 0.72rem;
+  font-size: var(--ds-micro);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -153,13 +153,13 @@
 
 .table tbody th {
   font-family: var(--tbb-font-heading);
-  font-size: 0.95rem;
+  font-size: var(--ds-small);
   font-weight: 600;
 }
 
 .table tbody td {
   color: var(--tbb-ink-soft);
-  font-size: 0.92rem;
+  font-size: var(--ds-small);
 }
 
 .table tbody tr:last-child > * {
@@ -208,19 +208,19 @@
 .marginSummary > span {
   align-self: center;
   color: var(--tbb-muted);
-  font-size: 0.75rem;
+  font-size: var(--ds-micro);
   font-weight: 700;
 }
 
 .marginSummary dt {
   color: var(--tbb-muted);
-  font-size: 0.75rem;
+  font-size: var(--ds-micro);
 }
 
 .marginSummary dd {
   margin: 0.35rem 0 0;
   font-family: var(--tbb-font-heading);
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-size: var(--ds-h2);
   font-weight: 700;
 }
 
@@ -252,7 +252,7 @@
   margin-bottom: 0.8rem;
   padding-left: 1rem;
   color: var(--tbb-ink-soft);
-  font-size: 0.95rem;
+  font-size: var(--ds-small);
   line-height: 1.4;
 }
 
@@ -278,7 +278,7 @@
 .customTitle {
   margin: 0;
   font-family: var(--tbb-font-heading);
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-size: var(--ds-h2);
   font-weight: var(--tbb-font-weight-subheading);
   line-height: 1.15;
 }
@@ -287,7 +287,7 @@
   max-width: 24ch;
   margin: clamp(2rem, 5vw, 4.25rem) 0 0;
   color: currentColor;
-  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  font-size: var(--ds-text);
   line-height: 1.6;
   opacity: 0.78;
 }
@@ -305,7 +305,7 @@
   border-radius: 999px;
   background: var(--tbb-accent, #f10f16);
   color: #fff;
-  font-size: 0.78rem;
+  font-size: var(--ds-micro);
   font-weight: var(--tbb-font-weight-button);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -326,7 +326,7 @@
   max-width: 56rem;
   margin-top: 0.75rem;
   color: var(--tbb-muted);
-  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  font-size: var(--ds-text);
   line-height: 1.55;
 }
 
@@ -388,12 +388,12 @@
   }
 
   .metricTitle {
-    font-size: 0.82rem;
+    font-size: var(--ds-caption);
   }
 
   .metricValue,
   .metricPrice {
-    font-size: 0.72rem;
+    font-size: var(--ds-micro);
   }
 
   .metricPrice {
@@ -424,11 +424,11 @@
   .table td {
     padding: 0.65rem 0.25rem;
     overflow-wrap: anywhere;
-    font-size: 0.68rem;
+    font-size: var(--ds-micro);
   }
 
   .table thead th {
-    font-size: 0.54rem;
+    font-size: var(--ds-micro);
     letter-spacing: 0.025em;
     white-space: normal;
   }
@@ -462,7 +462,7 @@
   }
 
   .marginSummary dd {
-    font-size: 1rem;
+    font-size: var(--ds-text);
   }
 
   .flavorSection {
@@ -483,7 +483,7 @@
   }
 
   .flavors li {
-    font-size: 0.78rem;
+    font-size: var(--ds-micro);
   }
 
   .customCard {
@@ -492,13 +492,13 @@
 
   .customNote {
     margin-top: 1.5rem;
-    font-size: 0.85rem;
+    font-size: var(--ds-caption);
   }
 
   .customCta {
     min-height: 2.75rem;
     margin-top: 2rem;
-    font-size: 0.72rem;
+    font-size: var(--ds-micro);
   }
 
   .usageCard {

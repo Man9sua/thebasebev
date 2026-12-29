@@ -71,13 +71,13 @@
 
 .heroText {
   margin: 0;
-  font-size: clamp(16px, 1.3vw, 19px);
+  font-size: var(--ds-lead);
   line-height: 1.45;
 }
 
 .heroFacts {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--ds-small);
   font-weight: 600;
 }
 
@@ -188,7 +188,7 @@
   padding: 0 22px;
   border-radius: 999px;
   font-family: var(--tbb-font-button);
-  font-size: 15px;
+  font-size: var(--ds-small);
   font-weight: var(--tbb-font-weight-button);
   text-decoration: none;
   cursor: pointer;
@@ -215,7 +215,7 @@
   padding: 16px 0;
   border-bottom: 1px solid var(--h-line);
   list-style: none;
-  font-size: 15px;
+  font-size: var(--ds-small);
   font-weight: 600;
 }
 
@@ -256,7 +256,7 @@
 .more {
   border-bottom: 1.5px solid currentColor;
   color: inherit;
-  font-size: 15px;
+  font-size: var(--ds-small);
   font-weight: 600;
   text-decoration: none;
 }
@@ -297,10 +297,10 @@
   text-decoration: none;
 }
 
-.productPrice { font-size: 17px; font-weight: 700; }
+.productPrice { font-size: var(--ds-text); font-weight: 700; }
 /* The amount is the number being compared; the tax basis is a footnote on it. */
-.productVat { color: var(--h-muted); font-size: 13px; font-weight: 400; }
-.productExcl { color: var(--h-muted); font-size: 13px; }
+.productVat { color: var(--h-muted); font-size: var(--ds-caption); font-weight: 400; }
+.productExcl { color: var(--h-muted); font-size: var(--ds-caption); }
 
 .addButton {
   min-height: 42px;
@@ -326,7 +326,7 @@
 }
 
 .cards4 h3,
-.steps h3 { margin: 0; font-size: 20px; }
+.steps h3 { margin: 0; font-size: var(--ds-h3); }
 .cards4 p,
 .steps p { margin: 0; color: var(--h-body); line-height: 1.5; }
 
@@ -343,7 +343,7 @@
 .stepNo {
   color: var(--ds-ink);
   font-family: var(--tbb-font-slogan);
-  font-size: 40px;
+  font-size: var(--ds-h1);
   line-height: 1;
 }
 
@@ -371,7 +371,7 @@
 
 .faq summary {
   padding: 18px 0;
-  font-size: 18px;
+  font-size: var(--ds-lead);
   font-weight: 600;
   cursor: pointer;
 }
@@ -397,7 +397,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 14px;
+  font-size: var(--ds-caption);
 }
 
 .leadForm input:not([type="checkbox"]),
@@ -451,7 +451,7 @@
 .section > * { max-width: var(--ds-container); }
 .head { margin-bottom: 24px; }
 .title { margin-bottom: 24px !important; }
-.more { font-size: 15px; display: inline-flex; align-items: center; }
+.more { font-size: var(--ds-small); display: inline-flex; align-items: center; }
 
 /* Hero: fixed sizes in CSS so nothing moves after load. */
 .heroSlide { min-height: 0; grid-template-rows: auto; padding: 48px 56px; }
@@ -461,7 +461,7 @@
 .heroGlass[data-position="2"] { height: 300px; }
 .heroActions { display: grid; grid-template-columns: repeat(2, max-content); gap: 12px; }
 .heroActions > * { color: #fff; }
-.heroText { font-size: 17px; line-height: 1.6; }
+.heroText { font-size: var(--ds-text); line-height: 1.6; }
 
 
 /* Section rhythm: adjacent white sections share one gap (112 desktop, 64 mobile), not two paddings. */
@@ -470,10 +470,10 @@
 /* Bestsellers: white cards, no colour fill. */
 .product { padding: 12px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius); background: var(--ds-white); }
 .productGrid { gap: var(--ds-gap); }
-.productPrice { font-size: 17px; }
-.productExcl { font-size: 13px; color: var(--ds-muted); }
+.productPrice { font-size: var(--ds-text); }
+.productExcl { font-size: var(--ds-caption); color: var(--ds-muted); }
 .addButton { align-self: flex-start; }
-.cardLink { display: inline-flex; align-items: center; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+.cardLink { display: inline-flex; align-items: center; font-size: var(--ds-small); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 760px) {
   .hero { padding: calc(var(--tbb-header-h) + 8px) var(--ds-gutter) 8px; }
@@ -497,11 +497,11 @@
 /* The global h2 scale resets margins with !important; keep bare section titles on the container edge. */
 .home .section > h2.title { margin-inline: auto !important; }
 .home .trust { padding: 8px var(--ds-gutter) 0; }
-.home .trustList { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: var(--ds-container); gap: 12px; padding: 20px 0; font-size: 15px; }
+.home .trustList { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: var(--ds-container); gap: 12px; padding: 20px 0; font-size: var(--ds-small); }
 .home .trustList li { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
 .home .trustList svg { flex: none; color: var(--ds-ink); }
 @media (max-width: 760px) {
-  .home .trustList { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; font-size: 14px; }
+  .home .trustList { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; font-size: var(--ds-caption); }
   .home .trustList li { justify-content: flex-start; text-align: left; }
 }
 
@@ -540,16 +540,16 @@
    needs 237px and the column was 152px, which is what pushed the page sideways.
    Two columns now hold to 1100px, and the size follows the column from there.
    The .home prefix outranks .tbb .v2-num, which otherwise ties on specificity. */
-.home .numbers :global(.v2-num) { white-space: nowrap; font-size: clamp(30px, 8vw, 44px); }
-@media (min-width: 1101px) { .home .numbers :global(.v2-num) { font-size: clamp(38px, 3.2vw, 48px); } }
+.home .numbers :global(.v2-num) { white-space: nowrap; font-size: var(--ds-h1); }
+@media (min-width: 1101px) { .home .numbers :global(.v2-num) { font-size: var(--ds-h1); } }
 .unit { margin-left: 8px; font-size: 0.4em; font-weight: 700; text-transform: none; letter-spacing: 0; }
 
 /* For your business: full-width link rows with 1 px dividers. */
 .rows { margin: 24px auto 0; padding: 0; list-style: none; border-top: 1px solid var(--ds-line); }
 .rows li { border-bottom: 1px solid var(--ds-line); }
 .row { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr 32px; align-items: center; gap: 24px; padding: 28px 0; color: var(--ds-ink); text-decoration: none; }
-.rowTitle { font-size: clamp(22px, 2.1vw, 30px); font-weight: 700; line-height: 1.1; }
-.rowText { color: var(--ds-muted); font-size: 15px; }
+.rowTitle { font-size: var(--ds-h2); font-weight: 700; line-height: 1.1; }
+.rowText { color: var(--ds-muted); font-size: var(--ds-small); }
 .rowArrow { width: 28px; height: 28px; transition: transform 300ms cubic-bezier(0.45, 0, 0.55, 1); }
 .row:hover .rowArrow { transform: translateX(6px); }
 
@@ -592,7 +592,7 @@
 .heroPhoto img { display: block; width: auto; height: 100%; max-width: none; aspect-ratio: 16 / 9; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); }
 .hero .heroPhotoSlide .heroCopy { max-width: min(36rem, 41vw); align-self: center; }
 /* Every slide headline: Exo 2 Light with key words in Bold, sentence case, one size (brand book). */
-.hero .heroPhotoSlide .heroTitle { font-size: clamp(36px, 3.6vw, 56px) !important; font-weight: 300 !important; line-height: 1.08 !important; letter-spacing: -0.01em; text-transform: none !important; text-wrap: balance; }
+.hero .heroPhotoSlide .heroTitle { font-size: var(--ds-h1) !important; font-weight: 300 !important; line-height: 1.08 !important; letter-spacing: -0.01em; text-transform: none !important; text-wrap: balance; }
 /* Brand red is 4.03:1 on the photo slide's pale edge; the darker red passes. */
 .heroSlide.heroPhotoSlide .heroActions > * { color: var(--ds-ink); }
 .heroSlide.heroPhotoSlide .heroActions :global(.ds-btn-primary) { color: #fff; }
@@ -603,13 +603,13 @@
   .heroPhoto img { width: 100%; height: auto; aspect-ratio: 1; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
   /* Slides share the height of the tallest one: the words sit on the dots, the spare room goes above the headline. */
   .hero .heroPhotoSlide .heroCopy { max-width: none; align-self: stretch; margin-top: auto; padding: 0 16px; }
-  .hero .heroPhotoSlide .heroTitle { font-size: 34px !important; }
+  .hero .heroPhotoSlide .heroTitle { font-size: var(--ds-h1) !important; }
 }
 /* Upright tablet: the text column is as wide as the empty left of the photo and no wider. If the slide grew past its own
    height there, the packs would grow with it and slide under the words. So the dose line waits for a wider screen. */
 @media (min-width: 768px) and (max-width: 899px) {
   .hero .heroPhotoSlide .heroFacts { display: none; }
-  .hero .heroPhotoSlide .heroText { font-size: 15px; }
+  .hero .heroPhotoSlide .heroText { font-size: var(--ds-small); }
 }
 /* Laboratory shot: the room shows through, the headline stays clear. */
 .heroWash::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.86) 30%, rgba(255, 255, 255, 0) 56%); pointer-events: none; }
@@ -624,14 +624,14 @@
 /* One button per screen: the second action is a link. */
 .home .heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
 .home .heroActions > * { width: auto; }
-.home .heroActions .heroLink { padding: 10px 0 !important; color: inherit; font-size: 16px; font-weight: 600; text-decoration: underline !important; text-underline-offset: 4px; }
+.home .heroActions .heroLink { padding: 10px 0 !important; color: inherit; font-size: var(--ds-text); font-weight: 600; text-decoration: underline !important; text-underline-offset: 4px; }
 
 /* The site button padding squeezed the pause icon to zero width. */
 .home .heroNav .heroPause { box-sizing: border-box; width: 32px !important; min-width: 0 !important; height: 32px !important; min-height: 0 !important; padding: 0 !important; display: grid !important; place-content: center !important; place-items: center !important; }
 .home .heroPause svg { flex: none; width: 10px; min-width: 10px; }
 
 /* Auto side margins keep the line on the same grid as the heading above it. */
-.startLine { margin: 0 auto 24px !important; font-size: 18px; line-height: 1.5; }
+.startLine { margin: 0 auto 24px !important; font-size: var(--ds-lead); line-height: 1.5; }
 .startLine a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
 /* The dots stay 24 px apart, but a thumb needs about 44: the hit area grows
@@ -666,8 +666,8 @@
 
 /* Designing with the Mind in Mind (Johnson), ch. 6 and 13: body text at 16 px, and on a phone
    the Add buttons are 48 px so a thumb does not miss them. */
-.heroFacts, .rowText { font-size: 16px; }
-.productVat, .productExcl { font-size: 14px; }
+.heroFacts, .rowText { font-size: var(--ds-text); }
+.productVat, .productExcl { font-size: var(--ds-caption); }
 @media (max-width: 767px) {
   html :global(.tbb) .home :is(a, button):global(.ds-btn-sm.ds-btn-sm.ds-btn-sm.ds-btn-sm) { height: 48px !important; min-height: 48px !important; }
 }

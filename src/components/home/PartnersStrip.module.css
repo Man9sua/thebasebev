@@ -15,7 +15,7 @@ html :global(.tbb) .sub {
   margin: 0 0 28px !important;
   padding: 0 var(--ds-gutter);
   color: rgba(255, 255, 255, 0.6);
-  font-size: 15px;
+  font-size: var(--ds-small);
   text-align: center;
 }
 
