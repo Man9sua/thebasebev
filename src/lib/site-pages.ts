@@ -654,8 +654,8 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Frappe powder for cafés in the UAE: 19 flavours with Dubai Chocolate and No Added Sugar, 35 g a cup, from AED 2.50 a cup. Free samples.",
   },
   "/matcha": {
-    title: "Matcha Powder Wholesale Dubai & UAE for Cafés | The Base",
-    description: "Wholesale matcha powder for cafés in the UAE: pure matcha AED 187.86 for 500 g, 3 g a cup, plus 8 latte flavours and 100 g tins. Free samples.",
+    title: "Matcha Powder UAE: Pure Matcha & Latte Mix | The Base",
+    description: "Matcha powder in the UAE: pure matcha AED 187.86 for 500 g, 3 g a cup, 8 latte flavours and 100 g tins. Delivered across the UAE, free samples.",
   },
   "/chocolate": {
     title: "Chocolate Powder & Hot Cocoa Mix UAE | The Base",
