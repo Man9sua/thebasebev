@@ -3,8 +3,8 @@ import { LANGUAGES, languageOf, type LanguageCode, type TranslatedLanguage } fro
 const COOKIE = "tb_language";
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
-// Browsers in these languages are offered Russian: the site has no version of its own for them.
-const CLOSEST: Readonly<Record<string, TranslatedLanguage>> = { tk: "ru" };
+// Every browser language of the region now has a version of its own.
+const CLOSEST: Readonly<Record<string, TranslatedLanguage>> = {};
 
 /** The first language of the browser list that the site speaks; null when that is English or none. */
 export function preferredLanguage(list: readonly string[]): TranslatedLanguage | null {

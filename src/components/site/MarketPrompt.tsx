@@ -26,6 +26,8 @@ const LANGUAGE_OFFER: Record<TranslatedLanguage, { text: string; yes: string; st
   uz: { text: "Sayt oʻzbek tilida ham bor. Oʻzbekchaga oʻtasizmi?", yes: "Ha, oʻzbekcha", stay: "English" },
   tg: { text: "Сайт бо забони тоҷикӣ низ дастрас аст. Ба тоҷикӣ гузарем?", yes: "Ҳа, тоҷикӣ", stay: "English" },
   mn: { text: "Сайт монгол хэл дээр бас байна. Монгол хэл рүү шилжих үү?", yes: "Тийм, монголоор", stay: "English" },
+  tk: { text: "Saýt türkmen dilinde hem bar. Türkmençä geçmek isleýärsiňizmi?", yes: "Hawa, türkmençe", stay: "English" },
+  az: { text: "Sayt Azərbaycan dilində də var. Azərbaycancaya keçək?", yes: "Bəli, azərbaycanca", stay: "English" },
   fr: { text: "Le site existe en français. Passer à la version française ?", yes: "Oui, en français", stay: "English" },
 };
 
