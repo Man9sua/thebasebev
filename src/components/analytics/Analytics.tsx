@@ -20,6 +20,16 @@ const PRODUCTION_HOSTS = new Set(["thebasebev.com", "www.thebasebev.com"]);
 // when CI does not provide the variable.
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-P99PF655";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim() || "";
+// Microsoft Clarity (session recordings and heatmaps). Loads only after the
+// visitor allows analytics; form fields stay masked (Clarity's default).
+// Empty until the company's Clarity project ID is set in the build env.
+const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID?.trim() || "";
+
+function loadClarity(window: AnalyticsWindow & { clarity?: ((...args: unknown[]) => void) & { q?: unknown[] } }) {
+  if (!/^[a-z0-9]{6,16}$/i.test(CLARITY_ID) || document.getElementById("thebase-clarity")) return;
+  window.clarity ??= Object.assign((...args: unknown[]) => { (window.clarity!.q ??= []).push(args); }, { q: [] as unknown[] });
+  whenIdle(() => appendScript(`https://www.clarity.ms/tag/${encodeURIComponent(CLARITY_ID)}`, "thebase-clarity"));
+}
 
 function appendScript(src: string, id: string) {
   if (document.getElementById(id)) return;
@@ -100,6 +110,7 @@ export function Analytics() {
       ad_user_data: consent.marketing ? "granted" : "denied",
       ad_personalization: consent.marketing ? "granted" : "denied",
     });
+    if (consent.analytics) loadClarity(window as AnalyticsWindow);
   }, [consent]);
 
   return null;
