@@ -86,7 +86,7 @@ html :global(.tbb) .trusted p { flex: 1 1 250px; margin: 0 !important; font-size
 /* Shared by the blocks below */
 .section { padding: 0 var(--ds-page-pad) var(--gap); scroll-margin-top: calc(var(--tbb-header-h, 72px) + 24px); }
 html :global(.tbb) .title { margin: 0 !important; font-size: var(--ds-h2) !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: 0 !important; text-transform: none !important; }
-html :global(.tbb) .sub { max-width: 600px; margin: 14px 0 0 !important; color: var(--soft); font-size: var(--ds-text); line-height: 1.5 !important; }
+html :global(.tbb) .sub { max-width: min(100%, 54ch); margin: 14px 0 0 !important; color: var(--soft); font-size: var(--ds-text); line-height: 1.5 !important; }
 html :global(.tbb) .page h3 { margin: 0 !important; font-size: var(--ds-h3) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: 0 !important; text-transform: none !important; }
 
 /* Flavours */
@@ -206,7 +206,7 @@ html :global(.tbb) .questions h2, html :global(.tbb) .about h2 { font-weight: 70
   .guide :is(th, td) { padding: 12px 12px 12px 0; }
   .guide thead th { font-size: var(--ds-text); }
 }
-html :global(.tbb) .wide { max-width: 760px; font-size: var(--ds-lead); }
+html :global(.tbb) .wide { max-width: min(100%, 54ch); font-size: var(--ds-lead); }
 .reads { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 64px; }
 .reads ul { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 16px 0 0; padding: 0; list-style: none; }
 .reads a { display: inline-block; padding: 8px 0; color: inherit; font-size: var(--ds-text); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }

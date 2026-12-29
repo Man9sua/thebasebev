@@ -12,6 +12,7 @@ html :global(.tbb) .title {
 }
 
 html :global(.tbb) .sub {
+  max-width: none;
   margin: 0 0 28px !important;
   padding: 0 var(--ds-gutter);
   color: rgba(255, 255, 255, 0.6);
