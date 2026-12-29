@@ -116,4 +116,25 @@ export const CONSENT_TEXT: Readonly<Record<LanguageCode, typeof en>> = {
     analytics: "Analitika", analyticsText: "Saytı yaxşılaşdırmaq üçün anonim ziyarət məlumatları.", marketing: "Marketinq", marketingText: "Ziyarətinizə əsaslanan Meta və Google reklamları.",
     save: "Seçimi yadda saxla", acceptAll: "Hamısını qəbul et",
   },
+  es: {
+    cookies: "Cookies", long: "Usamos cookies para que el sitio funcione y, con tu consentimiento, para medir las visitas.", short: "Usamos cookies.",
+    policy: "Política de cookies", or: "o", settings: "Ajustes", accept: "Aceptar", reject: "Rechazar", title: "Ajustes de cookies", close: "Cerrar los ajustes de cookies",
+    necessary: "Necesarias", necessaryText: "Carrito, pedidos y seguridad. Siempre activas.", always: "Siempre activas",
+    analytics: "Analítica", analyticsText: "Datos anónimos de visitas para mejorar el sitio.", marketing: "Marketing", marketingText: "Anuncios de Meta y Google según tu visita.",
+    save: "Guardar selección", acceptAll: "Aceptar todas",
+  },
+  pt: {
+    cookies: "Cookies", long: "Usamos cookies para o site funcionar e, com o seu consentimento, para medir as visitas.", short: "Usamos cookies.",
+    policy: "Política de cookies", or: "ou", settings: "Configurações", accept: "Aceitar", reject: "Recusar", title: "Configurações de cookies", close: "Fechar as configurações de cookies",
+    necessary: "Necessários", necessaryText: "Carrinho, pedidos e segurança. Sempre ativos.", always: "Sempre ativos",
+    analytics: "Análise", analyticsText: "Dados anônimos de visitas para melhorar o site.", marketing: "Marketing", marketingText: "Anúncios da Meta e do Google com base na sua visita.",
+    save: "Salvar escolha", acceptAll: "Aceitar todos",
+  },
+  de: {
+    cookies: "Cookies", long: "Wir verwenden Cookies, damit die Website funktioniert, und mit Ihrer Einwilligung, um Besuche zu messen.", short: "Wir verwenden Cookies.",
+    policy: "Cookie-Richtlinie", or: "oder", settings: "Einstellungen", accept: "Akzeptieren", reject: "Ablehnen", title: "Cookie-Einstellungen", close: "Cookie-Einstellungen schließen",
+    necessary: "Notwendig", necessaryText: "Warenkorb, Bestellungen und Sicherheit. Immer aktiv.", always: "Immer aktiv",
+    analytics: "Analyse", analyticsText: "Anonyme Besuchsdaten zur Verbesserung der Website.", marketing: "Marketing", marketingText: "Werbung von Meta und Google auf Basis Ihres Besuchs.",
+    save: "Auswahl speichern", acceptAll: "Alle akzeptieren",
+  },
 };
