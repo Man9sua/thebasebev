@@ -57,7 +57,7 @@
   border-radius: 999px;
   display: flex;
   align-items: center;
-  font-size: calc(15 * var(--u));
+  font-size: var(--ds-small);
   font-weight: 600;
   text-decoration: none;
   background: #fff;
@@ -89,11 +89,11 @@
 }
 
 .shelf .shelfTitle {
-  font-size: calc(56 * var(--u));
+  font-size: var(--ds-h1);
 }
 
 .shelfNote {
-  font-size: calc(16 * var(--u));
+  font-size: var(--ds-text);
   font-weight: 600;
   color: var(--pp-muted);
 }
@@ -118,19 +118,19 @@
 }
 
 .pouchName {
-  font-size: calc(19 * var(--u));
+  font-size: var(--ds-lead);
   font-weight: var(--tbb-font-weight-subheading);
   line-height: 1.2;
 }
 
 .pouchText {
-  font-size: calc(14 * var(--u));
+  font-size: var(--ds-caption);
   line-height: 1.4;
   color: var(--pp-muted);
 }
 
 .pouchCode {
-  font-size: calc(12 * var(--u));
+  font-size: var(--ds-micro);
   color: #868686;
 }
 
@@ -155,7 +155,7 @@
 }
 
 .till .tillTitle {
-  font-size: calc(56 * var(--u));
+  font-size: var(--ds-h1);
   line-height: 0.92;
   color: var(--pp-paper);
 }
@@ -180,13 +180,13 @@
 }
 
 .tillCardTitle {
-  font-size: calc(20 * var(--u));
+  font-size: var(--ds-h3);
   font-weight: var(--tbb-font-weight-subheading);
   color: var(--pp-paper);
 }
 
 .tillCardText {
-  font-size: calc(15 * var(--u));
+  font-size: var(--ds-small);
   line-height: 1.55;
   color: var(--pp-on-ink);
 }
@@ -210,7 +210,7 @@
   }
 
   .hero .heroTitle {
-    font-size: 40px;
+    font-size: var(--ds-h1);
   }
 
   .plate {
@@ -232,7 +232,7 @@
   .chipActive {
     height: 40px;
     padding: 0 16px;
-    font-size: 14px;
+    font-size: var(--ds-caption);
   }
 
   .shelf {
@@ -247,11 +247,11 @@
   }
 
   .shelf .shelfTitle {
-    font-size: 30px;
+    font-size: var(--ds-h2);
   }
 
   .shelfNote {
-    font-size: 13px;
+    font-size: var(--ds-caption);
   }
 
   .pouches {
@@ -264,11 +264,11 @@
   }
 
   .pouchName {
-    font-size: 15px;
+    font-size: var(--ds-small);
   }
 
   .pouchText {
-    font-size: 12px;
+    font-size: var(--ds-micro);
   }
 
   .till {
@@ -285,7 +285,7 @@
   }
 
   .till .tillTitle {
-    font-size: 30px;
+    font-size: var(--ds-h2);
   }
 
   .tillCards {
@@ -301,11 +301,11 @@
   }
 
   .tillCardTitle {
-    font-size: 16px;
+    font-size: var(--ds-text);
   }
 
   .tillCardText {
-    font-size: 14px;
+    font-size: var(--ds-caption);
     line-height: 1.5;
   }
 }
@@ -329,13 +329,13 @@
 .scenes .headTitle,
 .back .headTitle,
 .sticks .headTitle {
-  font-size: calc(64 * var(--u));
+  font-size: var(--ds-h1);
 }
 
 .headText {
   max-width: calc(440 * var(--u));
   margin: 0;
-  font-size: calc(18 * var(--u));
+  font-size: var(--ds-lead);
   line-height: 1.55;
   color: var(--pp-muted);
 }
@@ -393,7 +393,7 @@
   border-radius: 999px;
   background: #fff;
   color: var(--pp-ink);
-  font-size: calc(15 * var(--u));
+  font-size: var(--ds-small);
   font-weight: 600;
 }
 
@@ -404,7 +404,7 @@
 }
 
 .sceneLead .sceneName {
-  font-size: calc(18 * var(--u));
+  font-size: var(--ds-lead);
 }
 
 /* Front and back of one pouch, with what the label says. */
@@ -437,7 +437,7 @@
 
 .backPack figcaption {
   text-align: center;
-  font-size: 14px;
+  font-size: var(--ds-caption);
   color: var(--pp-muted);
 }
 
@@ -459,14 +459,14 @@
 }
 
 .backList dt {
-  font-size: calc(18 * var(--u));
+  font-size: var(--ds-lead);
   font-weight: var(--tbb-font-weight-heading);
   color: var(--pp-ink);
 }
 
 .backList dd {
   margin: 4px 0 0;
-  font-size: calc(16 * var(--u));
+  font-size: var(--ds-text);
   line-height: 1.5;
   color: var(--pp-muted);
 }
@@ -495,7 +495,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  font-size: 14px;
+  font-size: var(--ds-caption);
   font-weight: 500;
   color: var(--pp-ink);
 }
@@ -508,7 +508,7 @@
 
 .boxOrder {
   width: fit-content;
-  font-size: 14px;
+  font-size: var(--ds-caption);
   font-weight: 600;
   color: var(--pp-ink);
   text-decoration: underline;
@@ -553,11 +553,11 @@
   .scenes .headTitle,
   .back .headTitle,
   .sticks .headTitle {
-    font-size: 32px;
+    font-size: var(--ds-h2);
   }
 
   .headText {
-    font-size: 16px;
+    font-size: var(--ds-text);
   }
 
   .sceneGrid {
@@ -575,7 +575,7 @@
     max-width: calc(100% - 16px);
     padding: 6px 10px;
     border-radius: 12px;
-    font-size: 12px;
+    font-size: var(--ds-micro);
     line-height: 1.25;
   }
 
@@ -586,7 +586,7 @@
   .sceneLead .sceneName {
     padding: 8px 14px;
     border-radius: 999px;
-    font-size: 15px;
+    font-size: var(--ds-small);
   }
 
   .sceneLead .sceneSize {
@@ -602,11 +602,11 @@
   }
 
   .backList dt {
-    font-size: 16px;
+    font-size: var(--ds-text);
   }
 
   .backList dd {
-    font-size: 15px;
+    font-size: var(--ds-small);
   }
 
   .boxRail {

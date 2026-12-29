@@ -37,9 +37,9 @@ html .tbb h2 { letter-spacing: -0.01em !important; }
 .tbb .v2-measure { max-width: 640px; }
 
 /* Red stays for the logo, the main button and sale prices only. */
-.tbb .v2-num { font-weight: 700; font-size: 48px; line-height: 0.95; text-transform: uppercase; letter-spacing: -0.02em; color: var(--ds-ink); }
+.tbb .v2-num { font-weight: 700; font-size: var(--ds-h1); line-height: 0.95; text-transform: uppercase; letter-spacing: -0.02em; color: var(--ds-ink); }
 @media (min-width: 768px) { .tbb .v2-num { font-size: 72px; } }
-.tbb .v2-cap { font-size: 15px; line-height: 1.4; color: var(--ds-muted); }
+.tbb .v2-cap { font-size: var(--ds-small); line-height: 1.4; color: var(--ds-muted); }
 
 /* Motion: barely there. */
 html .tbb :is(.ds-btn-primary, .ds-btn-secondary, button) { transition: transform 120ms var(--v2-ease), background-color 200ms var(--v2-ease); }
@@ -56,6 +56,6 @@ html.v2-reveal [data-reveal][data-in] { opacity: 1; transform: none; }
 }
 
 /* Form errors under each field (FieldErrors). Red is allowed here: it is a warning. */
-.ds-field-error { display: block; margin-top: 2px; color: var(--ds-red); font-size: 13px; font-weight: 500; line-height: 1.4; }
+.ds-field-error { display: block; margin-top: 2px; color: var(--ds-red); font-size: var(--ds-caption); font-weight: 500; line-height: 1.4; }
 .tbb [aria-invalid="true"]:not([type="checkbox"]) { border-color: var(--ds-red) !important; }
 .tbb input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--ds-red); outline-offset: 2px; }

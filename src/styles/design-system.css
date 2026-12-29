@@ -10,12 +10,20 @@
   --ds-muted: #4b4340; /* one warm grey for all secondary text (Refactoring UI) */
   --ds-whatsapp: var(--ds-ink);
   --ds-font: var(--tbb-font-exo, "Exo 2"), "Helvetica Neue", Arial, sans-serif;
-  /* Type scale: phone here, desktop below. Sized for a 13 to 15 inch laptop, where the browser shows about 750 px of height. */
-  --ds-h1: 34px;
-  --ds-h2: 26px;
-  --ds-h3: 18px;
-  --ds-text: 16px;
-  --ds-lead: 17px;
+  /* Type scale (Tim Brown, Flexible Typesetting): every size grows smoothly from a 375 px phone
+     to a 1440 px laptop, so there is no jump at a breakpoint. Eight sizes for the whole site;
+     a component picks a role, never a pixel value (tests/type-scale.test.ts checks this).
+     Phone to desktop, px: micro 12, caption 13-14, small 15-16, text 17-18, lead 18-20,
+     h3 19-22, h2 26-34, h1 34-48. H1 stays at 48 so a 13 to 15 inch laptop, about 750 px of
+     browser height, still shows the heading and the first lines under it. */
+  --ds-micro: 0.75rem;
+  --ds-caption: clamp(0.8125rem, 0.7905rem + 0.0939vw, 0.875rem);
+  --ds-small: clamp(0.9375rem, 0.9155rem + 0.0939vw, 1rem);
+  --ds-text: clamp(1.0625rem, 1.0405rem + 0.0939vw, 1.125rem);
+  --ds-lead: clamp(1.125rem, 1.0810rem + 0.1878vw, 1.25rem);
+  --ds-h3: clamp(1.1875rem, 1.1215rem + 0.2817vw, 1.375rem);
+  --ds-h2: clamp(1.625rem, 1.4489rem + 0.7512vw, 2.125rem);
+  --ds-h1: clamp(2.125rem, 1.8169rem + 1.3146vw, 3rem);
   --ds-section: 48px;
   --ds-container: 1200px;
   /* Horizontal padding that keeps every section's content in one centred 1200 px column. */
@@ -38,10 +46,6 @@
 
 @media (min-width: 768px) {
   :root {
-    --ds-h1: 44px;
-    --ds-h2: 32px;
-    --ds-h3: 19px;
-    --ds-lead: 18px;
     --ds-section: 64px;
     --ds-gutter: 32px;
     --ds-gap: 32px;
@@ -53,14 +57,11 @@
 .tbb {
   background: var(--ds-white);
   font-family: var(--ds-font);
-  font-size: 16px;
+  font-size: var(--ds-text);
   line-height: 1.6;
   color: var(--ds-ink);
 }
 
-@media (min-width: 768px) {
-  .tbb { font-size: 16px; }
-}
 
 html .tbb :is(h1, h2, h3) {
   font-family: var(--ds-font) !important;
@@ -92,7 +93,7 @@ html .tbb h3 {
 }
 
 .ds-eyebrow {
-  font-size: 12px;
+  font-size: var(--ds-micro);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -174,7 +175,7 @@ html .ds-btn-secondary {
   padding: 0 28px !important;
   border-radius: 999px !important;
   font-family: var(--ds-font) !important;
-  font-size: 15px !important;
+  font-size: var(--ds-small) !important;
   font-weight: 600 !important;
   line-height: 1.2 !important;
   letter-spacing: 0 !important;
@@ -214,7 +215,7 @@ html .tbb [data-chip] {
   background: var(--ds-white) !important;
   color: var(--ds-ink) !important;
   font-family: var(--ds-font) !important;
-  font-size: 14px !important;
+  font-size: var(--ds-caption) !important;
   font-weight: 500 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
@@ -290,7 +291,7 @@ html .tbb footer button[aria-pressed="true"] {
    takes focus, and leaves it zoomed. The samples and showroom forms used 14 and
    15 px; on a phone every field is 16. */
 @media (max-width: 767px) {
-  html .tbb :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) { font-size: 16px; }
+  html .tbb :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) { font-size: var(--ds-text); }
 }
 
 /* Breadcrumbs look the same on every page; on a phone a thumb gets 44 px to press each link.

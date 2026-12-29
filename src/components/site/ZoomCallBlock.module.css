@@ -36,7 +36,7 @@
   margin: 0;
   color: var(--tbb-rd-body-soft);
   font-family: var(--tbb-font-body);
-  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  font-size: var(--ds-h3);
   font-weight: var(--tbb-font-weight-body);
   line-height: 1.55;
   text-wrap: pretty;

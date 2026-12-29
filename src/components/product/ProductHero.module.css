@@ -293,7 +293,7 @@ span.sceneLayer {
 
 .copy .title {
   font-family: var(--tbb-font-heading);
-  font-size: calc(48 * var(--u));
+  font-size: var(--ds-h1);
   font-weight: var(--tbb-font-weight-heading) !important;
   line-height: 1.383;
   letter-spacing: -0.03em !important;
@@ -304,7 +304,7 @@ span.sceneLayer {
 .copy .headline {
   margin-top: calc(-6.5 * var(--u));
   font-family: var(--tbb-font-heading);
-  font-size: calc(13.5 * var(--u));
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-heading) !important;
   text-transform: uppercase;
   line-height: 1.45 !important;
@@ -319,7 +319,7 @@ span.sceneLayer {
 .copy .tagline {
   margin-top: calc(-6.5 * var(--u));
   font-family: var(--tbb-font-body);
-  font-size: calc(14 * var(--u));
+  font-size: var(--ds-caption);
   font-weight: 400 !important;
   line-height: calc(41.09 * var(--u)) !important;
   color: var(--ink-soft);
@@ -333,7 +333,7 @@ span.sceneLayer {
 }
 
 .paragraph {
-  font-size: calc(16 * var(--u));
+  font-size: var(--ds-text);
   line-height: 1.53 !important;
   color: var(--ink-soft);
 }
@@ -347,7 +347,7 @@ span.sceneLayer {
 
 .copy .marginTitle {
   font-family: var(--tbb-font-heading);
-  font-size: calc(18 * var(--u));
+  font-size: var(--ds-lead);
   font-weight: var(--tbb-font-weight-subheading) !important;
   line-height: calc(22 * var(--u));
   letter-spacing: -0.01em !important;
@@ -381,7 +381,7 @@ span.sceneLayer {
 }
 
 .marginLabel {
-  font-size: calc(16 * var(--u));
+  font-size: var(--ds-text);
   font-weight: 500 !important;
   line-height: calc(20.9 * var(--u)) !important;
   color: var(--ink);
@@ -395,7 +395,7 @@ span.sceneLayer {
   border-radius: calc(6 * var(--u));
   background: var(--tbb-paper);
   font-family: var(--tbb-font-heading);
-  font-size: calc(16 * var(--u));
+  font-size: var(--ds-text);
   font-weight: 700 !important;
   line-height: calc(22 * var(--u)) !important;
   color: var(--tbb-ink);
@@ -403,7 +403,7 @@ span.sceneLayer {
 
 .marginVs {
   margin-top: calc(40.4 * var(--u));
-  font-size: calc(16 * var(--u));
+  font-size: var(--ds-text);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -425,7 +425,7 @@ span.sceneLayer {
   height: calc(50 * var(--u));
   border-radius: 999px;
   border: 1px solid transparent;
-  font-size: calc(14 * var(--u));
+  font-size: var(--ds-caption);
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -508,14 +508,14 @@ span.sceneLayer {
 }
 
 .featureLabel {
-  font-size: calc(17.26 * var(--k));
+  font-size: var(--ds-text);
   font-weight: 500 !important;
   line-height: 1.45 !important;
   color: var(--panel-ink);
 }
 
 .featureValue {
-  font-size: calc(17.26 * var(--k));
+  font-size: var(--ds-text);
   font-weight: 300 !important;
   line-height: 1.45 !important;
   color: var(--panel-ink-soft);
@@ -671,14 +671,14 @@ span.sceneLayer {
   }
 
   .copy .title {
-    font-size: calc(18 * var(--p));
+    font-size: var(--ds-lead);
     line-height: 1.25;
     letter-spacing: -0.02em !important;
   }
 
   .copy .headline {
     margin-top: calc(4 * var(--p));
-    font-size: calc(9 * var(--p));
+    font-size: var(--ds-micro);
     line-height: 1.45 !important;
   }
 
@@ -688,7 +688,7 @@ span.sceneLayer {
 
   .copy .tagline {
     margin-top: calc(5 * var(--p));
-    font-size: calc(10 * var(--p));
+    font-size: var(--ds-micro);
     line-height: 1.45 !important;
   }
 
@@ -698,7 +698,7 @@ span.sceneLayer {
   }
 
   .paragraph {
-    font-size: calc(10 * var(--p));
+    font-size: var(--ds-micro);
     line-height: 1.6 !important;
   }
 
@@ -714,7 +714,7 @@ span.sceneLayer {
   }
 
   .copy .marginTitle {
-    font-size: calc(12 * var(--p));
+    font-size: var(--ds-micro);
     line-height: 1.33 !important;
   }
 
@@ -734,7 +734,7 @@ span.sceneLayer {
   }
 
   .marginLabel {
-    font-size: calc(10 * var(--p));
+    font-size: var(--ds-micro);
     line-height: 1.4 !important;
   }
 
@@ -742,7 +742,7 @@ span.sceneLayer {
     width: calc(63 * var(--p));
     height: calc(23 * var(--p));
     border-radius: calc(5 * var(--p));
-    font-size: calc(11.09 * var(--p));
+    font-size: var(--ds-micro);
     line-height: 1.2 !important;
   }
 
@@ -762,7 +762,7 @@ span.sceneLayer {
   .secondary {
     height: calc(35 * var(--p));
     padding-inline: 0;
-    font-size: calc(12 * var(--p));
+    font-size: var(--ds-micro);
   }
 
   .primary,
@@ -823,7 +823,7 @@ span.sceneLayer {
 
   .featureLabel,
   .featureValue {
-    font-size: calc(10 * var(--p));
+    font-size: var(--ds-micro);
     line-height: 1.6 !important;
   }
 }

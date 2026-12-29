@@ -39,7 +39,7 @@
 }
 
 .side {
-  font-size: calc(18 * var(--u));
+  font-size: var(--ds-lead);
   line-height: 1.55;
   color: var(--pp-muted);
 }
@@ -56,7 +56,7 @@
   border: 0;
   border-radius: 999px;
   font-family: var(--tbb-font-button);
-  font-size: calc(14 * var(--u));
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-button);
   letter-spacing: 0.1em;
   line-height: 1;
@@ -97,7 +97,7 @@
 }
 
 .textLink {
-  font-size: calc(15 * var(--u));
+  font-size: var(--ds-small);
   font-weight: var(--tbb-font-weight-button);
   color: inherit;
   text-decoration: none;
@@ -151,7 +151,7 @@
 }
 
 .heroLead {
-  font-size: calc(22 * var(--u));
+  font-size: var(--ds-h3);
   line-height: 1.55;
   color: var(--pp-hero-lead);
   max-width: calc(520 * var(--u));
@@ -197,13 +197,13 @@
 
 .statValue {
   font-weight: var(--tbb-font-weight-heading);
-  font-size: calc(52 * var(--u));
+  font-size: var(--ds-h1);
   line-height: 1;
   text-transform: uppercase;
 }
 
 .statLabel {
-  font-size: calc(17 * var(--u));
+  font-size: var(--ds-text);
   line-height: normal;
   color: var(--pp-muted);
 }
@@ -230,7 +230,7 @@
 .tileName {
   display: block;
   margin-top: 8px;
-  font-size: 14px;
+  font-size: var(--ds-caption);
   font-weight: 600;
   line-height: 1.3;
 }
@@ -258,13 +258,13 @@
 
 .kitTitle {
   font-weight: var(--tbb-font-weight-subheading);
-  font-size: calc(32 * var(--u));
+  font-size: var(--ds-h2);
   line-height: 1;
   text-transform: uppercase;
 }
 
 .kitText {
-  font-size: calc(16 * var(--u));
+  font-size: var(--ds-text);
   line-height: 1.5;
   color: var(--pp-on-ink);
 }
@@ -290,7 +290,7 @@
 }
 
 .stepLabel {
-  font-size: calc(15 * var(--u));
+  font-size: var(--ds-small);
   font-weight: var(--tbb-font-weight-subheading);
   line-height: normal;
   color: var(--pp-muted);
@@ -298,7 +298,7 @@
 
 .stepValue {
   font-weight: var(--tbb-font-weight-heading);
-  font-size: calc(40 * var(--u));
+  font-size: var(--ds-h1);
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
@@ -329,7 +329,7 @@
 
 .flavourName {
   font-weight: var(--tbb-font-weight-subheading);
-  font-size: calc(28 * var(--u));
+  font-size: var(--ds-h2);
   line-height: 1;
   text-transform: uppercase;
 }
@@ -346,7 +346,7 @@
 
 .ownFlavourTitle {
   font-weight: var(--tbb-font-weight-subheading);
-  font-size: calc(24 * var(--u));
+  font-size: var(--ds-h2);
   line-height: 1;
   text-transform: uppercase;
 }
@@ -369,7 +369,7 @@
   align-items: center;
   background: transparent;
   font-family: var(--tbb-font-button);
-  font-size: 14px;
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-button);
   white-space: nowrap;
   color: var(--pp-muted);
@@ -395,18 +395,18 @@
 }
 
 .infoTitle {
-  font-size: calc(18 * var(--u));
+  font-size: var(--ds-lead);
   font-weight: var(--tbb-font-weight-subheading);
   line-height: normal;
 }
 
 .infoText {
-  font-size: calc(16 * var(--u));
+  font-size: var(--ds-text);
   line-height: 1.5;
 }
 
 .infoMobile {
-  font-size: 14px;
+  font-size: var(--ds-caption);
   line-height: 1.5;
 }
 
@@ -423,20 +423,20 @@
 
 .shelfValue {
   font-weight: var(--tbb-font-weight-heading);
-  font-size: calc(40 * var(--u));
+  font-size: var(--ds-h1);
   line-height: 1;
   text-transform: uppercase;
 }
 
 .shelfText {
-  font-size: calc(16 * var(--u));
+  font-size: var(--ds-text);
   line-height: 1.55;
   color: var(--pp-on-ink);
 }
 
 .shelfCerts {
   margin-top: auto !important;
-  font-size: calc(14 * var(--u));
+  font-size: var(--ds-caption);
   line-height: 1.4;
   color: var(--pp-on-ink);
 }
@@ -489,7 +489,7 @@
   align-items: center;
   gap: calc(16 * var(--u));
   padding: calc(26 * var(--u)) 0;
-  font-size: calc(20 * var(--u));
+  font-size: var(--ds-h3);
   font-weight: var(--tbb-font-weight-subheading);
   line-height: normal;
   touch-action: manipulation;
@@ -518,7 +518,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(18 * var(--u));
+  font-size: var(--ds-lead);
   font-weight: 400;
   transition: transform var(--tbb-dur-fast) var(--tbb-ease);
 }
@@ -529,7 +529,7 @@
 
 .faqAnswer {
   padding: 0 calc(48 * var(--u)) calc(26 * var(--u)) 0;
-  font-size: calc(17 * var(--u));
+  font-size: var(--ds-text);
   line-height: 1.55;
   color: var(--pp-muted);
 }
@@ -555,22 +555,22 @@
   }
 
   .title {
-    font-size: 36px;
+    font-size: var(--ds-h1);
   }
 
   .side {
-    font-size: 14px;
+    font-size: var(--ds-caption);
   }
 
   .button {
     height: 56px;
     width: 100%;
     padding: 0 24px;
-    font-size: 14px;
+    font-size: var(--ds-caption);
   }
 
   .textLink {
-    font-size: 15px;
+    font-size: var(--ds-small);
   }
 
   .section {
@@ -606,11 +606,11 @@
   }
 
   .heroTitle {
-    font-size: 60px;
+    font-size: var(--ds-h1);
   }
 
   .heroLead {
-    font-size: 16px;
+    font-size: var(--ds-text);
   }
 
   .heroActions {
@@ -630,12 +630,12 @@
   }
 
   .statValue {
-    font-size: 22px;
+    font-size: var(--ds-h3);
     line-height: 1.05;
   }
 
   .statLabel {
-    font-size: 13px;
+    font-size: var(--ds-caption);
     line-height: 1.4;
   }
 
@@ -686,7 +686,7 @@
   }
 
   .stepLabel {
-    font-size: 15px;
+    font-size: var(--ds-small);
     color: inherit;
   }
 
@@ -695,7 +695,7 @@
   }
 
   .stepValue {
-    font-size: 22px;
+    font-size: var(--ds-h3);
     line-height: normal;
   }
 
@@ -711,7 +711,7 @@
   }
 
   .flavourName {
-    font-size: 16px;
+    font-size: var(--ds-text);
     line-height: 1.05;
   }
 
@@ -724,18 +724,18 @@
   .shelf {
     padding: 20px;
     gap: 0;
-    font-size: 14px;
+    font-size: var(--ds-caption);
     line-height: 1.5;
   }
 
   .shelfValue {
-    font-size: 20px;
+    font-size: var(--ds-h3);
     line-height: 1.5;
     text-transform: none;
   }
 
   .shelfText {
-    font-size: 14px;
+    font-size: var(--ds-caption);
     line-height: 1.5;
     color: inherit;
   }
@@ -786,7 +786,7 @@
     align-items: flex-start;
     gap: 12px;
     padding: 18px 0;
-    font-size: 16px;
+    font-size: var(--ds-text);
   }
 
   .faqPlus {
@@ -795,12 +795,12 @@
     min-width: 0;
     min-height: 0;
     background: none;
-    font-size: 16px;
+    font-size: var(--ds-text);
   }
 
   .faqAnswer {
     padding: 0 0 18px;
-    font-size: 14px;
+    font-size: var(--ds-caption);
   }
 
   .faqMobileCta {
@@ -819,17 +819,17 @@ html :global(.tbb) .page .title { text-transform: none !important; font-weight: 
 .page .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ds-line); border-bottom: 1px solid var(--ds-line); }
 .page .stat { background: none; border-radius: 0; padding: 28px 20px 28px 0; }
 .page .stat + .stat { padding-left: 20px; border-left: 1px solid var(--ds-line); }
-.page .statValue { font-size: clamp(26px, 2.4vw, 40px); font-weight: 700; overflow-wrap: anywhere; }
-.page .statLabel { font-size: 15px; }
+.page .statValue { font-size: var(--ds-h1); font-weight: 700; overflow-wrap: anywhere; }
+.page .statLabel { font-size: var(--ds-small); }
 /* Preparation: the same strip, the cup is not a black card. */
 .page .steps { gap: 0; border-top: 1px solid currentColor; }
 .page .step, .page .stepDark { background: none; color: var(--pp-ink); border-radius: 0; padding: 24px 20px 0 0; }
 .page .stepDark .stepLabel { color: var(--pp-muted); }
-.page .stepValue { font-size: clamp(28px, 2.6vw, 44px); font-weight: 700; }
+.page .stepValue { font-size: var(--ds-h1); font-weight: 700; }
 .page .info, .page .shelf { background: none !important; color: var(--pp-ink); border-radius: 0; padding: 24px 0; border-top: 1px solid var(--ds-line); }
 .page .info :is(span) { color: inherit !important; }
 .page .infoTitle { font-weight: 700; }
-.page .shelfValue { font-size: 44px; font-weight: 700; }
+.page .shelfValue { font-size: var(--ds-h1); font-weight: 700; }
 .page .shelfText, .page .shelfCerts, .page .shelf .textLink { color: var(--pp-muted); }
 @media (max-width: 1023px) {
   .page .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -855,7 +855,7 @@ html :global(.tbb) .page .title { text-transform: none !important; font-weight: 
 /* V2: every line page is white; cream only for alternating sections. */
 .page { background: var(--ds-white) !important; }
 
-.textLinks { margin-top: 24px; font-size: 16px; line-height: 1.6; }
+.textLinks { margin-top: 24px; font-size: var(--ds-text); line-height: 1.6; }
 .textLinks a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Frosted cards (line and product pages) */

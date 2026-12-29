@@ -2,23 +2,23 @@
 .people, .apply { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 64px; padding: var(--gap) var(--ds-page-pad) 0; }
 .people > div, .apply > div { display: grid; align-content: start; justify-items: start; gap: 16px; }
 .people dl { display: grid; gap: 24px; margin: 0; }
-.people dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 24px; font-size: 16px; line-height: 1.5; }
+.people dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 24px; font-size: var(--ds-text); line-height: 1.5; }
 .people dt { font-weight: 700; }
 .people dd { margin: 0; }
 html .page .share { min-height: 52px; padding: 0 28px; border: 1.5px solid #000; border-radius: 999px; background: transparent; color: #0e0e0e; font: 600 15px/1.2 var(--ds-font); letter-spacing: 0; text-transform: none; cursor: pointer; }
 html .page .share:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
-html :global(.tbb) .page .note { font-size: 16px; }
+html :global(.tbb) .page .note { font-size: var(--ds-text); }
 .note:empty { display: none; }
 
 .steps { margin-top: var(--gap); }
 .steps ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 .page .tiers { padding-top: var(--gap); }
-.tiers ul { display: grid; gap: 8px; margin: 8px 0 0; padding-inline-start: 20px; list-style-type: "- "; font-size: 16px; line-height: 1.45; }
+.tiers ul { display: grid; gap: 8px; margin: 8px 0 0; padding-inline-start: 20px; list-style-type: "- "; font-size: var(--ds-text); line-height: 1.45; }
 
 .lines { padding: 0 var(--ds-page-pad); }
 .lines ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; margin: 32px 0 16px; padding: 0; list-style: none; }
-html :global(.tbb) .lines li a { display: grid; justify-items: center; gap: 10px; padding: 20px 12px; border-radius: 24px; background: #fff; color: #0e0e0e; font-size: 16px; font-weight: 600; text-decoration: none; }
+html :global(.tbb) .lines li a { display: grid; justify-items: center; gap: 10px; padding: 20px 12px; border-radius: 24px; background: #fff; color: #0e0e0e; font-size: var(--ds-text); font-weight: 600; text-decoration: none; }
 .lines img { width: 100%; height: 120px; object-fit: contain; }
 
 .apply { padding-bottom: 24px; scroll-margin-top: 40px; }
@@ -26,17 +26,17 @@ html :global(.tbb) .lines li a { display: grid; justify-items: center; gap: 10px
 .contact img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
 .contact p { display: grid; }
 .contact a { color: #0e0e0e; }
-html :global(.tbb) .page .kit { color: var(--soft); font-size: 16px; }
+html :global(.tbb) .page .kit { color: var(--soft); font-size: var(--ds-text); }
 .kit a { color: #0e0e0e; }
 .apply form { padding: 40px; border-radius: 24px; background: #fff; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.fields label { display: grid; align-content: start; gap: 8px; min-width: 0; font-size: 16px; }
+.fields label { display: grid; align-content: start; gap: 8px; min-width: 0; font-size: var(--ds-text); }
 .fields .full { grid-column: 1 / -1; }
 .fields :is(input[type="text"], input[type="email"], input[type="tel"], textarea) { width: 100%; box-sizing: border-box; min-height: 48px; padding: 11px 16px; border: 1px solid #8b8683; border-radius: 16px; background: #fff; color: #0e0e0e; font: inherit; }
 .fields :is(input, textarea):focus-visible { outline: 3px solid #000; outline-offset: 2px; }
-.fields summary { padding: 8px 0; font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.fields summary { padding: 8px 0; font-size: var(--ds-text); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .fields fieldset { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 12px 0 20px; padding: 0; border: 0; }
-.fields legend { margin-bottom: 8px; font-size: 16px; }
+.fields legend { margin-bottom: 8px; font-size: var(--ds-text); }
 .fields fieldset label, .fields .consent { display: flex; align-items: center; gap: 10px; min-height: 32px; }
 .fields :is(input[type="radio"], input[type="checkbox"]) { width: 20px; height: 20px; flex: none; accent-color: #000; }
 .error { color: #bb1720; }
@@ -52,6 +52,6 @@ html :global(.tbb) .page .kit { color: var(--soft); font-size: 16px; }
 }
 
 /* The proof under the lead: one plain sentence, no number strip. */
-html :global(.tbb) .proof { max-width: 560px; margin: 0 !important; color: var(--soft); font-size: 16px; line-height: 1.5; }
+html :global(.tbb) .proof { max-width: 560px; margin: 0 !important; color: var(--soft); font-size: var(--ds-text); line-height: 1.5; }
 .fit > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 1099px) { .fit > div { grid-template-columns: minmax(0, 1fr); } }

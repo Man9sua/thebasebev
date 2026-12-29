@@ -26,6 +26,13 @@ and `--tbb-font-display` aliases remain for compatibility. Prices, statistics an
 functional metadata can keep their existing emphasis; they do not become large
 display headings just because their element is a label.
 
+## Sizes
+
+Sizes come from the eight roles in `src/styles/design-system.css` (`--ds-micro` to
+`--ds-h1`, fluid from a 375 px phone to a 1440 px laptop). A component uses a role,
+never a px or rem value; `tests/type-scale.test.ts` enforces it. See
+`docs/design-system.md` for the table.
+
 ## Applying the roles
 
 On 26 December 2026 the CEO chose, after a side-by-side comparison, to set page H1s and the home hero in
@@ -40,7 +47,7 @@ reference casing.
 
 - Use the named family and weight tokens in the owning CSS module. Do not add
   Roboto, Jost, Montserrat, Georgia or a system font as a page-specific substitute.
-- Preserve the component's responsive sizes, line height,
+- Preserve the component's size role, line height,
   content hierarchy and heading tags unless a design change explicitly requests
   different values. The font contract does not flatten all text to one size.
 - Native controls inherit the shared family; a CTA or interactive text control

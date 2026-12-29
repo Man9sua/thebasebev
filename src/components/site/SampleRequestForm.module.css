@@ -12,7 +12,7 @@
 .title {
   margin: 0;
   font-family: var(--tbb-font-heading);
-  font-size: clamp(1.5rem, 2vw, 1.75rem);
+  font-size: var(--ds-h2);
   font-weight: var(--tbb-font-weight-heading) !important;
   line-height: 1 !important;
   text-transform: uppercase;
@@ -37,7 +37,7 @@
 .field {
   display: grid;
   gap: 0.375rem;
-  font-size: 0.9375rem;
+  font-size: var(--ds-small);
   color: var(--tbb-rd-body);
 }
 
@@ -67,7 +67,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.625rem;
-  font-size: 0.9375rem;
+  font-size: var(--ds-small);
   color: var(--tbb-rd-body);
 }
 
@@ -80,7 +80,7 @@
 
 .error {
   color: var(--tbb-rd-red, #e3141b);
-  font-size: 0.9375rem;
+  font-size: var(--ds-small);
 }
 
 .submit {
@@ -91,7 +91,7 @@
 }
 
 .success {
-  font-size: 1rem;
+  font-size: var(--ds-text);
   color: var(--tbb-rd-ink);
 }
 
@@ -103,7 +103,7 @@
 
 .linesLegend {
   padding: 0 0 0.75rem;
-  font-size: 0.9375rem;
+  font-size: var(--ds-small);
   font-weight: var(--tbb-font-weight-ui-strong, 600);
 }
 
@@ -122,7 +122,7 @@
   border-radius: 999px;
   background: transparent;
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: var(--ds-small);
   color: inherit;
   cursor: pointer;
 }
@@ -146,7 +146,7 @@
 }
 
 .whatsapp {
-  font-size: 0.9375rem;
+  font-size: var(--ds-small);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -154,7 +154,7 @@
 .next {
   margin: 0;
   max-width: 48ch;
-  font-size: 0.9375rem;
+  font-size: var(--ds-small);
   color: var(--ds-muted, rgb(0 0 0 / 0.62));
 }
 
@@ -171,7 +171,7 @@
 .more summary {
   width: fit-content;
   color: var(--tbb-rd-body);
-  font-size: 0.9375rem;
+  font-size: var(--ds-small);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;

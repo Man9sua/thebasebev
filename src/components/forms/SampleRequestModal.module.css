@@ -55,7 +55,7 @@
 }
 
 .step {
-  font-size: 15px;
+  font-size: var(--ds-small);
   font-weight: var(--tbb-font-weight-subheading);
   color: #4b4340;
 }
@@ -132,14 +132,14 @@
   margin: 0;
   font-family: var(--tbb-font-heading);
   font-weight: var(--tbb-font-weight-heading) !important;
-  font-size: clamp(36px, 4vw, 52px);
+  font-size: var(--ds-h1);
   line-height: 0.9 !important;
   letter-spacing: -0.02em !important;
   text-transform: uppercase;
 }
 
 .panel .lead {
-  font-size: 16px;
+  font-size: var(--ds-text);
   line-height: 1.55 !important;
   color: var(--ds-muted);
 }
@@ -167,12 +167,12 @@
 }
 
 .groupTitle {
-  font-size: 17px;
+  font-size: var(--ds-text);
   font-weight: var(--tbb-font-weight-subheading);
 }
 
 .count {
-  font-size: 14px;
+  font-size: var(--ds-caption);
   color: #4b4340;
 }
 
@@ -199,7 +199,7 @@
   background: #fff;
   color: #0e0e0e;
   font-family: var(--tbb-font-button);
-  font-size: 14px;
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-button);
   white-space: nowrap;
   cursor: pointer;
@@ -237,7 +237,7 @@
 }
 
 .productName {
-  font-size: 16px;
+  font-size: var(--ds-text);
   font-weight: var(--tbb-font-weight-subheading);
 }
 
@@ -278,7 +278,7 @@
   background: transparent;
   color: #0e0e0e;
   font-family: var(--tbb-font-button);
-  font-size: 14px;
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-button);
   cursor: pointer;
   transition: background-color var(--tbb-dur-fast) var(--tbb-ease);
@@ -303,7 +303,7 @@
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e0e0e' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center / 18px;
   color: #0e0e0e;
   font-family: inherit;
-  font-size: 16px;
+  font-size: var(--ds-text);
   appearance: none;
   cursor: pointer;
   outline: 0;
@@ -345,7 +345,7 @@
 }
 
 .label {
-  font-size: 14px;
+  font-size: var(--ds-caption);
   font-weight: 600;
   color: var(--ds-muted);
 }
@@ -359,7 +359,7 @@
   background: #fff;
   color: #0e0e0e;
   font-family: inherit;
-  font-size: 16px;
+  font-size: var(--ds-text);
   outline: 0;
 }
 
@@ -385,7 +385,7 @@
 }
 
 .error {
-  font-size: 13px;
+  font-size: var(--ds-caption);
   font-weight: 600;
   color: #e3141b;
 }
@@ -407,7 +407,7 @@
   background: #e3141b;
   color: #fff;
   font-family: var(--tbb-font-button);
-  font-size: 14px;
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-button);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -425,7 +425,7 @@
 }
 
 .legal {
-  font-size: 13px;
+  font-size: var(--ds-caption);
   line-height: 1.5;
   color: #868686;
 }
@@ -469,11 +469,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: var(--ds-h2);
 }
 
 .panel .thanks {
-  font-size: 17px;
+  font-size: var(--ds-text);
   line-height: 1.6 !important;
   color: var(--ds-muted);
 }
@@ -488,13 +488,13 @@
 }
 
 .summaryLabel {
-  font-size: 14px;
+  font-size: var(--ds-caption);
   font-weight: 600;
   color: #4b4340;
 }
 
 .summaryValue {
-  font-size: 18px;
+  font-size: var(--ds-lead);
   font-weight: var(--tbb-font-weight-subheading);
   line-height: 1.35;
 }
@@ -508,7 +508,7 @@
   background: #0e0e0e;
   color: #fff;
   font-family: var(--tbb-font-button);
-  font-size: 14px;
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-button);
   letter-spacing: 0.1em;
   text-transform: uppercase;

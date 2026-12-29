@@ -21,7 +21,7 @@
 .badge {
   color: var(--ds-ink);
   font-family: var(--tbb-font-body);
-  font-size: 1rem;
+  font-size: var(--ds-text);
   font-weight: 700;
   line-height: 1.3;
 }
@@ -45,7 +45,7 @@
   margin: 0 !important;
   color: var(--tbb-rd-body-soft);
   font-family: var(--tbb-font-body);
-  font-size: 1rem;
+  font-size: var(--ds-text);
   line-height: 1.5;
 }
 
@@ -70,7 +70,7 @@
   border-radius: 100px;
   color: var(--tbb-rd-ink);
   font-family: var(--tbb-font-body);
-  font-size: 0.875rem;
+  font-size: var(--ds-caption);
   font-weight: var(--tbb-font-weight-medium);
   text-decoration: none;
   transition:
@@ -87,7 +87,7 @@
   max-width: 70ch;
   padding-top: clamp(2rem, 4vw, 3rem);
   font-family: var(--tbb-font-body);
-  font-size: clamp(1rem, 1.2vw, 1.0625rem);
+  font-size: var(--ds-text);
   font-weight: var(--tbb-font-weight-body);
   line-height: 1.7;
 }
@@ -95,7 +95,7 @@
 .intro {
   margin: 0 !important;
   color: var(--tbb-rd-body);
-  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  font-size: var(--ds-h3);
   line-height: 1.6;
 }
 
@@ -107,7 +107,7 @@
 .sectionTitle {
   margin: 0 0 1rem !important;
   font-family: var(--tbb-font-heading);
-  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-size: var(--ds-h2);
   font-weight: var(--tbb-font-weight-heading);
   line-height: 1.05 !important;
   letter-spacing: -0.01em;
@@ -161,7 +161,7 @@
   border-radius: var(--tbb-card-radius);
   background: var(--tbb-rd-paper);
   color: var(--tbb-rd-body);
-  font-size: 0.9375rem;
+  font-size: var(--ds-small);
   line-height: 1.55;
 }
 
@@ -175,7 +175,7 @@
 .contactName {
   margin: 0 0 1rem !important;
   font-family: var(--tbb-font-heading);
-  font-size: 1.25rem;
+  font-size: var(--ds-h3);
   font-weight: var(--tbb-font-weight-subheading);
   line-height: 1.2;
 }
