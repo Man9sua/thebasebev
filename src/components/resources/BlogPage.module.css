@@ -997,3 +997,49 @@ html :global(.tbb) .post h2, html :global(.tbb) .post[data-variant="wide"] h2, h
 
 /* Frosted cards */
 .post { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }
+
+/* Cards like the recipe page: one card, the photo flush at the top, the title,
+   then one quiet line with the drink line and the date. No cut-off excerpt on
+   drink cards: the photo and the title say what the drink is. */
+.post, .post[data-variant="featured"], .post[data-variant="wide"] {
+  overflow: hidden;
+  border-radius: 1rem;
+}
+.post .art, .post[data-variant="featured"] .art, .post[data-variant="wide"] .art {
+  aspect-ratio: 4 / 5;
+  border-radius: 0;
+}
+@media (hover: hover) { .post:hover .art { transform: none; } .post:hover { transform: translateY(-2px); } }
+.post .postBody, .post[data-variant="featured"] .postBody, .post[data-variant="wide"] .postBody {
+  gap: 0.5rem;
+  padding: 0.875rem 1rem 1rem;
+}
+html :global(.tbb) .post h2, html :global(.tbb) .post[data-variant="wide"] h2, html :global(.tbb) .post[data-variant="featured"] h2 {
+  margin: 0 !important;
+  font-size: var(--ds-text) !important;
+  font-weight: 600;
+  line-height: 1.3 !important;
+}
+.post .postMeta { margin-top: auto; padding-top: 0.25rem; }
+.post .postMeta > span:first-child {
+  font-family: inherit;
+  font-size: var(--ds-caption);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--shelf-muted);
+}
+.post .newTag { align-self: flex-start; }
+.post .excerpt, .post[data-variant="featured"] .excerpt, .post[data-variant="wide"] .excerpt {
+  margin-top: 0;
+  font-size: var(--ds-small);
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.feed .grid:has(.post[data-blog-section="drinks"]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 74.9375rem) { .feed .grid:has(.post[data-blog-section="drinks"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 62rem) { .feed .grid:has(.post[data-blog-section="drinks"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 47.9375rem) {
+  .feed .grid:has(.post[data-blog-section="drinks"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .post .postBody { padding: 0.625rem 0.75rem 0.75rem; }
+}

@@ -64,14 +64,13 @@ function PostCard({ post, eager, variant = "regular" }: { post: BlogCard; eager:
         </span>
       )}
       <span className={styles.postBody}>
+        {variant === "featured" ? <span className={styles.newTag}>New</span> : null}
+        <h2>{post.title}</h2>
+        {post.section === "drinks" ? null : <span className={styles.excerpt}>{brandCase(post.excerpt)}</span>}
         <span className={styles.postMeta}>
-          {variant === "featured" ? <span className={styles.newTag}>New</span> : null}
           <span>{post.label}</span>
           <time dateTime={post.published}>{displayDate(post.published)}</time>
         </span>
-        <h2>{post.title}</h2>
-        <span className={styles.excerpt}>{brandCase(post.excerpt)}</span>
-        <span className={styles.readTime}><span className={styles.readMark} aria-hidden="true" />{post.readingMinutes} min<span className={styles.readKind}>{post.section === "drinks" ? "Recipe" : "Article"}</span></span>
       </span>
     </Link>
   );
