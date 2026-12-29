@@ -1,11 +1,11 @@
-// Transactional email through Zoho ZeptoMail (domain thebasebev.com, verified Dec 2026).
+// Transactional email through Zoho CPaaS, formerly ZeptoMail (domain thebasebev.com, verified Dec 2026).
 // From orders@, replies go to sales@ so a customer's answer reaches the team.
 
 export type MailConfig = { token: string; from?: string; replyTo?: string };
 
 export async function sendMail(config: MailConfig, to: string, subject: string, text: string, html: string) {
   if (!config.token) throw new Error("MAIL_NOT_CONFIGURED");
-  const response = await fetch("https://api.zeptomail.com/v1.1/email", {
+  const response = await fetch("https://cpaas.zoho.com/v1.1/email", {
     method: "POST",
     signal: AbortSignal.timeout(8_000),
     headers: { Accept: "application/json", "Content-Type": "application/json", Authorization: config.token.startsWith("Zoho-enczapikey ") ? config.token : `Zoho-enczapikey ${config.token}` },
