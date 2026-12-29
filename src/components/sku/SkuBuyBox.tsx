@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { useCountryCode } from "@/components/site/useCountryCode";
 import { getFirstTouchAttribution } from "@/components/forms/first-touch";
@@ -53,6 +53,28 @@ export function SkuBuyBox(props: Props) {
   // The desk that answers this country: ours in Dubai, the export desk, or the local distributor.
   const desk = marketContacts(country);
   const pallet = isPallet(props.line, quantity);
+  // Mobile First: once the buy buttons scroll away, the same action stays under the thumb.
+  const actions = useRef<HTMLDivElement>(null);
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    const node = actions.current;
+    if (!node) return;
+    // A scroll check, not an IntersectionObserver: a fast fling from below the fold to above it never "intersects".
+    let frame = 0;
+    const check = () => { frame = 0; setAway(node.getBoundingClientRect().bottom < 0); };
+    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(check); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    check();
+    return () => { window.removeEventListener("scroll", onScroll); if (frame) window.cancelAnimationFrame(frame); };
+  }, []);
+  const add = () => {
+    const ok = addCartItem(props.line, props.flavour, quantity);
+    setAdded(ok);
+    if (ok) {
+      trackAddToCart({ line: props.line, flavour: props.flavour, name: props.name, quantity, source: "sku_page" });
+      window.dispatchEvent(new CustomEvent(CART_ADDED_EVENT, { detail: { slug: props.line, flavor: props.flavour, name: props.name } }));
+    }
+  };
   const ask = () => {
     trackEvent("whatsapp_click", { item_id: props.sku ?? `${props.line}/${props.flavour}`, page_path: props.path });
     window.open(`${desk.whatsapp.href}?text=${encodeURIComponent(pallet ? palletMessage(props.name, quantity, `/${country.toLowerCase()}${props.path}`) : whatsAppText(props, quantity, country))}`, "_blank", "noopener,noreferrer");
@@ -89,20 +111,9 @@ export function SkuBuyBox(props: Props) {
         {inShop && <AmountTotal line={props.line} flavour={props.flavour} quantity={quantity} />}
       </div>
 
-      <div className={styles.actions}>
+      <div className={styles.actions} ref={actions}>
         {inShop && !pallet ? (
-          <button
-            type="button"
-            className={styles.primary}
-            onClick={() => {
-              const ok = addCartItem(props.line, props.flavour, quantity);
-              setAdded(ok);
-              if (ok) {
-                trackAddToCart({ line: props.line, flavour: props.flavour, name: props.name, quantity, source: "sku_page" });
-                window.dispatchEvent(new CustomEvent(CART_ADDED_EVENT, { detail: { slug: props.line, flavor: props.flavour, name: props.name } }));
-              }
-            }}
-          >
+          <button type="button" className={styles.primary} onClick={add}>
             {added ? "Added to cart" : "Add to cart"}
           </button>
         ) : (
@@ -117,6 +128,13 @@ export function SkuBuyBox(props: Props) {
           <SiteLink href="/checkout?country=AE">Go to checkout</SiteLink>
         </p>
       )}
+      <div className={styles.stickyBuy} data-visible={away || undefined} aria-hidden={!away}>
+        <p><span>{props.name}{quantity > 1 ? ` × ${quantity}` : ""}</span>{props.price && <strong>{props.price}</strong>}</p>
+        {inShop && !pallet
+          ? (added ? <SiteLink className="ds-btn-primary" href="/checkout?country=AE" tabIndex={away ? 0 : -1}>Checkout</SiteLink>
+            : <button type="button" className="ds-btn-primary" onClick={add} tabIndex={away ? 0 : -1}>Add to cart</button>)
+          : <button type="button" className="ds-btn-primary" onClick={ask} tabIndex={away ? 0 : -1}>{pallet ? "Get a pallet price" : props.price ? "Order on WhatsApp" : "Get price on WhatsApp"}</button>}
+      </div>
     </div>
   );
 }
