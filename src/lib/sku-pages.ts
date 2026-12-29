@@ -222,7 +222,7 @@ export function skuPageFor(line: string, flavour: string) {
 
 // "Often bought with": three priced SKUs from other lines, spread across the catalogue.
 export function pairedSkuPages(page: SkuPage, count = 3) {
-  const others = SKU_PAGES.filter((item) => item.content.line !== page.content.line && item.unitAmount !== null);
+  const others = SKU_PAGES.filter((item) => item.content.line !== page.content.line && item.unitAmount !== null && item.sellable);
   const lines = [...new Set(others.map((item) => item.content.line))];
   const start = [...page.content.id].reduce((sum, char) => sum + char.charCodeAt(0), 0) % Math.max(1, lines.length);
   const picked: SkuPage[] = [];

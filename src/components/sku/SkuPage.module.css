@@ -507,7 +507,10 @@
     padding-inline: var(--sku-gutter);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
+
+  .gallery::-webkit-scrollbar { display: none; }
 
   .frame {
     flex: 0 0 82%;
@@ -522,6 +525,8 @@
   .numbers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .numbers > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 
   .recipes,
   .paired {
