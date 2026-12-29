@@ -4,6 +4,7 @@ import { getShopQuote, getShopUnitAmount, lineInclVat, SHOP_PAYMENT_PRICING, uae
 import { combineShopBaskets } from "../src/lib/shop-basket";
 import { UAE_DELIVERY_FEE_INCL_FILS, UAE_DELIVERY_FEE_LABEL } from "../src/lib/uae-terms";
 import priceList from "../src/data/shop-prices.json";
+import { getShopProduct } from "../src/data/shop";
 
 const variant = (unitAmount: number) => ({ slug: "milkshake", flavor: "Vanilla", sku: "MS-001-f500", unitAmount, packGrams: 500, sampleWeightGrams: 50 });
 const pricing = (unitAmount: number): ShopPaymentPricing => ({ ...SHOP_PAYMENT_PRICING, variants: [variant(unitAmount)] });
@@ -112,4 +113,11 @@ test("a line on screen is the line that is charged, so the lines add up to Produ
     assert.equal(lines, quoted.subtotalIncl);
     assert.equal(lines + quoted.shippingIncl!, quoted.total);
   }
+});
+
+test("every priced flavour can go into the cart", () => {
+  const atHome = getShopProduct("at-home")!;
+  assert.ok(atHome.flavors.includes("Matcha Pink Sticks"));
+  assert.ok(atHome.flavors.includes("Chai Karak Sticks"));
+  assert.ok(!atHome.flavors.includes("Chocolate Mocha Sticks"), "no price, no cart");
 });
