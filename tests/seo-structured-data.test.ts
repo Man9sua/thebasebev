@@ -10,12 +10,16 @@ test("a product without a price publishes no Product markup at all", () => {
   assert.equal(productSchema({ name: "Electrolyte", description: "Drink mix", path: "/electrolyte", price: null }), null);
 });
 
+test("a priced product without its own photo publishes no Product markup", () => {
+  assert.equal(productSchema({ name: "Syrup Vanilla 500 g", description: "Syrup", path: "/sugar-syrup/x", price: { min: 2150, max: 2150 } }), null);
+});
+
 test("priced products publish the price the page shows, VAT included", () => {
-  const single = JSON.parse(productSchema({ name: "Milkshake", description: "Drink mix", path: "/milkshake", price: { min: 4538, max: 4538 } })!);
+  const single = JSON.parse(productSchema({ name: "Milkshake", description: "Drink mix", path: "/milkshake", image: "/m.webp", price: { min: 4538, max: 4538 } })!);
   assert.equal(single.offers["@type"], "Offer");
   assert.equal(single.offers.price, "47.65");
   assert.equal(single.offers.priceSpecification.valueAddedTaxIncluded, true);
-  const range = JSON.parse(productSchema({ name: "Matcha", description: "Drink mix", path: "/matcha", sku: "matcha", price: { min: 3081, max: 4538 } })!);
+  const range = JSON.parse(productSchema({ name: "Matcha", description: "Drink mix", path: "/matcha", image: "/m.webp", sku: "matcha", price: { min: 3081, max: 4538 } })!);
   assert.equal(range.manufacturer["@id"], "https://thebasebev.com/#organization");
   assert.equal(range.url, "https://thebasebev.com/ae/matcha");
   assert.equal(range.offers["@type"], "AggregateOffer");

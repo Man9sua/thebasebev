@@ -595,7 +595,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Cordial powder for lemonades and mocktails: 10 flavours with Mojito and Red Rose Lemon, 15 g a glass, from AED 1.02. Free samples.",
   },
   "/sugar-syrup": {
-    title: "Sugar Syrup Powder for Cafés UAE | The Base",
+    title: "Syrup Powder UAE: Sugar Syrup for Coffee & Drinks | The Base",
     description: "Flavoured sugar syrup in powder: 6 flavours with vanilla and hazelnut, 5 g a drink, 100 drinks from a 500 g pack, from AED 0.18 a drink.",
   },
   "/vending": {
@@ -654,11 +654,11 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Frappe powder for cafés in the UAE: 19 flavours with Dubai Chocolate and No Added Sugar, 35 g a cup, from AED 2.50 a cup. Free samples.",
   },
   "/matcha": {
-    title: "Matcha Powder Wholesale Dubai & UAE for Cafés | The Base",
-    description: "Wholesale matcha powder for cafés in the UAE: pure matcha AED 187.86 for 500 g, 3 g a cup, plus 8 latte flavours and 100 g tins. Free samples.",
+    title: "Matcha Powder UAE: Pure Matcha & Latte Mix | The Base",
+    description: "Matcha powder in the UAE: pure matcha AED 187.86 for 500 g, 3 g a cup, 8 latte flavours and 100 g tins. Delivered across the UAE, free samples.",
   },
   "/chocolate": {
-    title: "Chocolate Powder & Hot Cocoa Mix UAE | The Base",
+    title: "Hot Chocolate Powder & Chocolate Drink Mix UAE | The Base",
     description: "Hot chocolate powder and hot cocoa mix for cafés in the UAE: Classic, No Added Sugar and 16 more flavours. 14 cups from a 500 g pack, from AED 2.47 a cup.",
   },
   "/milkshake": {
@@ -666,7 +666,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Milkshake powder for cafés in the UAE: 16 flavours with Date and Cookies & Cream, 30 g for a 12 oz cup, no ice cream. Packs from AED 28.12.",
   },
   "/iced-tea": {
-    title: "Iced Tea Powder UAE for Cafés & Hotels | The Base",
+    title: "Iced Tea Powder UAE: Ice Tea Mix, 14 Flavours | The Base",
     description: "Iced tea powder for cafés in the UAE: 14 flavours with lemon and peach, 20 g a cup, no brewing, from AED 1.18 a cup. Free samples.",
   },
   "/chai-latte": {
