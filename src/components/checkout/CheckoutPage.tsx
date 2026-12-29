@@ -15,7 +15,8 @@ import { DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
 import { wholeBoxes } from "@/lib/carton";
 import { getShopProduct, SHOP_MAX_QUANTITY } from "@/data/shop";
 import { addCartItem, removeCartItem, setCartItemQuantity } from "@/lib/cart-store";
-import { rememberOrder } from "@/lib/last-order";
+import { lastRepeatableOrder, readOrdersRaw, rememberOrder } from "@/lib/last-order";
+import { RepeatOrder } from "@/components/quick-order/RepeatOrder";
 import { rememberPendingCheckout } from "@/lib/checkout-session";
 import { submitShopQuoteRequest } from "@/lib/shop-lead";
 import { formatShopMoney, withVat, lineInclVat, getShopQuote, getShopUnitAmount, getShopPackLabel, hasPayableVariants, SHOP_ORDER_PAYMENTS_READY, SHOP_PAYMENT_PRICING, uaeFreeDelivery } from "@/lib/shop-payment";
@@ -428,7 +429,9 @@ export function CheckoutPage() {
             {undoLine}
             <h2>Your basket is empty</h2>
             <p>Choose products, flavours and quantities in the shop.</p>
-            <SiteLink href={shopHref} className="ds-btn-primary">Go to shop</SiteLink>
+            {country === "AE" && <RepeatOrder cart={paidCart.items} ready={ready} />}
+            {/* One main button: when the last order can be repeated, that is the main action. */}
+            <SiteLink href={shopHref} className={country === "AE" && ready && lastRepeatableOrder(readOrdersRaw()) ? "ds-btn-secondary" : "ds-btn-primary"}>Go to shop</SiteLink>
           </section>
         ) : (
           <form id="checkout-form" className={styles.grid} onSubmit={submit} noValidate aria-busy={pending}>
