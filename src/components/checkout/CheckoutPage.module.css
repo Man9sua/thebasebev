@@ -177,3 +177,6 @@
 /* 44 px touch area on the small back arrow (Fitts's law). */
 .back { position: relative; }
 .back::after { content: ""; position: absolute; inset: -11px -8px; }
+
+/* Six short choices inside a card: wrap to two lines instead of a sideways strip cut at the card edge. */
+.wrapChips.wrapChips { flex-wrap: wrap !important; margin-inline: 0 !important; padding-inline: 0 !important; overflow: visible !important; }

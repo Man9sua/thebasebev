@@ -462,7 +462,7 @@ export function CheckoutPage() {
                 <h2 id="checkout-details-title">{needsContact ? "Business" : "Order details"}</h2>
                 <fieldset className={styles.chips}>
                   <legend>Business type <span className={styles.optional}>optional</span></legend>
-                  <div className="ds-chip-row">
+                  <div className={`ds-chip-row ${styles.wrapChips}`}>
                     {BUSINESS_TYPES.map(type => (
                       <button key={type} type="button" aria-pressed={fields.businessType === type} disabled={pending}
                         onClick={() => update("businessType", fields.businessType === type ? "" : type)}>{type}</button>
