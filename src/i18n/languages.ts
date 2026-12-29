@@ -23,6 +23,9 @@ export const LANGUAGES = [
   { code: "mn", name: "Монгол", dir: "ltr", locale: "mn-MN" },
   { code: "tk", name: "Türkmençe", dir: "ltr", locale: "tk-TM" },
   { code: "az", name: "Azərbaycanca", dir: "ltr", locale: "az-AZ" },
+  { code: "es", name: "Español", dir: "ltr", locale: "es-ES" },
+  { code: "pt", name: "Português", dir: "ltr", locale: "pt-BR" },
+  { code: "de", name: "Deutsch", dir: "ltr", locale: "de-DE" },
 ] as const;
 
 export type TranslatedLanguage = (typeof LANGUAGES)[number]["code"];

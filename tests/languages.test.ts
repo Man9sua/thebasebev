@@ -95,9 +95,12 @@ test("the browser language is offered only when English is not first", () => {
   assert.equal(preferredLanguage(["kk-KZ", "en"]), "kk");
   assert.equal(preferredLanguage(["tk-TM", "en"]), "tk");
   assert.equal(preferredLanguage(["az-AZ", "en"]), "az");
-  assert.equal(preferredLanguage(["de-DE", "ms-MY"]), "ms");
+  assert.equal(preferredLanguage(["es-ES", "en"]), "es");
+  assert.equal(preferredLanguage(["pt-BR", "en"]), "pt");
+  assert.equal(preferredLanguage(["de-DE", "en"]), "de");
+  assert.equal(preferredLanguage(["it-IT", "ms-MY"]), "ms");
   assert.equal(preferredLanguage(["fr-FR", "en"]), "fr");
-  assert.equal(preferredLanguage(["de-DE"]), null);
+  assert.equal(preferredLanguage(["it-IT"]), null);
 });
 
 // Found by testing on 25 Dec 2026: on the 404 page every language link in the
@@ -115,7 +118,7 @@ test("the language links of a missing page lead to a home page that exists", () 
 
   for (const address of ["/_not-found", "/ae/nope", "/ae/ja/nope", "/kz/nope"]) {
     const home = missingPageHome(address);
-    assert.equal(switchLanguage(home, "en"), home.replace(/\/(?:ar|ru|ms|fr|vi|th|ko|ja|kk|ky|uz|tg|mn|tk|az)$/, ""));
+    assert.equal(switchLanguage(home, "en"), home.replace(/\/(?:ar|ru|ms|fr|vi|th|ko|ja|kk|ky|uz|tg|mn|tk|az|es|pt|de)$/, ""));
     for (const { code } of LANGUAGES) assert.match(switchLanguage(home, code), new RegExp(`^/[a-z]{2}/${code}$`), `${address} in ${code}`);
   }
 });
