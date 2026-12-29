@@ -116,7 +116,7 @@ export function AccountPage() {
 
       {state.kind === "in" && (
         <>
-          <p className={styles.who}>{state.name ? `${state.name}, ` : ""}{state.email} <button type="button" className={styles.link} onClick={signOut}>Sign out</button></p>
+          <p className={styles.who}>Signed in as {state.email} <button type="button" className={styles.link} onClick={signOut}>Sign out</button></p>
 
           <section aria-labelledby="orders-title">
             <h2 id="orders-title">Orders</h2>

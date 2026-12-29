@@ -12,6 +12,14 @@ const ODOO_ORIGIN = "https://odoo.thebasebev.com";
 const byProduct = new Map(mapping.records.flatMap((row) => row.products ? [[row.products.id, { slug: row.slug, flavor: row.flavor }] as const] : []));
 const ids = (value: unknown) => Array.isArray(value) ? value.filter((id): id is number => Number.isSafeInteger(id)) : [];
 const many2one = (value: unknown) => Array.isArray(value) && Number.isSafeInteger(value[0]) ? { id: value[0] as number, name: String(value[1] ?? "") } : null;
+// Odoo product names arrive as "[MS-028-F50] MILKSHAKE - PEANUT BUTTER (SAMPLE)": drop the code, tame the capitals.
+export function productLabel(raw: string) {
+  let name = raw.replace(/^\[[^\]]*\]\s*/, "").trim();
+  const sample = /\(sample\)\s*$/i.test(name);
+  name = name.replace(/\s*\(sample\)\s*$/i, "").replace(/\s+-\s+/g, " ");
+  if (name === name.toUpperCase()) name = name.toLowerCase().replace(/(^|[\s(/])([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase());
+  return sample ? `${name}, sample` : name;
+}
 const day = (value: unknown) => typeof value === "string" && value ? value.slice(0, 10) : null;
 
 async function call(config: OdooPaymentConfig, model: string, method: string, body: Record<string, unknown>) {
@@ -52,7 +60,7 @@ export async function readAccount(config: OdooPaymentConfig, email: string): Pro
     if (!order) continue;
     const product = byProduct.get(many2one(line.product_id)?.id ?? -1);
     const list = linesByOrder.get(order) ?? [];
-    list.push({ name: String(many2one(line.product_id)?.name || line.name || "").split("\n")[0]!, quantity: Number(line.product_uom_qty) || 0, slug: product?.slug ?? null, flavor: product?.flavor ?? null });
+    list.push({ name: productLabel(String(many2one(line.product_id)?.name || line.name || "").split("\n")[0]!), quantity: Number(line.product_uom_qty) || 0, slug: product?.slug ?? null, flavor: product?.flavor ?? null });
     linesByOrder.set(order, list);
   }
   return {
