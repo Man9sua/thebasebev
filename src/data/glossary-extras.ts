@@ -4,6 +4,8 @@ type Link = readonly [href: string, label: string];
 type GlossaryExtra = {
   title: string;
   description: string;
+  /** Answer-first lead in place of the old excerpt: the reply a searcher reads in the first two lines. */
+  answer?: string;
   /** A term searched as a question ("what is ambient storage") gets answers and no recipe. */
   recipe?: { heading: string; note: string; columns: readonly string[]; rows: readonly (readonly string[])[] };
   links?: readonly Link[];
@@ -15,6 +17,7 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
   "raf-coffee": {
     title: "Raf Coffee: What It Is and How to Make It | The Base",
     description: "Raf coffee is espresso steamed together with cream and vanilla sugar. Recipe for one 8 oz cup: 20 ml espresso, 200 ml milk, 20 g raf base, 65 °C.",
+    answer: "Raf coffee is espresso steamed together with cream and vanilla sugar in one pitcher, so it comes out thicker and sweeter than a latte. It was first made in Moscow in the late 1990s. With a raf base, one 8 oz cup is 20 g of base, 200 ml of milk and a 20 ml espresso, steamed to 65 °C.",
     recipe: {
       heading: "Raf coffee recipe for one cup",
       note: "With a raf base you need no cream and no vanilla sugar. Everything goes into one pitcher.",
