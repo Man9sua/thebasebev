@@ -897,6 +897,5062 @@
       }
     },
     {
+      "uid": "tb1f77f7f1",
+      "path": "/tpost/tb1f77f7f1-blue-matcha-latte-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tb1f77f7f1-blue-matcha-latte-recipe",
+      "title": "Blue Matcha Latte Recipe",
+      "excerpt": "Blue matcha latte recipe: 25 g blue matcha base whisked in 30 ml hot water, with 280 ml milk steamed to 60 to 65°C. Iced version included.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-matcha.webp",
+        "width": 655,
+        "height": 1069,
+        "alt": "Blue matcha latte in a glass"
+      },
+      "card": {
+        "src": "/images/blog/blue-matcha-latte-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Blue matcha is not green tea. The colour comes from butterfly pea flower, which gives a sky blue latte with a soft floral taste and no caffeine from tea."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Blue Matcha Latte"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Blue Matcha Latte, hot",
+          "sections": [
+            {
+              "title": "Blue Matcha Latte, hot",
+              "rows": [
+                {
+                  "name": "Blue matcha base",
+                  "amount": "25 g"
+                },
+                {
+                  "name": "Hot water",
+                  "amount": "30 ml"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "280 ml"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Add 25 g of blue matcha base and 30 ml of hot water to a bowl."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Whisk or froth until fully dissolved."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Steam 280 ml of milk to 60 to 65°C."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour into the cup and stir gently."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Iced version"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Whisk the same 25 g in 30 ml of warm water, fill a 450 ml cup with 120 g of ice and 180 ml of milk, and pour the blue on top."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Keep acid out"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Butterfly pea changes colour with acid. A squeeze of lemon turns the drink purple. That can be a trick at the table, but if you want it blue, keep citrus out of the cup."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Matcha Anchan Blueberry",
+              "href": "/matcha/matcha-anchan-blueberry-500g"
+            },
+            {
+              "type": "text",
+              "text": ": blue butterfly pea latte base with blueberry."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Butterfly Pea powder",
+              "href": "/pure-powders/butterfly-pea-powder-100g"
+            },
+            {
+              "type": "text",
+              "text": ": pure blue powder for your own builds."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does blue matcha contain caffeine?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Butterfly pea itself has no caffeine."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why did my drink turn purple?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Acid. Lemon, citrus juice or an acidic syrup changes the colour."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does it work with plant milk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, at the same volume."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "matcha",
+          "flavor": "Anchan Blueberry"
+        },
+        {
+          "slug": "colour-collection",
+          "flavor": "Butterfly Pea"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Add 25 g of blue matcha base and 30 ml of hot water to a bowl.",
+          "Whisk or froth until fully dissolved.",
+          "Steam 280 ml of milk to 60 to 65°C.",
+          "Pour into the cup and stir gently."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Does blue matcha contain caffeine?",
+          "a": "Butterfly pea itself has no caffeine."
+        },
+        {
+          "q": "Why did my drink turn purple?",
+          "a": "Acid. Lemon, citrus juice or an acidic syrup changes the colour."
+        },
+        {
+          "q": "Does it work with plant milk?",
+          "a": "Yes, at the same volume."
+        }
+      ],
+      "bodyText": "Blue matcha is not green tea. The colour comes from butterfly pea flower, which gives a sky blue latte with a soft floral taste and no caffeine from tea.\n\nBlue Matcha Latte\n\nBlue Matcha Latte, hot\nBlue matcha base 25 g\nHot water 30 ml\nMilk 280 ml\n\nAdd 25 g of blue matcha base and 30 ml of hot water to a bowl.\nWhisk or froth until fully dissolved.\nSteam 280 ml of milk to 60 to 65°C.\nPour into the cup and stir gently.\n\nIced version\n\nWhisk the same 25 g in 30 ml of warm water, fill a 450 ml cup with 120 g of ice and 180 ml of milk, and pour the blue on top.\n\nKeep acid out\n\nButterfly pea changes colour with acid. A squeeze of lemon turns the drink purple. That can be a trick at the table, but if you want it blue, keep citrus out of the cup.\n\nProducts in this recipe\n\nMatcha Anchan Blueberry: blue butterfly pea latte base with blueberry.\n\nButterfly Pea powder: pure blue powder for your own builds.\n\nFAQ\n\nDoes blue matcha contain caffeine?\n\nButterfly pea itself has no caffeine.\n\nWhy did my drink turn purple?\n\nAcid. Lemon, citrus juice or an acidic syrup changes the colour.\n\nDoes it work with plant milk?\n\nYes, at the same volume.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 1,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "c40655ad1fa08e12b86884f53fb2c473b876aa694cfc98a212a315903301ea65",
+      "seo": {
+        "title": "Blue Matcha Latte Recipe: 25 g Base, Hot or Iced",
+        "description": "Blue matcha latte recipe: 25 g blue matcha base, 30 ml hot water and 280 ml milk at 60 to 65°C. No dye, colour from butterfly pea.",
+        "canonical": "https://thebasebev.com/tpost/tb1f77f7f1-blue-matcha-latte-recipe",
+        "openGraphTitle": "Blue Matcha Latte Recipe: 25 g Base, Hot or Iced",
+        "openGraphDescription": "Blue matcha latte recipe: 25 g blue matcha base, 30 ml hot water and 280 ml milk at 60 to 65°C. No dye, colour from butterfly pea.",
+        "openGraphImage": "https://thebasebev.com/images/glass-matcha.webp"
+      }
+    },
+    {
+      "uid": "tbca056825",
+      "path": "/tpost/tbca056825-brown-sugar-bubble-tea-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tbca056825-brown-sugar-bubble-tea-recipe",
+      "title": "Brown Sugar Bubble Tea Recipe",
+      "excerpt": "Brown sugar bubble tea recipe: tapioca pearls, 50 ml Assam tea, milk, caramel and cane syrup, topped with 70 g cheese foam. Doses for 3 cup sizes.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-milkshake.webp",
+        "width": 602,
+        "height": 983,
+        "alt": "Bubble tea with tapioca pearls"
+      },
+      "card": {
+        "src": "/images/blog/brown-sugar-bubble-tea-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Brown sugar bubble tea is milk tea over tapioca pearls with caramel stripes on the cup wall and a torched cheese foam on top. Here is the card from our bubble tea book."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Brown Sugar Caramel Bubble Tea"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Brown Sugar Caramel Bubble Tea, 500 ml",
+          "sections": [
+            {
+              "title": "Brown Sugar Caramel Bubble Tea, 500 ml",
+              "rows": [
+                {
+                  "name": "Tapioca pearls, cooked",
+                  "amount": "80 g"
+                },
+                {
+                  "name": "Assam tea, brewed",
+                  "amount": "50 ml"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "150 ml"
+                },
+                {
+                  "name": "Caramel syrup",
+                  "amount": "25 g"
+                },
+                {
+                  "name": "Cane sugar syrup",
+                  "amount": "35 g"
+                },
+                {
+                  "name": "Ice",
+                  "amount": "2/3 of the cup"
+                },
+                {
+                  "name": "Cheese foam",
+                  "amount": "70 g"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Put the tapioca pearls into the cup and coat the walls with caramel topping."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "In a shaker, combine milk, tea and cane sugar syrup."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Fill the cup 2/3 with ice."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour the drink in."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Top with cheese foam, sprinkle cane sugar and caramelise with a torch."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Three cup sizes"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "375 ml: tapioca 50 g, milk 100 ml, caramel 20 g, cane syrup 25 g."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "500 ml: tapioca 80 g, milk 150 ml, caramel 25 g, cane syrup 35 g."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "650 ml: tapioca 100 g, milk 200 ml, caramel 30 g, cane syrup 45 g."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Tea stays at 50 ml and foam at 70 g in every size."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Faster cheese foam"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Scratch cheese foam needs cream cheese, cream and a mixer. Cold Foam Classic Cheese Cream replaces it: 50 g of base whipped with 250 ml of milk, 1 to 5, with a hand frother. It holds a torch the same way."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Cold Foam Classic Cheese Cream",
+              "href": "/cold-foam/cold-foam-classic-cheese-cream-500g"
+            },
+            {
+              "type": "text",
+              "text": ": salty cheese cream cap, 50 g with 250 ml milk."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I make it without the torch?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Skip the cane sugar on top and serve the foam plain."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "What tea works best?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A strong black tea such as Assam, brewed and cooled, holds up against the milk and caramel."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "How long do cooked pearls keep?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Use them the same day. Keep them in syrup and do not refrigerate, or they harden."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "topping",
+          "flavor": "Classic Cheese Cream"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Put the tapioca pearls into the cup and coat the walls with caramel topping.",
+          "In a shaker, combine milk, tea and cane sugar syrup.",
+          "Fill the cup 2/3 with ice.",
+          "Pour the drink in.",
+          "Top with cheese foam, sprinkle cane sugar and caramelise with a torch."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Can I make it without the torch?",
+          "a": "Yes. Skip the cane sugar on top and serve the foam plain."
+        },
+        {
+          "q": "What tea works best?",
+          "a": "A strong black tea such as Assam, brewed and cooled, holds up against the milk and caramel."
+        },
+        {
+          "q": "How long do cooked pearls keep?",
+          "a": "Use them the same day. Keep them in syrup and do not refrigerate, or they harden."
+        }
+      ],
+      "bodyText": "Brown sugar bubble tea is milk tea over tapioca pearls with caramel stripes on the cup wall and a torched cheese foam on top. Here is the card from our bubble tea book.\n\nBrown Sugar Caramel Bubble Tea\n\nBrown Sugar Caramel Bubble Tea, 500 ml\nTapioca pearls, cooked 80 g\nAssam tea, brewed 50 ml\nMilk 150 ml\nCaramel syrup 25 g\nCane sugar syrup 35 g\nIce 2/3 of the cup\nCheese foam 70 g\n\nPut the tapioca pearls into the cup and coat the walls with caramel topping.\nIn a shaker, combine milk, tea and cane sugar syrup.\nFill the cup 2/3 with ice.\nPour the drink in.\nTop with cheese foam, sprinkle cane sugar and caramelise with a torch.\n\nThree cup sizes\n\n375 ml: tapioca 50 g, milk 100 ml, caramel 20 g, cane syrup 25 g.\n500 ml: tapioca 80 g, milk 150 ml, caramel 25 g, cane syrup 35 g.\n650 ml: tapioca 100 g, milk 200 ml, caramel 30 g, cane syrup 45 g.\n\nTea stays at 50 ml and foam at 70 g in every size.\n\nFaster cheese foam\n\nScratch cheese foam needs cream cheese, cream and a mixer. Cold Foam Classic Cheese Cream replaces it: 50 g of base whipped with 250 ml of milk, 1 to 5, with a hand frother. It holds a torch the same way.\n\nProducts in this recipe\n\nCold Foam Classic Cheese Cream: salty cheese cream cap, 50 g with 250 ml milk.\n\nFAQ\n\nCan I make it without the torch?\n\nYes. Skip the cane sugar on top and serve the foam plain.\n\nWhat tea works best?\n\nA strong black tea such as Assam, brewed and cooled, holds up against the milk and caramel.\n\nHow long do cooked pearls keep?\n\nUse them the same day. Keep them in syrup and do not refrigerate, or they harden.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 2,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "c02075b000df4475911939f5a6cf5c2d9519bab30f550ddb640bd2cb1c746af6",
+      "seo": {
+        "title": "Brown Sugar Bubble Tea Recipe: 3 Cup Sizes",
+        "description": "Brown sugar bubble tea recipe: 80 g tapioca, 50 ml Assam tea, 150 ml milk and 70 g cheese foam in a 500 ml cup. Doses for 375 to 650 ml.",
+        "canonical": "https://thebasebev.com/tpost/tbca056825-brown-sugar-bubble-tea-recipe",
+        "openGraphTitle": "Brown Sugar Bubble Tea Recipe: 3 Cup Sizes",
+        "openGraphDescription": "Brown sugar bubble tea recipe: 80 g tapioca, 50 ml Assam tea, 150 ml milk and 70 g cheese foam in a 500 ml cup. Doses for 375 to 650 ml.",
+        "openGraphImage": "https://thebasebev.com/images/glass-milkshake.webp"
+      }
+    },
+    {
+      "uid": "tb27343c03",
+      "path": "/tpost/tb27343c03-cookies-and-cream-milkshake-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tb27343c03-cookies-and-cream-milkshake-recipe",
+      "title": "Cookies and Cream Milkshake Recipe",
+      "excerpt": "Cookies and cream milkshake recipe: 30 g Yogurt milkshake base, 25 g chocolate sandwich cookies, 200 ml milk and 100 g ice, no ice cream.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-milkshake.webp",
+        "width": 602,
+        "height": 983,
+        "alt": "Cookies and cream milkshake in a glass"
+      },
+      "card": {
+        "src": "/images/blog/cookies-and-cream-milkshake-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The cookies and cream shake is the one children and adults both order. Most recipes need ice cream and a freezer. This one needs a milkshake base, cookies, milk and ice."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Cookies and Cream Milkshake"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Cookies and Cream Milkshake, 12 oz",
+          "sections": [
+            {
+              "title": "Cookies and Cream Milkshake, 12 oz",
+              "rows": [
+                {
+                  "name": "Milkshake Yogurt base",
+                  "amount": "30 g"
+                },
+                {
+                  "name": "Chocolate sandwich cookies",
+                  "amount": "25 g"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "200 ml"
+                },
+                {
+                  "name": "Ice cubes",
+                  "amount": "100 g"
+                }
+              ]
+            },
+            {
+              "title": "Garnish",
+              "rows": [
+                {
+                  "name": "Crushed cookies",
+                  "amount": "to taste"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Add all ingredients to a blender."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Blend until smooth."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour into a 12 oz glass and top with crushed cookies."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Quicker still"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Milkshake Cookies & Cream base already carries the cookie flavour: 30 g with 200 ml of milk and ice, then crushed cookies on top for texture only."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means for the bar"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "No ice cream, so no freezer space and no scooping."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "One 500 g pouch makes about 16 shakes at 30 g."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Milkshake Yogurt",
+              "href": "/milkshake/milkshake-yogurt-500g"
+            },
+            {
+              "type": "text",
+              "text": ": neutral creamy shake base for your own builds."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Milkshake Cookies & Cream",
+              "href": "/milkshake/milkshake-cookies-cream-500g"
+            },
+            {
+              "type": "text",
+              "text": ": cookie flavour built in, 30 g a shake."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I make it thicker?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Add more ice, up to 150 g, rather than more base."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does it work with plant milk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, at the same volume."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Do I need a commercial blender?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "No. Any jug blender that crushes ice works."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "milkshake",
+          "flavor": "Yogurt"
+        },
+        {
+          "slug": "milkshake",
+          "flavor": "Cookies & Cream"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Add all ingredients to a blender.",
+          "Blend until smooth.",
+          "Pour into a 12 oz glass and top with crushed cookies."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Can I make it thicker?",
+          "a": "Add more ice, up to 150 g, rather than more base."
+        },
+        {
+          "q": "Does it work with plant milk?",
+          "a": "Yes, at the same volume."
+        },
+        {
+          "q": "Do I need a commercial blender?",
+          "a": "No. Any jug blender that crushes ice works."
+        }
+      ],
+      "bodyText": "The cookies and cream shake is the one children and adults both order. Most recipes need ice cream and a freezer. This one needs a milkshake base, cookies, milk and ice.\n\nCookies and Cream Milkshake\n\nCookies and Cream Milkshake, 12 oz\nMilkshake Yogurt base 30 g\nChocolate sandwich cookies 25 g\nMilk 200 ml\nIce cubes 100 g\nGarnish\nCrushed cookies to taste\n\nAdd all ingredients to a blender.\nBlend until smooth.\nPour into a 12 oz glass and top with crushed cookies.\n\nQuicker still\n\nMilkshake Cookies & Cream base already carries the cookie flavour: 30 g with 200 ml of milk and ice, then crushed cookies on top for texture only.\n\nWhat it means for the bar\n\nNo ice cream, so no freezer space and no scooping.\nOne 500 g pouch makes about 16 shakes at 30 g.\n\nProducts in this recipe\n\nMilkshake Yogurt: neutral creamy shake base for your own builds.\n\nMilkshake Cookies & Cream: cookie flavour built in, 30 g a shake.\n\nFAQ\n\nCan I make it thicker?\n\nAdd more ice, up to 150 g, rather than more base.\n\nDoes it work with plant milk?\n\nYes, at the same volume.\n\nDo I need a commercial blender?\n\nNo. Any jug blender that crushes ice works.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 1,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "178b8e5906301ace3fab9e279a2506d097080b35adc1d0b1fc7695503bd0b04c",
+      "seo": {
+        "title": "Cookies and Cream Milkshake Recipe, No Ice Cream",
+        "description": "Cookies and cream milkshake recipe: 30 g milkshake base, 25 g cookies, 200 ml milk and 100 g ice in a 12 oz glass. No ice cream needed.",
+        "canonical": "https://thebasebev.com/tpost/tb27343c03-cookies-and-cream-milkshake-recipe",
+        "openGraphTitle": "Cookies and Cream Milkshake Recipe, No Ice Cream",
+        "openGraphDescription": "Cookies and cream milkshake recipe: 30 g milkshake base, 25 g cookies, 200 ml milk and 100 g ice in a 12 oz glass. No ice cream needed.",
+        "openGraphImage": "https://thebasebev.com/images/glass-milkshake.webp"
+      }
+    },
+    {
+      "uid": "tbe60db2c0",
+      "path": "/tpost/tbe60db2c0-date-milkshake-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tbe60db2c0-date-milkshake-recipe",
+      "title": "Date Milkshake Recipe",
+      "excerpt": "Date milkshake recipe for Ramadan menus: 20 g Milkshake Date base, 200 ml milk and 100 g ice blended for 35 seconds in a 12 oz glass.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-milkshake.webp",
+        "width": 602,
+        "height": 983,
+        "alt": "Date milkshake in a glass"
+      },
+      "card": {
+        "src": "/images/blog/date-milkshake-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A date milkshake is the drink most Gulf cafés add for Ramadan. Fresh dates need pitting, soaking and a strong blender. A date milkshake base gives the same caramel taste in 35 seconds."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Date Milkshake"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Date Milkshake, 12 oz",
+          "sections": [
+            {
+              "title": "Date Milkshake, 12 oz",
+              "rows": [
+                {
+                  "name": "Milkshake Date base",
+                  "amount": "20 g"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "200 ml"
+                },
+                {
+                  "name": "Ice cubes",
+                  "amount": "100 g"
+                }
+              ]
+            },
+            {
+              "title": "Garnish, optional",
+              "rows": [
+                {
+                  "name": "Chopped dates, crushed almonds or walnuts, honey",
+                  "amount": "to taste"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Add 200 ml of milk, 100 g of ice and 20 g of Milkshake Date base to a jug blender."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Blend for 35 seconds until smooth."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour into a 12 oz glass and top with chopped dates, nuts or a thread of honey."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "No ice cream is needed. The base gives the body and the ice keeps it cold and thick."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "For iftar service"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Iftar brings everyone at once. Keep the base, milk and ice at one station, blend in batches of two or three glasses, and garnish last. A shake takes under a minute from order to glass."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means for the bar"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "One 500 g pouch makes 25 shakes at 20 g."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "No fresh dates to pit and store."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "The same milk and ice standard works for every milkshake flavour, so a second flavour costs one new pouch."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Milkshake Date",
+              "href": "/milkshake/milkshake-date-500g"
+            },
+            {
+              "type": "text",
+              "text": ": date flavoured milkshake base for Ramadan and all year."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I make it with plant milk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, the base works with plant milk at the same volume."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I add real dates?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Two or three chopped dates on top add texture without changing the dose."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "When should cafés add it to the menu?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Before Ramadan starts, so guests see it in the first week."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "milkshake",
+          "flavor": "Date"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Add 200 ml of milk, 100 g of ice and 20 g of Milkshake Date base to a jug blender.",
+          "Blend for 35 seconds until smooth.",
+          "Pour into a 12 oz glass and top with chopped dates, nuts or a thread of honey."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Can I make it with plant milk?",
+          "a": "Yes, the base works with plant milk at the same volume."
+        },
+        {
+          "q": "Can I add real dates?",
+          "a": "Yes. Two or three chopped dates on top add texture without changing the dose."
+        },
+        {
+          "q": "When should cafés add it to the menu?",
+          "a": "Before Ramadan starts, so guests see it in the first week."
+        }
+      ],
+      "bodyText": "A date milkshake is the drink most Gulf cafés add for Ramadan. Fresh dates need pitting, soaking and a strong blender. A date milkshake base gives the same caramel taste in 35 seconds.\n\nDate Milkshake\n\nDate Milkshake, 12 oz\nMilkshake Date base 20 g\nMilk 200 ml\nIce cubes 100 g\nGarnish, optional\nChopped dates, crushed almonds or walnuts, honey to taste\n\nAdd 200 ml of milk, 100 g of ice and 20 g of Milkshake Date base to a jug blender.\nBlend for 35 seconds until smooth.\nPour into a 12 oz glass and top with chopped dates, nuts or a thread of honey.\n\nNo ice cream is needed. The base gives the body and the ice keeps it cold and thick.\n\nFor iftar service\n\nIftar brings everyone at once. Keep the base, milk and ice at one station, blend in batches of two or three glasses, and garnish last. A shake takes under a minute from order to glass.\n\nWhat it means for the bar\n\nOne 500 g pouch makes 25 shakes at 20 g.\nNo fresh dates to pit and store.\nThe same milk and ice standard works for every milkshake flavour, so a second flavour costs one new pouch.\n\nProducts in this recipe\n\nMilkshake Date: date flavoured milkshake base for Ramadan and all year.\n\nFAQ\n\nCan I make it with plant milk?\n\nYes, the base works with plant milk at the same volume.\n\nCan I add real dates?\n\nYes. Two or three chopped dates on top add texture without changing the dose.\n\nWhen should cafés add it to the menu?\n\nBefore Ramadan starts, so guests see it in the first week.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 1,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "139b265f9be537dc6caac9f14353e30245b9dd4cc4642e2b4288cdafccc72ef5",
+      "seo": {
+        "title": "Date Milkshake Recipe: 20 g Base, 35 Seconds",
+        "description": "Date milkshake recipe for Ramadan and iftar menus: 20 g Milkshake Date base, 200 ml milk and 100 g ice, blended 35 seconds.",
+        "canonical": "https://thebasebev.com/tpost/tbe60db2c0-date-milkshake-recipe",
+        "openGraphTitle": "Date Milkshake Recipe: 20 g Base, 35 Seconds",
+        "openGraphDescription": "Date milkshake recipe for Ramadan and iftar menus: 20 g Milkshake Date base, 200 ml milk and 100 g ice, blended 35 seconds.",
+        "openGraphImage": "https://thebasebev.com/images/glass-milkshake.webp"
+      }
+    },
+    {
+      "uid": "tbf4498b7a",
+      "path": "/tpost/tbf4498b7a-hot-chocolate-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tbf4498b7a-hot-chocolate-recipe",
+      "title": "Hot Chocolate Recipe",
+      "excerpt": "Hot chocolate recipe: 35 g Chocolate Classic base and 200 ml milk steamed to 70°C in an 8 oz cup, ready in about one minute.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-chocolate.webp",
+        "width": 658,
+        "height": 1074,
+        "alt": "Hot chocolate in a cup with cocoa on top"
+      },
+      "card": {
+        "src": "/images/blog/hot-chocolate-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A good hot chocolate is thick, smooth and tastes of cocoa, not of sugar. Our Classic base is built for exactly that cup: one dose, milk, one minute."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Classic Hot Chocolate"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Classic Hot Chocolate, 8 oz",
+          "sections": [
+            {
+              "title": "Classic Hot Chocolate, 8 oz",
+              "rows": [
+                {
+                  "name": "Chocolate Classic base",
+                  "amount": "35 g"
+                },
+                {
+                  "name": "Hot water, 70°C",
+                  "amount": "a splash"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "200 ml"
+                }
+              ]
+            },
+            {
+              "title": "Garnish",
+              "rows": [
+                {
+                  "name": "Cocoa powder or shaved dark chocolate",
+                  "amount": "a light dusting"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Put 35 g of Chocolate Classic base into the cup."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Add a splash of 70°C water and whisk into a smooth paste."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Steam 200 ml of milk to 70°C."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour the milk over the paste and finish with cocoa or shaved chocolate."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The paste step matters. Powder poured straight into hot milk can leave lumps at the bottom; a paste dissolves fully every time."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why 70°C"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "At 70°C the milk is hot enough to carry the cocoa aroma and still sweet. Hotter milk tastes cooked and flattens the chocolate. If the bar is busy, steam the base and the milk together in the pitcher: the steam dissolves the powder in the same step."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Ways to change the cup"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Water instead of milk gives a lighter, darker chocolate. The base works with both."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Plant milk works at the same 200 ml."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "For a mocha, add a 20 ml espresso to the same cup."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means for the bar"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "One 500 g pouch makes 14 cups at 35 g."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "One base covers hot chocolate, mocha and iced chocolate."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Chocolate Classic",
+              "href": "/chocolate/hot-chocolate-500g"
+            },
+            {
+              "type": "text",
+              "text": ": rich cocoa base, 35 g with 200 ml milk."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "What is the difference between hot chocolate and cocoa?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Cocoa is the plain powder from the bean. A hot chocolate base already has the cocoa, sugar and milk solids balanced, so it only needs milk or water."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I serve it iced?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Dissolve the base in a little hot water first, then pour over ice and cold milk."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Is there a version without added sugar?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, Chocolate No Added Sugar. Ask us for its dose card, it is dosed differently from the Classic."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "chocolate",
+          "flavor": "Hot Chocolate"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Put 35 g of Chocolate Classic base into the cup.",
+          "Add a splash of 70°C water and whisk into a smooth paste.",
+          "Steam 200 ml of milk to 70°C.",
+          "Pour the milk over the paste and finish with cocoa or shaved chocolate."
+        ]
+      },
+      "faq": [
+        {
+          "q": "What is the difference between hot chocolate and cocoa?",
+          "a": "Cocoa is the plain powder from the bean. A hot chocolate base already has the cocoa, sugar and milk solids balanced, so it only needs milk or water."
+        },
+        {
+          "q": "Can I serve it iced?",
+          "a": "Yes. Dissolve the base in a little hot water first, then pour over ice and cold milk."
+        },
+        {
+          "q": "Is there a version without added sugar?",
+          "a": "Yes, Chocolate No Added Sugar. Ask us for its dose card, it is dosed differently from the Classic."
+        }
+      ],
+      "bodyText": "A good hot chocolate is thick, smooth and tastes of cocoa, not of sugar. Our Classic base is built for exactly that cup: one dose, milk, one minute.\n\nClassic Hot Chocolate\n\nClassic Hot Chocolate, 8 oz\nChocolate Classic base 35 g\nHot water, 70°C a splash\nMilk 200 ml\nGarnish\nCocoa powder or shaved dark chocolate a light dusting\n\nPut 35 g of Chocolate Classic base into the cup.\nAdd a splash of 70°C water and whisk into a smooth paste.\nSteam 200 ml of milk to 70°C.\nPour the milk over the paste and finish with cocoa or shaved chocolate.\n\nThe paste step matters. Powder poured straight into hot milk can leave lumps at the bottom; a paste dissolves fully every time.\n\nWhy 70°C\n\nAt 70°C the milk is hot enough to carry the cocoa aroma and still sweet. Hotter milk tastes cooked and flattens the chocolate. If the bar is busy, steam the base and the milk together in the pitcher: the steam dissolves the powder in the same step.\n\nWays to change the cup\n\nWater instead of milk gives a lighter, darker chocolate. The base works with both.\nPlant milk works at the same 200 ml.\nFor a mocha, add a 20 ml espresso to the same cup.\n\nWhat it means for the bar\n\nOne 500 g pouch makes 14 cups at 35 g.\nOne base covers hot chocolate, mocha and iced chocolate.\n\nProducts in this recipe\n\nChocolate Classic: rich cocoa base, 35 g with 200 ml milk.\n\nFAQ\n\nWhat is the difference between hot chocolate and cocoa?\n\nCocoa is the plain powder from the bean. A hot chocolate base already has the cocoa, sugar and milk solids balanced, so it only needs milk or water.\n\nCan I serve it iced?\n\nYes. Dissolve the base in a little hot water first, then pour over ice and cold milk.\n\nIs there a version without added sugar?\n\nYes, Chocolate No Added Sugar. Ask us for its dose card, it is dosed differently from the Classic.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 2,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "7bfa672cc4db46fc8a8765eafd39db86ac713e3164776f37667d4ef642da275b",
+      "seo": {
+        "title": "Hot Chocolate Recipe: 35 g Base and 200 ml Milk",
+        "description": "Hot chocolate recipe for cafés and home: 35 g chocolate base, a splash of 70°C water and 200 ml milk steamed to 70°C. 14 cups from 500 g.",
+        "canonical": "https://thebasebev.com/tpost/tbf4498b7a-hot-chocolate-recipe",
+        "openGraphTitle": "Hot Chocolate Recipe: 35 g Base and 200 ml Milk",
+        "openGraphDescription": "Hot chocolate recipe for cafés and home: 35 g chocolate base, a splash of 70°C water and 200 ml milk steamed to 70°C. 14 cups from 500 g.",
+        "openGraphImage": "https://thebasebev.com/images/glass-chocolate.webp"
+      }
+    },
+    {
+      "uid": "tb6c702ad9",
+      "path": "/tpost/tb6c702ad9-iced-latte-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tb6c702ad9-iced-latte-recipe",
+      "title": "Iced Latte Recipe",
+      "excerpt": "Iced latte recipe: 20 g Cream Latte base dissolved in 200 ml milk, poured over ice and finished with a 20 ml espresso. The base has no coffee.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-cream-latte.webp",
+        "width": 772,
+        "height": 1179,
+        "alt": "Iced latte with milk and espresso over ice"
+      },
+      "card": {
+        "src": "/images/blog/iced-latte-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "An iced latte is espresso and cold milk over ice. A flavoured one usually needs a syrup pump. Our Cream Latte base flavours and sweetens the milk in one step, and it contains no coffee: the barista adds the espresso."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Iced Vanilla Latte"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Iced Vanilla Latte, 12 oz",
+          "sections": [
+            {
+              "title": "Iced Vanilla Latte, 12 oz",
+              "rows": [
+                {
+                  "name": "Cream Latte Vanilla Sky base",
+                  "amount": "20 g"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "200 ml"
+                },
+                {
+                  "name": "Espresso",
+                  "amount": "20 ml"
+                },
+                {
+                  "name": "Ice",
+                  "amount": "to fill the cup"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Shake 20 g of Cream Latte base with 200 ml of milk until fully dissolved."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Fill a 12 oz cup with ice and pour the milk."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour a 20 ml espresso on top."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why dissolve first"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Powder does not dissolve on ice. Shaking it in the milk first gives a smooth, even cup."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Hot version"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The same 20 g, 200 ml of milk and 20 ml espresso, steamed instead of shaken."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Flavours"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Vanilla Sky, Salty Caramel Sunset, Nutty Pistachio, Golden Caramel Banana, Birds Dream and more, all at 20 g."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Cream Latte Vanilla Sky",
+              "href": "/cream-latte/cream-latte-vanilla-sky-500g"
+            },
+            {
+              "type": "text",
+              "text": ": vanilla latte base, no coffee inside, 20 g a cup."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does the base contain coffee?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "No. Add your own espresso."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I use plant milk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, at the same volume."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "How many cups from one pouch?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "25 cups at 20 g."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "cream-latte",
+          "flavor": "Vanilla Sky"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Shake 20 g of Cream Latte base with 200 ml of milk until fully dissolved.",
+          "Fill a 12 oz cup with ice and pour the milk.",
+          "Pour a 20 ml espresso on top."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Does the base contain coffee?",
+          "a": "No. Add your own espresso."
+        },
+        {
+          "q": "Can I use plant milk?",
+          "a": "Yes, at the same volume."
+        },
+        {
+          "q": "How many cups from one pouch?",
+          "a": "25 cups at 20 g."
+        }
+      ],
+      "bodyText": "An iced latte is espresso and cold milk over ice. A flavoured one usually needs a syrup pump. Our Cream Latte base flavours and sweetens the milk in one step, and it contains no coffee: the barista adds the espresso.\n\nIced Vanilla Latte\n\nIced Vanilla Latte, 12 oz\nCream Latte Vanilla Sky base 20 g\nMilk 200 ml\nEspresso 20 ml\nIce to fill the cup\n\nShake 20 g of Cream Latte base with 200 ml of milk until fully dissolved.\nFill a 12 oz cup with ice and pour the milk.\nPour a 20 ml espresso on top.\n\nWhy dissolve first\n\nPowder does not dissolve on ice. Shaking it in the milk first gives a smooth, even cup.\n\nHot version\n\nThe same 20 g, 200 ml of milk and 20 ml espresso, steamed instead of shaken.\n\nFlavours\n\nVanilla Sky, Salty Caramel Sunset, Nutty Pistachio, Golden Caramel Banana, Birds Dream and more, all at 20 g.\n\nProducts in this recipe\n\nCream Latte Vanilla Sky: vanilla latte base, no coffee inside, 20 g a cup.\n\nFAQ\n\nDoes the base contain coffee?\n\nNo. Add your own espresso.\n\nCan I use plant milk?\n\nYes, at the same volume.\n\nHow many cups from one pouch?\n\n25 cups at 20 g.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 1,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "5541e22e28e28e3ac0c86a9829f5c34c6b8b3e05292a70b0c54347ff8fbe4428",
+      "seo": {
+        "title": "Iced Latte Recipe: 20 g Base, 200 ml Milk, 1 Shot",
+        "description": "Iced latte recipe: 20 g Cream Latte base, 200 ml milk, ice and a 20 ml espresso. Flavoured iced latte with no syrup bottles.",
+        "canonical": "https://thebasebev.com/tpost/tb6c702ad9-iced-latte-recipe",
+        "openGraphTitle": "Iced Latte Recipe: 20 g Base, 200 ml Milk, 1 Shot",
+        "openGraphDescription": "Iced latte recipe: 20 g Cream Latte base, 200 ml milk, ice and a 20 ml espresso. Flavoured iced latte with no syrup bottles.",
+        "openGraphImage": "https://thebasebev.com/images/glass-cream-latte.webp"
+      }
+    },
+    {
+      "uid": "tbb90f485b",
+      "path": "/tpost/tbb90f485b-iced-matcha-latte-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tbb90f485b-iced-matcha-latte-recipe",
+      "title": "Iced Matcha Latte Recipe",
+      "excerpt": "Iced matcha latte recipe: 25 g Matcha Classic base whisked in 30 ml warm water, poured over 180 ml milk and 120 g ice in a 450 ml cup.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-matcha.webp",
+        "width": 655,
+        "height": 1069,
+        "alt": "Iced matcha latte in a tall glass"
+      },
+      "card": {
+        "src": "/images/blog/iced-matcha-latte-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "An iced matcha latte is the two-tone drink everyone photographs: white milk on ice, green matcha poured on top. It is also one of the easiest drinks on the bar."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Iced Matcha Latte"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Iced Matcha Latte, 450 ml",
+          "sections": [
+            {
+              "title": "Iced Matcha Latte, 450 ml",
+              "rows": [
+                {
+                  "name": "Matcha Classic base",
+                  "amount": "25 g"
+                },
+                {
+                  "name": "Warm water",
+                  "amount": "30 ml"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "180 ml"
+                },
+                {
+                  "name": "Ice",
+                  "amount": "120 g"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Add 25 g of Matcha Classic base and 30 ml of warm water to a bowl."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Whisk or froth until fully dissolved."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Fill a 450 ml cup with 120 g of ice and add 180 ml of milk."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour the matcha over the top. Do not stir before serving, the layers are the point."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "This is our build on the Iced Sakura Matcha Latte card from our recipe book, with Classic matcha in place of pink."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "With pure matcha"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "If you want to control the sweetness yourself, use pure matcha: 3 g whisked in 40 ml of water at 70°C, then 170 ml of milk. Water hotter than 70°C makes matcha bitter."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why the base dissolves first"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Matcha powder poured straight onto ice clumps. Whisking it in a small amount of warm water first gives a smooth green layer that sinks slowly into the milk."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means for the bar"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "One 500 g pouch of Matcha Classic makes 20 iced lattes at 25 g."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "The same base makes the hot version: 25 g, 30 ml hot water, 280 ml milk steamed to 60 to 65°C."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Matcha Classic",
+              "href": "/matcha/matcha-classic-500g"
+            },
+            {
+              "type": "text",
+              "text": ": sweetened matcha latte base, dissolves in seconds."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Pure Matcha",
+              "href": "/matcha/matcha-pure-500g"
+            },
+            {
+              "type": "text",
+              "text": ": only matcha inside, 3 g a cup."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I use oat milk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. The base works with plant milk at the same volume."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why is my iced matcha bitter?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Usually the water was too hot or the dose too high. Keep the water around 70°C."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does matcha have caffeine?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, matcha is green tea, so it carries caffeine."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "matcha",
+          "flavor": "Classic"
+        },
+        {
+          "slug": "matcha",
+          "flavor": "Pure"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Add 25 g of Matcha Classic base and 30 ml of warm water to a bowl.",
+          "Whisk or froth until fully dissolved.",
+          "Fill a 450 ml cup with 120 g of ice and add 180 ml of milk.",
+          "Pour the matcha over the top. Do not stir before serving, the layers are the point."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Can I use oat milk?",
+          "a": "Yes. The base works with plant milk at the same volume."
+        },
+        {
+          "q": "Why is my iced matcha bitter?",
+          "a": "Usually the water was too hot or the dose too high. Keep the water around 70°C."
+        },
+        {
+          "q": "Does matcha have caffeine?",
+          "a": "Yes, matcha is green tea, so it carries caffeine."
+        }
+      ],
+      "bodyText": "An iced matcha latte is the two-tone drink everyone photographs: white milk on ice, green matcha poured on top. It is also one of the easiest drinks on the bar.\n\nIced Matcha Latte\n\nIced Matcha Latte, 450 ml\nMatcha Classic base 25 g\nWarm water 30 ml\nMilk 180 ml\nIce 120 g\n\nAdd 25 g of Matcha Classic base and 30 ml of warm water to a bowl.\nWhisk or froth until fully dissolved.\nFill a 450 ml cup with 120 g of ice and add 180 ml of milk.\nPour the matcha over the top. Do not stir before serving, the layers are the point.\n\nThis is our build on the Iced Sakura Matcha Latte card from our recipe book, with Classic matcha in place of pink.\n\nWith pure matcha\n\nIf you want to control the sweetness yourself, use pure matcha: 3 g whisked in 40 ml of water at 70°C, then 170 ml of milk. Water hotter than 70°C makes matcha bitter.\n\nWhy the base dissolves first\n\nMatcha powder poured straight onto ice clumps. Whisking it in a small amount of warm water first gives a smooth green layer that sinks slowly into the milk.\n\nWhat it means for the bar\n\nOne 500 g pouch of Matcha Classic makes 20 iced lattes at 25 g.\nThe same base makes the hot version: 25 g, 30 ml hot water, 280 ml milk steamed to 60 to 65°C.\n\nProducts in this recipe\n\nMatcha Classic: sweetened matcha latte base, dissolves in seconds.\n\nPure Matcha: only matcha inside, 3 g a cup.\n\nFAQ\n\nCan I use oat milk?\n\nYes. The base works with plant milk at the same volume.\n\nWhy is my iced matcha bitter?\n\nUsually the water was too hot or the dose too high. Keep the water around 70°C.\n\nDoes matcha have caffeine?\n\nYes, matcha is green tea, so it carries caffeine.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 2,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "34be37f9f1391c214afc1f2523a12e3798590fdd892cac4c06bfb212f6a5e62c",
+      "seo": {
+        "title": "Iced Matcha Latte Recipe: 25 g Base, 450 ml Cup",
+        "description": "Iced matcha latte recipe: 25 g Matcha Classic base, 30 ml warm water, 180 ml milk and 120 g ice. Pure matcha version with 3 g.",
+        "canonical": "https://thebasebev.com/tpost/tbb90f485b-iced-matcha-latte-recipe",
+        "openGraphTitle": "Iced Matcha Latte Recipe: 25 g Base, 450 ml Cup",
+        "openGraphDescription": "Iced matcha latte recipe: 25 g Matcha Classic base, 30 ml warm water, 180 ml milk and 120 g ice. Pure matcha version with 3 g.",
+        "openGraphImage": "https://thebasebev.com/images/glass-matcha.webp"
+      }
+    },
+    {
+      "uid": "tb9e1116a1",
+      "path": "/tpost/tb9e1116a1-karak-tea-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tb9e1116a1-karak-tea-recipe",
+      "title": "Karak Tea Recipe",
+      "excerpt": "Karak tea recipe: 25 g Karak chai latte base and 150 ml hot water in an 8 oz cup, ready in 40 seconds. Saffron version with 200 ml milk.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-chai-latte.webp",
+        "width": 578,
+        "height": 944,
+        "alt": "Karak tea in a glass cup"
+      },
+      "card": {
+        "src": "/images/blog/karak-tea-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Karak is the strong, sweet, spiced milk tea of the Gulf. Brewed from scratch it takes black tea, evaporated milk, sugar, cardamom and 10 minutes on the stove. With a dry Karak base the same cup takes 40 seconds and tastes the same every shift."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Karak Tea"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Karak Tea, 8 oz",
+          "sections": [
+            {
+              "title": "Karak Tea, 8 oz",
+              "rows": [
+                {
+                  "name": "Chai Latte Karak base",
+                  "amount": "25 g"
+                },
+                {
+                  "name": "Hot water",
+                  "amount": "150 ml"
+                }
+              ]
+            },
+            {
+              "title": "Garnish",
+              "rows": [
+                {
+                  "name": "Crushed cardamom pods",
+                  "amount": "a pinch"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Add 25 g of Karak base to a pitcher."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour 150 ml of hot water and stir until fully dissolved."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour into an 8 oz cup and finish with crushed cardamom."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The base already carries the tea, milk, sugar and spice, so there is nothing else to add. It also works with milk instead of water for a creamier cup."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Saffron Karak"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Saffron Karak, 8 oz",
+          "sections": [
+            {
+              "title": "Saffron Karak, 8 oz",
+              "rows": [
+                {
+                  "name": "Chai Latte Karak Saffron base",
+                  "amount": "25 g"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "200 ml"
+                }
+              ]
+            },
+            {
+              "title": "Garnish",
+              "rows": [
+                {
+                  "name": "Saffron powder",
+                  "amount": "a light dusting"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Add 25 g of Karak Saffron base and 200 ml of milk to the steaming pitcher."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Steam until smooth and hot."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour into an 8 oz cup and dust with saffron."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Saffron karak is best with milk. The saffron note gets lost in water."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means for the bar"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "One 500 g pouch makes 20 cups at 25 g."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "No stove, no tea strainer, no evaporated milk tins to open."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "The same base makes an iced karak: dissolve it in a little hot water first, then pour over ice and cold milk."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Chai Latte Karak",
+              "href": "/chai-latte/chai-latte-karak-500g"
+            },
+            {
+              "type": "text",
+              "text": ": classic Gulf karak, 25 g a cup with hot water or milk."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Chai Latte Karak Saffron",
+              "href": "/chai-latte/chai-latte-karak-saffron-500g"
+            },
+            {
+              "type": "text",
+              "text": ": karak with saffron, 25 g with 200 ml milk."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Is karak the same as masala chai?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "No. Karak is built around cardamom and a strong, sweet milk tea, while masala chai carries more ginger, cinnamon and clove. We make both as separate bases."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I make karak without sugar?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Karak No Added Sugar base is dosed at 25 g a cup like the classic one."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does the karak base contain coffee?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "No. It is a black tea base with milk and spices."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "chai-latte",
+          "flavor": "Karak"
+        },
+        {
+          "slug": "chai-latte",
+          "flavor": "Karak Saffron"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Add 25 g of Karak base to a pitcher.",
+          "Pour 150 ml of hot water and stir until fully dissolved.",
+          "Pour into an 8 oz cup and finish with crushed cardamom."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Is karak the same as masala chai?",
+          "a": "No. Karak is built around cardamom and a strong, sweet milk tea, while masala chai carries more ginger, cinnamon and clove. We make both as separate bases."
+        },
+        {
+          "q": "Can I make karak without sugar?",
+          "a": "Yes. Karak No Added Sugar base is dosed at 25 g a cup like the classic one."
+        },
+        {
+          "q": "Does the karak base contain coffee?",
+          "a": "No. It is a black tea base with milk and spices."
+        }
+      ],
+      "bodyText": "Karak is the strong, sweet, spiced milk tea of the Gulf. Brewed from scratch it takes black tea, evaporated milk, sugar, cardamom and 10 minutes on the stove. With a dry Karak base the same cup takes 40 seconds and tastes the same every shift.\n\nKarak Tea\n\nKarak Tea, 8 oz\nChai Latte Karak base 25 g\nHot water 150 ml\nGarnish\nCrushed cardamom pods a pinch\n\nAdd 25 g of Karak base to a pitcher.\nPour 150 ml of hot water and stir until fully dissolved.\nPour into an 8 oz cup and finish with crushed cardamom.\n\nThe base already carries the tea, milk, sugar and spice, so there is nothing else to add. It also works with milk instead of water for a creamier cup.\n\nSaffron Karak\n\nSaffron Karak, 8 oz\nChai Latte Karak Saffron base 25 g\nMilk 200 ml\nGarnish\nSaffron powder a light dusting\n\nAdd 25 g of Karak Saffron base and 200 ml of milk to the steaming pitcher.\nSteam until smooth and hot.\nPour into an 8 oz cup and dust with saffron.\n\nSaffron karak is best with milk. The saffron note gets lost in water.\n\nWhat it means for the bar\n\nOne 500 g pouch makes 20 cups at 25 g.\nNo stove, no tea strainer, no evaporated milk tins to open.\nThe same base makes an iced karak: dissolve it in a little hot water first, then pour over ice and cold milk.\n\nProducts in this recipe\n\nChai Latte Karak: classic Gulf karak, 25 g a cup with hot water or milk.\n\nChai Latte Karak Saffron: karak with saffron, 25 g with 200 ml milk.\n\nFAQ\n\nIs karak the same as masala chai?\n\nNo. Karak is built around cardamom and a strong, sweet milk tea, while masala chai carries more ginger, cinnamon and clove. We make both as separate bases.\n\nCan I make karak without sugar?\n\nYes. Karak No Added Sugar base is dosed at 25 g a cup like the classic one.\n\nDoes the karak base contain coffee?\n\nNo. It is a black tea base with milk and spices.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 2,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "6ed2c1da6b5d02abbd526b6779ba014f5dc4be51972dc4df0f22d30db97eb93f",
+      "seo": {
+        "title": "Karak Tea Recipe: 25 g Base, 40 Seconds a Cup",
+        "description": "Karak tea recipe for cafés and home: 25 g Karak base and 150 ml hot water in 40 seconds, plus a saffron karak with 200 ml milk.",
+        "canonical": "https://thebasebev.com/tpost/tb9e1116a1-karak-tea-recipe",
+        "openGraphTitle": "Karak Tea Recipe: 25 g Base, 40 Seconds a Cup",
+        "openGraphDescription": "Karak tea recipe for cafés and home: 25 g Karak base and 150 ml hot water in 40 seconds, plus a saffron karak with 200 ml milk.",
+        "openGraphImage": "https://thebasebev.com/images/glass-chai-latte.webp"
+      }
+    },
+    {
+      "uid": "tbcd30590f",
+      "path": "/tpost/tbcd30590f-mocha-frappe-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tbcd30590f-mocha-frappe-recipe",
+      "title": "Mocha Frappe Recipe",
+      "excerpt": "Mocha frappe recipe: 35 g Frappe Chocolate base, 20 g coffee, 200 ml milk and 150 g ice blended, topped with 60 g topping in a 12 oz cup.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-frappe.webp",
+        "width": 609,
+        "height": 994,
+        "alt": "Mocha frappe with cream on top"
+      },
+      "card": {
+        "src": "/images/blog/mocha-frappe-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A mocha frappe is coffee, chocolate, milk and ice blended smooth, with cream on top. The problem in most cafés is separation: after two minutes the ice floats and the drink goes watery. A frappe base holds it together."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Mocha Frappe"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Mocha Frappe, 12 oz",
+          "sections": [
+            {
+              "title": "Mocha Frappe, 12 oz",
+              "rows": [
+                {
+                  "name": "Frappe Chocolate base",
+                  "amount": "35 g"
+                },
+                {
+                  "name": "Coffee",
+                  "amount": "20 g"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "200 ml"
+                },
+                {
+                  "name": "Ice cubes",
+                  "amount": "150 g"
+                },
+                {
+                  "name": "Topping",
+                  "amount": "60 g"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Add milk, ice, coffee and 35 g of Frappe Chocolate base to a jug blender."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Blend until smooth."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour into a 12 oz cup and finish with 60 g of topping."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why it does not separate"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The frappe base carries stabilisers that keep the ice and milk together, so the drink stays smooth from the first sip to the last."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Topping"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "For the cream cap, whip 50 g of topping base with 250 ml of cold milk, ratio 1 to 5. Chocolate topping doubles the chocolate; vanilla keeps it classic."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Frappe Chocolate",
+              "href": "/frappe/frappe-chocolate-500g"
+            },
+            {
+              "type": "text",
+              "text": ": chocolate frappe base, 35 g a cup."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Cold Foam Chocolate",
+              "href": "/cold-foam/cold-foam-chocolate-500g"
+            },
+            {
+              "type": "text",
+              "text": ": chocolate topping, 50 g with 250 ml milk."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I make it without coffee?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Leave out the coffee for a chocolate frappe."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why is my frappe watery?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Too much ice for the base, or the drink sat too long. Keep to 150 g of ice and serve right away."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does it work with plant milk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, at the same volume."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "frappe",
+          "flavor": "Chocolate"
+        },
+        {
+          "slug": "topping",
+          "flavor": "Chocolate"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Add milk, ice, coffee and 35 g of Frappe Chocolate base to a jug blender.",
+          "Blend until smooth.",
+          "Pour into a 12 oz cup and finish with 60 g of topping."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Can I make it without coffee?",
+          "a": "Yes. Leave out the coffee for a chocolate frappe."
+        },
+        {
+          "q": "Why is my frappe watery?",
+          "a": "Too much ice for the base, or the drink sat too long. Keep to 150 g of ice and serve right away."
+        },
+        {
+          "q": "Does it work with plant milk?",
+          "a": "Yes, at the same volume."
+        }
+      ],
+      "bodyText": "A mocha frappe is coffee, chocolate, milk and ice blended smooth, with cream on top. The problem in most cafés is separation: after two minutes the ice floats and the drink goes watery. A frappe base holds it together.\n\nMocha Frappe\n\nMocha Frappe, 12 oz\nFrappe Chocolate base 35 g\nCoffee 20 g\nMilk 200 ml\nIce cubes 150 g\nTopping 60 g\n\nAdd milk, ice, coffee and 35 g of Frappe Chocolate base to a jug blender.\nBlend until smooth.\nPour into a 12 oz cup and finish with 60 g of topping.\n\nWhy it does not separate\n\nThe frappe base carries stabilisers that keep the ice and milk together, so the drink stays smooth from the first sip to the last.\n\nTopping\n\nFor the cream cap, whip 50 g of topping base with 250 ml of cold milk, ratio 1 to 5. Chocolate topping doubles the chocolate; vanilla keeps it classic.\n\nProducts in this recipe\n\nFrappe Chocolate: chocolate frappe base, 35 g a cup.\n\nCold Foam Chocolate: chocolate topping, 50 g with 250 ml milk.\n\nFAQ\n\nCan I make it without coffee?\n\nYes. Leave out the coffee for a chocolate frappe.\n\nWhy is my frappe watery?\n\nToo much ice for the base, or the drink sat too long. Keep to 150 g of ice and serve right away.\n\nDoes it work with plant milk?\n\nYes, at the same volume.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 1,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "be1096a5a816809ef901f4423a43bdbf2eb4e65b31ea911970fe684ae5ce4479",
+      "seo": {
+        "title": "Mocha Frappe Recipe: 35 g Base and 150 g Ice",
+        "description": "Mocha frappe recipe: 35 g Frappe Chocolate base, 20 g coffee, 200 ml milk, 150 g ice and 60 g topping. Smooth, no separation.",
+        "canonical": "https://thebasebev.com/tpost/tbcd30590f-mocha-frappe-recipe",
+        "openGraphTitle": "Mocha Frappe Recipe: 35 g Base and 150 g Ice",
+        "openGraphDescription": "Mocha frappe recipe: 35 g Frappe Chocolate base, 20 g coffee, 200 ml milk, 150 g ice and 60 g topping. Smooth, no separation.",
+        "openGraphImage": "https://thebasebev.com/images/glass-frappe.webp"
+      }
+    },
+    {
+      "uid": "tb50565fcf",
+      "path": "/tpost/tb50565fcf-peach-iced-tea-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tb50565fcf-peach-iced-tea-recipe",
+      "title": "Peach Iced Tea Recipe",
+      "excerpt": "Peach iced tea recipe: 20 g Iced Tea Peach base stirred into 150 ml still water and poured over 150 g ice in a 12 oz glass, 40 seconds.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-iced-tea.webp",
+        "width": 642,
+        "height": 1048,
+        "alt": "Peach iced tea in a tall glass with ice"
+      },
+      "card": {
+        "src": "/images/blog/peach-iced-tea-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Brewed iced tea needs hot water, steeping, cooling and a fridge, and it goes cloudy and bitter by the end of the day. A dry iced tea base dissolves in cold water and tastes the same in every glass."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Peach Iced Tea"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Peach Iced Tea, 12 oz",
+          "sections": [
+            {
+              "title": "Peach Iced Tea, 12 oz",
+              "rows": [
+                {
+                  "name": "Iced Tea Peach base",
+                  "amount": "20 g"
+                },
+                {
+                  "name": "Still water",
+                  "amount": "150 ml"
+                },
+                {
+                  "name": "Ice cubes",
+                  "amount": "150 g"
+                }
+              ]
+            },
+            {
+              "title": "Garnish",
+              "rows": [
+                {
+                  "name": "Lemon, fresh mint, peach slice",
+                  "amount": "to taste"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Combine 150 ml of still water and 20 g of Iced Tea Peach base in a mixing glass."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Stir gently until fully dissolved."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour over 150 g of ice in a 12 oz glass."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Garnish with lemon, mint and a peach slice on the rim."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why still water"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Still water keeps it a classic iced tea. For a sparkling version, use soda water and stir gently so it keeps the bubbles."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means for the bar"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "One 500 g pouch makes 25 glasses at 20 g."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "No brewing, no cooling, no cloudy tea at closing."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "14 flavours use the same dose, so the menu can rotate without retraining."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Iced Tea Peach",
+              "href": "/iced-tea/iced-tea-peach-500g"
+            },
+            {
+              "type": "text",
+              "text": ": peach black iced tea base, 20 g a glass."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I batch it?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Mix 200 g of base with 1.5 l of water, keep it cold and pour over ice to order."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Is there a version without sugar?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, Iced Tea No Added Sugar."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does it contain caffeine?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "It is a black tea base, so it carries some caffeine."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "iced-tea",
+          "flavor": "Peach"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Combine 150 ml of still water and 20 g of Iced Tea Peach base in a mixing glass.",
+          "Stir gently until fully dissolved.",
+          "Pour over 150 g of ice in a 12 oz glass.",
+          "Garnish with lemon, mint and a peach slice on the rim."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Can I batch it?",
+          "a": "Yes. Mix 200 g of base with 1.5 l of water, keep it cold and pour over ice to order."
+        },
+        {
+          "q": "Is there a version without sugar?",
+          "a": "Yes, Iced Tea No Added Sugar."
+        },
+        {
+          "q": "Does it contain caffeine?",
+          "a": "It is a black tea base, so it carries some caffeine."
+        }
+      ],
+      "bodyText": "Brewed iced tea needs hot water, steeping, cooling and a fridge, and it goes cloudy and bitter by the end of the day. A dry iced tea base dissolves in cold water and tastes the same in every glass.\n\nPeach Iced Tea\n\nPeach Iced Tea, 12 oz\nIced Tea Peach base 20 g\nStill water 150 ml\nIce cubes 150 g\nGarnish\nLemon, fresh mint, peach slice to taste\n\nCombine 150 ml of still water and 20 g of Iced Tea Peach base in a mixing glass.\nStir gently until fully dissolved.\nPour over 150 g of ice in a 12 oz glass.\nGarnish with lemon, mint and a peach slice on the rim.\n\nWhy still water\n\nStill water keeps it a classic iced tea. For a sparkling version, use soda water and stir gently so it keeps the bubbles.\n\nWhat it means for the bar\n\nOne 500 g pouch makes 25 glasses at 20 g.\nNo brewing, no cooling, no cloudy tea at closing.\n14 flavours use the same dose, so the menu can rotate without retraining.\n\nProducts in this recipe\n\nIced Tea Peach: peach black iced tea base, 20 g a glass.\n\nFAQ\n\nCan I batch it?\n\nYes. Mix 200 g of base with 1.5 l of water, keep it cold and pour over ice to order.\n\nIs there a version without sugar?\n\nYes, Iced Tea No Added Sugar.\n\nDoes it contain caffeine?\n\nIt is a black tea base, so it carries some caffeine.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 1,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "ab371a6382890bf328b21119abdcd84ed807109b78e4ba9bface6280f0e63c54",
+      "seo": {
+        "title": "Peach Iced Tea Recipe: 20 g Base, 40 Seconds",
+        "description": "Peach iced tea recipe: 20 g Iced Tea Peach base, 150 ml still water and 150 g ice in a 12 oz glass. No brewing, ready in 40 seconds.",
+        "canonical": "https://thebasebev.com/tpost/tb50565fcf-peach-iced-tea-recipe",
+        "openGraphTitle": "Peach Iced Tea Recipe: 20 g Base, 40 Seconds",
+        "openGraphDescription": "Peach iced tea recipe: 20 g Iced Tea Peach base, 150 ml still water and 150 g ice in a 12 oz glass. No brewing, ready in 40 seconds.",
+        "openGraphImage": "https://thebasebev.com/images/glass-iced-tea.webp"
+      }
+    },
+    {
+      "uid": "tbc3b87dab",
+      "path": "/tpost/tbc3b87dab-salted-caramel-latte-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tbc3b87dab-salted-caramel-latte-recipe",
+      "title": "Salted Caramel Latte Recipe",
+      "excerpt": "Salted caramel latte recipe: 5 g Syrup Salted Caramel powder steamed with 150 ml milk and poured over a 20 ml espresso. 100 cups from 500 g.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-sugar-syrup.webp",
+        "width": 658,
+        "height": 1074,
+        "alt": "Salted caramel latte in a glass"
+      },
+      "card": {
+        "src": "/images/blog/salted-caramel-latte-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A salted caramel latte usually needs a caramel syrup bottle and a pump. Our Syrup Salted Caramel is the same flavour as a dry powder: 5 g in the milk, steam, pour."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Salted Caramel Latte"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Salted Caramel Latte, 8 oz",
+          "sections": [
+            {
+              "title": "Salted Caramel Latte, 8 oz",
+              "rows": [
+                {
+                  "name": "Syrup Salted Caramel powder",
+                  "amount": "5 g"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "150 ml"
+                },
+                {
+                  "name": "Espresso",
+                  "amount": "20 ml"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Add 5 g of Syrup Salted Caramel and 150 ml of milk to the steaming pitcher."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Steam until smooth and hot."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour over a 20 ml espresso."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Iced version"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Shake the 5 g with 150 ml of cold milk, pour over ice and top with the espresso."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why powder instead of a bottle"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Weighed doses keep every cup the same."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "No sticky bottles or pumps."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "100 drinks from a 500 g pack, stored dry."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Syrup Salted Caramel",
+              "href": "/sugar-syrup/syrup-salted-caramel-500g"
+            },
+            {
+              "type": "text",
+              "text": ": salted caramel syrup in powder, 5 g a drink."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can it go in a milkshake or frappe?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Add 5 g to the blender with the other ingredients."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Is it very salty?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "No. The salt lifts the caramel; it does not taste salty on its own."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "What other syrup flavours are there?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Vanilla, Hazelnut, Raspberry, Mango and Blueberry."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "sugar-syrup",
+          "flavor": "Salted Caramel"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Add 5 g of Syrup Salted Caramel and 150 ml of milk to the steaming pitcher.",
+          "Steam until smooth and hot.",
+          "Pour over a 20 ml espresso."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Can it go in a milkshake or frappe?",
+          "a": "Yes. Add 5 g to the blender with the other ingredients."
+        },
+        {
+          "q": "Is it very salty?",
+          "a": "No. The salt lifts the caramel; it does not taste salty on its own."
+        },
+        {
+          "q": "What other syrup flavours are there?",
+          "a": "Vanilla, Hazelnut, Raspberry, Mango and Blueberry."
+        }
+      ],
+      "bodyText": "A salted caramel latte usually needs a caramel syrup bottle and a pump. Our Syrup Salted Caramel is the same flavour as a dry powder: 5 g in the milk, steam, pour.\n\nSalted Caramel Latte\n\nSalted Caramel Latte, 8 oz\nSyrup Salted Caramel powder 5 g\nMilk 150 ml\nEspresso 20 ml\n\nAdd 5 g of Syrup Salted Caramel and 150 ml of milk to the steaming pitcher.\nSteam until smooth and hot.\nPour over a 20 ml espresso.\n\nIced version\n\nShake the 5 g with 150 ml of cold milk, pour over ice and top with the espresso.\n\nWhy powder instead of a bottle\n\nWeighed doses keep every cup the same.\nNo sticky bottles or pumps.\n100 drinks from a 500 g pack, stored dry.\n\nProducts in this recipe\n\nSyrup Salted Caramel: salted caramel syrup in powder, 5 g a drink.\n\nFAQ\n\nCan it go in a milkshake or frappe?\n\nYes. Add 5 g to the blender with the other ingredients.\n\nIs it very salty?\n\nNo. The salt lifts the caramel; it does not taste salty on its own.\n\nWhat other syrup flavours are there?\n\nVanilla, Hazelnut, Raspberry, Mango and Blueberry.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 1,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "fb77bd7282f1ae8bf009d852a1dfb9e5d6de3d7a03de6b13ace9bd1381383b8b",
+      "seo": {
+        "title": "Salted Caramel Latte Recipe: 5 g Syrup Powder",
+        "description": "Salted caramel latte recipe: 5 g Syrup Salted Caramel, 150 ml milk and a 20 ml espresso. Caramel syrup in powder, 100 drinks a pack.",
+        "canonical": "https://thebasebev.com/tpost/tbc3b87dab-salted-caramel-latte-recipe",
+        "openGraphTitle": "Salted Caramel Latte Recipe: 5 g Syrup Powder",
+        "openGraphDescription": "Salted caramel latte recipe: 5 g Syrup Salted Caramel, 150 ml milk and a 20 ml espresso. Caramel syrup in powder, 100 drinks a pack.",
+        "openGraphImage": "https://thebasebev.com/images/glass-sugar-syrup.webp"
+      }
+    },
+    {
+      "uid": "tb61503f91",
+      "path": "/tpost/tb61503f91-strawberry-matcha-latte-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tb61503f91-strawberry-matcha-latte-recipe",
+      "title": "Strawberry Matcha Latte Recipe",
+      "excerpt": "Strawberry matcha latte recipe: 20 g Matcha Strawberry base dissolved in a little warm water, poured over 200 ml milk and ice. Pink and green.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-matcha.webp",
+        "width": 655,
+        "height": 1069,
+        "alt": "Strawberry matcha latte in a glass"
+      },
+      "card": {
+        "src": "/images/blog/strawberry-matcha-latte-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Strawberry matcha is the pink and green drink that keeps trending on social feeds. The usual build needs fresh strawberry purée and pure matcha. Our Matcha Strawberry base puts both in one pouch."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Strawberry Matcha Latte"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Strawberry Matcha Latte, iced",
+          "sections": [
+            {
+              "title": "Strawberry Matcha Latte, iced",
+              "rows": [
+                {
+                  "name": "Matcha Strawberry base",
+                  "amount": "20 g"
+                },
+                {
+                  "name": "Warm water",
+                  "amount": "30 ml"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "200 ml"
+                },
+                {
+                  "name": "Ice",
+                  "amount": "120 g"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Whisk 20 g of Matcha Strawberry base in 30 ml of warm water until smooth."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Fill the cup with 120 g of ice and 200 ml of milk."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour the matcha on top and serve unstirred."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "For a two-colour look"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Put a spoon of strawberry purée at the bottom before the ice. The pink sits under the milk and the green on top."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Matcha Strawberry",
+              "href": "/matcha/matcha-strawberry-500g"
+            },
+            {
+              "type": "text",
+              "text": ": matcha latte base with strawberry, 20 g with 200 ml milk."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Is it hot or cold?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Both. For hot, steam the 20 g with 200 ml of milk."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does it have caffeine?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, from the matcha."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does it work with oat milk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, at the same volume."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "matcha",
+          "flavor": "Strawberry"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Whisk 20 g of Matcha Strawberry base in 30 ml of warm water until smooth.",
+          "Fill the cup with 120 g of ice and 200 ml of milk.",
+          "Pour the matcha on top and serve unstirred."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Is it hot or cold?",
+          "a": "Both. For hot, steam the 20 g with 200 ml of milk."
+        },
+        {
+          "q": "Does it have caffeine?",
+          "a": "Yes, from the matcha."
+        },
+        {
+          "q": "Does it work with oat milk?",
+          "a": "Yes, at the same volume."
+        }
+      ],
+      "bodyText": "Strawberry matcha is the pink and green drink that keeps trending on social feeds. The usual build needs fresh strawberry purée and pure matcha. Our Matcha Strawberry base puts both in one pouch.\n\nStrawberry Matcha Latte\n\nStrawberry Matcha Latte, iced\nMatcha Strawberry base 20 g\nWarm water 30 ml\nMilk 200 ml\nIce 120 g\n\nWhisk 20 g of Matcha Strawberry base in 30 ml of warm water until smooth.\nFill the cup with 120 g of ice and 200 ml of milk.\nPour the matcha on top and serve unstirred.\n\nFor a two-colour look\n\nPut a spoon of strawberry purée at the bottom before the ice. The pink sits under the milk and the green on top.\n\nProducts in this recipe\n\nMatcha Strawberry: matcha latte base with strawberry, 20 g with 200 ml milk.\n\nFAQ\n\nIs it hot or cold?\n\nBoth. For hot, steam the 20 g with 200 ml of milk.\n\nDoes it have caffeine?\n\nYes, from the matcha.\n\nDoes it work with oat milk?\n\nYes, at the same volume.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 1,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "291fa166b6741a1a190ccb53c8074b9c592d960d992cf9fd83b4fba56d6ed54a",
+      "seo": {
+        "title": "Strawberry Matcha Latte Recipe: 20 g Base",
+        "description": "Strawberry matcha latte recipe: 20 g Matcha Strawberry base, 200 ml milk and ice. The trending pink and green drink in one pouch.",
+        "canonical": "https://thebasebev.com/tpost/tb61503f91-strawberry-matcha-latte-recipe",
+        "openGraphTitle": "Strawberry Matcha Latte Recipe: 20 g Base",
+        "openGraphDescription": "Strawberry matcha latte recipe: 20 g Matcha Strawberry base, 200 ml milk and ice. The trending pink and green drink in one pouch.",
+        "openGraphImage": "https://thebasebev.com/images/glass-matcha.webp"
+      }
+    },
+    {
+      "uid": "tb3ec0d1f4",
+      "path": "/tpost/tb3ec0d1f4-strawberry-milkshake-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tb3ec0d1f4-strawberry-milkshake-recipe",
+      "title": "Strawberry Milkshake Recipe",
+      "excerpt": "Strawberry milkshake recipe: 30 g Milkshake Strawberry base, 200 ml milk and 100 g ice blended smooth in a 12 oz glass, no ice cream.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-milkshake.webp",
+        "width": 602,
+        "height": 983,
+        "alt": "Pink strawberry milkshake in a glass"
+      },
+      "card": {
+        "src": "/images/blog/strawberry-milkshake-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Fresh strawberries change taste, colour and price every week. A strawberry milkshake base gives the same pink shake every time, without ice cream."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Strawberry Milkshake"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Strawberry Milkshake, 12 oz",
+          "sections": [
+            {
+              "title": "Strawberry Milkshake, 12 oz",
+              "rows": [
+                {
+                  "name": "Milkshake Strawberry base",
+                  "amount": "30 g"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "200 ml"
+                },
+                {
+                  "name": "Ice cubes",
+                  "amount": "100 g"
+                }
+              ]
+            },
+            {
+              "title": "Garnish",
+              "rows": [
+                {
+                  "name": "Fresh strawberry",
+                  "amount": "1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Add 200 ml of milk, 100 g of ice and 30 g of Milkshake Strawberry base to a blender."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Blend until smooth."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour into a 12 oz glass and finish with a fresh strawberry on the rim."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Strawberry banana"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Add 100 g of banana to the blender for a thicker, sweeter shake. Keep the base at 30 g."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means for the bar"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "One 500 g pouch makes about 16 shakes at 30 g."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "No ice cream and no fresh fruit to store."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "16 flavours share the same dose, so a new flavour is one new pouch."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Milkshake Strawberry",
+              "href": "/milkshake/milkshake-strawberry-500g"
+            },
+            {
+              "type": "text",
+              "text": ": strawberry shake base, 30 g a glass."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I add ice cream?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. 100 g of vanilla ice cream makes a richer shake; reduce the ice to keep the glass size."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does it work with plant milk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, at the same volume."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Is it suitable for children?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "It contains no coffee or tea."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "milkshake",
+          "flavor": "Strawberry"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Add 200 ml of milk, 100 g of ice and 30 g of Milkshake Strawberry base to a blender.",
+          "Blend until smooth.",
+          "Pour into a 12 oz glass and finish with a fresh strawberry on the rim."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Can I add ice cream?",
+          "a": "Yes. 100 g of vanilla ice cream makes a richer shake; reduce the ice to keep the glass size."
+        },
+        {
+          "q": "Does it work with plant milk?",
+          "a": "Yes, at the same volume."
+        },
+        {
+          "q": "Is it suitable for children?",
+          "a": "It contains no coffee or tea."
+        }
+      ],
+      "bodyText": "Fresh strawberries change taste, colour and price every week. A strawberry milkshake base gives the same pink shake every time, without ice cream.\n\nStrawberry Milkshake\n\nStrawberry Milkshake, 12 oz\nMilkshake Strawberry base 30 g\nMilk 200 ml\nIce cubes 100 g\nGarnish\nFresh strawberry 1\n\nAdd 200 ml of milk, 100 g of ice and 30 g of Milkshake Strawberry base to a blender.\nBlend until smooth.\nPour into a 12 oz glass and finish with a fresh strawberry on the rim.\n\nStrawberry banana\n\nAdd 100 g of banana to the blender for a thicker, sweeter shake. Keep the base at 30 g.\n\nWhat it means for the bar\n\nOne 500 g pouch makes about 16 shakes at 30 g.\nNo ice cream and no fresh fruit to store.\n16 flavours share the same dose, so a new flavour is one new pouch.\n\nProducts in this recipe\n\nMilkshake Strawberry: strawberry shake base, 30 g a glass.\n\nFAQ\n\nCan I add ice cream?\n\nYes. 100 g of vanilla ice cream makes a richer shake; reduce the ice to keep the glass size.\n\nDoes it work with plant milk?\n\nYes, at the same volume.\n\nIs it suitable for children?\n\nIt contains no coffee or tea.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 1,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "880d4cdaaab35bc65bfde55b11a2e8aa6487bc198fe2be993bebf3e5b2b88586",
+      "seo": {
+        "title": "Strawberry Milkshake Recipe: 30 g Base, No Ice Cream",
+        "description": "Strawberry milkshake recipe: 30 g Milkshake Strawberry base, 200 ml milk and 100 g ice. No ice cream, no fresh fruit to prep.",
+        "canonical": "https://thebasebev.com/tpost/tb3ec0d1f4-strawberry-milkshake-recipe",
+        "openGraphTitle": "Strawberry Milkshake Recipe: 30 g Base, No Ice Cream",
+        "openGraphDescription": "Strawberry milkshake recipe: 30 g Milkshake Strawberry base, 200 ml milk and 100 g ice. No ice cream, no fresh fruit to prep.",
+        "openGraphImage": "https://thebasebev.com/images/glass-milkshake.webp"
+      }
+    },
+    {
+      "uid": "tb7650b99d",
+      "path": "/tpost/tb7650b99d-sugar-free-syrup-for-coffee",
+      "sourceUrl": "https://thebasebev.com/tpost/tb7650b99d-sugar-free-syrup-for-coffee",
+      "title": "Sugar Free Syrup for Coffee",
+      "excerpt": "Sugar free syrup for coffee in 1 g sachets: one sachet flavours 150 ml of milk or water. 20 flavours, from caramel and hazelnut to pistachio.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-sugar-syrup.webp",
+        "width": 658,
+        "height": 1074,
+        "alt": "Latte with a sugar free flavour sachet"
+      },
+      "card": {
+        "src": "/images/blog/sugar-free-syrup-for-coffee-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "More guests order coffee without sugar but still want a flavour. A sugar free syrup bottle opens a new sticky line on the bar. Our Sugar Free sachets do it dry: one 1 g sachet in the cup."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Sugar Free Caramel Latte"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Sugar Free Caramel Latte",
+          "sections": [
+            {
+              "title": "Sugar Free Caramel Latte",
+              "rows": [
+                {
+                  "name": "Sugar Free Caramel sachet",
+                  "amount": "1 g"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "150 ml"
+                },
+                {
+                  "name": "Espresso",
+                  "amount": "20 ml"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Add one 1 g sachet to 150 ml of milk."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Steam until smooth and hot."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour over a 20 ml espresso."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Hand it to the guest"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Sachets can also sit on the counter next to the sugar. The guest adds the flavour to any coffee or tea, the bar does nothing extra."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Flavours"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Caramel, Hazelnut, Amaretto, Pistachio, Coconut, Peppermint, Strawberry, Banana and more: 20 flavours, 100 sachets a box."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Sugar Free Caramel",
+              "href": "/sugar-free/sugar-free-caramel-100x1g"
+            },
+            {
+              "type": "text",
+              "text": ": caramel flavour, 1 g sachet, no sugar."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Sugar Free Hazelnut",
+              "href": "/sugar-free/sugar-free-hazelnut-100x1g"
+            },
+            {
+              "type": "text",
+              "text": ": hazelnut flavour, 1 g sachet, no sugar."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does it work in water or tea?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. One sachet flavours 150 ml of milk or water."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Is it sweet?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "It flavours and lightly sweetens without sugar."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "How many cups from a box?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "100, one sachet a cup."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "sugar-free",
+          "flavor": "Caramel"
+        },
+        {
+          "slug": "sugar-free",
+          "flavor": "Hazelnut"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Add one 1 g sachet to 150 ml of milk.",
+          "Steam until smooth and hot.",
+          "Pour over a 20 ml espresso."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Does it work in water or tea?",
+          "a": "Yes. One sachet flavours 150 ml of milk or water."
+        },
+        {
+          "q": "Is it sweet?",
+          "a": "It flavours and lightly sweetens without sugar."
+        },
+        {
+          "q": "How many cups from a box?",
+          "a": "100, one sachet a cup."
+        }
+      ],
+      "bodyText": "More guests order coffee without sugar but still want a flavour. A sugar free syrup bottle opens a new sticky line on the bar. Our Sugar Free sachets do it dry: one 1 g sachet in the cup.\n\nSugar Free Caramel Latte\n\nSugar Free Caramel Latte\nSugar Free Caramel sachet 1 g\nMilk 150 ml\nEspresso 20 ml\n\nAdd one 1 g sachet to 150 ml of milk.\nSteam until smooth and hot.\nPour over a 20 ml espresso.\n\nHand it to the guest\n\nSachets can also sit on the counter next to the sugar. The guest adds the flavour to any coffee or tea, the bar does nothing extra.\n\nFlavours\n\nCaramel, Hazelnut, Amaretto, Pistachio, Coconut, Peppermint, Strawberry, Banana and more: 20 flavours, 100 sachets a box.\n\nProducts in this recipe\n\nSugar Free Caramel: caramel flavour, 1 g sachet, no sugar.\n\nSugar Free Hazelnut: hazelnut flavour, 1 g sachet, no sugar.\n\nFAQ\n\nDoes it work in water or tea?\n\nYes. One sachet flavours 150 ml of milk or water.\n\nIs it sweet?\n\nIt flavours and lightly sweetens without sugar.\n\nHow many cups from a box?\n\n100, one sachet a cup.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 1,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "ddfa946429eea0b1cb2145d10b1e2949bc30684d936d37344fe1d61932319be8",
+      "seo": {
+        "title": "Sugar Free Syrup for Coffee: 1 g Sachets",
+        "description": "Sugar free syrup for coffee in 1 g sachets: one sachet flavours 150 ml of milk or water. 20 flavours for guests who skip sugar.",
+        "canonical": "https://thebasebev.com/tpost/tb7650b99d-sugar-free-syrup-for-coffee",
+        "openGraphTitle": "Sugar Free Syrup for Coffee: 1 g Sachets",
+        "openGraphDescription": "Sugar free syrup for coffee in 1 g sachets: one sachet flavours 150 ml of milk or water. 20 flavours for guests who skip sugar.",
+        "openGraphImage": "https://thebasebev.com/images/glass-sugar-syrup.webp"
+      }
+    },
+    {
+      "uid": "tb501dd345",
+      "path": "/tpost/tb501dd345-vanilla-syrup-powder-for-coffee",
+      "sourceUrl": "https://thebasebev.com/tpost/tb501dd345-vanilla-syrup-powder-for-coffee",
+      "title": "Vanilla Syrup Powder for Coffee",
+      "excerpt": "Vanilla syrup in powder form: 5 g of Syrup Vanilla flavours a 150 ml milk drink, 100 drinks from a 500 g pack, no sticky bottles or pumps.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-sugar-syrup.webp",
+        "width": 658,
+        "height": 1074,
+        "alt": "Vanilla latte in a glass"
+      },
+      "card": {
+        "src": "/images/blog/vanilla-syrup-powder-for-coffee-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A vanilla latte usually means a liquid syrup bottle and a pump. Our Syrup Vanilla does the same job as a dry powder: weigh 5 g, add it to the milk, steam or shake."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Vanilla Latte with syrup powder"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Vanilla Latte, 8 oz",
+          "sections": [
+            {
+              "title": "Vanilla Latte, 8 oz",
+              "rows": [
+                {
+                  "name": "Syrup Vanilla powder",
+                  "amount": "5 g"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "150 ml"
+                },
+                {
+                  "name": "Espresso",
+                  "amount": "20 ml"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Add 5 g of Syrup Vanilla and 150 ml of milk to the steaming pitcher."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Steam until smooth and hot."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour over a 20 ml espresso."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The powder dissolves in the milk as it steams, so the vanilla is spread through the whole cup."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why powder instead of a bottle"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "5 g is weighed, so every cup has the same sweetness. Pumps drift."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "No sticky bottles on the counter and no pumps to clean."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "A 500 g pack makes 100 drinks and keeps in the cupboard, not the fridge."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Other drinks it works in"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Iced lattes, milkshakes, iced chocolate and cold foam. In a cold drink, dissolve it in the milk before the ice goes in."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Syrup Vanilla",
+              "href": "/sugar-syrup/syrup-vanilla-500g"
+            },
+            {
+              "type": "text",
+              "text": ": vanilla syrup in powder, 5 g a drink."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Is it the same as a liquid vanilla syrup?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "It flavours and sweetens the drink the same way, it is just dry."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I make a liquid syrup from it?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Dissolve it in hot water and keep it in a squeeze bottle, but most bars dose it straight into the milk."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "What other flavours are there?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Salted Caramel, Hazelnut, Raspberry, Mango and Blueberry, all at 5 g."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "sugar-syrup",
+          "flavor": "Vanilla"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Add 5 g of Syrup Vanilla and 150 ml of milk to the steaming pitcher.",
+          "Steam until smooth and hot.",
+          "Pour over a 20 ml espresso."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Is it the same as a liquid vanilla syrup?",
+          "a": "It flavours and sweetens the drink the same way, it is just dry."
+        },
+        {
+          "q": "Can I make a liquid syrup from it?",
+          "a": "Yes. Dissolve it in hot water and keep it in a squeeze bottle, but most bars dose it straight into the milk."
+        },
+        {
+          "q": "What other flavours are there?",
+          "a": "Salted Caramel, Hazelnut, Raspberry, Mango and Blueberry, all at 5 g."
+        }
+      ],
+      "bodyText": "A vanilla latte usually means a liquid syrup bottle and a pump. Our Syrup Vanilla does the same job as a dry powder: weigh 5 g, add it to the milk, steam or shake.\n\nVanilla Latte with syrup powder\n\nVanilla Latte, 8 oz\nSyrup Vanilla powder 5 g\nMilk 150 ml\nEspresso 20 ml\n\nAdd 5 g of Syrup Vanilla and 150 ml of milk to the steaming pitcher.\nSteam until smooth and hot.\nPour over a 20 ml espresso.\n\nThe powder dissolves in the milk as it steams, so the vanilla is spread through the whole cup.\n\nWhy powder instead of a bottle\n\n5 g is weighed, so every cup has the same sweetness. Pumps drift.\nNo sticky bottles on the counter and no pumps to clean.\nA 500 g pack makes 100 drinks and keeps in the cupboard, not the fridge.\n\nOther drinks it works in\n\nIced lattes, milkshakes, iced chocolate and cold foam. In a cold drink, dissolve it in the milk before the ice goes in.\n\nProducts in this recipe\n\nSyrup Vanilla: vanilla syrup in powder, 5 g a drink.\n\nFAQ\n\nIs it the same as a liquid vanilla syrup?\n\nIt flavours and sweetens the drink the same way, it is just dry.\n\nCan I make a liquid syrup from it?\n\nYes. Dissolve it in hot water and keep it in a squeeze bottle, but most bars dose it straight into the milk.\n\nWhat other flavours are there?\n\nSalted Caramel, Hazelnut, Raspberry, Mango and Blueberry, all at 5 g.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 1,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "16994af357ca965505f730cf29a5538b57a7723f51940c3a5f029e6c2a8cdd0e",
+      "seo": {
+        "title": "Vanilla Syrup Powder: 5 g a Drink, 100 a Pack",
+        "description": "Vanilla syrup powder for coffee: 5 g flavours a latte or shake, 100 drinks from 500 g. No bottles, pumps or sticky counters.",
+        "canonical": "https://thebasebev.com/tpost/tb501dd345-vanilla-syrup-powder-for-coffee",
+        "openGraphTitle": "Vanilla Syrup Powder: 5 g a Drink, 100 a Pack",
+        "openGraphDescription": "Vanilla syrup powder for coffee: 5 g flavours a latte or shake, 100 drinks from 500 g. No bottles, pumps or sticky counters.",
+        "openGraphImage": "https://thebasebev.com/images/glass-sugar-syrup.webp"
+      }
+    },
+    {
+      "uid": "tbd52054f4",
+      "path": "/tpost/tbd52054f4-virgin-mojito-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tbd52054f4-virgin-mojito-recipe",
+      "title": "Virgin Mojito Recipe",
+      "excerpt": "Virgin mojito recipe: 15 g Cordial Classic Mojito base stirred into 150 ml sparkling water and poured over 150 g ice, ready in 40 seconds.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-cordial.webp",
+        "width": 638,
+        "height": 1041,
+        "alt": "Virgin mojito with mint and lime"
+      },
+      "card": {
+        "src": "/images/blog/virgin-mojito-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A mojito without alcohol is lime, mint, sugar and soda. Muddling fresh mint for every glass is slow and the taste changes with every bunch. A cordial base gives the same glass every time in 40 seconds."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Virgin Mojito"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Virgin Mojito, 12 oz",
+          "sections": [
+            {
+              "title": "Virgin Mojito, 12 oz",
+              "rows": [
+                {
+                  "name": "Cordial Classic Mojito base",
+                  "amount": "15 g"
+                },
+                {
+                  "name": "Sparkling water",
+                  "amount": "150 ml"
+                },
+                {
+                  "name": "Ice cubes",
+                  "amount": "150 g"
+                }
+              ]
+            },
+            {
+              "title": "Garnish",
+              "rows": [
+                {
+                  "name": "Fresh mint",
+                  "amount": "8 to 10 leaves and a sprig"
+                },
+                {
+                  "name": "Lemon and lime wheels",
+                  "amount": "2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Combine 150 ml of sparkling water and 15 g of Cordial Classic Mojito in a mixing glass."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Stir gently until fully dissolved."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour over 150 g of ice in a 12 oz glass."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Garnish with mint leaves, lemon and lime wheels and a mint sprig."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "For iftar and events"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Mojitos sell well at iftar and in the evening. Keep the base, sparkling water and ice at one station and garnish last. One barista can serve a glass every 40 seconds."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means for the bar"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "One 500 g pouch makes 33 glasses at 15 g."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "No muddling and no wilted mint at the end of the shift."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Cordial Classic Mojito",
+              "href": "/cordial/cordial-classic-mojito-500g"
+            },
+            {
+              "type": "text",
+              "text": ": lime and mint cordial base, 15 g a glass."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does it contain alcohol?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "No. It is a cordial base for alcohol-free drinks."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I use still water?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, but sparkling water is what makes it a mojito."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "What other cordial flavours are there?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Red Rose Lemon, Green Tea Mojito, Hibiscus & Mint, Dates Cola and more, all at 15 g."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "cordial",
+          "flavor": "Classic Mojito"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Combine 150 ml of sparkling water and 15 g of Cordial Classic Mojito in a mixing glass.",
+          "Stir gently until fully dissolved.",
+          "Pour over 150 g of ice in a 12 oz glass.",
+          "Garnish with mint leaves, lemon and lime wheels and a mint sprig."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Does it contain alcohol?",
+          "a": "No. It is a cordial base for alcohol-free drinks."
+        },
+        {
+          "q": "Can I use still water?",
+          "a": "Yes, but sparkling water is what makes it a mojito."
+        },
+        {
+          "q": "What other cordial flavours are there?",
+          "a": "Red Rose Lemon, Green Tea Mojito, Hibiscus & Mint, Dates Cola and more, all at 15 g."
+        }
+      ],
+      "bodyText": "A mojito without alcohol is lime, mint, sugar and soda. Muddling fresh mint for every glass is slow and the taste changes with every bunch. A cordial base gives the same glass every time in 40 seconds.\n\nVirgin Mojito\n\nVirgin Mojito, 12 oz\nCordial Classic Mojito base 15 g\nSparkling water 150 ml\nIce cubes 150 g\nGarnish\nFresh mint 8 to 10 leaves and a sprig\nLemon and lime wheels 2\n\nCombine 150 ml of sparkling water and 15 g of Cordial Classic Mojito in a mixing glass.\nStir gently until fully dissolved.\nPour over 150 g of ice in a 12 oz glass.\nGarnish with mint leaves, lemon and lime wheels and a mint sprig.\n\nFor iftar and events\n\nMojitos sell well at iftar and in the evening. Keep the base, sparkling water and ice at one station and garnish last. One barista can serve a glass every 40 seconds.\n\nWhat it means for the bar\n\nOne 500 g pouch makes 33 glasses at 15 g.\nNo muddling and no wilted mint at the end of the shift.\n\nProducts in this recipe\n\nCordial Classic Mojito: lime and mint cordial base, 15 g a glass.\n\nFAQ\n\nDoes it contain alcohol?\n\nNo. It is a cordial base for alcohol-free drinks.\n\nCan I use still water?\n\nYes, but sparkling water is what makes it a mojito.\n\nWhat other cordial flavours are there?\n\nRed Rose Lemon, Green Tea Mojito, Hibiscus & Mint, Dates Cola and more, all at 15 g.\n\nRequest free samples on our contacts page, or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 1,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "b3b5e0123b9f1a00f1a9179f22bd2d1b5f1cd3d9c2dd09f874e43ea7f84581ae",
+      "seo": {
+        "title": "Virgin Mojito Recipe: 15 g Base, 40 Seconds",
+        "description": "Virgin mojito recipe for cafés and iftar: 15 g Classic Mojito cordial base, 150 ml sparkling water, 150 g ice, mint and lime.",
+        "canonical": "https://thebasebev.com/tpost/tbd52054f4-virgin-mojito-recipe",
+        "openGraphTitle": "Virgin Mojito Recipe: 15 g Base, 40 Seconds",
+        "openGraphDescription": "Virgin mojito recipe for cafés and iftar: 15 g Classic Mojito cordial base, 150 ml sparkling water, 150 g ice, mint and lime.",
+        "openGraphImage": "https://thebasebev.com/images/glass-cordial.webp"
+      }
+    },
+    {
       "uid": "tba2575c81",
       "path": "/tpost/tba2575c81-hojicha-latte-recipe",
       "sourceUrl": "https://thebasebev.com/tpost/tba2575c81-hojicha-latte-recipe",
@@ -57836,10 +62892,10 @@
       "uid": "tbd4b1406d",
       "path": "/tpost/tbd4b1406d-ube-latte-explained-for-cafe-owners",
       "sourceUrl": "https://thebasebev.com/tpost/tbd4b1406d-ube-latte-explained-for-cafe-owners",
-      "title": "Ube Latte, Explained for Café Owners",
+      "title": "Ube Latte Recipe",
       "excerpt": "What ube is, why the purple latte keeps trending, and how a café can add it with 5 g of pure powder per drink and no new equipment.",
       "published": "2026-11-13",
-      "modified": "2026-12-24",
+      "modified": "2026-12-29",
       "topic": {
         "id": "product",
         "label": "Product & formulation"
@@ -57873,6 +62929,73 @@
               "type": "text",
               "text": "), a root from the Philippines with a mild, nutty, vanilla-like taste and a colour no syrup can fake. In a café it works the way matcha does: a small dose of powder, whisked and topped with milk, gives a drink guests photograph before they taste it. If your menu already runs matcha, you can add an ube latte this week with the same bar tools."
             }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Ube Latte"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Iced Ube Latte, 8 oz",
+          "sections": [
+            {
+              "title": "Iced Ube Latte, 8 oz",
+              "rows": [
+                {
+                  "name": "Pure ube powder",
+                  "amount": "5 g"
+                },
+                {
+                  "name": "Hot water, 70°C",
+                  "amount": "20 ml"
+                },
+                {
+                  "name": "Milk",
+                  "amount": "220 ml"
+                },
+                {
+                  "name": "Ice",
+                  "amount": "80 g"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Place 5 g of pure ube powder in a matcha bowl."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Add 20 ml of hot water at 70°C and whisk until fully dissolved."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Fill the cup with 80 g of ice and 220 ml of milk."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour the ube over the top."
+              }
+            ]
           ]
         },
         {
@@ -58166,6 +63289,16 @@
           "flavor": "Purple Yum Ube"
         }
       ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Place 5 g of pure ube powder in a matcha bowl.",
+          "Add 20 ml of hot water at 70°C and whisk until fully dissolved.",
+          "Fill the cup with 80 g of ice and 220 ml of milk.",
+          "Pour the ube over the top."
+        ]
+      },
       "faq": [
         {
           "q": "Does ube taste like taro?",
@@ -58184,16 +63317,16 @@
           "a": "Keep the tin closed, dry and away from light. Use the best-before date on the pack as your guide."
         }
       ],
-      "bodyText": "Ube is purple yam (Dioscorea alata), a root from the Philippines with a mild, nutty, vanilla-like taste and a colour no syrup can fake. In a café it works the way matcha does: a small dose of powder, whisked and topped with milk, gives a drink guests photograph before they taste it. If your menu already runs matcha, you can add an ube latte this week with the same bar tools.\n\nWhy everyone is ordering ube right now\n\nThree things push it. The colour performs on social feeds without any artificial dye. The flavour is gentle enough for guests who find matcha bitter. And it pairs with what cafés already stock: milk, cream, coffee and coconut. That makes ube a low-risk way to add a seasonal or signature drink without training a new skill.\n\nPure ube or a flavoured mix\n\nThis is the decision that sets your cost and your quality.\n\nPure ube powder is dried and milled purple yam, nothing added. You control sweetness, the colour is real, and the label stays clean.\nUbe flavour mixes are mostly sugar, creamer and colouring with a small share of yam, or none at all. Faster, but the taste is flat and the ingredient list is long.\n\nCheck the label before you buy. If sugar or a colour code comes before ube, you are paying for sugar.\n\nHow much ube goes into one drink\n\nWith a 100% purple yam powder, a little goes a long way. These are the starting builds we use on the bar:\n\nUbe latte: 5 g powder, 250 ml hot milk\nIced ube latte: 5 g powder, 200 ml cold milk, ice\nUbe cold foam: 3 g powder, 100 ml cream\nUbe smoothie: 5 g powder, 300 ml smoothie base\n\nWhisk the powder with 30 ml warm water first, then add milk. That step removes lumps and brings the colour up. Sweeten to your house standard; pure ube has no sugar of its own.\n\nWhat an ube latte costs per cup\n\nAt 5 g per drink, one 100 g tin makes 20 drinks. Your ingredient cost is the tin price divided by 20, plus milk, cup and lid. Because the dose is small, ube usually lands close to a matcha latte on cost while selling at a signature-drink price. Run the numbers with your own milk and packaging prices before you set the menu price.\n\nThree ways to sell it\n\nUbe cold foam on iced coffee. The easiest entry: no new base drink, just a purple layer on an americano or cold brew.\nDirty ube latte. A shot of espresso poured over an iced ube latte. Coffee guests get something new without leaving coffee.\nUbe and coconut. Swap dairy for coconut milk for a tropical, plant-based version.\n\nFAQ\n\nDoes ube taste like taro?\n\nThey are often confused. Taro is a different root with a starchier, earthier taste. Ube is sweeter and more vanilla-like, and its purple is deeper.\n\nCan ube be served hot and iced?\n\nYes. Pure ube powder dissolves in both once it is whisked with a little warm water first.\n\nIs ube suitable for vegan menus?\n\nPure ube powder is plant-based. Pair it with oat, almond or coconut milk for a fully vegan drink.\n\nHow long does ube powder keep?\n\nKeep the tin closed, dry and away from light. Use the best-before date on the pack as your guide.\n\nWant to try it on your bar? Request a free sample or visit the Al Quoz showroom Monday to Saturday, 9:00 to 18:00.",
+      "bodyText": "Ube is purple yam (Dioscorea alata), a root from the Philippines with a mild, nutty, vanilla-like taste and a colour no syrup can fake. In a café it works the way matcha does: a small dose of powder, whisked and topped with milk, gives a drink guests photograph before they taste it. If your menu already runs matcha, you can add an ube latte this week with the same bar tools.\n\nUbe Latte\n\nIced Ube Latte, 8 oz\nPure ube powder 5 g\nHot water, 70°C 20 ml\nMilk 220 ml\nIce 80 g\n\nPlace 5 g of pure ube powder in a matcha bowl.\nAdd 20 ml of hot water at 70°C and whisk until fully dissolved.\nFill the cup with 80 g of ice and 220 ml of milk.\nPour the ube over the top.\n\nWhy everyone is ordering ube right now\n\nThree things push it. The colour performs on social feeds without any artificial dye. The flavour is gentle enough for guests who find matcha bitter. And it pairs with what cafés already stock: milk, cream, coffee and coconut. That makes ube a low-risk way to add a seasonal or signature drink without training a new skill.\n\nPure ube or a flavoured mix\n\nThis is the decision that sets your cost and your quality.\n\nPure ube powder is dried and milled purple yam, nothing added. You control sweetness, the colour is real, and the label stays clean.\nUbe flavour mixes are mostly sugar, creamer and colouring with a small share of yam, or none at all. Faster, but the taste is flat and the ingredient list is long.\n\nCheck the label before you buy. If sugar or a colour code comes before ube, you are paying for sugar.\n\nHow much ube goes into one drink\n\nWith a 100% purple yam powder, a little goes a long way. These are the starting builds we use on the bar:\n\nUbe latte: 5 g powder, 250 ml hot milk\nIced ube latte: 5 g powder, 200 ml cold milk, ice\nUbe cold foam: 3 g powder, 100 ml cream\nUbe smoothie: 5 g powder, 300 ml smoothie base\n\nWhisk the powder with 30 ml warm water first, then add milk. That step removes lumps and brings the colour up. Sweeten to your house standard; pure ube has no sugar of its own.\n\nWhat an ube latte costs per cup\n\nAt 5 g per drink, one 100 g tin makes 20 drinks. Your ingredient cost is the tin price divided by 20, plus milk, cup and lid. Because the dose is small, ube usually lands close to a matcha latte on cost while selling at a signature-drink price. Run the numbers with your own milk and packaging prices before you set the menu price.\n\nThree ways to sell it\n\nUbe cold foam on iced coffee. The easiest entry: no new base drink, just a purple layer on an americano or cold brew.\nDirty ube latte. A shot of espresso poured over an iced ube latte. Coffee guests get something new without leaving coffee.\nUbe and coconut. Swap dairy for coconut milk for a tropical, plant-based version.\n\nFAQ\n\nDoes ube taste like taro?\n\nThey are often confused. Taro is a different root with a starchier, earthier taste. Ube is sweeter and more vanilla-like, and its purple is deeper.\n\nCan ube be served hot and iced?\n\nYes. Pure ube powder dissolves in both once it is whisked with a little warm water first.\n\nIs ube suitable for vegan menus?\n\nPure ube powder is plant-based. Pair it with oat, almond or coconut milk for a fully vegan drink.\n\nHow long does ube powder keep?\n\nKeep the tin closed, dry and away from light. Use the best-before date on the pack as your guide.\n\nWant to try it on your bar? Request a free sample or visit the Al Quoz showroom Monday to Saturday, 9:00 to 18:00.",
       "readingMinutes": 3,
       "sourceStatus": 200,
       "sourceRobots": "index, follow",
-      "sourceTextHash": "6906c4da11a291e07456cc2a0eaff0acfbb93c162fc745b7ab5f5eeb9988c5b3",
+      "sourceTextHash": "6c51e2a303a693f2b3960de9279c80a5716270d83de2d8320a1ea634833071bd",
       "seo": {
-        "title": "Ube Latte, Explained for Café Owners",
+        "title": "Ube Latte Recipe: 5 g Pure Ube, Hot or Iced",
         "description": "What ube is, why the purple latte keeps trending, and how a café can add it with 5 g of pure powder per drink and no new equipment.",
         "canonical": "https://thebasebev.com/tpost/tbd4b1406d-ube-latte-explained-for-cafe-owners",
-        "openGraphTitle": "Ube Latte, Explained for Café Owners",
+        "openGraphTitle": "Ube Latte Recipe: 5 g Pure Ube, Hot or Iced",
         "openGraphDescription": "What ube is, why the purple latte keeps trending, and how a café can add it with 5 g of pure powder per drink and no new equipment.",
         "openGraphImage": "https://thebasebev.com/images/blog/ube-latte-explained-for-cafe-owners.webp"
       }
