@@ -110,6 +110,24 @@ function Block({ block }: { block: BlogBlock }) {
     case "recipe":
       return <RecipeCard block={block} />;
 
+    case "table":
+      return (
+        <div className={styles.tableWrap}>
+          <table className={styles.table}>
+            <thead>
+              <tr>{block.head.map((cell, index) => <th key={index} scope="col"><Inline content={cell} /></th>)}</tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row, rowIndex) => (
+                <tr key={rowIndex}>{row.map((cell, index) => (index === 0
+                  ? <th key={index} scope="row"><Inline content={cell} /></th>
+                  : <td key={index}><Inline content={cell} /></td>))}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+
     case "list":
       return block.ordered ? (
         <ol className={styles.steps}>

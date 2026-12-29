@@ -106,6 +106,10 @@ async function blocksFrom(markdown, slug, file) {
       blocks.push({ type: "heading", level: heading[1].length, content: inline(heading[2]) });
     } else if (image) {
       blocks.push({ type: "image", ...(await storeImage(image[2], `${slug}-${++index}`, file)), alt: image[1] });
+    } else if (lines.length >= 3 && lines.every((line) => /^\|.*\|$/.test(line)) && /^\|(\s*:?-{3,}:?\s*\|)+$/.test(lines[1])) {
+      // A Markdown table: header row, the --- row, then the data rows.
+      const cells = (line) => line.slice(1, -1).split("|").map((cell) => inline(cell.trim()));
+      blocks.push({ type: "table", head: cells(lines[0]), rows: lines.slice(2).map(cells) });
     } else if (lines.every((line) => /^[-*]\s+/.test(line))) {
       blocks.push({ type: "list", ordered: false, items: lines.map((line) => inline(line.replace(/^[-*]\s+/, ""))) });
     } else if (lines.every((line) => /^\d+\.\s+/.test(line))) {
@@ -122,6 +126,7 @@ async function blocksFrom(markdown, slug, file) {
 function blockText(block) {
   if (block.type === "list") return block.items.map((item) => item.map((part) => part.text).join("")).join("\n");
   if (block.type === "image" || block.type === "video") return "";
+  if (block.type === "table") return [block.head, ...block.rows].map((row) => row.map((cell) => cell.map((part) => part.text).join("")).join(" | ")).join("\n");
   if (block.type === "recipe") {
     return block.sections.map((section) => [section.title, ...section.rows.map((row) => `${row.name} ${row.amount}`)].join("\n")).join("\n");
   }
