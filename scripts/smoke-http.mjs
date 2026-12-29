@@ -28,10 +28,12 @@ const expectedUaeSitemapUrls = 28  + nativeRoutes.length + glossaryContent.entri
 const arabicPageCount = JSON.parse(fs.readFileSync("src/data/arabic-pages.json", "utf8")).length;
 const translated = JSON.parse(fs.readFileSync("src/data/translated-pages.json", "utf8"));
 const translatedPageCount = translated.codes.length * (translated.pages.length + translated.lines.length);
+// Product pages written in Arabic only (src/data/ar-sku.ts), one URL each under /ae/ar.
+const arabicSkuCount = JSON.parse(fs.readFileSync("src/data/arabic-sku-routes.json", "utf8")).length;
 // A country lists only what it has in its own version: the pages and product lines written for it
 // and the products of those lines. Everything else is listed once, under /ae.
 const ownSitemapUrls = readMarketRoutes().length;
-const expectedSitemapUrls = expectedUaeSitemapUrls + selfRenderedMarkets.length * ownSitemapUrls + arabicPageCount + translatedPageCount;
+const expectedSitemapUrls = expectedUaeSitemapUrls + selfRenderedMarkets.length * ownSitemapUrls + arabicPageCount + translatedPageCount + arabicSkuCount;
 
 const publicRoutes = [
   "/",

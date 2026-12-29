@@ -1,3 +1,5 @@
+import arabicSkuRoutes from "./arabic-sku-routes.json";
+
 /**
  * Product pages that exist in Arabic as well as English, for the UAE.
  *
@@ -137,4 +139,10 @@ export const AR_SKU: Readonly<Record<string, ArabicSku>> = {
   },
 };
 
-export const AR_SKU_ROUTES: readonly string[] = Object.keys(AR_SKU);
+/**
+ * The list also lives in src/data/arabic-sku-routes.json, so the deploy audits (plain .mjs)
+ * count the same pages. A route here and not there, or the other way round, fails the build.
+ */
+export const AR_SKU_ROUTES: readonly string[] = arabicSkuRoutes;
+const missing = AR_SKU_ROUTES.filter((route) => !AR_SKU[route]).concat(Object.keys(AR_SKU).filter((route) => !AR_SKU_ROUTES.includes(route)));
+if (missing.length) throw new Error(`src/data/arabic-sku-routes.json and AR_SKU differ: ${missing.join(", ")}`);
