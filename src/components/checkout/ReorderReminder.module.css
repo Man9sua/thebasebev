@@ -1,0 +1,7 @@
+.box { display: grid; gap: 12px; margin: 0; padding: 16px; border-radius: 16px; background: #f1efec; font-size: 16px; line-height: 1.5; }
+.box p { margin: 0; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices button { height: 36px; padding: 0 16px; border: 1px solid rgba(14, 14, 14, .2); border-radius: 100px; background: #fff; color: #0e0e0e; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.choices button:hover { border-color: #0e0e0e; }
+@media (max-width: 767px) { .choices button { height: 44px; } }
+.error { color: #b3141b; }
