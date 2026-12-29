@@ -478,3 +478,7 @@ html :global(.tbb) .showroom .address {
   .chip { min-height: 2.5rem; padding-inline: 0.875rem; }
   .submit { width: 100%; min-height: 3.25rem; }
 }
+
+/* 44 px touch area on the copy buttons (Fitts's law). */
+.copyButton { position: relative; }
+.copyButton::after { content: ""; position: absolute; inset: -4px; }
