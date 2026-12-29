@@ -17,7 +17,7 @@ type State =
   | { kind: "error"; message: string }
   | { kind: "email"; message?: string }
   | { kind: "code"; email: string; message?: string }
-  | { kind: "in"; email: string; name: string | null; orders: Order[]; invoices: Invoice[] };
+  | { kind: "in"; email: string; name: string | null; pricelist: string | null; orders: Order[]; invoices: Invoice[] };
 
 const money = (amount: number, currency: string) => `${currency} ${amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const date = (value: string | null) => value ? new Date(`${value}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "";
@@ -34,7 +34,7 @@ async function fetchAccount(): Promise<State> {
   const data = await response?.json().catch(() => null);
   if (!response || response.status === 503) return { kind: "off" };
   if (!data?.ok) return { kind: "error", message: data?.error?.message ?? "We could not load your account." };
-  return data.signedIn ? { kind: "in", email: data.email, name: data.name, orders: data.orders, invoices: data.invoices } : { kind: "email" };
+  return data.signedIn ? { kind: "in", email: data.email, name: data.name, pricelist: data.pricelist ?? null, orders: data.orders, invoices: data.invoices } : { kind: "email" };
 }
 
 export function AccountPage() {
@@ -117,6 +117,16 @@ export function AccountPage() {
       {state.kind === "in" && (
         <>
           <p className={styles.who}>Signed in as {state.email} <button type="button" className={styles.link} onClick={signOut}>Sign out</button></p>
+
+          {state.pricelist && (
+            <div className={styles.card}>
+              <p>Your company has its own prices: {state.pricelist}. Online checkout charges list prices, so for your prices send the order to your manager.</p>
+              <a className="ds-btn-primary ds-btn-sm" target="_blank" rel="noopener noreferrer"
+                href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I would like to order at our price list (${state.pricelist}).${state.orders[0]?.lines.length ? ` Same as ${state.orders[0].name}: ${state.orders[0].lines.map((line) => `${line.name} x ${line.quantity}`).join(", ")}.` : ""}`)}`}>
+                <WhatsAppIcon size={16} /> Order at my prices
+              </a>
+            </div>
+          )}
 
           <section aria-labelledby="orders-title">
             <h2 id="orders-title">Orders</h2>
