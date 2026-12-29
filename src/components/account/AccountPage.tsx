@@ -9,7 +9,7 @@ import { ODOO_ACCOUNT_URL } from "@/lib/site-config";
 import styles from "./AccountPage.module.css";
 
 type Line = { name: string; quantity: number; slug: string | null; flavor: string | null };
-type Order = { id: number; name: string; date: string | null; total: number; currency: string; lines: Line[] };
+type Order = { id: number; name: string; date: string | null; total: number; currency: string; delivery?: string | null; lines: Line[] };
 type Invoice = { id: number; name: string; date: string | null; due: string | null; total: number; open: number; currency: string; paid: string };
 type State =
   | { kind: "loading" }
@@ -21,6 +21,16 @@ type State =
 
 const money = (amount: number, currency: string) => `${currency} ${amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const date = (value: string | null) => value ? new Date(`${value}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "";
+// Odoo sale.order delivery_status, in the words a buyer uses.
+const DELIVERY: Record<string, string> = { pending: "Preparing", started: "On the way", partial: "Partly delivered", full: "Delivered" };
+// One sheet per line in public/files/lines; the rest of the lines have no sheet yet.
+const LINE_SHEETS = new Set(["at-home", "chai-latte", "chocolate", "cordial", "cream-latte", "frappe", "garnish", "iced-tea", "matcha", "milkshake", "raf-coffee", "sugar-free", "sugar-syrup", "tea", "topping", "vending"]);
+const lineName = (slug: string) => slug.split("-").map((word) => word[0]!.toUpperCase() + word.slice(1)).join(" ");
+const DOCUMENTS = [
+  { label: "Catalogue, all lines", href: "/files/the-base-catalogue.pdf" },
+  { label: "Bar recipe cards", href: "/files/the-base-bar-recipe-cards.pdf" },
+  { label: "Barista guide", href: "/files/barista-guide.pdf" },
+] as const;
 const WHATSAPP = `${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent("Hello The Base, I need help with my account.")}`;
 
 async function post(body: Record<string, string>) {
@@ -136,7 +146,7 @@ export function AccountPage() {
                 const canRepeat = order.lines.some((line) => line.slug && line.flavor);
                 return (
                   <li key={order.id} className={styles.card}>
-                    <div className={styles.row}><strong>{order.name}</strong><span>{date(order.date)}</span></div>
+                    <div className={styles.row}><strong>{order.name}</strong><span>{date(order.date)}{order.delivery && DELIVERY[order.delivery] ? `, ${DELIVERY[order.delivery]}` : ""}</span></div>
                     <p className={styles.note}>{order.lines.map((line) => `${line.name} × ${line.quantity}`).join(", ")}</p>
                     <div className={styles.row}><span>{money(order.total, order.currency)}</span>
                       {canRepeat && (repeated === order.id
@@ -164,6 +174,33 @@ export function AccountPage() {
               ))}
             </ul>
           </section>
+
+          <section aria-labelledby="documents-title">
+            <h2 id="documents-title">Documents</h2>
+            <div className={styles.card}>
+              {(() => {
+                const bought = [...new Set(state.orders.flatMap((order) => order.lines.map((line) => line.slug)).filter((slug): slug is string => !!slug && LINE_SHEETS.has(slug)))];
+                return bought.length ? (
+                  <>
+                    <p className={styles.note}>For what you buy: doses, recipes and pack details.</p>
+                    <ul className={styles.docs}>{bought.map((slug) => <li key={slug}><a href={`/files/lines/the-base-${slug}.pdf`} target="_blank" rel="noopener noreferrer">{lineName(slug)} sheet, PDF</a></li>)}</ul>
+                  </>
+                ) : null;
+              })()}
+              <ul className={styles.docs}>
+                {DOCUMENTS.map((doc) => <li key={doc.href}><a href={doc.href} target="_blank" rel="noopener noreferrer">{doc.label}, PDF</a></li>)}
+                <li><Link href="/ae/certificates">Certificates: ISO 22000, HACCP, Halal, BRCGS</Link></li>
+              </ul>
+            </div>
+          </section>
+
+          <div className={styles.card}>
+            <p>Your manager answers orders, prices and deliveries on WhatsApp.</p>
+            <a className="ds-btn-primary ds-btn-sm" target="_blank" rel="noopener noreferrer"
+              href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(`Hello The Base, this is ${state.name || state.email}.`)}`}>
+              <WhatsAppIcon size={16} /> Message my manager
+            </a>
+          </div>
 
           <p className={styles.note}>Questions about an order or invoice? <a href={WHATSAPP} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={16} /> WhatsApp us</a> or write to sales@thebasebev.com.</p>
         </>

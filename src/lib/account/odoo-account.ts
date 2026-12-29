@@ -3,7 +3,7 @@
 import mapping from "@/data/shop-odoo.json";
 import type { OdooPaymentConfig } from "@/lib/odoo-paid-order";
 
-export type AccountOrder = Readonly<{ id: number; name: string; date: string | null; total: number; currency: string; state: string;
+export type AccountOrder = Readonly<{ id: number; name: string; date: string | null; total: number; currency: string; state: string; delivery: string | null;
   lines: readonly { name: string; quantity: number; slug: string | null; flavor: string | null }[] }>;
 export type AccountInvoice = Readonly<{ id: number; name: string; date: string | null; due: string | null; total: number; open: number; currency: string; paid: string }>;
 // pricelist: the company's own Odoo price list when it is not the shop's list (id from shop-odoo.json); the site still charges list prices online.
@@ -34,6 +34,7 @@ async function call(config: OdooPaymentConfig, model: string, method: string, bo
   return response.json() as Promise<unknown>;
 }
 
+const ORDER_FIELDS = ["name", "date_order", "amount_total", "currency_id", "state", "order_line"];
 const rows = (value: unknown) => (Array.isArray(value) ? value : []) as Record<string, unknown>[];
 
 /** Company partners that belong to this email; empty when Odoo does not know it. */
@@ -50,7 +51,9 @@ export async function readAccount(config: OdooPaymentConfig, email: string): Pro
   if (!companies.length) return { name: null, pricelist: null, orders: [], invoices: [] };
   const scope = ["partner_id", "child_of", companies];
   const [orderRows, invoiceRows] = await Promise.all([
-    call(config, "sale.order", "search_read", { domain: [scope, ["state", "in", ["sale", "done"]]], fields: ["name", "date_order", "amount_total", "currency_id", "state", "order_line"], order: "date_order desc", limit: 30 }).then(rows),
+    // delivery_status exists from Odoo 17; an older instance rejects the field, so ask again without it.
+    call(config, "sale.order", "search_read", { domain: [scope, ["state", "in", ["sale", "done"]]], fields: [...ORDER_FIELDS, "delivery_status"], order: "date_order desc", limit: 30 })
+      .catch(() => call(config, "sale.order", "search_read", { domain: [scope, ["state", "in", ["sale", "done"]]], fields: ORDER_FIELDS, order: "date_order desc", limit: 30 })).then(rows),
     call(config, "account.move", "search_read", { domain: [scope, ["move_type", "=", "out_invoice"], ["state", "=", "posted"]], fields: ["name", "invoice_date", "invoice_date_due", "amount_total", "amount_residual", "payment_state", "currency_id"], order: "invoice_date desc", limit: 30 }).then(rows),
   ]);
   const lineIds = orderRows.flatMap((row) => ids(row.order_line));
@@ -68,7 +71,7 @@ export async function readAccount(config: OdooPaymentConfig, email: string): Pro
   return {
     name, pricelist,
     orders: orderRows.map((row) => ({ id: row.id as number, name: String(row.name ?? ""), date: day(row.date_order), total: Number(row.amount_total) || 0,
-      currency: many2one(row.currency_id)?.name || "AED", state: String(row.state ?? ""), lines: linesByOrder.get(row.id as number) ?? [] })),
+      currency: many2one(row.currency_id)?.name || "AED", state: String(row.state ?? ""), delivery: typeof row.delivery_status === "string" ? row.delivery_status : null, lines: linesByOrder.get(row.id as number) ?? [] })),
     invoices: invoiceRows.map((row) => ({ id: row.id as number, name: String(row.name ?? ""), date: day(row.invoice_date), due: day(row.invoice_date_due),
       total: Number(row.amount_total) || 0, open: Number(row.amount_residual) || 0, currency: many2one(row.currency_id)?.name || "AED", paid: String(row.payment_state ?? "") })),
   };

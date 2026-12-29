@@ -11,3 +11,6 @@ html :global(.tbb) .page h2 { margin: 0 0 12px !important; font-size: var(--ds-h
 .link { padding: 0; border: 0; background: none; color: var(--ds-ink); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font-size: var(--ds-text); }
+
+.docs { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.docs a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
