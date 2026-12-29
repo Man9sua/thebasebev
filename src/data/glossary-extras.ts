@@ -99,6 +99,7 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
   "spanish-latte": {
     title: "Spanish Latte: What It Is and How to Make It | The Base",
     description: "A Spanish latte is espresso with milk and condensed milk. Recipe without condensed milk: 20 g raf base, 200 ml milk, 20 ml espresso, 65 °C.",
+    answer: "A Spanish latte is espresso and steamed milk sweetened with condensed milk, so it is sweeter and denser than a plain latte. The name comes from the Gulf, not from Spain. Without condensed milk, one 8 oz cup is 20 g of raf base, 200 ml of milk and a 20 ml espresso, steamed to 65 °C.",
     recipe: {
       heading: "Spanish latte recipe without condensed milk",
       note: "The classic takes condensed milk, which sticks to the spoon and is hard to dose. A raf base gives the same sweet, dense cup from a weighed powder.",
