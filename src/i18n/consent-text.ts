@@ -137,4 +137,25 @@ export const CONSENT_TEXT: Readonly<Record<LanguageCode, typeof en>> = {
     analytics: "Analyse", analyticsText: "Anonyme Besuchsdaten zur Verbesserung der Website.", marketing: "Marketing", marketingText: "Werbung von Meta und Google auf Basis Ihres Besuchs.",
     save: "Auswahl speichern", acceptAll: "Alle akzeptieren",
   },
+  tr: {
+    cookies: "Çerezler", long: "Sitenin çalışması için ve izninizle ziyaretleri ölçmek için çerez kullanıyoruz.", short: "Çerez kullanıyoruz.",
+    policy: "Çerez politikası", or: "veya", settings: "Ayarlar", accept: "Kabul et", reject: "Reddet", title: "Çerez ayarları", close: "Çerez ayarlarını kapat",
+    necessary: "Zorunlu", necessaryText: "Sepet, siparişler ve güvenlik. Her zaman açık.", always: "Her zaman açık",
+    analytics: "Analitik", analyticsText: "Siteyi geliştirmek için anonim ziyaret verileri.", marketing: "Pazarlama", marketingText: "Ziyaretinize dayalı Meta ve Google reklamları.",
+    save: "Seçimi kaydet", acceptAll: "Tümünü kabul et",
+  },
+  id: {
+    cookies: "Cookie", long: "Kami memakai cookie agar situs berfungsi dan, dengan persetujuan Anda, untuk mengukur kunjungan.", short: "Kami memakai cookie.",
+    policy: "Kebijakan cookie", or: "atau", settings: "Pengaturan", accept: "Terima", reject: "Tolak", title: "Pengaturan cookie", close: "Tutup pengaturan cookie",
+    necessary: "Wajib", necessaryText: "Keranjang, pesanan, dan keamanan. Selalu aktif.", always: "Selalu aktif",
+    analytics: "Analitik", analyticsText: "Data kunjungan anonim untuk memperbaiki situs.", marketing: "Pemasaran", marketingText: "Iklan Meta dan Google berdasarkan kunjungan Anda.",
+    save: "Simpan pilihan", acceptAll: "Terima semua",
+  },
+  tl: {
+    cookies: "Cookies", long: "Gumagamit kami ng cookies para gumana ang site at, kung papayag ka, para sukatin ang mga pagbisita.", short: "Gumagamit kami ng cookies.",
+    policy: "Patakaran sa cookies", or: "o", settings: "Mga setting", accept: "Tanggapin", reject: "Tanggihan", title: "Mga setting ng cookies", close: "Isara ang mga setting ng cookies",
+    necessary: "Kailangan", necessaryText: "Cart, mga order at seguridad. Laging naka-on.", always: "Laging naka-on",
+    analytics: "Analytics", analyticsText: "Anonimong datos ng pagbisita para mapabuti ang site.", marketing: "Marketing", marketingText: "Mga ad ng Meta at Google batay sa pagbisita mo.",
+    save: "I-save ang pinili", acceptAll: "Tanggapin lahat",
+  },
 };

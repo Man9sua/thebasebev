@@ -100,6 +100,9 @@ test("the browser language is offered only when English is not first", () => {
   assert.equal(preferredLanguage(["de-DE", "en"]), "de");
   assert.equal(preferredLanguage(["it-IT", "ms-MY"]), "ms");
   assert.equal(preferredLanguage(["fr-FR", "en"]), "fr");
+  assert.equal(preferredLanguage(["tr-TR", "en"]), "tr");
+  assert.equal(preferredLanguage(["id-ID", "en"]), "id");
+  assert.equal(preferredLanguage(["fil-PH", "en"]), "tl");
   assert.equal(preferredLanguage(["it-IT"]), null);
 });
 
@@ -118,7 +121,7 @@ test("the language links of a missing page lead to a home page that exists", () 
 
   for (const address of ["/_not-found", "/ae/nope", "/ae/ja/nope", "/kz/nope"]) {
     const home = missingPageHome(address);
-    assert.equal(switchLanguage(home, "en"), home.replace(/\/(?:ar|ru|ms|fr|vi|th|ko|ja|kk|ky|uz|tg|mn|tk|az|es|pt|de)$/, ""));
+    assert.equal(switchLanguage(home, "en"), home.replace(/\/(?:ar|ru|ms|fr|vi|th|ko|ja|kk|ky|uz|tg|mn|tk|az|es|pt|de|tr|id|tl)$/, ""));
     for (const { code } of LANGUAGES) assert.match(switchLanguage(home, code), new RegExp(`^/[a-z]{2}/${code}$`), `${address} in ${code}`);
   }
 });
