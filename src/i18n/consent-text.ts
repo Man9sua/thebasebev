@@ -102,4 +102,18 @@ export const CONSENT_TEXT: Readonly<Record<LanguageCode, typeof en>> = {
     analytics: "Аналитик", analyticsText: "Сайтыг сайжруулах нэргүй хандалтын мэдээлэл.", marketing: "Маркетинг", marketingText: "Таны зочилсонд үндэслэсэн Meta болон Google зар.",
     save: "Сонголтоо хадгалах", acceptAll: "Бүгдийг зөвшөөрөх",
   },
+  tk: {
+    cookies: "Cookie faýllary", long: "Saýtyň işlemegi üçin we siziň razylygyňyz bilen girişleri ölçemek üçin cookie ulanýarys.", short: "Biz cookie ulanýarys.",
+    policy: "Cookie syýasaty", or: "ýa-da", settings: "Sazlamalar", accept: "Kabul edýärin", reject: "Ret etmek", title: "Cookie sazlamalary", close: "Cookie sazlamalaryny ýapmak",
+    necessary: "Hökmany", necessaryText: "Sebet, sargyt we howpsuzlyk. Elmydama işjeň.", always: "Elmydama işjeň",
+    analytics: "Analitika", analyticsText: "Saýty gowulandyrmak üçin anonim giriş maglumatlary.", marketing: "Marketing", marketingText: "Saparyňyza esaslanýan Meta we Google mahabatlary.",
+    save: "Saýlawy ýatda saklamak", acceptAll: "Hemmesini kabul etmek",
+  },
+  az: {
+    cookies: "Kukilər", long: "Saytın işləməsi üçün və razılığınızla ziyarətləri ölçmək üçün kukilərdən istifadə edirik.", short: "Biz kukilərdən istifadə edirik.",
+    policy: "Kuki siyasəti", or: "və ya", settings: "Ayarlar", accept: "Qəbul edirəm", reject: "İmtina", title: "Kuki ayarları", close: "Kuki ayarlarını bağla",
+    necessary: "Zəruri", necessaryText: "Səbət, sifariş və təhlükəsizlik. Həmişə aktiv.", always: "Həmişə aktiv",
+    analytics: "Analitika", analyticsText: "Saytı yaxşılaşdırmaq üçün anonim ziyarət məlumatları.", marketing: "Marketinq", marketingText: "Ziyarətinizə əsaslanan Meta və Google reklamları.",
+    save: "Seçimi yadda saxla", acceptAll: "Hamısını qəbul et",
+  },
 };

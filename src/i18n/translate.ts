@@ -11,6 +11,8 @@ import ky from "./ky.json";
 import uz from "./uz.json";
 import tg from "./tg.json";
 import mn from "./mn.json";
+import tk from "./tk.json";
+import az from "./az.json";
 import { isTranslated, languageOf, languagePath, type LanguageCode, type TranslatedLanguage } from "./languages";
 
 export type { LanguageCode, TranslatedLanguage } from "./languages";
@@ -18,7 +20,7 @@ export type { LanguageCode, TranslatedLanguage } from "./languages";
 // The English text is the key. Change an English text and its translations fall back to English
 // until they are updated; tests/languages.test.ts lists what is missing.
 type Book = { text: Record<string, string>; flavours: Record<string, string>; units: Record<string, string> };
-const BOOKS: Readonly<Record<TranslatedLanguage, Book>> = { ar, ru, ms, fr, vi, th, ko, ja, kk, ky, uz, tg, mn };
+const BOOKS: Readonly<Record<TranslatedLanguage, Book>> = { ar, ru, ms, fr, vi, th, ko, ja, kk, ky, uz, tg, mn, tk, az };
 
 type Values = Readonly<Record<string, string | number>>;
 export type Translator = {
