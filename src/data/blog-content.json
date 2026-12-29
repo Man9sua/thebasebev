@@ -8,6 +8,895 @@
   },
   "posts": [
     {
+      "uid": "tb700b94a2",
+      "path": "/tpost/tb700b94a2-how-to-become-mixologist-alcohol-free-bar",
+      "sourceUrl": "https://thebasebev.com/tpost/tb700b94a2-how-to-become-mixologist-alcohol-free-bar",
+      "title": "How to Become a Mixologist for an Alcohol-Free Bar",
+      "excerpt": "How to become a mixologist for an alcohol-free bar: the skills hotels and cafés test, dry mixology courses in Dubai, and 3 builds to practise with exact doses.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "operations",
+        "label": "Café operations"
+      },
+      "cover": {
+        "src": "/images/glass-cordial.webp",
+        "width": 638,
+        "height": 1041,
+        "alt": "A sparkling mojito mocktail with lime and ice in a short glass"
+      },
+      "card": {
+        "src": "/images/blog/how-to-become-mixologist-alcohol-free-bar-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "An alcohol-free bar hires a mixologist for the same reason a cocktail bar does: a drink that looks good, tastes balanced and comes out the same on the hundredth order. Without spirits, the work moves to acid, sweetness, bubbles, ice and garnish. Here is what to learn and how to practise it."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The five skills bars test"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Balance. Every mocktail is sweet against sour. Taste the base on its own, then add lime or soda until the drink stops being flat."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Measuring. Work in grams and millilitres with a scale and a jigger. A free pour does not repeat, and a bar owner needs the same cost in every glass."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ice. Shaking with ice chills and dilutes the drink, building over ice keeps the bubbles. Know which drink gets which."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Speed. Prep the garnish before service and build in the order the guest sees: glass, ice, base, liquid, garnish."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Menu thinking. A good mixologist writes a drink that the bar can make in under a minute, at a cost the owner accepts."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Training in Dubai"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Alcohol-free bar work has its own name in courses: dry mixology. ICCA Dubai runs a "
+            },
+            {
+              "type": "link",
+              "text": "Foundation Certificate in Dry Mixology and Bartending",
+              "href": "https://iccadubai.ae/culinary-course/fundamentals-of-mixology"
+            },
+            {
+              "type": "text",
+              "text": ", and its course material states that no alcoholic products are used and that the certificate is attested by KHDA. An advanced level adds menu design and bar presentation."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A course gives you the vocabulary and the tools. The job is learned on shifts, so look for a café, hotel lobby or event bar that serves mocktails at volume."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Three builds to practise"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "All doses are from our bar standard. Use a 12 oz glass and leave 10 to 20 ml of headroom."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Sparkling mojito:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Classic Mojito cordial base, 15 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Sparkling water, 150 ml"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ice, 150 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Build in the glass, stir once, top with mint and a lime wheel"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Shaken peach iced tea:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Peach iced tea base, 20 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Water, 150 ml"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ice, 150 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Shake hard for 10 seconds, pour with the ice"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Rose and cucumber spritz:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Red Rose Lemon cordial base, 15 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Sparkling water, 150 ml"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ice, 150 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Build in the glass, finish with cucumber ribbons"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Keep to two flavour accents per drink at most. Our pairing list for cordials is mint, lime, rose, cucumber, berry and tonic; for iced tea, peach, lemon, passion fruit, berry, mint and ginger. Freeze dried fruit goes on top at 1 to 2 g, fruit purée at 60 to 70 g in the bottom of the glass."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means for your career"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "The mojito above costs about AED 1.10 of base a glass, the peach iced tea about AED 1.22, both without VAT. A mixologist who can quote the cost of each drink is the one asked to write the menu."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Write every drink as a card: name, glass, ingredients in grams and millilitres, method, garnish. Head mixologists are hired on their cards."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ramadan, summer and wedding season each want a new list. Our team builds seasonal menus with bars, and courses and tests are on "
+              },
+              {
+                "type": "link",
+                "text": "The Base Academy",
+                "href": "/academy"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this guide"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Cordial Classic Mojito",
+              "href": "/cordial/cordial-classic-mojito-500g"
+            },
+            {
+              "type": "text",
+              "text": ": lime and mint base, 15 g with 150 ml of sparkling water and 150 g of ice."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Iced Tea Peach",
+              "href": "/iced-tea/iced-tea-peach-500g"
+            },
+            {
+              "type": "text",
+              "text": ": black tea with peach, 20 g with 150 ml of water and 150 g of ice, shaken."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Is a mixologist the same as a bartender?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A bartender serves the menu. A mixologist also designs the drinks, sets the doses and the cost, and trains the team to make them."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Do I need a certificate for an alcohol-free bar?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Most venues hire on a trial shift. A dry mixology certificate helps you get it and shows that you know the tools and hygiene."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "How long does it take to learn?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A foundation course takes a few days. Building drinks fast and the same every time takes a few months on a busy bar."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Practise these builds on our bar at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00, or ask for free samples."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "cordial",
+          "flavor": "Classic Mojito"
+        },
+        {
+          "slug": "iced-tea",
+          "flavor": "Peach"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is a mixologist the same as a bartender?",
+          "a": "A bartender serves the menu. A mixologist also designs the drinks, sets the doses and the cost, and trains the team to make them."
+        },
+        {
+          "q": "Do I need a certificate for an alcohol-free bar?",
+          "a": "Most venues hire on a trial shift. A dry mixology certificate helps you get it and shows that you know the tools and hygiene."
+        },
+        {
+          "q": "How long does it take to learn?",
+          "a": "A foundation course takes a few days. Building drinks fast and the same every time takes a few months on a busy bar."
+        }
+      ],
+      "bodyText": "An alcohol-free bar hires a mixologist for the same reason a cocktail bar does: a drink that looks good, tastes balanced and comes out the same on the hundredth order. Without spirits, the work moves to acid, sweetness, bubbles, ice and garnish. Here is what to learn and how to practise it.\n\nThe five skills bars test\n\nBalance. Every mocktail is sweet against sour. Taste the base on its own, then add lime or soda until the drink stops being flat.\nMeasuring. Work in grams and millilitres with a scale and a jigger. A free pour does not repeat, and a bar owner needs the same cost in every glass.\nIce. Shaking with ice chills and dilutes the drink, building over ice keeps the bubbles. Know which drink gets which.\nSpeed. Prep the garnish before service and build in the order the guest sees: glass, ice, base, liquid, garnish.\nMenu thinking. A good mixologist writes a drink that the bar can make in under a minute, at a cost the owner accepts.\n\nTraining in Dubai\n\nAlcohol-free bar work has its own name in courses: dry mixology. ICCA Dubai runs a Foundation Certificate in Dry Mixology and Bartending, and its course material states that no alcoholic products are used and that the certificate is attested by KHDA. An advanced level adds menu design and bar presentation.\n\nA course gives you the vocabulary and the tools. The job is learned on shifts, so look for a café, hotel lobby or event bar that serves mocktails at volume.\n\nThree builds to practise\n\nAll doses are from our bar standard. Use a 12 oz glass and leave 10 to 20 ml of headroom.\n\nSparkling mojito:\n\nClassic Mojito cordial base, 15 g\nSparkling water, 150 ml\nIce, 150 g\nBuild in the glass, stir once, top with mint and a lime wheel\n\nShaken peach iced tea:\n\nPeach iced tea base, 20 g\nWater, 150 ml\nIce, 150 g\nShake hard for 10 seconds, pour with the ice\n\nRose and cucumber spritz:\n\nRed Rose Lemon cordial base, 15 g\nSparkling water, 150 ml\nIce, 150 g\nBuild in the glass, finish with cucumber ribbons\n\nKeep to two flavour accents per drink at most. Our pairing list for cordials is mint, lime, rose, cucumber, berry and tonic; for iced tea, peach, lemon, passion fruit, berry, mint and ginger. Freeze dried fruit goes on top at 1 to 2 g, fruit purée at 60 to 70 g in the bottom of the glass.\n\nWhat it means for your career\n\nThe mojito above costs about AED 1.10 of base a glass, the peach iced tea about AED 1.22, both without VAT. A mixologist who can quote the cost of each drink is the one asked to write the menu.\nWrite every drink as a card: name, glass, ingredients in grams and millilitres, method, garnish. Head mixologists are hired on their cards.\nRamadan, summer and wedding season each want a new list. Our team builds seasonal menus with bars, and courses and tests are on The Base Academy.\n\nProducts in this guide\n\nCordial Classic Mojito: lime and mint base, 15 g with 150 ml of sparkling water and 150 g of ice.\n\nIced Tea Peach: black tea with peach, 20 g with 150 ml of water and 150 g of ice, shaken.\n\nFAQ\n\nIs a mixologist the same as a bartender?\n\nA bartender serves the menu. A mixologist also designs the drinks, sets the doses and the cost, and trains the team to make them.\n\nDo I need a certificate for an alcohol-free bar?\n\nMost venues hire on a trial shift. A dry mixology certificate helps you get it and shows that you know the tools and hygiene.\n\nHow long does it take to learn?\n\nA foundation course takes a few days. Building drinks fast and the same every time takes a few months on a busy bar.\n\nPractise these builds on our bar at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00, or ask for free samples.",
+      "readingMinutes": 3,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "be0dbee88fcb08ff3f67407dca09cee2c6eb6b7c5a1d514b36de24dfbae7118f",
+      "seo": {
+        "title": "How to Become a Mixologist for an Alcohol-Free Bar",
+        "description": "Become a mixologist for an alcohol-free bar: 5 skills bars test, dry mixology courses in Dubai, and 3 mocktail builds from AED 1.10 a glass.",
+        "canonical": "https://thebasebev.com/tpost/tb700b94a2-how-to-become-mixologist-alcohol-free-bar",
+        "openGraphTitle": "How to Become a Mixologist for an Alcohol-Free Bar",
+        "openGraphDescription": "Become a mixologist for an alcohol-free bar: 5 skills bars test, dry mixology courses in Dubai, and 3 mocktail builds from AED 1.10 a glass.",
+        "openGraphImage": "https://thebasebev.com/images/glass-cordial.webp"
+      }
+    },
+    {
+      "uid": "tb281bba0a",
+      "path": "/tpost/tb281bba0a-how-to-open-coffee-kiosk-uae",
+      "sourceUrl": "https://thebasebev.com/tpost/tb281bba0a-how-to-open-coffee-kiosk-uae",
+      "title": "How to Open a Coffee Kiosk in the UAE: Licence, Costs, Menu",
+      "excerpt": "How to open a coffee kiosk in the UAE: the licence a kiosk actually needs, mall approval, the Dubai Municipality layout, year one costs and a menu that fits one fridge.",
+      "published": "2026-12-29",
+      "topic": {
+        "id": "economics",
+        "label": "Menu economics"
+      },
+      "cover": {
+        "src": "/images/glass-iced-tea.webp",
+        "width": 642,
+        "height": 1048,
+        "alt": "A peach iced tea with orange slices, mint and ice in a tall glass"
+      },
+      "card": {
+        "src": "/images/blog/how-to-open-coffee-kiosk-uae-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A coffee kiosk in the UAE is licensed as a small coffee shop, not as a separate kind of business. That changes the plan: the kiosk still needs a food activity on the licence, a layout approval and health cards, plus the approval of the mall that rents you the space. Here is the order we see kiosk owners go through."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The steps, in order"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Pick the location first. Mall management, a metro or office lobby operator, or a beach walk landlord approves the kiosk design before any authority does. Good mall spots often have waiting lists."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Get the trade licence with a food activity. "
+              },
+              {
+                "type": "link",
+                "text": "BusinessDubai",
+                "href": "https://www.businessdubai.ae/blogs/food-kiosk-vs-restaurant-licence-dubai"
+              },
+              {
+                "type": "text",
+                "text": " explains that Dubai Municipality has no kiosk activity code, so a coffee kiosk falls under coffee shop or cafeteria, each with a minimum area."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Sign the tenancy contract with the mall or landlord. Your licence application needs it."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Send the kiosk layout to Dubai Municipality before you build. A kiosk does not skip this step, and the sink, water and drain positions decide whether it passes."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Get occupational health cards for everyone behind the counter."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pass the inspection and open. In Abu Dhabi and Sharjah the same steps go through their own economy and municipality departments."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it costs in year one"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Shuraa",
+              "href": "https://www.shuraa.com/kiosk-license-in-dubai-uae"
+            },
+            {
+              "type": "text",
+              "text": " quotes a kiosk business licence from AED 12,900 and a kiosk setup from AED 25,000. Equipment and rent come on top: one 2026 guide by "
+            },
+            {
+              "type": "link",
+              "text": "UAE Free Zone Finder",
+              "href": "https://uaefreezonefinder.com/uae-coffee-shop-cafe-guide-2026/"
+            },
+            {
+              "type": "text",
+              "text": " puts the first year of a kiosk at about AED 165,000 in total. Mall rent is often a base rent plus a share of turnover, so read the turnover clause before you sign."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The espresso machine and grinder are the biggest single cost. Everything else on the counter should be small: a blender, a shaker, a scale and one under counter fridge."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "A menu that fits one fridge"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A kiosk runs out of fridge and ice long before it runs out of customers. Two drinks on the menu should need no milk at all. Doses from our bar standard:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Peach iced tea, 12 oz:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Peach iced tea base, 20 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Water, 150 ml"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Ice, 150 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Shake for 10 seconds, pour with the ice"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Karak, 8 oz:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Chai Latte Karak base, 25 g"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Hot water or milk, 150 ml"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Stir or steam"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "With water, the karak needs no fridge space either. The rest of the menu, with daily stock for 120 cups, is in our "
+            },
+            {
+              "type": "link",
+              "text": "coffee kiosk drink menu",
+              "href": "/blog/coffee-kiosk-drink-menu-small-counter"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The numbers per cup"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "The peach iced tea uses about AED 1.22 of base a cup and the karak about AED 1.97, both without VAT. Cup, lid and ice come on top."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "1 kg of iced tea base makes 50 cups, 1 kg of karak base makes 40. A week of 300 cold and 300 hot drinks needs 6 kg and 7.5 kg, which fits on one shelf."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Dry bases keep for months at room temperature, so you order once a month instead of every few days."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this guide"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Iced Tea Peach",
+              "href": "/iced-tea/iced-tea-peach-500g"
+            },
+            {
+              "type": "text",
+              "text": ": black tea with peach, 20 g with 150 ml of water and 150 g of ice."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Chai Latte Karak",
+              "href": "/chai-latte/chai-latte-karak-500g"
+            },
+            {
+              "type": "text",
+              "text": ": spiced karak tea, 25 g with 150 ml of hot water or milk."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Is there a separate kiosk licence in Dubai?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The licence carries a food activity such as coffee shop or cafeteria. The kiosk part is the approval from the mall or location operator."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "How big does a coffee kiosk need to be?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Each food activity has a minimum area set by Dubai Municipality. Check it with your setup agent before you sign for a small spot."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can a kiosk run without a dishwasher?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Many do, with single use cups and a hand wash sink. The layout approval checks the sink and water supply."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "See the menu on our bar at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00, or ask for free samples."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "iced-tea",
+          "flavor": "Peach"
+        },
+        {
+          "slug": "chai-latte",
+          "flavor": "Karak"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there a separate kiosk licence in Dubai?",
+          "a": "The licence carries a food activity such as coffee shop or cafeteria. The kiosk part is the approval from the mall or location operator."
+        },
+        {
+          "q": "How big does a coffee kiosk need to be?",
+          "a": "Each food activity has a minimum area set by Dubai Municipality. Check it with your setup agent before you sign for a small spot."
+        },
+        {
+          "q": "Can a kiosk run without a dishwasher?",
+          "a": "Many do, with single use cups and a hand wash sink. The layout approval checks the sink and water supply."
+        }
+      ],
+      "bodyText": "A coffee kiosk in the UAE is licensed as a small coffee shop, not as a separate kind of business. That changes the plan: the kiosk still needs a food activity on the licence, a layout approval and health cards, plus the approval of the mall that rents you the space. Here is the order we see kiosk owners go through.\n\nThe steps, in order\n\nPick the location first. Mall management, a metro or office lobby operator, or a beach walk landlord approves the kiosk design before any authority does. Good mall spots often have waiting lists.\nGet the trade licence with a food activity. BusinessDubai explains that Dubai Municipality has no kiosk activity code, so a coffee kiosk falls under coffee shop or cafeteria, each with a minimum area.\nSign the tenancy contract with the mall or landlord. Your licence application needs it.\nSend the kiosk layout to Dubai Municipality before you build. A kiosk does not skip this step, and the sink, water and drain positions decide whether it passes.\nGet occupational health cards for everyone behind the counter.\nPass the inspection and open. In Abu Dhabi and Sharjah the same steps go through their own economy and municipality departments.\n\nWhat it costs in year one\n\nShuraa quotes a kiosk business licence from AED 12,900 and a kiosk setup from AED 25,000. Equipment and rent come on top: one 2026 guide by UAE Free Zone Finder puts the first year of a kiosk at about AED 165,000 in total. Mall rent is often a base rent plus a share of turnover, so read the turnover clause before you sign.\n\nThe espresso machine and grinder are the biggest single cost. Everything else on the counter should be small: a blender, a shaker, a scale and one under counter fridge.\n\nA menu that fits one fridge\n\nA kiosk runs out of fridge and ice long before it runs out of customers. Two drinks on the menu should need no milk at all. Doses from our bar standard:\n\nPeach iced tea, 12 oz:\n\nPeach iced tea base, 20 g\nWater, 150 ml\nIce, 150 g\nShake for 10 seconds, pour with the ice\n\nKarak, 8 oz:\n\nChai Latte Karak base, 25 g\nHot water or milk, 150 ml\nStir or steam\n\nWith water, the karak needs no fridge space either. The rest of the menu, with daily stock for 120 cups, is in our coffee kiosk drink menu.\n\nThe numbers per cup\n\nThe peach iced tea uses about AED 1.22 of base a cup and the karak about AED 1.97, both without VAT. Cup, lid and ice come on top.\n1 kg of iced tea base makes 50 cups, 1 kg of karak base makes 40. A week of 300 cold and 300 hot drinks needs 6 kg and 7.5 kg, which fits on one shelf.\nDry bases keep for months at room temperature, so you order once a month instead of every few days.\n\nProducts in this guide\n\nIced Tea Peach: black tea with peach, 20 g with 150 ml of water and 150 g of ice.\n\nChai Latte Karak: spiced karak tea, 25 g with 150 ml of hot water or milk.\n\nFAQ\n\nIs there a separate kiosk licence in Dubai?\n\nThe licence carries a food activity such as coffee shop or cafeteria. The kiosk part is the approval from the mall or location operator.\n\nHow big does a coffee kiosk need to be?\n\nEach food activity has a minimum area set by Dubai Municipality. Check it with your setup agent before you sign for a small spot.\n\nCan a kiosk run without a dishwasher?\n\nMany do, with single use cups and a hand wash sink. The layout approval checks the sink and water supply.\n\nSee the menu on our bar at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00, or ask for free samples.",
+      "readingMinutes": 3,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "83d69e9e946bc59e92b79cc99542a70fc493fd3544a906342b603dd5e83155f6",
+      "seo": {
+        "title": "How to Open a Coffee Kiosk in the UAE: Licence and Costs",
+        "description": "Open a coffee kiosk in the UAE in 6 steps: licence, mall approval, Dubai Municipality layout, health cards, and a menu from AED 1.22 a cup.",
+        "canonical": "https://thebasebev.com/tpost/tb281bba0a-how-to-open-coffee-kiosk-uae",
+        "openGraphTitle": "How to Open a Coffee Kiosk in the UAE: Licence and Costs",
+        "openGraphDescription": "Open a coffee kiosk in the UAE in 6 steps: licence, mall approval, Dubai Municipality layout, health cards, and a menu from AED 1.22 a cup.",
+        "openGraphImage": "https://thebasebev.com/images/glass-iced-tea.webp"
+      }
+    },
+    {
       "uid": "tba2575c81",
       "path": "/tpost/tba2575c81-hojicha-latte-recipe",
       "sourceUrl": "https://thebasebev.com/tpost/tba2575c81-hojicha-latte-recipe",
