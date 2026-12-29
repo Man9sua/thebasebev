@@ -3,16 +3,16 @@
 .mark { display: block; width: 72px; }
 .mark svg { width: 100%; height: auto; }
 html :global(.tbb) .head h1 { margin: 8px 0 0 !important; font-size: var(--ds-h2, 32px) !important; line-height: 1.1 !important; font-weight: 700 !important; text-transform: none !important; }
-.head p { max-width: 420px; margin: 0; color: var(--ds-muted); font-size: 17px; line-height: 1.5; }
-html :global(.tbb) .page h2 { margin: 0 0 12px !important; font-size: 20px !important; line-height: 1.2 !important; text-transform: none !important; }
+.head p { max-width: 420px; margin: 0; color: var(--ds-muted); font-size: var(--ds-text); line-height: 1.5; }
+html :global(.tbb) .page h2 { margin: 0 0 12px !important; font-size: var(--ds-h3) !important; line-height: 1.2 !important; text-transform: none !important; }
 .lines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
-.line { display: grid; justify-items: center; gap: 6px; padding: 12px 8px; border: 1px solid rgba(14, 14, 14, .06); border-radius: 20px; background: #fff; color: var(--ds-ink); font-size: 15px; font-weight: 600; text-align: center; text-decoration: none; }
+.line { display: grid; justify-items: center; gap: 6px; padding: 12px 8px; border: 1px solid rgba(14, 14, 14, .06); border-radius: 20px; background: #fff; color: var(--ds-ink); font-size: var(--ds-small); font-weight: 600; text-align: center; text-decoration: none; }
 .line img { width: 72px; height: 72px; object-fit: contain; }
 .list { display: grid; gap: 8px; }
-.button { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 20px; border: 1px solid rgba(14, 14, 14, .12); border-radius: 100px; background: #fff; color: var(--ds-ink); font-size: 15px; font-weight: 600; text-decoration: none; }
+.button { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 20px; border: 1px solid rgba(14, 14, 14, .12); border-radius: 100px; background: #fff; color: var(--ds-ink); font-size: var(--ds-small); font-weight: 600; text-decoration: none; }
 .button > span { display: inline-flex; align-items: center; gap: 10px; }
 .button:hover { border-color: var(--ds-ink); }
 .primary { justify-content: center; border-color: var(--ds-red); background: var(--ds-red); color: #fff; }
 .primary:hover { border-color: var(--ds-red); }
 .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
-.social a { display: inline-block; padding: 12px 0; color: var(--ds-ink); font-size: 15px; font-weight: 600; }
+.social a { display: inline-block; padding: 12px 0; color: var(--ds-ink); font-size: var(--ds-small); font-weight: 600; }

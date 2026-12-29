@@ -5,7 +5,8 @@ import { lineRoute } from "@/lib/line-routes";
 
 // The languages the site speaks besides English. A language is a folder inside a country:
 // /ae/ru is the UAE in Russian, /kz/ru is Kazakhstan in Russian. Country decides prices,
-// contacts and delivery; language decides only the words.
+// contacts and delivery; language decides only the words. Kazakh, Kyrgyz, Tajik and Mongolian
+// are written in Cyrillic, Uzbek in the Latin alphabet.
 export const LANGUAGES = [
   { code: "ar", name: "العربية", dir: "rtl", locale: "ar-AE-u-nu-latn" },
   { code: "ru", name: "Русский", dir: "ltr", locale: "ru-RU" },
@@ -15,6 +16,11 @@ export const LANGUAGES = [
   { code: "th", name: "ไทย", dir: "ltr", locale: "th-TH" },
   { code: "ko", name: "한국어", dir: "ltr", locale: "ko-KR" },
   { code: "ja", name: "日本語", dir: "ltr", locale: "ja-JP" },
+  { code: "kk", name: "Қазақша", dir: "ltr", locale: "kk-KZ" },
+  { code: "ky", name: "Кыргызча", dir: "ltr", locale: "ky-KG" },
+  { code: "uz", name: "Oʻzbekcha", dir: "ltr", locale: "uz-UZ" },
+  { code: "tg", name: "Тоҷикӣ", dir: "ltr", locale: "tg-TJ" },
+  { code: "mn", name: "Монгол", dir: "ltr", locale: "mn-MN" },
 ] as const;
 
 export type TranslatedLanguage = (typeof LANGUAGES)[number]["code"];
