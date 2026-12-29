@@ -120,7 +120,7 @@ const FIRST_ORDER_PICKS: readonly [string, string, string][] = [
 
 const FIRST_ORDER_STEPS: readonly [string, string][] = [
   ["Choose the drink", "Open the line, read the dose and how many cups one pack makes."],
-  ["Pick the flavour and pack", "Add it to the cart. One pack is enough, there is no minimum order."],
+  ["Pick the flavour and pack", "Add it to the cart. One pack is enough."],
   ["Pay", "By card, Apple Pay or Google Pay. For a tax invoice, pay by bank transfer."],
   ["Get it the next day", "Orders from Sunday to Friday arrive the next day anywhere in the UAE. Checkout shows the date before you pay."],
 ];
