@@ -1,11 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { useCart } from "@/components/cart/useCart";
 import { RepeatOrder } from "@/components/quick-order/RepeatOrder";
 import { SITE_FACTS } from "@/content/site-facts";
-import { ODOO_ACCOUNT_URL } from "@/lib/site-config";
-import { ArrowUpRight, Bolt, ClipboardCheck, Cup, WhatsAppIcon } from "./Icons";
+import { Bolt, ClipboardCheck, Cup, WhatsAppIcon } from "./Icons";
 import { SiteLink } from "./SiteLink";
 import { useCountryCode } from "./useCountryCode";
 import { useOverlay } from "./useOverlay";
@@ -36,7 +36,7 @@ export function AccountPanel({ onClose }: { onClose: () => void }) {
         <nav aria-label="Profile">
           <ul className={styles.links}>
             <li><SiteLink href="/quick-order" onClick={onClose}><Bolt size={22} /><span><strong>Quick order</strong>{buying ? "Every product on one list" : "Every product and price on one list"}</span></SiteLink></li>
-            <li><a href={ODOO_ACCOUNT_URL} target="_blank" rel="noreferrer noopener"><ClipboardCheck size={22} /><span><strong>Orders and invoices</strong>Sign in to your account</span><ArrowUpRight size={18} /></a></li>
+            <li><Link href="/ae/account" onClick={onClose}><ClipboardCheck size={22} /><span><strong>Orders and invoices</strong>Sign in with a code to your email</span></Link></li>
             <li><SiteLink href="/request-samples" onClick={onClose}><Cup size={22} /><span><strong>Free samples</strong>Taste a new flavour first</span></SiteLink></li>
             <li><a href={WHATSAPP} target="_blank" rel="noopener noreferrer" data-location="profile"><WhatsAppIcon size={22} /><span><strong>Help with an order</strong>Message us on WhatsApp</span></a></li>
           </ul>
