@@ -309,7 +309,7 @@
 
 .block p {
   margin: 0 0 0.75rem;
-  max-width: 46rem;
+  max-width: min(100%, 54ch);
 }
 
 .block a {

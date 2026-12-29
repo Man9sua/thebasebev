@@ -19,7 +19,7 @@
 }
 
 .intro {
-  max-width: 46rem;
+  max-width: min(100%, 54ch);
   font-size: var(--ds-lead);
   line-height: 1.55 !important;
   color: var(--tbb-rd-body);
