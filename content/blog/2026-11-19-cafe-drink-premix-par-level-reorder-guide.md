@@ -8,6 +8,7 @@ cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte in a glass cup on a café bar
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
 modified: 2026-12-24
+description: "How much drink premix should a café order? Use dose per cup, daily sales and lead time to set par levels and reorder points for chai, chocolate."
 ---
 
 A café should order drink premix by working back from three numbers: grams per cup, cups sold per day and the supplier's lead time. Multiply daily usage by lead time, add a few days of safety stock, and you have the stock level at which to reorder. Then order enough to bring each base back up to par, and no more.

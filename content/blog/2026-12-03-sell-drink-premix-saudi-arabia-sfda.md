@@ -8,6 +8,8 @@ cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, made from a dry beverage premix
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
 modified: 2026-12-24
+description: "How to sell drink premix in Saudi Arabia: SFDA importer and product registration, Arabic labels."
+seoTitle: "Sell Drink Premix in Saudi Arabia: SFDA Steps"
 ---
 
 To sell drink premix in Saudi Arabia, the importer registers its establishment with the Saudi Food and Drug Authority (SFDA), registers every product it plans to bring in, and ships each consignment with a label and document set that matches the registration. Most delays come from the manufacturer's paperwork, not the border, so a distributor should collect specifications, certificates and label artwork before the first order.

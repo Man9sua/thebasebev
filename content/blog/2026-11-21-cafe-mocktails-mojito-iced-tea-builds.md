@@ -8,6 +8,8 @@ cover: /images/hero-cordial.webp
 coverAlt: Sparkling cordial mocktail with ice, fresh fruit and mint in a tall glass
 products: cordial/Green Tea Mojito, iced-tea/Lemon
 modified: 2026-12-24
+description: "Café mocktails without a bartender: five alcohol free mojito and iced tea builds with exact doses in grams and ml."
+seoTitle: "Café Mocktails: 5 Mojito and Iced Tea Builds"
 ---
 
 A café can run a full mocktail menu with two dry bases: a **cordial base** for sparkling mojitos and an **iced tea base** for shaken teas. Each drink takes 15 to 20 g of base, 150 ml of water and 150 g of ice in a 12 oz cup, plus fresh fruit or herbs for the signature touch. Below are five tested builds with exact doses.

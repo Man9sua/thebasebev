@@ -8,6 +8,8 @@ cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, made with a dry beverage base
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
 modified: 2026-12-24
+description: "How to import drink premix into Kazakhstan: the EAC declaration under TR CU 021/2011, Kazakh and Russian labels."
+seoTitle: "Import Drink Premix to Kazakhstan: EAC Steps"
 ---
 
 To import drink premix into Kazakhstan, the product has to pass EAEU conformity assessment before it reaches the border: for ordinary beverage powders this is an **EAC declaration of conformity** against the food safety regulation TR CU 021/2011, registered by the manufacturer or its authorised representative. The label must meet TR CU 022/2011 and, under Kazakh law, carry text in both **Kazakh and Russian**. Once declared, the same product can circulate across the other EAEU markets.

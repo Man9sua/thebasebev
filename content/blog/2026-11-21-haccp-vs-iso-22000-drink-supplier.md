@@ -8,6 +8,8 @@ cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup on a café bar counter
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
 modified: 2026-12-24
+description: "HACCP vs ISO 22000 explained for café and hotel buyers: what each covers."
+seoTitle: "HACCP vs ISO 22000: What to Check in a Drink Supplier"
 ---
 
 HACCP is a method for finding and controlling food safety hazards at specific points in production. ISO 22000 is a full food safety management system standard that has HACCP built in and adds management review, documented procedures and continual improvement. For a café or hotel buying drink powders, an ISO 22000 certificate issued by an accredited body is the stronger evidence, but only after you have checked its scope, site and validity.

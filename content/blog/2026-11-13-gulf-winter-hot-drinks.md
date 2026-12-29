@@ -8,6 +8,7 @@ cover: /images/hero-chocolate.webp
 coverAlt: Hot chocolate made with The Base chocolate base
 products: chocolate/Hot Chocolate, chai-latte/Karak
 modified: 2026-12-24
+description: "From November to February, evenings in the UAE and Saudi Arabia cool down and hot drinks pick up."
 ---
 Winter in the Gulf is short and mild, but it changes what guests order. From November to February the evenings cool down, terraces fill up, and hot drinks start to outsell iced ones after sunset. A café that switches part of its menu for these months catches demand that an all-iced menu leaves on the table.
 

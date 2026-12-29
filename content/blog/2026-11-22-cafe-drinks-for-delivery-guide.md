@@ -8,6 +8,7 @@ cover: /images/hero-iced-tea.webp
 coverAlt: Iced tea in a tall glass with ice, a drink that holds up well in delivery
 products: iced-tea/Peach, frappe/Coffee
 modified: 2026-12-24
+description: "How to prepare café drinks for delivery: which drinks travel well, how to adjust builds, pack toppings and garnish."
 ---
 
 Café drinks for delivery work when you pick drinks that hold their texture through the ride, build them to a fixed dose, leave headroom in the cup and pack fragile elements separately. Shaken iced teas, stirred chai and steamed hot chocolate travel well. Blended frappes, sparkling drinks and foam crowns need changes before they go on a delivery menu.

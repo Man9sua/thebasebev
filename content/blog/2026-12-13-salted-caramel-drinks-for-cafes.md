@@ -8,6 +8,7 @@ cover: /images/hero-frappe.webp
 coverAlt: Blended frappe in a tall glass with a creamy topping
 products: frappe/Salted Caramel, cream-latte/Salty Caramel Sunset
 modified: 2026-12-24
+description: "Salted caramel drinks for cafés: exact doses for a caramel hot chocolate, a caramel RAF and a caramel cookie frappe."
 ---
 
 Salted caramel drinks for cafés work best when caramel is an accent on a standard base, not a separate recipe. Use **15 to 20 g of caramel sauce per drink**, keep the base dose unchanged, and stop at two flavour accents. The three builds below cover a hot chocolate, an espresso drink and a blended drink, so one sauce serves the whole winter menu.

@@ -8,6 +8,7 @@ cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup with milk foam on top, made to a measured café recipe
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
 modified: 2026-12-24
+description: "How to standardize drink recipes in a café: a dosing standard with grams, millilitres, cup sizes and methods for every non-coffee base."
 ---
 
 To standardize drink recipes in a café, fix four numbers for every drink: the base dose in grams, the liquid in millilitres, the cup size and the method. Weigh the base, measure the liquid, use one cup per drink and train one method. When those four are written on a single card at the station, a new barista makes the same drink as your head barista from the first shift.

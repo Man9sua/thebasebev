@@ -8,6 +8,7 @@ cover: /images/hero-iced-tea.webp
 coverAlt: "Iced tea in a tall glass with ice on a café counter"
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
 modified: 2026-12-24
+description: "Drink premix minimum order quantity explained for cafés: why suppliers set MOQs, how to check if an MOQ fits your sales."
 ---
 
 A drink premix minimum order quantity (MOQ) is the smallest order a supplier will accept, by weight, by carton or by value. For a café, the right MOQ is one you can use up well inside the product's shelf life. Before you sign, convert the minimum into cups and days of sales: if it covers more than a few months of demand, you are paying to store powder, not to sell drinks.

@@ -8,6 +8,7 @@ cover: /images/hero-frappe.webp
 coverAlt: Blended frappe drink served in a tall glass
 products: cream-latte/Nutty Pistachio, raf-coffee/Pistachio
 modified: 2026-12-24
+description: "Pistachio drinks for cafés: how to build a pistachio latte, iced pistachio chocolate, milkshake and frappe with exact doses in grams."
 ---
 
 Pistachio drinks work on a café menu when the pistachio sits on top of a stable base: a RAF or chocolate base for hot and shaken cups, a milkshake or frappe base for blended ones. Keep pistachio as one accent per drink, weigh it, and finish with 1 to 2 g of crushed pistachio so the guest sees the flavour before the first sip.

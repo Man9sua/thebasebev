@@ -8,6 +8,7 @@ cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup on a café counter
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
 modified: 2026-12-24
+description: "Buying a halal certified drink premix in the UAE? Check the certifier on the MoIAT register, the products in scope."
 ---
 
 A halal certified drink premix is only as reliable as the certificate behind it. Before a powder goes on your menu, check that the certificate comes from a body registered with the UAE Ministry of Industry and Advanced Technology (MoIAT), that it names the exact products you buy, and that it is still valid. Then read the ingredient specification for the few components where animal origin usually sits: dairy powders, emulsifiers, gelatin, colours and flavour carriers.
