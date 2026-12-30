@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { instagramAccount, instagramImageUrl, instagramPosts } from "../src/lib/instagram";
+import { feedPicture, feedPosts, instagramAccount, instagramImageUrl, instagramPosts } from "../src/lib/instagram";
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 const account = { token: "page", accountId: "178" };
@@ -59,4 +59,20 @@ test("the user token is traded once for the linked Page token, a new secret star
 
 test("no secret means no feed", async () => {
   assert.equal(await instagramAccount({}), null);
+});
+
+test("a Behold feed gives the posts and their medium pictures", async () => {
+  const fetcher = (async (url: string) => {
+    assert.equal(url, "https://feeds.behold.so/abc");
+    return json({ posts: [
+      { id: "11", permalink: "https://www.instagram.com/p/x/", mediaType: "IMAGE", prunedCaption: "Iced Mont Blanc", sizes: { medium: { mediaUrl: "https://behold.pictures/m.webp" } } },
+      { id: "12", permalink: "https://www.instagram.com/reel/y/", mediaType: "VIDEO", thumbnailUrl: "https://behold.pictures/t.jpg" },
+      { id: "13", permalink: "https://www.instagram.com/p/z/", mediaType: "IMAGE" },
+    ] });
+  }) as unknown as typeof fetch;
+  const posts = await feedPosts({}, fetcher, "abc");
+  assert.deepEqual(posts.map((post) => post.id), ["11", "12"]);
+  assert.equal(posts[0].alt, "Iced Mont Blanc");
+  assert.equal(await feedPicture({}, "12", fetcher, "abc"), "https://behold.pictures/t.jpg");
+  assert.equal(await feedPicture({}, "13", fetcher, "abc"), null);
 });

@@ -26,6 +26,70 @@ export type InstagramPost = {
 
 export type InstagramAccount = { token: string; accountId: string };
 
+// Behold (behold.so) reads @thebasebev through its own published Instagram app,
+// so the feed works while Meta blocks apps on our business portfolio. The feed
+// address is public: it only lists posts that are public on Instagram anyway.
+export const BEHOLD_FEED = "nf89df5f8B8ToU6XmZpO";
+
+type BeholdPost = {
+  id?: string;
+  permalink?: string;
+  mediaType?: string;
+  prunedCaption?: string;
+  caption?: string;
+  sizes?: { medium?: { mediaUrl?: string } };
+  mediaUrl?: string;
+  thumbnailUrl?: string;
+};
+
+function beholdPicture(post: BeholdPost) {
+  const src = post.sizes?.medium?.mediaUrl ?? (post.mediaType === "VIDEO" ? post.thumbnailUrl : post.mediaUrl);
+  return src && src.startsWith("https://") ? src : null;
+}
+
+// The free Behold plan counts every feed request, and each tile's picture
+// route needs the feed too, so one copy is kept per edge location for an hour.
+async function beholdFeed(url: string, fetcher: typeof fetch) {
+  const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
+  const hit = fetcher === fetch && cache ? await cache.match(url) : undefined;
+  if (hit) return hit;
+  const response = await fetcher(url);
+  if (!response.ok) throw new Error(`Behold feed ${response.status}`);
+  if (fetcher === fetch && cache) {
+    const copy = new Response(response.clone().body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" } });
+    await cache.put(url, copy).catch(() => undefined);
+  }
+  return response;
+}
+
+async function beholdPosts(feed: string, fetcher: typeof fetch) {
+  const response = await beholdFeed(`https://feeds.behold.so/${feed}`, fetcher);
+  const body = (await response.json()) as { posts?: BeholdPost[] };
+  return (body.posts ?? []).filter((post) => /^\d+$/.test(post.id ?? "") && post.permalink?.startsWith("https://www.instagram.com/") && beholdPicture(post));
+}
+
+/** Posts from Behold when a feed is set, else from the Graph API. */
+export async function feedPosts(environment: Record<string, unknown>, fetcher: typeof fetch = fetch, feed = BEHOLD_FEED): Promise<InstagramPost[]> {
+  if (feed) {
+    return (await beholdPosts(feed, fetcher)).slice(0, 12).map((post) => ({
+      id: post.id!, permalink: post.permalink!, video: post.mediaType === "VIDEO", alt: altText(post.prunedCaption ?? post.caption),
+    }));
+  }
+  const account = await instagramAccount(environment, fetcher);
+  return account ? instagramPosts(account, fetcher) : [];
+}
+
+/** The picture of one post, from whichever source the feed uses. */
+export async function feedPicture(environment: Record<string, unknown>, id: string, fetcher: typeof fetch = fetch, feed = BEHOLD_FEED): Promise<string | null> {
+  if (!/^\d+$/.test(id)) return null;
+  if (feed) {
+    const post = (await beholdPosts(feed, fetcher)).find((item) => item.id === id);
+    return post ? beholdPicture(post) : null;
+  }
+  const account = await instagramAccount(environment, fetcher);
+  return account ? instagramImageUrl(account, id, fetcher) : null;
+}
+
 type GraphMedia = {
   id: string;
   caption?: string;
