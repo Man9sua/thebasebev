@@ -10,6 +10,7 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { COMPANY, FOOTER_LINKS, SHOP_URL, SOCIAL_LINKS } from "@/lib/site-config";
 import styles from "./SiteFooter.module.css";
 import { RevealOnScroll } from "@/components/site/RevealOnScroll";
+import { InstagramFeed } from "@/components/site/InstagramFeed";
 import { CartAddedPanel } from "@/components/cart/CartAddedPanel";
 import { FieldErrors } from "@/components/forms/FieldErrors";
 
@@ -117,6 +118,7 @@ export function SiteFooter() {
 
   return (
     <>
+    <InstagramFeed />
     <footer data-surface="dark" data-wave className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.columns}>
