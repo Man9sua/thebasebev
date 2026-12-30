@@ -107,6 +107,15 @@ const READ_MORE: Readonly<Record<string, string>> = {
   "the karak tea profit playbook for horeca operators": "/tpost/251dndgsb1-the-karak-tea-profit-playbook",
   "raf coffee is ready to go global": "/tpost/41vzdz3fe1-raf-coffees-recipe-isnt-ready-to-travel",
   "raf coffee is ready to go global. its recipe is not": "/tpost/41vzdz3fe1-raf-coffees-recipe-isnt-ready-to-travel",
+  // Drink terms point at the product or recipe a reader of that term wants, not all at the chai page.
+  "spanish latte recipe for cafés": "/tpost/tbc2890362-spanish-latte-for-cafes-builds",
+  "matcha powder for cafés": "/matcha",
+  "pure matcha, hojicha and ube powders": "/pure-powders",
+  "pistachio cream latte recipe": "/tpost/tbfc21ea6f-pistachio-cream-latte-recipe",
+  "iced tea powder for cafés": "/iced-tea",
+  "raf coffee powder for cafés": "/raf-coffee",
+  "brown sugar bubble tea recipe": "/tpost/tbca056825-brown-sugar-bubble-tea-recipe",
+  "cold foam and cheese foam powder": "/cold-foam",
 };
 const TERM_BY_TITLE = new Map(entries.map((entry) => [entry.title.toLowerCase(), entry.path]));
 const POST_BY_TITLE = new Map(BLOG_POSTS.map((post) => [post.title.toLowerCase(), post.path]));
