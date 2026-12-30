@@ -1,5 +1,5 @@
 ---
-title: Spanish Latte for Cafés: Classic Build and 3 Base Variations
+title: Spanish Latte Recipe for Cafés
 slug: spanish-latte-for-cafes-builds
 excerpt: What is a Spanish latte and how do cafés make it? The classic condensed milk build, plus hot and iced variations on a Raf base with exact doses for UAE and GCC menus.
 topic: product
@@ -7,8 +7,9 @@ published: 2026-11-24
 cover: /images/hero-cream-latte.webp
 coverAlt: A creamy latte in a glass with layers of espresso and milk on a café counter
 products: raf-coffee/Spanish Peach, cream-latte/Vanilla Sky
-modified: 2026-12-24
-description: "What is a Spanish latte and how do cafés make it? The classic condensed milk build."
+modified: 2026-12-30
+seoTitle: "Spanish Latte Recipe: Classic and Iced, With Doses"
+description: "Spanish latte recipe for cafés: 25 to 45 g condensed milk, a double espresso and milk, hot or iced, plus a Raf base build."
 ---
 
 A Spanish latte is an espresso drink made with milk and sweetened condensed milk, served hot or iced. It is sweeter and creamier than a regular latte and is one of the best selling coffee drinks in the UAE and Saudi Arabia. A café can run the classic condensed milk version, or build sweet variations on a dry Raf base with one weighed dose.
