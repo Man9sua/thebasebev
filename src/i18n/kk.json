@@ -1200,7 +1200,21 @@
   "From 300 doypacks per flavour, production from 15 days after the sample is approved": "Бір дәмге 300 дойпактан, үлгі мақұлданғаннан кейін 15 күннен өндіріс",
   "Catalogue products ship from one pack. Under your brand, our base or a new flavour: from 300 doypacks per flavour with your sticker (about 150 kg in 500 g packs), 20,000 sachets, 500 to 3,000 tins or 100 kg of sticks.": "Каталог өнімдері бір пакеттен жөнелтіледі. Сіздің брендіңізбен біздің негіз немесе жаңа дәм: сіздің стикеріңізбен бір дәмге 300 дойпактан (500 г қаптамада шамамен 150 кг), 20 000 саше, 500-ден 3 000-ға дейін банка немесе 100 кг стик.",
   "Describe the drink. Our technologists develop the base, you taste it, and our UAE factory makes it. Minimum order from 300 doypacks per flavour, about 150 kg in 500 g packs.": "Сусынды сипаттап беріңіз. Технологтарымыз негізді әзірлейді, сіз дәмін татасыз, ал БАӘ-дегі зауытымыз оны шығарады. Ең аз тапсырыс бір дәмге 300 дойпактан, 500 г қаптамада шамамен 150 кг.",
-  "Development and production of drink bases for your brand in the UAE. From 300 doypacks per flavour, production from 15 days after the sample is approved.": "БАӘ-де брендіңізге арналған сусын негіздерін әзірлеу және өндіру. Бір дәмге 300 дойпактан, үлгі мақұлданғаннан кейін 15 күннен өндіріс."
+  "Development and production of drink bases for your brand in the UAE. From 300 doypacks per flavour, production from 15 days after the sample is approved.": "БАӘ-де брендіңізге арналған сусын негіздерін әзірлеу және өндіру. Бір дәмге 300 дойпактан, үлгі мақұлданғаннан кейін 15 күннен өндіріс.",
+  "Which matcha powder is best for a latte?": "Латте үшін қай матча ұнтағы жақсы?",
+  "For a latte on a busy bar, the matcha latte base: 20 g and 200 ml milk, sweetened and dissolved without a whisk. For an unsweetened cup, pure matcha: 3 g whisked in 40 ml water, then 170 ml milk.": "Қарбалас бар үшін матча латте негізі: 20 г және 200 мл сүт, тәтті әрі көпіршіткішсіз ериді. Қантсыз кесе үшін таза матча: 3 г-ды 40 мл суда көпіршітіп, сосын 170 мл сүт.",
+  "Does it dissolve in cold milk?": "Суық сүтте ери ме?",
+  "Yes. Shake 30 g with 230 ml cold milk, then pour over ice.": "Иә. 30 г-ды 230 мл суық сүтпен шайқап, мұзға құйыңыз.",
+  "Is your matcha Halal?": "Матчаларыңыз халал ма?",
+  "Yes. It is made in our own factory in the UAE, which is Halal, HACCP, ISO 22000 and BRCGS certified.": "Иә. Ол БАӘ-дегі Halal, HACCP, ISO 22000 және BRCGS сертификаттары бар өз зауытымызда жасалады.",
+  "Do you sell plain cocoa powder?": "Таза какао ұнтағын сатасыздар ма?",
+  "Yes, raw cocoa powder in bags, on request. For drinks most cafés use the hot chocolate powder, which already has cocoa and sugar, so the cup is the same every time.": "Иә, қаптағы шикі какао ұнтағы, тапсырыс бойынша. Сусындарға кафелер көбіне ыстық шоколад ұнтағын алады: онда какао мен қант бар, сондықтан кесе әрдайым бірдей.",
+  "How many milkshakes does one pack make?": "Бір пакеттен қанша милкшейк шығады?",
+  "16 from a 500 g pouch, at 30 g of milkshake powder a cup.": "500 г пакеттен 16, бір стаканға 30 г ұнтақ.",
+  "Does it replace a bottled syrup?": "Бөтелкедегі сиропты алмастыра ма?",
+  "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean.": "Дәл сол жұмысты атқарады: 5 г ұнтақ бір сусынға сироп сияқты дәм мен тәттілік береді, бірақ бөтелке, помпа және жуу жоқ.",
+  "Are these tea bags?": "Бұл шай пакеттері ме?",
+  "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Жоқ. Бұл 1 г сашедегі ерігіш шай: су құйып араластырыңыз, демдеу де, лақтыратын қалдық та жоқ. Бір саше бір шай пакетін алмастырады."
  },
  "flavours": {
   "Classic": "Классикалық",

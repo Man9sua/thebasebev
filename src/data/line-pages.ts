@@ -99,6 +99,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     questions: [
       { q: "Where can I buy hot chocolate powder wholesale in Dubai?", a: "From us directly. It is made in our factory in the UAE and the stock is in Dubai. Order 500 g pouches online, ask for a wholesale price for larger volumes, or taste it at our Al Quoz showroom first." },
       { q: "Is there a hot chocolate with less sugar?", a: "Yes. Hot Chocolate No Sugar takes the same 35 g and 200 ml milk, and you add sweetness only if the guest asks." },
+      { q: "Do you sell plain cocoa powder?", a: "Yes, raw cocoa powder in bags, on request. For drinks most cafés use the hot chocolate powder, which already has cocoa and sugar, so the cup is the same every time." },
       VENDING,
     ],
   },
@@ -123,6 +124,9 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     questions: [
       { q: "Does it clump?", a: "No. It dissolves straight in milk, no sifting." },
       { q: "Will the colour and taste be the same in every outlet?", a: "Yes. Each cup gets the same 20 g, so the drink looks and tastes the same across a franchise." },
+      { q: "Which matcha powder is best for a latte?", a: "For a latte on a busy bar, the matcha latte base: 20 g and 200 ml milk, sweetened and dissolved without a whisk. For an unsweetened cup, pure matcha: 3 g whisked in 40 ml water, then 170 ml milk." },
+      { q: "Does it dissolve in cold milk?", a: "Yes. Shake 30 g with 230 ml cold milk, then pour over ice." },
+      { q: "Is your matcha Halal?", a: "Yes. It is made in our own factory in the UAE, which is Halal, HACCP, ISO 22000 and BRCGS certified." },
       { q: "Where can I buy matcha in bulk in Dubai?", a: "From us directly. The stock is in Dubai, so there is no import wait. Order 500 g pouches online, ask for a wholesale price for larger volumes, or taste every flavour at our Al Quoz showroom first." },
       { q: "Does it contain milk?", a: "Yes, it contains milk protein. Plant milk works for the drink, but the base itself is not dairy-free." },
     ],
@@ -242,6 +246,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
       { q: "Can it replace a soft serve machine?", a: "For milkshakes, yes. A standard commercial blender and ice give a thick, creamy shake, without the cleaning cycles and maintenance contracts of a soft serve machine." },
       { q: "Can I make it without ice?", a: "Yes. Blend with cold milk for a lighter shake. Ice gives the classic thick texture." },
       { q: "Will it hold up for delivery?", a: "The foam holds and does not separate, so the shake arrives looking the way it left the bar." },
+      { q: "How many milkshakes does one pack make?", a: "16 from a 500 g pouch, at 30 g of milkshake powder a cup." },
     ],
   },
 
@@ -362,6 +367,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
       { q: "Does it contain milk?", a: "It may contain traces of milk." },
       { q: "Does it dissolve in cold drinks?", a: "Yes. Stir or shake it into cold milk, iced coffee or lemonade." },
       { q: "How much sugar is in one drink?", a: "4 g of sugar and 17 kcal in 5 g of powder." },
+      { q: "Does it replace a bottled syrup?", a: "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean." },
     ],
   },
 
@@ -405,6 +411,7 @@ export const LINE_PAGES: Readonly<Record<string, LinePageData>> = {
     steps: [{ picture: "water", value: "250 to 300 ml", text: "Hot water" }, { picture: "base", value: "1 sachet", text: "1 g, already measured" }, { picture: "stir", value: "Stir", text: "Until it dissolves. Serve hot or pour over ice" }],
     recipes: [],
     questions: [
+      { q: "Are these tea bags?", a: "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag." },
       { q: "Can I use it for iced tea?", a: "Yes. It also dissolves in cold water, so it works for iced tea and jugs." },
       { q: "Can I make tea with milk?", a: "Yes. Dissolve the sachet in a little hot water, then add steamed milk." },
       { q: "Is there sugar inside?", a: "No. Add sugar, honey or syrup to taste." },
