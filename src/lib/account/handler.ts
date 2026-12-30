@@ -1,5 +1,7 @@
 import { getShopPaymentRuntime } from "@/lib/shop-payment-runtime";
 import { workerEnvironment } from "@/lib/worker-env";
+import { checkSharedRateLimit, getRateLimiter } from "@/lib/rate-limit";
+import { allowCodeAttempt, type AttemptDatabase } from "./attempts";
 import { invoicePdfUrl, partnersFor, readAccount } from "./odoo-account";
 import { CHALLENGE_COOKIE, CODE_TTL_MS, SESSION_COOKIE, SESSION_TTL_MS, checkChallenge, cookie, isEmail, makeChallenge, makeSession, newCode, normalEmail, readCookie, readSession } from "./session";
 import { codeEmail, sendMail } from "./zeptomail";
@@ -14,7 +16,18 @@ async function config() {
   const runtime = await getShopPaymentRuntime();
   const secret = value("ACCOUNT_SESSION_SECRET");
   const token = value("ZEPTOMAIL_TOKEN");
-  return { secret, token, odoo: runtime.odoo, ready: secret.length >= 32 && Boolean(token) && Boolean(runtime.odoo.apiKey) };
+  return { env, secret, token, odoo: runtime.odoo, ready: secret.length >= 32 && Boolean(token) && Boolean(runtime.odoo.apiKey) };
+}
+
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// The database counts guesses for one challenge across all visitors. Without it the platform limiter does, less strictly.
+async function mayTryCode(env: Record<string, unknown>, challenge: string) {
+  const db = env.SHOP_ORDERS as AttemptDatabase | undefined;
+  if (db && typeof db.prepare === "function") {
+    try { return await allowCodeAttempt(db, challenge, CODE_TTL_MS); } catch (error) { console.error("account code attempts:", error instanceof Error ? error.message : "unknown"); }
+  }
+  return (await checkSharedRateLimit(`account-code:${challenge.slice(-43)}`, getRateLimiter(env, "LEAD_RATE_LIMIT"))).allowed;
 }
 
 export async function handleAccountGet(request: Request) {
@@ -42,21 +55,27 @@ export async function handleAccountPost(request: Request) {
   if (action === "code") {
     const email = normalEmail(body?.email);
     if (!isEmail(email)) return fail(400, "EMAIL_INVALID", "Please check the email address.");
-    // The same answer whether or not we know the email, so the form cannot be used to test addresses.
+    // The same answer, cookie included, whether or not we know the email, so the form cannot be used to test addresses.
     const sent = json({ ok: true, sent: true });
     let known = false;
     try { known = (await partnersFor(setup.odoo, email)).companies.length > 0; } catch { return fail(502, "ODOO_UNAVAILABLE", "Sign-in is not available right now. Please try again in a minute."); }
-    if (!known) return sent;
     const code = newCode();
+    sent.headers.append("Set-Cookie", cookie(CHALLENGE_COOKIE, await makeChallenge(setup.secret, email, code), CODE_TTL_MS));
+    if (!known) {
+      // Nobody receives this code. The pause stands in for the time a real email takes to hand over.
+      await pause(250 + crypto.getRandomValues(new Uint8Array(1))[0]! * 2);
+      return sent;
+    }
     const mail = codeEmail(code);
     try { await sendMail({ token: setup.token }, email, mail.subject, mail.text, mail.html); } catch { return fail(502, "MAIL_FAILED", "We could not send the code. Please try again in a minute."); }
-    sent.headers.append("Set-Cookie", cookie(CHALLENGE_COOKIE, await makeChallenge(setup.secret, email, code), CODE_TTL_MS));
     return sent;
   }
 
   if (action === "verify") {
     const code = typeof body?.code === "string" ? body.code.replace(/\D/g, "") : "";
-    const email = await checkChallenge(setup.secret, readCookie(request, CHALLENGE_COOKIE), code);
+    const challenge = readCookie(request, CHALLENGE_COOKIE);
+    if (challenge && !(await mayTryCode(setup.env, challenge))) return fail(429, "CODE_LOCKED", "Too many tries with this code. Ask for a new one.");
+    const email = await checkChallenge(setup.secret, challenge, code);
     if (!email) return fail(400, "CODE_INVALID", "This code is wrong or has expired. Ask for a new one.");
     const response = json({ ok: true });
     response.headers.append("Set-Cookie", cookie(SESSION_COOKIE, await makeSession(setup.secret, email), SESSION_TTL_MS));
