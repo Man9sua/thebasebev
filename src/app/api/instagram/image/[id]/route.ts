@@ -1,4 +1,4 @@
-import { instagramImageUrl, instagramToken } from "@/lib/instagram";
+import { instagramAccount, instagramImageUrl } from "@/lib/instagram";
 import { edgeCached } from "@/lib/edge-cache";
 import { workerEnvironment } from "@/lib/worker-env";
 
@@ -10,8 +10,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const { id } = await params;
   if (!/^\d+$/.test(id)) return new Response(null, { status: 404 });
   return edgeCached(request, 24 * 60 * 60, async () => {
-    const token = await instagramToken(await workerEnvironment());
-    const src = token ? await instagramImageUrl(token, id) : null;
+    const account = await instagramAccount(await workerEnvironment()).catch(() => null);
+    const src = account ? await instagramImageUrl(account, id) : null;
     const image = src ? await fetch(src) : null;
     const type = image?.headers.get("content-type") ?? "";
     if (!image?.ok || !type.startsWith("image/")) return new Response(null, { status: 404, headers: { "Cache-Control": "no-store" } });

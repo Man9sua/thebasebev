@@ -10,7 +10,6 @@ import { oldAddress } from "./src/lib/old-addresses";
 import { oldStoreRedirect } from "./src/lib/old-store";
 import { CONTENT_SECURITY_POLICY_REPORT_ONLY } from "./src/lib/content-security-policy";
 import { sendDueReminders } from "./src/lib/reorder-reminder";
-import { refreshInstagramToken } from "./src/lib/instagram";
 import { cacheControlFor } from "./src/lib/cache-policy";
 
 type WorkerEnvironment = {
@@ -220,12 +219,9 @@ const worker = {
       (await openNextWorker.fetch(request, environment, context));
     return withDeploymentHeaders(request, response, environment);
   },
-  // Daily cron (wrangler.jsonc, production): reorder reminders whose day has come,
-  // and the weekly refresh of the Instagram token behind the "Follow us" row.
+  // Daily cron (wrangler.jsonc, production): reorder reminders whose day has come.
   async scheduled(_event: unknown, environment: WorkerEnvironment, context: WorkerExecutionContext) {
-    const bindings = environment as unknown as Record<string, unknown>;
-    context.waitUntil(sendDueReminders(bindings));
-    context.waitUntil(refreshInstagramToken(bindings).catch(() => undefined));
+    context.waitUntil(sendDueReminders(environment as unknown as Record<string, unknown>));
   },
 };
 
