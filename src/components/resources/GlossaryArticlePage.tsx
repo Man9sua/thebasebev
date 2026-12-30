@@ -56,8 +56,8 @@ function inlineText(content: GlossaryInline[]): string {
   return content.map((node) => ("text" in node && typeof node.text === "string" ? node.text : "content" in node && Array.isArray(node.content) ? inlineText(node.content as GlossaryInline[]) : "")).join("");
 }
 
-function GlossaryParagraph({ content }: { content: GlossaryInline[] }) {
-  const reference = content.length === 1 && content[0].type === "text" ? glossaryReference(content[0].text) : null;
+function GlossaryParagraph({ content, term }: { content: GlossaryInline[]; term: string }) {
+  const reference = content.length === 1 && content[0].type === "text" ? glossaryReference(content[0].text, term) : null;
   if (!reference) return <GlossaryInlineContent content={content} />;
   return (
     <>
@@ -126,7 +126,7 @@ export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePa
             // The first body paragraph often repeats the excerpt word for word; it is shown once.
             entry.body.filter((paragraph, index) => !(index === 0 && entry.excerpt && inlineText(paragraph.content).trim() === entry.excerpt.trim())).map((paragraph, index) => (
               <p key={`${entry.uid}-paragraph-${index}`}>
-                <GlossaryParagraph content={paragraph.content} />
+                <GlossaryParagraph content={paragraph.content} term={entry.title} />
               </p>
             ))
           )}

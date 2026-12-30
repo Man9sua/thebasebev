@@ -107,24 +107,34 @@ const READ_MORE: Readonly<Record<string, string>> = {
   "the karak tea profit playbook for horeca operators": "/tpost/251dndgsb1-the-karak-tea-profit-playbook",
   "raf coffee is ready to go global": "/tpost/41vzdz3fe1-raf-coffees-recipe-isnt-ready-to-travel",
   "raf coffee is ready to go global. its recipe is not": "/tpost/41vzdz3fe1-raf-coffees-recipe-isnt-ready-to-travel",
-  // Drink terms point at the product or recipe a reader of that term wants, not all at the chai page.
-  "spanish latte recipe for cafés": "/tpost/tbc2890362-spanish-latte-for-cafes-builds",
-  "matcha powder for cafés": "/matcha",
-  "pure matcha, hojicha and ube powders": "/pure-powders",
-  "pistachio cream latte recipe": "/tpost/tbfc21ea6f-pistachio-cream-latte-recipe",
-  "iced tea powder for cafés": "/iced-tea",
-  "raf coffee powder for cafés": "/raf-coffee",
-  "brown sugar bubble tea recipe": "/tpost/tbca056825-brown-sugar-bubble-tea-recipe",
-  "cold foam and cheese foam powder": "/cold-foam",
+};
+// The old site ended every drink term with "Read more: Chai Latte Solutions", even Spanish latte or matcha.
+// These terms point at the product or recipe their reader wants instead. The source text stays as it was.
+const READ_MORE_BY_TERM: Readonly<Record<string, { text: string; href: string }>> = {
+  "spanish latte": { text: "Spanish Latte Recipe for Cafés", href: "/tpost/tbc2890362-spanish-latte-for-cafes-builds" },
+  "matcha latte": { text: "Matcha Powder for Cafés", href: "/matcha" },
+  "ceremonial vs culinary matcha": { text: "Matcha Powder for Cafés", href: "/matcha" },
+  genmaicha: { text: "Matcha Powder for Cafés", href: "/matcha" },
+  hojicha: { text: "Pure Matcha, Hojicha and Ube Powders", href: "/pure-powders" },
+  "taro latte": { text: "Pure Matcha, Hojicha and Ube Powders", href: "/pure-powders" },
+  "ube latte": { text: "Pure Matcha, Hojicha and Ube Powders", href: "/pure-powders" },
+  "pistachio latte": { text: "Pistachio Cream Latte Recipe", href: "/tpost/tbfc21ea6f-pistachio-cream-latte-recipe" },
+  "thai tea": { text: "Iced Tea Powder for Cafés", href: "/iced-tea" },
+  "raf coffee": { text: "Raf Coffee Powder for Cafés", href: "/raf-coffee" },
+  "bubble tea": { text: "Brown Sugar Bubble Tea Recipe", href: "/tpost/tbca056825-brown-sugar-bubble-tea-recipe" },
+  "tapioca pearls": { text: "Brown Sugar Bubble Tea Recipe", href: "/tpost/tbca056825-brown-sugar-bubble-tea-recipe" },
+  "cheese foam": { text: "Cold Foam and Cheese Foam Powder", href: "/cold-foam" },
 };
 const TERM_BY_TITLE = new Map(entries.map((entry) => [entry.title.toLowerCase(), entry.path]));
 const POST_BY_TITLE = new Map(BLOG_POSTS.map((post) => [post.title.toLowerCase(), post.path]));
 
 type GlossaryReference = { lead: string; items: { text: string; href?: string }[] };
 
-export function glossaryReference(text: string): GlossaryReference | null {
+export function glossaryReference(text: string, term?: string): GlossaryReference | null {
   const [, lead, rest] = /^(Read more|Related terms): (.+)$/.exec(text) ?? [];
   if (!lead) return null;
+  const pointed = lead === "Read more" && term ? READ_MORE_BY_TERM[term.toLowerCase()] : undefined;
+  if (pointed) return { lead, items: [{ text: pointed.text, href: pointed.href.startsWith("/tpost/") ? resolveBlogPath(pointed.href) ?? undefined : pointed.href }] };
   if (lead === "Related terms") return { lead, items: rest.split(", ").map((term) => ({ text: term, href: TERM_BY_TITLE.get(term.trim().toLowerCase()) })) };
   const name = rest.trim().toLowerCase();
   const moved = READ_MORE[name];
