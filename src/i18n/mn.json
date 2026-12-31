@@ -1219,7 +1219,9 @@
   "Services": "Үйлчилгээ",
   "Doses for hot, iced and blended drinks": "Халуун, хүйтэн, блендэрийн ундааны тун",
   "Print recipe cards for your team": "Багтаа зориулж жорын карт хэвлэх",
-  "Barista guide": "Баристагийн гарын авлага"
+  "Barista guide": "Баристагийн гарын авлага",
+  "What if a new drink does not sell?": "Шинэ ундаа зарагдахгүй бол яах вэ?",
+  "Drink not selling? Within 30 days of delivery we swap an unopened pack for another flavour of the same line. One swap per flavour, free: with your next order or delivered separately at our cost. UAE orders. Message us on WhatsApp with your order number and the flavour you want instead.": "Ундаа зарагдахгүй байна уу? Хүргэлтээс хойш 30 хоногийн дотор нээгээгүй савлагааг ижил шугамын өөр амтаар солино. АНЭУ-ын захиалгад хамаарна. Захиалгын дугаар болон хүссэн амтаа WhatsApp-аар бичээрэй. Нэг амтанд нэг удаа, үнэгүй солино: дараагийн захиалгатай хамт эсвэл манай зардлаар тусад нь хүргэнэ."
  },
  "flavours": {
   "Classic": "Сонгодог",

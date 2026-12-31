@@ -679,6 +679,8 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
 type NativeRoute = { route: string; title: string; description: string };
 
 const NATIVE_ROUTES: NativeRoute[] = [
+  { route: "/chain-audit", title: "Free Drink Cost Audit for Café Chains | The Base", description: "Send your current drink recipes and get a written report in 2 working days: cost of each cup now, on our base, and where money leaks." },
+  { route: "/menu-club", title: "Café Drinks Menu Subscription: 4 New Drinks a Month | The Base", description: "4 tested café drinks every month with recipe cards in grams, cost per cup and menu board text. AED 99 a month, sent on the 1st." },
   // One page per export country (src/data/country-supply.ts). Literal routes: the audits read them as text.
   { route: "/supply/kazakhstan", title: "Drink Powder Supplier for Cafés in Kazakhstan | The Base", description: "Drink bases for cafés and distributors in Kazakhstan: free samples, lead time from 15 days, and the import documents and label Kazakhstan asks for." },
   { route: "/supply/kyrgyzstan", title: "Drink Powder Supplier for Cafés in Kyrgyzstan | The Base", description: "Drink bases for cafés and distributors in Kyrgyzstan: free samples, lead time from 15 days, and the import documents and label Kyrgyzstan asks for." },

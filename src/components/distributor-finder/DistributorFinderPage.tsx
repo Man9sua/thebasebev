@@ -134,6 +134,14 @@ export function DistributorFinderPage() {
           <section className={styles.supportCard} aria-labelledby="finder-apply">
             <h2 id="finder-apply">Become a distributor</h2>
             <p>Discuss a partnership for your market. Territory rights depend on agreed scope, sales commitments and performance review.</p>
+            {/* Weinberg, Traction: a new country grows on the distributor's warehouse and team, so we hand over a working start. */}
+            <p>What a new distributor gets from us:</p>
+            <ul className={styles.kit}>
+              <li>A page for your country on this site, with your contacts</li>
+              <li>Free samples and training for your team</li>
+              <li>Every enquiry from your country on this site</li>
+              <li>The cafés in your country we have already talked to</li>
+            </ul>
             <SiteLink href="/distributors#distributor-form" className={`${styles.pill} ${styles.apply}`}>Apply for distribution</SiteLink>
           </section>
         </div>

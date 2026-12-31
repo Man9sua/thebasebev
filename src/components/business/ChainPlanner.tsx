@@ -145,6 +145,7 @@ export function ChainPlanner({ bases, logistics, brief }: { bases: readonly Chai
           <h2 id="cp-brief">Send us your numbers</h2>
           <p>We come back with a price for your volume and free samples for the tasting.</p>
           <SiteLink href="/downloads" className={base.more}>Files for purchasing and quality</SiteLink>
+          <SiteLink href="/chain-audit" className={base.more}>Free cost audit of your current recipes</SiteLink>
         </div>
         <MenuBrief text={brief} />
       </section>
