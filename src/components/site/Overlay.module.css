@@ -59,8 +59,6 @@
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  border-bottom: 1px solid var(--tbb-line);
-  padding-bottom: clamp(0.75rem, 2vw, 1.25rem);
 }
 
 .searchField svg {
@@ -164,10 +162,18 @@
 .empty p { max-width: 100%; margin: 0; font-size: var(--ds-lead); font-weight: 600; overflow-wrap: anywhere; }
 .emptyLines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; }
 
-/* Search: one large framed field. */
-.searchField { border: 1px solid var(--tbb-rd-ink, #0e0e0e); border-radius: 999px; padding: 14px 28px; }
-.searchInput { min-height: 48px; }
-.searchInput::placeholder { color: #8a8a8a; }
+/* Search as on iPhone: a filled grey pill, no frame, text at reading size, Cancel beside it.
+   A thick black outline made the field the loudest thing on the screen before anything was typed. */
+.searchRow { display: flex; align-items: center; gap: 16px; }
+.searchField { flex: 1; min-width: 0; gap: 10px; border: 0; border-radius: 999px; padding: 0 18px; background: #efeff0; }
+.searchField:focus-within { background: #e8e8ea; }
+.searchField svg { width: 20px; height: 20px; stroke: #8a8a8e; }
+.searchInput { min-height: 52px; font-family: var(--ds-font); font-size: var(--ds-lead, 18px); font-weight: 500; letter-spacing: 0; }
+.searchInput::placeholder { color: #8a8a8e; }
+.cancel { flex: none; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ds-ink, #0e0e0e); font: 500 var(--ds-lead, 18px)/1 var(--ds-font); cursor: pointer; }
+.cancel:active { opacity: 0.5; }
+.searchLabel { display: block; margin-top: 1.5rem; color: #6b6b6b; font-size: var(--ds-small); font-weight: 600; }
+.empty .searchLabel { margin-top: 0; }
 
 /* The browser's clear button is blue by default; ink, like the rest of the header. */
 .searchInput::-webkit-search-cancel-button { filter: grayscale(1) brightness(0); cursor: pointer; }

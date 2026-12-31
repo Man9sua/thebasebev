@@ -52,10 +52,8 @@ export function SiteSearch({
       inert={!open}
     >
       <div className={styles.body}>
-        <div
-          className={`${styles.searchField} ${styles.item}`}
-          style={{ transitionDelay: open ? "120ms" : "0ms" }}
-        >
+        <div className={`${styles.searchRow} ${styles.item}`} style={{ transitionDelay: open ? "120ms" : "0ms" }}>
+        <div className={styles.searchField}>
           <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.4" aria-hidden="true">
             <circle cx="11" cy="11" r="6" />
             <path d="m15.5 15.5 4 4" strokeLinecap="round" />
@@ -73,10 +71,13 @@ export function SiteSearch({
             spellCheck={false}
           />
         </div>
+        {/* Cancel beside the field, as on iPhone: the way out is where the eye already is. */}
+        <button type="button" className={styles.cancel} onClick={onClose} data-not-a-button>Cancel</button>
+        </div>
 
         {/* Rendered only with the results: a lone "Popular" in the closed panel showed up in page copies and crawls. */}
         {opened && (
-          <span className="tbb-label" style={{ marginTop: "1.5rem", display: "block" }}>
+          <span className={styles.searchLabel}>
             {query.trim() ? resultLabel(matches.length) : "Popular"}
           </span>
         )}
@@ -116,7 +117,7 @@ export function SiteSearch({
         ) : (
           <div className={styles.empty}>
             <p>Nothing found for “{query.trim()}”</p>
-            <span className="tbb-label">Popular lines</span>
+            <span className={styles.searchLabel}>Popular lines</span>
             <ul className={styles.emptyLines}>
               {POPULAR.map((hit) => (
                 <li key={hit.href}>
