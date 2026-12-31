@@ -10,7 +10,7 @@ const DELIVERY = "/delivery-returns";
 export const RETURN_DAYS = 14;
 /** Hormozi, $100M Offers: take away the fear that a new pack sits on the shelf. Owner's terms, 31 Dec 2026. */
 export const SWAP_DAYS = 30;
-export const SWAP_GUARANTEE = `Drink not selling? Within ${SWAP_DAYS} days of delivery we swap an unopened pack for another flavour of the same line. UAE orders.`;
+export const SWAP_GUARANTEE = `Drink not selling? Within ${SWAP_DAYS} days of delivery we swap an unopened pack for another flavour of the same line. One swap per flavour, free: with your next order or delivered separately at our cost. UAE orders.`;
 
 // Everything a buyer asks before and after an order. Each answer repeats what the checkout and the
 // Terms already do; a rule the company has not confirmed is not written here.

@@ -147,7 +147,7 @@ export function FirstOrderPage() {
             <div><dt>Minimum order</dt><dd>None, from one pack</dd></div>
             <div><dt>Delivery in the UAE</dt><dd>{UAE_DELIVERY_FEE_LABEL}, free from {UAE_FREE_DELIVERY_FROM_LABEL}</dd></div>
             <div><dt>Returns</dt><dd>Any unopened pack within {RETURN_DAYS} days</dd></div>
-            <div><dt>Drink not selling</dt><dd>Swap an unopened pack for another flavour of the same line within {SWAP_DAYS} days</dd></div>
+            <div><dt>Drink not selling</dt><dd>Free swap of an unopened pack for another flavour of the same line within {SWAP_DAYS} days</dd></div>
             <div><dt>Tax invoice</dt><dd>Add your company name and TRN at checkout</dd></div>
           </dl>
           <p className={styles.after}><SiteLink href="/delivery-returns">Delivery and returns in detail</SiteLink></p></div>
