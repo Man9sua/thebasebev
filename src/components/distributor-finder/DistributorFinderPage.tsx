@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { DISTRIBUTOR_GROUPS, DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
 import { COUNTRY_SUPPLY, supplyRoute } from "@/data/country-supply";
+import { DISTRIBUTORS, digits } from "@/data/distributors";
 import { COMPANY, SHOP_URL } from "@/lib/site-config";
 import { countryCodeFromPath, countryPath } from "@/lib/country-paths";
 import styles from "./DistributorFinderPage.module.css";
@@ -28,6 +29,7 @@ export function DistributorFinderPage() {
   const [query, setQuery] = useState("");
   const selected = DISTRIBUTOR_MARKETS.find((market) => market.code === selectedCode)!;
   const uae = selected.code === "AE";
+  const partner = uae ? null : DISTRIBUTORS[selected.code] ?? null;
   const search = query.trim().toLocaleLowerCase();
   const filtered = DISTRIBUTOR_MARKETS.filter((market) =>
     `${market.name} ${market.code}`.toLocaleLowerCase().includes(search),
@@ -40,8 +42,8 @@ export function DistributorFinderPage() {
           <h1 className={styles.title}>Find your<br />distributor</h1>
           <p className={styles.lede}>
             Choose from {DISTRIBUTOR_MARKETS.length} markets to ask about local prices, stock,
-            delivery and samples. We publish partner details as they are confirmed;
-            the UAE team can help where local details are pending.
+            delivery and samples. Partner details are published as they are confirmed;
+            the UAE team helps where local details are pending.
           </p>
         </div>
 
@@ -90,31 +92,41 @@ export function DistributorFinderPage() {
           <section className={styles.partner} id="distributor-details" aria-labelledby="distributor-partner-name">
             <div className={styles.partnerHeading}>
               <h2 id="distributor-partner-name" className={styles.partnerTitle}>
-                {uae ? "The Base Beverage" : "Partner details coming soon"}
+                {uae ? "The Base Beverage" : partner ? partner.company : "Partner details coming soon"}
               </h2>
-              <span className={styles.languages}>{uae ? selected.languages : "Partner languages pending"}</span>
+              <span className={styles.languages}>{uae || partner ? selected.languages : "Partner languages pending"}</span>
             </div>
-            <dl className={styles.details}>
-              <div><dt>Address</dt><dd>{uae ? "Showroom, Dubai, UAE" : "Details pending"}</dd></div>
-              <div><dt>Working hours</dt><dd>{uae ? "Mon to Sat, 9:00 to 18:00 GST" : "Details pending"}</dd></div>
-              <div><dt>Phone</dt><dd>{uae ? <a className={styles.contactLink} href={COMPANY.phoneHref}>{COMPANY.phone}</a> : "Contact the UAE team"}</dd></div>
-              <div><dt>Email</dt><dd>{uae ? <a className={styles.contactLink} href={COMPANY.emailHref}>{COMPANY.email}</a> : "Contact the UAE team"}</dd></div>
-            </dl>
+            {partner ? (
+              <dl className={styles.details}>
+                <div><dt>City</dt><dd>{partner.city}, {selected.name}</dd></div>
+                {partner.address && <div><dt>Address</dt><dd>{partner.address}</dd></div>}
+                <div><dt>Phone</dt><dd>{partner.phone ? <a className={styles.contactLink} href={`tel:+${digits(partner.phone)}`}>{partner.phone}</a> : "Through the UAE team"}</dd></div>
+                <div><dt>Email</dt><dd>{partner.email ? <a className={styles.contactLink} href={`mailto:${partner.email}`}>{partner.email}</a> : <a className={styles.contactLink} href={COMPANY.emailHref}>{COMPANY.email}</a>}</dd></div>
+                {partner.website && <div><dt>Website</dt><dd><a className={styles.contactLink} href={partner.website} target="_blank" rel="noopener">{partner.website.replace(/^https:\/\/(www\.)?/, "")}</a></dd></div>}
+              </dl>
+            ) : (
+              <dl className={styles.details}>
+                <div><dt>Address</dt><dd>{uae ? "Showroom, Dubai, UAE" : "Details pending"}</dd></div>
+                <div><dt>Working hours</dt><dd>{uae ? "Mon to Sat, 9:00 to 18:00 GST" : "Details pending"}</dd></div>
+                <div><dt>Phone</dt><dd>{uae ? <a className={styles.contactLink} href={COMPANY.phoneHref}>{COMPANY.phone}</a> : "Contact the UAE team"}</dd></div>
+                <div><dt>Email</dt><dd>{uae ? <a className={styles.contactLink} href={COMPANY.emailHref}>{COMPANY.email}</a> : "Contact the UAE team"}</dd></div>
+              </dl>
+            )}
             <div className={styles.actions}>
               <a
-                href={uae ? COMPANY.whatsappHref : `${COMPANY.whatsappHref}?text=${encodeURIComponent(`Hello, I would like to find The Base distributor in ${selected.name}.`)}`}
+                href={partner?.phone ? `https://wa.me/${digits(partner.phone)}?text=${encodeURIComponent("Hello, I found you on thebasebev.com and would like to order The Base products.")}` : uae ? COMPANY.whatsappHref : `${COMPANY.whatsappHref}?text=${encodeURIComponent(`Hello, I would like to find The Base distributor in ${selected.name}.`)}`}
                 className={`${styles.pill} ${styles.red}`}
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                {uae ? "WhatsApp" : "WhatsApp UAE team"}
+                {uae || partner?.phone ? "WhatsApp" : "WhatsApp UAE team"}
               </a>
               <SiteLink href="/rnd#rnd-form" className={`${styles.pill} ${styles.outline}`}>My own Flavour</SiteLink>
               {uae && <a className={`${styles.pill} ${styles.shop}`} href={countryPath(SHOP_URL, selected.code)}>Shop online</a>}
             </div>
             <div className={styles.partnerFoot}>
               <p>
-                {uae ? "Enquiries from this page go to The Base UAE team." : `Local contact details for ${selected.name} are not published yet. The UAE team will help with your enquiry.`}
+                {uae ? "Enquiries from this page go to The Base UAE team." : partner ? `${partner.company} supplies The Base products in ${selected.name}. If they do not answer within a working day, write to the UAE team.` : `Local contact details for ${selected.name} are not published yet. The UAE team will help with your enquiry.`}
               </p>
               {uae && <SiteLink href="/" className={styles.marketLink}>Open thebasebev.com/ae <ChevronRight className="ds-chevron" /></SiteLink>}
             </div>
