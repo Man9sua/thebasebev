@@ -10,6 +10,7 @@ import { oldAddress } from "./src/lib/old-addresses";
 import { oldStoreRedirect } from "./src/lib/old-store";
 import { CONTENT_SECURITY_POLICY_REPORT_ONLY } from "./src/lib/content-security-policy";
 import { sendDueReminders } from "./src/lib/reorder-reminder";
+import { dailyPost, sendCalls } from "./src/lib/telegram-bot";
 import { cacheControlFor } from "./src/lib/cache-policy";
 
 type WorkerEnvironment = {
@@ -222,6 +223,10 @@ const worker = {
   // Daily cron (wrangler.jsonc, production): reorder reminders whose day has come.
   async scheduled(_event: unknown, environment: WorkerEnvironment, context: WorkerExecutionContext) {
     context.waitUntil(sendDueReminders(environment as unknown as Record<string, unknown>));
+    // Recipe of the day in the Telegram channel, when the bot and the channel are set.
+    const token = typeof environment.TELEGRAM_BOT_TOKEN === "string" ? environment.TELEGRAM_BOT_TOKEN.trim() : "";
+    const channel = typeof environment.TELEGRAM_CHANNEL_ID === "string" ? environment.TELEGRAM_CHANNEL_ID.trim() : "";
+    if (token && channel) context.waitUntil(sendCalls(token, [dailyPost(channel)]));
   },
 };
 
