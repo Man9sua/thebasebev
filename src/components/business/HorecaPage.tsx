@@ -25,8 +25,8 @@ export function HorecaPage() {
   return (
     <main id="main" className={`${base.page} ${shared.page} ${styles.downloads}`}>
       <section className={styles.top} aria-labelledby="hr-title">
-        <h1 id="hr-title">Drink ingredients for HoReCa</h1>
-        <p>Bases, syrups, sauces, purées and cold foam for cafés, restaurants and hotels, made in our own factory in the UAE. Choose your kind of business.</p>
+        <h1 id="hr-title">HoReCa supplier in the UAE</h1>
+        <p>Drink ingredients: bases, syrups, sauces, purées and cold foam for cafés, restaurants and hotels, made in our own factory in the UAE. Choose your kind of business.</p>
       </section>
 
       <section className={`${shared.section} ${styles.main}`} aria-label="Who we supply">

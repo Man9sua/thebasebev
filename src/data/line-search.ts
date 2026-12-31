@@ -15,7 +15,7 @@ export type LineSearch = {
 
 export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   chocolate: {
-    intro: { title: "A cup in 40 seconds, made for drinks", text: "Our chocolate powder is made for drinks, in our own factory in the UAE. Weigh one dose, steam it with milk and the cup is ready in 40 seconds. The same pack makes hot chocolate, iced chocolate and a mocha." },
+    intro: { title: "A cup in 40 seconds, made for drinks", text: "Our chocolate powder is made for drinks, in our own factory in the UAE. Weigh one dose, steam it with milk and the cup is ready in 40 seconds. The same pack makes hot chocolate, iced chocolate and a mocha. For your own recipes we also supply raw cocoa powder in bags on request." },
     flavours: "Choose your chocolate powder",
     prepare: "How to make hot chocolate with our powder",
     guide: {
@@ -75,7 +75,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   "iced-tea": {
-    intro: { title: "Iced tea without brewing", text: "Cold tea drinks for cafés in the UAE without brewing: powder iced tea dissolves in cold water in 30 seconds. There is no brewing, no tea leaves to throw away and no jug that goes flat by the evening. Iced tea lemon and iced tea peach are the first two flavours to try." },
+    intro: { title: "Ice tea powder, no brewing", text: "Cold tea drinks for cafés in the UAE without brewing: powder iced tea dissolves in cold water in 30 seconds. There is no brewing, no tea leaves to throw away and no jug that goes flat by the evening. Iced tea lemon and iced tea peach are the first two flavours to try." },
     flavours: "Choose your iced tea powder",
     prepare: "How to make iced tea from powder",
     guide: {
@@ -234,7 +234,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
   },
 
   topping: {
-    intro: { title: "Cold foam in a minute", text: "Cold foam is a thick, cool layer on top of iced coffee, matcha or tea. Whip our powder with cold milk and the foam is ready in a minute, without fresh cream and gas chargers. Classic tastes of cheese cream, for a cheese foam tea." },
+    intro: { title: "Cold foam in a minute", text: "Cold foam is a coffee topping: a thick, cool layer on iced coffee, matcha or tea. Whip our powder with cold milk and the foam is ready in a minute, without fresh cream and gas chargers. Classic tastes of cheese cream, for a cheese foam tea." },
     flavours: "Choose your cold foam flavour",
     prepare: "How to make cold foam from powder",
     guide: {
@@ -337,7 +337,7 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
     ],
   },
   sauce: {
-    intro: { title: "One bottle for the cup and the glass", text: "Salted caramel, chocolate and white chocolate in 1.89 L squeeze bottles. One bottle flavours the cup and finishes the glass: the sauce goes into the drink, on the inside of the glass and on top of the foam." },
+    intro: { title: "One bottle for the cup and the glass", text: "Salted caramel sauce, chocolate sauce and white chocolate sauce in 1.89 L squeeze bottles. One bottle flavours the cup and finishes the glass: the sauce goes into the drink, on the inside of the glass and on top of the foam." },
     flavours: "Choose your sauce",
     prepare: "How to add sauce to a drink",
     blocks: [
@@ -360,11 +360,27 @@ export const LINE_SEARCH: Readonly<Record<string, LineSearch>> = {
     blocks: [
       { title: "Pure powder or a ready latte powder", text: "A pure powder is only the plant, without sugar and creamer. A latte powder is matcha, ube or hojicha together with creamer and sugar: add milk and serve. It is faster at a busy bar.",
         links: [["/matcha", "Matcha powder for cafés"]] },
-      { title: "Ube and butterfly pea", text: "Ube gives a violet colour and a sweet, earthy taste. Butterfly pea gives blue, and a squeeze of lemon turns it violet.",
+      { title: "Ube and butterfly pea, the blue tea", text: "Ube gives a violet colour and a sweet, earthy taste. Butterfly pea, also called blue tea, gives blue, and a squeeze of lemon turns it violet.",
         links: [["/blog/ube-latte-explained-for-cafe-owners", "Ube latte recipe"], ["/blog/butterfly-pea-latte-for-cafes", "Butterfly pea latte recipe"]] },
     ],
     questions: [
       { q: "How much powder goes into one drink?", a: "2 to 5 g, depending on the powder and the drink. Whisk it with 30 ml of water first, then add 200 ml of milk or lemonade." },
     ],
   },
+};
+
+/** Three blog recipes for each line. Only articles the texts above do not link yet. */
+export const LINE_ARTICLES: Readonly<Record<string, readonly Link[]>> = {
+  matcha: [["/blog/iced-matcha-latte-recipe", "Iced matcha latte recipe"], ["/blog/strawberry-matcha-latte-recipe", "Strawberry matcha latte recipe"], ["/blog/what-is-matcha", "What matcha is: taste, grades and dose"]],
+  chocolate: [["/blog/hot-chocolate-recipe", "Hot chocolate recipe"], ["/blog/white-hot-chocolate-recipe", "White hot chocolate recipe"], ["/blog/spiced-hot-chocolate-recipe", "Spiced hot chocolate recipe"]],
+  "chai-latte": [["/blog/karak-tea-recipe", "Karak tea recipe"], ["/blog/saffron-karak-recipe", "Saffron karak recipe"], ["/blog/chai-latte-recipe", "Chai latte recipe"]],
+  milkshake: [["/blog/strawberry-milkshake-recipe", "Strawberry milkshake recipe"], ["/blog/cookies-and-cream-milkshake-recipe", "Cookies and cream milkshake recipe"], ["/blog/date-milkshake-recipe", "Date milkshake recipe"]],
+  "iced-tea": [["/blog/peach-iced-tea-recipe", "Peach iced tea recipe"], ["/blog/iced-tea-at-scale-is-chemistry-not-brewi", "Iced tea for many branches"]],
+  frappe: [["/blog/mocha-frappe-recipe", "Mocha frappe recipe"], ["/blog/frappe-separating-or-watery-fixes", "Why a frappe separates and how to fix it"]],
+  "raf-coffee": [["/blog/lavender-raf-coffee-recipe", "Lavender raf coffee recipe"], ["/blog/salted-caramel-raf-coffee-recipe", "Salted caramel raf coffee recipe"], ["/blog/pomegranate-raf-coffee-recipe", "Pomegranate raf coffee recipe"]],
+  "cream-latte": [["/blog/pistachio-cream-latte-recipe", "Pistachio cream latte recipe"], ["/blog/salted-caramel-latte-recipe", "Salted caramel latte recipe"], ["/blog/spanish-latte-for-cafes-builds", "Spanish latte recipes"]],
+  "sugar-syrup": [["/blog/vanilla-latte-recipe", "Vanilla latte recipe"], ["/blog/vanilla-syrup-powder-for-coffee", "Vanilla syrup powder for coffee"], ["/blog/iced-latte-recipe", "Iced latte recipe"]],
+  "sugar-free": [["/blog/sugar-free-hazelnut-latte-recipe", "Sugar free hazelnut latte recipe"], ["/blog/sugar-free-melon-latte-recipe", "Sugar free melon latte recipe"], ["/blog/sugar-free-syrup-for-coffee", "Sugar free syrup for coffee"]],
+  cordial: [["/blog/virgin-mojito-recipe", "Virgin mojito recipe"], ["/blog/dates-cola-recipe", "Dates cola recipe"]],
+  "colour-collection": [["/blog/hojicha-latte-recipe", "Hojicha latte recipe"], ["/blog/blue-matcha-latte-recipe", "Blue matcha latte recipe"]],
 };

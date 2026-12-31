@@ -595,7 +595,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Cordial powder for lemonades and mocktails: 10 flavours with Mojito and Red Rose Lemon, 15 g a glass, from AED 1.02. Free samples.",
   },
   "/sugar-syrup": {
-    title: "Syrup Powder UAE: Sugar Syrup for Coffee & Drinks | The Base",
+    title: "Sugar Syrup Powder for Coffee & Drinks, UAE | The Base",
     description: "Flavoured sugar syrup in powder: 6 flavours with vanilla and hazelnut, 5 g a drink, 100 drinks from a 500 g pack, from AED 0.18 a drink.",
   },
   "/vending": {
@@ -615,7 +615,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Sugar free flavour sachets for coffee and tea: 19 flavours, 1 g a drink, 0 g sugar, no sweeteners. 100 sachets from AED 31.50. Free samples.",
   },
   "/tea": {
-    title: "Instant Tea Without Tea Bags for Cafés UAE | The Base",
+    title: "Instant Tea Powder Without Tea Bags, UAE | The Base",
     description: "Instant black, green and jasmine tea powder in 1 g sachets. No brewing, hot or iced, 100 sachets from AED 14.57. Free samples.",
   },
   "/about-us": {
@@ -623,14 +623,14 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Dubai manufacturer of drink ingredients with its own factory in the UAE: 600+ flavours, clients in 26 countries. HACCP, ISO 22000 and Halal.",
   },
   "/cold-foam": {
-    title: "Cold Foam & Cheese Foam Powder UAE | The Base",
+    title: "Cold Foam, Cheese Foam & Coffee Topping Powder | The Base",
     description: "Cold foam and cheese foam powder for cafés: 18 flavours, 50 g and 250 ml of cold milk make 6 servings, from AED 0.60 each. Free samples.",
   },
   "/": {
     // Search Console, Dec 2026: "private label beverage manufacturers" showed the home page 3,145 times
     // at position 4 with no click, so the title names it.
     // "the base": the name stands first here and nowhere else, so the home page answers it, not the contacts.
-    title: "The Base | Drink Ingredients & Private Label Maker, UAE",
+    title: "The Base: Beverage Manufacturer in Dubai, Drink Ingredients",
     description: "UAE factory of drink ingredients and private label drinks for cafés, chains and brands: 600+ flavours, purées, sauces. HACCP, ISO 22000, Halal, BRCGS.",
   },
   "/shop": {
@@ -651,7 +651,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Distribute The Base beverage ingredients in your market. 5000+ points of sale in 26 countries, factory prices, marketing support and free samples from Dubai.",
   },
   "/frappe": {
-    title: "Frappe Powder UAE for Cafés & Chains | The Base",
+    title: "Frappe Powder UAE: Vanilla Frappe and 18 More | The Base",
     description: "Frappe powder for cafés in the UAE: 19 flavours with Dubai Chocolate and No Added Sugar, 35 g a cup, from AED 2.50 a cup. Free samples.",
   },
   "/matcha": {
@@ -659,11 +659,11 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Matcha powder in the UAE: pure matcha AED 187.86 for 500 g, 3 g a cup, 8 latte flavours and 100 g tins. Delivered across the UAE, free samples.",
   },
   "/chocolate": {
-    title: "Hot Chocolate Powder & Chocolate Drink Mix UAE | The Base",
+    title: "Hot Chocolate Powder & Chocolate Powder UAE | The Base",
     description: "Hot chocolate powder and hot cocoa mix for cafés in the UAE: Classic, No Added Sugar and 16 more flavours. 14 cups from a 500 g pack, from AED 2.47 a cup.",
   },
   "/milkshake": {
-    title: "Milkshake Powder UAE for Cafés | The Base",
+    title: "Milkshake Powder UAE for Cafés, No Ice Cream | The Base",
     description: "Milkshake powder for cafés in the UAE: 16 flavours with Date and Cookies & Cream, 30 g for a 12 oz cup, no ice cream. Packs from AED 28.12.",
   },
   "/iced-tea": {
@@ -671,7 +671,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Iced tea powder for cafés in the UAE: 14 flavours with lemon and peach, 20 g a cup, no brewing, from AED 1.18 a cup. Free samples.",
   },
   "/chai-latte": {
-    title: "Karak Tea Powder & Chai Latte UAE | The Base",
+    title: "Karak Tea & Karak Chai Powder, Chai Latte UAE | The Base",
     description: "Karak and masala chai latte powder for cafés: 7 flavours with Saffron and No Added Sugar, 25 g a cup, from AED 1.78 a cup. Free samples.",
   },
 };
@@ -693,7 +693,7 @@ const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/less-sugar", title: "Less Sugar Drinks for Cafés and Chains UAE | The Base", description: "No added sugar bases, pure matcha and 0 g sugar flavour sachets for cafés and chains in the UAE. Same doses as the classic bases, free samples." },
   { route: "/for-restaurants", title: "Drink Ingredients for Restaurants in the UAE | The Base", description: "Lemonades, mocktails, iced tea and hot drinks for restaurants from a dry base: no bartender needed, 18 months shelf life, order from one pack." },
   { route: "/solutions", title: "Drink Solutions for Cafés: Less Sugar, No Machine | The Base", description: "Pick a drink base by the task on your bar: nothing new to buy, no espresso machine, less sugar, plant milk, a lower cost per cup. From tested recipes." },
-  { route: "/horeca", title: "HoReCa Drink Ingredients Supplier in the UAE | The Base", description: "Drink ingredients for coffee shops, restaurants, hotels and chains from our own UAE factory. 600+ flavours, order from one pack, free samples." },
+  { route: "/horeca", title: "HoReCa Supplier UAE: Drink Ingredients | The Base", description: "Drink ingredients for coffee shops, restaurants, hotels and chains from our own UAE factory. 600+ flavours, order from one pack, free samples." },
   { route: "/our-story", title: "Our Story: From a Bar to a Factory in the UAE | The Base", description: "How The Base started behind a bar and became a drink ingredients factory in the UAE that supplies 26 countries. The team, the showroom and the events." },
   { route: "/for-hotels", title: "Drink Ingredients for Hotels in the UAE | The Base", description: "One supplier for hotel breakfast, lobby café, pool bar and rooms: vending powders, tea sachets, matcha, iced tea. HACCP, ISO 22000, Halal." },
   { route: "/retail", title: "Café Drinks for Retail: Pouches and Sachets | The Base", description: "Matcha, chocolate, iced tea and karak in 150 g pouches, tea and flavour sachets for supermarkets, café shelves and online shops. Made in the UAE." },
@@ -717,19 +717,19 @@ const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/cookie-policy", title: "Cookie Policy | The Base", description: "How The Base uses necessary storage, analytics and marketing consent. Manage your cookie preferences at any time." },
   {
     route: "/puree",
-    title: "Fruit Purée for Smoothies & Cafés UAE | The Base",
+    title: "Fruit Purée UAE: Passion Fruit, Mango, Coconut | The Base",
     description:
       "Seven fruit purées in 950 ml bottles for smoothies, lemonades and desserts: mango, strawberry, passion fruit and more. 30 ml for a smoothie.",
   },
   {
     route: "/sauce",
-    title: "Chocolate, White Chocolate & Caramel Sauce UAE | The Base",
+    title: "White Chocolate Sauce, Chocolate & Caramel UAE | The Base",
     description:
       "Salted caramel, chocolate and white chocolate sauces for coffee and desserts in 1.89 L squeeze bottles. Private label available.",
   },
   {
     route: "/pure-powders",
-    title: "Pure Matcha, Ube & Butterfly Pea Powder UAE | The Base",
+    title: "Hojicha, Ube, Butterfly Pea & Matcha Powder UAE | The Base",
     description:
       "Pure hojicha, ube, butterfly pea, dragon fruit and matcha powders for cafés. One ingredient in a 100 g tin, 2 g a drink, 50 drinks.",
   },
