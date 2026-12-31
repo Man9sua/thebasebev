@@ -7,6 +7,7 @@ import { BrandMarkVertical } from "@/components/site/BrandMarkVertical";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SiteMenu } from "@/components/site/SiteMenu";
 import { SiteSearch } from "@/components/site/SiteSearch";
+import { GlobeSwitcher } from "@/components/site/GlobeSwitcher";
 import { useCart } from "@/components/cart/useCart";
 import { useCountryCode } from "./useCountryCode";
 import { SHOP_URL } from "@/lib/site-config";
@@ -145,6 +146,7 @@ export function SiteHeader({
           <SiteLink href="/request-samples" className={`${styles.cta} ds-btn-sm`} data-location="header">
             Free samples
           </SiteLink>
+          <GlobeSwitcher />
           <SiteLink
             href={`${SHOP_URL}?cart=open`}
             className={styles.action}

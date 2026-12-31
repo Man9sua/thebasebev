@@ -11,6 +11,7 @@ import overlay from "./Overlay.module.css";
 import styles from "./SiteMenu.module.css";
 import { whatsappTarget } from "./FloatingWhatsApp";
 import { WhatsAppIcon } from "./Icons";
+import { GlobeSwitcher } from "./GlobeSwitcher";
 
 const SECONDARY = [
   { label: "Quick order", href: "/quick-order" },
@@ -136,6 +137,9 @@ export function SiteMenu({
             </SiteLink>
           ))}
         </div>
+
+        {/* Phones have no globe in the header: country and language live here, named in words. */}
+        <GlobeSwitcher variant="row" className={styles.globe} />
 
         <div className={styles.footer}>
           <a href={menuWhatsapp(rawPath)} className={`${styles.whatsapp} ds-btn-secondary`} target="_blank" rel="noopener noreferrer" data-location="menu">

@@ -177,3 +177,7 @@
 @media (max-width: 63.99rem) {
   .tabs { flex-wrap: wrap; gap: 0 24px; overflow: visible; }
 }
+
+/* Country and language: on phones only, the header carries the globe on wider screens. */
+.globe { margin-top: 8px; }
+@media (min-width: 768px) { .globe { display: none; } }
