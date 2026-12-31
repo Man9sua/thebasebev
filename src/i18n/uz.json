@@ -1214,7 +1214,10 @@
   "Does it replace a bottled syrup?": "Shishadagi siropni almashtiradimi?",
   "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean.": "Xuddi shu ishni qiladi: 5 g kukun bitta ichimlikka sirop kabi ta’m va shirinlik beradi, lekin shisha, nasos va yuvish yo‘q.",
   "Are these tea bags?": "Bu choy paketlarimi?",
-  "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Yo‘q. Bu 1 g li sashedagi eruvchan choy: suv quying va aralashtiring, damlash ham, tashlanadigan narsa ham yo‘q. Bitta sashe bitta choy paketining o‘rnini bosadi."
+  "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Yo‘q. Bu 1 g li sashedagi eruvchan choy: suv quying va aralashtiring, damlash ham, tashlanadigan narsa ham yo‘q. Bitta sashe bitta choy paketining o‘rnini bosadi.",
+  "Barista guide": "Barista qoʻllanmasi",
+  "Doses for hot, iced and blended drinks": "Issiq, muzli va blenderli ichimliklar uchun dozalar",
+  "Print recipe cards for your team": "Jamoangiz uchun retsept kartalarini chop eting"
  },
  "flavours": {
   "Classic": "Klassik",
@@ -1352,6 +1355,5 @@
   "sec": "soniya",
   "min": "daqiqa",
   "months": "oy"
- },
-  "Barista guide": "Barista qoʻllanmasi"
+ }
 }

@@ -1214,7 +1214,10 @@
   "Does it replace a bottled syrup?": "Pinapalitan ba nito ang syrup sa bote?",
   "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean.": "Pareho ang trabaho: ang 5 g na powder ay nagbibigay ng lasa at tamis sa isang inumin gaya ng isang pump ng syrup, nang walang bote, pump o hugasin.",
   "Are these tea bags?": "Tea bag ba ang mga ito?",
-  "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Hindi. Instant tea powder ito sa 1 g na sachet: buhusan ng tubig at haluin, walang ibababad o itatapon. Ang isang sachet ay katumbas ng isang tea bag."
+  "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Hindi. Instant tea powder ito sa 1 g na sachet: buhusan ng tubig at haluin, walang ibababad o itatapon. Ang isang sachet ay katumbas ng isang tea bag.",
+  "Barista guide": "Gabay para sa barista",
+  "Doses for hot, iced and blended drinks": "Sukat para sa mainit, iced at blended na inumin",
+  "Print recipe cards for your team": "I-print ang recipe cards para sa team mo"
  },
  "flavours": {
   "Classic": "Classic",
@@ -1352,6 +1355,5 @@
   "sec": "seg",
   "min": "min",
   "months": "buwan"
- },
-  "Barista guide": "Gabay para sa barista"
+ }
 }

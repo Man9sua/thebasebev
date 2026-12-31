@@ -12,6 +12,8 @@ import { saudiLine } from "@/data/saudi-search";
 import { marketContacts } from "@/lib/market-contacts";
 import { CLIENT_LOGOS, CLIENT_REVIEW, LINE_PAGES, type StepPicture } from "@/data/line-pages";
 import { LINE_HERO } from "@/data/line-hero";
+import { guideAnchor } from "@/data/barista-guide";
+import { lineRoute } from "@/lib/line-routes";
 import { LINE_NUTRITION } from "@/data/line-nutrition";
 import { getProductPackshot } from "@/data/product-packshots";
 import { PACK_AMOUNT_TEXT } from "@/i18n/client-text";
@@ -327,6 +329,8 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
             </li>
           ))}
         </ol>
+        {/* Kalbach: the next question after one cup is "and iced, and blended?". Answer it where it comes up. */}
+        {guideAnchor(lineRoute(line)) && <p className={styles.sub}><SiteLink href={t.href(guideAnchor(lineRoute(line))!)} className="ds-link">{t("Doses for hot, iced and blended drinks")}</SiteLink></p>}
       </section>
 
       {search && (
@@ -355,6 +359,7 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
               </article>
             ))}
           </div>
+          <p className={styles.sub}><SiteLink href={t.href("/my-menu")} className="ds-link">{t("Print recipe cards for your team")}</SiteLink></p>
         </section>
       )}
 

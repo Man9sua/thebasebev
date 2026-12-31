@@ -76,3 +76,9 @@ export const FLAVOUR_PAIRING: { base: string; line: string; pairs: string }[] = 
   { base: "Milkshake", line: "/milkshake", pairs: "Chocolate, Cookies, Strawberry, Banana, Pistachio, Lotus" },
   { base: "RAF", line: "/raf-coffee", pairs: "Caramel, Pistachio, Banana, Pomegranate, Peach, Cherry" },
 ];
+
+/** The first guide row for a line page, so "/matcha" can link straight to its dose. */
+export function guideAnchor(route: string) {
+  for (const section of GUIDE_SECTIONS) for (const group of section.groups) for (const row of group.rows) if (row.line === route) return `/barista-guide#${row.id}`;
+  return null;
+}

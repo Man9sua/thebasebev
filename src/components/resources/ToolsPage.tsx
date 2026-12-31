@@ -422,6 +422,7 @@ export function ToolsPage() {
           <SiteLink href="/menu-check"><h2>Check the whole menu</h2><span>See which drinks to push, where to raise the price and what to replace.</span></SiteLink>
           <SiteLink href="/chain-calculator"><h2>Chain calculator</h2><span>Packs, pallets and budget for all your outlets, and what a wrong dose costs.</span></SiteLink>
           <SiteLink href="/my-menu"><h2>Recipe cards for your bar</h2><span>Choose your drinks and print the cards for the team.</span></SiteLink>
+          <SiteLink href="/barista-guide"><h2>Barista guide</h2><span>Grams of base, ml of milk, ice and method for every drink.</span></SiteLink>
         </nav>
 
         <p className={styles.foot}>{T.foot}</p>

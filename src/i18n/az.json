@@ -1214,7 +1214,10 @@
   "Does it replace a bottled syrup?": "Butulkadakı siropu əvəz edirmi?",
   "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean.": "Eyni işi görür: 5 q toz bir içkiyə sirop kimi dad və şirinlik verir, amma butulka, nasos və yuma yoxdur.",
   "Are these tea bags?": "Bunlar çay paketləridir?",
-  "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Xeyr. Bu 1 q-lıq saşedə həll olan çaydır: su töküb qarışdırın, dəmləmək də, atılası şey də yoxdur. Bir saşe bir çay paketini əvəz edir."
+  "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Xeyr. Bu 1 q-lıq saşedə həll olan çaydır: su töküb qarışdırın, dəmləmək də, atılası şey də yoxdur. Bir saşe bir çay paketini əvəz edir.",
+  "Barista guide": "Barista bələdçisi",
+  "Doses for hot, iced and blended drinks": "İsti, buzlu və blenderdə hazırlanan içkilər üçün dozalar",
+  "Print recipe cards for your team": "Komandanız üçün resept kartlarını çap edin"
  },
  "flavours": {
   "Classic": "Klassik",
@@ -1352,6 +1355,5 @@
   "sec": "san",
   "min": "dəq",
   "months": "ay"
- },
-  "Barista guide": "Barista bələdçisi"
+ }
 }

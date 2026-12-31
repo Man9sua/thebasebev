@@ -71,6 +71,7 @@ export function BaristaGuidePage() {
         <p className={styles.more}>
           <a href="/files/barista-guide.pdf" download className="ds-btn-primary">Download the guide, PDF</a>
           <SiteLink href="/recipes" className="ds-link">Full drink recipes</SiteLink>
+          <SiteLink href="/my-menu" className="ds-link">Print recipe cards for your team</SiteLink>
           <SiteLink href="/request-samples" className="ds-link">Free samples</SiteLink>
         </p>
       </section>

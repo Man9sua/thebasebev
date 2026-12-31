@@ -1214,7 +1214,10 @@
   "Does it replace a bottled syrup?": "Çüýşedäki siropy çalyşýarmy?",
   "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean.": "Şol bir işi edýär: 5 g toz bir içgä sirop ýaly tagam we süýjülik berýär, emma çüýşe, nasos we ýuwmak ýok.",
   "Are these tea bags?": "Bular çaý haltajyklarymy?",
-  "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Ýok. Bu 1 g saşedäki ereýän çaý: suw guýup garyşdyryň, demlemek hem, taşlamaly zat hem ýok. Bir saşe bir çaý haltajygynyň ornuny tutýar."
+  "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Ýok. Bu 1 g saşedäki ereýän çaý: suw guýup garyşdyryň, demlemek hem, taşlamaly zat hem ýok. Bir saşe bir çaý haltajygynyň ornuny tutýar.",
+  "Barista guide": "Barista gollanmasy",
+  "Doses for hot, iced and blended drinks": "Gyzgyn, buzly we blenderli içgiler üçin mukdarlar",
+  "Print recipe cards for your team": "Toparyňyz üçin resept kartlaryny çap ediň"
  },
  "flavours": {
   "Classic": "Klassik",
@@ -1352,6 +1355,5 @@
   "sec": "sek",
   "min": "min",
   "months": "aý"
- },
-  "Barista guide": "Barista gollanmasy"
+ }
 }
