@@ -7,7 +7,7 @@ export const HERO_COPY = {
     eyebrow: "Made in the UAE",
     heading: "Beverage ingredients manufacturer in the UAE",
     strong: ["manufacturer in the UAE"],
-    text: "We make drink bases, purées, sauces and Cold Foam in our own UAE factory. For cafés, chains, hotels and distributors.",
+    text: "We make drink bases, purées, sauces and Cold Foam in our own UAE factory and ship them worldwide, to cafés, chains and distributors.",
     fact: "A matcha latte in 30 seconds: 20 g of base and 200 ml of milk.",
   },
   cold: {

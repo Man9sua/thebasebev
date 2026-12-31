@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
+import { SITE_FACTS } from "../src/content/site-facts";
+import { MIXED_PALLET } from "../src/data/mixed-pallet";
 import { COUNTRY_SUPPLY, supplyRoute } from "../src/data/country-supply";
 
 test("every country supply page is a native route and in the route manifest", () => {
@@ -13,4 +15,8 @@ test("every country supply page is a native route and in the route manifest", ()
   }
   const listed = [...native].filter((route) => route.startsWith("/supply/"));
   assert.equal(listed.length, COUNTRY_SUPPLY.length);
+});
+
+test("the example mixed pallet fills exactly one pallet", () => {
+  assert.equal(MIXED_PALLET.reduce((sum, row) => sum + row.cartons, 0), SITE_FACTS.pallet.cartons);
 });

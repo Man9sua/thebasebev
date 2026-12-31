@@ -127,6 +127,8 @@ html :global(.tbb) .recipe p { margin: 4px 0 0 !important; color: var(--soft); f
 .own { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; overflow: hidden; border-radius: 24px; background: linear-gradient(135deg, var(--deep) 30%, var(--glow)); color: var(--ink); }
 .own > :first-child { padding: 48px clamp(24px, 4vw, 52px); }
 html :global(.tbb) .own .title { color: var(--ink); }
+/* The outline button takes the ink of the card: black on the dark brown of Chocolate could not be read. */
+html .page .own .glass { color: var(--ink) !important; border-color: var(--ink) !important; }
 html :global(.tbb) .own p { max-width: 460px; margin: 16px 0 28px !important; font-size: var(--ds-lead); line-height: 1.5 !important; }
 .blank { display: flex; align-self: end; justify-content: center; height: 356px; overflow: hidden; }
 .blank > div { position: relative; flex: none; align-self: flex-start; width: 262px; margin-top: 44px; }

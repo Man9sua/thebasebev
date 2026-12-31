@@ -204,7 +204,6 @@
   "Yes. Products are Halal, HACCP, ISO 22000 and BRCGS certified.": "نعم. منتجاتنا حاصلة على شهادات حلال وHACCP وISO 22000 وBRCGS.",
   "How much is delivery in the UAE?": "كم تكلفة التوصيل في الإمارات؟",
   "Do you deliver outside the UAE?": "هل توصلون خارج الإمارات؟",
-  "Online orders are delivered in the UAE only. In other countries you can buy from our distributors.": "نوصل الطلبات الإلكترونية داخل الإمارات فقط. في الدول الأخرى يمكنكم الشراء من موزّعينا.",
   "Before you order": "قبل أن تطلب",
   "See the products": "شاهد المنتجات",
   "Matcha": "ماتشا",
@@ -291,7 +290,6 @@
   "Ask us for a price on the rest.": "اسألنا عن سعر بقية النكهات.",
   "Arrives {date}": "يصل {date}",
   "Next-day UAE delivery, Monday to Saturday": "توصيل في اليوم التالي داخل الإمارات، من الاثنين إلى السبت",
-  "UAE price. Other countries order through a distributor": "السعر للإمارات. في الدول الأخرى يتم الطلب عبر الموزّع",
   "Flavour": "النكهة",
   "{price} per cup": "{price} للكوب",
   "Details": "التفاصيل",
@@ -328,7 +326,6 @@
   "Made in our own factory in the UAE. Certified to HACCP, ISO 22000, Halal and BRCGS.": "يُصنع في مصنعنا في الإمارات. شهادات HACCP وISO 22000 وحلال وBRCGS.",
   "Ask on WhatsApp": "اسأل عبر واتساب",
   "What is matcha?": "ما هي الماتشا؟",
-  "Free samples, own factory in the UAE.": "عينات مجانية ومصنع خاص في الإمارات.",
   "The Base Chocolate, 500 g pouch, and a glass of hot chocolate with marshmallows": "شوكولاتة The Base، عبوة 500 غ، وكوب شوكولاتة ساخنة مع مارشميلو",
   "Add milk, steam and serve. Hot or iced.": "أضف الحليب وبخّره وقدّمه. ساخناً أو مثلجاً.",
   "Ready in 40 seconds": "جاهز في 40 ثانية",
@@ -959,7 +956,6 @@
   "Where": "أين",
   "All seven emirates": "الإمارات السبع كلها",
   "Other countries": "الدول الأخرى",
-  "Order from your distributor": "اطلب من موزّعك",
   "Returns": "الإرجاع",
   "The pack is unopened and in its original condition.": "العبوة غير مفتوحة وبحالتها الأصلية.",
   "How to do it": "كيف تفعل ذلك",
@@ -1358,6 +1354,13 @@
   "Print recipe cards for your team": "اطبع بطاقات الوصفات لفريقك",
   "Barista guide": "دليل الباريستا",
   "What if a new drink does not sell?": "ماذا لو لم يُبَع المشروب الجديد؟",
-  "Drink not selling? Within 30 days of delivery we swap an unopened pack for another flavour of the same line. One swap per flavour, free: with your next order or delivered separately at our cost. UAE orders. Message us on WhatsApp with your order number and the flavour you want instead.": "المشروب لا يُباع؟ خلال 30 يومًا من التسليم نستبدل العبوة غير المفتوحة بنكهة أخرى من نفس الخط. للطلبات داخل الإمارات. راسلنا على واتساب برقم الطلب والنكهة التي تريدها بدلًا منها. استبدال واحد لكل نكهة، مجانًا: مع طلبك التالي أو بتوصيل منفصل على حسابنا."
+  "Drink not selling? Within 30 days of delivery we swap an unopened pack for another flavour of the same line. One swap per flavour, free: with your next order or delivered separately at our cost. UAE orders. Message us on WhatsApp with your order number and the flavour you want instead.": "المشروب لا يُباع؟ خلال 30 يومًا من التسليم نستبدل العبوة غير المفتوحة بنكهة أخرى من نفس الخط. للطلبات داخل الإمارات. راسلنا على واتساب برقم الطلب والنكهة التي تريدها بدلًا منها. استبدال واحد لكل نكهة، مجانًا: مع طلبك التالي أو بتوصيل منفصل على حسابنا.",
+  "Yes. We ship from the UAE worldwide, by air or on a mixed pallet. If we have a distributor in your country, you can also buy from them.": "نعم. نشحن من الإمارات إلى جميع أنحاء العالم، جواً أو على منصة مشكّلة. وإذا كان لدينا موزّع في بلدكم يمكنكم الشراء منه أيضاً.",
+  "UAE price. For other countries ask for a price with shipping": "السعر للإمارات. للدول الأخرى اطلبوا السعر مع الشحن",
+  "Free samples. We ship worldwide from our UAE factory.": "عينات مجانية. نشحن من مصنعنا في الإمارات إلى جميع أنحاء العالم.",
+  "We ship worldwide from the UAE": "نشحن من الإمارات إلى جميع أنحاء العالم",
+  "Send a small order by air, or fill one pallet with different flavours and ship it by sea. Tell us the country and we reply with a price including shipping.": "نرسل الطلب الصغير جواً، أو نجمع لكم نكهات مختلفة على منصة واحدة ونشحنها بحراً. أخبرونا بالدولة ونرسل لكم السعر مع الشحن.",
+  "Ask for a price with shipping": "اطلب السعر مع الشحن",
+  "By air or on a mixed pallet, from the UAE": "جواً أو على منصة مشكّلة، من الإمارات"
  }
 }

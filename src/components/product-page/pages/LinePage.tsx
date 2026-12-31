@@ -5,6 +5,7 @@ import { FaqAccordion, type FaqItem } from "@/components/site/FaqAccordion";
 import { Calendar, Clock, Cup, Leaf } from "@/components/site/Icons";
 import { TasteThree } from "@/components/shop/TasteThree";
 import { ProductAbout } from "@/components/site/ProductAbout";
+import { ShipsWorldwide } from "@/components/supply/ShipsWorldwide";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
 import { LINE_ARTICLES, LINE_SEARCH, type LineSearch } from "@/data/line-search";
@@ -43,7 +44,7 @@ const exVat = (t: Translator, text: string) => t("{text}, {vat}", { text, vat: t
 
 const pickerText = (t: Translator, portion: string): PickerText => ({
   amounts: Object.fromEntries(Object.entries(PACK_AMOUNT_TEXT).map(([key, value]) => [key, t(value)])) as typeof PACK_AMOUNT_TEXT,
-  arrives: t("Arrives {date}"), stock: t(SITE_FACTS.stockDelivery), elsewhere: t("UAE price. Other countries order through a distributor"),
+  arrives: t("Arrives {date}"), stock: t(SITE_FACTS.stockDelivery), elsewhere: t("UAE price. For other countries ask for a price with shipping"),
   abroad: t("Sold by our distributor in your country"), onRequest: t("Get price"), askPrice: t("Get price on WhatsApp"), sample: t("Get a free sample"),
   flavour: t("Flavour"), per: exVat(t, t(`{price} per ${portion}`)), details: t("Details"), packs: t("Number of packs"), less: t("One pack less"), more: t("One pack more"),
   add: t("Add to cart"), buy: t("Buy now"), distributor: t("Find your distributor"),
@@ -387,6 +388,8 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
           </figure>
         </section>
       )}
+
+      {!saudi && <ShipsWorldwide t={t} className={styles.section} titleClass={styles.title} textClass={cx(styles.sub, styles.wide)} />}
 
       <section className={styles.section} aria-labelledby="own-title">
         <div className={styles.own}>

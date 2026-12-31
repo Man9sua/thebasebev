@@ -136,7 +136,7 @@ export const SEGMENTS: readonly Segment[] = [
       { q: "Can we start with one outlet?", a: `Yes. ${SITE_FACTS.minimumOrder}, so a test does not need a contract or a large stock.` },
       { q: "Do the bases work in our vending and breakfast machines?", a: "The vending line is made for machines and mixes with hot water. Tell us the model and we test the dose with you." },
       { q: "Which certificates do you have?", a: `${SITE_FACTS.certificates.join(", ")}. Made in our own factory in the UAE.` },
-      { q: "Do you supply hotels outside the UAE?", a: `Yes, we supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
+      { q: "Do you supply hotels outside the UAE?", a: `Yes. ${SITE_FACTS.worldwide}. We supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
     ],
   },
   {
@@ -186,7 +186,7 @@ export const SEGMENTS: readonly Segment[] = [
       { ...SITE_FACTS.minimumOrderFaq, a: `${SITE_FACTS.minimumOrderFaq.a} ${delivery}.` },
       { q: "Does the cheese foam need cream cheese?", a: "No. The powder already has the cheese cream taste. Whisk it with cold milk and spoon it on top." },
       { q: "Can you make a flavour only for our shop?", a: `Yes. The lab develops a recipe for you. ${SITE_FACTS.newProductMinimum}.` },
-      { q: "Do you supply bubble tea shops outside the UAE?", a: `Yes, we supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
+      { q: "Do you supply bubble tea shops outside the UAE?", a: `Yes. ${SITE_FACTS.worldwide}. We supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
     ],
   },
   {
@@ -235,7 +235,7 @@ export const SEGMENTS: readonly Segment[] = [
       { q: "Do we need a blender or a coffee machine?", a: "Not for lemonades, iced tea, fruit tea and tea in sachets: water, ice and a spoon or shaker are enough. Frappes and milkshakes need a blender." },
       { q: "Are the drinks halal and free of alcohol?", a: `Yes. ${SITE_FACTS.certificates.join(", ")}. The cordial line is made for mocktails without alcohol.` },
       { q: "Can you make a drink for our cuisine?", a: `Yes. The lab develops a recipe for you. ${SITE_FACTS.newProductMinimum}.` },
-      { q: "Do you supply restaurants outside the UAE?", a: `Yes, we supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
+      { q: "Do you supply restaurants outside the UAE?", a: `Yes. ${SITE_FACTS.worldwide}. We supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
     ],
   },
   {
@@ -377,7 +377,7 @@ export const SEGMENTS: readonly Segment[] = [
       { q: "What is the minimum order for private label matcha?", a: "300 pouches per flavour, for our matcha and for a new flavour made only for you. In 100 g tins: from 3,000 tins." },
       { q: "What is the difference between pure matcha and a matcha latte base?", a: "Pure matcha is only tea and needs water and milk: 3 g, 40 ml water at 70°C and 170 ml milk. A latte base is mixed with milk only: 20 g and 200 ml." },
       { q: "Can you make a sugar free or no added sugar matcha?", a: "Yes. Matcha Pure has nothing added, and the matcha line has a no added sugar base." },
-      { q: "Do you ship private label matcha outside the UAE?", a: `Yes, we supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
+      { q: "Do you ship private label matcha outside the UAE?", a: `Yes. ${SITE_FACTS.worldwide}. We supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
     ],
   },
   {
@@ -424,7 +424,7 @@ export const SEGMENTS: readonly Segment[] = [
       { q: "How do I make karak from the premix?", a: "25 g of base and 150 ml milk, steamed or stirred. For a vending machine, 20 g of the vending base and 200 ml hot water." },
       { q: "Is there karak premix without added sugar?", a: "Yes. Karak and masala both come in a no added sugar version, with the same 25 g dose." },
       { q: "Can I sell karak premix under my own brand?", a: `Yes. Our karak in your pack from 300 pouches per flavour. A recipe made only for you: ${SITE_FACTS.newProductMinimumShort}.` },
-      { q: "Do you ship karak premix outside the UAE?", a: `Yes, we supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
+      { q: "Do you ship karak premix outside the UAE?", a: `Yes. ${SITE_FACTS.worldwide}. We supply ${SITE_FACTS.countriesLabel} and have ${SITE_FACTS.distributorCountriesLabel}.` },
     ],
   },
 ];

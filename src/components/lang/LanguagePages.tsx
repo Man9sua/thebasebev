@@ -2,6 +2,7 @@ import { lineRoute } from "@/lib/line-routes";
 import { ContactFields } from "@/components/forms/ContactFields";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { SiteLink } from "@/components/site/SiteLink";
+import { ShipsWorldwide } from "@/components/supply/ShipsWorldwide";
 import { SITE_FACTS } from "@/content/site-facts";
 import { getProduct } from "@/data/products";
 import { TRANSLATED_LINES } from "@/i18n/languages";
@@ -59,6 +60,7 @@ export function LanguageHome({ t }: PageProps) {
         <h2>{t("Made and packed by us, not resold")}</h2>
         <dl className={styles.numbers}>{HOME_NUMBERS.map((item) => <div key={item.value}><dt>{t(item.text)}</dt><dd>{item.value}</dd></div>)}</dl>
       </section>
+      <ShipsWorldwide t={t} className={styles.section} />
       <section className={styles.section}>
         <h2>{t("Who we work with")}</h2>
         <ul className={styles.business}>

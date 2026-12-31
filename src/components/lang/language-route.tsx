@@ -40,7 +40,7 @@ const lineOf = (route: string) => (LINE_PAGES[lineSlug(route)] ? lineSlug(route)
 function metadataFor(t: Translator, lang: TranslatedLanguage, route: string): Metadata {
   const line = lineOf(route);
   const [title, general] = line
-    ? [LINE_HERO[line].h1, `${t(LINE_PAGES[line].lead)} ${t("Free samples, own factory in the UAE.")}`]
+    ? [LINE_HERO[line].h1, `${t(LINE_PAGES[line].lead)} ${t("Free samples. We ship worldwide from our UAE factory.")}`]
     : [PAGE_META[route][0], t(PAGE_META[route][1])];
   // Arabic pages of the most searched lines have a title of their own.
   const own = lang === "ar" && line ? LINE_SEARCH_AR[line] : undefined;

@@ -109,7 +109,7 @@ const FAQ = [
   { q: "Can I try the products before ordering?", a: "Yes. Request free samples through the contact form, or book a tasting at our showroom in Al Quoz, Monday to Saturday, 9:00 to 18:00." },
   { q: "Do you make private label and custom drinks?", a: "Yes. Our R&D lab develops signature drinks for chains and private label products for brands, and our factory produces them." },
   { q: "How much is delivery in the UAE?", a: `${UAE_DELIVERY_FEE_LABEL} per order, free when the products come to ${UAE_FREE_DELIVERY_FROM_LABEL} or more. ${UAE_DELIVERY_TIMING}` },
-  { q: "Where do you supply?", a: `The Base supplies cafés, chains, hotels, retail and distributors in ${SITE_FACTS.countriesLabel} through ${SITE_FACTS.pointsOfSaleLabel}.` },
+  { q: "Where do you supply?", a: `The Base supplies cafés, chains, hotels, retail and distributors in ${SITE_FACTS.countriesLabel} through ${SITE_FACTS.pointsOfSaleLabel}. ${SITE_FACTS.worldwide}.` },
 ] as const;
 
 
@@ -218,6 +218,18 @@ export function HomePage({ market }: { market?: string | null } = {}) {
             {NUMBERS.map((item) => <li key={item.unit}><span className="v2-num">{item.value}<span className={styles.unit}>{item.unit}</span></span><span className="v2-cap">{item.caption}</span></li>)}
           </ul>
         </section>
+
+        {!distributor && (
+          <section className={styles.section} aria-labelledby="ship-title" data-reveal>
+            <div className={`${styles.showroom} ${styles.showroomCard}`}>
+              <div>
+                <h2 id="ship-title" className={styles.title}>We ship worldwide from the UAE</h2>
+                <p>Send a small order by air, or fill one pallet with different flavours. Tell us the country and we reply with a price including shipping.</p>
+              </div>
+              <SiteLink href="/worldwide-shipping" className="ds-btn-secondary">How we ship</SiteLink>
+            </div>
+          </section>
+        )}
 
         <section className={styles.section} aria-labelledby="business-title" data-reveal>
           <h2 id="business-title" className={styles.title}>Coffee shops, chains, hotels, distributors</h2>

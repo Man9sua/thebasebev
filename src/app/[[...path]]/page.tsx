@@ -30,6 +30,7 @@ import { ChainPlannerPage } from "@/components/business/ChainPlannerPage";
 import { ChainAuditPage } from "@/components/growth/ChainAuditPage";
 import { MenuClubPage } from "@/components/growth/MenuClubPage";
 import { CountrySupplyPage } from "@/components/supply/CountrySupplyPage";
+import { WorldwideShippingPage } from "@/components/supply/WorldwideShippingPage";
 import { COUNTRY_SUPPLY, supplyRoute } from "@/data/country-supply";
 import { MenuCheckPage } from "@/components/business/MenuCheckPage";
 import { MyMenuPage } from "@/components/business/MyMenuPage";
@@ -372,6 +373,7 @@ const CRUMB_NAMES: Record<string, string> = {
   "/chain-calculator": "Chain calculator",
   "/chain-audit": "Cost audit for chains",
   "/menu-club": "Menu of the month",
+  "/worldwide-shipping": "Worldwide shipping",
   ...Object.fromEntries(COUNTRY_SUPPLY.map((country) => [supplyRoute(country.slug), `Supply in ${country.name}`])),
   "/base-vs-syrup-vs-scratch": "Base, syrup or scratch",
   "/academy": "Academy",
@@ -551,6 +553,7 @@ const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/chain-calculator": { body: () => <ChainPlannerPage /> },
   "/chain-audit": { body: () => <ChainAuditPage /> },
   "/menu-club": { body: () => <MenuClubPage /> },
+  "/worldwide-shipping": { body: () => <WorldwideShippingPage /> },
   ...Object.fromEntries(COUNTRY_SUPPLY.map((country) => [supplyRoute(country.slug), { body: () => <CountrySupplyPage country={country} /> }])),
   "/downloads": { body: () => <DownloadsPage /> },
   "/barista-guide": { body: () => <BaristaGuidePage /> },
