@@ -10,7 +10,7 @@ description: Mocha frappe is a blended drink of frappe base, chocolate, espresso
 product: /frappe | Frappe powder
 links:
 - /blog/mocha-frappe-recipe | Mocha Frappe Recipe
-related: mocha, frappe-powder, chocolate-frappe
+related: mocha, chocolate-frappe
 ---
 
 Mocha frappe combines the two biggest café flavours in one blended drink. Build: vanilla or chocolate frappe base, one espresso shot, 15 g of chocolate sauce or 20 g of chocolate powder, milk and ice, blended until smooth.

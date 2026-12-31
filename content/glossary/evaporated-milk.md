@@ -10,7 +10,7 @@ description: Evaporated milk is milk with about 60 percent of its water removed,
 product: /karak-premix | Karak powder
 links:
 - /blog/karak-tea-recipe | Karak Tea Recipe
-related: condensed-milk, karak-tea, milk-powder
+related: condensed-milk, karak-chai, milk-powder
 ---
 
 Evaporated milk is concentrated by heat, which gives it a cooked, caramel note and a body between milk and cream. In the Gulf it is the milk of cafeteria karak and the classic partner of strong tea.

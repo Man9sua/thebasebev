@@ -10,7 +10,7 @@ description: A co-packer is a factory that manufactures and packs a product for 
 product: /private-labeling | Private label drink powder
 links:
 - /blog/private-label-drink-powder-cafe-chains | Private Label Drink Powder: How It Works for Café Chains
-related: contract-manufacturing, private-label-drinks, oem
+related: contract-manufacturing, oem
 ---
 
 Co-packing lets a brand launch without a factory and lets a factory fill spare capacity. The brand gives the recipe or asks the co-packer's lab to build one; the co-packer sources, mixes, packs and ships to specification.

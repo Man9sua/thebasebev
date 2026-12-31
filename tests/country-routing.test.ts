@@ -12,6 +12,7 @@ import { publicPath } from "../src/lib/site-paths";
 import { marketContacts } from "../src/lib/market-contacts";
 import { toTildaLeadPayload } from "../src/lib/lead-forms";
 import { CONTENT_SECURITY_POLICY_REPORT_ONLY } from "../src/lib/content-security-policy";
+import retiredRoutes from "../src/data/retired-routes.json";
 import retiredRedirects from "../src/data/legacy-route-redirects.json";
 import publicRoutes from "../src/data/public-route-paths.json";
 import blogContent from "../src/data/blog-content.json";
@@ -546,5 +547,20 @@ test("every article we store under /tpost answers there with one redirect to its
     const response = await worker.fetch(new Request(`https://www.thebasebev.com${path}`), environment, {});
     assert.equal(response.status, 301, path);
     assert.match(response.headers.get("location") ?? "", /^https:\/\/thebasebev\.com\/ae\/(?:blog|recipes)\//, path);
+  }
+});
+
+test("a glossary term that doubled a product page leads there in one step", async () => {
+  const worker = workerForTest();
+  const environment: WorkerEnvironment = { APP_ENV: "staging", ASSETS: { async fetch() { throw new Error("a removed term must not be served as a page"); } } };
+  const doubles = Object.entries(retiredRoutes as Record<string, string>).filter(([from]) => from.startsWith("/glossary/"));
+  assert.equal(doubles.length, 20);
+  for (const [from, to] of doubles) {
+    assert.ok(!(publicRoutes as string[]).includes(from), `${from} is still a page`);
+    for (const address of [from, `/ae${from}`]) {
+      const response = await worker.fetch(new Request(`https://thebasebev.com${address}`), environment, {});
+      assert.equal(response.status, 301, address);
+      assert.equal(response.headers.get("location"), `https://thebasebev.com/ae${to}`, address);
+    }
   }
 });

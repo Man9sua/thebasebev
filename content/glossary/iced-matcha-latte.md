@@ -11,7 +11,7 @@ product: /matcha | Matcha powder
 links:
 - /blog/iced-matcha-latte-recipe | Iced Matcha Latte Recipe
 - /blog/layered-iced-matcha-latte-cafes | Layered Iced Matcha Latte: How Cafés Build the Two Tone Pour
-related: matcha-latte, matcha-powder, ice-melt
+related: matcha-latte, ice-melt
 ---
 
 Iced matcha latte is the summer form of the matcha latte. With pure matcha: 4 g whisked in 30 ml of water at 70 to 80 °C, then 200 ml of cold milk and 150 g of ice. With a matcha latte base: 20 g shaken with 200 ml of cold milk, poured over ice.

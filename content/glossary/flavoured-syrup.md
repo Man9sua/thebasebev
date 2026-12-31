@@ -10,7 +10,7 @@ description: A flavoured syrup is sugar syrup with a flavour and often a colour,
 product: /sugar-syrup | Sugar syrup powder
 links:
 - /blog/powder-premix-vs-syrup-for-cafes | Powder Premix or Syrup: What Should a Café Buy?
-related: sugar-syrup, vanilla-syrup, premix
+related: vanilla-syrup, premix
 ---
 
 Flavoured syrups are the quick way to add vanilla, caramel or hazelnut to a drink: one pump is about 8 to 10 ml. They add sweetness and flavour but no body, so an iced drink built on syrup alone tastes thin.

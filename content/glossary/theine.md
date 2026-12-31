@@ -10,7 +10,7 @@ description: Theine is caffeine by another name: the same molecule found in tea 
 product: /tea | Tea powder and tea bags
 links:
 - /blog/what-is-matcha | What Is Matcha: Taste, Grades and Dose
-related: l-theanine, matcha-powder, black-tea
+related: l-theanine, black-tea
 ---
 
 Theine and caffeine are chemically identical. The old name survives because tea's caffeine was isolated separately in 1827. What differs is the dose per cup and the company it keeps: tea delivers less caffeine, alongside theanine and tannins, so it feels slower.

@@ -11,7 +11,7 @@ product: /matcha | Matcha powder
 links:
 - /blog/drink-powder-shelf-life-expiry-dates | Drink Powder Shelf Life: How Cafés Check Expiry Dates
 - /blog/store-drink-powders-uae-heat-humidity | How to Store Drink Powders in UAE Heat and Humidity
-related: matcha-powder, ambient-storage, oxidation
+related: ambient-storage, oxidation
 ---
 
 Matcha oxidises fast because it is milled so fine. Sealed, in a tin or a nitrogen flushed pouch, it holds for 6 to 12 months. Open, it loses colour and aroma within weeks, faster on a hot bar.

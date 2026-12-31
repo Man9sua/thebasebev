@@ -10,7 +10,7 @@ description: Ginger karak is karak tea boiled with fresh or dried ginger.
 product: /karak-premix | Karak powder
 links:
 - /blog/karak-ginger-chai-latte-recipe | Karak Ginger Chai Latte Recipe
-related: karak-tea, masala-chai, chai-latte
+related: karak-chai, masala-chai, chai-latte
 ---
 
 Ginger karak adds fresh or dried ginger to the cardamom tea. Fresh ginger gives a sharp heat; dried ginger a warmer, rounder one. Both work against the sweetness of the milk and sugar.

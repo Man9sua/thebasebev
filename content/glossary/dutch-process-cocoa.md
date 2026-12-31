@@ -10,7 +10,7 @@ description: Dutch process cocoa is cocoa treated with an alkali to lower its ac
 product: /chocolate | Hot chocolate powder
 links:
 - /blog/hot-chocolate-vs-cocoa-vs-drinking-chocolate | Hot Chocolate vs Cocoa vs Drinking Chocolate: A Café Guide
-related: cocoa-powder, chocolate-powder, dispersibility
+related: cocoa-powder, dispersibility
 ---
 
 Alkalising neutralises the natural acids of the cocoa bean. The powder turns from reddish brown to deep brown or almost black, the sharp notes soften and the particles wet more easily in milk.

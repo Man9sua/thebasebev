@@ -11,7 +11,7 @@ product: /puree | Fruit purée
 links:
 - /blog/coconut-drinks-for-cafes-builds | Coconut Drinks for Cafés: Doses and 4 Builds
 - /blog/coconut-hot-chocolate-recipe | Coconut Hot Chocolate Recipe
-related: fruit-puree, dairy-free-drinks
+related: dairy-free-drinks
 ---
 
 Coconut purée gives the fat and the taste of coconut without opening a can of coconut milk per drink. It thickens a mocktail, rounds a fruit smoothie and makes a plant based shake creamy.

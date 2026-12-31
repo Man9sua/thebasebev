@@ -10,7 +10,7 @@ description: Roasted tea is green or oolong tea heated after drying until it bro
 product: /tea | Tea powder and tea bags
 links:
 - /blog/hojicha-latte-recipe | Hojicha Latte Recipe
-related: hojicha-powder, genmaicha, tea-powder
+related: hojicha, genmaicha
 ---
 
 Roasting is a second firing of finished tea. It caramelises sugars in the leaf, lowers astringency and gives a brown liquor that drinks well with milk. Hojicha is roasted green tea; genmaicha is green tea with roasted rice.

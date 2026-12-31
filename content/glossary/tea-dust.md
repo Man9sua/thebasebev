@@ -10,7 +10,7 @@ description: Tea dust is the smallest grade of black tea, left after sorting.
 product: /karak-premix | Karak powder
 links:
 - /blog/the-karak-tea-profit-playbook | The Karak Tea Profit Playbook
-related: ctc-tea, black-tea, karak-tea
+related: ctc-tea, black-tea, karak-chai
 ---
 
 Dust and fannings are the fine particles of CTC tea. Small size means fast extraction: colour and strength in seconds, exactly what a boiled karak needs. Whole leaf grades cannot keep up with milk and sugar.

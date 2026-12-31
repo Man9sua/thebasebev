@@ -11,7 +11,7 @@ product: /chocolate | Hot chocolate powder
 links:
 - /blog/white-hot-chocolate-recipe | White Hot Chocolate Recipe
 - /blog/strawberry-hot-chocolate-recipe | Strawberry Hot Chocolate Recipe for Cafés
-related: hot-chocolate, white-chocolate-sauce
+related: hot-chocolate
 ---
 
 White chocolate has no cocoa solids, only cocoa butter, sugar, milk and vanilla. In a drink that gives a pale, creamy, vanilla led cup that pairs with fruit, matcha and spices.

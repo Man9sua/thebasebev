@@ -10,7 +10,7 @@ description: Strawberry milkshake is the best selling fruit shake: strawberry mi
 product: /milkshake | Milkshake powder
 links:
 - /blog/strawberry-milkshake-recipe | Strawberry Milkshake Recipe
-related: milkshake, fruit-puree, strawberry-puree
+related: milkshake, strawberry-puree
 ---
 
 Strawberry is the first fruit shake every menu carries. From a strawberry milkshake base the shake is base, milk and a little ice; from a vanilla base, add 30 g of strawberry purée for real fruit pieces.

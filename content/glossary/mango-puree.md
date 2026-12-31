@@ -10,7 +10,7 @@ description: Mango purée is pulped Alphonso or Kesar mango, thick and sweet, th
 product: /puree | Fruit purée
 links:
 - /blog/fruit-lattes-for-cafes-balance-builds | Fruit Lattes for Cafés: How to Balance Fruit and Espresso
-related: fruit-puree, smoothie-mix, lassi
+related: smoothie-mix, lassi
 ---
 
 Mango is the fruit of the Gulf summer menu. Purée gives the same ripe taste in every month and every cup; fresh mango varies by week and needs cutting.

@@ -10,7 +10,7 @@ description: L-theanine is an amino acid in tea leaf, highest in shaded matcha.
 product: /matcha | Matcha powder
 links:
 - /blog/what-is-matcha | What Is Matcha: Taste, Grades and Dose
-related: matcha-powder, matcha-grade, umami
+related: matcha-grade, umami
 ---
 
 L-theanine builds up in tea leaves kept in shade, which is why matcha is shaded for weeks before harvest. It tastes savoury and sweet, the umami in good matcha, and it is the reason people describe matcha energy as steady.

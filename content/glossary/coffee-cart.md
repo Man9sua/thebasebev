@@ -10,7 +10,7 @@ description: A coffee cart is a mobile counter for events, offices and markets: 
 product: /for-coffee-shops | Drink bases for coffee shops
 links:
 - /blog/event-drink-catering-price-per-guest | Event Drink Catering for Cafés: How to Plan and Price per Guest
-related: coffee-kiosk, event-catering, karak-powder
+related: coffee-kiosk, event-catering
 ---
 
 A cart runs on what fits in boxes: beans, milk in a cooler, a few pouches of bases, cups. Drinks that need only hot water or milk and a dose (karak, chai, hot chocolate) suit it; frappes and purées do not.

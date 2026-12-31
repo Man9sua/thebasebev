@@ -11,7 +11,7 @@ product: /frappe | Frappe powder
 links:
 - /blog/frappe-separating-or-watery-fixes | Frappe Separating or Watery: 4 Fixes for Cafés
 - /blog/frappe-cost-per-cup-base-vs-scratch | Frappe Cost per Cup: Base vs Built From Scratch
-related: frappe-powder, frappe-separation, blender
+related: frappe-separation, blender
 ---
 
 Blending turns ice into part of the drink's body. Without a frappe base or thickener the crushed ice separates from the milk within minutes. Blend 20 to 30 seconds, until the sound changes and no ice is heard.

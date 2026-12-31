@@ -3,8 +3,8 @@
     "listingUrl": "https://thebasebev.com/resources/glossary",
     "feedUid": "439083905811",
     "feedRecordId": "2427859931",
-    "total": 434,
-    "generatedTotal": 334
+    "total": 414,
+    "generatedTotal": 314
   },
   "entries": [
     {
@@ -8574,50 +8574,6 @@
       "volume": 0
     },
     {
-      "uid": "tgc9e3e268",
-      "path": "/tpost/tgc9e3e268-beverage-manufacturer",
-      "sourceUrl": "https://thebasebev.com/glossary/beverage-manufacturer",
-      "title": "Beverage Manufacturer",
-      "category": "business",
-      "published": "2026-12-31",
-      "excerpt": "A beverage manufacturer makes drinks or drink ingredients at a factory: ready to drink bottles, concentrates, or dry bases like ours. The Base is a manufacturer of drink ingredients in Dubai.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Manufacturers differ by what leaves the factory. RTD makers ship liquid in cans and bottles; ingredient makers ship bases, purées, sauces and powders that a café turns into the drink. The second group sells to HoReCa and to brands under private label."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Our factory in the UAE makes 600+ flavours across 24 lines, certified Halal, HACCP, ISO 22000 and BRCGS, for 5,000+ points of sale in 26 countries."
-            }
-          ]
-        }
-      ],
-      "bodyText": "Manufacturers differ by what leaves the factory. RTD makers ship liquid in cans and bottles; ingredient makers ship bases, purées, sauces and powders that a café turns into the drink. The second group sells to HoReCa and to brands under private label.\n\nOur factory in the UAE makes 600+ flavours across 24 lines, certified Halal, HACCP, ISO 22000 and BRCGS, for 5,000+ points of sale in 26 countries.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "ae043e83defd4783dbdb4cd985da790e5f675a90df4ba666509fb22cbaee0731",
-      "seo": {
-        "title": "Beverage Manufacturer: What It Is and How Cafés Use It | The Base",
-        "description": "A beverage manufacturer makes drinks or drink ingredients at a factory: ready to drink bottles, concentrates, or dry bases like ours.",
-        "canonical": "https://thebasebev.com/glossary/beverage-manufacturer",
-        "openGraphTitle": "Beverage Manufacturer: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "A beverage manufacturer makes drinks or drink ingredients at a factory: ready to drink bottles, concentrates, or dry bases like ours.",
-        "sourceTitle": "Beverage Manufacturer"
-      },
-      "keyword": "beverage manufacturer",
-      "volume": 260
-    },
-    {
       "uid": "tgf37059a3",
       "path": "/tpost/tgf37059a3-bitterness",
       "sourceUrl": "https://thebasebev.com/glossary/bitterness",
@@ -9806,50 +9762,6 @@
       "volume": 30
     },
     {
-      "uid": "tgdf5ae90b",
-      "path": "/tpost/tgdf5ae90b-chai-latte-powder",
-      "sourceUrl": "https://thebasebev.com/glossary/chai-latte-powder",
-      "title": "Chai Latte Powder",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Chai latte powder is a dry base of black tea, spices, milk solids and sweetness. 25 g with 150 ml of hot milk or water makes a chai latte in 40 seconds.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Chai latte powder puts tea, cardamom and the other spices, milk solids and sugar into one dose. The barista steams it with milk like a latte, so a chai takes the same 40 seconds as a cappuccino."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "The dose for an 8 oz cup is 25 g with 150 ml of milk or water; a 500 g pouch makes 20 cups. Karak and masala are the same pouch with a different spice balance."
-            }
-          ]
-        }
-      ],
-      "bodyText": "Chai latte powder puts tea, cardamom and the other spices, milk solids and sugar into one dose. The barista steams it with milk like a latte, so a chai takes the same 40 seconds as a cappuccino.\n\nThe dose for an 8 oz cup is 25 g with 150 ml of milk or water; a 500 g pouch makes 20 cups. Karak and masala are the same pouch with a different spice balance.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "04ab5b581f828691306c469859ea09685834b5b13c8c1a7f7dce1d7f22c625ee",
-      "seo": {
-        "title": "Chai Latte Powder: What It Is and How Cafés Use It | The Base",
-        "description": "Chai latte powder is a dry base of black tea, spices, milk solids and sweetness.",
-        "canonical": "https://thebasebev.com/glossary/chai-latte-powder",
-        "openGraphTitle": "Chai Latte Powder: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Chai latte powder is a dry base of black tea, spices, milk solids and sweetness.",
-        "sourceTitle": "Chai Latte Powder"
-      },
-      "keyword": "chai latte powder",
-      "volume": 30
-    },
-    {
       "uid": "tg81aa82ea",
       "path": "/tpost/tg81aa82ea-chai-spices",
       "sourceUrl": "https://thebasebev.com/glossary/chai-spices",
@@ -10024,50 +9936,6 @@
       },
       "keyword": "chocolate frappe",
       "volume": 0
-    },
-    {
-      "uid": "tg80bdb797",
-      "path": "/tpost/tg80bdb797-chocolate-powder",
-      "sourceUrl": "https://thebasebev.com/glossary/chocolate-powder",
-      "title": "Chocolate Powder",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Chocolate powder is a drink base of cocoa, sugar and milk solids made to dissolve in hot milk. Cocoa powder is the raw ingredient; chocolate powder is the finished dose.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Chocolate powder and cocoa powder are not the same product. Cocoa powder is ground cocoa solids, bitter and unsweetened. Chocolate powder is a blend of cocoa, sugar, milk solids and sometimes real chocolate, built to make a drink at a fixed dose."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "For a hot chocolate the dose is 35 g of chocolate powder with 200 ml of milk steamed to 65 °C; a 500 g pouch makes 14 cups. The no added sugar version is more concentrated: 10 g per 200 ml."
-            }
-          ]
-        }
-      ],
-      "bodyText": "Chocolate powder and cocoa powder are not the same product. Cocoa powder is ground cocoa solids, bitter and unsweetened. Chocolate powder is a blend of cocoa, sugar, milk solids and sometimes real chocolate, built to make a drink at a fixed dose.\n\nFor a hot chocolate the dose is 35 g of chocolate powder with 200 ml of milk steamed to 65 °C; a 500 g pouch makes 14 cups. The no added sugar version is more concentrated: 10 g per 200 ml.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "10f5db1a2879700f1f437c9e11fc468c2f91eac746fc14f1370a9f601c9ba856",
-      "seo": {
-        "title": "Chocolate Powder: What It Is and How Cafés Use It | The Base",
-        "description": "Chocolate powder is a drink base of cocoa, sugar and milk solids made to dissolve in hot milk.",
-        "canonical": "https://thebasebev.com/glossary/chocolate-powder",
-        "openGraphTitle": "Chocolate Powder: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Chocolate powder is a drink base of cocoa, sugar and milk solids made to dissolve in hot milk.",
-        "sourceTitle": "Chocolate Powder"
-      },
-      "keyword": "chocolate powder",
-      "volume": 880
     },
     {
       "uid": "tg1193c4c3",
@@ -10684,50 +10552,6 @@
       },
       "keyword": "cold brew ratio",
       "volume": 0
-    },
-    {
-      "uid": "tga1286c29",
-      "path": "/tpost/tga1286c29-cold-foam-powder",
-      "sourceUrl": "https://thebasebev.com/glossary/cold-foam-powder",
-      "title": "Cold Foam Powder",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Cold foam powder is a dry base of milk proteins, sweetness and a stabiliser that whips cold milk into a stable foam: 50 g per 250 ml of milk, 6 crowns per batch, 60 per 500 g.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "The powder supplies what cold milk lacks for a stable foam: extra protein and a stabiliser. Whisked into cold milk with a frother or a whipper, it gives a thick foam in under a minute that does not collapse into the drink."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Flavoured versions (vanilla, salted caramel, cheese cream, pistachio) make the crown itself a flavour, so one iced latte base gives a dozen menu names."
-            }
-          ]
-        }
-      ],
-      "bodyText": "The powder supplies what cold milk lacks for a stable foam: extra protein and a stabiliser. Whisked into cold milk with a frother or a whipper, it gives a thick foam in under a minute that does not collapse into the drink.\n\nFlavoured versions (vanilla, salted caramel, cheese cream, pistachio) make the crown itself a flavour, so one iced latte base gives a dozen menu names.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "b2f6e6a9f3adfab932da9d0b105493d56387e7835e2339887ce52675c20091d6",
-      "seo": {
-        "title": "Cold Foam Powder: What It Is and How Cafés Use It | The Base",
-        "description": "Cold foam powder is a dry base of milk proteins, sweetness and a stabiliser that whips cold milk into a stable foam: 50 g per 250 ml of milk, 6 crowns.",
-        "canonical": "https://thebasebev.com/glossary/cold-foam-powder",
-        "openGraphTitle": "Cold Foam Powder: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Cold foam powder is a dry base of milk proteins, sweetness and a stabiliser that whips cold milk into a stable foam: 50 g per 250 ml of milk, 6 crowns.",
-        "sourceTitle": "Cold Foam Powder"
-      },
-      "keyword": "coffee toppings powder",
-      "volume": 30
     },
     {
       "uid": "tgd7f95e5f",
@@ -13590,50 +13414,6 @@
       "volume": 0
     },
     {
-      "uid": "tg668d303e",
-      "path": "/tpost/tg668d303e-frappe-powder",
-      "sourceUrl": "https://thebasebev.com/glossary/frappe-powder",
-      "title": "Frappe Powder",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Frappe powder is a dry base that holds a blended ice drink together: it carries the sweetness, the milk body and the stabiliser so the frappe does not split.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "A frappe is milk, ice and flavour blended smooth. Without a base the ice and the milk separate within two minutes. Frappe powder brings the stabiliser, the sweetness and the milk solids in one dose, so the drink stays thick to the last sip."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Dose follows the cup: the pack gives grams of base per 100 g of ice and millilitres of milk. Blend for 20 to 30 seconds until no ice is heard."
-            }
-          ]
-        }
-      ],
-      "bodyText": "A frappe is milk, ice and flavour blended smooth. Without a base the ice and the milk separate within two minutes. Frappe powder brings the stabiliser, the sweetness and the milk solids in one dose, so the drink stays thick to the last sip.\n\nDose follows the cup: the pack gives grams of base per 100 g of ice and millilitres of milk. Blend for 20 to 30 seconds until no ice is heard.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "3817f3ed5f87eb5cb13edf574d3d9d8d30b1dfa4a84eb796b88c41d295755cb6",
-      "seo": {
-        "title": "Frappe Powder: What It Is and How Cafés Use It | The Base",
-        "description": "Frappe powder is a dry base that holds a blended ice drink together: it carries the sweetness, the milk body and the stabiliser so the frappe does not.",
-        "canonical": "https://thebasebev.com/glossary/frappe-powder",
-        "openGraphTitle": "Frappe Powder: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Frappe powder is a dry base that holds a blended ice drink together: it carries the sweetness, the milk body and the stabiliser so the frappe does not.",
-        "sourceTitle": "Frappe Powder"
-      },
-      "keyword": "frappe powder",
-      "volume": 0
-    },
-    {
       "uid": "tg07984f20",
       "path": "/tpost/tg07984f20-frappe-separation",
       "sourceUrl": "https://thebasebev.com/glossary/frappe-separation",
@@ -13808,50 +13588,6 @@
       },
       "keyword": "freight forwarder",
       "volume": 0
-    },
-    {
-      "uid": "tg77cbe7c9",
-      "path": "/tpost/tg77cbe7c9-fruit-puree",
-      "sourceUrl": "https://thebasebev.com/glossary/fruit-puree",
-      "title": "Fruit Purée",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Fruit purée is fruit pulped and pasteurised, with or without sugar, used in smoothies, lemonades, iced teas and fruit lattes. It brings real fruit pieces that syrup cannot.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Purée is the real fruit layer of a drink: mango, strawberry, passion fruit, coconut. A spoon at the bottom of a glass, a swirl through a milkshake or 30 g shaken into an iced tea gives the texture and the seeds that signal fresh fruit."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Once open it is a chilled product with a short life, so most bars run two or three purées and build the rest on bases and syrups."
-            }
-          ]
-        }
-      ],
-      "bodyText": "Purée is the real fruit layer of a drink: mango, strawberry, passion fruit, coconut. A spoon at the bottom of a glass, a swirl through a milkshake or 30 g shaken into an iced tea gives the texture and the seeds that signal fresh fruit.\n\nOnce open it is a chilled product with a short life, so most bars run two or three purées and build the rest on bases and syrups.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "f6d51407ec1783eae276e4dc94e3cb80a7461bd47496075a0cfe39f4976ab6f7",
-      "seo": {
-        "title": "Fruit Purée: What It Is and How Cafés Use It | The Base",
-        "description": "Fruit purée is fruit pulped and pasteurised, with or without sugar, used in smoothies, lemonades, iced teas and fruit lattes.",
-        "canonical": "https://thebasebev.com/glossary/fruit-puree",
-        "openGraphTitle": "Fruit Purée: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Fruit purée is fruit pulped and pasteurised, with or without sugar, used in smoothies, lemonades, iced teas and fruit lattes.",
-        "sourceTitle": "Fruit Purée"
-      },
-      "keyword": "fruit puree",
-      "volume": 90
     },
     {
       "uid": "tg33909678",
@@ -14514,50 +14250,6 @@
       "volume": 0
     },
     {
-      "uid": "tgc783e3bc",
-      "path": "/tpost/tgc783e3bc-hojicha-powder",
-      "sourceUrl": "https://thebasebev.com/glossary/hojicha-powder",
-      "title": "Hojicha Powder",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Hojicha powder is roasted Japanese green tea milled fine. Roasting turns it brown and nutty with very little caffeine, so it suits evening and dessert drinks.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Hojicha is bancha or sencha roasted over high heat until the leaf turns reddish brown. Roasting removes most of the bitterness and much of the caffeine and leaves a toasty, caramel like taste. The powdered form is used like matcha."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Dose it like pure matcha, 3 g hot or 4 g iced, whisked in a little hot water before the milk. It pairs well with brown sugar, banana and cold foam."
-            }
-          ]
-        }
-      ],
-      "bodyText": "Hojicha is bancha or sencha roasted over high heat until the leaf turns reddish brown. Roasting removes most of the bitterness and much of the caffeine and leaves a toasty, caramel like taste. The powdered form is used like matcha.\n\nDose it like pure matcha, 3 g hot or 4 g iced, whisked in a little hot water before the milk. It pairs well with brown sugar, banana and cold foam.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "8015de58ae9d7d016458171140a179af29bdd9447b175bd6d6ba3cb397c3af4f",
-      "seo": {
-        "title": "Hojicha Powder: What It Is and How Cafés Use It | The Base",
-        "description": "Hojicha powder is roasted Japanese green tea milled fine.",
-        "canonical": "https://thebasebev.com/glossary/hojicha-powder",
-        "openGraphTitle": "Hojicha Powder: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Hojicha powder is roasted Japanese green tea milled fine.",
-        "sourceTitle": "Hojicha Powder"
-      },
-      "keyword": "hojicha",
-      "volume": 1000
-    },
-    {
       "uid": "tg89ce9d73",
       "path": "/tpost/tg89ce9d73-hold-time",
       "sourceUrl": "https://thebasebev.com/glossary/hold-time",
@@ -14644,50 +14336,6 @@
       },
       "keyword": "horeca",
       "volume": 1300
-    },
-    {
-      "uid": "tg8a2f56ef",
-      "path": "/tpost/tg8a2f56ef-hot-chocolate-powder",
-      "sourceUrl": "https://thebasebev.com/glossary/hot-chocolate-powder",
-      "title": "Hot Chocolate Powder",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Hot chocolate powder is a complete drink base: 35 g steamed with 200 ml of milk to 65 °C makes one 8 oz hot chocolate, 14 cups from a 500 g pouch.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Hot chocolate powder carries the cocoa, the sweetness and the body in one dose, so the drink is made like a latte: milk in the pitcher, powder on top, steam to 65 °C and pour."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "The flagship on our bar is Chocolate No Added Sugar, dosed 10 g per 200 ml because it is more concentrated. Compare chocolate powders per cup, never per kilo."
-            }
-          ]
-        }
-      ],
-      "bodyText": "Hot chocolate powder carries the cocoa, the sweetness and the body in one dose, so the drink is made like a latte: milk in the pitcher, powder on top, steam to 65 °C and pour.\n\nThe flagship on our bar is Chocolate No Added Sugar, dosed 10 g per 200 ml because it is more concentrated. Compare chocolate powders per cup, never per kilo.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "250d19e2b59bb43ee89994e7478aef5a0b3c257cc391207a57526afa41df615c",
-      "seo": {
-        "title": "Hot Chocolate Powder: What It Is and How Cafés Use It | The Base",
-        "description": "Hot chocolate powder is a complete drink base: 35 g steamed with 200 ml of milk to 65 °C makes one 8 oz hot chocolate, 14 cups from a 500 g pouch.",
-        "canonical": "https://thebasebev.com/glossary/hot-chocolate-powder",
-        "openGraphTitle": "Hot Chocolate Powder: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Hot chocolate powder is a complete drink base: 35 g steamed with 200 ml of milk to 65 °C makes one 8 oz hot chocolate, 14 cups from a 500 g pouch.",
-        "sourceTitle": "Hot Chocolate Powder"
-      },
-      "keyword": "hot chocolate powder",
-      "volume": 880
     },
     {
       "uid": "tg4402366a",
@@ -15086,50 +14734,6 @@
       "volume": 260
     },
     {
-      "uid": "tg65131902",
-      "path": "/tpost/tg65131902-iced-tea-powder",
-      "sourceUrl": "https://thebasebev.com/glossary/iced-tea-powder",
-      "title": "Iced Tea Powder",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Iced tea powder is a dry mix of instant tea, flavour and sweetness that makes a glass of iced tea in seconds: 20 g with 150 ml of water and 150 g of ice.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Iced tea powder lets a café serve iced tea without brewing, cooling and holding tea overnight. The dose for a 12 oz glass is 20 g of base, 150 ml of water and 150 g of ice, shaken or stirred until clear."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Because the base is dry, nothing is brewed in advance and nothing is thrown away at closing. A 500 g pouch at 20 g makes 25 glasses, which is how the cost per glass is worked out."
-            }
-          ]
-        }
-      ],
-      "bodyText": "Iced tea powder lets a café serve iced tea without brewing, cooling and holding tea overnight. The dose for a 12 oz glass is 20 g of base, 150 ml of water and 150 g of ice, shaken or stirred until clear.\n\nBecause the base is dry, nothing is brewed in advance and nothing is thrown away at closing. A 500 g pouch at 20 g makes 25 glasses, which is how the cost per glass is worked out.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "38003930fe00cbd69d76af11d99b084fd65a0bf7a52bcf24ae4417b2292953d8",
-      "seo": {
-        "title": "Iced Tea Powder: What It Is and How Cafés Use It | The Base",
-        "description": "Iced tea powder is a dry mix of instant tea, flavour and sweetness that makes a glass of iced tea in seconds: 20 g with 150 ml of water and 150 g of ice.",
-        "canonical": "https://thebasebev.com/glossary/iced-tea-powder",
-        "openGraphTitle": "Iced Tea Powder: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Iced tea powder is a dry mix of instant tea, flavour and sweetness that makes a glass of iced tea in seconds: 20 g with 150 ml of water and 150 g of ice.",
-        "sourceTitle": "Iced Tea Powder"
-      },
-      "keyword": "ice tea powder",
-      "volume": 140
-    },
-    {
       "uid": "tg2751c881",
       "path": "/tpost/tg2751c881-import-documents",
       "sourceUrl": "https://thebasebev.com/glossary/import-documents",
@@ -15218,50 +14822,6 @@
       "volume": 0
     },
     {
-      "uid": "tgc251b482",
-      "path": "/tpost/tgc251b482-instant-tea-powder",
-      "sourceUrl": "https://thebasebev.com/glossary/instant-tea-powder",
-      "title": "Instant Tea Powder",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Instant tea powder is brewed tea concentrated and spray dried into soluble granules. It dissolves in hot or cold water with no steeping and no leaves.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Instant tea powder is made by brewing tea at scale, concentrating the liquor and drying it to a powder. It dissolves fully, which makes it the base of iced tea mixes, karak mixes and vending drinks."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "The quality difference between brands is in the tea used and how much flavour survives drying. Taste it the way you will serve it: cold, with ice, at the pack dose."
-            }
-          ]
-        }
-      ],
-      "bodyText": "Instant tea powder is made by brewing tea at scale, concentrating the liquor and drying it to a powder. It dissolves fully, which makes it the base of iced tea mixes, karak mixes and vending drinks.\n\nThe quality difference between brands is in the tea used and how much flavour survives drying. Taste it the way you will serve it: cold, with ice, at the pack dose.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "957548a7a997ec71e09647565a0f9eef7829ade2594bfbb29b5e0168749ed859",
-      "seo": {
-        "title": "Instant Tea Powder: What It Is and How Cafés Use It | The Base",
-        "description": "Instant tea powder is brewed tea concentrated and spray dried into soluble granules.",
-        "canonical": "https://thebasebev.com/glossary/instant-tea-powder",
-        "openGraphTitle": "Instant Tea Powder: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Instant tea powder is brewed tea concentrated and spray dried into soluble granules.",
-        "sourceTitle": "Instant Tea Powder"
-      },
-      "keyword": "instant tea powder",
-      "volume": 30
-    },
-    {
       "uid": "tgb4f81f19",
       "path": "/tpost/tgb4f81f19-jasmine-tea",
       "sourceUrl": "https://thebasebev.com/glossary/jasmine-tea",
@@ -15304,94 +14864,6 @@
       },
       "keyword": "jasmine tea",
       "volume": 0
-    },
-    {
-      "uid": "tgd89d96e0",
-      "path": "/tpost/tgd89d96e0-karak-powder",
-      "sourceUrl": "https://thebasebev.com/glossary/karak-powder",
-      "title": "Karak Powder",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Karak powder is a dry base of tea extract, milk powder, sugar and cardamom. 25 g with 150 ml of hot water or milk gives one cup of karak in 40 seconds.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Karak powder replaces the boiled pot. The tea, the milk solids, the sugar and the cardamom are already in the dry base, so the cup is made by dissolving 25 g in 150 ml of hot water or steamed milk."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "For a chain it means the same karak in every branch and no pot sitting on the heat all day. For a kiosk it means karak without a stove."
-            }
-          ]
-        }
-      ],
-      "bodyText": "Karak powder replaces the boiled pot. The tea, the milk solids, the sugar and the cardamom are already in the dry base, so the cup is made by dissolving 25 g in 150 ml of hot water or steamed milk.\n\nFor a chain it means the same karak in every branch and no pot sitting on the heat all day. For a kiosk it means karak without a stove.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "c20a96e1b73abc865bff7a93d51e614567c46572300103295f87193e28409ee1",
-      "seo": {
-        "title": "Karak Powder: What It Is and How Cafés Use It | The Base",
-        "description": "Karak powder is a dry base of tea extract, milk powder, sugar and cardamom.",
-        "canonical": "https://thebasebev.com/glossary/karak-powder",
-        "openGraphTitle": "Karak Powder: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Karak powder is a dry base of tea extract, milk powder, sugar and cardamom.",
-        "sourceTitle": "Karak Powder"
-      },
-      "keyword": "karak powder",
-      "volume": 30
-    },
-    {
-      "uid": "tg44a0cfdd",
-      "path": "/tpost/tg44a0cfdd-karak-tea",
-      "sourceUrl": "https://thebasebev.com/glossary/karak-tea",
-      "title": "Karak Tea",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Karak tea is strong black tea boiled with milk, sugar and cardamom, the everyday drink of the Gulf. With a karak base: 25 g in 150 ml of hot milk or water.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Karak tea is the Gulf's version of masala chai: tea boiled hard with milk, sugar and cardamom, sometimes saffron or ginger, until it turns thick and amber. The name means strong."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "A café serves it from a karak base to keep the strength the same at every branch: 25 g of base in 150 ml of hot milk or water, 40 seconds on the steam wand. A 500 g pouch makes 20 cups."
-            }
-          ]
-        }
-      ],
-      "bodyText": "Karak tea is the Gulf's version of masala chai: tea boiled hard with milk, sugar and cardamom, sometimes saffron or ginger, until it turns thick and amber. The name means strong.\n\nA café serves it from a karak base to keep the strength the same at every branch: 25 g of base in 150 ml of hot milk or water, 40 seconds on the steam wand. A 500 g pouch makes 20 cups.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "601d754a3c018a07b2c819d2affb8fa5afdddf0095c2f2d5ebd53ed72fe33037",
-      "seo": {
-        "title": "Karak Tea: What It Is and How Cafés Use It | The Base",
-        "description": "Karak tea is strong black tea boiled with milk, sugar and cardamom, the everyday drink of the Gulf.",
-        "canonical": "https://thebasebev.com/glossary/karak-tea",
-        "openGraphTitle": "Karak Tea: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Karak tea is strong black tea boiled with milk, sugar and cardamom, the everyday drink of the Gulf.",
-        "sourceTitle": "Karak Tea"
-      },
-      "keyword": "karak tea",
-      "volume": 6600
     },
     {
       "uid": "tg2d019578",
@@ -16362,50 +15834,6 @@
       "volume": 0
     },
     {
-      "uid": "tg2e0a00be",
-      "path": "/tpost/tg2e0a00be-matcha-powder",
-      "sourceUrl": "https://thebasebev.com/glossary/matcha-powder",
-      "title": "Matcha Powder",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Matcha powder is shade grown green tea leaf stone milled to a fine powder, so the whole leaf is drunk, not steeped.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Matcha powder is green tea leaf, shaded for the last weeks before harvest, steamed, dried and milled to a powder of a few microns. Because the leaf itself is whisked into the drink, the cup carries all of its colour, caffeine and umami."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "On the bar it comes in two forms: pure matcha powder, dosed 2 to 4 g per drink and sweetened by the barista, and a matcha latte base with milk and sweetness already inside, dosed 20 g with 200 ml of milk. Pure matcha gives control; the base gives the same cup from every barista."
-            }
-          ]
-        }
-      ],
-      "bodyText": "Matcha powder is green tea leaf, shaded for the last weeks before harvest, steamed, dried and milled to a powder of a few microns. Because the leaf itself is whisked into the drink, the cup carries all of its colour, caffeine and umami.\n\nOn the bar it comes in two forms: pure matcha powder, dosed 2 to 4 g per drink and sweetened by the barista, and a matcha latte base with milk and sweetness already inside, dosed 20 g with 200 ml of milk. Pure matcha gives control; the base gives the same cup from every barista.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "45efc70034f129121e71d5b6069fce7d8f07ecc19b362d9dbd776e8178df6db6",
-      "seo": {
-        "title": "Matcha Powder: What It Is and How Cafés Use It | The Base",
-        "description": "Matcha powder is shade grown green tea leaf stone milled to a fine powder, so the whole leaf is drunk, not steeped.",
-        "canonical": "https://thebasebev.com/glossary/matcha-powder",
-        "openGraphTitle": "Matcha Powder: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Matcha powder is shade grown green tea leaf stone milled to a fine powder, so the whole leaf is drunk, not steeped.",
-        "sourceTitle": "Matcha Powder"
-      },
-      "keyword": "matcha powder",
-      "volume": 4400
-    },
-    {
       "uid": "tg28735cc9",
       "path": "/tpost/tg28735cc9-matcha-shelf-life",
       "sourceUrl": "https://thebasebev.com/glossary/matcha-shelf-life",
@@ -16492,50 +15920,6 @@
       },
       "keyword": "matcha shortage",
       "volume": 0
-    },
-    {
-      "uid": "tg24013a88",
-      "path": "/tpost/tg24013a88-matcha-tea",
-      "sourceUrl": "https://thebasebev.com/glossary/matcha-tea",
-      "title": "Matcha Tea",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Matcha tea is powdered green tea whisked into water or milk. Unlike steeped tea, the leaf stays in the cup, so one 3 g dose gives the whole leaf's taste and caffeine.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Matcha tea is the drink made from matcha powder. The traditional form is usucha: about 2 g whisked with 70 ml of water at 70 to 80 °C. The café form is a matcha latte: the same powder whisked into a little water, then topped with hot or cold milk."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Water temperature is the one rule. Boiling water burns the leaf and brings out bitterness; 70 to 80 °C keeps the sweetness and the bright green colour."
-            }
-          ]
-        }
-      ],
-      "bodyText": "Matcha tea is the drink made from matcha powder. The traditional form is usucha: about 2 g whisked with 70 ml of water at 70 to 80 °C. The café form is a matcha latte: the same powder whisked into a little water, then topped with hot or cold milk.\n\nWater temperature is the one rule. Boiling water burns the leaf and brings out bitterness; 70 to 80 °C keeps the sweetness and the bright green colour.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "bfd01343a416fc3b2356e26017f5b88dd56a8b1bacbdae56d137a5e03087077b",
-      "seo": {
-        "title": "Matcha Tea: What It Is and How Cafés Use It | The Base",
-        "description": "Matcha tea is powdered green tea whisked into water or milk.",
-        "canonical": "https://thebasebev.com/glossary/matcha-tea",
-        "openGraphTitle": "Matcha Tea: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Matcha tea is powdered green tea whisked into water or milk.",
-        "sourceTitle": "Matcha Tea"
-      },
-      "keyword": "matcha tea",
-      "volume": 1000
     },
     {
       "uid": "tg666ec211",
@@ -16844,50 +16228,6 @@
       },
       "keyword": "milk tea",
       "volume": 0
-    },
-    {
-      "uid": "tg06063e58",
-      "path": "/tpost/tg06063e58-milkshake-powder",
-      "sourceUrl": "https://thebasebev.com/glossary/milkshake-powder",
-      "title": "Milkshake Powder",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Milkshake powder is a dry base that makes a thick shake with cold milk and a blender, with no ice cream and no freezer: 20 g per shake on our milkshake page.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "A milkshake powder carries the milk solids, the sweetness and the thickener that ice cream provides in a classic shake. Blended with cold milk and a little ice it gives a thick, cold shake in 30 seconds."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "For a café that means a milkshake menu without a freezer, an ice cream scoop or a melted tub at the end of the day; the base keeps for months on a dry shelf."
-            }
-          ]
-        }
-      ],
-      "bodyText": "A milkshake powder carries the milk solids, the sweetness and the thickener that ice cream provides in a classic shake. Blended with cold milk and a little ice it gives a thick, cold shake in 30 seconds.\n\nFor a café that means a milkshake menu without a freezer, an ice cream scoop or a melted tub at the end of the day; the base keeps for months on a dry shelf.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "f41223ec5f1185b26f4234663b4fa036e0522f3e3f4ff4642e6f54f2506c70ed",
-      "seo": {
-        "title": "Milkshake Powder: What It Is and How Cafés Use It | The Base",
-        "description": "Milkshake powder is a dry base that makes a thick shake with cold milk and a blender, with no ice cream and no freezer: 20 g per shake on our milkshake.",
-        "canonical": "https://thebasebev.com/glossary/milkshake-powder",
-        "openGraphTitle": "Milkshake Powder: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Milkshake powder is a dry base that makes a thick shake with cold milk and a blender, with no ice cream and no freezer: 20 g per shake on our milkshake.",
-        "sourceTitle": "Milkshake Powder"
-      },
-      "keyword": "milk shake",
-      "volume": 2400
     },
     {
       "uid": "tg4458afcb",
@@ -18122,50 +17462,6 @@
       "volume": 0
     },
     {
-      "uid": "tg40c9697c",
-      "path": "/tpost/tg40c9697c-private-label-drinks",
-      "sourceUrl": "https://thebasebev.com/glossary/private-label-drinks",
-      "title": "Private Label Drink Powder",
-      "category": "business",
-      "published": "2026-12-31",
-      "excerpt": "Private label drink powder is a base made by a factory and sold under the buyer's brand: a chain's own hot chocolate, a distributor's own karak. The recipe can be from the catalogue or developed for the client.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Private label starts from a catalogue product in the client's pack, or from a new recipe developed for them. The factory handles formulation, production, packing and documents; the client owns the brand on the pouch."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "A minimum order applies to products in the client's own pack or newly developed products and depends on the pack: for example 300 doypacks per flavour (about 150 kg in 500 g doypacks); sachets, tins and sticks each have their own minimum. Lead time from 15 days."
-            }
-          ]
-        }
-      ],
-      "bodyText": "Private label starts from a catalogue product in the client's pack, or from a new recipe developed for them. The factory handles formulation, production, packing and documents; the client owns the brand on the pouch.\n\nA minimum order applies to products in the client's own pack or newly developed products and depends on the pack: for example 300 doypacks per flavour (about 150 kg in 500 g doypacks); sachets, tins and sticks each have their own minimum. Lead time from 15 days.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "9d026e9c3c84e6b7ccbd0bcbe6f8a90a6ec519eb7fb5f7c76647ece51fe958fe",
-      "seo": {
-        "title": "Private Label Drink Powder: What It Is and How Cafés Use It | The Base",
-        "description": "Private label drink powder is a base made by a factory and sold under the buyer's brand: a chain's own hot chocolate, a distributor's own karak.",
-        "canonical": "https://thebasebev.com/glossary/private-label-drinks",
-        "openGraphTitle": "Private Label Drink Powder: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Private label drink powder is a base made by a factory and sold under the buyer's brand: a chain's own hot chocolate, a distributor's own karak.",
-        "sourceTitle": "Private Label Drink Powder"
-      },
-      "keyword": "private label beverage manufacturers",
-      "volume": 260
-    },
-    {
       "uid": "tge1e472eb",
       "path": "/tpost/tge1e472eb-pro-forma-invoice",
       "sourceUrl": "https://thebasebev.com/glossary/pro-forma-invoice",
@@ -18295,50 +17591,6 @@
         "sourceTitle": "Product Specification"
       },
       "keyword": "product specification sheet",
-      "volume": 0
-    },
-    {
-      "uid": "tg61bab556",
-      "path": "/tpost/tg61bab556-pure-powders",
-      "sourceUrl": "https://thebasebev.com/glossary/pure-powders",
-      "title": "Pure Powders",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Pure powders are single ingredient powders with no sugar, milk or colourant: pure matcha, hojicha, ube, taro, dragon fruit, butterfly pea, in 100 g tins. The barista builds the drink around them.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "A pure powder is the ingredient itself, milled: 100 percent matcha, roasted tea, purple yam or dragon fruit. Nothing is added, so the barista controls sweetness, milk and dose. Tins of 100 g keep them fresh on a bar that uses a few grams at a time."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "They suit specialty bars and chains that write their own recipes; latte bases suit bars that want the same cup from every barista."
-            }
-          ]
-        }
-      ],
-      "bodyText": "A pure powder is the ingredient itself, milled: 100 percent matcha, roasted tea, purple yam or dragon fruit. Nothing is added, so the barista controls sweetness, milk and dose. Tins of 100 g keep them fresh on a bar that uses a few grams at a time.\n\nThey suit specialty bars and chains that write their own recipes; latte bases suit bars that want the same cup from every barista.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "59264ea98afa8dee5eff4482fad58578e35172aabc0b4da5d4cf063b0a29321e",
-      "seo": {
-        "title": "Pure Powders: What It Is and How Cafés Use It | The Base",
-        "description": "Pure powders are single ingredient powders with no sugar, milk or colourant: pure matcha, hojicha, ube, taro, dragon fruit, butterfly pea, in 100 g tins.",
-        "canonical": "https://thebasebev.com/glossary/pure-powders",
-        "openGraphTitle": "Pure Powders: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Pure powders are single ingredient powders with no sugar, milk or colourant: pure matcha, hojicha, ube, taro, dragon fruit, butterfly pea, in 100 g tins.",
-        "sourceTitle": "Pure Powders"
-      },
-      "keyword": "pure powders",
       "volume": 0
     },
     {
@@ -20498,50 +19750,6 @@
       "volume": 0
     },
     {
-      "uid": "tg84208059",
-      "path": "/tpost/tg84208059-sugar-syrup",
-      "sourceUrl": "https://thebasebev.com/glossary/sugar-syrup",
-      "title": "Sugar Syrup",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Sugar syrup is sugar dissolved in water, the sweetener of iced drinks because granulated sugar will not dissolve cold. A sugar syrup powder makes it on the bar in seconds.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Sugar syrup, or simple syrup, is usually one part sugar to one part water by weight. It sweetens cold drinks evenly and is the carrier of most flavoured syrups."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "From a powder the bar makes it fresh and dosed, with no boiling and no bottle that spoils; the same powder dissolved in hot milk sweetens a latte."
-            }
-          ]
-        }
-      ],
-      "bodyText": "Sugar syrup, or simple syrup, is usually one part sugar to one part water by weight. It sweetens cold drinks evenly and is the carrier of most flavoured syrups.\n\nFrom a powder the bar makes it fresh and dosed, with no boiling and no bottle that spoils; the same powder dissolved in hot milk sweetens a latte.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "a34d7ef4c8044603013dba6396eb861432d063a9325e2bdd653a264d4f3c585e",
-      "seo": {
-        "title": "Sugar Syrup: What It Is and How Cafés Use It | The Base",
-        "description": "Sugar syrup is sugar dissolved in water, the sweetener of iced drinks because granulated sugar will not dissolve cold.",
-        "canonical": "https://thebasebev.com/glossary/sugar-syrup",
-        "openGraphTitle": "Sugar Syrup: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Sugar syrup is sugar dissolved in water, the sweetener of iced drinks because granulated sugar will not dissolve cold.",
-        "sourceTitle": "Sugar Syrup"
-      },
-      "keyword": "sugar syrup",
-      "volume": 480
-    },
-    {
       "uid": "tg1a10d7a6",
       "path": "/tpost/tg1a10d7a6-sugar-tax",
       "sourceUrl": "https://thebasebev.com/glossary/sugar-tax",
@@ -20980,50 +20188,6 @@
       },
       "keyword": "tea latte",
       "volume": 0
-    },
-    {
-      "uid": "tg2ef8719b",
-      "path": "/tpost/tg2ef8719b-tea-powder",
-      "sourceUrl": "https://thebasebev.com/glossary/tea-powder",
-      "title": "Tea Powder",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "Tea powder is tea ground or extracted to a fine powder that dissolves or disperses in water, so a cup is made in seconds without steeping.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Tea powder covers two products. Ground leaf powder (matcha, hojicha, CTC dust) is whole leaf milled fine and whisked into the drink. Instant tea powder is brewed tea dried to soluble granules that dissolve in hot or cold water."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "For a café the choice is about speed and consistency: a dose of powder on a scale gives the same cup from every barista, with no steeping time and no used leaves to handle."
-            }
-          ]
-        }
-      ],
-      "bodyText": "Tea powder covers two products. Ground leaf powder (matcha, hojicha, CTC dust) is whole leaf milled fine and whisked into the drink. Instant tea powder is brewed tea dried to soluble granules that dissolve in hot or cold water.\n\nFor a café the choice is about speed and consistency: a dose of powder on a scale gives the same cup from every barista, with no steeping time and no used leaves to handle.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "58eb60d85b82d26a3d074a00cda9479976fe855855e6b5d6586fa03cab625475",
-      "seo": {
-        "title": "Tea Powder: What It Is and How Cafés Use It | The Base",
-        "description": "Tea powder is tea ground or extracted to a fine powder that dissolves or disperses in water, so a cup is made in seconds without steeping.",
-        "canonical": "https://thebasebev.com/glossary/tea-powder",
-        "openGraphTitle": "Tea Powder: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "Tea powder is tea ground or extracted to a fine powder that dissolves or disperses in water, so a cup is made in seconds without steeping.",
-        "sourceTitle": "Tea Powder"
-      },
-      "keyword": "tea powder",
-      "volume": 880
     },
     {
       "uid": "tg858572ef",
@@ -22256,50 +21420,6 @@
       },
       "keyword": "whipped cream",
       "volume": 0
-    },
-    {
-      "uid": "tg510034aa",
-      "path": "/tpost/tg510034aa-white-chocolate-sauce",
-      "sourceUrl": "https://thebasebev.com/glossary/white-chocolate-sauce",
-      "title": "White Chocolate Sauce",
-      "category": "ingredients",
-      "published": "2026-12-31",
-      "excerpt": "White chocolate sauce is a pourable sauce of cocoa butter, milk and sugar used for white mochas, drizzles and sweet cold foams. Dose 15 to 20 g per drink.",
-      "body": [
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "White chocolate sauce flavours a white mocha, lines a milkshake glass and sweetens a cold foam. Its taste is vanilla and milk, so it needs a partner: raspberry, pistachio, matcha, espresso."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "type": "text",
-              "text": "Dosed by pump or weight, 15 to 20 g per 12 oz drink. In a hot drink it dissolves on the steam wand; in an iced one, stir it into the milk before the ice."
-            }
-          ]
-        }
-      ],
-      "bodyText": "White chocolate sauce flavours a white mocha, lines a milkshake glass and sweetens a cold foam. Its taste is vanilla and milk, so it needs a partner: raspberry, pistachio, matcha, espresso.\n\nDosed by pump or weight, 15 to 20 g per 12 oz drink. In a hot drink it dissolves on the steam wand; in an iced one, stir it into the milk before the ice.",
-      "contentStatus": "published",
-      "sourceStatus": 200,
-      "sourceRobots": "index, follow",
-      "sourceTextHash": "1a83e27bb04e762fd3a4415e3a82dabada48ca192091a429c9a033aa195d655c",
-      "seo": {
-        "title": "White Chocolate Sauce: What It Is and How Cafés Use It | The Base",
-        "description": "White chocolate sauce is a pourable sauce of cocoa butter, milk and sugar used for white mochas, drizzles and sweet cold foams.",
-        "canonical": "https://thebasebev.com/glossary/white-chocolate-sauce",
-        "openGraphTitle": "White Chocolate Sauce: What It Is and How Cafés Use It | The Base",
-        "openGraphDescription": "White chocolate sauce is a pourable sauce of cocoa butter, milk and sugar used for white mochas, drizzles and sweet cold foams.",
-        "sourceTitle": "White Chocolate Sauce"
-      },
-      "keyword": "white chocolate sauce",
-      "volume": 210
     },
     {
       "uid": "tg436ad06b",

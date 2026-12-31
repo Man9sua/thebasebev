@@ -11,7 +11,7 @@ product: /matcha | Matcha powder
 links:
 - /blog/the-matcha-shortage-wont-fix-itself | The Matcha Shortage Won't Fix Itself
 - /blog/the-numbers-behind-matchas-green-rush | The Numbers Behind Matcha's Green Rush
-related: matcha-powder, lead-time, par-level
+related: lead-time, par-level
 ---
 
 Shaded tea takes years to plant and one spring harvest a year to pick, so supply cannot follow a demand spike. From 2024 ceremonial grades sold out early, prices climbed and buyers moved to latte and culinary grades.

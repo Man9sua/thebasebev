@@ -10,7 +10,7 @@ description: Frappe separation is when a blended drink splits into ice crystals 
 product: /frappe | Frappe powder
 links:
 - /blog/frappe-separating-or-watery-fixes | Frappe Separating or Watery: 4 Fixes for Cafés
-related: blended-drink, frappe-powder, xanthan-gum
+related: blended-drink, xanthan-gum
 ---
 
 A frappe holds because the base thickens the liquid enough to suspend the crushed ice. Break that balance and gravity wins: too much milk thins it, wet ice adds water, over blending melts the ice.

@@ -11,7 +11,7 @@ product: /puree | Fruit purée
 links:
 - /blog/strawberry-matcha-latte-recipe | Strawberry Matcha Latte Recipe
 - /blog/strawberry-milkshake-recipe | Strawberry Milkshake Recipe
-related: fruit-puree, layered-drink
+related: layered-drink
 ---
 
 Strawberry purée is the red layer under a matcha latte, the fruit in a strawberry milkshake and the base of a strawberry lemonade. It is cheaper and steadier than fresh berries, which vary by season.

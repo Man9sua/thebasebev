@@ -10,7 +10,7 @@ description: Fruit tea is tea or an infusion flavoured with fruit, served hot in
 product: /jam | Fruit tea base
 links:
 - /blog/hot-fruit-tea-for-cafes-builds | Hot Fruit Tea for Cafés: Doses, Teapot Service and 4 Builds
-related: tea-powder, iced-tea-powder, hot-fruit-tea
+related: hot-fruit-tea
 ---
 
 Fruit tea covers hot teapot drinks with fruit pieces and jam, and iced fruit teas over ice. In the GCC the hot version is a winter menu item; the iced one sells all year.

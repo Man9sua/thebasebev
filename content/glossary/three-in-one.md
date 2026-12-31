@@ -10,7 +10,7 @@ description: A 3 in 1 mix is a single serve sachet of instant coffee, creamer an
 product: /vending | Vending drink powders
 links:
 - /blog/four-ingredients-one-sachet | Four Ingredients, One Sachet
-related: stick-pack, instant-cappuccino, karak-powder
+related: stick-pack, instant-cappuccino
 ---
 
 Three in one means coffee, creamer and sugar in one stick. For tea it is tea extract, milk solids and sugar: instant karak in a sachet. It is the format of offices, hotel kettles and retail shelves.

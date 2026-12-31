@@ -11,7 +11,7 @@ product: /private-labeling | Private label drink powder
 links:
 - /blog/custom-drink-base-for-coffee-chains | Custom Drink Base for a Coffee Chain: How Development Works
 - /blog/drink-supplier-menu-development-support | Drink Menu Development Support: What Cafés Should Ask For
-related: private-label-drinks, research-and-development, signature-drink
+related: research-and-development, signature-drink
 ---
 
 Development starts from the drink the chain already sells or wants: taste target, sweetness, dose, cup size, cost per cup. The lab builds samples, the chain approves one, the factory scales it. The chain gets one SKU where it had five ingredients.

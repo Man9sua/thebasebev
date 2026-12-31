@@ -10,7 +10,7 @@ description: Cacao is the bean and tree of chocolate; on labels, cacao powder me
 product: /chocolate | Hot chocolate powder
 links:
 - /blog/hot-chocolate-vs-cocoa-vs-drinking-chocolate | Hot Chocolate vs Cocoa vs Drinking Chocolate: A Café Guide
-related: cocoa-powder, dutch-process-cocoa, chocolate-powder
+related: cocoa-powder, dutch-process-cocoa
 ---
 
 Botanically cacao is the plant, Theobroma cacao, and cocoa is the processed product. In food marketing cacao powder means raw or lightly processed, acidic and lighter in colour.

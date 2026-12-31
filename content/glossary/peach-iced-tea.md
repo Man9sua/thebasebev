@@ -11,7 +11,7 @@ product: /iced-tea | Iced tea powder
 links:
 - /blog/peach-iced-tea-recipe | Peach Iced Tea Recipe
 - /blog/cafe-mocktails-mojito-iced-tea-builds | Café Mocktails: 5 Mojito and Iced Tea Builds for Winter Menus
-related: iced-tea-powder, lemon-iced-tea, mocktail
+related: lemon-iced-tea, mocktail
 ---
 
 Peach iced tea is the best selling iced tea flavour in the GCC. The classic build is black tea, peach and a little acidity. With a base the glass takes 20 g, 150 ml of water and 150 g of ice, shaken for 10 seconds.

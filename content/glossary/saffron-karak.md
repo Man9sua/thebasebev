@@ -11,7 +11,7 @@ product: /karak-premix | Karak powder
 links:
 - /blog/saffron-karak-recipe | Saffron Karak Recipe
 - /blog/saffron-hot-chocolate-karak-winter-builds | Saffron Hot Chocolate: 4 Karak Spiced Winter Builds for Cafés
-related: karak-tea, karak-chai, premiumization
+related: karak-chai, premiumization
 ---
 
 Saffron karak is the premium version of the Gulf's everyday tea. A few threads, or a saffron flavoured karak base, add the aroma and the colour that marks it out on a menu and justifies a higher price.

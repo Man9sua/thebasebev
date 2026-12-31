@@ -11,7 +11,7 @@ product: /chocolate | Hot chocolate powder
 links:
 - /blog/hot-chocolate-vs-cocoa-vs-drinking-chocolate | Hot Chocolate vs Cocoa vs Drinking Chocolate: A Café Guide
 - /blog/dessert-hot-chocolate-winter-builds-cafes | Dessert Hot Chocolate: 4 Winter Builds for Café Menus
-related: hot-chocolate, chocolate-powder, cocoa-butter
+related: hot-chocolate, cocoa-butter
 ---
 
 The name marks a style: flakes or callets of real chocolate melted in hot milk, with cocoa butter giving a thick, dessert like texture. Cocoa powder drinks are lighter; chocolate powder bases sit between the two.

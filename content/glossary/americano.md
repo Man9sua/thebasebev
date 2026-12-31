@@ -10,7 +10,7 @@ description: An americano is espresso diluted with hot water, about one part esp
 product: /sugar-syrup | Sugar syrup powder
 links:
 - /blog/caffeine-free-cafe-drinks-evening-menu | Caffeine Free Café Drinks: How to Build an Evening Menu
-related: espresso-shot, iced-build, sugar-syrup
+related: espresso-shot, iced-build
 ---
 
 The americano is the black coffee of an espresso bar. Water first, espresso on top keeps the crema; the ratio sets the strength. Iced americano is the summer black coffee across the Gulf.

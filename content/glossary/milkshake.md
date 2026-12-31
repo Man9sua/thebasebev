@@ -11,7 +11,7 @@ product: /milkshake | Milkshake powder
 links:
 - /blog/strawberry-milkshake-recipe | Strawberry Milkshake Recipe
 - /blog/date-milkshake-recipe | Date Milkshake Recipe
-related: milkshake-powder, frappe, thick-shake
+related: frappe, thick-shake
 ---
 
 Milkshakes sell to the guest who does not drink coffee and to the afternoon table. The classic is ice cream and milk; the café version is a milkshake base and cold milk, which gives the same thickness without a freezer.

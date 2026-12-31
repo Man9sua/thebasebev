@@ -10,7 +10,7 @@ description: Chai frappe is a blended iced chai: chai latte base, vanilla frappe
 product: /frappe | Frappe powder
 links:
 - /blog/iced-karak-chai-signature-builds-cafes | Iced Karak Chai: 4 Signature Builds for Café Menus
-related: chai-latte, frappe-powder
+related: chai-latte
 ---
 
 Chai frappe blends 25 g of chai base and the frappe base dose with milk and ice. The frappe base holds the texture; the chai base brings tea and spice. A dusting of cinnamon on the cold foam finishes it.

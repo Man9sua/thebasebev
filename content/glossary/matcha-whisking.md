@@ -11,7 +11,7 @@ product: /matcha | Matcha powder
 links:
 - /blog/iced-matcha-latte-recipe | Iced Matcha Latte Recipe
 - /blog/hot-matcha-latte-winter-builds-cafes | Hot Matcha Latte for Cafés: Winter Doses and 3 Builds
-related: usucha, matcha-powder, dispersibility
+related: usucha, dispersibility
 ---
 
 Matcha is a suspension, not a solution. The powder has to be broken into water mechanically: sift 3 g into the bowl or pitcher, add 30 to 50 ml of water at 70 to 80 °C and whisk fast in a W or M motion, not circles, until the surface foams.

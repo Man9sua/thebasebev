@@ -10,7 +10,7 @@ description: Dragon fruit powder is freeze dried pink pitaya ground fine.
 product: /pure-powders | Pure matcha, hojicha and ube powders
 links:
 - /blog/flavoured-matcha-iced-drinks-for-cafes | Flavoured Matcha Drinks: 4 Iced Signature Builds for Cafés
-related: pure-powders, natural-colour, butterfly-pea
+related: natural-colour, butterfly-pea
 ---
 
 Pink pitaya is used for colour more than taste: a few grams turn milk, lemonade or foam a bright pink without an added colourant. The flavour is light, like a mild kiwi.

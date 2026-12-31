@@ -10,7 +10,7 @@ description: Tea bags are measured portions of tea in a filter paper or mesh bag
 product: /tea | Tea powder and tea bags
 links:
 - /blog/hot-fruit-tea-for-cafes-builds | Hot Fruit Tea for Cafés: Doses, Teapot Service and 4 Builds
-related: tea-powder, iced-tea-powder, portion-control
+related: portion-control
 ---
 
 A tea bag is a dose: usually 2 g of small leaf tea in paper or a pyramid mesh. It makes hot tea service simple and consistent, one bag per cup, with no spoons or strainers.
