@@ -575,8 +575,8 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
   },
   // Semrush, 31 Dec 2026: supply terms searched as questions (what is cif 260/mo, hsn code 260, coa meaning 260, what is moq 170, food danger zone 170).
   cif: {
-    title: "What Is CIF? Cost, Insurance and Freight Explained | The Base",
-    description: "CIF means Cost, Insurance and Freight: the seller pays the goods, sea freight and insurance to the destination port; the buyer pays import duty and onward transport.",
+    title: "What Is CIF? Cost, Insurance and Freight | The Base",
+    description: "CIF, Cost, Insurance and Freight: the seller pays goods, sea freight and insurance to the destination port; the buyer pays duty and onward transport.",
     answer: "CIF, Cost, Insurance and Freight, is an Incoterm for sea shipments: the price includes the goods, the freight to the named destination port and the insurance for the voyage. Risk passes to the buyer when the goods are on board at the port of departure; the buyer clears import, pays duty and VAT and moves the container from the port.",
     links: [["/blog/incoterms-drink-premix-orders-exw-fob-cif", "Incoterms for drink premix orders: EXW, FCA, FOB, CIF or DAP"], ["/distributors", "Drink ingredients for distributors"], ["/glossary/landed-cost", "Landed cost"]],
     questions: [
@@ -586,8 +586,8 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
     ],
   },
   "hs-code": {
-    title: "What Is an HS Code? HSN Code Meaning for Food Imports | The Base",
-    description: "An HS code is the 6 digit customs classification of goods used worldwide; HSN code is India's name for it. Drink powders and tea mixes each have their own heading.",
+    title: "What Is an HS Code? HSN Code for Food Imports | The Base",
+    description: "An HS code is the 6 digit customs number for goods used worldwide; HSN is India's name for it. Drink powders and tea mixes each have their own heading.",
     answer: "An HS code (Harmonized System code) is the number customs uses to classify goods: six digits agreed worldwide, extended to 8 or 10 digits per country. HSN code is the Indian term for the same system. Every shipment of drink ingredients carries the HS code of each product on the invoice; it sets the duty rate and the documents required.",
     links: [["/blog/incoterms-drink-premix-orders-exw-fob-cif", "Incoterms for drink premix orders"], ["/blog/drink-premix-supplier-documents-checklist", "Drink premix supplier documents checklist"], ["/distributors", "Drink ingredients for distributors"]],
     questions: [
@@ -597,8 +597,8 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
     ],
   },
   moq: {
-    title: "What Is MOQ? Minimum Order Quantity for Drink Bases | The Base",
-    description: "MOQ, minimum order quantity, is the smallest order a supplier accepts. Catalogue drink bases are ordered from one pack; a minimum applies to products in the client's own pack.",
+    title: "What Is MOQ? Minimum Order for Drink Bases | The Base",
+    description: "MOQ is the smallest order a supplier accepts. Catalogue drink bases are ordered from one pack; a minimum applies only to products in the client's own pack.",
     answer: "MOQ, minimum order quantity, is the smallest quantity a supplier will produce or sell per order. For The Base, catalogue products are ordered from one pack. A minimum applies only to products in the client's own pack or newly developed products, and it depends on the pack format: for example 300 doypacks per flavour (about 150 kg in 500 g doypacks); sachets, tins and sticks each have their own minimum.",
     links: [["/blog/drink-premix-minimum-order-quantity-cafes", "Drink premix minimum order: what cafés should expect"], ["/private-labeling", "Private label drink powder"], ["/first-order", "How a first order works"]],
     questions: [
@@ -608,8 +608,8 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
     ],
   },
   "danger-zone": {
-    title: "Food Danger Zone: What Is the Temperature Danger Zone | The Base",
-    description: "The food danger zone is 5 to 60 °C (41 to 140 °F), where bacteria multiply fastest. Keep cold food below 5 °C, hot food above 60 °C, and limit time between.",
+    title: "Food Danger Zone: Temperatures to Avoid | The Base",
+    description: "The food danger zone is 5 to 60 °C (41 to 140 °F), where bacteria grow fastest. Keep cold food below 5 °C, hot food above 60 °C, and limit time between.",
     answer: "The danger zone is the temperature range in which bacteria grow fastest in food: 5 to 60 °C (41 to 140 °F). Perishables such as milk, cream, purées and cooked pearls should spend as little time in it as possible: cold items held below 5 °C, hot items above 60 °C, and anything left in between for more than two hours discarded.",
     links: [["/blog/batching-cafe-drinks-prep-hold-times", "Batching café drinks: prep and hold times"], ["/blog/cafe-bar-opening-closing-checklist", "Café bar opening and closing checklist"], ["/glossary/hold-time", "Hold time"]],
     questions: [
@@ -620,7 +620,7 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
   },
   "certificate-of-analysis": {
     title: "COA Meaning: What a Certificate of Analysis Shows | The Base",
-    description: "A COA, certificate of analysis, is the lab report for one production lot: moisture, microbiology, heavy metals and other tests against the specification, signed by the quality lab.",
+    description: "A COA, certificate of analysis, is the lab report for one production lot: moisture, microbiology, heavy metals and other tests against the specification.",
     answer: "A certificate of analysis (COA) is the document a factory issues per production lot showing the test results for that lot: moisture, water activity, total plate count, yeasts and moulds, pathogens, heavy metals where relevant, and whether each result meets the product specification. Buyers, distributors and importing authorities ask for it with each shipment.",
     links: [["/blog/drink-premix-supplier-documents-checklist", "Drink premix supplier documents checklist"], ["/certificates", "Our certificates"], ["/glossary/lot-number", "Lot number"]],
     questions: [
@@ -631,7 +631,7 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
   },
   haccp: {
     title: "HACCP Meaning: What HACCP Is in the Food Industry | The Base",
-    description: "HACCP is Hazard Analysis and Critical Control Points: a food safety system that finds the hazards in a process and controls them at set points with limits, monitoring and records.",
+    description: "HACCP, Hazard Analysis and Critical Control Points, finds the hazards in a food process and controls them at set points with limits, checks and records.",
     answer: "HACCP, Hazard Analysis and Critical Control Points, is the food safety method behind every certified factory and inspected kitchen: identify the biological, chemical and physical hazards in each step, set critical control points where they can be prevented (a cooking temperature, a metal detector, a sieve), define limits, monitor them, record them and act when a limit is missed.",
     links: [["/blog/haccp-vs-iso-22000-drink-supplier", "HACCP vs ISO 22000: what café buyers should check"], ["/certificates", "Our certificates"], ["/glossary/iso-22000", "ISO 22000"]],
     questions: [
