@@ -20,7 +20,7 @@ function orderLines(order: StoredOrder) {
     .map(line => `${line.name.replace(/\s+—\s+/, " ")} x ${line.quantity}`);
 }
 
-async function deliver(input: Record<string, unknown>, upstream: LeadUpstream) {
+export async function deliverServerLead(input: Record<string, unknown>, upstream: LeadUpstream) {
   const validation = validateLeadPayload(input);
   if (!validation.ok) throw new Error("SERVER_LEAD_INVALID");
   if (!upstream.endpoint) throw new Error("SERVER_LEAD_NOT_CONFIGURED");
@@ -65,7 +65,7 @@ export async function deliverAbandonedCheckout(order: StoredOrder, session: Stri
   const { buyer, payload } = base(order, session);
   if (!buyer.email) return false;
   const shipping = orderShipping(order, session, buyer.name);
-  await deliver({ ...payload, product: "Abandoned checkout",
+  await deliverServerLead({ ...payload, product: "Abandoned checkout",
     message: message([
       "Abandoned checkout: no payment within 1 hour. Please follow up on WhatsApp.",
       ...orderLines(order),
@@ -83,7 +83,7 @@ export async function deliverAbandonedCheckout(order: StoredOrder, session: Stri
 export async function deliverManualPaidOrder(order: StoredOrder, session: Stripe.Checkout.Session, paymentId: string, upstream: LeadUpstream) {
   const { buyer, payload } = base(order, session);
   const shipping = orderShipping(order, session, buyer.name);
-  await deliver({ ...payload, product: "Paid order with promotion code",
+  await deliverServerLead({ ...payload, product: "Paid order with promotion code",
     order: { ...payload.order, total: (session.amount_total ?? 0) / 100 },
     message: message([
       "PAID by card with a promotion code. Create the sales order manually in Odoo.",
@@ -101,7 +101,7 @@ export async function deliverManualPaidOrder(order: StoredOrder, session: Stripe
 export async function deliverPriceRequests(order: StoredOrder, session: Stripe.Checkout.Session, upstream: LeadUpstream) {
   const { buyer, payload } = base(order, session);
   if (!buyer.email || !session.metadata?.price_requests) return;
-  await deliver({ ...payload, product: "Price on request with a paid order",
+  await deliverServerLead({ ...payload, product: "Price on request with a paid order",
     message: message([
       "PRICE ON REQUEST. Send a quote on WhatsApp for these products. The rest of the order is paid.",
       session.metadata.price_requests,
