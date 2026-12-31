@@ -7,7 +7,7 @@ published: 2026-12-06
 cover: /images/hero-raf-coffee.webp
 coverAlt: A hot RAF coffee in a glass cup with a layer of milk foam on top
 products: matcha/Strawberry, raf-coffee/Raspberry Coconut
-modified: 2026-12-24
+modified: 2026-12-31
 description: "A fruit latte adds a fruit syrup, purée or fruit RAF base to espresso and milk."
 ---
 
@@ -83,4 +83,4 @@ Yes. RAF bases can be served iced, and fruit flavours often read brighter in a c
 
 Start with one or two and run them as a seasonal test. Using one base across hot and iced versions keeps stock and training simple.
 
-To test these builds on your own bar, request free samples at [/contacts](/contacts) or visit our Al Quoz showroom, open Monday to Saturday 9:00 to 18:00.
+To test these builds on your own bar, request free samples at [our contacts page](/contacts) or visit our Al Quoz showroom, open Monday to Saturday 9:00 to 18:00.

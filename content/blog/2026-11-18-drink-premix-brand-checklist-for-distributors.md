@@ -7,7 +7,7 @@ published: 2026-11-18
 cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte in a glass cup on a café counter, made from a powder drink base
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "What a GCC food distributor should check before adding a drink premix brand: certificates, range depth, MOQ, lead time, yield per kg."
 seoTitle: "Drink Premix Brand Checklist for GCC Distributors"
 ---
@@ -78,7 +78,7 @@ Check how the certificate is issued. Many certificates list products by name, so
 
 ### Is there a minimum order to start distributing The Base?
 
-No. Orders start from one pack, so a distributor can start with a mixed trial order and scale by SKU once accounts reorder.
+Catalogue products are ordered from one pack, so a distributor can start with a mixed trial order and scale by SKU once accounts reorder. A minimum applies only to products in the distributor's own pack or newly developed products, and it depends on the pack format.
 
 ### How many drinks does 1 kg of premix make?
 
@@ -88,4 +88,4 @@ No. Orders start from one pack, so a distributor can start with a mixed trial or
 
 Yes. The Base develops custom bases and signature drinks for chains, and the request can come through the distributor.
 
-Request free samples at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday from 9:00 to 18:00.
+Request [free samples](/request-samples), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday from 9:00 to 18:00.

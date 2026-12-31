@@ -7,7 +7,7 @@ published: 2026-11-16
 cover: /images/hero-chai-latte.webp
 coverAlt: Spiced chai latte with a light milk foam in a glass cup on a café counter
 products: milkshake/Date, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to plan a Ramadan drinks menu for cafés in the UAE: a 12 week timeline, iftar and suhoor builds with exact doses."
 ---
 
@@ -94,4 +94,4 @@ Yes. The milk based bases work with plant milk and can be served hot or iced.
 
 Place the first order in early January. Lead time starts from 15 days, which leaves time for a second delivery before 8 February.
 
-Request free samples for your Ramadan tasting at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.
+Request free samples for your Ramadan tasting at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.

@@ -7,7 +7,7 @@ published: 2026-11-14
 cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, made with a dry beverage premix
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to choose a beverage premix supplier in the UAE: which certificates to ask for, how to check registration, how to test samples."
 ---
 
@@ -76,4 +76,4 @@ Two or three is enough. Test them on the same day, at the same dose and with the
 
 Shorter lead times, no import step for the buyer, and the option to visit the production team or showroom to check products and recipes in person.
 
-Request free samples at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

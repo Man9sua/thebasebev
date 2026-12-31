@@ -7,7 +7,7 @@ published: 2026-11-24
 cover: /images/hero-cordial.webp
 coverAlt: A sparkling cordial drink with ice in a tall glass, the kind of seasonal drink a café runs for a limited time
 products: chocolate/Hot Chocolate Toasted Marshmallow, matcha/Strawberry
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 A limited time drink, or LTO, is a seasonal item that runs for a fixed window and then either leaves the menu or moves to the core list. To make one pay, build it on a base you already stock, add no more than two flavour accents, cost and price it like any other drink, and judge it on cups sold and margin per cup, not on social media likes.
@@ -47,7 +47,7 @@ Then add accents in measured amounts:
 
 - Fruit purée: 60 to 70 g, in the blender or at the bottom of the glass.
 - Chocolate or caramel sauce: 15 to 20 g.
-- Cold foam: 50 g [topping powder](/topping) whipped with 250 ml milk (ratio 1:5).
+- Cold foam: 50 g [cold foam powder](/cold-foam) whipped with 250 ml milk (ratio 1:5).
 - Freeze dried garnish: 1 to 2 g.
 
 ## Pricing a limited time drink
@@ -88,4 +88,4 @@ Two or three, so training, stock and the bar keep up at peak hours.
 
 Move it to the core menu if it sells above the category average and keeps a margin at or above your target. If it sold well only because it was new, bring it back next season instead.
 
-Request free samples for your next seasonal menu at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples for your next seasonal menu at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

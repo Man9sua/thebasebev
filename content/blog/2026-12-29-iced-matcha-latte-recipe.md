@@ -9,6 +9,7 @@ coverAlt: Iced matcha latte in a tall glass
 products: matcha/Classic, matcha/Pure
 seoTitle: "Iced Matcha Latte Recipe: 25 g Base, 450 ml Cup"
 description: "Iced matcha latte recipe: 25 g Matcha Classic base, 30 ml warm water, 180 ml milk and 120 g ice. Pure matcha version with 3 g."
+modified: 2026-12-31
 ---
 
 An iced matcha latte is the two-tone drink everyone photographs: white milk on ice, green matcha poured on top. It is also one of the easiest drinks on the bar.
@@ -46,7 +47,7 @@ Matcha powder poured straight onto ice clumps. Whisking it in a small amount of 
 
 [Matcha Classic](/matcha/matcha-classic-500g): sweetened matcha latte base, dissolves in seconds.
 
-[Pure Matcha](/matcha/matcha-pure-500g): only matcha inside, 3 g a cup.
+[Pure Matcha](/matcha/matcha-pure-500g): only matcha inside, 3 g a cup. Both are on the [matcha powder](/matcha) page with the other flavours.
 
 ## FAQ
 

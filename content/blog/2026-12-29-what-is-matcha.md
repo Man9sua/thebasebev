@@ -9,6 +9,7 @@ coverAlt: Matcha powder in a bowl next to a matcha latte
 products: matcha/Pure, matcha/Classic
 seoTitle: "What Is Matcha: Taste, Grades and a 3 g Dose"
 description: "What is matcha: shade grown green tea ground to powder. How it tastes, how grades differ, and how cafés dose it: 3 g pure matcha or 20 g base."
+modified: 2026-12-31
 ---
 
 Matcha is green tea ground into a fine powder. Instead of brewing leaves and throwing them away, you whisk the whole leaf into water or milk and drink it. That is why matcha tastes stronger and looks greener than any brewed green tea.
@@ -57,7 +58,7 @@ Matcha Classic is matcha with milk and sweetness already in. Steam 20 g with 200
 
 [Matcha Pure](/matcha/matcha-pure-500g): pure matcha, 3 g a cup.
 
-[Matcha Classic](/matcha/matcha-classic-500g): ready matcha latte base, 20 g with 200 ml milk.
+[Matcha Classic](/matcha/matcha-classic-500g): ready matcha latte base, 20 g with 200 ml milk. The full [matcha powder](/matcha) range is on one page.
 
 ## FAQ
 

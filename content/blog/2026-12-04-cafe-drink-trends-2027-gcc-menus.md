@@ -7,7 +7,7 @@ published: 2026-12-04
 cover: /images/hero-matcha.webp
 coverAlt: An iced matcha latte in a tall glass with milk and ice on a café counter
 products: matcha/Pink, colour-collection/Ube
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Café drink trends 2027 for UAE and GCC menus: matcha and cold foam, banana, citrus, tropical and roasted tea flavours."
 ---
 
@@ -35,14 +35,14 @@ Test three or four trends as limited drinks for four weeks and keep the winners.
 
 Use the standards you already train on:
 
-- Iced matcha: 30 g [matcha base](/matcha), 230 ml milk, dry shaken, poured over 100 g ice in a 12 oz cup.
-- Cold foam: 50 g [topping powder](/topping) whipped with 250 ml milk (ratio 1:5), then 50 to 60 g on the crown of the drink.
+- Iced matcha: 30 g [matcha powder](/matcha) base, 230 ml milk, dry shaken, poured over 100 g ice in a 12 oz cup.
+- Cold foam: 50 g [cold foam powder](/cold-foam) whipped with 250 ml milk (ratio 1:5), then 50 to 60 g on the crown of the drink.
 
 ## How to build a banana drink for winter
 
 **Choco Banana Love**, served hot in an 8 oz cup:
 
-- 35 g [chocolate base](/chocolate)
+- 35 g [chocolate powder](/chocolate) base
 - 200 ml milk
 - 20 g banana purée
 - A dash of nutmeg
@@ -104,4 +104,4 @@ Three or four, run as limited drinks for about four weeks. Keep the ones that se
 
 Yes. The bases work with plant milk at the same volume. Test citrus builds with your plant milk before launch.
 
-Request free samples to test these trends at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) to test these trends, or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

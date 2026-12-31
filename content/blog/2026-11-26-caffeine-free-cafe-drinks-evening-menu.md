@@ -7,7 +7,7 @@ published: 2026-11-26
 cover: /images/hero-milkshake.webp
 coverAlt: A creamy fruit milkshake in a tall glass on a café counter
 products: milkshake/Vanilla, chocolate/Hot Chocolate
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 A caffeine free evening menu is a short list of drinks with no coffee, tea or matcha in them, so guests who come in after dinner still have something to order. For most cafés four to six drinks are enough: a hot milk drink, two milkshakes, a sparkling cordial and one colourful pure powder latte. All of them run on the stations you already have, with no new equipment.
@@ -39,7 +39,7 @@ For a larger cup, the Ube Premium guidance is **5 g per 300 ml** drink, which gi
 
 ### Classic Hot Chocolate (8 oz, coffee free)
 
-1. Combine **35 g** [chocolate base](/chocolate) and **200 ml** milk in a pitcher.
+1. Combine **35 g** [chocolate powder](/chocolate) base and **200 ml** milk in a pitcher.
 2. Steam to **60 to 65°C** and pour, leaving 10 to 20 ml headroom.
 
 ### Peach Mango Milkshake (12 oz)
@@ -93,4 +93,4 @@ Four to six is enough for most cafés: one hot drink, one or two milkshakes, one
 
 Yes. The milk based builds work with oat or almond milk at the same volumes.
 
-Request free samples for your evening menu at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples for your evening menu at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

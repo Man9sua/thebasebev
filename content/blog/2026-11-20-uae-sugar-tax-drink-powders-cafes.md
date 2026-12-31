@@ -7,7 +7,7 @@ published: 2026-11-20
 cover: /images/hero-cordial.webp
 coverAlt: A sparkling cordial drink with ice in a tall glass on a café counter
 products: chocolate/Hot Chocolate No Sugar, sugar-free/Hazelnut
-modified: 2026-12-24
+modified: 2026-12-31
 description: "The UAE sugar tax on drink powders, explained for cafés: which products are taxed, how powders are measured."
 ---
 
@@ -43,7 +43,7 @@ Registration duties sit with producers, importers and stockpilers. A café that 
 
 The tier is set by the sugar content of the **finished drink**, not of the powder. The volume of that drink comes from the preparation instructions on the label. Where the manufacturer gives none, the FTA applies a default formula of total sugar in grams × 20 ml, according to KPMG's summary.
 
-A worked example with a 25 g dose, the standard dose for a [chai latte base](/chai-latte):
+A worked example with a 25 g dose, the standard dose for a [chai latte powder](/chai-latte):
 
 1. One 1 kg bag gives 40 drinks at 25 g each.
 2. If the label says each dose makes 175 ml, the bag makes 7 litres of finished drink.
@@ -86,4 +86,4 @@ Not if it only buys from UAE suppliers and serves drinks in open cups. Direct im
 
 The tiered model was agreed at GCC level, but each country sets its own timing and procedures. Check with the tax authority in each market you supply.
 
-Request free samples and product specifications at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples and product specifications at [our contacts page](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

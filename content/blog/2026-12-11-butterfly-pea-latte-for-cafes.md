@@ -7,7 +7,7 @@ published: 2026-12-11
 cover: /images/hero-matcha.webp
 coverAlt: A milk latte in a glass on a café counter, the serve used for a butterfly pea latte
 products: colour-collection/Butterfly Pea, matcha/Anchan Blueberry
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Butterfly pea latte for café menus: exact doses for hot and iced serves, why the blue turns purple with acid."
 ---
 
@@ -68,12 +68,12 @@ The vanilla fills out the mild flavour without changing the colour.
 
 ### Butterfly Pea Cloud (iced, 12 oz)
 
-1. Whip **50 g [topping](/topping) powder** with **250 ml cold milk** (ratio 1:5) using a hand frother, hand mixer or blender.
+1. Whip **50 g [cold foam](/cold-foam) powder** with **250 ml cold milk** (ratio 1:5) using a hand frother, hand mixer or blender.
 2. Build the iced standard, leaving extra headroom.
 3. Spoon **50 to 60 g** of the foam on top.
 4. Finish with **1 to 2 g** freeze dried garnish.
 
-A pale foam over a blue body is the most photographed version of this drink. Our pairing card also lists butterfly pea with [matcha](/matcha) for a blue and green layered serve; taste it before launch, since matcha adds caffeine.
+A pale foam over a blue body is the most photographed version of this drink. Our pairing card also lists butterfly pea with [matcha powder](/matcha) for a blue and green layered serve; taste it before launch, since matcha adds caffeine.
 
 ## How many drinks 1 kg of powder makes
 
@@ -93,4 +93,4 @@ Yes. Keep the same 170 ml hot or 210 ml iced, and test the colour once with your
 
 The pH went up. Anthocyanins shift towards green in alkaline conditions, so check what else was added to the cup.
 
-Request free samples of our pure powders at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples of our pure powders at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

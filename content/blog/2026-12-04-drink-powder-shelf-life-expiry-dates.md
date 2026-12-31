@@ -7,7 +7,7 @@ published: 2026-12-04
 cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup, made with a dry chai latte base
 products: chocolate/Hot Chocolate No Sugar, matcha/Classic
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 Dry drink powders usually carry a shelf life measured in months, but the exact figure is set by the manufacturer for each product and only holds under the storage conditions printed on the pack. For example, The Base lists **18 months below 25°C** for its fruit tea base on the [Jam product page](/jam). A café buyer has three jobs: confirm the dates on the label are clear and compliant, check how much shelf life is left when stock arrives, and use packs in expiry order.
@@ -78,4 +78,4 @@ At the standard 25 g dose with 150 ml of milk or water in an 8 oz cup, 1 kg make
 
 Under GSO 150-2, adding stickers for production and expiry dates is not permitted. Dates should be printed or stamped on the pack by the producer.
 
-Request free samples at [/contacts](/contacts) or visit The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) or visit The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

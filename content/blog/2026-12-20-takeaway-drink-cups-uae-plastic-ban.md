@@ -7,7 +7,7 @@ published: 2026-12-20
 cover: /images/hero-iced-tea.webp
 coverAlt: An iced tea served over ice in a clear cup
 products: frappe/Coffee, iced-tea/Peach
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Takeaway drink cups for UAE cafés: which cup size fits each drink, how much headroom to leave."
 ---
 
@@ -53,7 +53,7 @@ Paper and fibre cups behave differently from the plastic they replace. Test each
 
 - Leave a [frappe](/frappe) in a 14 oz cup for 20 minutes and check the seam and base for softening.
 - Lid an [iced tea](/iced-tea) shaken with 150 g of ice and tip it on its side for 5 seconds to check the seal.
-- Hold a lidded [hot chocolate](/chocolate) steamed to 60 to 65°C for a minute to see if it needs a sleeve.
+- Hold a lidded [hot chocolate powder](/chocolate) steamed to 60 to 65°C for a minute to see if it needs a sleeve.
 - Test paper straws in the frappe and milkshake, where thick drinks soften them fastest.
 
 ## Products in this guide

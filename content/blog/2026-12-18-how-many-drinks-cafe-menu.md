@@ -7,6 +7,7 @@ published: 2026-12-18
 cover: /images/hero-chai-latte.webp
 coverAlt: "Iced chai latte in a clear glass with ice"
 products: chai-latte/Karak, frappe/Vanilla
+modified: 2026-12-31
 ---
 
 Most cafés do best with 8 to 12 core espresso drinks, 3 to 5 non-coffee lines and 1 to 2 seasonal specials. That is the range [Dripos recommends for an espresso-led café](https://www.dripos.com/counter-talk/how-to-build-a-coffee-shop-menu), and it keeps stock, training and prep under control. You can still list 15 or more drinks without new stock if they share a few bases.
@@ -66,7 +67,7 @@ Cover the reasons people walk in, not every flavour:
 
 Check the sales mix every month. A core drink that sits at the bottom for two months running is a candidate to cut. Replace it with a drink built on a base you already stock, so the change costs a recipe card, not a new SKU. Winter in the Gulf suits spiced and chocolate specials. From spring, move the special slot to iced and blended drinks.
 
-Our [chai latte base](/chai-latte) and frappe base are dosed in grams per cup, and our team helps cafés plan the full drinks menu around them.
+Our [chai latte powder](/chai-latte) and frappe base are dosed in grams per cup, and our team helps cafés plan the full drinks menu around them.
 
 ## FAQ
 

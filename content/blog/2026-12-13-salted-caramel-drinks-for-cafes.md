@@ -7,7 +7,7 @@ published: 2026-12-13
 cover: /images/hero-frappe.webp
 coverAlt: Blended frappe in a tall glass with a creamy topping
 products: frappe/Salted Caramel, cream-latte/Salty Caramel Sunset
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Salted caramel drinks for cafés: exact doses for a caramel hot chocolate, a caramel RAF and a caramel cookie frappe."
 ---
 
@@ -34,7 +34,7 @@ For a café, the practical point is pairing. Caramel and salted caramel sit on t
 3. Steam until smooth and **60 to 65°C**.
 4. Pour into the cup, leaving 10 ml headroom.
 
-The milk drops from the standard 200 ml to 180 ml because the sauce takes up space; 180 ml is the starting point used for winter hot drinks in an 8 oz cup. At 35 g, one kilo of [chocolate base](/chocolate) makes about 28 cups.
+The milk drops from the standard 200 ml to 180 ml because the sauce takes up space; 180 ml is the starting point used for winter hot drinks in an 8 oz cup. At 35 g, one kilo of [chocolate powder](/chocolate) base makes about 28 cups.
 
 ## Build 2: Caramel RAF (8 oz)
 
@@ -59,7 +59,7 @@ The [RAF base](/raf-coffee) contains no coffee; the barista adds fresh espresso.
 3. Pour into a 12 oz cup and crown with 30 g cream cheese topping.
 4. Finish with a thin caramel drizzle and biscuit crumbs.
 
-This build is lighter than the standard [frappe](/frappe) card (35 g base, 200 ml milk, 150 g ice in a 14 oz cup) because it is sized for 12 oz and carries a topping. For the crown, whip [topping](/topping) at the standard ratio of 50 g to 250 ml milk (1:5).
+This build is lighter than the standard [frappe](/frappe) card (35 g base, 200 ml milk, 150 g ice in a 14 oz cup) because it is sized for 12 oz and carries a topping. For the crown, whip [cold foam](/cold-foam) at the standard ratio of 50 g to 250 ml milk (1:5).
 
 ## What goes wrong with caramel drinks
 
@@ -85,4 +85,4 @@ Yes. The bases work with plant milk, and the RAF and chocolate drinks can also b
 
 About 28 cups at the standard 35 g dose.
 
-Request free samples at [/contacts](/contacts) or visit the The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) or visit The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

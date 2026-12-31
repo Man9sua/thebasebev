@@ -7,7 +7,7 @@ published: 2026-11-17
 cover: /images/hero-raf-coffee.webp
 coverAlt: Creamy raf coffee in a glass cup with a thick, silky milk foam on top
 products: raf-coffee/Vanilla, raf-coffee/Spanish Peach
-modified: 2026-12-24
+modified: 2026-12-31
 description: "What is raf coffee? A creamy espresso drink steamed together with milk and a sweet base."
 ---
 
@@ -96,4 +96,4 @@ Yes. The Base RAF bases work with plant milk. Steam to the same 60 to 65°C and 
 
 Start with three: a vanilla classic, one nut or caramel option and one seasonal fruit option. Rotate the seasonal one every few months.
 
-Request free samples at [/contacts](/contacts) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

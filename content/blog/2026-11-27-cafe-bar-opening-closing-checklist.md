@@ -7,7 +7,7 @@ published: 2026-11-27
 cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, ready for the first service of the day
 products: chocolate/Hot Chocolate No Sugar, topping/Classic Cheese Cream
-modified: 2026-12-24
+modified: 2026-12-31
 description: "A café bar opening and closing checklist for drinks: fridge temperatures, milk and base prep, dose checks, topping batches and end of day cleaning."
 ---
 
@@ -98,4 +98,4 @@ Below 5°C. Check and log the fridge at opening and closing so you can show it d
 
 In tightly closed containers or sealed bags, in a cool, dry place away from steam and the dishwasher. Use a dry scoop every time.
 
-Request free samples at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

@@ -7,7 +7,7 @@ published: 2026-12-03
 cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup on a café counter, made from a dry beverage base
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
-modified: 2026-12-24
+modified: 2026-12-31
 description: "What to include in a drink premix RFQ: drink specs, doses, volumes, documents, packaging, lead time and sample terms."
 ---
 
@@ -99,4 +99,4 @@ Invite enough suppliers to compare real options, but only as many as your team c
 
 Yes. Without a dose, price per kilogram tells you nothing about cost per drink. State your dose and ask suppliers to quote at theirs as well.
 
-Request free samples for your next quote round at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples for your next quote round at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

@@ -9,6 +9,7 @@ coverAlt: Blue matcha latte in a glass
 products: matcha/Anchan Blueberry, colour-collection/Butterfly Pea
 seoTitle: "Blue Matcha Latte Recipe: 25 g Base, Hot or Iced"
 description: "Blue matcha latte recipe: 25 g blue matcha base, 30 ml hot water and 280 ml milk at 60 to 65°C. No dye, colour from butterfly pea."
+modified: 2026-12-31
 ---
 
 Blue matcha is not green tea. The colour comes from butterfly pea flower, which gives a sky blue latte with a soft floral taste and no caffeine from tea.
@@ -36,7 +37,7 @@ Butterfly pea changes colour with acid. A squeeze of lemon turns the drink purpl
 
 ## Products in this recipe
 
-[Matcha Anchan Blueberry](/matcha/matcha-anchan-blueberry-500g): blue butterfly pea latte base with blueberry.
+[Matcha Anchan Blueberry](/matcha/matcha-anchan-blueberry-500g): blue butterfly pea latte base with blueberry, part of the [matcha powder](/matcha) range.
 
 [Butterfly Pea powder](/pure-powders/butterfly-pea-powder-100g): pure blue powder for your own builds.
 

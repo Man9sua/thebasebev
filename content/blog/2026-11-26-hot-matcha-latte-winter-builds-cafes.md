@@ -7,7 +7,7 @@ published: 2026-11-26
 cover: /images/hero-matcha.webp
 coverAlt: A matcha latte in a glass cup with a layer of milk foam on a café counter
 products: matcha/Classic, colour-collection/Matcha
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to make a hot matcha latte for a café menu: standard doses for base and pure powder, steaming at 60 to 65°C."
 ---
 
@@ -100,4 +100,4 @@ With a matcha base, 20 g with 200 ml milk in an 8 oz cup. With pure matcha powde
 
 Yes. The Base matcha bases work with plant milk at the same volume. Plant milks foam differently, so check the fill on your first cups.
 
-Request free samples of our matcha bases at [/contacts](/contacts), or taste these builds at the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) of our [matcha powder](/matcha) bases, or taste these builds at the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
