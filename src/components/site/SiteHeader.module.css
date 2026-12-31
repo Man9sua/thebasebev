@@ -293,7 +293,7 @@
   .header .cta:not(#cta) {
     margin-left: 8px;
     padding-inline: 11px !important;
-    font-size: 14px !important;
+    font-size: var(--ds-caption) !important;
   }
 }
 
