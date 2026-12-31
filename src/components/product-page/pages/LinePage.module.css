@@ -43,13 +43,10 @@ html :global(.tbb) .lead { margin: 6px 0 0 !important; font-size: var(--ds-lead)
 .price { margin-top: 36px; }
 html :global(.tbb) .priceNote { margin: 0 0 14px !important; font-size: var(--ds-text); font-weight: 600; }
 
-/* Glass: dense enough for black text to stay above 7:1, solid when transparency is off. */
-.plaque, .glass {
-  background: linear-gradient(150deg, rgb(255 255 255 / 0.56), rgb(255 255 255 / 0.42)); color: #0e0e0e;
-  border: 1px solid rgb(255 255 255 / 0.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 12px 30px rgb(20 16 14 / 0.2);
-  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
-}
-@media (prefers-reduced-transparency: reduce) { .plaque, .glass { background: #ece7e4; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+/* Solid white, no glass: the owner rejected frosted cards (design check, Impeccable craft floor). */
+.plaque { background: #fff; color: #0e0e0e; border: 1px solid rgb(14 14 14 / 0.08); box-shadow: none; }
+/* The site's secondary button: no fill, an ink outline (audit:design checks it). */
+.glass { background: transparent; color: #0e0e0e; border: 1px solid #0e0e0e; box-shadow: none; }
 .plaque { display: flex; gap: 12px; max-width: 372px; box-sizing: border-box; margin: 0; padding: 18px 24px 22px; border-radius: 22px; }
 .plaque > div { flex: 1 1 0; display: grid; align-content: end; gap: 8px; }
 .plaque dt { font-size: var(--ds-text); font-weight: 500; }
@@ -62,11 +59,13 @@ html :global(.tbb) .priceNote { margin: 0 0 14px !important; font-size: var(--ds
    other page and failed audit:design on all six widths. */
 html .page .act {
   display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; padding: 0 28px; border-radius: 999px;
-  font: 600 15px/1.2 var(--ds-font); letter-spacing: 0; text-transform: none; text-decoration: none; white-space: nowrap; cursor: pointer; transition: filter 160ms ease;
+  font: 600 15px/1.2 var(--ds-font); letter-spacing: 0; text-transform: none; text-decoration: none; white-space: nowrap; cursor: pointer; transition: filter 160ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
+/* Press feedback (Emil Kowalski): a 3% press so the tap is felt. */
+html .page .act:active { transform: scale(0.97); }
 html .page .act:hover { filter: brightness(1.12); }
 html .page .act:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-html .page .dark { border: 1px solid rgb(255 255 255 / 0.2); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 42%, #000), #000); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3); }
+html .page .dark { border: 1px solid #000; background: #000; color: #fff; box-shadow: none; }
 html .page .glass { color: #0e0e0e; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
@@ -214,7 +213,7 @@ html :global(.tbb) .wide { max-width: min(100%, 54ch); font-size: var(--ds-lead)
 
 /* Frosted cards (line and product pages) */
 .recipes article, .certs > span { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }
-.plaque dd { background: rgba(255, 255, 255, .7); }
+.plaque dd { background: #f2f2f2; }
 .review { background: var(--frost-card-bg) !important; border: var(--frost-card-border) !important; box-shadow: var(--frost-card-shadow); -webkit-backdrop-filter: var(--frost-blur); backdrop-filter: var(--frost-blur); }
 
 html :global(.tbb) .start { margin: 4px 0 24px !important; font-size: var(--ds-text); }
