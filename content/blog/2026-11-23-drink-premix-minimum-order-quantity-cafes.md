@@ -7,7 +7,7 @@ published: 2026-11-23
 cover: /images/hero-iced-tea.webp
 coverAlt: "Iced tea in a tall glass with ice on a café counter"
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Drink premix minimum order quantity explained for cafés: why suppliers set MOQs, how to check if an MOQ fits your sales."
 ---
 
@@ -82,4 +82,4 @@ About 28 to 50: 50 iced teas at 20 g, 40 chai lattes at 25 g, or about 28 frappe
 
 Only if you can finish the stock well within its shelf life and store it dry and cool. Unsold or spoiled powder cancels any volume discount.
 
-Request free samples at [/contacts](/contacts) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

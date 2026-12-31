@@ -7,7 +7,7 @@ published: 2026-12-13
 cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte in a glass cup on a café counter
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to import drink premix into Oman: FSQC product registration, the 2027 halal certificate rule."
 ---
 To import drink premix into Oman, a distributor needs each product registered with the **Food Safety and Quality Center (FSQC)**, labels with all mandatory information in Arabic, and a clean document pack from the manufacturer: lab report, label file, health certificate, invoice and packing list. From 1 July 2027 there is one more check: the halal certificate must come from a certification body that FSQC has designated.
@@ -81,4 +81,4 @@ Until 1 July 2027 the current practice applies. After that date, the certificate
 
 Five years, unless the product or its formulation changes.
 
-Request free samples at [/contacts](/contacts) or visit the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.
+Request [free samples](/request-samples) or visit the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.

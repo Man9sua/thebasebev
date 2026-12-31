@@ -8,7 +8,8 @@ cover: /images/glass-cordial.webp
 coverAlt: A sparkling mojito mocktail with lime and ice in a short glass
 products: cordial/Classic Mojito, iced-tea/Peach
 seoTitle: "How to Become a Mixologist for an Alcohol-Free Bar"
-description: "Become a mixologist for an alcohol-free bar: 5 skills bars test, dry mixology courses in Dubai, and 3 mocktail builds from AED 1.10 a glass."
+description: "Become a mixologist for an alcohol-free bar: 5 skills bars test, dry mixology courses in Dubai, and 3 mocktail builds with exact doses."
+modified: 2026-12-31
 ---
 
 An alcohol-free bar hires a mixologist for the same reason a cocktail bar does: a drink that looks good, tastes balanced and comes out the same on the hundredth order. Without spirits, the work moves to acid, sweetness, bubbles, ice and garnish. Here is what to learn and how to practise it.
@@ -56,7 +57,7 @@ Keep to two flavour accents per drink at most. Our pairing list for cordials is 
 
 ## What it means for your career
 
-- The mojito above costs about AED 1.10 of base a glass, the peach iced tea about AED 1.22, both without VAT. A mixologist who can quote the cost of each drink is the one asked to write the menu.
+- Cost every glass the same way: pack price divided by glasses per pack, plus the sparkling water and garnish. A mixologist who can quote the cost of each drink is the one asked to write the menu.
 - Write every drink as a card: name, glass, ingredients in grams and millilitres, method, garnish. Head mixologists are hired on their cards.
 - Ramadan, summer and wedding season each want a new list. Our team builds seasonal menus with bars, and courses and tests are on [The Base Academy](/academy).
 

@@ -7,7 +7,7 @@ published: 2026-12-11
 cover: /images/hero-iced-tea.webp
 coverAlt: Iced tea poured over ice in a tall glass on a café counter, prepared from a batched base
 products: topping/Classic Cheese Cream, iced-tea/Peach
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Batching café drinks: which bases to pre-weigh or pre-mix before a rush, batch sizes in grams and ml."
 seoTitle: "Batching Café Drinks: What to Prep Ahead and Hold Times"
 ---
@@ -78,4 +78,4 @@ It is better not to. Pre-weigh 25 g doses of base instead and add milk at order.
 
 No. Keep them in lidded, labelled containers in a cool, dry spot away from steam and ice. Refrigerating dry powder can add moisture and cause clumping.
 
-Request free samples to test your batch routine at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) to test your batch routine, or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

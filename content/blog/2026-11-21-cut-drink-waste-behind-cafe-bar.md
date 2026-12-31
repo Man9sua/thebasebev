@@ -7,7 +7,7 @@ published: 2026-11-21
 cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass cup with steamed milk foam on a café bar counter
 products: chocolate/Hot Chocolate No Sugar, topping/Classic Cheese Cream
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to cut drink waste in a café: measure milk and powder by weight, match pitchers to cup sizes, batch toppings to demand and log remakes."
 ---
 
@@ -60,7 +60,7 @@ Keep a scale at each base station for the first month, then check scoops against
 
 Toppings fail when they are made too early or in too large a batch.
 
-1. Prepare cold foam at a fixed ratio: **50 g [topping](/topping) powder with 250 ml milk** (1:5), whipped with a hand frother, mixer or blender.
+1. Prepare cold foam at a fixed ratio: **50 g [cold foam](/cold-foam) powder with 250 ml milk** (1:5), whipped with a hand frother, mixer or blender.
 2. Batch for the next hour of sales, not the whole shift.
 3. Portion freeze dried garnish at **1 to 2 g** per drink.
 4. Limit each drink to **two flavour accents**. Every extra component is another item to stock and throw away.
@@ -90,4 +90,4 @@ Weigh every powder dose while the team learns. After that, a scoop checked again
 
 Two weeks gives enough data to see patterns. Repeat it every quarter and after menu changes.
 
-Request free samples at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

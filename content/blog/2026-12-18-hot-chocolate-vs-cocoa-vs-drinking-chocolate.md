@@ -7,7 +7,7 @@ published: 2026-12-18
 cover: /images/hero-chocolate.webp
 coverAlt: A cup of hot chocolate with a smooth milk surface, made from a chocolate base
 products: chocolate/Hot Chocolate, chocolate/Hot Chocolate No Sugar
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 Cocoa powder is ground roasted cocoa with no sugar, drinking chocolate is cocoa powder already mixed with sugar, and hot chocolate is the drink you make from either one. For a café, the choice is less about the name and more about how many steps the barista needs to make the same cup every time. A ready chocolate base cuts that down to one scoop and steamed milk: 35 g per 200 ml for an 8 oz cup.
@@ -36,7 +36,7 @@ Many cafés keep one route for the core menu and use another for a premium desse
 
 This is our barista standard for a hot chocolate.
 
-- 35 g [chocolate base](/chocolate)
+- 35 g [chocolate powder](/chocolate) base
 - 200 ml milk
 
 1. Add the chocolate base to the steaming pitcher with the milk.
@@ -53,7 +53,7 @@ A flavoured hot chocolate is an easy upsell in winter, but too many additions ma
 - Keep to two flavour accents per drink at most.
 - Dose sauces at 15 to 20 g, around the glass or on top.
 
-For a crown, whip 50 g of [topping](/topping) with 250 ml milk (ratio 1:5) and spoon it over the drink. Finish with 1 to 2 g of freeze dried [garnish](/garnish) for colour.
+For a crown, whip 50 g of [cold foam](/cold-foam) with 250 ml milk (ratio 1:5) and spoon it over the drink. Finish with 1 to 2 g of freeze dried [garnish](/garnish) for colour.
 
 ## Dairy free and iced versions
 
@@ -79,4 +79,4 @@ Yes, but you need to add and weigh sugar separately and make a paste first so it
 
 Yes. The Base bases work with plant milk at the same dose as dairy.
 
-Request free samples at [/contacts](/contacts) or taste our hot chocolate at the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) or taste our hot chocolate at the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.

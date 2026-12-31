@@ -7,7 +7,7 @@ published: 2026-12-07
 cover: /images/hero-frappe.webp
 coverAlt: A blended frappe in a tall glass on a café counter, one of the drinks tracked in a monthly stock count
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to compare actual vs theoretical usage of drink bases in a café: count stock, multiply cups sold by the recipe dose."
 ---
 
@@ -81,4 +81,4 @@ Set a tolerance for your own operation and track the trend. The aim is a gap clo
 
 Yes. Ring them through the POS at zero price so they count as sales. Otherwise they appear as unexplained loss.
 
-Request free samples at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

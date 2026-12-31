@@ -7,7 +7,7 @@ published: 2026-11-16
 cover: /images/hero-frappe.webp
 coverAlt: A blended frappe in a tall glass on a café counter, made from a dry powder base
 products: frappe/Vanilla, chocolate/Hot Chocolate No Sugar
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 A syrup adds flavour and sweetness to a drink that already has its body, such as espresso and milk. A powder premix carries flavour, sweetness and body in one weighed dose, so it suits drinks that have to be built from scratch: chai, hot chocolate, frappe, milkshake, matcha, iced tea and cordial. Most cafés end up using both, with a powder base for the drink and syrup only as a measured accent.
@@ -78,4 +78,4 @@ Not usually. The Base bases are medium sweet, so taste at the standard dose befo
 
 Many drinks work that way, but most cafés keep one or two syrups for flavoured espresso drinks and small accents.
 
-Request free samples to run your own comparison at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) to run your own comparison, or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

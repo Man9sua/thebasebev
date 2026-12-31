@@ -7,7 +7,7 @@ published: 2026-11-17
 cover: /images/hero-cordial.webp
 coverAlt: A sparkling cordial drink with ice in a tall glass on a café counter
 products: chocolate/Hot Chocolate No Sugar, frappe/Coffee
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to price café drinks in the UAE: cost every gram and millilitre, divide by a target beverage cost of 20 to 30%."
 ---
 
@@ -85,4 +85,4 @@ No. Cost the cup without VAT, calculate the net price, then multiply by 1.05 for
 
 Weigh doses, mark fill lines on jugs, assign one cup size per drink and recheck scoops against the scale every month.
 
-Request free samples to cost your own recipes at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) to cost your own recipes, or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

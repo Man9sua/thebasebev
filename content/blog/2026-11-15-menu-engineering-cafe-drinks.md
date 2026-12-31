@@ -7,7 +7,7 @@ published: 2026-11-15
 cover: /images/hero-milkshake.webp
 coverAlt: A row of café drinks on a counter, ready for a menu review
 products: chocolate/Hot Chocolate No Sugar, frappe/Salted Caramel
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Menu engineering for café drinks: how to sort every drink by margin and popularity, what to do with stars, plowhorses, puzzles and dogs."
 ---
 
@@ -95,4 +95,4 @@ Not automatically. Test one change, such as a new name or a counter tasting, for
 
 About an afternoon once recipe cards and 90 days of sales data are ready. The recipe cards take the most time the first time round.
 
-Request free samples at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

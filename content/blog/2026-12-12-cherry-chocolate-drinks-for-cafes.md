@@ -7,7 +7,7 @@ published: 2026-12-12
 cover: /images/hero-chocolate.webp
 coverAlt: A hot chocolate in a cup with a thick milk foam on a café counter
 products: chocolate/Hot Chocolate, topping/Cherry
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Cherry chocolate drinks for cafés: a hot cherry mocha, an iced cherry chocolate with cold foam, a cherry chocolate milkshake and a cherry Raf."
 ---
 
@@ -36,7 +36,7 @@ Keep to the rule of **a maximum of two flavour accents per drink**. Chocolate pl
 
 An 8 oz build adapted from our chocolate standard (35 g base, 200 ml milk) and our winter hot frame, which starts at 180 ml milk to keep 10 ml headroom.
 
-- 35 g [chocolate base](/chocolate)
+- 35 g [chocolate powder](/chocolate) base
 - 20 ml espresso
 - 180 ml milk
 - 20 g cherry compote
@@ -55,7 +55,7 @@ A 12 oz build with no coffee.
 - 35 g chocolate base
 - 200 ml milk
 - 100 g ice
-- 50 g cold foam (made from [topping](/topping) at 50 g per 250 ml milk, ratio 1:5)
+- 50 g cold foam (made from [cold foam](/cold-foam) at 50 g per 250 ml milk, ratio 1:5)
 - 1 to 2 g freeze dried cherry or red fruit [garnish](/garnish)
 
 1. Dry shake the chocolate base and milk, without ice, until fully dissolved and slightly frothy.
@@ -111,4 +111,4 @@ The iced cherry chocolate and the cherry chocolate milkshake above contain no co
 
 Yes. The bases work with plant milk, so oat or almond milk can replace dairy at the same volume.
 
-Request free samples to test these builds at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) to test these builds, or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

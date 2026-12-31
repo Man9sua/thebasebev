@@ -7,7 +7,7 @@ published: 2026-12-14
 cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte in a glass made with plant milk, ready for a dairy free café menu
 products: matcha/Classic, iced-tea/Peach
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Veganuary drinks for cafés: dairy free chai, matcha, iced tea, cordial and fruit tea builds with exact doses."
 ---
 
@@ -44,7 +44,7 @@ The Base bases are medium sweet, work with plant milk and can be served iced, so
 
 **Plant milk matcha (8 oz)**
 
-1. Whisk 3 g pure [matcha](/matcha) powder with 40 ml water at 70°C until no lumps remain.
+1. Whisk 3 g pure [matcha powder](/matcha) powder with 40 ml water at 70°C until no lumps remain.
 2. Steam 170 ml plant milk and pour over the matcha.
 3. Optional accent: coconut or vanilla.
 
@@ -86,4 +86,4 @@ Pure matcha powder contains no milk, so a matcha latte made with 3 g powder, 40 
 
 Iced tea, cordial sodas, hot fruit tea and chai made with water. All four use water or sparkling water as the only liquid.
 
-Request free samples and specification sheets at [/contacts](/contacts), or visit The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples and specification sheets at [our contacts page](/contacts), or visit The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

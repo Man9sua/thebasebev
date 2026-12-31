@@ -7,7 +7,7 @@ published: 2026-12-05
 cover: /images/hero-chocolate.webp
 coverAlt: A cup of hot chocolate on a café counter
 products: chocolate/Hot Chocolate No Sugar, sugar-free/Hazelnut
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Sugar free and no added sugar mean different things on a drink powder label."
 ---
 
@@ -27,7 +27,7 @@ In the GCC these claims are governed by [GSO 2333:2022, Requirements for Health 
 
 ## When a no added sugar drink can be called sugar free
 
-Usually not. Take a standard hot chocolate: **35 g of base with 200 ml of milk** in an 8 oz cup. Even if the base has no added sugar, milk carries its own natural sugar (lactose), so the finished cup is not sugar free.
+Usually not. Take a hot chocolate: **35 g of sweetened base with 200 ml of milk** in an 8 oz cup, or 10 g of the more concentrated Chocolate No Added Sugar with the same 200 ml. Even with the no added sugar base, milk carries its own natural sugar (lactose), so the finished cup is not sugar free.
 
 The bar can also cancel a claim in seconds:
 
@@ -73,4 +73,4 @@ No. Lactose is a natural milk sugar, so it does not break a no added sugar claim
 
 Only if the finished drink meets the sugar free condition, which few milk drinks do. Describing the build, such as "no added sugar at the bar", is more accurate.
 
-Request free samples with nutrition specs at [/contacts](/contacts), or visit the Al Quoz showroom Monday to Saturday, 9:00 to 18:00.
+Request free samples with nutrition specs at [our contacts page](/contacts), or visit the Al Quoz showroom Monday to Saturday, 9:00 to 18:00.

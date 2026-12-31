@@ -7,7 +7,7 @@ published: 2026-11-14
 cover: /images/hero-chocolate.webp
 coverAlt: Hot chocolate in a cup with a dusting of cinnamon on a café counter
 products: chai-latte/Karak Saffron, chocolate/Hot Chocolate
-modified: 2026-12-24
+modified: 2026-12-31
 seoTitle: "Saffron Hot Chocolate: 4 Karak Spiced Winter Builds"
 ---
 
@@ -38,8 +38,8 @@ Combine the bases and milk in the pitcher before steaming. Steaming dissolves th
 
 The signature version, with a saffron cold foam on top.
 
-- 20 g classic [chocolate base](/chocolate)
-- 20 g saffron karak [chai latte base](/chai-latte)
+- 20 g classic [chocolate powder](/chocolate) base
+- 20 g saffron karak [chai latte powder](/chai-latte)
 - 180 ml milk
 - 20 g saffron cold foam
 - Cinnamon powder for dusting
@@ -98,4 +98,4 @@ The four builds here contain no coffee. The chai latte base is a tea style base,
 
 The builds above use 25 to 40 g of base in total with 180 ml milk: 20 g plus 20 g for the saffron chocolates, 15 g plus 15 g for the orange blossom version, and 25 g for the date masala chai.
 
-Request free samples to test these builds at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) to test these builds, or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

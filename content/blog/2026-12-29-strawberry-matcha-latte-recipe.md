@@ -9,6 +9,7 @@ coverAlt: Strawberry matcha latte in a glass
 products: matcha/Strawberry
 seoTitle: "Strawberry Matcha Latte Recipe: 20 g Base"
 description: "Strawberry matcha latte recipe: 20 g Matcha Strawberry base, 200 ml milk and ice. The trending pink and green drink in one pouch."
+modified: 2026-12-31
 ---
 
 Strawberry matcha is the pink and green drink that keeps trending on social feeds. The usual build needs fresh strawberry purée and pure matcha. Our Matcha Strawberry base puts both in one pouch.
@@ -32,7 +33,7 @@ Put a spoon of strawberry purée at the bottom before the ice. The pink sits und
 
 ## Products in this recipe
 
-[Matcha Strawberry](/matcha/matcha-strawberry-500g): matcha latte base with strawberry, 20 g with 200 ml milk.
+[Matcha Strawberry](/matcha/matcha-strawberry-500g): matcha latte base with strawberry, 20 g with 200 ml milk. See the other flavours on the [matcha powder](/matcha) page.
 
 ## FAQ
 

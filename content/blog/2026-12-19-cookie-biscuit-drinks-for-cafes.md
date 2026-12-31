@@ -7,7 +7,7 @@ published: 2026-12-19
 cover: /images/hero-frappe.webp
 coverAlt: A blended caramel frappe in a tall glass topped with cream and biscuit crumbs
 products: milkshake/Cookies & Cream, topping/Cookies & Cream
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 Cookie drinks are coffee, matcha and blended drinks built around crushed biscuit, usually a caramelised spiced biscuit or a chocolate sandwich cookie. They are one of the fastest growing dessert flavours on café menus: the share of US restaurants serving cookie butter grew 80% in 12 months to 2.4% in October 2026, and coffee drinkers over-index on it 5.5 times, according to [Tastewise menu data](https://tastewise.io/blog/cookie-butter-trends). The builds below take 10 to 30 g of biscuit per cup and run on bases most bars already stock.
@@ -55,7 +55,7 @@ Cream cheese crown:
 2. Blend until smooth and pour into a 12 oz cup.
 3. Top with 30 g cream cheese topping, then add biscuit crumbs and a thin caramel drizzle.
 
-For the topping, our bar standard is 50 g of [topping base](/topping) whipped with 250 ml milk (1:5), which gives enough for several drinks.
+For the topping, our bar standard is 50 g of [cold foam base](/cold-foam) whipped with 250 ml milk (1:5), which gives enough for several drinks.
 
 ## Cookies and Cream Milkshake, 12 oz
 
@@ -109,4 +109,4 @@ Yes. Blend crushed biscuit with cold milk, espresso and a vanilla RAF base, then
 
 Blended biscuit is best in iced drinks. For a hot version, steam the drink plain and use biscuit only as a crumb garnish so it stays crisp.
 
-Request free samples at [/contacts](/contacts) or taste these builds at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.
+Request [free samples](/request-samples) or taste these builds at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.

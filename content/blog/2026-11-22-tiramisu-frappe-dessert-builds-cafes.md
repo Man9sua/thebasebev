@@ -7,7 +7,7 @@ published: 2026-11-22
 cover: /images/hero-frappe.webp
 coverAlt: A blended frappe in a tall glass with a creamy topping on a café counter
 products: frappe/Coffee, topping/Classic Cheese Cream
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 A tiramisu frappe is a blended iced coffee that tastes like the dessert: espresso, a creamy cheese layer and cocoa. A café can make it from a dry vanilla frappe base in one blender cycle: 25 g base, 150 ml milk, 30 ml espresso, 30 g cream cheese or mascarpone, 4 g cocoa powder and 120 g ice in a 12 oz cup. Three more dessert builds follow.
@@ -39,7 +39,7 @@ Our everyday frappe standard is 35 g base, 200 ml milk and 150 g ice in a 14 oz 
 1. Add the frappe base, milk, espresso, cream cheese, cocoa powder and ice to the blender.
 2. Blend until smooth and creamy.
 3. Pour into a 12 oz glass.
-4. Finish with cream cheese [topping](/topping), a dusting of cocoa powder and the crushed ladyfinger.
+4. Finish with cream cheese [cold foam](/cold-foam), a dusting of cocoa powder and the crushed ladyfinger.
 
 ## How to make a Cream Crown Frappe
 
@@ -79,7 +79,7 @@ Condensed milk is sweet, so taste the first cups before adding any syrup.
 
 ## A dessert option without coffee
 
-Yes. The **Gianduja Cocoa** is a shaken iced chocolate with hazelnut, built on a [chocolate base](/chocolate) with no espresso.
+Yes. The **Gianduja Cocoa** is a shaken iced chocolate with hazelnut, built on a [chocolate powder](/chocolate) base with no espresso.
 
 - 45 g chocolate base
 - 200 ml milk
@@ -107,4 +107,4 @@ The builds above use 20 to 25 g of base. Our standard frappe without dessert acc
 
 Yes. The bases work with plant milk at the same volume. Check the cream cheese topping and condensed milk separately if you need a fully dairy free drink.
 
-Request free samples to test these builds at [/contacts](/contacts), or taste them at the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) to test these builds, or taste them at the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

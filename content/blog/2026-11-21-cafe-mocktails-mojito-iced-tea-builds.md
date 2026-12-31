@@ -7,7 +7,7 @@ published: 2026-11-21
 cover: /images/hero-cordial.webp
 coverAlt: Sparkling cordial mocktail with ice, fresh fruit and mint in a tall glass
 products: cordial/Green Tea Mojito, iced-tea/Lemon
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Café mocktails without a bartender: five alcohol free mojito and iced tea builds with exact doses in grams and ml."
 seoTitle: "Café Mocktails: 5 Mojito and Iced Tea Builds"
 ---
@@ -125,4 +125,4 @@ Yes. Dissolve the iced tea base in water at the 20 g to 150 ml ratio, chill, the
 
 Yes. All The Base products are Halal certified and made in the UAE under HACCP and ISO 22000.
 
-Request free samples of cordial and iced tea bases at [/contacts](/contacts) or taste them at the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.
+Request free samples of cordial and iced tea bases at [our contacts page](/contacts) or taste them at the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.

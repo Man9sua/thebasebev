@@ -9,6 +9,7 @@ coverAlt: Iced matcha milk with a cheese foam cap in a clear glass
 products: matcha/Pure, topping/Classic Cheese Cream
 seoTitle: "Matcha Bubble Tea Recipe: 350, 500 and 650 ml Doses"
 description: "Matcha bubble tea recipe for cafés: 5 g pure matcha, 150 ml milk, 80 g tapioca and 70 g cheese foam in a 500 ml cup. Doses for 3 cup sizes."
+modified: 2026-12-31
 ---
 
 Matcha bubble tea is shaken matcha milk over ice and tapioca pearls, with a salty cheese foam on top. It is the easiest bubble tea to add if the bar already sells matcha: no tea brewing, one shaker, one minute a cup. Here is the card we use for a 500 ml cup.
@@ -57,13 +58,13 @@ Pure matcha keeps the bar in control of sweetness, which is why the card has can
 
 ## What it means for the bar
 
-- One 500 g pouch of pure matcha makes 100 cups at 5 g, about AED 1.79 of matcha a cup before VAT.
+- One 500 g pouch of pure matcha makes 100 cups at 5 g, so the matcha cost per cup is the pouch price divided by 100.
 - Cooked pearls go into a closed container at 5 to 6°C, and the foam too, so both are ready at opening.
 - The same pearls, foam and ice work for chai, taro or mango bubble tea, so a second flavour costs one new base.
 
 ## Products in this recipe
 
-[Pure Matcha](/matcha/matcha-pure-500g): green tea powder with only matcha inside, 4 to 6 g a cup.
+[Pure Matcha](/matcha/matcha-pure-500g): green tea powder with only matcha inside, 4 to 6 g by bubble tea cup size. The full range is on the [matcha powder](/matcha) page.
 
 [Cold Foam Classic Cheese Cream](/cold-foam/cold-foam-classic-cheese-cream-500g): salty cheese cream cap, 50 g with 250 ml milk, no cream cheese to prep.
 

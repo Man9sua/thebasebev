@@ -9,6 +9,7 @@ coverAlt: A café bar with an espresso machine where baristas train in The Base 
 products: raf-coffee/Vanilla, matcha/Classic
 seoTitle: "How to Become a Barista in the UAE: Skills and Training"
 description: "How to become a barista in the UAE: 5 skills cafés hire for, SCA Barista Skills levels, the health card, and 6 drinks to master before your first shift."
+modified: 2026-12-31
 ---
 
 Cafés in the UAE hire baristas who can hold a busy hour, not baristas with the longest list of certificates. You need five skills, one food handler health card, and six drinks you can make the same way a hundred times. Here is the path we see work.
@@ -46,7 +47,7 @@ The bases are why these drinks are fast: one dose, one stir or steam, no brewing
 
 ## What it means for your career
 
-- Raf costs the café about AED 1.20 of base a cup. A barista who knows the cost of each drink is the one who gets promoted to head barista.
+- Work out what each drink costs the café: pack price divided by cups per pack, plus milk and espresso. A barista who knows the cost of each drink is the one who gets promoted to head barista.
 - Head baristas train the team and write the recipe cards. Learn to write a card: drink, cup, ingredients in grams, steps.
 - Our team runs masterclasses for groups of 20 or more. Courses and tests are on [The Base Academy](/academy).
 

@@ -9,6 +9,7 @@ products: cordial/Red Rose Lemon, matcha/Pure
 coverAlt: "Sparkling cordial over ice with lime and thyme next to a The Base Cordial pouch"
 seoTitle: "Café Drink Trends 2027: 5 Drinks to Add in January"
 description: "5 café drink trends for 2027 from Pinterest, the Global Wellness Institute and The Economist, with doses for the drinks to add in January."
+modified: 2026-12-31
 ---
 
 Every December, Pinterest, the Global Wellness Institute and The Economist publish their forecasts for the year ahead. We read the 2027 editions and kept only what changes a café drinks menu. Each trend below comes with one drink you can add in January without new equipment.
@@ -30,8 +31,8 @@ Ice | 150 g
 
 1. Sour takes over from sweet, from Pinterest Predicts 2027 ("Tang It"). Add a [sour lemonade](/recipes/sour-lemonade-any-puree) on the [Cordial](/cordial) Sweet and Sour Mix.
 2. Flavoured water and botanical drinks, from Pinterest Predicts 2027 ("Elixir Era"). Add a [Lychee Petal Mojito](/recipes/lychee-petal-mojito) on [Red Rose Lemon](/cordial/cordial-red-rose-lemon-500g).
-3. Deep moss green in desserts and drinks, from Pinterest Predicts 2027 ("Moss Boss"). Add an [iced matcha with no added sugar](/recipes/iced-matcha-no-added-sugar) on [pure matcha](/matcha/matcha-pure-500g).
-4. Less sugar, from The Economist, The World Ahead 2027. Add a hot chocolate on [Chocolate No Added Sugar](/chocolate): 35 g and 200 ml of milk.
+3. Deep moss green in desserts and drinks, from Pinterest Predicts 2027 ("Moss Boss"). Add an [iced matcha with no added sugar](/recipes/iced-matcha-no-added-sugar) on [pure matcha powder](/matcha/matcha-pure-500g).
+4. Less sugar, from The Economist, The World Ahead 2027. Add a hot chocolate on [Chocolate No Added Sugar hot chocolate powder](/chocolate): it is more concentrated than the Classic, 10 g per 200 ml of milk, so price it per cup, not per kg.
 5. Wellness keeps growing in the Middle East, from the Global Wellness Institute 2026 monitor. Add tea or [pure powder](/pure-powders) drinks with a one-line ingredient list.
 
 Pinterest builds its forecast from what people search and save, and the three trends above are the ones that reach a drinks menu. Sour is the clearest: guests who order a lemonade now expect it tart, and a sour base with one purée gives a new drink for every purée on the shelf.

@@ -7,7 +7,7 @@ published: 2026-11-27
 cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup with a layer of milk foam on a café counter
 products: chai-latte/Karak, chai-latte/Masala
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 Karak and masala chai are both spiced milk teas, but they are built differently. **Karak** is strong black tea with cardamom and often saffron, cooked thick and sweet with evaporated or condensed milk. **Masala chai** uses a wider spice blend (cinnamon, clove, ginger, black pepper) with regular milk, so it is lighter and more aromatic. For a café, both can run from a dry base at the same standard: 25 g of base with 150 ml milk or water in an 8 oz cup.
@@ -27,7 +27,7 @@ In practice:
 
 Our barista standard for a hot chai in an **8 oz cup**:
 
-1. 25 g karak or masala [chai latte base](/chai-latte).
+1. 25 g karak or masala [chai latte powder](/chai-latte).
 2. 150 ml milk, or water for a lighter tea style serve.
 3. Steam with the wand, or stir until fully dissolved.
 4. Serve at 60 to 65°C, leaving 10 to 20 ml headroom.
@@ -90,4 +90,4 @@ The standard is 25 g of base with 150 ml milk or water in an 8 oz cup.
 
 Yes. Both karak and masala chai are built on black tea, so they contain caffeine. Check the base specification if you need exact values for your menu.
 
-Request free samples of our karak and masala bases at [/contacts](/contacts), or taste them at the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples of our karak and masala bases at [our contacts page](/contacts), or taste them at the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

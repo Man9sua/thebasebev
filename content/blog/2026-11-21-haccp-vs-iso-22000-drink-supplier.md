@@ -7,7 +7,7 @@ published: 2026-11-21
 cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup on a café bar counter
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "HACCP vs ISO 22000 explained for café and hotel buyers: what each covers."
 seoTitle: "HACCP vs ISO 22000: What to Check in a Drink Supplier"
 ---
@@ -85,4 +85,4 @@ No. ISO 22000 alone is not GFSI benchmarked. FSSC 22000, which is based on ISO 2
 
 Yes. Ask sales@thebasebev.com for the Halal, HACCP and ISO 22000 certificates along with specifications for the products you plan to trial.
 
-Request free samples at [/contacts](/contacts) or visit the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) or visit the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.

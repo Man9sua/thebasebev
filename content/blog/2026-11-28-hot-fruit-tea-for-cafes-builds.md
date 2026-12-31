@@ -7,7 +7,7 @@ published: 2026-11-28
 cover: /images/hero-jam.webp
 coverAlt: Fruit tea in a clear glass with fresh fruit, served on a café counter
 products: jam/Sea Buckthorn Orange, jam/Apple Cinnamon Cardamom
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 Hot fruit tea is black tea with fruit, served hot in a glass or a teapot. It is a winter staple in cafés across Russia and Central Asia, and a familiar order for guests from those regions living in the Gulf. With a dry fruit tea base, a café makes it in one step: 15 g of base stirred into hot water in an 8 oz cup, ready in about 15 seconds. Below are the doses for a single cup, a teapot, an iced serve and a blended granita.
@@ -112,4 +112,4 @@ Yes. Dissolve the base in a little hot water first, top up with cold water and p
 
 For two cups, use 30 g of base with 300 to 400 ml hot water.
 
-Request free samples of our fruit tea base at [/contacts](/contacts), or taste these builds at the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples of our fruit tea base at [our contacts page](/contacts), or taste these builds at the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

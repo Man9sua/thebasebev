@@ -7,7 +7,7 @@ published: 2026-11-19
 cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte in a glass cup on a café bar
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How much drink premix should a café order? Use dose per cup, daily sales and lead time to set par levels and reorder points for chai, chocolate."
 ---
 
@@ -103,6 +103,6 @@ Shelf life depends on the product, so follow the best before date on each pack a
 
 ### Is there a minimum order with The Base?
 
-No. You can order from one pack, lead time starts from 15 days and free samples are available.
+Catalogue products are ordered from one pack, so a par level can start small. Lead time starts from 15 days. A minimum applies only to products in your own pack or newly developed products.
 
-Request free samples at [/contacts](/contacts) or visit the The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.
+Request [free samples](/request-samples) or visit The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.
