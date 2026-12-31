@@ -7,7 +7,7 @@ published: 2026-11-24
 cover: /images/hero-chocolate.webp
 coverAlt: A cup of hot chocolate on a counter, the kind of drink dispensed from a vending machine
 products: chocolate/Hot Chocolate, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Buying vending drink powder in the UAE? Check hopper flow, solubility at 1:10, dose per cup, cups per kg, shelf life."
 seoTitle: "Vending Drink Powder: What to Check Before Buying"
 ---
@@ -41,7 +41,7 @@ Recheck after every hopper change and whenever you switch products.
 
 ## Café drink bases in a vending machine
 
-Not without testing. Our bar [chocolate base](/chocolate) uses 35 g with 200 ml steamed milk. A machine mixes with hot water only, so the powder has to be formulated for water at 1:10.
+Not without testing. Our bar [chocolate powder](/chocolate) base uses 35 g with 200 ml steamed milk. A machine mixes with hot water only, so the powder has to be formulated for water at 1:10.
 
 ## Flavours that work in drinks machines in the UAE
 
@@ -49,7 +49,7 @@ Hot chocolate remains the core seller, but UAE sites ask for more. Our [vending 
 
 - Chocolate
 - Chocolate No Added Sugar
-- Karak, the everyday tea of the UAE (see our [chai latte bases](/chai-latte) for the bar version)
+- Karak, the everyday tea of the UAE (see our [chai latte powder](/chai-latte) bases for the bar version)
 - Matcha
 - Banana Ice Cream Salted Caramel
 
@@ -100,4 +100,4 @@ Our vending powders use 1:10, which is 20 g of powder with 200 ml of hot water. 
 
 Our vending powder has an 18 month shelf life when stored below 25°C, dry and away from sunlight.
 
-Request free vending samples at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free vending samples at [our contacts page](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

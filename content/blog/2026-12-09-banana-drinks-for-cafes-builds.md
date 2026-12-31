@@ -7,7 +7,7 @@ published: 2026-12-09
 cover: /images/hero-raf-coffee.webp
 coverAlt: A creamy Raf style latte in a glass cup with a thick milk foam on a café counter
 products: milkshake/Banana, cream-latte/Golden Caramel Banana
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Banana drinks for cafés: why banana lattes are trending, plus three builds with exact doses, a hot banana Raf."
 ---
 
@@ -49,7 +49,7 @@ Steaming the espresso together with the milk and base gives the dense, silky bod
 
 From our signature chai collection, served in a 12 oz cup.
 
-- 25 g masala [chai latte base](/chai-latte)
+- 25 g masala [chai latte powder](/chai-latte)
 - 230 ml milk
 - 10 g banana purée
 - 10 ml cinnamon syrup
@@ -92,4 +92,4 @@ No. The Base Raf bases contain no coffee. The barista adds 20 ml of fresh espres
 
 The milkshake above uses 60 g, in line with our 60 to 70 g fruit purée standard. The iced chai uses only 10 g, as a light accent under the spice.
 
-Request free samples of our Raf, chai and milkshake bases at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples of our Raf, chai and milkshake bases at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

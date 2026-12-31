@@ -7,7 +7,7 @@ published: 2026-12-09
 cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte in a glass cup, made with a dry chai base, on a café counter
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Which Incoterms should a distributor use for drink premix orders from the UAE?"
 seoTitle: "Incoterms for Drink Premix: EXW, FCA, FOB, CIF, DAP"
 ---
@@ -70,4 +70,4 @@ No. CIF insurance runs to the named port of destination and only at minimum cove
 
 The buyer. Under DAP the seller delivers to your door, but import clearance, duties and local food registration stay with the importer.
 
-Request free samples and a quote on your preferred Incoterm at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.
+Request free samples and a quote on your preferred Incoterm at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.

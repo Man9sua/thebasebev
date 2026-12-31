@@ -7,7 +7,7 @@ published: 2026-12-13
 cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, the kind of drink featured at the top of a menu board
 products: frappe/Salted Caramel, chocolate/Hot Chocolate
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to design a café drink menu board: group drinks by how guests choose, write short descriptions from the recipe card."
 ---
 
@@ -81,4 +81,4 @@ Check current Dubai Municipality requirements for your outlet type. If you list 
 
 One or two photos of signature drinks help guests notice them. Photos of every item crowd the board and slow ordering.
 
-Request free samples for your next menu at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples for your next menu at [our contacts page](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

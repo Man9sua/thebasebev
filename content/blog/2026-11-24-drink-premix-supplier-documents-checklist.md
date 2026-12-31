@@ -7,7 +7,7 @@ published: 2026-11-24
 cover: /images/hero-chai-latte.webp
 coverAlt: "Chai latte in a glass cup on a café bar"
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Which drink premix supplier documents a café or distributor in the UAE should request before ordering: spec sheet, COA."
 ---
 
@@ -89,4 +89,4 @@ HACCP shows the supplier controls food safety hazards in production. ISO 22000 a
 
 No. The mandatory information must also appear in Arabic, either printed on the pack or on an approved sticker.
 
-To request free samples and the documents for your shortlist, contact us at [/contacts](/contacts) or visit the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.
+To request free samples and the documents for your shortlist, contact us at [our contacts page](/contacts) or visit the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.

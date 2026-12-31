@@ -7,7 +7,7 @@ published: 2026-12-04
 cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte served in a cup on a café bar
 products: chocolate/Hot Chocolate, frappe/Vanilla
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 Most cafés do well with two or three cup sizes, usually 8, 12 and 16 oz. To scale a drink to a bigger cup, keep the ratio of base to liquid the same and scale both by the volume increase, so a 12 oz drink uses about 1.5 times the base of an 8 oz one. Price each size from its own cost per cup, not a flat upcharge, so the larger cup earns more cash margin.
@@ -87,4 +87,4 @@ Using the standard of 25 g per 150 ml, a 12 oz chai latte takes about 38 g of ba
 
 It is better not to. Blended drinks are built for one cup, and scaling changes the texture.
 
-Request free samples at [/contacts](/contacts) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.
+Request [free samples](/request-samples) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.

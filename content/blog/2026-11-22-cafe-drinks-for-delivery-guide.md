@@ -7,7 +7,7 @@ published: 2026-11-22
 cover: /images/hero-iced-tea.webp
 coverAlt: Iced tea in a tall glass with ice, a drink that holds up well in delivery
 products: iced-tea/Peach, frappe/Coffee
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to prepare café drinks for delivery: which drinks travel well, how to adjust builds, pack toppings and garnish."
 ---
 
@@ -50,7 +50,7 @@ Rank your menu by how much the drink changes in transit.
 
 These are the parts that fail first.
 
-- Cold foam and cream crowns: standard [topping](/topping) is 50 g with 250 ml milk, ratio 1:5. A foam crown can sink into the drink over a long route. For delivery, use a domed lid or offer the drink without the crown.
+- Cold foam and cream crowns: standard [cold foam](/cold-foam) is 50 g with 250 ml milk, ratio 1:5. A foam crown can sink into the drink over a long route. For delivery, use a domed lid or offer the drink without the crown.
 - Sauces: chocolate and caramel sauce at 15 to 20 g are best pumped inside the cup or into the pitcher, not drizzled on the rim where they smear on the lid.
 - Freeze dried garnish: 1 to 2 g. Pack it in a small separate pot so it stays crisp and the customer adds it on arrival.
 
@@ -72,4 +72,4 @@ Yes. Weighed powder bases give the same strength every time, so the delivery dri
 
 Only on short routes with a domed lid. On longer trips, offer the drink without the crown or serve the foam in a separate container.
 
-Request free samples at [/contacts](/contacts) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

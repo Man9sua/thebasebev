@@ -7,7 +7,7 @@ published: 2026-12-22
 cover: /images/hero-chai-latte.webp
 coverAlt: A hot chai latte in a glass cup on a café counter
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to import drink premix into Uzbekistan in 2026: the sanitary conclusion, the 60% shelf life rule."
 seoTitle: "Import Drink Premix to Uzbekistan: SES, Shelf Life, Labels"
 ---
@@ -91,7 +91,7 @@ At 25 g per cup, 1 kg of [Chai Latte](/chai-latte) base makes 40 drinks. A distr
 
 [Chai Latte](/chai-latte): dry chai base from The Base. 25 g with 150 ml milk or water for an 8 oz cup, steamed or stirred.
 
-[Topping](/topping): dry cold foam base. 50 g whipped with 250 ml cold milk, ratio 1:5.
+[Topping](/cold-foam): dry cold foam base. 50 g whipped with 250 ml cold milk, ratio 1:5.
 
 The Base makes these bases in its own UAE factory, Halal, HACCP and ISO 22000 certified, with lead time from 15 days and free samples for distributors.
 

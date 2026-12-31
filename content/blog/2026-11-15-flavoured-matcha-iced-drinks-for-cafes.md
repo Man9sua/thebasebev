@@ -7,7 +7,7 @@ published: 2026-11-15
 cover: /images/hero-matcha.webp
 coverAlt: An iced matcha latte in a tall glass with milk and ice on a café counter
 products: matcha/Strawberry, matcha/Mango Coconut
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Flavoured matcha drinks for café menus: four iced signature builds with raspberry, pink, strawberry and blueberry matcha bases."
 ---
 
@@ -39,7 +39,7 @@ Dry shaking (shaking without ice) dissolves the powder fully and builds a light 
 
 Raspberry matcha with a fresh herbal finish.
 
-- 25 g raspberry [matcha base](/matcha)
+- 25 g raspberry [matcha powder](/matcha) base
 - 230 ml milk
 - 10 ml basil syrup
 - 100 g ice
@@ -117,4 +117,4 @@ Yes. For a hot 8 oz drink, steam 20 g of matcha base with 200 ml milk to 65°C.
 
 Dry shaking dissolves the powder fully and builds a light foam without diluting the drink. The ice goes into the cup afterwards.
 
-Request free samples of our matcha bases at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples of our matcha bases at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

@@ -7,7 +7,7 @@ published: 2026-11-24
 cover: /images/hero-cream-latte.webp
 coverAlt: A creamy latte in a glass with layers of espresso and milk on a café counter
 products: raf-coffee/Spanish Peach, cream-latte/Vanilla Sky
-modified: 2026-12-30
+modified: 2026-12-31
 seoTitle: "Spanish Latte Recipe: Classic and Iced, With Doses"
 description: "Spanish latte recipe for cafés: 25 to 45 g condensed milk, a double espresso and milk, hot or iced, plus a Raf base build."
 ---
@@ -91,4 +91,4 @@ Yes. With a Raf base, keep the same 20 g dose and 200 ml of oat or almond milk. 
 
 No. Raf and Cream Latte bases contain no coffee, so the strength of the drink depends on the espresso your barista adds.
 
-Request free samples to test these builds at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) to test these builds, or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

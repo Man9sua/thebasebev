@@ -7,7 +7,7 @@ published: 2026-12-09
 cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, the kind of drink checked against a reference cup during a branch audit
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to keep drinks consistent across café branches: a monthly drink quality audit that checks dose, liquid, cup."
 ---
 
@@ -91,4 +91,4 @@ Doses drifting because staff scoop by eye or use an unchecked scoop. Weighing on
 
 The auditor or head trainer, using the recipe card and a scale, so it matches the standard exactly.
 
-Request free samples and our dosing cards at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples and our dosing cards at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

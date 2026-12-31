@@ -7,7 +7,7 @@ published: 2026-11-18
 cover: /images/hero-cream-latte.webp
 coverAlt: Cream latte in a glass cup on a café bar counter
 products: chocolate/Hot Chocolate, frappe/Vanilla
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to train a new barista on your café drinks menu in 5 days: group drinks by method, teach exact doses in grams."
 ---
 
@@ -98,4 +98,4 @@ Yes. The Base bases can be steamed or served iced; only the dose, liquid and ice
 
 Yes. The Base runs masterclasses for groups of 20+ and helps cafés and chains with menu development.
 
-Request free samples at [/contacts](/contacts) or visit the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.
+Request [free samples](/request-samples) or visit the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.

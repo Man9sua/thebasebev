@@ -8,7 +8,8 @@ cover: /images/about/showroom-1312.webp
 coverAlt: A café bar with an espresso machine and stools in The Base showroom in Al Quoz
 products: matcha/Classic, chai-latte/Karak
 seoTitle: "How to Open a Coffee Shop in Dubai: Licences and Menu"
-description: "Open a coffee shop in Dubai in 7 steps: trade licence, Ejari, Dubai Municipality approval, food permit, health cards, and a first menu from AED 1.24 a cup."
+description: "Open a coffee shop in Dubai in 7 steps: trade licence, Ejari, Dubai Municipality approval, food permit, health cards and a 4 drink first menu."
+modified: 2026-12-31
 ---
 
 Opening a coffee shop in Dubai takes two approvals, not one: a trade licence with a food activity, and the Dubai Municipality approval of your outlet. The licence alone does not let you serve a cup. Here is the order we see new cafés go through, and the menu we help them start with.
@@ -31,10 +32,10 @@ Opening a coffee shop in Dubai takes two approvals, not one: a trade licence wit
 
 A new café does not need 40 drinks. It needs 8 to 12 that sell every day and that any barista makes the same way. Four dry bases cover hot, cold and tea, from our bar standard:
 
-- Matcha latte: Matcha Classic, 20 g with 200 ml of milk, 8 oz. About AED 1.78 a cup before VAT.
-- Hot chocolate: Hot Chocolate, 35 g with 200 ml of milk, 8 oz. About AED 2.30 a cup.
-- Karak: Chai Latte Karak, 25 g with 150 ml of hot water or milk. About AED 1.97 a cup.
-- Iced tea: Iced Tea Lemon, 20 g with 150 ml of water and 150 g of ice, 12 oz. About AED 1.24 a cup.
+- Matcha latte: Matcha Classic, 20 g with 200 ml of milk, 8 oz. 25 cups per 500 g pouch.
+- Hot chocolate: Hot Chocolate, 35 g with 200 ml of milk, 8 oz. 14 cups per 500 g pouch.
+- Karak: Chai Latte Karak, 25 g with 150 ml of hot water or milk. 20 cups per 500 g pouch.
+- Iced tea: Iced Tea Lemon, 20 g with 150 ml of water and 150 g of ice, 12 oz. 25 cups per 500 g pouch.
 
 Add one flavour to each and the menu doubles: vanilla or date to the karak, coconut or strawberry to the matcha. Keep it to two flavours in one drink.
 

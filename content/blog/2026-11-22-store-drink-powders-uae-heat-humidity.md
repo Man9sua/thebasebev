@@ -7,7 +7,7 @@ published: 2026-11-22
 cover: /images/hero-matcha.webp
 coverAlt: An iced matcha latte in a glass, a drink made from a dry powder that needs cool, dry storage
 products: chocolate/Hot Chocolate No Sugar, matcha/Classic
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to store drink powders in UAE heat: keep premix dry, sealed and below 30°C, rotate stock first in first out."
 ---
 
@@ -76,4 +76,4 @@ Check the supplier's specification for each product. In practice, choose pack si
 
 Keep dry stores at or below 30°C. Store rooms without AC overnight in summer can easily go above that.
 
-Request free samples at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

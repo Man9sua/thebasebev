@@ -7,7 +7,7 @@ published: 2026-11-20
 cover: /images/glass-topping.webp
 coverAlt: A café drink finished with a thick layer of cold foam topping
 products: topping/Classic Cheese Cream, topping/Coffee Crème
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to increase the average ticket in a café with drink add-ons: which modifiers to offer, standard doses in grams."
 ---
 
@@ -22,7 +22,7 @@ Footfall is expensive to grow, especially with UAE rents and staff costs. An add
 Choose from add-ons a barista can finish in under 30 seconds at the station:
 
 - Size upgrade, from 8 oz to 12 oz, or from 12 oz to 14 oz for blended drinks
-- Cold foam or cream topping on iced drinks, made from a [topping powder](/topping)
+- Cold foam or cream topping on iced drinks, made from a [cold foam powder](/cold-foam)
 - Sauce: chocolate, caramel or white chocolate
 - Fruit purée in milkshakes, frappes and iced teas
 - Freeze dried garnish on foam, from the [garnish range](/garnish)
@@ -88,4 +88,4 @@ Charge it separately on standard drinks. On a signature drink built around foam,
 
 Larger cold drinks use more base, ice and a bigger cup. Cost each size on its own.
 
-Request free samples of our toppings and bases at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples of our toppings and bases at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

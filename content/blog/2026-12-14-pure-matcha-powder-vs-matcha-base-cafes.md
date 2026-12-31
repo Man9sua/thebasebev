@@ -7,7 +7,7 @@ published: 2026-12-14
 cover: /images/hero-matcha.webp
 coverAlt: A matcha latte in a glass with a green layer over milk on a café counter
 products: matcha/Pure, matcha/Classic
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 A café can buy matcha in two forms: pure matcha powder, which the barista whisks and sweetens, or a matcha latte base, which already carries the matcha, milk solids and sweetness in one weighed dose. Pure powder suits a menu where guests order a classic matcha latte and care about the tea. A base suits speed, consistency across shifts and flavoured signature drinks. Many cafés stock both.
@@ -74,11 +74,11 @@ A matcha base works best for:
 - Iced and flavoured signatures, where one weigh replaces whisking, syrup and flavour
 - Delivery menus, where speed and the same taste in every cup matter most
 
-A common split is pure powder for the classic latte and a base for flavoured drinks. Matcha pairs well with white chocolate, vanilla, coconut, mango, strawberry and butterfly pea. Keep to two flavour accents per drink, and finish with 50 g of cold foam from a [topping](/topping) whipped 1:5 with milk, or 1 to 2 g of freeze dried [garnish](/garnish).
+A common split is pure powder for the classic latte and a base for flavoured drinks. Matcha pairs well with white chocolate, vanilla, coconut, mango, strawberry and butterfly pea. Keep to two flavour accents per drink, and finish with 50 g of cold foam from a [cold foam](/cold-foam) whipped 1:5 with milk, or 1 to 2 g of freeze dried [garnish](/garnish).
 
 ## Matcha from The Base
 
-The Base makes [matcha bases and pure powders](/matcha) at its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The pure range also covers hojicha and butterfly pea on the same 3 g hot and 4 g iced standard, with Ube Premium launching soon. Bases work with plant milk and can be served hot or iced. Lead time starts from 15 days, samples are free, and the team helps cafés and chains build matcha menus and signature drinks.
+The Base makes [matcha powder bases and pure powders](/matcha) at its own factory in the UAE, with Halal, HACCP and ISO 22000 certification. The pure range also covers hojicha and butterfly pea on the same 3 g hot and 4 g iced standard, with Ube Premium launching soon. Bases work with plant milk and can be served hot or iced. Lead time starts from 15 days, samples are free, and the team helps cafés and chains build matcha menus and signature drinks.
 
 ## FAQ
 
@@ -94,4 +94,4 @@ No. Ceremonial grade is made for drinking with water only. In a latte, milk and 
 
 Yes. The Base matcha bases work with plant milk at the same dose: 20 g with 200 ml for a hot 8 oz latte, or 30 g with 230 ml for an iced 12 oz.
 
-Request free samples of pure matcha and matcha bases at [/contacts](/contacts), or taste both side by side at the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.
+Request free samples of pure matcha and matcha bases at [our contacts page](/contacts), or taste both side by side at the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.

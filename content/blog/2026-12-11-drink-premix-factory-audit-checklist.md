@@ -7,7 +7,7 @@ published: 2026-12-11
 cover: /images/hero-frappe.webp
 coverAlt: A blended frappe in a tall glass on a café counter, made from a dry powder base
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Drink premix factory audit checklist for café chains, hotels and distributors: documents to review first, what to see on the floor."
 seoTitle: "Drink Premix Factory Audit: What Buyers Check on Site"
 ---
@@ -94,4 +94,4 @@ For most cafés and regional chains, yes: HACCP and ISO 22000 with a valid halal
 
 Certificates issued to a different site, no batch codes on packs, or a traceability test nobody can complete. Any of these should pause the approval.
 
-Request free samples and certification details at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples and certification details at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

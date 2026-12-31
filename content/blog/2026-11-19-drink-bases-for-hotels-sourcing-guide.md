@@ -7,7 +7,7 @@ published: 2026-11-19
 cover: /images/hero-iced-tea.webp
 coverAlt: Tall glass of iced tea with ice cubes on a bar counter
 products: chocolate/Hot Chocolate, iced-tea/Peach
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How hotel F&B and procurement teams in Dubai and the GCC choose drink bases for lobby cafés, banquets and pool bars: doses, batch volumes."
 seoTitle: "Drink Bases for Hotels: Sourcing for Every Outlet"
 ---
@@ -70,4 +70,4 @@ Ask for current Halal, HACCP and ISO 22000 certificates. Many hotel groups also 
 
 Yes. The Base develops signature drinks and custom bases for chains and properties, starting from a flavour brief and samples.
 
-Request free samples at [/contacts](/contacts) or visit the The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) or visit The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

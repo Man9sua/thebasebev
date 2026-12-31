@@ -7,7 +7,7 @@ published: 2026-12-20
 cover: /images/hero-chocolate.webp
 coverAlt: A hot chocolate in a cup with a light dusting of cinnamon on top
 products: chocolate/Hot Chocolate Orange, chocolate/Hot Chocolate
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 Orange hot chocolate is a steamed chocolate drink with a candied orange note, the flavour people know from chocolate orange truffles in December. Our bar build takes 35 g of chocolate orange base and 180 ml of milk, steamed to 60 to 65°C and served in an 8 oz cup. There is no syrup and no zest to prep, so it runs at the same speed as a regular hot chocolate.
@@ -53,7 +53,7 @@ Pairing on the same counter:
 
 ## Products in this recipe
 
-[Chocolate](/chocolate): dry hot chocolate base from The Base, medium sweet, made in our UAE factory. Orange is one of the flavours in the line. Dose 35 g per 8 oz cup with 180 to 200 ml milk, served hot or shaken over ice.
+[Chocolate powder](/chocolate): dry hot chocolate base from The Base, medium sweet, made in our UAE factory. Orange is one of the flavours in the line. Dose 35 g per 8 oz cup with 180 to 200 ml milk, served hot or shaken over ice.
 
 ## FAQ
 
