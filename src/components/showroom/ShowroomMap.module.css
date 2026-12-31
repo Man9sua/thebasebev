@@ -6,11 +6,11 @@
 /* Grey tiles, so the red pin is the only colour on the map, like the rest of the site. */
 .live :global(.leaflet-tile-pane) { filter: grayscale(1) contrast(0.92) brightness(1.04); }
 .live :global(.leaflet-control-zoom) { border: 1px solid #dedede; border-radius: 12px; overflow: hidden; box-shadow: none; }
-.live :global(.leaflet-control-zoom a) { width: 40px; height: 40px; line-height: 38px; color: #0e0e0e; font-size: 20px; }
-.live :global(.leaflet-control-attribution) { font-size: 10px; background: rgb(255 255 255 / 0.8); }
+.live :global(.leaflet-control-zoom a) { width: 40px; height: 40px; line-height: 38px; color: #0e0e0e; font-size: var(--ds-h3); }
+.live :global(.leaflet-control-attribution) { font-size: var(--ds-micro); background: rgb(255 255 255 / 0.8); }
 .pin { background: none; border: 0; }
 .card { position: absolute; left: 0; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; background: #fff; border: 1px solid #e0e0e0; border-radius: 16px; white-space: nowrap; cursor: pointer; }
 .card::after { content: ""; position: absolute; left: 50%; bottom: -16px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #e3141b; border: 3px solid #fff; box-shadow: 0 0 0 1px #e0e0e0; }
 .card span { display: grid; line-height: 1.2; }
-.card b { color: #0e0e0e; font-size: 16px; font-weight: 700; }
-.card small { color: #6b6b6b; font-size: 13px; font-weight: 500; }
+.card b { color: #0e0e0e; font-size: var(--ds-small); font-weight: 700; }
+.card small { color: #6b6b6b; font-size: var(--ds-caption); font-weight: 500; }

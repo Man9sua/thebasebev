@@ -852,3 +852,45 @@ html :global(.tbb) .more h2 {
 .panel .block { border-top-color: rgb(255 255 255 / 0.18); }
 .panel .priceInput { border-color: rgb(255 255 255 / 0.6); background: rgb(255 255 255 / 0.92); color: #0e0e0e; }
 .panel input { color: #0e0e0e; }
+/* On the dark panel these stayed black on black: the chosen target, the outline button, the warning. */
+html :global(.tbb) .panel .target[aria-pressed] { border: 1px solid rgb(255 255 255 / 0.5) !important; background: transparent !important; color: #fff !important; }
+html :global(.tbb) .panel .target[aria-pressed="true"] { border-color: #fff !important; background: #fff !important; color: #0e0e0e !important; }
+.panel .download { background: #fff !important; color: #0e0e0e !important; }
+html :global(.tbb) .page .panel .textLink { color: #fff !important; }
+.panel :focus-visible { outline-color: #fff !important; }
+.panel .usePrice { border-color: rgb(255 255 255 / 0.6) !important; color: #fff !important; }
+.panel .usePrice:hover { background: #fff !important; color: #0e0e0e !important; }
+.panel .alert { color: #ff8a8a; }
+
+/* The month: under the ingredients on a wide screen, after the results on a phone. */
+.month {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: clamp(22px, 2.2vw, 32px);
+  border-radius: 28px;
+  background: var(--calc-wash);
+}
+
+@media (min-width: 1160px) {
+  .workspace {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    row-gap: 32px;
+  }
+
+  /* Both columns end on one line. */
+  .panel {
+    position: static;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    justify-content: space-between;
+  }
+
+  .month {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
