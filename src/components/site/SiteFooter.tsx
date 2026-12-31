@@ -67,6 +67,7 @@ const COLUMNS = [
     { label: "Price list", href: "/prices" },
     { label: "Free samples", href: "/request-samples" },
     { label: "Recipes", href: "/recipes" },
+    { label: "Barista guide", href: "/barista-guide" },
     { label: "Menu builder", href: "/my-menu" },
     { label: "Recipe kits", href: "/menu-kits" },
     { label: "Track order", href: "/order/track" },
