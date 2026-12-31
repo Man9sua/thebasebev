@@ -10,7 +10,7 @@ description: Ube powder is dried purple yam ground fine.
 product: /pure-powders | Pure matcha, hojicha and ube powders
 links:
 - /blog/ube-latte-explained-for-cafe-owners | Ube Latte, Explained for Café Owners
-related: ube-latte, taro-powder, pure-powders
+related: ube-latte, taro-powder
 ---
 
 Ube is a Philippine purple yam with a sweet, vanilla and pistachio like taste and a natural deep purple. Pure ube powder carries nothing else, so the barista sets the sweetness and the colour comes from the yam.

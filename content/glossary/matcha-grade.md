@@ -10,7 +10,7 @@ description: Matcha grade describes harvest, leaf age and milling: ceremonial fo
 product: /matcha | Matcha powder
 links:
 - /blog/what-is-matcha | What Is Matcha: Taste, Grades and Dose
-related: culinary-matcha, matcha-powder, certificate-of-analysis
+related: culinary-matcha, certificate-of-analysis
 ---
 
 There is no legal standard for matcha grades. Each producer names its own: ceremonial (first harvest, youngest leaves, sweetest), premium or latte grade (first or second harvest, made for milk drinks) and culinary (later harvest, strongest taste).

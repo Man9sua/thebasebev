@@ -38,6 +38,7 @@ const SOURCE_DIR = path.join(ROOT, "content", "glossary");
 const DATA_PATH = path.join(ROOT, "src", "data", "glossary-content.json");
 const EXTRAS_PATH = path.join(ROOT, "src", "data", "glossary-extras.generated.json");
 const ROUTES_PATH = path.join(ROOT, "src", "data", "public-route-paths.json");
+const RETIRED = JSON.parse(await readFile(path.join(ROOT, "src", "data", "retired-routes.json"), "utf8"));
 const CHECK_ONLY = process.argv.includes("--check");
 const CATEGORIES = new Set(["ingredients", "tech", "business"]);
 const BANNED = /\b(elevate|perfect|crafted|indulge|game-changer|unlock|delve|seamless|boost|ultimate)\b/i;
@@ -99,6 +100,8 @@ for (const file of files) {
     if (!meta[key] || Array.isArray(meta[key])) throw new Error(`${file}: frontmatter needs ${key}`);
   }
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(meta.slug)) throw new Error(`${file}: slug must be kebab-case`);
+  // A term with the search words of a product page takes the visits from that page. Such terms were removed on 31 Dec 2026.
+  if (RETIRED[`/glossary/${meta.slug}`]) throw new Error(`${file}: this term was removed, its address leads to ${RETIRED[`/glossary/${meta.slug}`]}`);
   if (file !== `${meta.slug}.md`) throw new Error(`${file}: file name must match the slug`);
   if (!CATEGORIES.has(meta.category)) throw new Error(`${file}: category must be ingredients, tech or business`);
   if (meta.title.length > 60) throw new Error(`${file}: title is ${meta.title.length} chars, keep it to 60`);

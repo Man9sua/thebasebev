@@ -11,7 +11,7 @@ product: /pure-powders | Pure matcha, hojicha and ube powders
 links:
 - /blog/blue-matcha-latte-recipe | Blue Matcha Latte Recipe
 - /blog/butterfly-pea-latte-for-cafes | Butterfly Pea Latte for Cafés: Doses, Colour and Builds
-related: butterfly-pea, matcha-powder, layered-drink
+related: butterfly-pea, layered-drink
 ---
 
 Blue matcha is ground butterfly pea flower. It has none of the green tea taste or caffeine; the flavour is mild and earthy, which is why it is used for colour in lattes, lemonades and layered drinks.

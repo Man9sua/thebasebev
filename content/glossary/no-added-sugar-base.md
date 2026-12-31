@@ -11,7 +11,7 @@ product: /chocolate | Hot chocolate powder
 links:
 - /blog/sugar-free-vs-no-added-sugar-cafe-drinks | Sugar Free vs No Added Sugar: What Café Buyers Should Check
 - /blog/hot-chocolate-recipe | Hot Chocolate Recipe
-related: sugar-free-vs-no-added-sugar, hot-chocolate-powder, cup-cost
+related: sugar-free-vs-no-added-sugar, cup-cost
 ---
 
 Removing sugar removes most of the weight of a base, so the remaining powder is more concentrated. That is why a no added sugar base is dosed lower than its sweetened twin and why it should be priced per cup, not per kilo.

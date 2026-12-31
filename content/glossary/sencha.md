@@ -9,7 +9,7 @@ excerpt: Sencha is Japan's everyday steamed green tea, grown in full sun and ste
 description: Sencha is Japan's everyday steamed green tea, grown in full sun and steeped as leaf.
 product: /tea | Tea powder and tea bags
 links: []
-related: green-tea-powder, hojicha-powder, matcha-powder
+related: green-tea-powder, hojicha
 ---
 
 Sencha is steamed right after picking, which keeps it green and grassy. It is steeped at 70 to 80 °C for about a minute. Unlike matcha it is not shaded, so it has less umami and more brightness.

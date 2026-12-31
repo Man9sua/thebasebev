@@ -11,7 +11,7 @@ product: /sauce | Pistachio and chocolate sauces
 links:
 - /blog/dessert-hot-chocolate-winter-builds-cafes | Dessert Hot Chocolate: 4 Winter Builds for Café Menus
 - /blog/iced-chocolate-shaken-builds-for-cafes | Iced Chocolate for Cafés: Shaken Method, Doses and Builds
-related: drizzle, white-chocolate-sauce
+related: drizzle
 ---
 
 Chocolate sauce sits between a syrup and a ganache: pourable at room temperature, thick enough to stripe the inside of a glass or hold a drizzle on cold foam. It is dosed by pump or by weight, usually 15 to 20 g per drink.

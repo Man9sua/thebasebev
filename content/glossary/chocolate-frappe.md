@@ -11,7 +11,7 @@ product: /frappe | Frappe powder
 links:
 - /blog/frappe-separating-or-watery-fixes | Frappe Separating or Watery: 4 Fixes for Cafés
 - /blog/dessert-hot-chocolate-winter-builds-cafes | Dessert Hot Chocolate: 4 Winter Builds for Café Menus
-related: mocha-frappe, frappe-powder, milkshake-powder
+related: mocha-frappe
 ---
 
 Chocolate frappe is the children's and non coffee frappe. On a chocolate frappe base it needs milk and ice only; on a vanilla base, add 20 to 25 g of chocolate powder in the blender.

@@ -10,7 +10,7 @@ description: Cardamom is the green pod spice that defines karak and masala chai.
 product: /chai-latte | Chai latte powder
 links:
 - /blog/karak-vs-masala-chai-for-cafes | Karak vs Masala Chai: The Difference and 4 Café Builds
-related: chai-spices, karak-tea, saffron-karak
+related: chai-spices, karak-chai, saffron-karak
 ---
 
 Cardamom is the signature spice of Gulf tea and coffee. Green cardamom is the one used in chai and karak; the black variety is smoky and belongs in savoury cooking.

@@ -11,7 +11,7 @@ product: /chai-latte | Chai latte powder
 links:
 - /blog/karak-vs-masala-chai-for-cafes | Karak vs Masala Chai: The Difference and 4 Café Builds
 - /blog/chai-latte-recipe | Chai Latte Recipe
-related: masala-chai, chai-spices, karak-powder
+related: masala-chai, chai-spices
 ---
 
 Masala means spice mix. Where karak leans on cardamom, masala chai carries ginger, cinnamon, cloves and black pepper too, with tea, milk solids and sweetness in the same dry base.

@@ -11,7 +11,7 @@ product: /matcha | Matcha powder
 links:
 - /blog/pure-matcha-powder-vs-matcha-base-cafes | Matcha for Cafés: Pure Powder or Matcha Base?
 - /blog/what-is-matcha | What Is Matcha: Taste, Grades and Dose
-related: ceremonial-vs-culinary-matcha, matcha-powder, matcha-grade
+related: ceremonial-vs-culinary-matcha, matcha-grade
 ---
 
 Culinary matcha comes from later harvests and slightly larger leaves. It tastes more bitter and grassy on its own, which is exactly what a latte needs: milk and sweetness round it off while the matcha still comes through.

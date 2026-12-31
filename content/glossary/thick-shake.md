@@ -10,7 +10,7 @@ description: A thick shake is a milkshake blended to a spoonable texture: more b
 product: /milkshake | Milkshake powder
 links:
 - /blog/milkshake-recipes-for-cafes-2027-trends | Café Milkshake Recipes: 4 Builds for 2027 Flavour Trends
-related: milkshake, milkshake-powder, garnish
+related: milkshake, garnish
 ---
 
 Thick shakes are the dessert end of the milkshake menu: the ratio shifts toward the base so the shake holds a spoon. Toppings, crumble, a sauce drizzle, a cold foam crown, are part of the price.

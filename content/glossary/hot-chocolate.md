@@ -11,7 +11,7 @@ product: /chocolate | Hot chocolate powder
 links:
 - /blog/hot-chocolate-recipe | Hot Chocolate Recipe
 - /blog/gulf-winter-menu-hot-drinks-that-sell | The Gulf Winter Menu: Hot Drinks That Actually Sell
-related: hot-chocolate-powder, drinking-chocolate, iced-chocolate
+related: drinking-chocolate, iced-chocolate
 ---
 
 Hot chocolate is the second drink after coffee on a winter menu and the first for children and non coffee drinkers. From a base it takes the same steps and time as a cappuccino.

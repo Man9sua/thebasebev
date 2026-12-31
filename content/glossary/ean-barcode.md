@@ -10,7 +10,7 @@ description: An EAN barcode is the 13 digit retail code on a pack, issued throug
 product: /distributors | Drink ingredients for distributors
 links:
 - /blog/private-label-drink-powder-cafe-chains | Private Label Drink Powder: How It Works for Café Chains
-related: sku, master-case, private-label-drinks
+related: sku, master-case
 ---
 
 Retailers and distributors will not list a product without an EAN. The code is bought from GS1 (in the UAE, GS1 UAE), assigned per SKU and size, and printed on the pack; the carton gets an ITF 14 code.

@@ -10,7 +10,7 @@ description: A smoothie mix is a fruit purée or dry base built to blend with ic
 product: /puree | Fruit purée
 links:
 - /blog/avocado-shake-fruit-yogurt-shakes-cafes | Avocado Shake and 3 Fruit Yogurt Shakes for Café Menus
-related: fruit-puree, mango-puree, yogurt-shake
+related: mango-puree, yogurt-shake
 ---
 
 Smoothie mixes take the guesswork out of fresh fruit: a dosed purée or powder per cup, blended with ice and a liquid. Frozen fruit varies in ripeness and water; a mix does not.

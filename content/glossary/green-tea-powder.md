@@ -11,7 +11,7 @@ product: /matcha | Matcha powder
 links:
 - /blog/what-is-matcha | What Is Matcha: Taste, Grades and Dose
 - /blog/pure-matcha-powder-vs-matcha-base-cafes | Matcha for Cafés: Pure Powder or Matcha Base?
-related: matcha-powder, matcha-grade, culinary-matcha
+related: matcha-grade, culinary-matcha
 ---
 
 All matcha is green tea powder; not all green tea powder is matcha. Matcha comes from shaded leaves, steamed and stone milled. Ordinary green tea powder is sun grown sencha or bancha milled fast, with a yellow green colour and a sharper taste.

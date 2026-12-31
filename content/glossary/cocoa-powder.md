@@ -10,7 +10,7 @@ description: Cocoa powder is ground, defatted cocoa solids: bitter, unsweetened 
 product: /chocolate | Hot chocolate powder
 links:
 - /blog/hot-chocolate-vs-cocoa-vs-drinking-chocolate | Hot Chocolate vs Cocoa vs Drinking Chocolate: A Café Guide
-related: chocolate-powder, dutch-process-cocoa, cacao
+related: dutch-process-cocoa, cacao
 ---
 
 Cocoa powder is what remains of the cocoa bean after most of the butter is pressed out. It carries the chocolate flavour without the sweetness or the fat. Drink bases, bakeries and dessert kitchens buy it by the bag.

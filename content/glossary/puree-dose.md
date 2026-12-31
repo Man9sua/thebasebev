@@ -10,7 +10,7 @@ description: Purée dose is the weight of fruit purée per drink: about 30 g in 
 product: /puree | Fruit purée
 links:
 - /blog/cafe-drink-dosing-standard-recipe-card | Café Drink Dosing Standard: One Recipe Card for Every Shift
-related: fruit-puree, portion-control, dose-weight
+related: portion-control, dose-weight
 ---
 
 Purée is dosed by weight, not by spoon, because spoons vary with how thick the purée is. A scale next to the purée tub or a portion pump keeps the fruit cost per drink fixed.

@@ -11,7 +11,7 @@ product: /chai-latte | Chai latte powder
 links:
 - /blog/powder-premix-vs-syrup-for-cafes | Powder Premix or Syrup: What Should a Café Buy?
 - /blog/chai-latte-recipe | Chai Latte Recipe
-related: chai-latte-powder, premix, shelf-life-after-opening
+related: premix, shelf-life-after-opening
 ---
 
 Chai concentrate is strong brewed tea with spices and sugar, bottled or in bag in box, diluted with an equal part of steamed milk. It makes a consistent chai but needs cold storage once open and a measured pump.

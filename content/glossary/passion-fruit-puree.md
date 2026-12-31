@@ -10,7 +10,7 @@ description: Passion fruit purée is the pulp and seeds of passion fruit, sharp 
 product: /puree | Fruit purée
 links:
 - /blog/cafe-mocktails-mojito-iced-tea-builds | Café Mocktails: 5 Mojito and Iced Tea Builds for Winter Menus
-related: fruit-puree, acidity, mocktail
+related: acidity, mocktail
 ---
 
 Passion fruit is acid and perfume in one spoon. Thirty grams in an iced tea, a lemonade or a cold foam gives the drink its edge; the seeds in the glass signal real fruit.

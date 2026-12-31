@@ -11,7 +11,7 @@ product: /frappe | Frappe powder
 links:
 - /blog/frappe-cost-per-cup-base-vs-scratch | Frappe Cost per Cup: Base vs Built From Scratch
 - /blog/tiramisu-frappe-dessert-builds-cafes | Tiramisu Frappe and 3 Dessert Frappe Builds for Cafés
-related: frappe-powder, frappe, cross-utilization
+related: frappe, cross-utilization
 ---
 
 Vanilla frappe powder is the neutral frappe. On its own it is a vanilla milkshake texture drink; with 30 ml of espresso it becomes the coffee frappe; with a sauce or a purée it becomes caramel, mocha, mango or pistachio.

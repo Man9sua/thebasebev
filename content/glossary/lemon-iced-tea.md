@@ -11,7 +11,7 @@ product: /iced-tea | Iced tea powder
 links:
 - /blog/coffee-shop-supplies-list | Coffee Shop Supplies List: The Ingredients a New Café Needs
 - /blog/peach-iced-tea-recipe | Peach Iced Tea Recipe
-related: peach-iced-tea, iced-tea-powder, tannins
+related: peach-iced-tea, tannins
 ---
 
 Lemon iced tea is the second iced tea most menus carry after peach. The acidity of the lemon cuts the sweetness, so it drinks lighter and sells well with food.
