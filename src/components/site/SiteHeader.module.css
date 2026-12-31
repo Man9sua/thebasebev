@@ -269,6 +269,13 @@
     gap: 0;
   }
 
+  /* The 28 px side padding pushed the button onto the logo and, at 360 px, the menu icon off the screen.
+     :not(#cta) outweighs the button rules of the design system. */
+  .header .cta:not(#cta) {
+    margin-left: 12px;
+    padding-inline: 12px !important;
+  }
+
   .action {
     min-width: 44px;
     min-height: 44px;
@@ -280,6 +287,20 @@
     height: 19px;
   }
 
+}
+
+@media (max-width: 374px) {
+  .header .cta:not(#cta) {
+    margin-left: 7px;
+    padding-inline: 9px !important;
+  }
+}
+
+/* On a 320 px phone four icons push the menu off the screen. Search is also the first row of the menu. */
+@media (max-width: 355px) {
+  .header .actions .action[aria-label="Search"] {
+    display: none;
+  }
 }
 
 .inverted {

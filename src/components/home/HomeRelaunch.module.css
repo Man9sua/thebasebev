@@ -603,8 +603,10 @@
   .hero .heroPhotoSlide { min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; padding: 0 0 56px; background: var(--floor) !important; }
   .heroPhoto { position: static; order: -1; width: 100%; }
   .heroPhoto img { width: 100%; height: auto; aspect-ratio: 1; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
-  /* Slides share the height of the tallest one: the words sit on the dots, the spare room goes above the headline. */
-  .hero .heroPhotoSlide .heroCopy { max-width: none; align-self: stretch; margin-top: auto; padding: 0 16px; }
+  /* Slides share the height of the tallest one. The headline keeps the same distance to the photo on every slide, the spare
+     room goes under the button. The dose line made the first slide the tallest one, so a phone leaves it to the product page. */
+  .hero .heroPhotoSlide .heroFacts { display: none; }
+  .hero .heroPhotoSlide .heroCopy { max-width: none; align-self: stretch; margin-top: 0; padding: 0 16px; }
   .hero .heroPhotoSlide .heroTitle { font-size: var(--ds-h1) !important; }
 }
 /* Upright tablet: the text column is as wide as the empty left of the photo and no wider. If the slide grew past its own
