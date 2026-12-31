@@ -204,7 +204,6 @@
   "Yes. Products are Halal, HACCP, ISO 22000 and BRCGS certified.": "Ya. Produk kami disijilkan Halal, HACCP, ISO 22000 dan BRCGS.",
   "How much is delivery in the UAE?": "Berapa kos penghantaran di UAE?",
   "Do you deliver outside the UAE?": "Adakah anda menghantar ke luar UAE?",
-  "Online orders are delivered in the UAE only. In other countries you can buy from our distributors.": "Pesanan dalam talian dihantar dalam UAE sahaja. Di negara lain anda boleh membeli daripada pengedar kami.",
   "Before you order": "Sebelum anda memesan",
   "See the products": "Lihat produk",
   "Matcha": "Matcha",
@@ -291,7 +290,6 @@
   "Ask us for a price on the rest.": "Tanya kami harga untuk yang lain.",
   "Arrives {date}": "Tiba {date}",
   "Next-day UAE delivery, Monday to Saturday": "Penghantaran UAE hari berikutnya, Isnin hingga Sabtu",
-  "UAE price. Other countries order through a distributor": "Harga UAE. Negara lain memesan melalui pengedar",
   "Flavour": "Perisa",
   "{price} per cup": "{price} setiap cawan",
   "Details": "Butiran",
@@ -328,7 +326,6 @@
   "Made in our own factory in the UAE. Certified to HACCP, ISO 22000, Halal and BRCGS.": "Dibuat di kilang kami sendiri di UAE. Disijilkan HACCP, ISO 22000, Halal dan BRCGS.",
   "Ask on WhatsApp": "Tanya di WhatsApp",
   "What is matcha?": "Apakah matcha?",
-  "Free samples, own factory in the UAE.": "Sampel percuma, kilang sendiri di UAE.",
   "The Base Chocolate, 500 g pouch, and a glass of hot chocolate with marshmallows": "The Base Chocolate, pek 500 g, dan segelas coklat panas dengan marshmallow",
   "Add milk, steam and serve. Hot or iced.": "Tambah susu, stim dan hidang. Panas atau sejuk.",
   "Ready in 40 seconds": "Siap dalam 40 saat",
@@ -959,7 +956,6 @@
   "Where": "Di mana",
   "All seven emirates": "Kesemua tujuh emiriah",
   "Other countries": "Negara lain",
-  "Order from your distributor": "Pesan daripada pengedar anda",
   "Returns": "Pemulangan",
   "The pack is unopened and in its original condition.": "Pek belum dibuka dan dalam keadaan asal.",
   "How to do it": "Cara melakukannya",
@@ -1358,6 +1354,13 @@
   "Print recipe cards for your team": "Cetak kad resipi untuk pasukan anda",
   "Barista guide": "Panduan barista",
   "What if a new drink does not sell?": "Bagaimana jika minuman baharu tidak laku?",
-  "Drink not selling? Within 30 days of delivery we swap an unopened pack for another flavour of the same line. One swap per flavour, free: with your next order or delivered separately at our cost. UAE orders. Message us on WhatsApp with your order number and the flavour you want instead.": "Minuman tidak laku? Dalam 30 hari selepas penghantaran, kami tukar pek yang belum dibuka dengan perisa lain daripada barisan yang sama. Untuk pesanan di UAE. Hantar mesej WhatsApp dengan nombor pesanan dan perisa yang anda mahu. Satu tukaran bagi setiap perisa, percuma: bersama pesanan seterusnya atau dihantar berasingan atas kos kami."
+  "Drink not selling? Within 30 days of delivery we swap an unopened pack for another flavour of the same line. One swap per flavour, free: with your next order or delivered separately at our cost. UAE orders. Message us on WhatsApp with your order number and the flavour you want instead.": "Minuman tidak laku? Dalam 30 hari selepas penghantaran, kami tukar pek yang belum dibuka dengan perisa lain daripada barisan yang sama. Untuk pesanan di UAE. Hantar mesej WhatsApp dengan nombor pesanan dan perisa yang anda mahu. Satu tukaran bagi setiap perisa, percuma: bersama pesanan seterusnya atau dihantar berasingan atas kos kami.",
+  "Yes. We ship from the UAE worldwide, by air or on a mixed pallet. If we have a distributor in your country, you can also buy from them.": "Ya. Kami menghantar dari UAE ke seluruh dunia, melalui udara atau dengan palet campuran. Jika ada pengedar kami di negara anda, anda juga boleh membeli daripada mereka.",
+  "UAE price. For other countries ask for a price with shipping": "Harga UAE. Untuk negara lain, minta harga termasuk penghantaran",
+  "Free samples. We ship worldwide from our UAE factory.": "Sampel percuma. Kami menghantar ke seluruh dunia dari kilang kami di UAE.",
+  "We ship worldwide from the UAE": "Kami menghantar dari UAE ke seluruh dunia",
+  "Send a small order by air, or fill one pallet with different flavours and ship it by sea. Tell us the country and we reply with a price including shipping.": "Pesanan kecil dihantar melalui udara. Atau gabungkan pelbagai perisa dalam satu palet dan kami hantar melalui laut. Beritahu kami negara anda dan kami akan beri harga termasuk penghantaran.",
+  "Ask for a price with shipping": "Minta harga termasuk penghantaran",
+  "By air or on a mixed pallet, from the UAE": "Melalui udara atau palet campuran, dari UAE"
  }
 }

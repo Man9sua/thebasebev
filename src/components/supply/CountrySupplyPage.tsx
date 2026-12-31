@@ -68,7 +68,7 @@ export function CountrySupplyPage({ country }: { country: CountrySupply }) {
           <li><strong>Taste.</strong> Free samples of the bases you pick, with recipes and doses.</li>
           <li><strong>Price.</strong> We quote for your volume. Catalogue products: {SITE_FACTS.minimumOrder.toLowerCase()}.</li>
           <li><strong>Documents.</strong> Specification, label file and certificates for each SKU before the first shipment.</li>
-          <li><strong>Production and shipping.</strong> {SITE_FACTS.leadTime}, shipped from the UAE.</li>
+          <li><strong>Production and shipping.</strong> {SITE_FACTS.leadTime}, shipped from the UAE by air or on a <SiteLink href="/worldwide-shipping" className="ds-link">mixed pallet</SiteLink>.</li>
         </ol>
         <p>Your own brand on the pack: the minimum depends on the pack, for example 300 doypacks per flavour. <SiteLink href="/private-labeling" className="ds-link">Private label</SiteLink></p>
       </section>

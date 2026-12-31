@@ -60,6 +60,7 @@ export const MEGA_MENU: readonly MenuGroup[] = [
       { label: "Chains", href: "/for-chains" },
       { label: "Hotels", href: "/for-hotels" },
       { label: "Distributors", href: "/distributors" },
+      { label: "Worldwide shipping", href: "/worldwide-shipping" },
       { label: "Private label", href: "/private-labeling" },
       { label: "R&D", href: "/rnd" },
       { label: "Flavour House", href: "/flavour-house" },

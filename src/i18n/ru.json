@@ -204,7 +204,6 @@
   "Yes. Products are Halal, HACCP, ISO 22000 and BRCGS certified.": "Да. Продукция сертифицирована по Halal, HACCP, ISO 22000 и BRCGS.",
   "How much is delivery in the UAE?": "Сколько стоит доставка по ОАЭ?",
   "Do you deliver outside the UAE?": "Доставляете ли вы за пределы ОАЭ?",
-  "Online orders are delivered in the UAE only. In other countries you can buy from our distributors.": "Онлайн-заказы доставляем только по ОАЭ. В других странах продукцию можно купить у наших дистрибьюторов.",
   "Before you order": "Перед заказом",
   "See the products": "Смотреть продукцию",
   "Matcha": "Матча",
@@ -291,7 +290,6 @@
   "Ask us for a price on the rest.": "Цену остальных уточните у нас.",
   "Arrives {date}": "Доставим: {date}",
   "Next-day UAE delivery, Monday to Saturday": "Доставка по ОАЭ на следующий день, с понедельника по субботу",
-  "UAE price. Other countries order through a distributor": "Цена для ОАЭ. В других странах заказ через дистрибьютора",
   "Flavour": "Вкус",
   "{price} per cup": "{price} за чашку",
   "Details": "Подробнее",
@@ -328,7 +326,6 @@
   "Made in our own factory in the UAE. Certified to HACCP, ISO 22000, Halal and BRCGS.": "Производим на своём заводе в ОАЭ. Сертификаты HACCP, ISO 22000, Halal и BRCGS.",
   "Ask on WhatsApp": "Спросить в WhatsApp",
   "What is matcha?": "Что такое матча?",
-  "Free samples, own factory in the UAE.": "Бесплатные образцы, свой завод в ОАЭ.",
   "The Base Chocolate, 500 g pouch, and a glass of hot chocolate with marshmallows": "Шоколад The Base, пакет 500 г, и стакан горячего шоколада с маршмеллоу",
   "Add milk, steam and serve. Hot or iced.": "Добавьте молоко, взбейте паром и подавайте. Горячим или холодным.",
   "Ready in 40 seconds": "Готово за 40 секунд",
@@ -959,7 +956,6 @@
   "Where": "Куда",
   "All seven emirates": "Все семь эмиратов",
   "Other countries": "Другие страны",
-  "Order from your distributor": "Закажите у вашего дистрибьютора",
   "Returns": "Возврат",
   "The pack is unopened and in its original condition.": "Упаковка не вскрыта и в исходном состоянии.",
   "How to do it": "Как это сделать",
@@ -1358,6 +1354,13 @@
   "Print recipe cards for your team": "Распечатать техкарты для команды",
   "Barista guide": "Справочник бариста",
   "What if a new drink does not sell?": "Что если новый напиток не продаётся?",
-  "Drink not selling? Within 30 days of delivery we swap an unopened pack for another flavour of the same line. One swap per flavour, free: with your next order or delivered separately at our cost. UAE orders. Message us on WhatsApp with your order number and the flavour you want instead.": "Напиток не идёт? В течение 30 дней после доставки поменяем закрытую упаковку на другой вкус той же линейки. Для заказов по ОАЭ. Напишите нам в WhatsApp номер заказа и вкус, который хотите взамен. Одна замена на вкус, бесплатно: со следующим заказом или отдельной доставкой за наш счёт."
+  "Drink not selling? Within 30 days of delivery we swap an unopened pack for another flavour of the same line. One swap per flavour, free: with your next order or delivered separately at our cost. UAE orders. Message us on WhatsApp with your order number and the flavour you want instead.": "Напиток не идёт? В течение 30 дней после доставки поменяем закрытую упаковку на другой вкус той же линейки. Для заказов по ОАЭ. Напишите нам в WhatsApp номер заказа и вкус, который хотите взамен. Одна замена на вкус, бесплатно: со следующим заказом или отдельной доставкой за наш счёт.",
+  "Yes. We ship from the UAE worldwide, by air or on a mixed pallet. If we have a distributor in your country, you can also buy from them.": "Да. Отправляем из ОАЭ в другие страны по всему миру: самолётом или сборной паллетой. Если в вашей стране есть наш дистрибьютор, можно купить и у него.",
+  "UAE price. For other countries ask for a price with shipping": "Цена для ОАЭ. Для других стран спросите цену с доставкой",
+  "Free samples. We ship worldwide from our UAE factory.": "Бесплатные образцы. Отправляем по всему миру со своего завода в ОАЭ.",
+  "We ship worldwide from the UAE": "Отправляем из ОАЭ по всему миру",
+  "Send a small order by air, or fill one pallet with different flavours and ship it by sea. Tell us the country and we reply with a price including shipping.": "Небольшой заказ отправим самолётом. Или соберите разные вкусы на одной паллете, и мы отправим её морем. Напишите страну, и мы назовём цену с доставкой.",
+  "Ask for a price with shipping": "Узнать цену с доставкой",
+  "By air or on a mixed pallet, from the UAE": "Самолётом или сборной паллетой из ОАЭ"
  }
 }

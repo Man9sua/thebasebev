@@ -92,6 +92,7 @@ const COLUMNS = [
   ] },
   { title: "Services", links: [
     { label: "What we do for you", href: "/solutions" },
+    { label: "Worldwide shipping", href: "/worldwide-shipping" },
     { label: "Private label", href: "/private-labeling" },
     { label: "Private label matcha", href: "/private-label-matcha" },
     { label: "Karak premix", href: "/karak-premix" },

@@ -18,6 +18,8 @@ export const SITE_FACTS = {
   // Countries with a distributor. Use only in distributor context.
   distributorCountries: 17,
   distributorCountriesLabel: "distributors in 17 countries",
+  // Owner's call 31 Dec 2026: any country, small orders by air, larger ones on a mixed pallet.
+  worldwide: "We ship worldwide from the UAE, by air or on a mixed pallet",
 
   // Catalogue products: no minimum. Under the client's brand the minimum depends on the pack (PACKS on /private-labeling),
   // the same for our base and for a new flavour: 300 doypacks of 500 g are 150 kg.

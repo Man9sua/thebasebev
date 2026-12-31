@@ -39,7 +39,7 @@ const arrival = () => `Arrives ${deliveryEstimate().label}`;
 const localArrival = (text: PickerText, locale: string) => text.arrives.replace("{date}",
   new Intl.DateTimeFormat(locale, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(deliveryEstimate().date));
 const english = (portion: string): PickerText => ({
-  arrives: "", stock: SITE_FACTS.stockDelivery, elsewhere: "UAE price. Other countries order through a distributor",
+  arrives: "", stock: SITE_FACTS.stockDelivery, elsewhere: "UAE price. For other countries ask for a price with shipping",
   abroad: "Sold by our distributor in your country", onRequest: "Get price", askPrice: "Get price on WhatsApp", sample: "Get a free sample",
   flavour: "Flavour", per: `{price} per ${portion}, ex VAT`, details: "Details", packs: "Number of packs", less: "One pack less", more: "One pack more",
   add: "Add to cart", buy: "Buy now", distributor: "Find your distributor",

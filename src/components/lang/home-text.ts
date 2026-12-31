@@ -22,5 +22,5 @@ export const HOME_FAQ = [
   SITE_FACTS.minimumOrderFaq,
   { q: "Are your products certified?", a: "Yes. Products are Halal, HACCP, ISO 22000 and BRCGS certified." },
   { q: "How much is delivery in the UAE?", a: `${UAE_DELIVERY_FEE_LABEL} per order anywhere in the UAE. Free when the products in your order come to ${UAE_FREE_DELIVERY_FROM_LABEL} or more.` },
-  { q: "Do you deliver outside the UAE?", a: "Online orders are delivered in the UAE only. In other countries you can buy from our distributors." },
+  { q: "Do you deliver outside the UAE?", a: "Yes. We ship from the UAE worldwide, by air or on a mixed pallet. If we have a distributor in your country, you can also buy from them." },
 ];

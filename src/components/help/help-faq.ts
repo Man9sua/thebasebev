@@ -23,7 +23,7 @@ export const HELP_FAQ: readonly { title: string; items: readonly HelpQuestion[] 
   { title: "Delivery and returns", items: [
     { question: "How much is delivery?", answer: `${UAE_DELIVERY_FEE_LABEL} per order anywhere in the UAE. Free when the products in your order come to ${UAE_FREE_DELIVERY_FROM_LABEL} or more.`, link: { label: "Delivery and returns", href: DELIVERY } },
     { question: "When will my order arrive?", answer: "The next day for orders placed from Sunday to Friday. Orders placed on Saturday arrive on Monday. Checkout shows the date before you pay." },
-    { question: "Do you deliver outside the UAE?", answer: "Online orders are delivered in the UAE only. In other countries you can buy from our distributors.", link: { label: "Find your distributor", href: "/find-your-distributor" } },
+    { question: "Do you deliver outside the UAE?", answer: "Yes. We ship from the UAE worldwide, by air or on a mixed pallet. If we have a distributor in your country, you can also buy from them.", link: { label: "Find your distributor", href: "/find-your-distributor" } },
     { question: "Can I return a product?", answer: `Yes, any product within ${RETURN_DAYS} days of receiving it, if the pack is unopened and in its original condition. Return delivery is paid by you, unless the product is defective.`, link: { label: "How to return a product", href: `${DELIVERY}#returns` } },
     { question: "What if a new drink does not sell?", answer: SWAP_GUARANTEE + " Message us on WhatsApp with your order number and the flavour you want instead." },
     { question: "Something is wrong with my order. What do I do?", answer: "Message us on WhatsApp with your order number and a photo.", link: { label: "Where to write", href: `${DELIVERY}#returns` } },

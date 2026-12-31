@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ChevronRight } from "@/components/site/Icons";
+import { ShippingLink } from "@/components/supply/ShipsWorldwide";
 import { SiteLink } from "@/components/site/SiteLink";
 import { translator, type LanguageCode, type Translator } from "@/i18n/translate";
 import { SITE_FACTS } from "@/content/site-facts";
@@ -77,7 +78,7 @@ export function DeliveryReturnsPage({ lang = "en" }: { lang?: LanguageCode } = {
         <h1>{t("Delivery and returns")}</h1>
         <section id="delivery" className={styles.group} aria-labelledby="delivery-title">
           <h2 id="delivery-title">{t("Delivery in the UAE")}</h2>
-          <dl className={styles.factCards}>{DELIVERY.map(([label, value]) => <div key={label}><dt>{t(label)}</dt><dd>{t(value)}</dd></div>)}<div><dt>{t("Other countries")}</dt><dd><SiteLink href="/find-your-distributor">{t("Order from your distributor")}</SiteLink></dd></div></dl>
+          <dl className={styles.factCards}>{DELIVERY.map(([label, value]) => <div key={label}><dt>{t(label)}</dt><dd>{t(value)}</dd></div>)}<div><dt>{t("Other countries")}</dt><dd><ShippingLink t={t}>{t("By air or on a mixed pallet, from the UAE")}</ShippingLink></dd></div></dl>
         </section>
         <section id="returns" className={styles.group} aria-labelledby="returns-title">
           <h2 id="returns-title">{t("Returns")}</h2>
