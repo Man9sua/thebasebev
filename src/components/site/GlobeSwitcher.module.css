@@ -97,10 +97,8 @@
 .heading {
   margin: 0 0 8px;
   color: #6b6b6b;
-  font-size: var(--ds-micro, 12px);
+  font-size: var(--ds-small, 14px);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .list {
