@@ -8,6 +8,7 @@ import { SliderArrows } from "@/components/site/SliderArrows";
 import { ScrollReveal } from "@/components/site/ScrollReveal";
 import { LeadAttributionBridge } from "@/components/forms/LeadAttributionBridge";
 import { MarketPrompt } from "@/components/site/MarketPrompt";
+import { NewYearFireworks } from "@/components/site/NewYearFireworks";
 import { FIRST_TOUCH_SCRIPT } from "@/components/forms/first-touch";
 import { FORM_GUARD_SCRIPT } from "@/components/forms/form-guard";
 import "./globals.css";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <LeadAttributionBridge />
         <MarketPrompt />
+        <NewYearFireworks />
         <FloatingWhatsApp />
         <Analytics />
         <LiveChat />
