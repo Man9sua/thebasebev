@@ -14,7 +14,7 @@ const MARK: readonly (readonly [string, string])[] = [["M40.2729 34.0839C41.1659
 export function ShowroomMap({ href }: { href: string }) {
   return (
     <a href={href} target="_blank" rel="noopener" aria-label="The Base showroom on the map, Al Quoz Industrial Area 2, Dubai. Opens Google Maps.">
-      <svg viewBox="0 0 1200 675" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <svg viewBox="0 0 1200 675" aria-hidden="true" preserveAspectRatio="xMidYMid slice" style={{ fontFamily: "var(--ds-font, 'Exo 2', sans-serif)" }}>
         <rect width="1200" height="675" fill="#f2f2f2" />
         <g fill="none" strokeLinecap="round" strokeLinejoin="round">
           <path d={ROADS.minor} stroke="#fff" strokeWidth="5" />
@@ -24,7 +24,7 @@ export function ShowroomMap({ href }: { href: string }) {
           <path d={ROADS.motorway} stroke="#c9c9c9" strokeWidth="15" />
           <path d={ROADS.motorway} stroke="#e4e4e4" strokeWidth="11" />
         </g>
-        <g fill="#6b6b6b" fontSize="15" fontWeight="600" textAnchor="middle">
+        <g fill="#7a7a7a" fontSize="14" fontWeight="600" letterSpacing="0.3" textAnchor="middle">
           <text transform="translate(1007 295) rotate(-56)" dy="-14">Al Khail Road, E44</text>
           <text transform="translate(379 295) rotate(36)" dy="-10">Al Marabea Street</text>
           <text transform="translate(749 181) rotate(-54)" dy="-9">26 Street</text>
@@ -35,11 +35,11 @@ export function ShowroomMap({ href }: { href: string }) {
             <rect width="172" height="72" rx="16" fill="#fff" stroke="#e0e0e0" />
             <path d="M76 72 L86 84 L96 72 Z" fill="#fff" />
             <g transform="translate(12 10) scale(0.65)">{MARK.map(([d, fill]) => <path key={d} d={d} fill={fill} />)}</g>
-            <text x="68" y="33" fill="#0e0e0e" fontSize="17" fontWeight="700">The Base</text>
-            <text x="68" y="53" fill="#6b6b6b" fontSize="14" fontWeight="500">Showroom</text>
+            <text x="66" y="33" fill="#0e0e0e" fontSize="18" fontWeight="700">The Base</text>
+            <text x="66" y="53" fill="#6b6b6b" fontSize="14" fontWeight="500">Showroom</text>
           </g>
         </g>
-        <text x="1188" y="664" fill="#8a8a8a" fontSize="11" textAnchor="end">© OpenStreetMap contributors</text>
+        <text x="1188" y="664" fill="#9a9a9a" fontSize="11" fontWeight="500" textAnchor="end">© OpenStreetMap contributors</text>
       </svg>
     </a>
   );
