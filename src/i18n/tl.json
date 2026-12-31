@@ -588,7 +588,7 @@
   "About 50 kcal and 12.7 g of sugar in 15 g of base.": "Mga 50 kcal at 12.7 g na asukal sa 15 g na base.",
   "Can we add our own fruit and herbs?": "Puwede ba kaming magdagdag ng sarili naming prutas at halamang-gamot?",
   "Yes. Fresh fruit, purée, mint, rosemary or thyme make the tea your own.": "Oo. Ang sariwang prutas, purée, mint, rosemary o thyme ang gagawa ng tsaa na sa iyo talaga.",
-  "Fruit Jam Base for Fruit Teas and Desserts": "Fruit Jam Base para sa Fruit Tea at Dessert",
+  "Fruit Tea Base for Cafés, Hot and Iced": "Fruit Jam Base para sa Fruit Tea at Dessert",
   "One flavour is ready to order now.": "Isang flavour ang puwedeng i-order ngayon.",
   "What is The Base Jam?": "Ano ang The Base Jam?",
   "A dry base for fruit tea: fruit juice powder, black tea and sugar in one pack. Stir 15 g into hot water for 15 seconds. It contains caffeine from the tea.": "Isang tuyong base para sa fruit tea: fruit juice powder, black tea at asukal sa iisang pakete. Haluin ang 15 g sa mainit na tubig nang 15 segundo. May caffeine ito mula sa tsaa.",
@@ -1215,9 +1215,11 @@
   "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean.": "Pareho ang trabaho: ang 5 g na powder ay nagbibigay ng lasa at tamis sa isang inumin gaya ng isang pump ng syrup, nang walang bote, pump o hugasin.",
   "Are these tea bags?": "Tea bag ba ang mga ito?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Hindi. Instant tea powder ito sa 1 g na sachet: buhusan ng tubig at haluin, walang ibababad o itatapon. Ang isang sachet ay katumbas ng isang tea bag.",
-  "Barista guide": "Gabay para sa barista",
+  "Recipes and training": "Mga recipe at training",
+  "Services": "Mga serbisyo",
   "Doses for hot, iced and blended drinks": "Sukat para sa mainit, iced at blended na inumin",
-  "Print recipe cards for your team": "I-print ang recipe cards para sa team mo"
+  "Print recipe cards for your team": "I-print ang recipe cards para sa team mo",
+  "Barista guide": "Gabay para sa barista"
  },
  "flavours": {
   "Classic": "Classic",

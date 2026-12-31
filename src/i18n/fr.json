@@ -725,7 +725,7 @@
   "About 50 kcal and 12.7 g of sugar in 15 g of base.": "Environ 50 kcal et 12,7 g de sucre dans 15 g de base.",
   "Can we add our own fruit and herbs?": "Pouvons-nous ajouter nos propres fruits et herbes ?",
   "Yes. Fresh fruit, purée, mint, rosemary or thyme make the tea your own.": "Oui. Fruits frais, purée, menthe, romarin ou thym personnalisent le thé.",
-  "Fruit Jam Base for Fruit Teas and Desserts": "Base confiture pour thés aux fruits et desserts",
+  "Fruit Tea Base for Cafés, Hot and Iced": "Base confiture pour thés aux fruits et desserts",
   "One flavour is ready to order now.": "Une saveur est disponible à la commande.",
   "What is The Base Jam?": "Qu'est-ce que The Base Jam ?",
   "A dry base for fruit tea: fruit juice powder, black tea and sugar in one pack. Stir 15 g into hot water for 15 seconds. It contains caffeine from the tea.": "Une base sèche pour thé aux fruits : poudre de jus de fruits, thé noir et sucre dans un sachet. Mélangez 15 g dans de l'eau chaude pendant 15 secondes. Contient la caféine du thé.",
@@ -1352,8 +1352,10 @@
   "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean.": "Il fait le même travail : 5 g de poudre aromatisent et sucrent une boisson comme une dose de sirop, sans bouteille à ouvrir, pompe ni nettoyage.",
   "Are these tea bags?": "Ce sont des sachets de thé ?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Non. C'est du thé instantané en poudre, en sticks de 1 g : versez l'eau et remuez, rien à infuser ni à jeter. Un stick remplace un sachet de thé.",
-  "Barista guide": "Guide du barista",
+  "Recipes and training": "Recettes et formation",
+  "Services": "Services",
   "Doses for hot, iced and blended drinks": "Doses pour boissons chaudes, glacées et mixées",
-  "Print recipe cards for your team": "Imprimez les fiches recettes pour votre équipe"
+  "Print recipe cards for your team": "Imprimez les fiches recettes pour votre équipe",
+  "Barista guide": "Guide du barista"
  }
 }

@@ -7,7 +7,7 @@ published: 2026-12-06
 cover: /images/hero-frappe.webp
 coverAlt: A blended frappe in a tall glass on a café counter
 products: chocolate/Hot Chocolate No Sugar, frappe/Coffee
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How many drinks a day does a café need to break even? Divide monthly fixed costs by the margin each cup leaves after ingredients and packaging."
 ---
 
@@ -46,7 +46,7 @@ Published benchmarks come mostly from US markets. One break even tool puts a [he
 ## Levers that lower the break even point fastest
 
 1. Fix the dose. If a [frappe](/frappe) built on 35 g of base is made with 45 g, the base cost of that cup rises by about 29%.
-2. Raise the margin per cup, not only the price. A cold foam upgrade (50 g [topping](/topping) whipped with 250 ml milk, 1:5) or a size upgrade adds margin on cups you already sell.
+2. Raise the margin per cup, not only the price. A cold foam upgrade (50 g [cold foam](/cold-foam) whipped with 250 ml milk, 1:5) or a size upgrade adds margin on cups you already sell.
 3. Review price in small steps. In one worked example, raising the price from $5.50 to $6.00 cut break even [from 2,500 to 2,222 cups a month](https://floot.com/blog/how-to-calculate-your-break-even-point-step-by-step-guide).
 4. Sell in quiet hours. Fixed costs run all day. Non coffee drinks such as [iced tea](/iced-tea) (20 g base, 150 ml water, 150 g ice, 12 oz) or a chai latte (25 g base, 150 ml milk, 8 oz) add cups in the afternoon and evening without new equipment.
 5. Order to actual sales. One kilogram of base gives about 50 iced teas at 20 g, 40 chai lattes at 25 g or 28 frappes at 35 g.
@@ -65,4 +65,4 @@ Gross margin is a percentage of revenue left after direct costs. Contribution ma
 
 They add cups in hours when coffee sales drop, so fixed costs are spread over more drinks. Check each one's margin first, since a drink with a low margin adds volume but little toward break even.
 
-Request free samples to cost your own recipes at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) to cost your own recipes, or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

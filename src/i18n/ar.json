@@ -279,7 +279,7 @@
   "to make a cup": "لتحضير كوب",
   "for one cup": "للكوب الواحد",
   "Breadcrumb": "مسار التصفح",
-  "Matcha Powder for Cafés in the UAE": "مسحوق ماتشا وقاعدة ماتشا لاتيه للمقاهي",
+  "Matcha Powder for Cafés in the UAE": "بودرة ماتشا وماتشا لاتيه للمقاهي في الإمارات",
   "Pouch, {n} cups": "عبوة، {n} كوباً",
   "One cup": "كوب واحد",
   "Choose a flavour": "اختر النكهة",
@@ -394,7 +394,7 @@
   "Can I make it with water only?": "هل يمكن تحضيره بالماء فقط؟",
   "Yes. Mix 25 g with 150 ml of hot water and stir. Milk is already in the base.": "نعم. اخلط 25 غ مع 150 مل من الماء الساخن وحرّك. الحليب موجود في القاعدة.",
   "Yes, it contains whole milk powder. It is not suitable for guests with a milk allergy.": "نعم، يحتوي على مسحوق حليب كامل الدسم. لا يناسب من لديهم حساسية من الحليب.",
-  "Karak Tea Powder and Chai Latte for Cafés": "بودرة شاي كرك وشاي لاتيه للمقاهي",
+  "Karak Tea Powder and Chai Latte for Cafés": "كرك: بودرة شاي كرك للمقاهي في الإمارات",
   "Cholesterol": "الكوليسترول",
   "What is a chai latte?": "ما هو الشاي لاتيه؟",
   "Black tea, milk and spices in one powder: cardamom for karak, cardamom, ginger, cinnamon and cloves for masala. 25 g with 150 ml of milk or hot water makes one cup.": "شاي أسود وحليب وتوابل في مسحوق واحد: الهيل للكرك، والهيل والزنجبيل والقرفة والقرنفل للماسالا. 25 غ مع 150 مل حليب أو ماء ساخن تكفي لكوب واحد.",
@@ -725,7 +725,7 @@
   "About 50 kcal and 12.7 g of sugar in 15 g of base.": "نحو 50 سعرة و12.7 غ من السكر في 15 غ من القاعدة.",
   "Can we add our own fruit and herbs?": "هل يمكننا إضافة فواكه وأعشاب؟",
   "Yes. Fresh fruit, purée, mint, rosemary or thyme make the tea your own.": "نعم. الفواكه الطازجة أو البيوريه أو النعناع أو إكليل الجبل أو الزعتر تجعل الشاي خاصاً بكم.",
-  "Fruit Jam Base for Fruit Teas and Desserts": "قاعدة مربى الفواكه لشاي الفواكه والحلويات",
+  "Fruit Tea Base for Cafés, Hot and Iced": "قاعدة مربى الفواكه لشاي الفواكه والحلويات",
   "One flavour is ready to order now.": "نكهة واحدة جاهزة للطلب الآن.",
   "What is The Base Jam?": "ما هي قاعدة الفواكه من The Base؟",
   "A dry base for fruit tea: fruit juice powder, black tea and sugar in one pack. Stir 15 g into hot water for 15 seconds. It contains caffeine from the tea.": "قاعدة جافة لشاي الفواكه: مسحوق عصير فواكه وشاي أسود وسكر في عبوة واحدة. حرّك 15 غ في ماء ساخن لمدة 15 ثانية. تحتوي على كافيين من الشاي.",
@@ -1352,8 +1352,10 @@
   "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean.": "يؤدي المهمة نفسها: 5 غ من المسحوق تمنح مشروباً واحداً النكهة والحلاوة مثل ضخة شراب، بلا زجاجة تُفتح أو مضخة تُنظَّف.",
   "Are these tea bags?": "هل هذه أكياس شاي؟",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "لا. إنه شاي سريع الذوبان في أكياس صغيرة من 1 غ: اسكب الماء وحرّك، فلا نقع ولا شيء يُرمى. الكيس الواحد يقوم مقام كيس شاي.",
-  "Barista guide": "دليل الباريستا",
+  "Recipes and training": "الوصفات والتدريب",
+  "Services": "الخدمات",
   "Doses for hot, iced and blended drinks": "المقادير للمشروبات الساخنة والمثلجة والمخفوقة",
-  "Print recipe cards for your team": "اطبع بطاقات الوصفات لفريقك"
+  "Print recipe cards for your team": "اطبع بطاقات الوصفات لفريقك",
+  "Barista guide": "دليل الباريستا"
  }
 }

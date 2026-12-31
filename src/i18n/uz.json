@@ -588,7 +588,7 @@
   "About 50 kcal and 12.7 g of sugar in 15 g of base.": "15 g asosda taxminan 50 kkal va 12,7 g shakar.",
   "Can we add our own fruit and herbs?": "Oʻz mevalarimiz va koʻkatlarimizni qoʻshsak boʻladimi?",
   "Yes. Fresh fruit, purée, mint, rosemary or thyme make the tea your own.": "Ha. Yangi meva, pyure, yalpiz, rozmarin yoki togʻ jambili choyni oʻzingizniki qiladi.",
-  "Fruit Jam Base for Fruit Teas and Desserts": "Mevali choylar va desertlar uchun meva jem asosi",
+  "Fruit Tea Base for Cafés, Hot and Iced": "Mevali choylar va desertlar uchun meva jem asosi",
   "One flavour is ready to order now.": "Bitta taʼmga hozir buyurtma berish mumkin.",
   "What is The Base Jam?": "The Base Jam nima?",
   "A dry base for fruit tea: fruit juice powder, black tea and sugar in one pack. Stir 15 g into hot water for 15 seconds. It contains caffeine from the tea.": "Mevali choy uchun quruq asos: meva sharbati kukuni, qora choy va shakar bitta qadoqda. 15 g ni issiq suvda 15 soniya aralashtiring. Choydan kelgan kofein bor.",
@@ -1215,9 +1215,11 @@
   "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean.": "Xuddi shu ishni qiladi: 5 g kukun bitta ichimlikka sirop kabi ta’m va shirinlik beradi, lekin shisha, nasos va yuvish yo‘q.",
   "Are these tea bags?": "Bu choy paketlarimi?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Yo‘q. Bu 1 g li sashedagi eruvchan choy: suv quying va aralashtiring, damlash ham, tashlanadigan narsa ham yo‘q. Bitta sashe bitta choy paketining o‘rnini bosadi.",
-  "Barista guide": "Barista qoʻllanmasi",
+  "Recipes and training": "Retseptlar va oʻqitish",
+  "Services": "Xizmatlar",
   "Doses for hot, iced and blended drinks": "Issiq, muzli va blenderli ichimliklar uchun dozalar",
-  "Print recipe cards for your team": "Jamoangiz uchun retsept kartalarini chop eting"
+  "Print recipe cards for your team": "Jamoangiz uchun retsept kartalarini chop eting",
+  "Barista guide": "Barista qoʻllanmasi"
  },
  "flavours": {
   "Classic": "Klassik",

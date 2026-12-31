@@ -7,7 +7,7 @@ published: 2026-12-05
 cover: /images/hero-iced-tea.webp
 coverAlt: Iced tea poured over ice cubes in a tall glass on a café counter
 products: frappe/Coffee, iced-tea/Lemon
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 A café needs 80 to 150 g of ice per cold drink, depending on the drink, so daily ice demand is simply cold drinks sold on your busiest day multiplied by the ice dose of each one. Add a 15 to 30% buffer for melt and waste, then choose a machine by its output at hot conditions, not its catalogue headline figure.
@@ -76,4 +76,4 @@ Output falls as room and water temperature rise. Check the hot day figure in the
 
 Follow the manufacturer's schedule and local rules. A common guideline is at least every two weeks, with a written log.
 
-Request free samples to build your cold menu at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) to build your cold menu, or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

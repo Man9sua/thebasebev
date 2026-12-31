@@ -37,6 +37,23 @@ export function articleProduct(title: string) {
   return match ? { href: match[1], label: match[2] } : null;
 }
 
+/**
+ * One main page per topic (Search Console, December 2026). "raf coffee", "karak chai", "matcha latte" and
+ * "pistachio latte" showed two or three of our pages at once, and none of the articles named the main one.
+ * The term answers what the drink is, an article answers its own question and links to the term.
+ */
+const TERMS: readonly (readonly [RegExp, string, string])[] = [
+  [/raf coffee/i, "/glossary/raf-coffee", "What raf coffee is"],
+  [/karak/i, "/glossary/karak-chai", "What karak chai is"],
+  [/pistachio/i, "/glossary/pistachio-latte", "What a pistachio latte is"],
+  [/matcha latte/i, "/glossary/matcha-latte", "What a matcha latte is"],
+];
+
+export function articleTerm(title: string) {
+  const match = TERMS.find(([rule]) => rule.test(title));
+  return match ? { href: match[1], label: match[2] } : null;
+}
+
 export function glossaryProduct(path: string) {
   const slug = path.split("/").filter(Boolean).at(-1) ?? "";
   const match = LINES.find(([rule]) => rule.test(slug));

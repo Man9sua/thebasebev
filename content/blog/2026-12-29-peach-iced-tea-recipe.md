@@ -9,6 +9,7 @@ coverAlt: Peach iced tea in a tall glass with ice
 products: iced-tea/Peach
 seoTitle: "Peach Iced Tea Recipe: 20 g Base, 40 Seconds"
 description: "Peach iced tea recipe: 20 g Iced Tea Peach base, 150 ml still water and 150 g ice in a 12 oz glass. No brewing, ready in 40 seconds."
+modified: 2026-12-31
 ---
 
 Brewed iced tea needs hot water, steeping, cooling and a fridge, and it goes cloudy and bitter by the end of the day. A dry iced tea base dissolves in cold water and tastes the same in every glass.
@@ -50,7 +51,7 @@ Yes. Mix 200 g of base with 1.5 l of water, keep it cold and pour over ice to or
 
 ### Is there a version without sugar?
 
-Yes, Iced Tea No Added Sugar.
+Yes, Iced Tea No Added Sugar. It is more concentrated than the sweetened base, so weigh it to the dose on its pack.
 
 ### Does it contain caffeine?
 

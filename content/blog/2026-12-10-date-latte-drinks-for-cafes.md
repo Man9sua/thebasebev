@@ -7,7 +7,7 @@ published: 2026-12-10
 cover: /images/hero-chai-latte.webp
 coverAlt: A spiced chai latte in a glass cup, the style of drink used for a hot date karak latte
 products: milkshake/Date, cordial/Dates Cola
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 A date latte is a milk drink sweetened and flavoured with date syrup, built on espresso or on a spiced chai. For a café, the most consistent version uses **10 ml of date syrup in an 8 oz hot drink** and **15 ml in a 12 oz iced drink**, on top of a powder base dosed by weight. Below are three builds with exact doses.
@@ -30,7 +30,7 @@ Three parts:
 2. Flavour: date syrup, measured in ml.
 3. Finish: one spice, such as cinnamon, cardamom or saffron.
 
-Our Barista Standard lists date as a recommended pairing for the [Chai Latte base](/chai-latte), next to saffron and cardamom. The same card allows **two flavour accents** per drink, so date plus one spice is the ceiling.
+Our Barista Standard lists date as a recommended pairing for the [Chai latte powder](/chai-latte), next to saffron and cardamom. The same card allows **two flavour accents** per drink, so date plus one spice is the ceiling.
 
 ## How to make a hot date karak latte
 
@@ -92,4 +92,4 @@ Yes. The chai and RAF bases work with plant milk at the same doses.
 
 Change the date syrup in 5 ml steps rather than adding sugar, so the drink stays consistent across shifts.
 
-To taste the bases with your own date syrup, request free samples at [/contacts](/contacts) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+To taste the bases with your own date syrup, request free samples at [our contacts page](/contacts) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

@@ -5,6 +5,8 @@ import { SAUDI_LINES, SAUDI_PAGES } from "../src/data/saudi-search";
 import { GLOSSARY_EXTRAS } from "../src/data/glossary-extras";
 import { LINE_PAGES } from "../src/data/line-pages";
 import { LINE_SEARCH } from "../src/data/line-search";
+import { LINE_SEARCH_AR } from "../src/data/line-search-ar";
+import { articleTerm } from "../src/data/reading-links";
 import { lineRoute } from "../src/lib/line-routes";
 import { withVat } from "../src/lib/shop-payment";
 import { findSkuPage, SKU_PAGES, skuPageFor, skuPagesForLine, skuSearchTitle } from "../src/lib/sku-pages";
@@ -21,6 +23,31 @@ test("every link in the search texts opens a page or a blog post", async () => {
 
 test("a dose table has one cell for each column", () => {
   for (const search of Object.values(LINE_SEARCH)) for (const [label, ...cells] of search.guide?.rows ?? []) assert.equal(cells.length, search.guide?.columns.length, label);
+});
+
+test("Arabic search texts are Arabic, fit the search result, keep the English doses and link to pages that exist", async () => {
+  const { languageAlternates } = await import("../src/i18n/languages");
+  for (const [line, search] of Object.entries(LINE_SEARCH_AR)) {
+    assert.ok(`${search.title} | The Base`.length <= 60 && search.description.length <= 155, line);
+    const { blocks, ...words } = search;
+    const text = JSON.stringify([words, blocks.map((block) => [block.title, block.text, block.links.map(([, label]) => label)])]).replace(/"[a-z]+":/g, "");
+    assert.ok(!/[A-Za-z]{2,}/.test(text), `${line}: ${text.match(/[A-Za-z]{2,}/)}`);
+    for (const [label, ...cells] of search.guide?.rows ?? []) assert.equal(cells.length, search.guide?.columns.length, label);
+    for (const [href] of blocks.flatMap((block) => block.links)) {
+      const route = href.replace(/^\/ae\/ar/, "");
+      assert.ok(getSitePage(route) ?? findSkuPage(route), href);
+      if (route !== href) assert.ok(languageAlternates(route, "").ar, `${href} has no Arabic page`);
+    }
+  }
+});
+
+test("an article about a drink with a main page leads to that page", () => {
+  const terms = JSON.stringify(glossary);
+  for (const title of ["Karak Tea Recipe", "Iced Matcha Latte Recipe", "What Is Raf Coffee: A Café Guide", "Pistachio Cream Latte Recipe"]) {
+    const term = articleTerm(title);
+    assert.ok(term && terms.includes(term.href.slice(10)), title);
+  }
+  assert.equal(articleTerm("Hot Chocolate Recipe"), null);
 });
 
 test("the price in the chocolate description is the price on the page", () => {

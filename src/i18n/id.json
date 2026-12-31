@@ -588,7 +588,7 @@
   "About 50 kcal and 12.7 g of sugar in 15 g of base.": "Sekitar 50 kkal dan 12,7 g gula dalam 15 g base.",
   "Can we add our own fruit and herbs?": "Bisakah kami menambahkan buah dan herba sendiri?",
   "Yes. Fresh fruit, purée, mint, rosemary or thyme make the tea your own.": "Ya. Buah segar, puree, mint, rosemary, atau thyme membuat tehnya khas Anda.",
-  "Fruit Jam Base for Fruit Teas and Desserts": "Base Selai Buah untuk Teh Buah dan Dessert",
+  "Fruit Tea Base for Cafés, Hot and Iced": "Base Selai Buah untuk Teh Buah dan Dessert",
   "One flavour is ready to order now.": "Satu rasa siap dipesan sekarang.",
   "What is The Base Jam?": "Apa itu The Base Jam?",
   "A dry base for fruit tea: fruit juice powder, black tea and sugar in one pack. Stir 15 g into hot water for 15 seconds. It contains caffeine from the tea.": "Base kering untuk teh buah: bubuk jus buah, teh hitam, dan gula dalam satu kemasan. Aduk 15 g di air panas selama 15 detik. Mengandung kafein dari teh.",
@@ -1215,9 +1215,11 @@
   "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean.": "Fungsinya sama: 5 g bubuk memberi rasa dan manis pada satu minuman seperti satu pompa sirup, tanpa botol, pompa, atau cucian.",
   "Are these tea bags?": "Apakah ini kantong teh?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Bukan. Ini bubuk teh instan dalam sachet 1 g: tuang air dan aduk, tanpa diseduh dan tanpa sisa yang dibuang. Satu sachet menggantikan satu kantong teh.",
-  "Barista guide": "Panduan barista",
+  "Recipes and training": "Resep dan pelatihan",
+  "Services": "Layanan",
   "Doses for hot, iced and blended drinks": "Takaran untuk minuman panas, dingin, dan blended",
-  "Print recipe cards for your team": "Cetak kartu resep untuk tim Anda"
+  "Print recipe cards for your team": "Cetak kartu resep untuk tim Anda",
+  "Barista guide": "Panduan barista"
  },
  "flavours": {
   "Classic": "Klasik",

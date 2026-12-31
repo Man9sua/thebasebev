@@ -7,7 +7,7 @@ published: 2026-12-05
 cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup with milk foam on top, the base for a dirty chai
 products: chai-latte/Karak, matcha/Classic
-modified: 2026-12-24
+modified: 2026-12-31
 description: "What is a dirty chai or dirty matcha? Espresso poured over a cold chai, matcha or hojicha base."
 seoTitle: "Dirty Chai and Dirty Matcha: Layered Builds for Cafés"
 ---
@@ -37,7 +37,7 @@ Keep **10 to 20 ml headroom** below the rim. The shot is the last thing in the c
 
 Built on the chai latte standard of 25 g base to 150 ml milk.
 
-- 25 g [chai latte base](/chai-latte) (karak or masala)
+- 25 g [chai latte powder](/chai-latte) (karak or masala)
 - 150 ml cold milk
 - 100 g ice
 - 20 ml espresso
@@ -98,4 +98,4 @@ Yes. Our bases and powders work with plant milk, so keep the same volumes and ch
 
 The base is too warm or the shot was poured too fast. Keep the base cold over ice and pour the espresso slowly over a spoon or onto the ice.
 
-Request free samples of our chai bases and pure powders at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples of our chai bases and pure powders at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

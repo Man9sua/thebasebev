@@ -7,7 +7,7 @@ published: 2026-12-22
 cover: /images/hero-cream-latte.webp
 coverAlt: A hot milky latte in a cup with a light foam crown
 products: colour-collection/Hojicha, milkshake/Banana
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Banana bread hojicha latte recipe for cafés: 5 g hojicha powder, 10 g banana salted caramel RAF base and 180 ml milk steamed to 65°C."
 ---
 
@@ -43,7 +43,7 @@ Keep the steam at 65°C. Hotter milk tastes cooked and flattens the toasted arom
 
 ## The foam crown
 
-20 g of cold foam is a thin crown, not a full cap, so the drink still fits an 8 oz cup. If the bar does not stock a banana bread foam, a vanilla cold foam is the closest swap: our [topping powder](/topping) is whipped at 50 g to 250 ml of cold milk, a 1:5 ratio, with a hand frother or a blender. Keep to two accents in one drink. Banana and caramel are already two, so finish the foam plain or with a light dusting of hojicha powder.
+20 g of cold foam is a thin crown, not a full cap, so the drink still fits an 8 oz cup. If the bar does not stock a banana bread foam, a vanilla cold foam is the closest swap: our [cold foam powder](/cold-foam) is whipped at 50 g to 250 ml of cold milk, a 1:5 ratio, with a hand frother or a blender. Keep to two accents in one drink. Banana and caramel are already two, so finish the foam plain or with a light dusting of hojicha powder.
 
 ## Serving it iced
 
@@ -59,7 +59,7 @@ Both products also feed other drinks on the bar. The same RAF base makes a banan
 
 ## Products in this recipe
 
-[Hojicha and pure powders](/matcha): roasted green tea powder for hot and iced lattes, 3 to 5 g per cup.
+[Hojicha and pure matcha powder](/matcha): roasted green tea powder for hot and iced lattes, 3 to 5 g per cup.
 
 [RAF bases](/raf-coffee): dry bases with no coffee, medium sweet, 20 g with 200 ml milk and 20 ml espresso for a classic RAF, or 10 g as a flavour layer in tea lattes.
 

@@ -725,7 +725,7 @@
   "About 50 kcal and 12.7 g of sugar in 15 g of base.": "Около 50 ккал и 12,7 г сахара в 15 г базы.",
   "Can we add our own fruit and herbs?": "Можно добавить свои фрукты и травы?",
   "Yes. Fresh fruit, purée, mint, rosemary or thyme make the tea your own.": "Да. Со свежими фруктами, пюре, мятой, розмарином или тимьяном чай станет вашим фирменным.",
-  "Fruit Jam Base for Fruit Teas and Desserts": "Фруктовая база для чая и десертов",
+  "Fruit Tea Base for Cafés, Hot and Iced": "Фруктовая база для чая и десертов",
   "One flavour is ready to order now.": "К заказу готов один вкус.",
   "What is The Base Jam?": "Что такое фруктовая база The Base?",
   "A dry base for fruit tea: fruit juice powder, black tea and sugar in one pack. Stir 15 g into hot water for 15 seconds. It contains caffeine from the tea.": "Сухая база для фруктового чая: порошок фруктового сока, чёрный чай и сахар в одной упаковке. Размешайте 15 г в горячей воде 15 секунд. Содержит кофеин из чая.",
@@ -1352,8 +1352,10 @@
   "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean.": "Делает то же самое: 5 г порошка дают вкус и сладость одному напитку, как порция сиропа, но без бутылки, дозатора и мойки.",
   "Are these tea bags?": "Это чайные пакетики?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Нет. Это растворимый чай в саше по 1 г: залейте водой и размешайте, заваривать и выбрасывать нечего. Одно саше заменяет один пакетик.",
-  "Barista guide": "Справочник бариста",
+  "Recipes and training": "Рецепты и обучение",
+  "Services": "Услуги",
   "Doses for hot, iced and blended drinks": "Дозировки для горячих, холодных и блендерных напитков",
-  "Print recipe cards for your team": "Распечатать техкарты для команды"
+  "Print recipe cards for your team": "Распечатать техкарты для команды",
+  "Barista guide": "Справочник бариста"
  }
 }

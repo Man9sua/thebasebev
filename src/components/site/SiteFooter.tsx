@@ -58,7 +58,8 @@ function SocialIcon({ label }: { label: string }) {
   );
 }
 
-// Grouped by what the visitor came to do. Whoever scrolls this far did not find it above.
+// Grouped by what the visitor came to do, in columns of seven or eight so pairs on a phone end level.
+// Whoever scrolls this far did not find it above.
 const COLUMNS = [
   { title: "Shop", links: [
     { label: "All products", href: SHOP_URL },
@@ -66,33 +67,37 @@ const COLUMNS = [
     { label: "Quick order", href: "/quick-order" },
     { label: "Price list", href: "/prices" },
     { label: "Free samples", href: "/request-samples" },
+    { label: "Track order", href: "/order/track" },
+    { label: "Delivery and returns", href: "/delivery-returns" },
+  ] },
+  { title: "Recipes and training", links: [
     { label: "Recipes", href: "/recipes" },
     { label: "Barista guide", href: "/barista-guide" },
     { label: "Menu builder", href: "/my-menu" },
     { label: "Recipe kits", href: "/menu-kits" },
-    { label: "Track order", href: "/order/track" },
     { label: "Calculators", href: "/resources/tools" },
-    { label: "Delivery and returns", href: "/delivery-returns" },
+    { label: "Academy", href: "/academy" },
+    { label: "Masterclasses", href: "/masterclasses" },
+    { label: "Showroom", href: "/showroom" },
   ] },
-  { title: "For business", links: [
+  { title: "Who we work with", links: [
     { label: "Cafés, hotels, restaurants", href: "/horeca" },
-    { label: "What we do for you", href: "/solutions" },
     { label: "Coffee shops", href: "/for-coffee-shops" },
     { label: "Restaurants", href: "/for-restaurants" },
     { label: "Bubble tea shops", href: "/for-bubble-tea-shops" },
     { label: "Hotels", href: "/for-hotels" },
     { label: "Café chains", href: "/for-chains" },
-    { label: "Less sugar", href: "/less-sugar" },
-    { label: "Private label matcha", href: "/private-label-matcha" },
-    { label: "Karak premix", href: "/karak-premix" },
     { label: "Retail", href: "/retail" },
     { label: "Distributors", href: "/distributors" },
+  ] },
+  { title: "Services", links: [
+    { label: "What we do for you", href: "/solutions" },
     { label: "Private label", href: "/private-labeling" },
+    { label: "Private label matcha", href: "/private-label-matcha" },
+    { label: "Karak premix", href: "/karak-premix" },
+    { label: "Less sugar", href: "/less-sugar" },
     { label: "R&D", href: "/rnd" },
     { label: "Flavour House", href: "/flavour-house" },
-    { label: "Academy", href: "/academy" },
-    { label: "Masterclasses", href: "/masterclasses" },
-    { label: "Showroom", href: "/showroom" },
   ] },
   { title: "Company", links: [
     { label: "About us", href: "/about-us" },

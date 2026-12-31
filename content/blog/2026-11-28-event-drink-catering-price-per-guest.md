@@ -7,7 +7,7 @@ published: 2026-11-28
 cover: /images/hero-iced-tea.webp
 coverAlt: Iced tea in tall glasses with ice, ready to be served at a catered event
 products: chocolate/Hot Chocolate, iced-tea/Peach
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to price drinks for event catering as a café: drinks per guest, barista capacity per hour."
 seoTitle: "Event Drink Catering: Plan and Price per Guest"
 ---
@@ -44,7 +44,7 @@ Example: 200 guests, 3 hours, about 300 drinks. Doses come from our barista stan
 
 - [Chai latte](/chai-latte), 100 cups, 8 oz: 25 g base and 150 ml milk per cup, so 2.5 kg base and 15 L milk.
 - [Iced tea](/iced-tea), 100 cups, 12 oz: 20 g base, 150 ml water and 150 g ice per cup, so 2 kg base, 15 L water and 15 kg ice.
-- [Hot chocolate](/chocolate), 50 cups, 8 oz: 35 g base and 200 ml milk per cup, so 1.75 kg base and 10 L milk.
+- [Hot chocolate powder](/chocolate), 50 cups, 8 oz: 35 g base and 200 ml milk per cup, so 1.75 kg base and 10 L milk.
 - [Cordial](/cordial), 50 cups, 12 oz: 15 g base, 150 ml sparkling water and 150 g ice per cup, so 0.75 kg base, 7.5 L sparkling water and 7.5 kg ice.
 
 Totals: **7 kg of base, 25 L of milk, 22.5 kg of ice** in the drinks. Add about 10% for spills and remakes, pack cooler ice separately, and bring one cup and lid per planned drink plus the same buffer. If staff scoop by eye, stock runs out early and the cost per cup no longer matches the quote.
@@ -81,4 +81,4 @@ At 1.5 drinks per guest, plan about 150 drinks. At 20 to 35 g per cup, that is r
 
 Short builds: chai latte, hot chocolate, iced tea and cordial. Skip blended drinks unless you bring a dedicated blender station.
 
-Request free samples to test your event menu at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) to test your event menu, or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

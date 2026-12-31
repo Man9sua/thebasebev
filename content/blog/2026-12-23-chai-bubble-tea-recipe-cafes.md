@@ -7,6 +7,7 @@ published: 2026-12-23
 cover: /images/hero-chai-latte.webp
 products: chai-latte/Masala
 coverAlt: Iced chai milk tea in a clear glass with ice
+modified: 2026-12-31
 ---
 
 A chai bubble tea is 25 g of chai latte base stirred into 150 ml of cold milk, poured over ice and 60 g of cooked tapioca in a 12 oz cup. It needs no tea brewing station, so the same barista who pulls espresso can make it.
@@ -48,7 +49,7 @@ Keep the add-ons separate on the till so you can see how often guests take each 
 
 Accents stay inside two per drink. Chai pairs with vanilla, honey, date, saffron, cardamom and white chocolate; pick one, and the cream cap counts as the finish. Bubble tea still pulls new guests to cafés years after the first wave, as [UK trade press reports](https://www.thecaterer.com/indepth/why-bubble-tea-is-still-top-of-the-pops), so the drink has demand beyond the novelty.
 
-The base for this build is our [chai latte base](/chai-latte), medium sweet, and it works with plant milk or water for a dairy free cup. The cap uses our [whipped topping](/topping).
+The base for this build is our [chai latte powder](/chai-latte), medium sweet, and it works with plant milk or water for a dairy free cup. The cap uses our [whipped cold foam topping](/cold-foam).
 
 ## FAQ
 

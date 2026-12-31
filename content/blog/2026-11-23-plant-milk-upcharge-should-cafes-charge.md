@@ -7,7 +7,7 @@ published: 2026-11-23
 cover: /images/hero-cream-latte.webp
 coverAlt: "Cream latte in a glass cup with a smooth layer of milk foam on a café counter"
 products: matcha/Classic, chocolate/Hot Chocolate No Sugar
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Should cafés charge extra for oat milk? How to work out the real plant milk cost per drink from milk volume."
 ---
 Whether a café should charge extra for oat milk depends on one number: the price gap per litre multiplied by the milk volume in the drink. A flat upcharge overcharges small cups and undercharges large ones. Most cafés do better pricing plant milk by volume, or folding it into the whole menu.
@@ -72,4 +72,4 @@ The Base milk based lines work with plant milk, hot or iced. Test with the plant
 
 Only if the extra cost is built into menu prices. Calculate litres used per month first.
 
-Request free samples at [/contacts](/contacts) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

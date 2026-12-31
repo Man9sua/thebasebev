@@ -101,8 +101,8 @@ export function HomeHero({ slides }: { slides: readonly HeroSlide[] }) {
                   <p className={styles.heroText}>{slide.text}</p>
                   {slide.fact && <p className={styles.heroFacts}>{slide.fact}</p>}
                   <div className={styles.heroActions}>
-                    <SiteLink href="/request-samples" className="ds-btn-primary" data-location="home_hero">Get free samples</SiteLink>
-                    <SiteLink href={slide.link.href} className={styles.heroLink} data-not-a-button data-fab-avoid>{slide.link.label}</SiteLink>
+                    {/* Free samples sits in the header right above; a second red button for the same thing was noise. */}
+                    <SiteLink href={slide.link.href} className="ds-btn-primary" data-location="home_hero" data-fab-avoid>{slide.link.label}</SiteLink>
                   </div>
                 </div>
                 {slide.photo && loadImages ? (

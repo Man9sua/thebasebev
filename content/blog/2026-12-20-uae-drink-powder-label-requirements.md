@@ -7,7 +7,7 @@ published: 2026-12-20
 cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup on a café counter
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "UAE drink powder label rules for café buyers and distributors: Arabic text, 6 mandatory items."
 ---
 
@@ -83,7 +83,7 @@ Keep a photo of each label in the supplier file next to the certificates.
 
 ## What it means for menu cost
 
-Labels look like paperwork, but the dose line drives cost per cup. At 25 g per cup, 1 kg of [Chai Latte base](/chai-latte) makes 40 drinks. At 20 g, 1 kg of [Iced Tea base](/iced-tea) makes 50. A bar that drifts 5 g over on chai gets 33 cups from the same kilo, a loss of 7 drinks per kilo. Clear instructions on the pack and a scale on the counter keep the yield at the number you priced.
+Labels look like paperwork, but the dose line drives cost per cup. At 25 g per cup, 1 kg of [Chai latte powder](/chai-latte) makes 40 drinks. At 20 g, 1 kg of [Iced tea powder](/iced-tea) base makes 50. A bar that drifts 5 g over on chai gets 33 cups from the same kilo, a loss of 7 drinks per kilo. Clear instructions on the pack and a scale on the counter keep the yield at the number you priced.
 
 ## Products in this guide
 

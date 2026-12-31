@@ -7,7 +7,7 @@ published: 2026-12-10
 cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, made with a dry beverage base
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to import drink premix into Kazakhstan: the EAC declaration under TR CU 021/2011, Kazakh and Russian labels."
 seoTitle: "Import Drink Premix to Kazakhstan: EAC Steps"
 ---
@@ -87,4 +87,4 @@ No. Labels need Russian, and Kazakhstan requires Kazakh as well. A two language 
 
 Either can, through an authorised representative in the EAEU. Many brands let the main distributor hold it, so set this out clearly in the distribution agreement.
 
-Request free samples and product specifications at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples and product specifications at [our contacts page](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

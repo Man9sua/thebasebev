@@ -21,7 +21,7 @@ export const LINE_HERO: Readonly<Record<string, LineHero>> = {
   topping: { h1: "Cold Foam and Cheese Foam Powder for Drinks", benefits: ["No fresh cream, no chargers", "Holds its shape on hot and iced drinks", "18 months shelf life"], photo: glass("topping") },
   garnish: { h1: "Freeze Dried Fruit Cubes for Drink Garnish", benefits: ["1 to 2 g per drink", "50 to 100 drinks from a 100 g pouch", "Only fruit inside"] },
   puree: { h1: "Fruit Purées for Smoothies, Lemonades and Cocktails", benefits: ["950 ml bottle", "Real fruit pulp and natural colour", "Private label available"] },
-  jam: { h1: "Fruit Jam Base for Fruit Teas and Desserts", benefits: ["15 g per 150 ml cup", "33 cups per 500 g pack", "Real fruit juice powder and tea"], photo: glass("jam") },
+  jam: { h1: "Fruit Tea Base for Cafés, Hot and Iced", benefits: ["15 g per 150 ml cup", "33 cups per 500 g pack", "Real fruit juice powder and tea"], photo: glass("jam") },
   "colour-collection": { h1: "100% Pure Matcha, Hojicha, Ube and Fruit Powders", benefits: ["100% natural, 0 g added sugar", "2 g per serving", "50 servings per 100 g tin"] },
   "sugar-free": { h1: "Sugar Free Flavour Sachets for Coffee and Tea", benefits: ["1 g sachet per drink", "1 kcal per serve, 0 g sugar", "100 sachets per pack"], photo: "/images/home-slider/sugar-free-cup.webp" },
   "add-ons": { h1: "Functional Add-ons for Coffee and Drinks", benefits: ["One pre-dosed stick per drink", "Goes into drinks you already serve", "Private label available"] },

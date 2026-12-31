@@ -36,6 +36,8 @@
   "/topping/topping-strawberry-500g": "/cold-foam/cold-foam-strawberry-500g",
   "/topping/topping-vanilla-500g": "/cold-foam/cold-foam-vanilla-500g",
   "/topping/topping-yogurt-500g": "/cold-foam/cold-foam-yogurt-500g",
+  "/karak": "/chai-latte",
+  "/ar/karak": "/ar/chai-latte",
   "/ar/topping": "/ar/cold-foam",
   "/ru/topping": "/ru/cold-foam",
   "/ms/topping": "/ms/cold-foam",

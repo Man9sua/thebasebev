@@ -588,7 +588,7 @@
   "About 50 kcal and 12.7 g of sugar in 15 g of base.": "15 g bazda yaklaşık 50 kcal ve 12,7 g şeker.",
   "Can we add our own fruit and herbs?": "Kendi meyvemizi ve bitkilerimizi ekleyebilir miyiz?",
   "Yes. Fresh fruit, purée, mint, rosemary or thyme make the tea your own.": "Evet. Taze meyve, püre, nane, biberiye veya kekik çayı size özel yapar.",
-  "Fruit Jam Base for Fruit Teas and Desserts": "Meyve çayları ve tatlılar için meyve reçeli bazı",
+  "Fruit Tea Base for Cafés, Hot and Iced": "Meyve çayları ve tatlılar için meyve reçeli bazı",
   "One flavour is ready to order now.": "Bir aroma şu an sipariş için hazır.",
   "What is The Base Jam?": "The Base Jam nedir?",
   "A dry base for fruit tea: fruit juice powder, black tea and sugar in one pack. Stir 15 g into hot water for 15 seconds. It contains caffeine from the tea.": "Meyve çayı için kuru bir baz: meyve suyu tozu, siyah çay ve şeker tek pakette. 15 g'ı 15 saniye sıcak suda karıştırın. Çaydan gelen kafein içerir.",
@@ -1215,9 +1215,11 @@
   "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean.": "Aynı işi görür: 5 g toz bir içeceğe şurup pompası gibi tat ve tatlılık verir; açılacak şişe, pompa ya da temizlik yoktur.",
   "Are these tea bags?": "Bunlar poşet çay mı?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Hayır. 1 g'lık saşelerde hazır çay tozudur: su ekleyip karıştırın, demlenecek ya da atılacak bir şey yok. Bir saşe bir poşet çayın işini görür.",
-  "Barista guide": "Barista rehberi",
+  "Recipes and training": "Tarifler ve eğitim",
+  "Services": "Hizmetler",
   "Doses for hot, iced and blended drinks": "Sıcak, buzlu ve blender içecekleri için dozlar",
-  "Print recipe cards for your team": "Ekibin için tarif kartlarını yazdır"
+  "Print recipe cards for your team": "Ekibin için tarif kartlarını yazdır",
+  "Barista guide": "Barista rehberi"
  },
  "flavours": {
   "Classic": "Klasik",

@@ -588,7 +588,7 @@
   "About 50 kcal and 12.7 g of sugar in 15 g of base.": "15 г негізде шамамен 50 ккал және 12,7 г қант.",
   "Can we add our own fruit and herbs?": "Өз жемістеріміз бен шөптерімізді қосуға бола ма?",
   "Yes. Fresh fruit, purée, mint, rosemary or thyme make the tea your own.": "Иә. Жаңа жеміс, пюре, жалбыз, розмарин немесе жебір шайды өзіңіздікі етеді.",
-  "Fruit Jam Base for Fruit Teas and Desserts": "Жеміс шайлары мен десерттерге арналған жеміс джем негізі",
+  "Fruit Tea Base for Cafés, Hot and Iced": "Жеміс шайлары мен десерттерге арналған жеміс джем негізі",
   "One flavour is ready to order now.": "Бір дәмге қазір тапсырыс беруге болады.",
   "What is The Base Jam?": "The Base жеміс негізі деген не?",
   "A dry base for fruit tea: fruit juice powder, black tea and sugar in one pack. Stir 15 g into hot water for 15 seconds. It contains caffeine from the tea.": "Жеміс шайына арналған құрғақ негіз: жеміс шырынының ұнтағы, қара шай және қант бір қаптамада. 15 г-ды ыстық суда 15 секунд араластырыңыз. Шайдан келетін кофеин бар.",
@@ -1215,9 +1215,11 @@
   "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean.": "Дәл сол жұмысты атқарады: 5 г ұнтақ бір сусынға сироп сияқты дәм мен тәттілік береді, бірақ бөтелке, помпа және жуу жоқ.",
   "Are these tea bags?": "Бұл шай пакеттері ме?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Жоқ. Бұл 1 г сашедегі ерігіш шай: су құйып араластырыңыз, демдеу де, лақтыратын қалдық та жоқ. Бір саше бір шай пакетін алмастырады.",
-  "Barista guide": "Бариста нұсқаулығы",
+  "Recipes and training": "Рецепттер және оқыту",
+  "Services": "Қызметтер",
   "Doses for hot, iced and blended drinks": "Ыстық, мұздай және блендерлік сусындарға арналған мөлшерлер",
-  "Print recipe cards for your team": "Командаңызға рецепт карталарын басып шығарыңыз"
+  "Print recipe cards for your team": "Командаңызға рецепт карталарын басып шығарыңыз",
+  "Barista guide": "Бариста нұсқаулығы"
  },
  "flavours": {
   "Classic": "Классикалық",

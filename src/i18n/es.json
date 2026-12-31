@@ -588,7 +588,7 @@
   "About 50 kcal and 12.7 g of sugar in 15 g of base.": "Unas 50 kcal y 12,7 g de azúcar en 15 g de base.",
   "Can we add our own fruit and herbs?": "¿Podemos añadir nuestra propia fruta y hierbas?",
   "Yes. Fresh fruit, purée, mint, rosemary or thyme make the tea your own.": "Sí. Fruta fresca, puré, menta, romero o tomillo hacen el té tuyo.",
-  "Fruit Jam Base for Fruit Teas and Desserts": "Base de mermelada de fruta para tés de frutas y postres",
+  "Fruit Tea Base for Cafés, Hot and Iced": "Base de mermelada de fruta para tés de frutas y postres",
   "One flavour is ready to order now.": "Un sabor está listo para pedir ahora.",
   "What is The Base Jam?": "¿Qué es The Base Jam?",
   "A dry base for fruit tea: fruit juice powder, black tea and sugar in one pack. Stir 15 g into hot water for 15 seconds. It contains caffeine from the tea.": "Una base seca para té de frutas: zumo de fruta en polvo, té negro y azúcar en un solo paquete. Remueve 15 g en agua caliente durante 15 segundos. Contiene cafeína del té.",
@@ -1215,9 +1215,11 @@
   "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean.": "Hace lo mismo: 5 g de polvo dan sabor y dulzor a una bebida como un bombeo de sirope, sin botella que abrir, bomba ni limpieza.",
   "Are these tea bags?": "¿Son bolsitas de té?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "No. Es té instantáneo en polvo en sobres de 1 g: añade agua y remueve, sin infusionar ni nada que tirar. Un sobre hace el trabajo de una bolsita.",
-  "Barista guide": "Guía del barista",
+  "Recipes and training": "Recetas y formación",
+  "Services": "Servicios",
   "Doses for hot, iced and blended drinks": "Dosis para bebidas calientes, frías y batidas",
-  "Print recipe cards for your team": "Imprime las fichas de receta para tu equipo"
+  "Print recipe cards for your team": "Imprime las fichas de receta para tu equipo",
+  "Barista guide": "Guía del barista"
  },
  "flavours": {
   "Classic": "Clásico",

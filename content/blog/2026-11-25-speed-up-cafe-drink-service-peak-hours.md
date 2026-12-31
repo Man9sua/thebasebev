@@ -7,7 +7,7 @@ published: 2026-11-25
 cover: /images/hero-iced-tea.webp
 coverAlt: Iced tea in a tall glass with ice on a café bar counter
 products: frappe/Coffee, chocolate/Hot Chocolate
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 To speed up drink service at peak hours, cut steps per drink rather than asking the team to move faster. Fix three things before the rush: who does what on the bar, how each drink is dosed, and which drinks are on the menu during the busiest window. This usually gains more than adding another person to the shift.
@@ -39,9 +39,9 @@ With two people, one runs till and cold station, the other hot station and hando
 
 A measured powder base plus one liquid is fastest: nothing to brew or reduce. Our standard builds:
 
-- Iced tea: 20 g base, 150 ml water, 150 g ice, shake, 12 oz cup. See [iced tea bases](/iced-tea).
+- Iced tea: 20 g base, 150 ml water, 150 g ice, shake, 12 oz cup. See [iced tea powder](/iced-tea) bases.
 - Cordial: 15 g base, 150 ml sparkling water, 150 g ice, build in glass, 12 oz. See [cordial bases](/cordial).
-- Chai latte: 25 g base, 150 ml milk or water, steam or stir, 8 oz. See [chai latte bases](/chai-latte).
+- Chai latte: 25 g base, 150 ml milk or water, steam or stir, 8 oz. See [chai latte powder](/chai-latte) bases.
 - Frappe: 35 g base, 200 ml milk, 150 g ice, blend 30 seconds, 14 oz. See [frappe bases](/frappe).
 - Milkshake: 30 g base, 200 ml milk, 100 g ice, blend 30 seconds, 12 oz.
 
@@ -76,4 +76,4 @@ No, if portions are kept sealed, dry and used within the shift. It improves cons
 
 Start with one more person at the station that always waits. Stopwatch data at peak shows which one it is; volume and menu mix decide the rest.
 
-Request free samples at [/contacts](/contacts) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

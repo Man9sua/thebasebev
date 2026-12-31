@@ -725,7 +725,7 @@
   "About 50 kcal and 12.7 g of sugar in 15 g of base.": "베이스 15 g에 약 50 kcal, 설탕 12.7 g입니다.",
   "Can we add our own fruit and herbs?": "과일과 허브를 직접 추가해도 되나요?",
   "Yes. Fresh fruit, purée, mint, rosemary or thyme make the tea your own.": "네. 생과일, 퓌레, 민트, 로즈메리 또는 타임을 더하면 나만의 차가 됩니다.",
-  "Fruit Jam Base for Fruit Teas and Desserts": "과일차와 디저트를 위한 과일 잼 베이스",
+  "Fruit Tea Base for Cafés, Hot and Iced": "과일차와 디저트를 위한 과일 잼 베이스",
   "One flavour is ready to order now.": "현재 한 가지 맛을 주문할 수 있습니다.",
   "What is The Base Jam?": "The Base 잼이란 무엇인가요?",
   "A dry base for fruit tea: fruit juice powder, black tea and sugar in one pack. Stir 15 g into hot water for 15 seconds. It contains caffeine from the tea.": "과일차용 건조 베이스: 과일 주스 파우더, 홍차, 설탕을 한 팩에. 15g을 뜨거운 물에 15초간 저으세요. 차에서 나온 카페인이 들어 있습니다.",
@@ -1352,8 +1352,10 @@
   "It does the same job: 5 g of powder flavours and sweetens one drink, like a pump of syrup, with no bottle to open, pump or keep clean.": "같은 역할을 합니다. 파우더 5 g이 시럽 한 펌프처럼 음료 한 잔에 맛과 단맛을 주며, 병이나 펌프, 세척이 필요 없습니다.",
   "Are these tea bags?": "티백인가요?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "아닙니다. 1 g 스틱에 담긴 인스턴트 차 파우더입니다. 물을 붓고 저으면 되며, 우릴 필요도 버릴 것도 없습니다. 스틱 하나가 티백 하나를 대신합니다.",
-  "Barista guide": "바리스타 가이드",
+  "Recipes and training": "레시피와 교육",
+  "Services": "서비스",
   "Doses for hot, iced and blended drinks": "핫, 아이스, 블렌디드 음료 용량",
-  "Print recipe cards for your team": "팀용 레시피 카드 인쇄하기"
+  "Print recipe cards for your team": "팀용 레시피 카드 인쇄하기",
+  "Barista guide": "바리스타 가이드"
  }
 }

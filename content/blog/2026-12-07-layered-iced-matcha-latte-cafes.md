@@ -7,7 +7,7 @@ published: 2026-12-07
 cover: /images/hero-matcha.webp
 coverAlt: An iced matcha latte in a clear glass with a green matcha layer resting on white milk over ice
 products: matcha/Classic, colour-collection/Matcha
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to make a layered iced matcha latte for a café menu: pour order, why some layers hold and others cascade."
 ---
 
@@ -95,4 +95,4 @@ The shot is too heavy, usually because it contains a sweetened base or added syr
 
 Yes. Use the same volumes and test the pour, since plant milks differ in weight and the line may sit slightly differently.
 
-Request free samples of our matcha powders at [/contacts](/contacts), or try the pour at our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples of our matcha powders at [our contacts page](/contacts), or try the pour at our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

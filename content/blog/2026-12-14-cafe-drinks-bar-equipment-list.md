@@ -7,7 +7,7 @@ published: 2026-12-14
 cover: /images/hero-frappe.webp
 coverAlt: Iced frappe in a tall clear glass on a café bar
 products: chocolate/Hot Chocolate, frappe/Vanilla
-modified: 2026-12-24
+modified: 2026-12-31
 description: "A café drinks bar equipment list for frappes, iced tea, matcha and cold foam: blender, ice machine, scales, shakers, 70°C water and frother."
 ---
 
@@ -59,7 +59,7 @@ Topping is whipped at 1:5: 50 g of topping to 250 ml of chilled milk. A hand fro
 
 ## Setting up the bar with The Base
 
-The Base makes the bases these doses are written for, including [frappe](/frappe), [iced tea](/iced-tea), [matcha](/matcha) and [topping](/topping), across 24 product lines from our own UAE factory. Bases are medium sweet, work with plant milk and can be served iced. Free samples let you test them on your new blender and ice machine before opening day, and our team helps build the drinks menu around the equipment you have.
+The Base makes the bases these doses are written for, including [frappe](/frappe), [iced tea](/iced-tea), [matcha powder](/matcha) and [cold foam](/cold-foam), across 24 product lines from our own UAE factory. Bases are medium sweet, work with plant milk and can be served iced. Free samples let you test them on your new blender and ice machine before opening day, and our team helps build the drinks menu around the equipment you have.
 
 ## FAQ
 
@@ -75,4 +75,4 @@ Between 80 and 150 g on our standards: 150 g for frappe, iced tea and cordial, 1
 
 One that reads 0.1 g. Pure powder doses are 3 g hot and 4 g iced, so a 1 g scale is too coarse.
 
-Request free samples at [/contacts](/contacts) or visit our Al Quoz showroom, Monday to Saturday 9:00 to 18:00.
+Request [free samples](/request-samples) or visit our Al Quoz showroom, Monday to Saturday 9:00 to 18:00.

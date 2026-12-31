@@ -7,7 +7,7 @@ published: 2026-11-25
 cover: /images/hero-milkshake.webp
 coverAlt: A thick fruit milkshake in a tall glass on a café counter
 products: milkshake/Yogurt, milkshake/Mango
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 An avocado shake for a café menu can be built from four ingredients: 40 g of a dry yogurt base, 180 ml milk, 60 g ripe avocado and 80 g ice, blended until smooth and served in a 12 oz glass. The same yogurt base runs a full fresh fruit shake list at 30 g base, 200 ml milk and 100 g ice, with only the fruit changing. Below are four builds with exact doses.
@@ -115,4 +115,4 @@ Yes. The bases work with plant milk, so oat or almond milk can replace dairy at 
 
 About 30 seconds, or until no fruit pieces or flecks remain.
 
-Request free samples of our yogurt and milkshake bases at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples of our yogurt and milkshake bases at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

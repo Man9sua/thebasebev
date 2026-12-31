@@ -1,8 +1,11 @@
-/* A second site map for whoever reached the end: four columns, certificates, one line of controls. */
+/* A second site map for whoever reached the end: five link columns and contacts, certificates, one line of controls. */
 .footer { padding: 48px 0 32px; background: #121212; color: #fff; }
 .inner { display: grid; gap: 32px; width: 100%; box-sizing: border-box; padding: 0 var(--ds-page-pad); }
 
-.columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.6fr); gap: 32px; }
+.columns { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.4fr); gap: 32px; }
+@media (min-width: 900px) and (max-width: 1199px) {
+  .columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .column { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
 .column address { display: contents; font-style: normal; }
 .title { margin-bottom: 6px; font-size: var(--ds-text); font-weight: 600; }
@@ -48,8 +51,8 @@
 @media (max-width: 599px) {
   /* Contacts first and full width: on a phone the footer is mostly a way to write or call. */
   .columns > :last-child { grid-column: 1 / -1; order: -1; }
-  .columns > :nth-child(3) { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
-  .columns > :nth-child(3) .title { grid-column: 1 / -1; }
+  .columns > :nth-child(5) { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .columns > :nth-child(5) .title { grid-column: 1 / -1; }
   .certs { justify-content: space-between; gap: 12px; justify-self: stretch; }
   .certs { min-height: 44px; }
   .certs img { height: 36px; }

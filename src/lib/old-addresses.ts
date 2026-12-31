@@ -48,6 +48,9 @@ export function oldAddress(pathname: string): string | null {
   const post = OLD_POST.exec(path);
   const article = post && POSTS.get(post[1]);
   if (article) return article;
+  // A post written after the move has the id only in our data. If someone finds that address, the article is one step away.
+  const slug = post && path.slice(path.indexOf(post[1]) + post[1].length + 1);
+  if (slug && ROUTES.has(`/blog/${slug}`)) return `/blog/${slug}`;
 
   const product = OLD_PRODUCT.exec(path);
   if (product) {
