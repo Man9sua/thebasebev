@@ -679,6 +679,14 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
 type NativeRoute = { route: string; title: string; description: string };
 
 const NATIVE_ROUTES: NativeRoute[] = [
+  // One page per export country (src/data/country-supply.ts). Literal routes: the audits read them as text.
+  { route: "/supply/kazakhstan", title: "Drink Powder Supplier for Cafés in Kazakhstan | The Base", description: "Drink bases for cafés and distributors in Kazakhstan: free samples, lead time from 15 days, and the import documents and label Kazakhstan asks for." },
+  { route: "/supply/kyrgyzstan", title: "Drink Powder Supplier for Cafés in Kyrgyzstan | The Base", description: "Drink bases for cafés and distributors in Kyrgyzstan: free samples, lead time from 15 days, and the import documents and label Kyrgyzstan asks for." },
+  { route: "/supply/uzbekistan", title: "Drink Powder Supplier for Cafés in Uzbekistan | The Base", description: "Drink bases for cafés and distributors in Uzbekistan: free samples, lead time from 15 days, and the import documents and label Uzbekistan asks for." },
+  { route: "/supply/qatar", title: "Drink Powder Supplier for Cafés in Qatar | The Base", description: "Drink bases for cafés and distributors in Qatar: free samples, lead time from 15 days, and the import documents and label Qatar asks for." },
+  { route: "/supply/kuwait", title: "Drink Powder Supplier for Cafés in Kuwait | The Base", description: "Drink bases for cafés and distributors in Kuwait: free samples, lead time from 15 days, and the import documents and label Kuwait asks for." },
+  { route: "/supply/oman", title: "Drink Powder Supplier for Cafés in Oman | The Base", description: "Drink bases for cafés and distributors in Oman: free samples, lead time from 15 days, and the import documents and label Oman asks for." },
+  { route: "/supply/bahrain", title: "Drink Powder Supplier for Cafés in Bahrain | The Base", description: "Drink bases for cafés and distributors in Bahrain: free samples, lead time from 15 days, and the import documents and label Bahrain asks for." },
   { route: "/electrolyte", title: "Electrolyte Drink Mix for HoReCa & Retail | The Base", description: "Electrolyte drink mixes for hydration menus, hospitality and retail. Explore the range and request specifications or samples from The Base in UAE." },
   { route: "/find-your-distributor", title: "Find Your Distributor | The Base", description: "Find The Base beverage supply contacts across 26 countries. Contact our UAE team, request samples or enquire about distribution in your country." },
   { route: "/first-order", title: "Your First Order: How to Choose and Buy | The Base", description: "How to order drink bases for your café online: pick the drink, one pack is enough, pay by card, next-day UAE delivery. AED 15, free from AED 200." },

@@ -1,0 +1,136 @@
+/* Black on white, one reading column, red only on the numbers that matter. */
+.page {
+  padding: calc(var(--tbb-header-h, 72px) + var(--tbb-market-prompt-height, 0px) + 32px) var(--ds-page-pad) var(--ds-section);
+  background: #fff;
+  color: var(--ds-ink, #0e0e0e);
+  font-family: var(--ds-font);
+}
+
+.top,
+.part {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.top h1 {
+  margin: 0 0 16px;
+  font-size: var(--ds-h1);
+  line-height: 1.1;
+}
+
+.top p,
+.part p {
+  margin: 0 0 16px;
+  font-size: var(--ds-text);
+  line-height: 1.55;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 12px;
+}
+
+.small {
+  color: #5c5c5c;
+  font-size: var(--ds-small) !important;
+}
+
+.part {
+  padding-top: 48px;
+  margin-top: 48px;
+  border-top: 1px solid var(--ds-line, #e6e6e6);
+}
+
+.part h2 {
+  margin: 0 0 16px;
+  font-size: var(--ds-h2);
+  line-height: 1.15;
+}
+
+.part h3 {
+  margin: 24px 0 8px;
+  font-size: var(--ds-h3);
+}
+
+.list,
+.steps {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding-inline-start: 22px;
+  font-size: var(--ds-text);
+  line-height: 1.5;
+}
+
+.lines {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 24px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.lines a,
+.inline a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: var(--ds-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.table {
+  overflow-x: auto;
+  margin: 0 0 16px;
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ds-text);
+}
+
+.table caption {
+  margin-bottom: 8px;
+  color: #5c5c5c;
+  font-size: var(--ds-small);
+  text-align: start;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--ds-line, #e6e6e6);
+  text-align: start;
+}
+
+.table thead th {
+  font-size: var(--ds-small);
+  font-weight: 600;
+}
+
+.num {
+  color: var(--ds-red, #e3141b);
+  font-weight: 700;
+}
+
+@media (max-width: 599px) {
+  .lines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
