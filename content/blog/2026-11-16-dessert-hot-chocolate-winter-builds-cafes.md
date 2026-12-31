@@ -7,7 +7,7 @@ published: 2026-11-16
 cover: /images/hero-chocolate.webp
 coverAlt: Hot chocolate in a cup with a thick layer of milk foam on a café counter
 products: chocolate/Hot Chocolate Salted Caramel, chocolate/Hot Chocolate Toasted Marshmallow
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 A dessert hot chocolate is a chocolate drink built to taste like a familiar dessert: orange truffle, s'mores, pistachio or banana bread. For a café, the simplest way to run one is a flavoured chocolate base steamed with milk, so each cup needs one scoop, one pitcher and under a minute at the bar. Below are four winter builds with exact doses for an 8 oz cup.
@@ -88,4 +88,4 @@ Start with two or three that share one base line, such as orange and strawberry 
 
 Yes, the bases can be served iced, which helps on warm GCC winter afternoons. Ask the team for iced doses when you request samples.
 
-Request free samples at [/contacts](/contacts) or taste these builds at the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) or taste these builds at the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.

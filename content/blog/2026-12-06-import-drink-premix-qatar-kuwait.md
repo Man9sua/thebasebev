@@ -7,7 +7,7 @@ published: 2026-12-06
 cover: /images/hero-iced-tea.webp
 coverAlt: Iced tea in a tall glass with ice on a café counter, made from a dry drink base
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to import drink premix into Qatar and Kuwait: importer licences, product registration in Watheq and Raqeb, Arabic labels."
 seoTitle: "Import Drink Premix to Qatar and Kuwait: 5 Steps"
 ---
@@ -75,4 +75,4 @@ The Public Authority for Food and Nutrition, through the Raqeb platform. The imp
 
 Often, since both apply GCC labelling standards with mandatory Arabic text. Check the final artwork with your clearing agent in each country before printing.
 
-Request free samples and the product documents at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples and the product documents at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

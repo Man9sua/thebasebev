@@ -7,7 +7,7 @@ published: 2026-11-15
 cover: /images/hero-raf-coffee.webp
 coverAlt: A Raf coffee in a glass on a café counter, the kind of drink a chain builds into a signature menu item
 products: chocolate/Hot Chocolate No Sugar, cream-latte/Vanilla Sky
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 A custom drink base is a dry premix formulated for one chain: its flavour, its sweetness level and its dose, so every outlet makes the same signature drink from one weighed powder. Development usually runs in five stages: a written brief, a prototype built on existing bases, lab samples of the custom base, a pilot in one or two outlets, and a full rollout with a recipe card and training.
@@ -90,4 +90,4 @@ It should be tested for both in the sample stage. The Base bases are medium swee
 
 Usually not. Start with stock bases and fresh accents, prove the drink sells, then move to a custom base when volume and consistency justify it.
 
-Request free samples for your prototype at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples for your prototype at [our contacts page](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

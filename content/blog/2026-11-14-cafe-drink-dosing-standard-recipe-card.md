@@ -7,7 +7,7 @@ published: 2026-11-14
 cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup with milk foam on top, made to a measured café recipe
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to standardize drink recipes in a café: a dosing standard with grams, millilitres, cup sizes and methods for every non-coffee base."
 ---
 
@@ -66,7 +66,7 @@ Keep the base fixed and add accents on top in measured amounts:
 
 - Fruit purée: 60 to 70 g, in the blender or at the bottom of the glass
 - Chocolate or caramel sauce: 15 to 20 g, around the glass or on top
-- Cold foam topping: 50 g [topping powder](/topping) whipped with 250 ml milk (ratio 1:5)
+- Cold foam topping: 50 g [cold foam powder](/cold-foam) whipped with 250 ml milk (ratio 1:5)
 - Freeze dried garnish: 1 to 2 g on the foam
 - Sugar syrup: 5 g, only in approved recipes
 
@@ -94,4 +94,4 @@ Yes. The Base bases are designed to work with plant milk, so keep the same grams
 
 A 14 oz cup, because 200 ml milk plus 150 g ice and 35 g base needs the extra volume after blending.
 
-Request free samples at [/contacts](/contacts), or visit the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples), or visit the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.

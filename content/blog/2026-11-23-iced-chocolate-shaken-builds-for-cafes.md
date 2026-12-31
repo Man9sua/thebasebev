@@ -7,7 +7,7 @@ published: 2026-11-23
 cover: /images/hero-chocolate.webp
 coverAlt: "Chocolate drink in a glass with a creamy top on a café counter"
 products: chocolate/Hot Chocolate, topping/Classic Cheese Cream
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to make iced chocolate for cafés: 45 g chocolate base, 200 ml milk, dry shake, pour over ice in a 12 oz cup."
 ---
 
@@ -21,7 +21,7 @@ Chocolate works for both coffee drinkers and guests who skip caffeine, which mak
 
 ## How much chocolate base goes into an iced chocolate
 
-Our recipe cards use two doses for the same [chocolate base](/chocolate):
+Our recipe cards use two doses for the same [chocolate powder](/chocolate) base:
 
 1. Hot chocolate (bar standard): 35 g base, 200 ml milk, steamed, 8 oz cup.
 2. Iced chocolate (signature builds): 45 g base, 200 ml milk, dry shaken, 100 to 120 g ice, 12 oz cup.
@@ -71,7 +71,7 @@ Two rules keep a new drink sellable:
 1. Maximum two flavour accents per drink. Base, flavour, finish. A third accent makes the drink harder to read and harder to repeat.
 2. Stay within standard doses. Sauces at 15 to 20 g, fruit purée at 60 to 70 g in blended drinks, freeze dried garnish at 1 to 2 g.
 
-For a cream crown, whisk 50 g of [topping base](/topping) into 250 ml of milk (ratio 1:5) with a hand frother or an aerating blender. One batch tops several drinks, so prepare it at the start of the shift.
+For a cream crown, whisk 50 g of [cold foam base](/cold-foam) into 250 ml of milk (ratio 1:5) with a hand frother or an aerating blender. One batch tops several drinks, so prepare it at the start of the shift.
 
 ## FAQ
 
@@ -91,4 +91,4 @@ Shaken, if you want a smooth drink over ice. Blending with ice gives a frappe te
 
 About 22 at 45 g per drink. Hot chocolate at 35 g per drink gives about 28 cups per kilogram.
 
-Request free samples at [/contacts](/contacts) or visit the The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) or visit The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

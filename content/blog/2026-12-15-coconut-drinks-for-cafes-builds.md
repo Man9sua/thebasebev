@@ -7,7 +7,7 @@ published: 2026-12-15
 cover: /images/hero-matcha.webp
 coverAlt: An iced matcha latte in a tall glass with ice, the base for a coconut matcha build
 products: matcha/Mango Coconut, raf-coffee/Raspberry Coconut
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 A coconut drink on a café menu is usually a tea or matcha latte made with coconut milk instead of dairy, sometimes with a tropical accent like passion fruit. It works because coconut pairs naturally with matcha, ube and spice, and because it gives guests a dairy free option that still tastes like a signature drink. Below are four builds with exact doses: one from our signature collection and three adapted from our barista standard.
@@ -35,7 +35,7 @@ Our bases work with plant milk, so the doses stay the same as with dairy.
 
 Blue matcha with coconut and passion fruit, from our signature collection.
 
-- 30 g anchan blueberry [matcha base](/matcha)
+- 30 g anchan blueberry [matcha powder](/matcha) base
 - 100 ml coconut milk
 - 15 ml passion fruit syrup
 - 150 g ice
@@ -81,7 +81,7 @@ Ube Premium is 100% purple yam with no sugar, colourants or fillers. The dose is
 
 The winter option, built on our chai latte standard.
 
-- 25 g [chai latte base](/chai-latte)
+- 25 g [chai latte powder](/chai-latte)
 - 150 ml barista coconut drink
 
 1. Combine the chai base and coconut drink in a steaming pitcher.
@@ -106,4 +106,4 @@ A carton barista coconut drink. Canned coconut milk is too thick to steam well a
 
 Twenty, at 5 g per 300 ml drink.
 
-Request free samples at [/contacts](/contacts) or taste these builds at the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) or taste these builds at the Al Quoz showroom, Monday to Saturday, 9:00 to 18:00.

@@ -7,7 +7,7 @@ published: 2026-11-26
 cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, a milk based drink that carries a dairy allergen
 products: chocolate/Hot Chocolate No Sugar, matcha/Classic
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Allergens in drink powders: which ones hide in café premixes, what Dubai and GCC rules require."
 ---
 
@@ -87,4 +87,4 @@ Only if the base and every accent are dairy free too. A creamy base can contain 
 
 Every time a supplier, recipe, milk or garnish changes, and at every menu change.
 
-Request free samples and product specifications at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples and product specifications at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

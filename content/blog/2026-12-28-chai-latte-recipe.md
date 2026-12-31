@@ -8,7 +8,8 @@ cover: /images/glass-chai-latte.webp
 coverAlt: A chai latte with milk foam, cinnamon and star anise in a clear glass
 products: chai-latte/Karak, chai-latte/Masala
 seoTitle: "Chai Latte Recipe: 25 g Base, 150 ml Milk, 40 Seconds"
-description: "Chai latte recipe for cafés: 25 g base and 150 ml milk or water in an 8 oz cup, 40 seconds. Karak and masala doses, cost per cup about AED 1.97."
+description: "Chai latte recipe for cafés: 25 g base and 150 ml milk or water in an 8 oz cup, 40 seconds. Karak and masala doses, 20 cups per pouch."
+modified: 2026-12-31
 ---
 
 A chai latte is spiced black tea with milk. Brewed from leaves it takes 5 to 8 minutes, a pot and someone watching it. From a base it is one dose and one stir: 25 g and 150 ml, 40 seconds a cup, the same taste from the first barista to the last.
@@ -44,7 +45,7 @@ Our pairing list for chai: vanilla, honey, date, saffron, cardamom and white cho
 ## What it means for the bar
 
 - One 500 g pouch makes 20 cups at 25 g.
-- Karak works out to about AED 1.97 a cup before VAT, masala to about AED 1.92.
+- Karak and masala share the 25 g dose, so one costing line covers both: pack price divided by 20 cups.
 - No tea leaves, no strainer, no pot on the stove: the station is a pitcher and a steam wand.
 - The base keeps 18 months dry, so slow days waste nothing.
 

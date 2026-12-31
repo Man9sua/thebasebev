@@ -8,7 +8,8 @@ cover: /images/about/showroom-1312.webp
 coverAlt: The Base showroom bar in Al Quoz with jars of drink bases on the counter
 products: chocolate/Hot Chocolate, iced-tea/Lemon
 seoTitle: "Coffee Shop Supplies List: Ingredients for a New Café"
-description: "Coffee shop supplies list for a new café: 9 ingredient groups, doses in grams and cups per 500 g pouch, from AED 1.24 a cup. What to order for month one."
+description: "Coffee shop supplies list for a new café: 9 ingredient groups, doses in grams, 20 to 25 cups per 500 g pouch. What to order for month one."
+modified: 2026-12-31
 ---
 
 Order ingredients for the menu you wrote, and for one month, not for every drink you might sell one day. Here is the supplies list we build with new cafés, grouped by what goes in the cup, with the dose and how far one pouch goes.
@@ -39,7 +40,7 @@ Start with four or five bases, not all nine. Hot chocolate, matcha, chai and ice
 
 - Dry bases keep 18 months, so a slow first month wastes nothing.
 - No syrup pumps and no brewing: each base dissolves in the pitcher or shaker in about 30 seconds.
-- One dose per drink means the cost per cup is the same every day. Iced tea lemon works out to about AED 1.24 a cup before VAT, hot chocolate to about AED 2.35.
+- One dose per drink means the cost per cup is the same every day. Iced tea lemon gives 25 cups per 500 g pouch at 20 g, hot chocolate 14 cups at 35 g: divide the pouch price by those numbers for your cost per cup.
 
 ## Order from one pack
 

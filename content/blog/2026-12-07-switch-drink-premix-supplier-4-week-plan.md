@@ -7,7 +7,7 @@ published: 2026-12-07
 cover: /images/hero-frappe.webp
 coverAlt: A blended frappe in a tall glass on a café counter, made from a dry powder base
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to switch drink premix supplier without disrupting your menu: a 4 week plan covering stock run down, recipe cards, allergen updates."
 ---
 
@@ -90,4 +90,4 @@ Not necessarily. Switching one category at a time, such as chai first and frappe
 
 Rarely. Doses differ between bases, so write a new card for every drink and remove the old one from the station.
 
-Request free samples at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

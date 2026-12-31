@@ -9,6 +9,7 @@ coverAlt: A hot latte with milk foam next to a The Base Matcha pouch
 products: matcha/Hojicha, matcha/Pure
 seoTitle: "Hojicha Latte Recipe: Hot and Iced Doses for Cafés"
 description: "Hojicha latte recipe for cafés: 20 g base and 200 ml milk, steamed to 65°C. Iced version, pure powder version and cost per cup."
+modified: 2026-12-31
 ---
 
 A hojicha latte is roasted Japanese green tea with milk: nutty, toasty, with less bitterness and less caffeine than matcha. McCormick named hojicha its flavour of 2027, so this is the tea latte guests will ask for next. Here is the bar card we use, hot and iced.
@@ -56,7 +57,7 @@ The base already holds the sweetness and milk solids, so every barista makes the
 
 [Matcha Hojicha](/matcha/matcha-hojicha-500g): roasted green tea latte base, 20 g with 200 ml milk, hot or iced.
 
-[Pure matcha and tea powders](/matcha): pure powders for cafés that sweeten to their own taste, 3 to 4 g a cup.
+[Pure matcha powder and tea powders](/matcha): pure powders for cafés that sweeten to their own taste, 3 to 4 g a cup.
 
 ## FAQ
 

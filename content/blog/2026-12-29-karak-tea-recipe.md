@@ -9,6 +9,7 @@ coverAlt: Karak tea in a glass cup
 products: chai-latte/Karak, chai-latte/Karak Saffron
 seoTitle: "Karak Tea Recipe: 25 g Base, 40 Seconds a Cup"
 description: "Karak tea recipe for cafés and home: 25 g Karak base and 150 ml hot water in 40 seconds, plus a saffron karak with 200 ml milk."
+modified: 2026-12-31
 ---
 
 Karak is the strong, sweet, spiced milk tea of the Gulf. Brewed from scratch it takes black tea, evaporated milk, sugar, cardamom and 10 minutes on the stove. With a dry Karak base the same cup takes 40 seconds and tastes the same every shift.
@@ -63,7 +64,7 @@ No. Karak is built around cardamom and a strong, sweet milk tea, while masala ch
 
 ### Can I make karak without sugar?
 
-Yes. Karak No Added Sugar base is dosed at 25 g a cup like the classic one.
+Yes. Karak No Added Sugar base is more concentrated than the classic one, so weigh it to the dose printed on its pack rather than the 25 g above.
 
 ### Does the karak base contain coffee?
 

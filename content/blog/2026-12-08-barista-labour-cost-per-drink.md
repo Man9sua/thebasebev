@@ -7,7 +7,7 @@ published: 2026-12-08
 cover: /images/hero-frappe.webp
 coverAlt: "Blended frappe in a tall glass on a café bar, a drink with more hands-on barista time than a stirred or built drink"
 products: frappe/Coffee, chocolate/Hot Chocolate
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to calculate barista labour cost per drink: cost per minute, hands-on time per build, idle time and labour as a percentage of sales."
 ---
 
@@ -66,4 +66,4 @@ Usually blended drinks, because blending takes 30 seconds on its own and the jug
 
 Yes. Ingredient cost alone hides the difference between fast and slow builds. Add direct labour per drink, then check the full picture with labour as a percentage of sales each month.
 
-Request free samples at [/contacts](/contacts) or visit the The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.
+Request [free samples](/request-samples) or visit The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.

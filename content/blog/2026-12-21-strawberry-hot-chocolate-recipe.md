@@ -7,7 +7,7 @@ published: 2026-12-21
 cover: /images/hero-chocolate.webp
 coverAlt: A hot chocolate in a cup topped with shaved chocolate
 products: chocolate/Hot Chocolate, puree/Strawberry
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 Strawberry hot chocolate is a steamed chocolate drink finished with strawberry purée, the cup version of chocolate dipped strawberries. Our bar card, the **Strawberry Choco Melt**, takes 35 g of chocolate base, 200 ml of milk, 20 g of strawberry purée and 5 ml of vanilla syrup, steamed to 65°C and served in an 8 oz cup. It uses the chocolate base the bar already stocks, so the only new item on the counter is the purée.
@@ -46,7 +46,7 @@ Dissolve the 35 g of base in a little warm milk, add the rest of the milk cold a
 
 ## The topping option
 
-For a café that wants a dessert version, the card allows a spoon of vanilla topping instead of cocoa dust. Our [vanilla topping](/topping) is whipped at 50 g of powder to 250 ml of cold milk, a 1:5 ratio. Keep to two accents on top: topping plus shaved chocolate is enough. Freeze dried fruit pieces from our [garnish line](/garnish) at 1 to 2 g give colour without adding liquid.
+For a café that wants a dessert version, the card allows a spoon of vanilla topping instead of cocoa dust. Our [vanilla cold foam](/cold-foam) is whipped at 50 g of powder to 250 ml of cold milk, a 1:5 ratio. Keep to two accents on top: topping plus shaved chocolate is enough. Freeze dried fruit pieces from our [garnish line](/garnish) at 1 to 2 g give colour without adding liquid.
 
 ## What it means for the menu
 
@@ -60,7 +60,7 @@ Pairings on the same counter:
 
 ## Products in this recipe
 
-[Chocolate](/chocolate): dry hot chocolate base from The Base, medium sweet, made in our UAE factory. Dose 35 g per 8 oz cup with 180 to 200 ml milk, served hot or shaken over ice.
+[Chocolate powder](/chocolate): dry hot chocolate base from The Base, medium sweet, made in our UAE factory. Dose 35 g per 8 oz cup with 180 to 200 ml milk, served hot or shaken over ice.
 
 ## FAQ
 

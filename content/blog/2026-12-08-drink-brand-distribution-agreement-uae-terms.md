@@ -7,7 +7,7 @@ published: 2026-12-08
 cover: /images/hero-iced-tea.webp
 coverAlt: An iced tea in a tall glass with ice on a café counter, made from a dry drink base
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Distribution agreement for a drink brand in the UAE: registered agency or ordinary contract, exclusivity, territory, minimum purchase targets, pricing."
 seoTitle: "Drink Brand Distribution Agreement: Key UAE Terms"
 ---
@@ -83,4 +83,4 @@ One that starts low in year one, is set in kilograms and, converted into cups, m
 
 Only if the contract allows it. State whether direct sales are allowed, which accounts are reserved and whether the distributor earns a margin on them.
 
-To discuss distribution in your market, request free samples at [/contacts](/contacts) or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+To discuss distribution in your market, request free samples at [our contacts page](/contacts) or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

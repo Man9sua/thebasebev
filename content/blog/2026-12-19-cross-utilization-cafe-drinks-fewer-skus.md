@@ -7,7 +7,7 @@ published: 2026-12-19
 cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte in a glass cup on a café counter
 products: chocolate/Hot Chocolate, topping/Classic Cheese Cream
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 Cross utilization means each ingredient on your bar is used in several drinks, so a long menu runs on a short shelf. The practical target is that every base appears in at least three drinks: one hot, one iced and one signature build. Fewer SKUs mean less cash in stock, less expired product, faster training and fewer bottles at the station at peak.
 
@@ -28,7 +28,7 @@ A base earns its shelf space when one pack works in several formats. Standard ba
 - Iced Tea: 20 g with 150 ml water and 150 g ice, 12 oz, shaken.
 - Cordial: 15 g with 150 ml sparkling water and 150 g ice, 12 oz, built in the glass.
 
-The [chai latte](/chai-latte) and [matcha](/matcha) bases are the strongest candidates on most menus because both run hot and cold, and with plant milk for the dairy free version.
+The [chai latte](/chai-latte) and [matcha powder](/matcha) bases are the strongest candidates on most menus because both run hot and cold, and with plant milk for the dairy free version.
 
 ## How accents multiply the menu
 
@@ -36,7 +36,7 @@ Variety comes from accents shared across bases:
 
 - Fruit purée: 60 to 70 g, into the blender or the bottom of the glass. One mango purée serves iced tea, matcha, milkshake and frappe.
 - Sauces: chocolate, caramel or white chocolate at 15 to 20 g. Caramel pairs with chocolate, frappe and RAF.
-- Foam crown: [topping](/topping) powder at 50 g per 250 ml milk (ratio 1:5), whipped, then 50 to 60 g on the drink. One batch crowns iced tea, iced matcha and iced chai.
+- Foam crown: [cold foam](/cold-foam) powder at 50 g per 250 ml milk (ratio 1:5), whipped, then 50 to 60 g on the drink. One batch crowns iced tea, iced matcha and iced chai.
 - Freeze dried garnish: 1 to 2 g over the foam.
 
 Keep a limit of two flavour accents per drink so builds stay balanced and staff do not invent off menu combinations.
@@ -77,4 +77,4 @@ No. Variety comes from purées, sauces, foam and garnish, while the bases keep q
 
 Yes, if it is designed for it. Chai Latte runs at 25 g hot or iced, and matcha uses 20 g hot or 30 g iced with ice and a dry shake.
 
-Request free samples at [/contacts](/contacts) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.
+Request [free samples](/request-samples) or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday 9:00 to 18:00.

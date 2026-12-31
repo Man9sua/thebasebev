@@ -7,7 +7,7 @@ published: 2026-12-08
 cover: /images/hero-frappe.webp
 coverAlt: Blended frappe drink served in a tall glass
 products: cream-latte/Nutty Pistachio, raf-coffee/Pistachio
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Pistachio drinks for cafés: how to build a pistachio latte, iced pistachio chocolate, milkshake and frappe with exact doses in grams."
 ---
 
@@ -49,7 +49,7 @@ The [RAF base](/raf-coffee) contains no coffee, so the barista controls espresso
 2. Pour over 100 g ice in a 12 oz cup.
 3. Top with 1 to 2 g crushed pistachio.
 
-Chocolate and pistachio is the pair behind the Dubai chocolate trend, and our [chocolate base](/chocolate) can be served iced, so the same product covers the hot and cold menu.
+Chocolate and pistachio is the pair behind the Dubai chocolate trend, and our [chocolate powder](/chocolate) base can be served iced, so the same product covers the hot and cold menu.
 
 ### 3. Pistachio milkshake (12 oz)
 
@@ -88,4 +88,4 @@ Yes. Our bases work with plant milk, so keep the same doses and swap the milk on
 
 Weigh the base, the sauce and the garnish on every cup, and keep the recipe card on the bar. Most taste differences come from free poured sauce.
 
-Request free samples of the RAF, chocolate, milkshake or frappe bases at [/contacts](/contacts), or visit the Al Quoz showroom Monday to Saturday, 9:00 to 18:00.
+Request free samples of the RAF, chocolate, milkshake or frappe bases at [our contacts page](/contacts), or visit the Al Quoz showroom Monday to Saturday, 9:00 to 18:00.

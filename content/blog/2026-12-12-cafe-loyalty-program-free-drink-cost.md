@@ -7,7 +7,7 @@ published: 2026-12-12
 cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, the kind of standard drink offered as a loyalty reward
 products: chocolate/Hot Chocolate, frappe/Vanilla
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 A "buy 9, get the 10th free" stamp card gives away one drink in ten, but the café pays only the ingredient and packaging cost of that drink, not its menu price. At a beverage cost of 20 to 30%, the reward costs about 2.2 to 3.3% of the revenue from the nine paid visits. Whether the card pays off depends on one question: does it bring guests back more often than they would come anyway?
@@ -94,4 +94,4 @@ Most cafés use 8 to 10. Pick a number your typical regular can complete within 
 
 Yes. A chai latte, iced tea or hot chocolate works well, and a signature drink as the reward helps guests try new items.
 
-Request free samples at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

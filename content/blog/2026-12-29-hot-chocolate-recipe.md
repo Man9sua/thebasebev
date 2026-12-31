@@ -9,6 +9,7 @@ coverAlt: Hot chocolate in a cup with cocoa on top
 products: chocolate/Hot Chocolate
 seoTitle: "Hot Chocolate Recipe: 35 g Base and 200 ml Milk"
 description: "Hot chocolate recipe for cafés and home: 35 g chocolate base, a splash of 70°C water and 200 ml milk steamed to 70°C. 14 cups from 500 g."
+modified: 2026-12-31
 ---
 
 A good hot chocolate is thick, smooth and tastes of cocoa, not of sugar. Our Classic base is built for exactly that cup: one dose, milk, one minute.
@@ -61,6 +62,6 @@ Yes. Dissolve the base in a little hot water first, then pour over ice and cold 
 
 ### Is there a version without added sugar?
 
-Yes, Chocolate No Added Sugar. Ask us for its dose card, it is dosed differently from the Classic.
+Yes, Chocolate No Added Sugar. It is more concentrated than the Classic: 10 g per 200 ml of milk, so compare it per cup, not per kg.
 
 Request free samples on [our contacts page](/contacts), or taste the bases at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.

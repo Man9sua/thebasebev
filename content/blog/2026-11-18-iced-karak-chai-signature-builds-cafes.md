@@ -7,7 +7,7 @@ published: 2026-11-18
 cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup with milk foam, the karak style drink served iced in these builds
 products: chai-latte/Iced Karak, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 
 Iced karak chai is the cold version of the spiced, milky karak tea sold across the UAE. A café can make it with a single shake from a dry karak base: 30 g of base and 200 ml milk, dry shaken and poured over 100 g ice in a 12 oz cup. Below are four signature builds with exact doses, from a fruit led peach karak to a karak mocha.
@@ -83,7 +83,7 @@ The simplest of the four: karak with ginger warmth.
 Karak, chocolate and a double ristretto, for guests who want caffeine and spice in one cup.
 
 - 25 g karak base
-- 10 g classic [chocolate base](/chocolate)
+- 10 g classic [chocolate powder](/chocolate) base
 - 30 ml espresso (double ristretto)
 - 150 ml milk
 - 100 g ice
@@ -114,4 +114,4 @@ Yes. For a hot 8 oz karak, use 25 g base with 150 ml milk or water, steamed or s
 
 Yes. The bases work with plant milk, so oat or almond milk can replace dairy at the same volume. Test citrus builds with your plant milk before launch.
 
-Request free samples of our karak bases at [/contacts](/contacts), or taste these builds at the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples of our karak bases at [our contacts page](/contacts), or taste these builds at the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

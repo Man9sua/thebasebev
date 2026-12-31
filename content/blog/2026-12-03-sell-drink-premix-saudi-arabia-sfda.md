@@ -7,7 +7,7 @@ published: 2026-12-03
 cover: /images/hero-cream-latte.webp
 coverAlt: A cream latte in a glass on a café counter, made from a dry beverage premix
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "How to sell drink premix in Saudi Arabia: SFDA importer and product registration, Arabic labels."
 seoTitle: "Sell Drink Premix in Saudi Arabia: SFDA Steps"
 ---
@@ -94,4 +94,4 @@ Yes, if it is backed by a certificate. GSO 9 requires proof of authenticity for 
 
 Yes. It covers one batch, so request a new one with each consignment.
 
-To build a Saudi range, request free samples and the document pack at [/contacts](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+To build a Saudi range, request free samples and the document pack at [our contacts page](/contacts), or visit our showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

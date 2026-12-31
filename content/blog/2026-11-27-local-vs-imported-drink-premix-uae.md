@@ -7,7 +7,7 @@ published: 2026-11-27
 cover: /images/hero-chai-latte.webp
 coverAlt: Chai latte in a glass cup on a café bar
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 ---
 For most UAE cafés, a drink premix made in the UAE is the easier supply choice: shorter lead times, smaller orders, faster reformulation and no international shipping between you and your next carton. An imported premix can still make sense when it offers a flavour or format no local maker produces. The decision should come down to five checks: lead time, stock risk, registration, certificates and recipe support.
 
@@ -80,4 +80,4 @@ Hold enough to cover the full lead time plus a safety margin, and more when the 
 
 Often yes. Send the current product spec and a sample, and a manufacturer with an R&D team can build a matching or improved base for side by side testing.
 
-Request free samples at [/contacts](/contacts) or visit the The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request [free samples](/request-samples) or visit The Base showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.

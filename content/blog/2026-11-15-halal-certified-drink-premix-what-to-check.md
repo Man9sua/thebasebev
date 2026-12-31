@@ -7,7 +7,7 @@ published: 2026-11-15
 cover: /images/hero-chai-latte.webp
 coverAlt: A chai latte in a glass cup on a café counter
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
-modified: 2026-12-24
+modified: 2026-12-31
 description: "Buying a halal certified drink premix in the UAE? Check the certifier on the MoIAT register, the products in scope."
 ---
 
@@ -28,7 +28,7 @@ Dry beverage bases are mostly sugar, milk or plant powders, cocoa, tea and flavo
 
 - Dairy powders and whey. Whey comes from cheesemaking, and cheese can involve animal rennet. Ask for the source.
 - Emulsifiers. Mono and diglycerides and similar emulsifiers can be made from plant or animal fat. The specification should state which.
-- Gelatin. More common in garnishes, marshmallow pieces and some [toppings](/topping) than in the base itself.
+- Gelatin. More common in garnishes, marshmallow pieces and some [cold foam toppings](/cold-foam) than in the base itself.
 - Colours. Some red and pink colours are insect derived. Ask the supplier to confirm the source of every colour.
 - Flavour carriers. Liquid flavours can be dissolved in a solvent. Ask whether the carrier is alcohol free.
 
@@ -74,4 +74,4 @@ Only the products and sites printed on it. When a supplier adds flavours or a ne
 
 No. Colours, emulsifiers and flavour carriers can still be of animal or alcohol origin, and any halal claim still needs a certificate from a registered body.
 
-Request free samples and our certification details at [/contacts](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
+Request free samples and our certification details at [our contacts page](/contacts), or visit the showroom in Al Quoz Industrial Area 2, Dubai, Monday to Saturday, 9:00 to 18:00.
