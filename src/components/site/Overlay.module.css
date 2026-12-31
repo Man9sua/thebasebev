@@ -59,8 +59,6 @@
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  border-bottom: 1px solid var(--tbb-line);
-  padding-bottom: clamp(0.75rem, 2vw, 1.25rem);
 }
 
 .searchField svg {
@@ -103,24 +101,24 @@
   justify-self: start;
 }
 
+/* A quiet row, as in Apple's search: no grey block around every result, a light
+   fill only under the pointer. Six grey slabs filled the whole phone screen. */
 .result {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 0.75rem;
-  border-radius: 2px;
+  gap: 14px;
+  min-height: 56px;
+  padding: 6px 10px;
+  border-radius: 12px;
   text-decoration: none;
   color: var(--tbb-ink);
-  background: var(--tbb-paper-warm);
-  transition:
-    transform var(--tbb-dur-fast) var(--tbb-ease),
-    background var(--tbb-dur-fast) var(--tbb-ease);
+  background: none;
+  transition: background 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .result:hover,
 .result:focus-visible {
-  transform: translate3d(0, -3px, 0);
-  background: var(--tbb-sand);
+  background: #f2f2f2;
 }
 
 .swatch {
@@ -132,8 +130,8 @@
 }
 
 .pouch {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   flex: none;
   background-size: contain;
   background-position: center;
@@ -164,10 +162,29 @@
 .empty p { max-width: 100%; margin: 0; font-size: var(--ds-lead); font-weight: 600; overflow-wrap: anywhere; }
 .emptyLines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; }
 
-/* Search: one large framed field. */
-.searchField { border: 1px solid var(--tbb-rd-ink, #0e0e0e); border-radius: 999px; padding: 14px 28px; }
-.searchInput { min-height: 48px; }
-.searchInput::placeholder { color: #8a8a8a; }
+/* Search as on iPhone: a filled grey pill, no frame, text at reading size, Cancel beside it.
+   A thick black outline made the field the loudest thing on the screen before anything was typed. */
+.searchRow { display: flex; align-items: center; gap: 16px; }
+.searchField { flex: 1; min-width: 0; gap: 10px; border: 0; border-radius: 999px; padding: 0 18px; background: #efeff0; }
+.searchField:focus-within { background: #e8e8ea; }
+.searchField svg { width: 20px; height: 20px; stroke: #8a8a8e; }
+.searchInput { min-height: 52px; font-family: var(--ds-font); font-size: var(--ds-lead, 18px); font-weight: 500; letter-spacing: 0; }
+.searchInput::placeholder { color: #8a8a8e; }
+.cancel { flex: none; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ds-ink, #0e0e0e); font: 500 var(--ds-lead, 18px)/1 var(--ds-font); cursor: pointer; }
+.cancel:active { opacity: 0.5; }
+.searchLabel { display: block; margin-top: 1.5rem; color: #6b6b6b; font-size: var(--ds-small); font-weight: 600; }
+.empty .searchLabel { margin-top: 0; }
 
 /* The browser's clear button is blue by default; ink, like the rest of the header. */
 .searchInput::-webkit-search-cancel-button { filter: grayscale(1) brightness(0); cursor: pointer; }
+
+/* Before anything is typed: popular searches, product lines, quick links. */
+.start { display: grid; gap: 8px; }
+.start .searchLabel { margin: 20px 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 40px; padding: 0 16px; border: 1px solid #dedede; border-radius: 999px; background: #fff; color: var(--ds-ink, #0e0e0e); font: 500 var(--ds-text, 16px)/1 var(--ds-font); cursor: pointer; transition: background 150ms cubic-bezier(0.23, 1, 0.32, 1); }
+.chip:hover, .chip:focus-visible { background: #f2f2f2; }
+.chip:active { transform: scale(0.97); }
+.lineList { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 2px 16px; margin: 0 -10px; padding: 0; list-style: none; }
+.quick { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; padding: 0; list-style: none; }
+.quick a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ds-ink, #0e0e0e); font-size: var(--ds-text, 16px); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }

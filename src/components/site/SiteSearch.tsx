@@ -12,6 +12,11 @@ import { WhatsAppIcon } from "@/components/site/Icons";
 // Longer than any product name; a pasted paragraph is not a search.
 const SEARCH_MAX = 80;
 
+// What buyers type most, one tap fills the field (Krug: show people the words that work here).
+const SUGGESTIONS = ["matcha", "frappe", "hot chocolate", "karak", "cold foam", "sugar free"] as const;
+// The places people open search to reach.
+const QUICK_LINKS = [["Price list", "/prices"], ["Recipes", "/recipes"], ["Free samples", "/request-samples"], ["Showroom", "/showroom"]] as const;
+
 // Shown when a search finds nothing: the four lines people buy most.
 const POPULAR = ["matcha", "chocolate", "milkshake", "iced-tea"].flatMap((slug) => PRODUCT_HITS.filter((hit) => hit.href === PRODUCTS.find((product) => product.slug === slug)?.route));
 
@@ -32,7 +37,7 @@ export function SiteSearch({
   const [opened, setOpened] = useState(false);
   if (open && !opened) setOpened(true);
 
-  const matches = useMemo(() => (!opened ? [] : query.trim() ? searchAll(query) : PRODUCT_HITS.slice(0, 6)), [opened, query]);
+  const matches = useMemo(() => (opened && query.trim() ? searchAll(query) : []), [opened, query]);
   const results = matches.slice(0, MAX_RESULTS);
 
   const close = () => {
@@ -52,10 +57,8 @@ export function SiteSearch({
       inert={!open}
     >
       <div className={styles.body}>
-        <div
-          className={`${styles.searchField} ${styles.item}`}
-          style={{ transitionDelay: open ? "120ms" : "0ms" }}
-        >
+        <div className={`${styles.searchRow} ${styles.item}`} style={{ transitionDelay: open ? "120ms" : "0ms" }}>
+        <div className={styles.searchField}>
           <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.4" aria-hidden="true">
             <circle cx="11" cy="11" r="6" />
             <path d="m15.5 15.5 4 4" strokeLinecap="round" />
@@ -73,15 +76,46 @@ export function SiteSearch({
             spellCheck={false}
           />
         </div>
+        {/* Cancel beside the field, as on iPhone: the way out is where the eye already is. */}
+        <button type="button" className={styles.cancel} onClick={onClose} data-not-a-button>Cancel</button>
+        </div>
 
         {/* Rendered only with the results: a lone "Popular" in the closed panel showed up in page copies and crawls. */}
-        {opened && (
-          <span className="tbb-label" style={{ marginTop: "1.5rem", display: "block" }}>
-            {query.trim() ? resultLabel(matches.length) : "Popular"}
-          </span>
+        {opened && query.trim() && <span className={styles.searchLabel}>{resultLabel(matches.length)}</span>}
+
+        {opened && !query.trim() && (
+          <div className={styles.start}>
+            <section aria-labelledby="search-suggest">
+              <span id="search-suggest" className={styles.searchLabel}>Popular searches</span>
+              <div className={styles.chips}>
+                {SUGGESTIONS.map((word) => (
+                  <button key={word} type="button" className={styles.chip} onClick={() => { setQuery(word); inputRef.current?.focus(); }} data-not-a-button>{word}</button>
+                ))}
+              </div>
+            </section>
+            <section aria-labelledby="search-lines">
+              <span id="search-lines" className={styles.searchLabel}>Product lines</span>
+              <ul className={styles.lineList}>
+                {PRODUCT_HITS.slice(0, 6).map((hit) => (
+                  <li key={hit.href}>
+                    <SiteLink href={hit.href} className={styles.result} onClick={close}>
+                      <span className={styles.pouch} style={{ backgroundImage: `url(${hit.image})` }} />
+                      <span className={styles.resultName}>{hit.name}</span>
+                    </SiteLink>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section aria-labelledby="search-quick">
+              <span id="search-quick" className={styles.searchLabel}>Quick links</span>
+              <ul className={styles.quick}>
+                {QUICK_LINKS.map(([label, href]) => <li key={href}><SiteLink href={href} onClick={close}>{label}</SiteLink></li>)}
+              </ul>
+            </section>
+          </div>
         )}
 
-        {!opened ? null : results.length > 0 ? (
+        {!opened || !query.trim() ? null : results.length > 0 ? (
           <div className={styles.results} data-native-scroll>
             {results.map((hit, index) => (
               <span
@@ -116,7 +150,7 @@ export function SiteSearch({
         ) : (
           <div className={styles.empty}>
             <p>Nothing found for “{query.trim()}”</p>
-            <span className="tbb-label">Popular lines</span>
+            <span className={styles.searchLabel}>Popular lines</span>
             <ul className={styles.emptyLines}>
               {POPULAR.map((hit) => (
                 <li key={hit.href}>
