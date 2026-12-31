@@ -4,8 +4,9 @@ import glossary from "../src/data/glossary-content.json";
 import { SAUDI_LINES, SAUDI_PAGES } from "../src/data/saudi-search";
 import { GLOSSARY_EXTRAS } from "../src/data/glossary-extras";
 import { LINE_PAGES } from "../src/data/line-pages";
-import { LINE_SEARCH } from "../src/data/line-search";
+import { LINE_ARTICLES, LINE_SEARCH } from "../src/data/line-search";
 import { LINE_SEARCH_AR } from "../src/data/line-search-ar";
+import publicRoutes from "../src/data/public-route-paths.json";
 import { articleTerm } from "../src/data/reading-links";
 import { lineRoute } from "../src/lib/line-routes";
 import { withVat } from "../src/lib/shop-payment";
@@ -37,6 +38,16 @@ test("Arabic search texts are Arabic, fit the search result, keep the English do
       const route = href.replace(/^\/ae\/ar/, "");
       assert.ok(getSitePage(route) ?? findSkuPage(route), href);
       if (route !== href) assert.ok(languageAlternates(route, "").ar, `${href} has no Arabic page`);
+    }
+  }
+});
+
+test("recipes under a line lead to live articles the line does not link yet", () => {
+  for (const [line, links] of Object.entries(LINE_ARTICLES)) {
+    const linked = JSON.stringify(LINE_SEARCH[line].blocks);
+    for (const [href] of links) {
+      assert.ok(getSitePage(href) ?? (publicRoutes as string[]).includes(href), href);
+      assert.ok(!linked.includes(`"${href}"`), `${line} links ${href} twice`);
     }
   }
 });

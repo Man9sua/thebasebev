@@ -7,7 +7,7 @@ import { TasteThree } from "@/components/shop/TasteThree";
 import { ProductAbout } from "@/components/site/ProductAbout";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
-import { LINE_SEARCH, type LineSearch } from "@/data/line-search";
+import { LINE_ARTICLES, LINE_SEARCH, type LineSearch } from "@/data/line-search";
 import { LINE_SEARCH_AR } from "@/data/line-search-ar";
 import { saudiLine } from "@/data/saudi-search";
 import { marketContacts } from "@/lib/market-contacts";
@@ -361,6 +361,15 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
             ))}
           </div>
           <p className={styles.sub}><SiteLink href={t.href("/my-menu")} className="ds-link">{t("Print recipe cards for your team")}</SiteLink></p>
+        </section>
+      )}
+
+      {lang === "en" && LINE_ARTICLES[line] && (
+        <section className={cx(styles.section, styles.reads)} aria-labelledby="articles-title">
+          <div>
+            <h2 id="articles-title" className={styles.title}>Recipes with this base</h2>
+            <ul>{LINE_ARTICLES[line].map(([href, label]) => <li key={href}><SiteLink href={href}>{label}</SiteLink></li>)}</ul>
+          </div>
         </section>
       )}
 

@@ -16,6 +16,7 @@ const LINES: readonly (readonly [RegExp, string, string])[] = [
 
 /** Articles about a drink link to the powder that makes it. The first match wins. */
 const TITLES: readonly (readonly [RegExp, string, string])[] = [
+  [/private label/i, "/private-labeling", "Private label beverage manufacturer"],
   [/chocolate|cocoa/i, "/chocolate", "Hot chocolate powder"],
   [/matcha|hojicha|ube/i, "/matcha", "Matcha powder"],
   [/karak|chai/i, "/chai-latte", "Karak tea powder"],

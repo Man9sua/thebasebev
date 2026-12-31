@@ -6,11 +6,11 @@ const glass = (slug: string) => `/images/glass-${slug}.webp`;
 
 export const LINE_HERO: Readonly<Record<string, LineHero>> = {
   matcha: { h1: "Matcha Powder for Cafés in the UAE", benefits: ["Ready in 30 seconds, no whisk", "25 cups from one 500 g pouch", "Hot or iced, 18 months shelf life"], photo: glass("matcha") },
-  chocolate: { h1: "Chocolate Powder for Hot Chocolate, Made in the UAE", benefits: ["Ready in 40 seconds, hot or iced", "14 cups from one 500 g pouch", "No sweeteners, no artificial colours"], photo: glass("chocolate") },
+  chocolate: { h1: "Hot Chocolate Powder for Cafés, Made in the UAE", benefits: ["Ready in 40 seconds, hot or iced", "14 cups from one 500 g pouch", "No sweeteners, no artificial colours"], photo: glass("chocolate") },
   "chai-latte": { h1: "Karak Tea Powder and Chai Latte for Cafés", benefits: ["Ready in 30 seconds, no brewing", "20 cups from one 500 g pouch", "Black tea, milk and cardamom inside"], photo: glass("chai-latte") },
   "raf-coffee": { h1: "Raf Coffee Powder Base for Cafés", benefits: ["Replaces fresh cream", "25 cups from one 500 g pouch", "Works with dairy, plant or lactose-free milk"], photo: glass("raf-coffee") },
   "cream-latte": { h1: "Cream Latte Powder for Cafés, No Fresh Cream", benefits: ["No fresh cream needed", "25 cups from one 500 g pouch", "Works with dairy or plant milk"], photo: glass("cream-latte") },
-  tea: { h1: "Instant Tea Sachets for Cafés and Hotels", benefits: ["One 1 g sachet, one cup", "Ready in 30 seconds", "3 kcal per cup, no sugar"] },
+  tea: { h1: "Instant Tea Powder in Sachets for Cafés and Hotels", benefits: ["One 1 g sachet, one cup", "Ready in 30 seconds", "3 kcal per cup, no sugar"] },
   frappe: { h1: "Frappe Powder for Blended Coffee Drinks", benefits: ["Ready in 30 seconds in any blender", "18 months shelf life", "Stored at room temperature"], photo: glass("frappe") },
   milkshake: { h1: "Milkshake Powder for Cafés in the UAE", benefits: ["Ready in 30 seconds in any blender", "18 months shelf life", "Stored at room temperature"], photo: glass("milkshake") },
   "iced-tea": { h1: "Iced Tea Powder for Cafés, No Brewing", benefits: ["Ready in 30 seconds", "25 cups from one 500 g pouch", "No tea leaves, no batch waste"], photo: glass("iced-tea") },
