@@ -291,9 +291,15 @@
 
 @media (max-width: 374px) {
   .header .cta:not(#cta) {
-    margin-left: 8px;
-    padding-inline: 11px !important;
-    font-size: var(--ds-caption) !important;
+    margin-left: 7px;
+    padding-inline: 9px !important;
+  }
+}
+
+/* On a 320 px phone four icons push the menu off the screen. Search is also the first row of the menu. */
+@media (max-width: 355px) {
+  .header .actions .action[aria-label="Search"] {
+    display: none;
   }
 }
 
