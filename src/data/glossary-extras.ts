@@ -193,10 +193,41 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
       { q: "Can cheese foam be made without cream cheese?", a: "Yes. A cheese cream foam powder needs only cold milk and a whisk, and keeps outside the fridge until opened." },
     ],
   },
+  // 185 impressions of the term in 28 days at position 12 to 19. Doses: the matcha line page.
+  "matcha-latte": {
+    title: "Matcha Latte: What It Is and How to Make It | The Base",
+    description: "A matcha latte is ground green tea with steamed milk. Recipe for one 8 oz cup: 3 g pure matcha, 40 ml water at 70 °C, 170 ml milk. Hot and iced.",
+    answer: "A matcha latte is ground green tea with steamed milk. There is no coffee in it. With pure matcha, one 8 oz cup is 3 g whisked in 40 ml of water at 70 °C and 170 ml of milk. With a matcha latte powder it is 20 g and 200 ml of milk.",
+    recipe: {
+      heading: "Matcha latte recipe for one cup",
+      note: "Pure matcha has no sugar, so you set the sweetness. The latte powder already has creamer and sugar inside.",
+      columns: ["Pure matcha", "Matcha latte powder"],
+      rows: [
+        ["Powder, hot 8 oz", "3 g", "20 g"],
+        ["Water at 70 °C", "40 ml", "None"],
+        ["Milk", "170 ml", "200 ml"],
+        ["Powder, iced 12 oz", "4 g", "30 g"],
+        ["Milk and ice, iced", "210 ml and 80 g", "230 ml and 100 g"],
+        ["Method, hot", "Whisk the powder in the water, pour in steamed milk", "Steam the powder with the milk to 65 °C"],
+      ],
+    },
+    links: [
+      ["/matcha", "Matcha powder for cafés, pure and latte"],
+      ["/blog/iced-matcha-latte-recipe", "Iced matcha latte recipe"],
+      ["/blog/strawberry-matcha-latte-recipe", "Strawberry matcha latte recipe"],
+      ["/blog/hot-matcha-latte-winter-builds-cafes", "Hot matcha latte: three winter recipes"],
+    ],
+    questions: [
+      { q: "Does a matcha latte have coffee?", a: "No. The caffeine comes from the green tea. With a shot of espresso it becomes a dirty matcha." },
+      { q: "Where can I buy matcha powder in Dubai?", a: "From us directly: matcha bases and pure matcha are in stock in Dubai, online or at our Al Quoz showroom." },
+      { q: "Is a matcha latte sweet?", a: "With pure matcha it is not, you add the sweetness yourself. A matcha latte powder already has sugar and makes a medium sweet cup." },
+      { q: "Why is my matcha latte bitter or lumpy?", a: "Bitter usually means the water was too hot: keep it at 70 °C. Lumps mean the powder went into milk dry: whisk it in a little water first." },
+    ],
+  },
   "karak-chai": {
     title: "What Is Karak Chai? Where Karak Tea Is From | The Base",
     description: "Karak chai is a strong, sweet milk tea of CTC black tea, evaporated milk and cardamom, born in the 1960s Gulf and now a global cafe category growing.",
-    links: [["/chai-latte", "Karak and chai latte base, 25 g a cup"]],
+    links: [["/chai-latte", "Karak and chai latte base, 25 g a cup"], ["/blog/karak-tea-recipe", "Karak tea recipe"], ["/blog/saffron-karak-recipe", "Saffron karak recipe"], ["/blog/karak-vs-masala-chai-for-cafes", "Karak or masala chai: the difference"]],
     questions: [
       { q: "Where is karak chai from?", a: "From the Gulf: the UAE, Qatar and their neighbours. It grew from the milk tea South Asian workers brought from India and Pakistan." },
       { q: "What does karak mean?", a: "Strong. It comes from kadak in Hindi and Urdu, for tea brewed dark and long." },
@@ -362,7 +393,7 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
   "pistachio-latte": {
     title: "What Is a Pistachio Latte? Taste and Recipe | The Base",
     description: "A pistachio latte is a latte flavoured with pistachio paste, syrup or powder, nutty and slightly salty sweet, often topped with crushed pistachios.",
-    links: [["/cream-latte/cream-latte-nutty-pistachio-500g", "Cream Latte Nutty Pistachio"], ["/blog/pistachio-drinks-for-cafes-builds", "Pistachio drinks for cafés"]],
+    links: [["/cream-latte/cream-latte-nutty-pistachio-500g", "Cream Latte Nutty Pistachio"], ["/blog/pistachio-cream-latte-recipe", "Pistachio cream latte recipe"], ["/blog/pistachio-drinks-for-cafes-builds", "Pistachio drinks for cafés"]],
     questions: [
       { q: "Does a pistachio latte have coffee?", a: "Usually yes, a shot of espresso. Without it, it is a pistachio milk drink." },
       { q: "Is a pistachio latte sweet?", a: "Yes, medium sweet, with a salty nut note." },
@@ -542,15 +573,6 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
     questions: [
       { q: "Is a frappe ice blended?", a: "Yes. A café frappe is blended with ice. The original Greek frappé is shaken instant coffee with foam." },
       { q: "What is frappe mix?", a: "A powder that gives the frappe its body, sweetness and flavour, so it does not separate into ice and water in the cup." },
-    ],
-  },
-  "matcha-latte": {
-    title: "What Is a Matcha Latte? Taste and Caffeine | The Base",
-    description: "A matcha latte is powdered Japanese green tea with steamed or cold milk, usually sweetened. Grassy and creamy, with about the caffeine of a small coffee.",
-    links: [["/matcha", "Matcha latte base, 20 g a cup"]],
-    questions: [
-      { q: "Does a matcha latte have coffee?", a: "No. The caffeine comes from the green tea. With a shot of espresso it becomes a dirty matcha." },
-      { q: "Where can I buy matcha powder in Dubai?", a: "From us directly: matcha bases and pure matcha are in stock in Dubai, online or at our Al Quoz showroom." },
     ],
   },
   "stick-pack": {

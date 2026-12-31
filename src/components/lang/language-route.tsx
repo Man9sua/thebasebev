@@ -17,6 +17,7 @@ import { breadcrumbList, faqPage } from "@/lib/structured-data";
 import { LanguageContacts, LanguageHome, LanguageSamples, LanguageShop } from "./LanguagePages";
 import { LanguageShell } from "./LanguageShell";
 import { ArabicSkuPage } from "./ArabicSkuPage";
+import { LINE_SEARCH_AR } from "@/data/line-search-ar";
 import { AR_SKU, AR_SKU_ROUTES } from "@/data/ar-sku";
 import { findSkuPage } from "@/lib/sku-pages";
 
@@ -38,15 +39,18 @@ const lineOf = (route: string) => (LINE_PAGES[lineSlug(route)] ? lineSlug(route)
 
 function metadataFor(t: Translator, lang: TranslatedLanguage, route: string): Metadata {
   const line = lineOf(route);
-  const [title, description] = line
+  const [title, general] = line
     ? [LINE_HERO[line].h1, `${t(LINE_PAGES[line].lead)} ${t("Free samples, own factory in the UAE.")}`]
     : [PAGE_META[route][0], t(PAGE_META[route][1])];
+  // Arabic pages of the most searched lines have a title of their own.
+  const own = lang === "ar" && line ? LINE_SEARCH_AR[line] : undefined;
+  const description = own?.description ?? general;
   const url = `${SITE_ORIGIN}${languagePath(route, lang)}`;
   return {
-    title: `${t(title)} | The Base`,
+    title: `${own?.title ?? t(title)} | The Base`,
     description,
     alternates: { canonical: url, languages: pageAlternates(route) },
-    openGraph: { title: t(title), description, url, siteName: "The Base", locale: t.locale.slice(0, 5).replace("-", "_"), images: [line ? `/images/pack-${line}.webp` : "/images/hero/hot.webp"] },
+    openGraph: { title: own?.title ?? t(title), description, url, siteName: "The Base", locale: t.locale.slice(0, 5).replace("-", "_"), images: [line ? `/images/pack-${line}.webp` : "/images/hero/hot.webp"] },
   };
 }
 

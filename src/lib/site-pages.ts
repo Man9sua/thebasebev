@@ -603,8 +603,8 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Powders for hot drink vending machines: chocolate, No Added Sugar, karak and matcha. 20 g a cup, from AED 1.12 a cup. Free samples.",
   },
   "/jam": {
-    title: "Fruit Jam Base for Fruit Tea & Desserts UAE | The Base",
-    description: "Dry fruit jam base for hot and iced fruit tea: 6 flavours, 15 g and 150 ml of water, 33 cups from a 500 g pack, from AED 1.44 a cup.",
+    title: "Fruit Tea Base for Cafés, 6 Flavours, UAE | The Base",
+    description: "Fruit tea base for hot and iced fruit tea: a dry jam base, 6 flavours, 15 g and 150 ml of water, 33 cups from a 500 g pack, from AED 1.44 a cup.",
   },
   "/garnish": {
     title: "Freeze Dried Fruit Garnish for Drinks UAE | The Base",
@@ -615,7 +615,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Sugar free flavour sachets for coffee and tea: 19 flavours, 1 g a drink, 0 g sugar, no sweeteners. 100 sachets from AED 31.50. Free samples.",
   },
   "/tea": {
-    title: "Instant Tea Sachets for Cafés & Hotels UAE | The Base",
+    title: "Instant Tea Without Tea Bags for Cafés UAE | The Base",
     description: "Instant black, green and jasmine tea powder in 1 g sachets. No brewing, hot or iced, 100 sachets from AED 14.57. Free samples.",
   },
   "/about-us": {
@@ -629,7 +629,8 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
   "/": {
     // Search Console, Dec 2026: "private label beverage manufacturers" showed the home page 3,145 times
     // at position 4 with no click, so the title names it.
-    title: "Drink Ingredients & Private Label Maker UAE | The Base",
+    // "the base": the name stands first here and nowhere else, so the home page answers it, not the contacts.
+    title: "The Base | Drink Ingredients & Private Label Maker, UAE",
     description: "UAE factory of drink ingredients and private label drinks for cafés, chains and brands: 600+ flavours, purées, sauces. HACCP, ISO 22000, Halal, BRCGS.",
   },
   "/shop": {
@@ -642,7 +643,7 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
     description: "Private label drink bases made in the UAE under your brand. From 300 pouches a flavour, also for your own recipe, 15 days after the sample is approved.",
   },
   "/contacts": {
-    title: "Contact The Base | Beverage Ingredients Supplier, Dubai",
+    title: "Contacts and Showroom in Al Quoz, Dubai | The Base",
     description: "Message The Base in Dubai on WhatsApp, call or send a request. Al Quoz showroom open Mon to Sat, 9:00 to 18:00.",
   },
   "/distributors": {
@@ -721,7 +722,7 @@ const NATIVE_ROUTES: NativeRoute[] = [
   },
   {
     route: "/sauce",
-    title: "Caramel & Chocolate Sauce for Coffee UAE | The Base",
+    title: "Chocolate, White Chocolate & Caramel Sauce UAE | The Base",
     description:
       "Salted caramel, chocolate and white chocolate sauces for coffee and desserts in 1.89 L squeeze bottles. Private label available.",
   },
