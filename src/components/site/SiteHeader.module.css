@@ -269,6 +269,13 @@
     gap: 0;
   }
 
+  /* The 28 px side padding pushed the button onto the logo and, at 360 px, the menu icon off the screen.
+     :not(#cta) outweighs the button rules of the design system. */
+  .header .cta:not(#cta) {
+    margin-left: 12px;
+    padding-inline: 12px !important;
+  }
+
   .action {
     min-width: 44px;
     min-height: 44px;
@@ -280,6 +287,14 @@
     height: 19px;
   }
 
+}
+
+@media (max-width: 374px) {
+  .header .cta:not(#cta) {
+    margin-left: 8px;
+    padding-inline: 11px !important;
+    font-size: 14px !important;
+  }
 }
 
 .inverted {
