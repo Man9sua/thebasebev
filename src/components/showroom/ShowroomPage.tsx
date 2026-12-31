@@ -5,9 +5,9 @@ import { SITE_FACTS } from "@/content/site-facts";
 import { COMPANY } from "@/lib/site-config";
 import { publicPath } from "@/lib/site-paths";
 import { SiteLink } from "@/components/site/SiteLink";
+import { ShowroomMap } from "./ShowroomMap";
 import styles from "./ShowroomPage.module.css";
 
-const MAP_EMBED = "https://www.google.com/maps?q=The+Base+showroom,+Al+Quoz+Industrial+Area+2,+Dubai&ll=25.1244211,55.2445616&z=14&hl=en&output=embed";
 
 const TIMES = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"] as const;
 const INTERESTS = ["Chocolate", "Matcha and colour powders", "Frappe", "Chai and karak", "Sugar free"] as const;
@@ -148,9 +148,9 @@ export function ShowroomPage({ cupPrice }: { cupPrice: string | null }) {
           <p>{SITE_FACTS.showroom.hoursSentence}. Closed on Sunday.</p>
           <a className="ds-btn-secondary ds-btn-sm" href={SITE_FACTS.showroom.directions} target="_blank" rel="noopener">Get directions</a>
         </div>
-        {/* The frame fills a box of fixed proportions, so the map inside always takes the whole box. */}
+        {/* Our own map: roads only, the showroom in red. A tap opens Google Maps for directions. */}
         <div className={styles.map}>
-          <iframe src={MAP_EMBED} width="600" height="450" title="Map: The Base showroom, Al Quoz Industrial Area 2, Dubai" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          <ShowroomMap href={SITE_FACTS.showroom.directions} />
         </div>
       </div>
       <div className={styles.bar} data-visible={bar || undefined} inert={!bar} data-fab-avoid>
