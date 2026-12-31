@@ -11,6 +11,7 @@ import path from "node:path";
 import { BLOG_POSTS } from "@/data/blog";
 import { GLOSSARY_ENTRIES } from "@/data/glossary";
 import { getProduct } from "@/data/products";
+import { COUNTRY_SUPPLY, supplyRoute } from "@/data/country-supply";
 import legacyImageVariants from "@/data/legacy-image-variants.json";
 import catalogTilesJson from "@/data/catalog-tiles.json";
 import productDetailsJson from "@/data/product-details.json";
@@ -679,6 +680,12 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
 type NativeRoute = { route: string; title: string; description: string };
 
 const NATIVE_ROUTES: NativeRoute[] = [
+  // One page per export country, built from src/data/country-supply.ts.
+  ...COUNTRY_SUPPLY.map((country) => ({
+    route: supplyRoute(country.slug),
+    title: `Drink Powder Supplier for Cafés in ${country.name} | The Base`,
+    description: `Drink bases for cafés and distributors in ${country.name}: free samples, lead time from 15 days, and the import documents and label ${country.name} asks for.`,
+  })),
   { route: "/electrolyte", title: "Electrolyte Drink Mix for HoReCa & Retail | The Base", description: "Electrolyte drink mixes for hydration menus, hospitality and retail. Explore the range and request specifications or samples from The Base in UAE." },
   { route: "/find-your-distributor", title: "Find Your Distributor | The Base", description: "Find The Base beverage supply contacts across 26 countries. Contact our UAE team, request samples or enquire about distribution in your country." },
   { route: "/first-order", title: "Your First Order: How to Choose and Buy | The Base", description: "How to order drink bases for your café online: pick the drink, one pack is enough, pay by card, next-day UAE delivery. AED 15, free from AED 200." },
