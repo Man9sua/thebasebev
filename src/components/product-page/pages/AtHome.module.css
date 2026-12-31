@@ -648,3 +648,23 @@ html :global(.tbb) .tillInner a.tillMobile { display: none !important; }
   html :global(.tbb) .tillInner a.tillMobile { display: inline-flex !important; }
   .boxRail { scroll-padding-inline: 12px; }
 }
+
+/* Wholesale: shelf prices, store facts and the price list request in one block. */
+.tillLead { margin: 16px 0 0; max-width: 36ch; font-size: var(--ds-text); line-height: 1.5; }
+.shelf { width: 100%; max-width: 420px; margin-top: 24px; border-collapse: collapse; font-size: var(--ds-text); }
+.shelf caption { margin-bottom: 6px; color: #6b6b6b; font-size: var(--ds-small); text-align: start; }
+.shelf th, .shelf td { padding: 10px 0; border-bottom: 1px solid rgb(14 14 14 / 0.1); text-align: start; font-weight: 500; }
+.shelf td { text-align: end; font-weight: 700; font-variant-numeric: tabular-nums; }
+.wholesale { grid-column: 1 / -1; margin-top: 32px; padding: 32px; border-radius: 24px; background: #fff; }
+.wholesale h3 { margin: 0 0 20px; font-size: var(--ds-h3); }
+.wholesaleFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.wholesaleFields label { display: grid; gap: 6px; font-size: var(--ds-small); font-weight: 600; }
+.wholesaleFields input:not([type="checkbox"]) { min-height: 48px; padding: 0 14px; border: 1px solid #cfcfcf; border-radius: 12px; font: inherit; font-size: var(--ds-text); font-weight: 400; }
+.wholesaleConsent { grid-column: 1 / -1; display: flex !important; align-items: center; gap: 10px; font-weight: 500 !important; }
+.wholesaleFields button { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 767px) { .wholesale { padding: 20px; } .wholesaleFields { grid-template-columns: minmax(0, 1fr); } .wholesaleFields button { justify-self: stretch; } }
+.till .tillLead, .till .shelf th, .till .shelf td { color: var(--pp-paper); }
+.till .shelf caption { color: rgb(255 255 255 / 0.7); }
+.till .shelf th, .till .shelf td { border-bottom-color: rgb(255 255 255 / 0.18); }
+.till .tillCards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.till .wholesale { color: #0e0e0e; }

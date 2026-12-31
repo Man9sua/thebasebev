@@ -6,6 +6,8 @@ import skuPaths from "@/data/sku-paths.json";
 import { formatShopMoney, getShopUnitAmount, withVat } from "@/lib/shop-payment";
 import { Faq, cx, productPageStyles as styles } from "../blocks";
 import type { ProductPageProps } from "../types";
+import { ContactFields } from "@/components/forms/ContactFields";
+import { publicPath } from "@/lib/site-paths";
 import local from "./AtHome.module.css";
 
 const IMG = "/images/at-home";
@@ -59,15 +61,30 @@ const STICK_SCENES: Array<[slug: string, alt: string]> = [
   ["stick-karak", "Chai Karak sticks next to a glass of karak"],
 ];
 
+const STORE_MARGIN = "40%";
+
 const faq = [
   {
     q: "How do I make it at home?",
     a: "The recipe is on the back of each pouch. For Matcha Blue: 15 g of base and 150 ml of hot milk, stir. The QR code opens a video.",
   },
   { q: "How many drinks are in a pouch?", a: "A 150 g pouch of Matcha Blue gives 10 drinks of 160 ml. The number for each flavour is in the nutrition table on its back." },
-  { q: "Can my café or shop sell these?", a: "Yes. Order through your local The Base distributor and ask about shelf displays and price cards." },
+  { q: "Can my café or shop sell these?", a: `Yes. The store keeps ${STORE_MARGIN} of the recommended shelf price, and the pouches come 50 to a carton with a barcode. Send the form on this page for the wholesale price list.` },
   { q: "Where can I buy online?", a: "In the The Base online shop." },
 ];
+
+// For a store buyer: the shelf price and what the store keeps. Owner's retail plan (value chain), 31 Dec 2026.
+const SHELF = [
+  { line: "Matcha, 5 flavours", price: "AED 29.95" },
+  { line: "Milkshake Cookies & Cream", price: "AED 14.95" },
+  { line: "Iced Tea, Karak, Dates Cola", price: "AED 12.00" },
+] as const;
+const RETAIL_FACTS = [
+  { title: "Store margin", text: `${STORE_MARGIN} of the recommended shelf price.` },
+  { title: "Carton", text: "50 pouches of 150 g, 257 x 357 x 275 mm." },
+  { title: "On the pack", text: "Barcode for the till, recipe, ingredients and allergens in English, Arabic and Russian." },
+  { title: "Display", text: "Shelf stands and price cards for the till or the tea and coffee aisle." },
+] as const;
 
 const pic = (slug: string, w: number) => `${IMG}/scene/${slug}-${w}.webp`;
 
@@ -155,32 +172,43 @@ export function AtHomePage({ product }: ProductPageProps) {
         </ul>
       </section>
 
-      <section className={local.till} aria-labelledby="at-home-till">
+      {/* Hormozi, $100M Offers, and Blue Ocean Strategy: a buyer for a chain needs the shelf price,
+          the margin and the carton before taste. One section answers them and takes the request. */}
+      <section className={local.till} id="wholesale" aria-labelledby="at-home-till">
         <div className={local.tillInner}>
           <div className={local.tillCopy}>
             <h2 id="at-home-till" className={cx(styles.title, local.tillTitle)}>
-              A shelf by
-              <br /> the till
+              Stock it in
+              <br /> your store
             </h2>
-            <SiteLink href="/find-your-distributor" className={cx(local.tillButton, local.tillDesktop, "ds-btn-primary")}>
-              Stock it in your café
-            </SiteLink>
+            <p className={local.tillLead}>For supermarkets, fuel station shops, cafés and hotels. Sold in 26 countries, made in our factory in the UAE.</p>
+            <table className={local.shelf}>
+              <caption>Recommended shelf price, 150 g pouch</caption>
+              <tbody>{SHELF.map((row) => <tr key={row.line}><th scope="row">{row.line}</th><td>{row.price}</td></tr>)}</tbody>
+            </table>
           </div>
           <div className={local.tillCards}>
-            {[
-              { title: "For guests", text: "Take the café drink home. One pouch makes 5 to 10 drinks." },
-              { title: "For your café", text: "A shelf next to the till. No extra staff, extra revenue per guest." },
-              { title: "Display kit", text: "Ask your distributor about shelf stands and price cards." },
-            ].map((card) => (
+            {RETAIL_FACTS.map((card) => (
               <div key={card.title} className={local.tillCard}>
                 <span className={local.tillCardTitle}>{card.title}</span>
                 <span className={local.tillCardText}>{card.text}</span>
               </div>
             ))}
           </div>
-          <SiteLink href="/find-your-distributor" className={cx(local.tillButton, local.tillMobile, "ds-btn-primary")}>
-            Stock it in your café
-          </SiteLink>
+          <form id="form-at-home-wholesale" className={cx("t-form js-form-proccess", local.wholesale)} data-success-url={publicPath("/thank-you-form")}>
+            <input type="hidden" name="tildaspec-formname" value="Contact Us" />
+            <input type="hidden" name="product" value="At Home retail packs: wholesale price list" />
+            <h3>Get the wholesale price list</h3>
+            <div className={cx("t-form__inputsbox", local.wholesaleFields)}>
+              <ContactFields company="required" />
+              <label><span>Country</span><input name="country" type="text" autoComplete="country-name" required /></label>
+              <label><span>Number of stores</span><input name="text" type="text" inputMode="numeric" placeholder="For example 12" /></label>
+              <label className={local.wholesaleConsent}><input name="privacy-consent" type="checkbox" value="yes" required /><span>I agree to the <SiteLink href="/privacy" className="ds-link">Privacy Policy</SiteLink>.</span></label>
+              <div className="js-errorbox-all t-form__errorbox-wrapper" style={{ display: "none" }} role="alert"><span className="js-rule-error js-rule-error-all" /></div>
+              <button type="submit" className="ds-btn-primary">Send</button>
+            </div>
+            <div className="js-successbox t-form__successbox" style={{ display: "none" }} role="status">Thank you. We send the price list within one working day.</div>
+          </form>
         </div>
       </section>
 
