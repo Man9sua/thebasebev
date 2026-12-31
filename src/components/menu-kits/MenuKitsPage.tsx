@@ -91,6 +91,7 @@ export function MenuKitsPage() {
       <section className={styles.section} aria-labelledby="chain-title">
         <h2 id="chain-title">A menu made for your café</h2>
         <p className={styles.sub}>Our technologists build drinks, doses and costs for your equipment. <SiteLink href="/for-chains" className={styles.link}>Menu development</SiteLink></p>
+        <p className={styles.sub}>Want new drinks every month? <SiteLink href="/menu-club" className={styles.link}>Menu of the month</SiteLink></p>
       </section>
 
       <FaqAccordion id="kits-faq" items={FAQ} title="Questions" />

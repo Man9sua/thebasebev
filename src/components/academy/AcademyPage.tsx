@@ -3,6 +3,7 @@ import shared from "@/components/private-label/PrivateLabelPage.module.css";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { PageAnchor } from "@/components/site/PageAnchor";
 import { SiteLink } from "@/components/site/SiteLink";
+import certified from "@/data/certified-baristas.json";
 import { MENU_KITS, menuKitPrice } from "@/data/menu-kits";
 import { RECIPES } from "@/lib/recipes";
 import { AcademyTest } from "./AcademyTest";
@@ -10,6 +11,7 @@ import styles from "./Academy.module.css";
 
 const ROUTE = "/academy";
 const KIT = MENU_KITS[0];
+const CERTIFIED: readonly { name: string; cafe: string; city: string; level: string; year: number }[] = certified;
 
 const LEVELS = [
   { title: "Barista", text: "Doses, milk, foam and the same drink every time.", learn: ["Work from a recipe in grams", "Milk drinks at the right temperature", "Cold Foam and iced drinks"], state: "The written test is open now." },
@@ -70,6 +72,17 @@ export function AcademyPage() {
           </div>
         </section>
       </AcademyTest>
+
+      {/* Sutherland, Alchemy: a name on a public list is worth more to a barista than a PDF. Only with their consent. */}
+      <section className={shared.section} aria-labelledby="ac-certified">
+        <div className={shared.head}>
+          <h2 id="ac-certified">Certified baristas</h2>
+          {CERTIFIED.length
+            ? <p>Baristas who passed both tests and agreed to be listed.</p>
+            : <p>Baristas who pass both tests and agree to be listed appear here with their city and café.</p>}
+        </div>
+        {CERTIFIED.length > 0 && <ul className={shared.ticks}>{CERTIFIED.map((person) => <li key={`${person.name}-${person.year}`}>{person.name}, {person.cafe}, {person.city}, {person.level} {person.year}</li>)}</ul>}
+      </section>
 
       <FaqAccordion id="ac-faq" items={FAQ} title="Questions" />
     </main>

@@ -4,7 +4,7 @@ import { SiteLink } from "@/components/site/SiteLink";
 import { translator, type LanguageCode, type Translator } from "@/i18n/translate";
 import { SITE_FACTS } from "@/content/site-facts";
 import { UAE_DELIVERY_FEE_LABEL, UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-terms";
-import { helpFaq, priceFaq, RETURN_DAYS, SUPPLIER_FAQ } from "./help-faq";
+import { helpFaq, priceFaq, RETURN_DAYS, SUPPLIER_FAQ, SWAP_DAYS } from "./help-faq";
 import styles from "./HelpPages.module.css";
 
 const anchor = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, "-");
@@ -147,6 +147,7 @@ export function FirstOrderPage() {
             <div><dt>Minimum order</dt><dd>None, from one pack</dd></div>
             <div><dt>Delivery in the UAE</dt><dd>{UAE_DELIVERY_FEE_LABEL}, free from {UAE_FREE_DELIVERY_FROM_LABEL}</dd></div>
             <div><dt>Returns</dt><dd>Any unopened pack within {RETURN_DAYS} days</dd></div>
+            <div><dt>Drink not selling</dt><dd>Swap an unopened pack for another flavour of the same line within {SWAP_DAYS} days</dd></div>
             <div><dt>Tax invoice</dt><dd>Add your company name and TRN at checkout</dd></div>
           </dl>
           <p className={styles.after}><SiteLink href="/delivery-returns">Delivery and returns in detail</SiteLink></p></div>

@@ -8,6 +8,9 @@ type HelpQuestion = { question: string; answer: string; link?: { label: string; 
 const DELIVERY = "/delivery-returns";
 
 export const RETURN_DAYS = 14;
+/** Hormozi, $100M Offers: take away the fear that a new pack sits on the shelf. Owner's terms, 31 Dec 2026. */
+export const SWAP_DAYS = 30;
+export const SWAP_GUARANTEE = `Drink not selling? Within ${SWAP_DAYS} days of delivery we swap an unopened pack for another flavour of the same line. UAE orders.`;
 
 // Everything a buyer asks before and after an order. Each answer repeats what the checkout and the
 // Terms already do; a rule the company has not confirmed is not written here.
@@ -22,6 +25,7 @@ export const HELP_FAQ: readonly { title: string; items: readonly HelpQuestion[] 
     { question: "When will my order arrive?", answer: "The next day for orders placed from Sunday to Friday. Orders placed on Saturday arrive on Monday. Checkout shows the date before you pay." },
     { question: "Do you deliver outside the UAE?", answer: "Online orders are delivered in the UAE only. In other countries you can buy from our distributors.", link: { label: "Find your distributor", href: "/find-your-distributor" } },
     { question: "Can I return a product?", answer: `Yes, any product within ${RETURN_DAYS} days of receiving it, if the pack is unopened and in its original condition. Return delivery is paid by you, unless the product is defective.`, link: { label: "How to return a product", href: `${DELIVERY}#returns` } },
+    { question: "What if a new drink does not sell?", answer: SWAP_GUARANTEE + " Message us on WhatsApp with your order number and the flavour you want instead." },
     { question: "Something is wrong with my order. What do I do?", answer: "Message us on WhatsApp with your order number and a photo.", link: { label: "Where to write", href: `${DELIVERY}#returns` } },
   ] },
   { title: "Products and allergens", items: [

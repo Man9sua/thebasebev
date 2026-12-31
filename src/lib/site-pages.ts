@@ -679,6 +679,8 @@ const SEO_OVERRIDES: Readonly<Record<string, { title: string; description: strin
 type NativeRoute = { route: string; title: string; description: string };
 
 const NATIVE_ROUTES: NativeRoute[] = [
+  { route: "/chain-audit", title: "Free Drink Cost Audit for Café Chains | The Base", description: "Send your current drink recipes and get a written report in 2 working days: cost of each cup now, on our base, and where money leaks." },
+  { route: "/menu-club", title: "Café Drinks Menu Subscription: 4 New Drinks a Month | The Base", description: "4 tested café drinks every month with recipe cards in grams, cost per cup and menu board text. AED 99 a month, sent on the 1st." },
   { route: "/electrolyte", title: "Electrolyte Drink Mix for HoReCa & Retail | The Base", description: "Electrolyte drink mixes for hydration menus, hospitality and retail. Explore the range and request specifications or samples from The Base in UAE." },
   { route: "/find-your-distributor", title: "Find Your Distributor | The Base", description: "Find The Base beverage supply contacts across 26 countries. Contact our UAE team, request samples or enquire about distribution in your country." },
   { route: "/first-order", title: "Your First Order: How to Choose and Buy | The Base", description: "How to order drink bases for your café online: pick the drink, one pack is enough, pay by card, next-day UAE delivery. AED 15, free from AED 200." },

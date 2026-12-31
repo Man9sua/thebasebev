@@ -18,6 +18,8 @@ const TOTAL = QUESTIONS.length;
 export function AcademyTest({ levels, children }: { levels: readonly string[]; children: ReactNode }) {
   const [answers, setAnswers] = useState<Answers>({});
   const [result, setResult] = useState<ReturnType<typeof gradeTest> | null>(null);
+  // Names go on the public list only with this tick: the lead carries it, so the team sees the consent.
+  const [listed, setListed] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   const answered = Object.keys(answers).length;
 
@@ -91,9 +93,10 @@ export function AcademyTest({ levels, children }: { levels: readonly string[]; c
           <div className={`t-form__inputsbox ${shared.fields}`}>
             <ContactFields />
             <label className={shared.full}><span>Level</span><select name="product">{levels.map((level) => (
-              <option key={level} value={`Academy: ${level}${result ? `, written test ${result.score} of ${TOTAL}` : ""}`}>{level}</option>
+              <option key={level} value={`Academy: ${level}${result ? `, written test ${result.score} of ${TOTAL}` : ""}${listed ? ", agrees to be listed as certified" : ""}`}>{level}</option>
             ))}</select></label>
             <label className={shared.full}><span>City, where you work, questions</span><textarea name="text" rows={3} /></label>
+            <label className={`${shared.consent} ${shared.full}`}><input type="checkbox" checked={listed} onChange={(event) => setListed(event.target.checked)} /><span>After I get the certificate, show my name, city and café on the list of certified baristas on this site.</span></label>
             <label className={`${shared.consent} ${shared.full}`}><input name="privacy-consent" type="checkbox" value="yes" required /><span>I agree to the <SiteLink href="/privacy" className="ds-link">Privacy Policy</SiteLink>.</span></label>
             <div className={`js-errorbox-all t-form__errorbox-wrapper ${shared.error} ${shared.full}`} style={{ display: "none" }} role="alert"><span className="js-rule-error js-rule-error-all" /></div>
             <button type="submit" className={`${base.act} ${base.dark} ${shared.full}`}>Send</button>

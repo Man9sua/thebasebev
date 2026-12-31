@@ -1216,7 +1216,9 @@
   "Are these tea bags?": "Энэ цайны уут уу?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Үгүй. Энэ нь 1 г-ын саше дахь уусдаг цай: ус хийж хутгахад болно, чанах ч, хаях ч зүйлгүй. Нэг саше нэг цайны уутыг орлоно.",
   "Recipes and training": "Жор ба сургалт",
-  "Services": "Үйлчилгээ"
+  "Services": "Үйлчилгээ",
+  "What if a new drink does not sell?": "Шинэ ундаа зарагдахгүй бол яах вэ?",
+  "Drink not selling? Within 30 days of delivery we swap an unopened pack for another flavour of the same line. UAE orders. Message us on WhatsApp with your order number and the flavour you want instead.": "Ундаа зарагдахгүй байна уу? Хүргэлтээс хойш 30 хоногийн дотор нээгээгүй савлагааг ижил шугамын өөр амтаар солино. АНЭУ-ын захиалгад хамаарна. Захиалгын дугаар болон хүссэн амтаа WhatsApp-аар бичээрэй."
  },
  "flavours": {
   "Classic": "Сонгодог",

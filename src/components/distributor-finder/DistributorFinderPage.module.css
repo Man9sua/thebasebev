@@ -153,3 +153,5 @@
   .details, .support { grid-template-columns: minmax(0, 1fr); }
   .support { margin-top: 4rem; }
 }
+
+.kit { display: grid; gap: 6px; margin: 0 0 16px; padding-inline-start: 20px; list-style-type: "- "; line-height: 1.45; }

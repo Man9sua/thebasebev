@@ -26,6 +26,8 @@ import { FactoryPage } from "@/components/business/FactoryPage";
 import { MasterclassesPage } from "@/components/business/MasterclassesPage";
 import { MenuKitsPage } from "@/components/menu-kits/MenuKitsPage";
 import { ChainPlannerPage } from "@/components/business/ChainPlannerPage";
+import { ChainAuditPage } from "@/components/growth/ChainAuditPage";
+import { MenuClubPage } from "@/components/growth/MenuClubPage";
 import { MenuCheckPage } from "@/components/business/MenuCheckPage";
 import { MyMenuPage } from "@/components/business/MyMenuPage";
 import { PrivateLabelPage } from "@/components/private-label/PrivateLabelPage";
@@ -365,6 +367,8 @@ const CRUMB_NAMES: Record<string, string> = {
   "/my-menu": "Recipe cards",
   "/menu-check": "Menu check",
   "/chain-calculator": "Chain calculator",
+  "/chain-audit": "Cost audit for chains",
+  "/menu-club": "Menu of the month",
   "/base-vs-syrup-vs-scratch": "Base, syrup or scratch",
   "/academy": "Academy",
   "/masterclasses": "Masterclasses",
@@ -540,6 +544,8 @@ const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/my-menu": { body: () => <MyMenuPage /> },
   "/menu-check": { body: () => <MenuCheckPage /> },
   "/chain-calculator": { body: () => <ChainPlannerPage /> },
+  "/chain-audit": { body: () => <ChainAuditPage /> },
+  "/menu-club": { body: () => <MenuClubPage /> },
   "/downloads": { body: () => <DownloadsPage /> },
   "/prices": { body: (market) => <PricesPage market={market} /> },
   "/request-samples": { body: (market) => <RequestSamplesPage market={market} /> },

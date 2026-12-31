@@ -31,7 +31,7 @@ const PROBLEMS = [
 // A chain decides as a group. Each reader finds their own answer without reading the rest.
 const TEAM = [
   { title: "Purchasing and quality", gets: [`${SPEC_COUNT} specifications with allergens`, `${SITE_FACTS.certificates.join(", ")} certificates`, "One factory, from one pack to a full pallet"], link: { label: "Open the specifications", href: "/downloads" } },
-  { title: "Finance", gets: ["Dose and price per cup in writing", `Example: matcha base for a cup, ${CUP_EXAMPLE.perCup}`, "Fewer different products to buy and store"], link: { label: "Count it for your outlets", href: "/chain-calculator" } },
+  { title: "Finance", gets: ["Dose and price per cup in writing", `Example: matcha base for a cup, ${CUP_EXAMPLE.perCup}`, "Fewer different products to buy and store"], link: { label: "Get a free cost audit", href: "/chain-audit" } },
   { title: "Operations", gets: ["Recipe cards you can print now", "Training for your bar team", "The same taste in every outlet"], link: { label: "Print recipe cards", href: "/my-menu" } },
 ] as const;
 
