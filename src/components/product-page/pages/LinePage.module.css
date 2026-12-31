@@ -44,7 +44,9 @@ html :global(.tbb) .lead { margin: 6px 0 0 !important; font-size: var(--ds-lead)
 html :global(.tbb) .priceNote { margin: 0 0 14px !important; font-size: var(--ds-text); font-weight: 600; }
 
 /* Solid white, no glass: the owner rejected frosted cards (design check, Impeccable craft floor). */
-.plaque, .glass { background: #fff; color: #0e0e0e; border: 1px solid rgb(14 14 14 / 0.08); box-shadow: none; }
+.plaque { background: #fff; color: #0e0e0e; border: 1px solid rgb(14 14 14 / 0.08); box-shadow: none; }
+/* The site's secondary button: no fill, an ink outline (audit:design checks it). */
+.glass { background: transparent; color: #0e0e0e; border: 1px solid #0e0e0e; box-shadow: none; }
 .plaque { display: flex; gap: 12px; max-width: 372px; box-sizing: border-box; margin: 0; padding: 18px 24px 22px; border-radius: 22px; }
 .plaque > div { flex: 1 1 0; display: grid; align-content: end; gap: 8px; }
 .plaque dt { font-size: var(--ds-text); font-weight: 500; }
