@@ -60,7 +60,8 @@ export function ProductShopHero({ slug, title, lead, specification, scene }: {
           <SiteLink href={`${product.route}#flavours`} className={`${styles.add} ds-btn-primary`}>Choose a flavour</SiteLink>
           <a href={whatsapp} className={`${styles.whatsappButton} ds-btn-secondary`} target="_blank" rel="noopener noreferrer" data-location="line_hero"><WhatsAppIcon /> Ask on WhatsApp</a>
           <nav className={styles.textLinks} aria-label="More options">
-            <SiteLink href="/contacts?type=order" className="ds-link" data-thumb><Mail size={18} /> Get wholesale quote</SiteLink>
+            {/* At Home has its own wholesale block with the shelf price and margin; other lines go to the order form. */}
+            <SiteLink href={slug === "at-home" ? "#wholesale" : "/contacts?type=order"} className="ds-link" data-thumb><Mail size={18} /> Get wholesale quote</SiteLink>
             {country === "AE" && <SiteLink href="/showroom" className="ds-link" data-thumb><Calendar size={18} /> Book a tasting</SiteLink>}
           </nav>
         </div>
