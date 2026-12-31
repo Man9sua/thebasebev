@@ -30,11 +30,11 @@ export function RequestSamplesPage({ market = null }: { market?: string | null }
     <h1>{local ? `Request free samples in ${local.country}` : "Request free samples"}</h1>
     <p className={styles.intro}>{local
       ? `Tell us which lines you want to taste in your café. Samples are free, and in ${local.country} they come from our distributor in ${local.city}.`
-      : "Tell us which lines you want to taste. Samples are free; you pay nothing for the products and nothing for the recipes that come with them."}</p>
-    <div className={`${styles.cards} ${styles.trio}`}>{facts.map(({ title, text }) => <section key={title} className={styles.card}><h2>{title}</h2><p>{text}</p></section>)}</div>
-    {/* Proof right above the form (Cialdini, Influence): real numbers and certificates, no testimonials until clients approve them. */}
-    <p className={styles.proof}>Used at {SITE_FACTS.pointsOfSaleLabel} in {SITE_FACTS.countriesLabel}. {SITE_FACTS.certificatesLine}.</p>
+      : "Samples and recipes are free. In the UAE they arrive in two to three working days."}</p>
+    {/* The visitor came for the form, so it follows the headline (Krug). The explanations come after it for those who want them. */}
     <SampleRequestForm />
+    <p className={styles.proof}>Used at {SITE_FACTS.pointsOfSaleLabel} in {SITE_FACTS.countriesLabel}. {SITE_FACTS.certificatesLine}.</p>
+    <div className={`${styles.cards} ${styles.trio}`}>{facts.map(({ title, text }) => <section key={title} className={styles.card}><h2>{title}</h2><p>{text}</p></section>)}</div>
     {local ? (
       <div className={styles.copy}>
         <h2>Or write to the distributor</h2>

@@ -135,10 +135,11 @@
 
   .trio {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
+    gap: 1.75rem;
+    padding-block: 0;
   }
 
-  /* On a phone the three facts are a short list, so the form starts on the first screen, not after three big cards. */
+  /* On a phone the three facts are a short list, one step apart like the rest of the page. */
   .trio .card {
     gap: 0.25rem;
     padding: 0;
@@ -171,5 +172,5 @@
   font-size: var(--ds-caption);
 }
 
-/* One proof line above the samples form. */
-.proof { margin: 24px 0 0; color: var(--ds-muted); font-size: var(--ds-small, 15px); line-height: 1.5; }
+/* One proof line under the samples form. */
+.proof { margin: 0; color: var(--ds-muted); font-size: var(--ds-small, 15px); line-height: 1.5; }
