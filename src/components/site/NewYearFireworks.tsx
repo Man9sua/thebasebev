@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 // New Year salute over the top of the page, like Threads: about 4 seconds, once per visit,
 // only from 31 December to 3 January (Dubai time). It never takes clicks and is skipped
@@ -20,21 +20,16 @@ type Spark = { x: number; y: number; vx: number; vy: number; life: number; colou
 
 export function NewYearFireworks() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [on, setOn] = useState(false);
-
-  useEffect(() => {
-    if (!inNewYearWindow() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    try {
-      if (sessionStorage.getItem(SEEN_KEY)) return;
-      sessionStorage.setItem(SEEN_KEY, "1");
-    } catch { /* storage blocked: show it anyway */ }
-    setOn(true);
-  }, []);
 
   useEffect(() => {
     const node = canvas.current;
     const ctx = node?.getContext("2d");
-    if (!on || !node || !ctx) return;
+    if (!node || !ctx || !inNewYearWindow() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try {
+      if (sessionStorage.getItem(SEEN_KEY)) return;
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch { /* storage blocked: show it anyway */ }
+    node.style.display = "block";
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     const width = window.innerWidth;
     const height = Math.min(window.innerHeight * 0.6, 520);
@@ -76,12 +71,11 @@ export function NewYearFireworks() {
       }
       ctx.globalAlpha = 1;
       if (t < DURATION_MS || sparks.length) frame = requestAnimationFrame(tick);
-      else setOn(false);
+      else node.style.display = "none";
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [on]);
+  }, []);
 
-  if (!on) return null;
-  return <canvas ref={canvas} aria-hidden="true" style={{ position: "fixed", top: 0, left: 0, width: "100vw", height: "min(60vh, 520px)", zIndex: 110, pointerEvents: "none" }} />;
+  return <canvas ref={canvas} aria-hidden="true" style={{ display: "none", position: "fixed", top: 0, left: 0, width: "100vw", height: "min(60vh, 520px)", zIndex: 110, pointerEvents: "none" }} />;
 }
