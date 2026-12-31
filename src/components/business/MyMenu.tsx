@@ -199,7 +199,7 @@ export function MyMenu({ drinks }: { drinks: readonly MenuDrink[] }) {
             <label><input type="radio" name="menu-size" checked={menu.size === 0} onChange={() => change({ size: 0 })} /><span>As tested</span></label>
             {SIZES.map((size) => <label key={size}><input type="radio" name="menu-size" checked={menu.size === size} onChange={() => change({ size })} /><span>{size} oz</span></label>)}
           </fieldset>
-          <p className={styles.hint}>Doses are recalculated in proportion from the cup the recipe was tested in. Taste one cup before you print.</p>
+          <p className={styles.hint}>Doses are recalculated in proportion from the cup the recipe was tested in. Taste one cup before you print. Standard doses for each base are in the <SiteLink href="/barista-guide" className="ds-link">barista guide</SiteLink>.</p>
           <label className={styles.check}><input name="show-costs" type="checkbox" checked={costs} onChange={(event) => setCosts(event.target.checked)} /><span>Show what the base costs in each cup. For the owner, not for the bar.</span></label>
           {costs && <label className={styles.cafe}><span>Your menu price for a drink, AED</span><input name="menu-price" type="text" inputMode="decimal" value={price} onChange={(event) => setPrice(event.target.value)} /></label>}
         </section>

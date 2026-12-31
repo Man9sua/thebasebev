@@ -66,9 +66,10 @@ export function AcademyPage() {
       <AcademyTest levels={LEVELS.map((level) => level.title)}>
         <section className={shared.section} aria-labelledby="ac-recipes">
           <div className={shared.head}><h2 id="ac-recipes">Recipes to learn from</h2></div>
-          <div className={`${base.cards} ${styles.two}`}>
+          <div className={base.cards}>
             <article><h3>{RECIPES.length} recipes on the site</h3><p>Grams, steps and photos. Open to everyone, no registration.</p><SiteLink href="/recipes" className={base.more}>Open the recipes</SiteLink></article>
             <article><h3>{KIT.title}</h3><p>{KIT.drinks?.length} cold drinks in 12, 16 and 20 oz in one PDF. {menuKitPrice(KIT)}, download after payment.</p><SiteLink href="/menu-kits" className={base.more}>See the kit</SiteLink></article>
+            <article><h3>Barista guide</h3><p>Grams of base, ml of milk, ice and method for every drink. Learn it, then print it for your station.</p><SiteLink href="/barista-guide" className={base.more}>Open the guide</SiteLink></article>
           </div>
         </section>
       </AcademyTest>

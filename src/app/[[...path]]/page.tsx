@@ -22,6 +22,7 @@ import { StoryPage } from "@/components/business/StoryPage";
 import { SegmentPage } from "@/components/business/SegmentPage";
 import { SEGMENTS } from "@/components/business/segments";
 import { DownloadsPage } from "@/components/business/DownloadsPage";
+import { BaristaGuidePage } from "@/components/barista-guide/BaristaGuidePage";
 import { FactoryPage } from "@/components/business/FactoryPage";
 import { MasterclassesPage } from "@/components/business/MasterclassesPage";
 import { MenuKitsPage } from "@/components/menu-kits/MenuKitsPage";
@@ -374,6 +375,7 @@ const CRUMB_NAMES: Record<string, string> = {
   "/masterclasses": "Masterclasses",
   "/menu-kits": "Recipe kits",
   "/downloads": "Catalogue and specifications",
+  "/barista-guide": "Barista guide",
   "/prices": "Price list",
   "/distributors": "Distributors",
   "/rnd": "R&D",
@@ -547,6 +549,7 @@ const OWN_PAGES: Readonly<Record<string, OwnPage>> = {
   "/chain-audit": { body: () => <ChainAuditPage /> },
   "/menu-club": { body: () => <MenuClubPage /> },
   "/downloads": { body: () => <DownloadsPage /> },
+  "/barista-guide": { body: () => <BaristaGuidePage /> },
   "/prices": { body: (market) => <PricesPage market={market} /> },
   "/request-samples": { body: (market) => <RequestSamplesPage market={market} /> },
   "/certificates": { body: () => <CertificatesPage /> },

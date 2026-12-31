@@ -72,6 +72,7 @@ const COLUMNS = [
   ] },
   { title: "Recipes and training", links: [
     { label: "Recipes", href: "/recipes" },
+    { label: "Barista guide", href: "/barista-guide" },
     { label: "Menu builder", href: "/my-menu" },
     { label: "Recipe kits", href: "/menu-kits" },
     { label: "Calculators", href: "/resources/tools" },

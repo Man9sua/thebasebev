@@ -1,0 +1,39 @@
+/* Black on white, red only for the dose: the one number a barista looks for. */
+.page { padding: 0 var(--ds-page-pad) var(--ds-section); color: var(--ds-ink); background: var(--ds-white); }
+.top { display: grid; gap: 14px; padding: 56px 0 8px; }
+.top h1 { margin: 0; font-size: var(--ds-h1); font-weight: 700; line-height: 1.06; }
+.top p { max-width: 46rem; margin: 0; font-size: var(--ds-lead); line-height: 1.5; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 6px; font-size: var(--ds-small); }
+.jump a { color: var(--ds-ink); text-decoration: underline; text-underline-offset: 4px; }
+.section { padding-top: var(--ds-section); scroll-margin-top: 96px; }
+.section h2 { margin: 0; font-size: var(--ds-h2); font-weight: 700; line-height: 1.15; }
+.rule { margin: 8px 0 20px; font-size: var(--ds-text); line-height: 1.5; }
+.table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--ds-text); }
+.table thead th { padding: 0 14px 10px; font-size: var(--ds-micro); font-weight: 700; letter-spacing: 0.08em; text-align: left; text-transform: uppercase; }
+.table tbody tr:not(.group) > * { padding: 10px 14px; text-align: left; vertical-align: middle; font-weight: 400; }
+.table tbody tr:not(.group):nth-child(odd) > * { background: #f2f2f2; }
+.table tbody tr > :first-child { border-radius: 8px 0 0 8px; }
+.table tbody tr > :last-child { border-radius: 0 8px 8px 0; }
+.table tbody th[scope="row"] { font-weight: 600; }
+.table tbody th a { color: var(--ds-ink); text-decoration: none; }
+.table tbody th a:hover, .table tbody th a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.table tbody tr:target > * { outline: 2px solid var(--ds-ink); outline-offset: -2px; }
+.group th { padding: 22px 14px 8px; font-size: var(--ds-text); font-weight: 700; text-align: left; }
+.dose { color: var(--ds-red); font-size: var(--ds-h3); font-weight: 800; white-space: nowrap; }
+.method { font-size: var(--ds-caption); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.notes { display: grid; gap: 8px; margin-top: 16px; font-size: var(--ds-small); line-height: 1.5; }
+.notes p { max-width: 52rem; margin: 0; }
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin: 0; }
+
+/* Phones: each drink becomes a short block of label and value, no sideways scrolling. */
+@media (max-width: 767px) {
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table, .table tbody, .table tr, .table th, .table td { display: block; width: 100%; box-sizing: border-box; }
+  .table tbody tr:not(.group) { margin-bottom: 8px; padding: 10px 14px; border-radius: 12px; background: #f2f2f2; }
+  .table tbody tr:not(.group) > * { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; background: none !important; border-radius: 0 !important; text-align: right; }
+  .table tbody tr:not(.group) > *::before { content: attr(data-label); flex: none; font-size: var(--ds-caption); font-weight: 700; letter-spacing: 0.06em; text-align: left; text-transform: uppercase; }
+  .table tbody th[scope="row"] { font-size: var(--ds-h3); }
+  .table tbody th[scope="row"]::before { display: none; }
+  .table tbody tr > :empty { display: none; }
+  .group th { padding: 18px 0 8px; }
+}
