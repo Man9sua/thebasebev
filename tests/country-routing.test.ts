@@ -14,6 +14,7 @@ import { toTildaLeadPayload } from "../src/lib/lead-forms";
 import { CONTENT_SECURITY_POLICY_REPORT_ONLY } from "../src/lib/content-security-policy";
 import retiredRedirects from "../src/data/legacy-route-redirects.json";
 import publicRoutes from "../src/data/public-route-paths.json";
+import blogContent from "../src/data/blog-content.json";
 import legacyPostRedirects from "../src/data/legacy-post-redirects.json";
 import blogRecipeRedirects from "../src/data/blog-recipe-redirects.json";
 import * as oldAddresses from "../src/lib/old-addresses";
@@ -439,6 +440,9 @@ test("addresses Search Console reported as missing redirect to a page that exist
     ["/ar/tpost/sggmikgz71-salep/", "/ae/glossary/salep"],
     ["/tpost/75ti7drm51-raf-coffee-is-ready-to-go-global-its-rec-0", "/ae/blog/raf-coffees-recipe-isnt-ready-to-travel"],
     ["/tpost/9n8pjd70g1-cold-foam-went-mainstream-the-labor-mode", "/ae/blog/cold-foam-went-viral-labor-didnt-keep-up"],
+    // Written after the move to /blog, never published under /tpost, still one step from the article.
+    ["/tpost/tb9e1116a1-karak-tea-recipe", "/ae/blog/karak-tea-recipe"],
+    ["/ae/tpost/tb864dbf26-what-is-matcha", "/ae/blog/what-is-matcha"],
     ["/main/tproduct/293702296702-iced-tea", "/ae/iced-tea"],
     ["/catalog/tproduct/820108570782-vending/", "/ae/vending"],
     ["/ar/chocolate/", "/ae/ar/chocolate"],
@@ -532,5 +536,15 @@ test("an address of the old site without a country answers with one redirect, ne
     const response = await worker.fetch(new Request(`https://thebasebev.com${from}`), environment, {});
     assert.equal(response.status, 301, from);
     assert.equal(response.headers.get("location"), `https://thebasebev.com${to}`, from);
+  }
+});
+
+test("every article we store under /tpost answers there with one redirect to its public address", async () => {
+  const worker = workerForTest();
+  const environment: WorkerEnvironment = { APP_ENV: "staging", ASSETS: { async fetch() { throw new Error("an old address must not be served as a page"); } } };
+  for (const { path } of blogContent.posts) {
+    const response = await worker.fetch(new Request(`https://www.thebasebev.com${path}`), environment, {});
+    assert.equal(response.status, 301, path);
+    assert.match(response.headers.get("location") ?? "", /^https:\/\/thebasebev\.com\/ae\/(?:blog|recipes)\//, path);
   }
 });
