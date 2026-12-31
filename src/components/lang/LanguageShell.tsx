@@ -7,6 +7,7 @@ import { BrandMarkStacked } from "@/components/site/BrandMarkStacked";
 import { BrandMarkVertical } from "@/components/site/BrandMarkVertical";
 import { FooterContacts } from "@/components/site/FooterContacts";
 import { MarketSwitcher } from "@/components/site/MarketSwitcher";
+import { GlobeSwitcher } from "@/components/site/GlobeSwitcher";
 import { PaymentMethods } from "@/components/site/PaymentMethods";
 import footer from "@/components/site/SiteFooter.module.css";
 import { SiteLink } from "@/components/site/SiteLink";
@@ -17,7 +18,6 @@ import { translator, type TranslatedLanguage } from "@/i18n/translate";
 import { COMPANY } from "@/lib/site-config";
 import { DocumentLanguage } from "./DocumentLanguage";
 import { LanguageCart } from "./LanguageCart";
-import { LanguageLinks } from "./LanguageLinks";
 import { LanguageSelect } from "./LanguageSelect";
 import styles from "./LanguageShell.module.css";
 
@@ -50,13 +50,13 @@ export function LanguageShell({ lang, route, children }: { lang: TranslatedLangu
         <SiteLink href={t.href("/")} className={styles.logo} aria-label="The Base"><BrandMarkVertical /></SiteLink>
         <nav className={styles.nav} aria-label={t("Menu")} data-not-a-button>{links}</nav>
         <div className={styles.actions}>
-          <LanguageSelect className={styles.languages} label={t("Language")} />
+          <GlobeSwitcher className={styles.languages} countryLabel={t("Country")} languageLabel={t("Language")} />
           <LanguageCart label={t("Cart")} />
           <details className={styles.menu}>
             <summary aria-label={t("Menu")}><span /><span /><span /></summary>
             <div>
               <nav aria-label={t("Menu")} data-not-a-button>{links}</nav>
-              <LanguageLinks label={t("Language")} />
+              <GlobeSwitcher variant="row" countryLabel={t("Country")} languageLabel={t("Language")} />
             </div>
           </details>
         </div>
