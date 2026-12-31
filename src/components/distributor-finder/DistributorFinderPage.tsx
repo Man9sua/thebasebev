@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { DISTRIBUTOR_GROUPS, DISTRIBUTOR_MARKETS } from "@/data/distributor-markets";
+import { COUNTRY_SUPPLY, supplyRoute } from "@/data/country-supply";
 import { COMPANY, SHOP_URL } from "@/lib/site-config";
 import { countryCodeFromPath, countryPath } from "@/lib/country-paths";
 import styles from "./DistributorFinderPage.module.css";
@@ -125,6 +126,10 @@ export function DistributorFinderPage() {
             <h2 id="finder-not-listed">Not on the list?</h2>
             <p>We supply direct from the UAE to any country. Tell us your market and volume.</p>
             <SiteLink href="/contacts" className={`${styles.pill} ${styles.black}`}>Contact the UAE team</SiteLink>
+            {/* What each border asks for, country by country. */}
+            <p>Import rules and labels: {COUNTRY_SUPPLY.map((country, index) => (
+              <span key={country.slug}>{index > 0 && ", "}<SiteLink href={supplyRoute(country.slug)} className="ds-link">{country.name}</SiteLink></span>
+            ))}.</p>
           </section>
           <section className={styles.supportCard} aria-labelledby="finder-apply">
             <h2 id="finder-apply">Become a distributor</h2>
