@@ -9,7 +9,7 @@ import { resolveBlogHref, type BlogBlock, type BlogInline, type BlogPost } from 
 import { blogLook } from "@/data/blog-look";
 import { blogProductCard } from "@/data/blog-products";
 import { LEGACY_BLOG_PRODUCTS } from "@/data/blog-legacy-products";
-import { articleProduct, catalogueLinks } from "@/data/reading-links";
+import { articleProduct, articleTerm, catalogueLinks } from "@/data/reading-links";
 import { BlogArt } from "./BlogArt";
 import { BlogProductCard } from "./BlogProductCard";
 import { BlogShare, BlogStickySamples } from "./BlogArticleClient";
@@ -279,6 +279,7 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
   const recipes = body.flatMap((block, index) => (block.type === "recipe" ? [{ block, index }] : []));
   // Recipe posts stay in the blog; they link to the matching line in the Recipes section.
   const powder = articleProduct(post.title);
+  const term = articleTerm(post.title);
   const recipeLines = RECIPE_LINES.filter((line) => productRefs.some((ref) => ref.slug === line.slug));
   // An article about supply, rules or costs names no product. It still leads to the catalogue.
   const catalogue = !powder && recipeLines.length === 0 && products.length === 0 ? catalogueLinks(post.path) : [];
@@ -348,8 +349,9 @@ export function BlogArticlePage({ post, relatedPosts }: { post: BlogPost; relate
                 {catalogue.map((line) => <Link key={line.href} href={line.href} prefetch={false}>{line.label}</Link>)}
               </p>
             )}
-            {(recipeLines.length > 0 || powder) && (
+            {(recipeLines.length > 0 || powder || term) && (
               <p className={styles.recipeLinks}>
+                {term && <Link href={term.href} prefetch={false}>{term.label}</Link>}
                 {powder && <Link href={powder.href} prefetch={false}>{powder.label}</Link>}
                 {recipeLines.map((line) => <Link key={line.slug} href={line.path} prefetch={false}>More {line.name} drink recipes</Link>)}
               </p>

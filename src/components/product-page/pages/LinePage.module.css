@@ -196,14 +196,14 @@ html :global(.tbb) .questions h2, html :global(.tbb) .about h2 { font-weight: 70
   .plaque dt { font-size: var(--ds-small); }
 }
 
-.guide table { width: 100%; margin-top: 28px; border-collapse: collapse; font-size: var(--ds-text); line-height: 1.45; text-align: start; }
-.guide :is(th, td) { width: 38%; padding: 16px 24px 16px 0; border: 0; border-bottom: 1px solid #d9d3cd; text-align: start; vertical-align: top; font-weight: 400; }
+.guide table { width: 100%; table-layout: fixed; margin-top: 28px; border-collapse: collapse; font-size: var(--ds-text); line-height: 1.45; text-align: start; }
+.guide :is(th, td) { padding-block: 16px; padding-inline: 0 24px; border: 0; border-bottom: 1px solid #d9d3cd; text-align: start; vertical-align: top; font-weight: 400; }
 .guide :is(thead td, tbody th) { width: 24%; }
 .guide thead th { font-size: var(--ds-lead); font-weight: 700; }
 .guide thead a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
 .guide tbody th { font-weight: 600; }
 @media (max-width: 599px) {
-  .guide :is(th, td) { padding: 12px 12px 12px 0; }
+  .guide :is(th, td) { padding-block: 12px; padding-inline: 0 12px; }
   .guide thead th { font-size: var(--ds-text); }
 }
 html :global(.tbb) .wide { max-width: min(100%, 54ch); font-size: var(--ds-lead); }

@@ -8,6 +8,7 @@ import { ProductAbout } from "@/components/site/ProductAbout";
 import { SiteLink } from "@/components/site/SiteLink";
 import { SITE_FACTS } from "@/content/site-facts";
 import { LINE_SEARCH, type LineSearch } from "@/data/line-search";
+import { LINE_SEARCH_AR } from "@/data/line-search-ar";
 import { saudiLine } from "@/data/saudi-search";
 import { marketContacts } from "@/lib/market-contacts";
 import { CLIENT_LOGOS, CLIENT_REVIEW, LINE_PAGES, type StepPicture } from "@/data/line-pages";
@@ -154,7 +155,7 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
   const t = translator(lang);
   const line = product.slug;
   const name = t(product.name);
-  const search = lang === "en" ? LINE_SEARCH[line] : undefined;
+  const search = lang === "en" ? LINE_SEARCH[line] : lang === "ar" ? LINE_SEARCH_AR[line] : undefined;
   const saudi = saudiLine(market, line);
   const view = lineView(line, t);
   const { data, pack, noun, portion, groups, cupsIn, cupPrice } = view;
@@ -168,7 +169,7 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
   const perCup = headline && cupPrice(headline);
   const restCount = groups.reduce((sum, group) => sum + group.pages.length, 0);
   // The flavour count already names the flavours priced on request.
-  const onRequestSaid = Boolean(search && options.length > 1 && restCount > 0);
+  const onRequestSaid = Boolean(search && lang === "en" && options.length > 1 && restCount > 0);
 
   return (
     <main id="main" className={cx(styles.page, data.dark && styles.onDark)} style={{ "--deep": data.deep, "--glow": data.glow } as CSSProperties}>
@@ -236,7 +237,7 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
 
       <section id="flavours" className={styles.section} aria-labelledby="flavours-title">
         <h2 id="flavours-title" className={styles.title}>{search?.flavours ?? t("Choose a flavour")}</h2>
-        <p className={styles.sub}>{saudi ? "The distributor in Riyadh gives the price and confirms the stock." : data.onRequest ? t("Choose a flavour and ask for the price. We reply with the price, the stock and the delivery day.") : search && options.length > 1 && restCount > 0 ? `${options.length + restCount} flavours. ${options.length} are in the online shop, the other ${restCount} are priced on request.` : options.length === 0 ? t("Order on WhatsApp. We confirm the stock and the delivery day.") : options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{options.length > 0 && groups.length > 0 && !onRequestSaid && ` ${t("Ask us for a price on the rest.")}`}</p>
+        <p className={styles.sub}>{saudi ? "The distributor in Riyadh gives the price and confirms the stock." : data.onRequest ? t("Choose a flavour and ask for the price. We reply with the price, the stock and the delivery day.") : onRequestSaid ? `${options.length + restCount} flavours. ${options.length} are in the online shop, the other ${restCount} are priced on request.` : options.length === 0 ? t("Order on WhatsApp. We confirm the stock and the delivery day.") : options.length === 1 ? t("One flavour is ready to order now.") : t("{n} flavours are ready to order now.", { n: count(options.length) })}{options.length > 0 && groups.length > 0 && !onRequestSaid && ` ${t("Ask us for a price on the rest.")}`}</p>
         {lang === "en" && !saudi && options.length >= 4 && (() => {
           const wanted = STARTERS[line];
           const picks = (wanted ? wanted.map((word) => options.find((option) => shortName(option.flavour).toLowerCase() === word.toLowerCase()) ?? options.find((option) => shortName(option.flavour).toLowerCase().includes(word.toLowerCase()))).filter(Boolean) : options.slice(0, 2)).slice(0, 2) as typeof options;
@@ -330,7 +331,7 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
       </section>
 
       {search && (
-        <section className={cx(styles.section, styles.reads)} aria-label="More about the drink">
+        <section className={cx(styles.section, styles.reads)} aria-label={lang === "en" ? "More about the drink" : name}>
           {search.blocks.map((block) => (
             <div key={block.title}>
               <h2 className={styles.title}>{block.title}</h2>
