@@ -23,10 +23,9 @@ function ArticleCard({ post, featured = false }: { post: Omit<BlogPost, "topic">
     <SiteLink className={`${styles.article} ${featured ? styles.featured : ""}`} href={post.path}>
       {post.cover && <Image className={styles.image} src={post.cover.src} alt={post.title} width={1440} height={900} sizes={featured ? "(max-width: 767px) 90vw, 48vw" : "(max-width: 767px) 90vw, 43vw"} priority={featured} />}
       <div className={styles.articleBody}>
-        <div className={styles.meta}><span>{post.topic}</span><time dateTime={post.published}>{displayDate(post.published)}</time></div>
+        <div className={styles.meta}><span>{post.topic}</span><time dateTime={post.published}>{displayDate(post.published)}</time><span className={styles.readTime}>{`${post.readingMinutes} min`}</span></div>
         <h2>{post.title}</h2>
         <p>{post.excerpt}</p>
-        <span className={styles.readTime}><span className={styles.readMark} aria-hidden="true" />{post.readingMinutes} min<span className={styles.readKind}>Article</span></span>
       </div>
     </SiteLink>
   );
