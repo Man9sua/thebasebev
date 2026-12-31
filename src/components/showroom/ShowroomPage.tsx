@@ -148,7 +148,7 @@ export function ShowroomPage({ cupPrice }: { cupPrice: string | null }) {
           <p>{SITE_FACTS.showroom.hoursSentence}. Closed on Sunday.</p>
           <a className="ds-btn-secondary ds-btn-sm" href={SITE_FACTS.showroom.directions} target="_blank" rel="noopener">Get directions</a>
         </div>
-        {/* Our own map: roads only, the showroom in red. A tap opens Google Maps for directions. */}
+        {/* Live map in grey with our pin: drag and zoom. Until it loads, our drawn map; a tap on the pin opens Google Maps. */}
         <div className={styles.map}>
           <ShowroomMap href={SITE_FACTS.showroom.directions} />
         </div>
