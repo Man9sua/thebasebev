@@ -1,7 +1,7 @@
 // What Search Console showed in December 2026: a glossary term that people open for a recipe, not for a definition.
 // The term keeps its text from the content file. The recipe, the links and the search snippet live here.
 type Link = readonly [href: string, label: string];
-type GlossaryExtra = {
+export type GlossaryExtra = {
   title: string;
   description: string;
   /** Answer-first lead in place of the old excerpt: the reply a searcher reads in the first two lines. */
@@ -309,14 +309,6 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
       { q: "Why does landed cost matter for a café?", a: "A cheaper imported product can cost more per cup after freight and duty than one made in the same country." },
     ],
   },
-  cif: {
-    title: "CIF Meaning in Shipping: Cost, Insurance, Freight | The Base",
-    description: "CIF means cost, insurance and freight: the seller pays goods, sea freight and insurance to the buyer's port. The buyer pays unloading, duty and delivery.",
-    questions: [
-      { q: "What is the difference between CIF and FOB?", a: "With FOB the buyer pays freight and insurance from the seller's port. With CIF the seller pays them to the buyer's port." },
-      { q: "When does the risk pass to the buyer under CIF?", a: "When the goods are loaded on the ship at the port of origin, even though the seller paid the freight." },
-    ],
-  },
   hygroscopicity: {
     title: "What Is Hygroscopicity? Why Powders Absorb Water | The Base",
     description: "Hygroscopicity is how strongly a powder pulls water from the air. Sugar and milk powders are hygroscopic, so they clump in humid air unless sealed.",
@@ -521,14 +513,6 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
       { q: "Why are drink powders sold in doypacks?", a: "The pouch reseals after each dose, keeps moisture out and takes little space on the bar shelf." },
     ],
   },
-  moq: {
-    title: "MOQ Meaning: Minimum Order Quantity Explained | The Base",
-    description: "MOQ means minimum order quantity: the smallest order a supplier accepts for one product. At The Base catalogue products are sold from one pack.",
-    questions: [
-      { q: "Why do suppliers set an MOQ?", a: "A production run, a print run of labels or a container has a fixed cost. Below a certain volume each unit costs too much to make." },
-      { q: "What is the MOQ for private label at The Base?", a: "It depends on the pack: from 300 doypacks a flavour (about 150 kg in 500 g packs), 20,000 sachets, 500 to 3,000 tins or 100 kg of sticks. The same for a catalogue product and a new recipe." },
-    ],
-  },
   exw: {
     title: "EXW Meaning: Ex Works Shipping Term Explained | The Base",
     description: "EXW, ex works, means the buyer collects the goods at the seller's door and pays all that follows: loading, freight, insurance, export and import clearance.",
@@ -587,6 +571,73 @@ export const GLOSSARY_EXTRAS: Readonly<Record<string, GlossaryExtra>> = {
     description: "A stabilizer keeps a drink smooth: it stops foam collapsing, solids settling and fat separating. Common ones are guar gum, xanthan and carrageenan.",
     questions: [
       { q: "Why do drink powders contain stabilizers?", a: "So the foam holds, the drink does not separate in the cup and the body stays the same from the first sip to the last." },
+    ],
+  },
+  // Semrush, 31 Dec 2026: supply terms searched as questions (what is cif 260/mo, hsn code 260, coa meaning 260, what is moq 170, food danger zone 170).
+  cif: {
+    title: "What Is CIF? Cost, Insurance and Freight Explained | The Base",
+    description: "CIF means Cost, Insurance and Freight: the seller pays the goods, sea freight and insurance to the destination port; the buyer pays import duty and onward transport.",
+    answer: "CIF, Cost, Insurance and Freight, is an Incoterm for sea shipments: the price includes the goods, the freight to the named destination port and the insurance for the voyage. Risk passes to the buyer when the goods are on board at the port of departure; the buyer clears import, pays duty and VAT and moves the container from the port.",
+    links: [["/blog/incoterms-drink-premix-orders-exw-fob-cif", "Incoterms for drink premix orders: EXW, FCA, FOB, CIF or DAP"], ["/distributors", "Drink ingredients for distributors"], ["/glossary/landed-cost", "Landed cost"]],
+    questions: [
+      { q: "What does CIF value mean?", a: "The CIF value is the goods plus freight plus insurance up to the destination port. Customs in many countries calculate import duty on it." },
+      { q: "What is the difference between CIF and FOB?", a: "Under FOB the buyer arranges and pays freight and insurance from the port of departure; under CIF the seller does, up to the destination port." },
+      { q: "Who pays import duty under CIF?", a: "The buyer. CIF ends at the destination port; duty, VAT and onward transport are the buyer's." },
+    ],
+  },
+  "hs-code": {
+    title: "What Is an HS Code? HSN Code Meaning for Food Imports | The Base",
+    description: "An HS code is the 6 digit customs classification of goods used worldwide; HSN code is India's name for it. Drink powders and tea mixes each have their own heading.",
+    answer: "An HS code (Harmonized System code) is the number customs uses to classify goods: six digits agreed worldwide, extended to 8 or 10 digits per country. HSN code is the Indian term for the same system. Every shipment of drink ingredients carries the HS code of each product on the invoice; it sets the duty rate and the documents required.",
+    links: [["/blog/incoterms-drink-premix-orders-exw-fob-cif", "Incoterms for drink premix orders"], ["/blog/drink-premix-supplier-documents-checklist", "Drink premix supplier documents checklist"], ["/distributors", "Drink ingredients for distributors"]],
+    questions: [
+      { q: "What is the HS code full form?", a: "Harmonized Commodity Description and Coding System, run by the World Customs Organization." },
+      { q: "Who assigns the HS code to a product?", a: "The exporter declares it on the invoice; customs can reclassify. A customs broker confirms the national extension." },
+      { q: "Is HSN the same as HS?", a: "HSN is India's name (Harmonized System of Nomenclature) for the same codes, with 8 digits." },
+    ],
+  },
+  moq: {
+    title: "What Is MOQ? Minimum Order Quantity for Drink Bases | The Base",
+    description: "MOQ, minimum order quantity, is the smallest order a supplier accepts. Catalogue drink bases are ordered from one pack; a minimum applies to products in the client's own pack.",
+    answer: "MOQ, minimum order quantity, is the smallest quantity a supplier will produce or sell per order. For The Base, catalogue products are ordered from one pack. A minimum applies only to products in the client's own pack or newly developed products, and it depends on the pack format: for example 300 doypacks per flavour (about 150 kg in 500 g doypacks); sachets, tins and sticks each have their own minimum.",
+    links: [["/blog/drink-premix-minimum-order-quantity-cafes", "Drink premix minimum order: what cafés should expect"], ["/private-labeling", "Private label drink powder"], ["/first-order", "How a first order works"]],
+    questions: [
+      { q: "Why do factories set a minimum order?", a: "A production run has a fixed cost: cleaning the line, printing the pack, mixing a batch. Below a certain quantity the run does not pay for itself." },
+      { q: "Is there a minimum for catalogue drink bases?", a: "Catalogue products are ordered from one pack. The minimum applies to custom packs and newly developed products." },
+      { q: "What is the MOQ for private label at The Base?", a: "It depends on the pack: from 300 doypacks a flavour (about 150 kg in 500 g packs), 20,000 sachets, 500 to 3,000 tins or 100 kg of sticks. The same for a catalogue product and a new recipe." },
+    ],
+  },
+  "danger-zone": {
+    title: "Food Danger Zone: What Is the Temperature Danger Zone | The Base",
+    description: "The food danger zone is 5 to 60 °C (41 to 140 °F), where bacteria multiply fastest. Keep cold food below 5 °C, hot food above 60 °C, and limit time between.",
+    answer: "The danger zone is the temperature range in which bacteria grow fastest in food: 5 to 60 °C (41 to 140 °F). Perishables such as milk, cream, purées and cooked pearls should spend as little time in it as possible: cold items held below 5 °C, hot items above 60 °C, and anything left in between for more than two hours discarded.",
+    links: [["/blog/batching-cafe-drinks-prep-hold-times", "Batching café drinks: prep and hold times"], ["/blog/cafe-bar-opening-closing-checklist", "Café bar opening and closing checklist"], ["/glossary/hold-time", "Hold time"]],
+    questions: [
+      { q: "What is the danger zone temperature range?", a: "5 to 60 °C, or 41 to 140 °F. Some authorities use 4 to 60 °C." },
+      { q: "How long can milk stay in the danger zone?", a: "Under two hours in total before it should be discarded; less in a hot kitchen." },
+      { q: "Do dry drink powders have a danger zone?", a: "Not until they meet liquid. Dry bases are stored ambient; the finished drink and any milk follow the rule." },
+    ],
+  },
+  "certificate-of-analysis": {
+    title: "COA Meaning: What a Certificate of Analysis Shows | The Base",
+    description: "A COA, certificate of analysis, is the lab report for one production lot: moisture, microbiology, heavy metals and other tests against the specification, signed by the quality lab.",
+    answer: "A certificate of analysis (COA) is the document a factory issues per production lot showing the test results for that lot: moisture, water activity, total plate count, yeasts and moulds, pathogens, heavy metals where relevant, and whether each result meets the product specification. Buyers, distributors and importing authorities ask for it with each shipment.",
+    links: [["/blog/drink-premix-supplier-documents-checklist", "Drink premix supplier documents checklist"], ["/certificates", "Our certificates"], ["/glossary/lot-number", "Lot number"]],
+    questions: [
+      { q: "What is the difference between a COA and a specification?", a: "The specification sets the limits for the product; the COA reports what one lot measured against them." },
+      { q: "Who issues a COA?", a: "The manufacturer's quality laboratory, or an external accredited lab for specific tests." },
+      { q: "Does every shipment need a COA?", a: "Most importers and chains require one per lot delivered; keep it with the invoice." },
+    ],
+  },
+  haccp: {
+    title: "HACCP Meaning: What HACCP Is in the Food Industry | The Base",
+    description: "HACCP is Hazard Analysis and Critical Control Points: a food safety system that finds the hazards in a process and controls them at set points with limits, monitoring and records.",
+    answer: "HACCP, Hazard Analysis and Critical Control Points, is the food safety method behind every certified factory and inspected kitchen: identify the biological, chemical and physical hazards in each step, set critical control points where they can be prevented (a cooking temperature, a metal detector, a sieve), define limits, monitor them, record them and act when a limit is missed.",
+    links: [["/blog/haccp-vs-iso-22000-drink-supplier", "HACCP vs ISO 22000: what café buyers should check"], ["/certificates", "Our certificates"], ["/glossary/iso-22000", "ISO 22000"]],
+    questions: [
+      { q: "What are the 7 principles of HACCP?", a: "Hazard analysis, critical control points, critical limits, monitoring, corrective actions, verification and record keeping." },
+      { q: "Is HACCP mandatory in the UAE?", a: "Food businesses must operate a food safety management system based on HACCP principles under the UAE and Dubai Municipality rules." },
+      { q: "Is HACCP a certificate?", a: "It is a system; third party bodies certify that a site runs it. ISO 22000 and BRCGS build on it." },
     ],
   },
 };

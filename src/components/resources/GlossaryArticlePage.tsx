@@ -12,6 +12,7 @@ import {
 } from "@/data/glossary";
 import { BLOG_AUTHOR } from "@/data/blog-author";
 import { GLOSSARY_EXTRAS } from "@/data/glossary-extras";
+import { GENERATED_GLOSSARY_EXTRAS } from "@/data/glossary-generated";
 import { glossaryProduct } from "@/data/reading-links";
 import { faqPage, jsonLd, ORGANIZATION_ID } from "@/lib/structured-data";
 import styles from "./GlossaryArticlePage.module.css";
@@ -72,14 +73,32 @@ function GlossaryParagraph({ content, term }: { content: GlossaryInline[]; term:
   );
 }
 
+// Ingredients lead to a tasting, bar technique to training, business terms to the pages for buyers.
+const NEXT_STEPS: Record<GlossaryEntry["category"], readonly (readonly [href: string, label: string])[]> = {
+  ingredients: [["/request-samples", "Get free samples for your café"]],
+  tech: [
+    ["/masterclasses", "Barista masterclasses on these drinks"],
+    ["/request-samples", "Get free samples for your café"],
+  ],
+  business: [
+    ["/for-coffee-shops", "Drink bases for coffee shops"],
+    ["/for-chains", "Menu development for chains"],
+    ["/resources/tools", "Drink cost calculator"],
+  ],
+};
+
 type GlossaryArticlePageProps = {
   entry: GlossaryEntry;
   relatedEntries: GlossaryEntry[];
 };
 
 export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePageProps) {
-  const product = glossaryProduct(entry.path);
-  const extra = GLOSSARY_EXTRAS[entry.path.split("/").at(-1) ?? ""];
+  const slug = entry.path.split("/").at(-1) ?? "";
+  const generated = GENERATED_GLOSSARY_EXTRAS[slug];
+  const extra = GLOSSARY_EXTRAS[slug] ?? generated;
+  const product = glossaryProduct(entry.path) ?? generated?.product ?? null;
+  // One way from a definition to the next step, by what the reader came for.
+  const nextSteps = NEXT_STEPS[entry.category].filter(([href]) => href !== product?.href);
 
   const url = publicUrl(entry.seo.canonical);
   // Who wrote the definition and when: the lab of the factory, with the date of the term.
@@ -131,8 +150,7 @@ export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePa
             ))
           )}
           {product && <p>From our factory in the UAE: <Link href={product.href} prefetch={false}>{product.label}</Link></p>}
-          {/* One way from a definition to a tasting, on every term. */}
-          {product?.href !== "/request-samples" && <p><Link href="/request-samples" prefetch={false}>Get free samples for your café</Link></p>}
+          <ul className={styles.reads}>{nextSteps.map(([href, label]) => <li key={href}><Link href={href} prefetch={false}>{label}</Link></li>)}</ul>
           {extra && (
             <>
               <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqPage(extra.questions) }} />
@@ -148,7 +166,7 @@ export function GlossaryArticlePage({ entry, relatedEntries }: GlossaryArticlePa
                   </div>
                 </>
               ) : <h2>Questions people ask</h2>}
-              {extra.links && <ul className={styles.reads}>{extra.links.map(([href, label]) => <li key={href}><Link href={href} prefetch={false}>{label}</Link></li>)}</ul>}
+              {extra.links && extra.links.length > 0 && <ul className={styles.reads}>{extra.links.map(([href, label]) => <li key={href}><Link href={href} prefetch={false}>{label}</Link></li>)}</ul>}
               {extra.questions.map(({ q, a }) => <Fragment key={q}><h3>{q}</h3><p>{a}</p></Fragment>)}
             </>
           )}

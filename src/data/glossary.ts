@@ -3,6 +3,7 @@ import { glossaryPublicPath, withPublicCanonical } from "@/lib/post-paths";
 import { BLOG_POSTS, resolveBlogPath } from "@/data/blog";
 import { seoDescription, seoTitle } from "@/lib/seo-text";
 import { GLOSSARY_EXTRAS } from "./glossary-extras";
+import { GENERATED_GLOSSARY_EXTRAS } from "./glossary-generated";
 
 import { categoryLabel, type GlossaryCategory } from "@/lib/glossary-labels";
 
@@ -34,6 +35,9 @@ export type GlossaryEntry = {
   sourceStatus: number;
   sourceRobots: string;
   sourceTextHash: string;
+  /** The Semrush keyword a generated term answers, and its UAE searches a month. */
+  keyword?: string;
+  volume?: number;
   seo: {
     title: string;
     sourceTitle?: string;
@@ -49,7 +53,8 @@ const plainText = (value: string | undefined) => (value ?? "").replace(/<[^>]*>/
 
 const entries = (glossaryContent.entries as GlossaryEntry[]).map((entry) => {
   const path = glossaryPublicPath(entry.path);
-  const extra = GLOSSARY_EXTRAS[path.split("/").at(-1) ?? ""];
+  const slug = path.split("/").at(-1) ?? "";
+  const extra = GLOSSARY_EXTRAS[slug] ?? GENERATED_GLOSSARY_EXTRAS[slug];
   return {
     ...entry,
     legacyPath: entry.path,
@@ -142,11 +147,21 @@ export function glossaryReference(text: string, term?: string): GlossaryReferenc
   return { lead, items: [{ text: rest, href }] };
 }
 
+const ENTRY_BY_SLUG = new Map(entries.map((entry) => [entry.path.split("/").at(-1) ?? "", entry]));
+
+// A generated term names its related terms; the rest get the newest terms of their category.
 export function getRelatedGlossaryEntries(entry: GlossaryEntry, limit = 3) {
   if (limit <= 0) return [];
-  return entries
-    .filter((candidate) => candidate.uid !== entry.uid && candidate.category === entry.category)
-    .slice(0, limit);
+  const slug = entry.path.split("/").at(-1) ?? "";
+  const named: GlossaryEntry[] = [];
+  for (const related of GENERATED_GLOSSARY_EXTRAS[slug]?.related ?? []) {
+    const found = ENTRY_BY_SLUG.get(related);
+    if (found && found.uid !== entry.uid) named.push(found);
+  }
+  const sameCategory = entries.filter(
+    (candidate) => candidate.uid !== entry.uid && candidate.category === entry.category && !named.includes(candidate),
+  );
+  return [...named, ...sameCategory].slice(0, limit);
 }
 
 // What the glossary list needs on the client: no bodies, a short search text.
@@ -160,5 +175,5 @@ export const GLOSSARY_CARDS: readonly GlossaryCard[] = entries.map((entry) => ({
   published: entry.published,
   excerpt: entry.excerpt,
   contentStatus: entry.contentStatus,
-  searchText: [entry.title, entry.excerpt, categoryLabel(entry.category), entry.bodyText.slice(0, 600)].join(" ").toLocaleLowerCase("en"),
+  searchText: [entry.title, entry.excerpt, categoryLabel(entry.category), entry.bodyText.slice(0, 300)].join(" ").toLocaleLowerCase("en"),
 }));
