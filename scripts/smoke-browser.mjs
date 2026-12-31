@@ -511,7 +511,7 @@ try {
     "contacts: canonical was changed after hydration",
   );
 
-  await checkDistributorFinder(page, "desktop", "Saudi Arabia", "SA");
+  await checkDistributorFinder(page, "desktop", "Egypt", "EG");
 
   await desktop.close();
   console.log("Browser smoke phase passed: desktop interactions");
@@ -559,7 +559,7 @@ try {
     await mobileMenu.getByRole("link", { name: "Find your distributor", exact: true }).isVisible(),
     "mobile: menu lacks the distributor finder button",
   );
-  await checkDistributorFinder(mobilePage, "mobile", "Kyrgyzstan", "KG");
+  await checkDistributorFinder(mobilePage, "mobile", "Türkiye", "TR");
   await mobile.close();
   console.log("Browser smoke phase passed: mobile interactions");
 
