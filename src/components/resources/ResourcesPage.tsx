@@ -53,6 +53,8 @@ export function ResourcesPage() {
         </section>
         <nav className={styles.resources} aria-label="More resources">
           <SiteLink href="/recipes"><h2>Drink recipes</h2><span>Café recipes with exact doses, filtered by line and temperature</span></SiteLink>
+          <SiteLink href="/barista-guide"><h2>Barista guide</h2><span>Grams of base, ml of milk and method for every drink</span></SiteLink>
+          <SiteLink href="/my-menu"><h2>Recipe cards</h2><span>Pick your drinks and print the cards for your bar</span></SiteLink>
           <SiteLink href="/resources/glossary"><h2>Glossary</h2><span>Beverage ingredients and operations</span></SiteLink>
           <SiteLink href="/resources/tools"><h2>Drink cost calculator</h2><span>Cost, price and profit of one drink</span></SiteLink>
           <SiteLink href="/menu-check"><h2>Menu check</h2><span>Which drinks to push, reprice or replace</span></SiteLink>

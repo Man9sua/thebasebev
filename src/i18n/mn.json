@@ -1216,7 +1216,10 @@
   "Are these tea bags?": "Энэ цайны уут уу?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Үгүй. Энэ нь 1 г-ын саше дахь уусдаг цай: ус хийж хутгахад болно, чанах ч, хаях ч зүйлгүй. Нэг саше нэг цайны уутыг орлоно.",
   "Recipes and training": "Жор ба сургалт",
-  "Services": "Үйлчилгээ"
+  "Services": "Үйлчилгээ",
+  "Doses for hot, iced and blended drinks": "Халуун, хүйтэн, блендэрийн ундааны тун",
+  "Print recipe cards for your team": "Багтаа зориулж жорын карт хэвлэх",
+  "Barista guide": "Баристагийн гарын авлага"
  },
  "flavours": {
   "Classic": "Сонгодог",

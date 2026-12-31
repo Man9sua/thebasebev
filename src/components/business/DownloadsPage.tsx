@@ -20,7 +20,7 @@ export function DownloadsPage() {
       <section className={`${shared.section} ${styles.main}`} aria-label="Main files">
         <div className={`${base.cards} ${styles.files}`}>
           <article><h2>Product catalogue</h2><p>All products you can order now: flavours, codes, packs and cups from one pack.</p><a href={CATALOGUE_FILE} download className={`${base.act} ${base.dark}`}>Download, PDF, 1 MB</a></article>
-          <article><h2>Barista guide</h2><p>Preparation, doses and flavour pairing for the people behind the bar.</p><a href="/files/barista-guide.pdf" download className={`${base.act} ${base.light}`}>Download, PDF, 4 MB</a></article>
+          <article><h2>Barista guide</h2><p>Doses and methods for every drink, plus flavour pairing. Look it up on the page or print a sheet for each station.</p><SiteLink href="/barista-guide" className={`${base.act} ${base.light}`}>Open the guide</SiteLink></article>
           <article><h2>Bar recipe cards</h2><p>{MENU_DRINKS.length} drinks, one card each: cup, amounts and method. Print it for the station.</p><a href="/files/the-base-bar-recipe-cards.pdf" download className={`${base.act} ${base.light}`}>Download, PDF, 75 KB</a></article>
           <article><h2>Certificates</h2><p>Numbers, issuers and dates of our ISO 22000, HACCP and Halal certificates. We send PDF copies for your country.</p><SiteLink href="/certificates" className={`${base.act} ${base.light}`}>See the certificates</SiteLink></article>
         </div>

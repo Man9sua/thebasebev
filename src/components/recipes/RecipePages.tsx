@@ -157,6 +157,8 @@ export function RecipePage({ recipe }: { recipe: Recipe }) {
         <section className={styles.block}>
           <h2>Method</h2>
           <ol className={styles.steps}>{recipe.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+          <p className={styles.allLink}><SiteLink href="/barista-guide">Standard doses for every base</SiteLink></p>
+          <p className={styles.allLink}><SiteLink href="/my-menu">Print this drink as a recipe card for your team</SiteLink></p>
         </section>
 
         {recipe.productPages.length > 0 && (

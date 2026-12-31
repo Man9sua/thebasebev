@@ -1216,7 +1216,10 @@
   "Are these tea bags?": "Bu choy paketlarimi?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Yo‘q. Bu 1 g li sashedagi eruvchan choy: suv quying va aralashtiring, damlash ham, tashlanadigan narsa ham yo‘q. Bitta sashe bitta choy paketining o‘rnini bosadi.",
   "Recipes and training": "Retseptlar va oʻqitish",
-  "Services": "Xizmatlar"
+  "Services": "Xizmatlar",
+  "Doses for hot, iced and blended drinks": "Issiq, muzli va blenderli ichimliklar uchun dozalar",
+  "Print recipe cards for your team": "Jamoangiz uchun retsept kartalarini chop eting",
+  "Barista guide": "Barista qoʻllanmasi"
  },
  "flavours": {
   "Classic": "Klassik",

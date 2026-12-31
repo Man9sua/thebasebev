@@ -1216,7 +1216,10 @@
   "Are these tea bags?": "Бул чай пакеттериби?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Жок. Бул 1 г сашедеги эрүүчү чай: суу куюп аралаштырыңыз, демдөө да, ыргыта турган калдык да жок. Бир саше бир чай пакетинин ордун басат.",
   "Recipes and training": "Рецепттер жана окутуу",
-  "Services": "Кызматтар"
+  "Services": "Кызматтар",
+  "Doses for hot, iced and blended drinks": "Ысык, муздак жана блендердеги суусундуктардын өлчөмдөрү",
+  "Print recipe cards for your team": "Командаңыз үчүн рецепт карталарын басып чыгарыңыз",
+  "Barista guide": "Бариста колдонмосу"
  },
  "flavours": {
   "Classic": "Классикалык",

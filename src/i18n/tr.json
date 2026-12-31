@@ -1216,7 +1216,10 @@
   "Are these tea bags?": "Bunlar poşet çay mı?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Hayır. 1 g'lık saşelerde hazır çay tozudur: su ekleyip karıştırın, demlenecek ya da atılacak bir şey yok. Bir saşe bir poşet çayın işini görür.",
   "Recipes and training": "Tarifler ve eğitim",
-  "Services": "Hizmetler"
+  "Services": "Hizmetler",
+  "Doses for hot, iced and blended drinks": "Sıcak, buzlu ve blender içecekleri için dozlar",
+  "Print recipe cards for your team": "Ekibin için tarif kartlarını yazdır",
+  "Barista guide": "Barista rehberi"
  },
  "flavours": {
   "Classic": "Klasik",

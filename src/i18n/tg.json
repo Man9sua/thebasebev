@@ -1216,7 +1216,10 @@
   "Are these tea bags?": "Ин халтачаҳои чой ҳастанд?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Не. Ин чойи зудҳалшаванда дар саше 1 г аст: об резед ва омехта кунед, дам кардан ва партовро нест. Як саше ҷои як халтачаи чойро мегирад.",
   "Recipes and training": "Дастурпухтҳо ва омӯзиш",
-  "Services": "Хизматҳо"
+  "Services": "Хизматҳо",
+  "Doses for hot, iced and blended drinks": "Миқдор барои нӯшокиҳои гарм, хунук ва блендерӣ",
+  "Print recipe cards for your team": "Кортҳои дастурпухтро барои дастаатон чоп кунед",
+  "Barista guide": "Дастури бариста"
  },
  "flavours": {
   "Classic": "Классикӣ",

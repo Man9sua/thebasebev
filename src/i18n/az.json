@@ -1216,7 +1216,10 @@
   "Are these tea bags?": "Bunlar çay paketləridir?",
   "No. It is instant tea powder in 1 g sachets: pour water and stir, with nothing to steep or throw away. One sachet does the job of one tea bag.": "Xeyr. Bu 1 q-lıq saşedə həll olan çaydır: su töküb qarışdırın, dəmləmək də, atılası şey də yoxdur. Bir saşe bir çay paketini əvəz edir.",
   "Recipes and training": "Reseptlər və təlim",
-  "Services": "Xidmətlər"
+  "Services": "Xidmətlər",
+  "Doses for hot, iced and blended drinks": "İsti, buzlu və blenderdə hazırlanan içkilər üçün dozalar",
+  "Print recipe cards for your team": "Komandanız üçün resept kartlarını çap edin",
+  "Barista guide": "Barista bələdçisi"
  },
  "flavours": {
   "Classic": "Klassik",
