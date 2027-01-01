@@ -324,7 +324,17 @@ export function ToolsPage() {
                 <strong className={styles.lineValue}>{aed(result.forProfit)}</strong>
               </div>
             </div>
-            <div className={styles.block}>
+            <div className={styles.finish}>
+              <button type="button" className={styles.download} onClick={printSummary} data-calculator-print data-not-a-button>
+                {T.dl}
+              </button>
+              <a href={whatsAppHref(message)} target="_blank" rel="noopener noreferrer" className={styles.textLink} data-track="whatsapp">{T.send}</a>
+            </div>
+          </section>
+
+          {/* The month stands under the ingredients: with it the results were twice as long as the left column and left a hole there. */}
+          <section className={styles.month} aria-label="A month">
+            <div className={styles.stack10}>
               <div className={styles.spreadCenter}>
                 <label className={styles.panelLabel} htmlFor={`${uid}-perday`}>
                   {T.perDay}
@@ -361,12 +371,6 @@ export function ToolsPage() {
                 </div>
               </div>
             )}
-            <div className={styles.finish}>
-              <button type="button" className={styles.download} onClick={printSummary} data-calculator-print data-not-a-button>
-                {T.dl}
-              </button>
-              <a href={whatsAppHref(message)} target="_blank" rel="noopener noreferrer" className={styles.textLink} data-track="whatsapp">{T.send}</a>
-            </div>
           </section>
         </div>
 
