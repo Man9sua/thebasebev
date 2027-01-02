@@ -559,6 +559,407 @@
       }
     },
     {
+      "uid": "tbff07390d",
+      "path": "/tpost/tbff07390d-no-added-sugar-matcha-for-cafes",
+      "sourceUrl": "https://thebasebev.com/tpost/tbff07390d-no-added-sugar-matcha-for-cafes",
+      "title": "No Added Sugar Matcha for Cafés",
+      "excerpt": "Cafés are moving to unsweetened drinks and sweeten to order. Matcha No Added Sugar base: 10 g a cup, dissolves without lumps, takes your own syrups and purées.",
+      "published": "2027-01-02",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/blog/no-added-sugar-matcha-for-cafes.webp",
+        "width": 1200,
+        "height": 675,
+        "alt": "Boxes of Matcha Base No Added Sugar packed at The Base factory in the UAE"
+      },
+      "card": {
+        "src": "/images/blog/no-added-sugar-matcha-for-cafes-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "More guests now ask for a drink without sugar and then choose their own sweetness: a pump of syrup, a spoon of purée, or nothing. Matcha No Added Sugar base gives the bar an unsweetened matcha that is ready in one shake."
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/images/blog/no-added-sugar-matcha-for-cafes-1.webp",
+          "width": 1200,
+          "height": 675,
+          "alt": "Boxes of Matcha Base No Added Sugar, 20 bags of 500 g each, at The Base factory"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why cafés are dropping sugar from the base"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The shift is measured. In the "
+            },
+            {
+              "type": "link",
+              "text": "EY Consumer Beverage Survey",
+              "href": "https://www.ey.com/en_us/industries/consumer-products/wellness-trends-shaping-the-future-of-beverages"
+            },
+            {
+              "type": "text",
+              "text": ", 66% of consumers said they had already moved to lower sugar or lower calorie drinks. "
+            },
+            {
+              "type": "link",
+              "text": "Innova Market Insights",
+              "href": "https://www.innovamarketinsights.com/trends/sugar-reduction-trends-2026-global-market-overview/"
+            },
+            {
+              "type": "text",
+              "text": " notes that new launches with sugar claims grow fastest in the Middle East, Africa and Asia. In the UAE the "
+            },
+            {
+              "type": "link",
+              "text": "sugar tax on sweetened drinks",
+              "href": "/blog/uae-sugar-tax-drink-powders-cafes"
+            },
+            {
+              "type": "text",
+              "text": " pushes the same way."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "For the bar this means one simple rule: keep the base unsweetened and add sweetness at the end. The same cup then serves a guest who wants it plain and a guest who wants mango."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Iced Matcha, No Added Sugar"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Iced Matcha No Added Sugar, 12 oz",
+          "sections": [
+            {
+              "title": "Iced Matcha No Added Sugar, 12 oz",
+              "rows": [
+                {
+                  "name": "Matcha No Added Sugar base",
+                  "amount": "10 g"
+                },
+                {
+                  "name": "Cold milk",
+                  "amount": "200 ml"
+                },
+                {
+                  "name": "Ice",
+                  "amount": "100 g"
+                }
+              ]
+            },
+            {
+              "title": "To sweeten, on request",
+              "rows": [
+                {
+                  "name": "Sugar Free Coconut sachet",
+                  "amount": "1 g"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Add 10 g of base and 200 ml of cold milk to a shaker."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Shake for 10 seconds until smooth."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour over 100 g of ice in a 12 oz cup."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "If the guest wants flavour, add a 1 g sachet, your own syrup or a fruit purée and stir."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The base is more concentrated than a sweetened one: 10 g makes a full cup, so count it per cup, not per kilo."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "No lumps, no whisk"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Pure matcha powder clumps in cold milk. It needs 40 ml of water at 70°C and a whisk before the milk goes in. A premix base is made to dissolve, so it goes straight into cold milk and mixes in one shake. It works the same in hot milk for a winter latte and in a vending machine."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means for the bar"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "One 500 g bag makes 50 cups at 10 g."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "One base for every matcha on the menu: plain, with mango purée, with a sugar free sachet, with your house syrup."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Guests who avoid sugar get a real matcha, not a cut down menu."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Matcha No Added Sugar",
+              "href": "/matcha/matcha-no-added-sugar-500g"
+            },
+            {
+              "type": "text",
+              "text": ": unsweetened matcha base, 10 g a cup."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Sugar Free Coconut",
+              "href": "/sugar-free/sugar-free-coconut-100x1g"
+            },
+            {
+              "type": "text",
+              "text": ": 1 g sachet, flavour without sugar."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Mango Purée",
+              "href": "/puree/purees-mango-950ml"
+            },
+            {
+              "type": "text",
+              "text": ": fruit for a mango matcha, added to taste."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Is No Added Sugar the same as sugar free?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "No. No added sugar means no sugar was put into the base. Milk still carries its own natural sugar. Our "
+            },
+            {
+              "type": "link",
+              "text": "guide to sugar free and no added sugar",
+              "href": "/blog/sugar-free-vs-no-added-sugar-cafe-drinks"
+            },
+            {
+              "type": "text",
+              "text": " explains the difference on the menu."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I serve it hot?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Add 10 g of base to 200 ml of milk and steam it like a latte."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste it at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "matcha",
+          "flavor": "No Added Sugar"
+        },
+        {
+          "slug": "sugar-free",
+          "flavor": "Coconut"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Add 10 g of base and 200 ml of cold milk to a shaker.",
+          "Shake for 10 seconds until smooth.",
+          "Pour over 100 g of ice in a 12 oz cup.",
+          "If the guest wants flavour, add a 1 g sachet, your own syrup or a fruit purée and stir."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Is No Added Sugar the same as sugar free?",
+          "a": "No. No added sugar means no sugar was put into the base. Milk still carries its own natural sugar. Our guide to sugar free and no added sugar explains the difference on the menu."
+        },
+        {
+          "q": "Can I serve it hot?",
+          "a": "Yes. Add 10 g of base to 200 ml of milk and steam it like a latte."
+        }
+      ],
+      "bodyText": "More guests now ask for a drink without sugar and then choose their own sweetness: a pump of syrup, a spoon of purée, or nothing. Matcha No Added Sugar base gives the bar an unsweetened matcha that is ready in one shake.\n\nWhy cafés are dropping sugar from the base\n\nThe shift is measured. In the EY Consumer Beverage Survey, 66% of consumers said they had already moved to lower sugar or lower calorie drinks. Innova Market Insights notes that new launches with sugar claims grow fastest in the Middle East, Africa and Asia. In the UAE the sugar tax on sweetened drinks pushes the same way.\n\nFor the bar this means one simple rule: keep the base unsweetened and add sweetness at the end. The same cup then serves a guest who wants it plain and a guest who wants mango.\n\nIced Matcha, No Added Sugar\n\nIced Matcha No Added Sugar, 12 oz\nMatcha No Added Sugar base 10 g\nCold milk 200 ml\nIce 100 g\nTo sweeten, on request\nSugar Free Coconut sachet 1 g\n\nAdd 10 g of base and 200 ml of cold milk to a shaker.\nShake for 10 seconds until smooth.\nPour over 100 g of ice in a 12 oz cup.\nIf the guest wants flavour, add a 1 g sachet, your own syrup or a fruit purée and stir.\n\nThe base is more concentrated than a sweetened one: 10 g makes a full cup, so count it per cup, not per kilo.\n\nNo lumps, no whisk\n\nPure matcha powder clumps in cold milk. It needs 40 ml of water at 70°C and a whisk before the milk goes in. A premix base is made to dissolve, so it goes straight into cold milk and mixes in one shake. It works the same in hot milk for a winter latte and in a vending machine.\n\nWhat it means for the bar\n\nOne 500 g bag makes 50 cups at 10 g.\nOne base for every matcha on the menu: plain, with mango purée, with a sugar free sachet, with your house syrup.\nGuests who avoid sugar get a real matcha, not a cut down menu.\n\nProducts in this recipe\n\nMatcha No Added Sugar: unsweetened matcha base, 10 g a cup.\n\nSugar Free Coconut: 1 g sachet, flavour without sugar.\n\nMango Purée: fruit for a mango matcha, added to taste.\n\nFAQ\n\nIs No Added Sugar the same as sugar free?\n\nNo. No added sugar means no sugar was put into the base. Milk still carries its own natural sugar. Our guide to sugar free and no added sugar explains the difference on the menu.\n\nCan I serve it hot?\n\nYes. Add 10 g of base to 200 ml of milk and steam it like a latte.\n\nRequest free samples on our contacts page, or taste it at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 2,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "180a2a6335b023c261ebc3cc5693d9f530b4d8f38e4cd20e23610790abcb77ec",
+      "seo": {
+        "title": "No Added Sugar Matcha for Cafés: 10 g a Cup, No Lumps",
+        "description": "No added sugar matcha for cafés: 10 g of base per 200 ml, no whisk, no lumps. Guests add their own syrup, purée or a 1 g sugar free sachet.",
+        "canonical": "https://thebasebev.com/tpost/tbff07390d-no-added-sugar-matcha-for-cafes",
+        "openGraphTitle": "No Added Sugar Matcha for Cafés: 10 g a Cup, No Lumps",
+        "openGraphDescription": "No added sugar matcha for cafés: 10 g of base per 200 ml, no whisk, no lumps. Guests add their own syrup, purée or a 1 g sugar free sachet.",
+        "openGraphImage": "https://thebasebev.com/images/blog/no-added-sugar-matcha-for-cafes.webp"
+      }
+    },
+    {
       "uid": "tb47334a83",
       "path": "/tpost/tb47334a83-tea-bags-vs-tea-powder-cafes",
       "sourceUrl": "https://thebasebev.com/tpost/tb47334a83-tea-bags-vs-tea-powder-cafes",
