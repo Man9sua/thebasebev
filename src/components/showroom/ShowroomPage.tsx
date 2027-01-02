@@ -19,6 +19,12 @@ const STEPS = [
   { title: "Count the cup", text: "We work out the cost of one cup." },
 ] as const;
 
+const PHOTOS = [
+  { file: "bar", alt: "The bar of The Base showroom with stools, an espresso machine and a blender", text: "The bar with an espresso machine, a grinder and a blender" },
+  { file: "drink", alt: "A mint and lime drink on the showroom bar", text: "Every drink is made in front of you" },
+  { file: "table", alt: "The meeting table and the stairs in The Base showroom", text: "A table to go through your menu" },
+] as const;
+
 // The next three weeks of opening days in Dubai, Monday to Saturday, shown as dd/mm/yyyy.
 function visitDays() {
   const days: { value: string; label: string }[] = [];
@@ -139,6 +145,15 @@ export function ShowroomPage({ cupPrice }: { cupPrice: string | null }) {
         <ol className={styles.steps}>
           {STEPS.map((step) => <li key={step.title}><h3>{step.title}</h3><p>{step.text}{step.title === "Count the cup" && cupPrice && ` For Matcha Classic the base is ${cupPrice}, before milk.`}</p></li>)}
         </ol>
+        <ul className={styles.photos}>
+          {PHOTOS.map((photo) => (
+            <li key={photo.file}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized showroom photo */}
+              <img src={`/images/showroom/${photo.file}-1200.webp`} srcSet={`/images/showroom/${photo.file}-640.webp 640w, /images/showroom/${photo.file}-1200.webp 1200w`} sizes="(max-width: 767px) 78vw, 30vw" width={1200} height={1500} alt={photo.alt} loading="lazy" decoding="async" />
+              {photo.text}
+            </li>
+          ))}
+        </ul>
         <p className={styles.leave}>You leave with the recipes in grams, the cost per cup and free samples of the drinks you liked.</p>
       </div>
       <div className={styles.place}>

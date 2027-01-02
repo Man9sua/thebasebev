@@ -102,3 +102,11 @@ html :global(.tbb) .section :is(.book, .bar button):focus-visible { outline: 3px
 .map { position: relative; overflow: hidden; }
 .map a { position: absolute; inset: 0; display: block; }
 .map svg { width: 100%; height: 100%; display: block; }
+
+/* Photos of the room: three in a row, a swipe strip on a phone. */
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 48px 0 0; padding: 0; list-style: none; font-size: var(--ds-text); line-height: 1.5; }
+.photos img { display: block; width: 100%; height: auto; margin-bottom: 12px; border-radius: 24px; }
+@media (max-width: 767px) {
+  .photos { grid-template-columns: repeat(3, 78%); gap: 12px; margin-inline: calc(var(--ds-page-pad) * -1); padding-inline: var(--ds-page-pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ds-page-pad); scrollbar-width: none; }
+  .photos li { scroll-snap-align: start; }
+}
