@@ -559,6 +559,425 @@
       }
     },
     {
+      "uid": "tb5f2667d4",
+      "path": "/tpost/tb5f2667d4-iced-karak-batch-recipe",
+      "sourceUrl": "https://thebasebev.com/tpost/tb5f2667d4-iced-karak-batch-recipe",
+      "title": "Iced Karak Batch Recipe",
+      "excerpt": "Iced karak made ahead: 150 g Karak base and 1 L cold milk give five 12 oz cups, kept in the fridge and poured over ice in seconds.",
+      "published": "2027-01-02",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/blog/iced-karak-batch-recipe.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Creamy Spice Karak Iced on the tap screen at The Base stand, Gulfood 2026"
+      },
+      "card": {
+        "src": "/images/blog/iced-karak-batch-recipe-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "At Gulfood 2026 we poured iced karak from a tap at our stand: the guest held a cup under it and the drink came out already cold. It was made the way any café can make it, as one batch in the morning, kept in the fridge."
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/images/blog/iced-karak-batch-recipe-1.webp",
+          "width": 1200,
+          "height": 1600,
+          "alt": "Iced karak tap with The Base cups at Gulfood 2026"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Iced Karak, 1 L batch"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Iced Karak, 1 L batch",
+          "sections": [
+            {
+              "title": "Iced Karak, 1 L batch",
+              "rows": [
+                {
+                  "name": "Chai Latte Karak base",
+                  "amount": "150 g"
+                },
+                {
+                  "name": "Cold milk",
+                  "amount": "1 L"
+                }
+              ]
+            },
+            {
+              "title": "To serve, 12 oz",
+              "rows": [
+                {
+                  "name": "Iced karak batch",
+                  "amount": "200 ml"
+                },
+                {
+                  "name": "Ice",
+                  "amount": "100 g"
+                },
+                {
+                  "name": "Ground cardamom",
+                  "amount": "a pinch"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Pour 1 L of cold milk into a blender or a jug with a lid."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Add 150 g of Karak base and blend for 20 seconds, or shake until no powder is left."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour into a clean bottle, close it and write the time on the label."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Keep it in the fridge at 5°C or below."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "To serve, shake the bottle, fill a 12 oz cup with 100 g of ice and pour 200 ml over it."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The ratio is the same as one shaken cup, 30 g of base to 200 ml of milk, so a batch tastes exactly like a cup made to order. It is milk, so treat it like fresh milk: make one batch for one shift and do not top up an old batch with a new one. Our "
+            },
+            {
+              "type": "link",
+              "text": "guide to batching café drinks",
+              "href": "/blog/batching-cafe-drinks-prep-hold-times"
+            },
+            {
+              "type": "text",
+              "text": " covers hold times."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The other hit from the tap: Mango Coconut Matcha"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/images/blog/iced-karak-batch-recipe-2.webp",
+          "width": 1200,
+          "height": 1600,
+          "alt": "Mango Coconut Matcha on the tap screen at The Base stand, Gulfood 2026"
+        },
+        {
+          "type": "recipe",
+          "title": "Mango Coconut Matcha, 12 oz",
+          "sections": [
+            {
+              "title": "Mango Coconut Matcha, 12 oz",
+              "rows": [
+                {
+                  "name": "Matcha Mango Coconut base",
+                  "amount": "25 g"
+                },
+                {
+                  "name": "Cold milk",
+                  "amount": "230 ml"
+                },
+                {
+                  "name": "Ice",
+                  "amount": "100 g"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Shake the base with the milk until smooth and pour over the ice. For a batch, keep the same ratio: 110 g of base to 1 L of milk."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What it means for the bar"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "One 500 g pouch of Karak makes 16 cups of 12 oz, a little over three 1 L batches."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "In a rush the barista pours instead of shaking: a cup takes seconds."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "The base dissolves fully in cold milk, so the same batch runs through a tap, a vending machine or a drinks robot. More on that on our "
+              },
+              {
+                "type": "link",
+                "text": "vending page",
+                "href": "/vending"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Products in this recipe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Chai Latte Iced Karak",
+              "href": "/chai-latte/chai-latte-iced-karak-500g"
+            },
+            {
+              "type": "text",
+              "text": ": karak made for cold drinks."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Chai Latte Karak",
+              "href": "/chai-latte/chai-latte-karak-500g"
+            },
+            {
+              "type": "text",
+              "text": ": classic Gulf karak, hot or iced."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "link",
+              "text": "Matcha Mango Coconut",
+              "href": "/matcha/matcha-mango-coconut-500g"
+            },
+            {
+              "type": "text",
+              "text": ": matcha with mango and coconut, 25 g a cup."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "How long can an iced karak batch stay in the fridge?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "It is a milk drink, so it follows your own HACCP plan for fresh milk. Most cafés make one batch per shift and pour out whatever is left at the end of it."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I make it with plant milk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Oat and almond milk work with the Karak base, hot or iced. Shake the batch before every pour."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can I batch it with water instead of milk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, the base already carries milk. Water gives a lighter drink; milk gives the creamy karak guests know."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Request free samples on "
+            },
+            {
+              "type": "link",
+              "text": "our contacts page",
+              "href": "/contacts"
+            },
+            {
+              "type": "text",
+              "text": ", or taste iced karak at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "chai-latte",
+          "flavor": "Iced Karak"
+        },
+        {
+          "slug": "chai-latte",
+          "flavor": "Karak"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Pour 1 L of cold milk into a blender or a jug with a lid.",
+          "Add 150 g of Karak base and blend for 20 seconds, or shake until no powder is left.",
+          "Pour into a clean bottle, close it and write the time on the label.",
+          "Keep it in the fridge at 5°C or below.",
+          "To serve, shake the bottle, fill a 12 oz cup with 100 g of ice and pour 200 ml over it."
+        ]
+      },
+      "faq": [
+        {
+          "q": "How long can an iced karak batch stay in the fridge?",
+          "a": "It is a milk drink, so it follows your own HACCP plan for fresh milk. Most cafés make one batch per shift and pour out whatever is left at the end of it."
+        },
+        {
+          "q": "Can I make it with plant milk?",
+          "a": "Yes. Oat and almond milk work with the Karak base, hot or iced. Shake the batch before every pour."
+        },
+        {
+          "q": "Can I batch it with water instead of milk?",
+          "a": "Yes, the base already carries milk. Water gives a lighter drink; milk gives the creamy karak guests know."
+        }
+      ],
+      "bodyText": "At Gulfood 2026 we poured iced karak from a tap at our stand: the guest held a cup under it and the drink came out already cold. It was made the way any café can make it, as one batch in the morning, kept in the fridge.\n\nIced Karak, 1 L batch\n\nIced Karak, 1 L batch\nChai Latte Karak base 150 g\nCold milk 1 L\nTo serve, 12 oz\nIced karak batch 200 ml\nIce 100 g\nGround cardamom a pinch\n\nPour 1 L of cold milk into a blender or a jug with a lid.\nAdd 150 g of Karak base and blend for 20 seconds, or shake until no powder is left.\nPour into a clean bottle, close it and write the time on the label.\nKeep it in the fridge at 5°C or below.\nTo serve, shake the bottle, fill a 12 oz cup with 100 g of ice and pour 200 ml over it.\n\nThe ratio is the same as one shaken cup, 30 g of base to 200 ml of milk, so a batch tastes exactly like a cup made to order. It is milk, so treat it like fresh milk: make one batch for one shift and do not top up an old batch with a new one. Our guide to batching café drinks covers hold times.\n\nThe other hit from the tap: Mango Coconut Matcha\n\nMango Coconut Matcha, 12 oz\nMatcha Mango Coconut base 25 g\nCold milk 230 ml\nIce 100 g\n\nShake the base with the milk until smooth and pour over the ice. For a batch, keep the same ratio: 110 g of base to 1 L of milk.\n\nWhat it means for the bar\n\nOne 500 g pouch of Karak makes 16 cups of 12 oz, a little over three 1 L batches.\nIn a rush the barista pours instead of shaking: a cup takes seconds.\nThe base dissolves fully in cold milk, so the same batch runs through a tap, a vending machine or a drinks robot. More on that on our vending page.\n\nProducts in this recipe\n\nChai Latte Iced Karak: karak made for cold drinks.\n\nChai Latte Karak: classic Gulf karak, hot or iced.\n\nMatcha Mango Coconut: matcha with mango and coconut, 25 g a cup.\n\nFAQ\n\nHow long can an iced karak batch stay in the fridge?\n\nIt is a milk drink, so it follows your own HACCP plan for fresh milk. Most cafés make one batch per shift and pour out whatever is left at the end of it.\n\nCan I make it with plant milk?\n\nYes. Oat and almond milk work with the Karak base, hot or iced. Shake the batch before every pour.\n\nCan I batch it with water instead of milk?\n\nYes, the base already carries milk. Water gives a lighter drink; milk gives the creamy karak guests know.\n\nRequest free samples on our contacts page, or taste iced karak at the Al Quoz showroom, Monday to Saturday 9:00 to 18:00.",
+      "readingMinutes": 3,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "549f1dbfe6c6d771326a573fa0a3c453c1acc93e984da5c379ae9e1c7ae1500d",
+      "seo": {
+        "title": "Iced Karak Batch Recipe: 1 L Made Ahead for the Fridge",
+        "description": "Iced karak batch recipe: 150 g Karak base and 1 L cold milk make five 12 oz cups. Keep it at 5°C and pour over 100 g ice in seconds.",
+        "canonical": "https://thebasebev.com/tpost/tb5f2667d4-iced-karak-batch-recipe",
+        "openGraphTitle": "Iced Karak Batch Recipe: 1 L Made Ahead for the Fridge",
+        "openGraphDescription": "Iced karak batch recipe: 150 g Karak base and 1 L cold milk make five 12 oz cups. Keep it at 5°C and pour over 100 g ice in seconds.",
+        "openGraphImage": "https://thebasebev.com/images/blog/iced-karak-batch-recipe.webp"
+      }
+    },
+    {
       "uid": "tb47334a83",
       "path": "/tpost/tb47334a83-tea-bags-vs-tea-powder-cafes",
       "sourceUrl": "https://thebasebev.com/tpost/tb47334a83-tea-bags-vs-tea-powder-cafes",
@@ -52038,6 +52457,13 @@
               "text": " uses a wider spice blend (cinnamon, clove, ginger, black pepper) with regular milk, so it is lighter and more aromatic. For a café, both can run from a dry base at the same standard: 25 g of base with 150 ml milk or water in an 8 oz cup."
             }
           ]
+        },
+        {
+          "type": "image",
+          "src": "/images/blog/karak-vs-masala-chai-for-cafes-1.webp",
+          "width": 1200,
+          "height": 1600,
+          "alt": "Chai Latte Masala pack on the pack wall at The Base stand, Gulfood 2026"
         },
         {
           "type": "heading",

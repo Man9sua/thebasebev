@@ -12,6 +12,8 @@ modified: 2026-12-31
 
 Karak and masala chai are both spiced milk teas, but they are built differently. **Karak** is strong black tea with cardamom and often saffron, cooked thick and sweet with evaporated or condensed milk. **Masala chai** uses a wider spice blend (cinnamon, clove, ginger, black pepper) with regular milk, so it is lighter and more aromatic. For a café, both can run from a dry base at the same standard: 25 g of base with 150 ml milk or water in an 8 oz cup.
 
+![Chai Latte Masala pack on the pack wall at The Base stand, Gulfood 2026](images/masala-chai-pack-gulfood.jpg)
+
 ## Karak and masala chai: the difference
 
 Masala chai comes from South Asia and literally means spiced tea. In the GCC the drink people order is usually karak, which [Wikipedia notes](https://en.wikipedia.org/wiki/Masala_chai) is the local name for chai across the region. Recipe writers describe the split the same way: karak keeps to [fewer spices, mainly cardamom and saffron](https://foodess.com/karak-chai/), while masala chai uses a broader blend.
