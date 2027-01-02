@@ -1,4 +1,5 @@
 import { AR_SKU } from "@/data/ar-sku";
+import { BAR_IDEAS } from "@/data/bar-ideas";
 import { languagePath } from "@/i18n/languages";
 import type { CSSProperties } from "react";
 import { FaqAccordion, type FaqItem } from "@/components/site/FaqAccordion";
@@ -308,6 +309,19 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
             <a href={`${SITE_FACTS.whatsapp.href}?text=${encodeURIComponent(`Hello The Base, I would like ${name} in bulk pouches. Flavour:\nhttps://thebasebev.com/ae${product.route}?utm_source=whatsapp&utm_medium=line_bulk`)}`}
               className={cx(styles.act, styles.dark)} target="_blank" rel="noopener noreferrer" data-location="line_bulk">{t("Order bulk on WhatsApp")}</a>
           </div>
+        </section>
+      )}
+
+      {BAR_IDEAS[line] && lang === "en" && (
+        <section className={styles.section} aria-labelledby="bar-idea-title">
+          <h2 id="bar-idea-title" className={styles.title}>{BAR_IDEAS[line].title}</h2>
+          <p className={styles.sub}>{BAR_IDEAS[line].text}</p>
+          <ul className={styles.barIdea}>
+            {BAR_IDEAS[line].pictures.map((picture) => (
+              // eslint-disable-next-line @next/next/no-img-element -- pre-sized webp
+              <li key={picture.src}><img src={picture.src} alt={picture.alt} width={720} height={964} loading="lazy" decoding="async" /></li>
+            ))}
+          </ul>
         </section>
       )}
 

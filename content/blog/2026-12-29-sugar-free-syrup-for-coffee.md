@@ -29,6 +29,10 @@ Espresso | 20 ml
 
 Sachets can also sit on the counter next to the sugar. The guest adds the flavour to any coffee or tea, the bar does nothing extra.
 
+![Cherry, Mango and Pistachio sugar free sachet boxes on a bar](images/sugar-free-sachet-boxes-bar.jpg)
+
+The sachets arrive in a doypack of 100. A tall box per flavour with a slot at the bottom is an idea to copy: make it from cardboard, wood or acrylic, and the colour on the side shows the flavour from across the bar. See more ideas on the [Sugar Free page](/sugar-free).
+
 ## Flavours
 
 Caramel, Hazelnut, Amaretto, Pistachio, Coconut, Peppermint, Strawberry, Banana and more: 20 flavours, 100 sachets a box.
