@@ -7,9 +7,9 @@ export const BAR_IDEAS: Readonly<Record<string, BarIdea>> = {
     title: "How to keep sachets on the bar",
     text: "The sachets arrive in a resealable silver doypack of 100. Many bars move each flavour into its own box next to the coffee machine: the barista pulls a sachet from the slot at the bottom and the colour on the side shows the flavour from across the bar. You can have a box like this made from wood or acrylic. For a sweet drink add sugar or a sweetener with the sachet; for an unsweetened one the sachet is enough.",
     pictures: [
-      { src: "/images/sugar-free/bar-dispenser-raspberry.webp", alt: "Idea for the bar: a Raspberry sugar free sachet box with a slot at the bottom" },
-      { src: "/images/sugar-free/bar-dispenser-cherry.webp", alt: "Idea for the bar: a Cherry sugar free sachet box with a slot at the bottom" },
-      { src: "/images/sugar-free/bar-dispenser-pistachio.webp", alt: "Idea for the bar: a Pistachio sugar free sachet box with a slot at the bottom" },
+      { src: "/images/sugar-free/bar-dispenser-row.webp", alt: "Mint, Pistachio and Cherry sugar free sachet boxes standing on the bar" },
+      { src: "/images/sugar-free/bar-dispenser-close.webp", alt: "Pistachio and Cherry sachet boxes with a tear-off slot at the bottom" },
+      { src: "/images/sugar-free/bar-dispenser-tap.webp", alt: "Cherry and Mango sachet boxes on a bar next to a drinks tap" },
     ],
   },
 };
