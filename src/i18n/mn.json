@@ -1224,7 +1224,9 @@
   "We ship worldwide from the UAE": "АНЭУ-аас дэлхий даяар илгээнэ",
   "Send a small order by air, or fill one pallet with different flavours and ship it by sea. Tell us the country and we reply with a price including shipping.": "Жижиг захиалгыг агаараар илгээнэ. Эсвэл өөр өөр амтыг нэг тавиур дээр цуглуулж, далайгаар илгээнэ. Улсаа бичээрэй, бид хүргэлттэй үнийг хэлнэ.",
   "Ask for a price with shipping": "Хүргэлттэй үнэ асуух",
-  "By air or on a mixed pallet, from the UAE": "АНЭУ-аас агаараар эсвэл холимог тавиураар"
+  "By air or on a mixed pallet, from the UAE": "АНЭУ-аас агаараар эсвэл холимог тавиураар",
+  "Pause video": "Видеог түр зогсоох",
+  "Play video": "Видеог тоглуулах"
  },
  "flavours": {
   "Classic": "Сонгодог",

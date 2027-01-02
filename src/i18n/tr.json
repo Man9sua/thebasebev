@@ -1224,7 +1224,9 @@
   "We ship worldwide from the UAE": "BAE'den tüm dünyaya gönderiyoruz",
   "Send a small order by air, or fill one pallet with different flavours and ship it by sea. Tell us the country and we reply with a price including shipping.": "Küçük siparişi uçakla göndeririz. Ya da farklı tatları tek palette toplayın, deniz yoluyla gönderelim. Ülkenizi yazın, kargo dahil fiyatı iletelim.",
   "Ask for a price with shipping": "Kargo dahil fiyat iste",
-  "By air or on a mixed pallet, from the UAE": "BAE'den uçakla veya karışık paletle"
+  "By air or on a mixed pallet, from the UAE": "BAE'den uçakla veya karışık paletle",
+  "Pause video": "Videoyu duraklat",
+  "Play video": "Videoyu oynat"
  },
  "flavours": {
   "Classic": "Klasik",

@@ -553,6 +553,7 @@
 /* The FAQ sits inside the page column, which already has the side padding: its own
    padding pushed the heading 16 px (32 px on desktop) right of every other heading. */
 .faq.faq { padding-inline: 0; }
+.video { max-width: 360px; }
 .recipeLine { max-width: var(--ds-container); margin: 0 auto 1.5rem !important; font-size: var(--ds-text); font-weight: 600; }
 .recipeLine a { text-decoration: underline; text-underline-offset: 3px; }
 .lineNote { margin: 0 0 0.75rem !important; color: var(--sku-muted); font-size: var(--ds-small); }

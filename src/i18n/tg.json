@@ -1224,7 +1224,9 @@
   "We ship worldwide from the UAE": "Аз АМА ба тамоми ҷаҳон мефиристем",
   "Send a small order by air, or fill one pallet with different flavours and ship it by sea. Tell us the country and we reply with a price including shipping.": "Фармоиши хурдро бо ҳавопаймо мефиристем. Ё таъмҳои гуногунро дар як паллет ҷамъ кунед ва мо онро бо роҳи баҳр мефиристем. Кишваратонро нависед, мо нархро бо расонидан мегӯем.",
   "Ask for a price with shipping": "Нархро бо расонидан пурсед",
-  "By air or on a mixed pallet, from the UAE": "Аз АМА бо ҳавопаймо ё паллети омехта"
+  "By air or on a mixed pallet, from the UAE": "Аз АМА бо ҳавопаймо ё паллети омехта",
+  "Pause video": "Видеоро таваққуф додан",
+  "Play video": "Видеоро пахш кардан"
  },
  "flavours": {
   "Classic": "Классикӣ",
