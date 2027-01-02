@@ -1224,7 +1224,9 @@
   "We ship worldwide from the UAE": "BAAdan butun dunyoga joʻnatamiz",
   "Send a small order by air, or fill one pallet with different flavours and ship it by sea. Tell us the country and we reply with a price including shipping.": "Kichik buyurtmani samolyotda joʻnatamiz. Yoki turli taʼmlarni bitta palletga yigʻing, biz uni dengiz orqali joʻnatamiz. Mamlakatingizni yozing, yetkazib berish bilan narxni aytamiz.",
   "Ask for a price with shipping": "Yetkazib berish bilan narxni soʻrash",
-  "By air or on a mixed pallet, from the UAE": "BAAdan samolyotda yoki aralash palletda"
+  "By air or on a mixed pallet, from the UAE": "BAAdan samolyotda yoki aralash palletda",
+  "Pause video": "Videoni toʻxtatish",
+  "Play video": "Videoni ijro etish"
  },
  "flavours": {
   "Classic": "Klassik",

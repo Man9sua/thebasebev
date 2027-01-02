@@ -7,6 +7,7 @@ import { TasteThree } from "@/components/shop/TasteThree";
 import { ProductAbout } from "@/components/site/ProductAbout";
 import { ShipsWorldwide } from "@/components/supply/ShipsWorldwide";
 import { SiteLink } from "@/components/site/SiteLink";
+import { LoopVideo } from "@/components/video/LoopVideo";
 import { SITE_FACTS } from "@/content/site-facts";
 import { LINE_ARTICLES, LINE_SEARCH, type LineSearch } from "@/data/line-search";
 import { LINE_SEARCH_AR } from "@/data/line-search-ar";
@@ -14,6 +15,7 @@ import { saudiLine } from "@/data/saudi-search";
 import { marketContacts } from "@/lib/market-contacts";
 import { CLIENT_LOGOS, CLIENT_REVIEW, LINE_PAGES, type StepPicture } from "@/data/line-pages";
 import { LINE_HERO } from "@/data/line-hero";
+import { videosForLine } from "@/data/line-videos";
 import { guideAnchor } from "@/data/barista-guide";
 import { lineRoute } from "@/lib/line-routes";
 import { LINE_NUTRITION } from "@/data/line-nutrition";
@@ -167,6 +169,7 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
   const options = saudi ? view.options.map((option) => ({ ...option, price: "", perCup: null, numbers: option.numbers.filter(([value]) => !value.startsWith("AED")) })) : view.options;
   const count = (value: number) => (lang === "en" ? NUMBERS[value] ?? String(value) : String(value));
   // "Hot Chocolate Classic" and "Mango Cubes" repeat the name of the line the visitor is already on.
+  const videos = videosForLine(line);
   const shortName = (flavour: string) => t.flavour(line === "chocolate" ? flavour.replace(/^Hot Chocolate /, "") : line === "garnish" ? flavour.replace(/ Cubes$/, "") : flavour);
   const pouchCups = headline && cupsIn(headline);
   const perCup = headline && cupPrice(headline);
@@ -323,14 +326,30 @@ export function LinePage({ product, lang = "en", market }: Pick<ProductPageProps
 
       <section id="how-to-prepare" className={styles.section} aria-labelledby="prepare-title">
         <h2 id="prepare-title" className={styles.title}>{search?.prepare ?? data.howTo ?? t("How to make one cup")}</h2>
-        <ol className={styles.steps} data-steps={data.steps.length}>
-          {data.steps.map((step) => (
-            <li key={step.picture}>
-              <span aria-hidden="true" className={styles.picture} style={{ "--picture": `url("${PICTURES}/shared/prep-${step.picture}.svg")`, aspectRatio: STEP_SIZE[step.picture].join(" / ") } as CSSProperties} />
-              <div><strong>{step.value}</strong><p>{step.text}</p></div>
-            </li>
-          ))}
-        </ol>
+        <div className={videos.length > 0 ? styles.make : undefined}>
+          <ol className={styles.steps} data-steps={data.steps.length}>
+            {data.steps.map((step) => (
+              <li key={step.picture}>
+                <span aria-hidden="true" className={styles.picture} style={{ "--picture": `url("${PICTURES}/shared/prep-${step.picture}.svg")`, aspectRatio: STEP_SIZE[step.picture].join(" / ") } as CSSProperties} />
+                <div><strong>{step.value}</strong><p>{step.text}</p></div>
+              </li>
+            ))}
+          </ol>
+          {videos.length > 0 && (
+            <ul className={styles.videos}>
+              {videos.map((video) => {
+                const product = skuPageFor(line, video.flavour);
+                const label = shortName(video.flavour);
+                return (
+                  <li key={video.file}>
+                    <LoopVideo file={video.file} pauseLabel={t("Pause video")} playLabel={t("Play video")} />
+                    {product ? <SiteLink href={product.path}>{label}</SiteLink> : label}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
         {/* Kalbach: the next question after one cup is "and iced, and blended?". Answer it where it comes up. */}
         {guideAnchor(lineRoute(line)) && <p className={styles.sub}><SiteLink href={t.href(guideAnchor(lineRoute(line))!)} className="ds-link">{t("Doses for hot, iced and blended drinks")}</SiteLink></p>}
       </section>

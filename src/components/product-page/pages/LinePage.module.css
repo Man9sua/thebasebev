@@ -110,6 +110,15 @@ html :global(.tbb) .page .more ul li a { display: flex; justify-content: space-b
 .picture { flex: none; height: 132px; background: var(--accent); -webkit-mask: var(--picture) 0 100% / contain no-repeat; mask: var(--picture) 0 100% / contain no-repeat; }
 html :global(.tbb) .steps p { margin: 6px 0 0 !important; color: var(--soft); font-size: var(--ds-text); line-height: 1.5 !important; }
 
+/* With a video the steps stand in one column beside it (Mayer: picture and words together). */
+.make { display: grid; grid-template-columns: minmax(0, 520px) auto; justify-content: start; align-items: center; gap: 32px clamp(32px, 5vw, 80px); margin-top: 36px; }
+.page .make .steps { grid-template-columns: minmax(0, 1fr); margin: 0; }
+.page .make .steps li { flex-direction: row; align-items: center; }
+.page .make .picture { width: 88px; height: 104px; aspect-ratio: auto !important; -webkit-mask-position: 50% 50%; mask-position: 50% 50%; }
+.videos { display: flex; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.videos li { width: clamp(220px, 25vw, 360px); font-size: var(--ds-text); font-weight: 600; }
+html :global(.tbb) .page .videos li > a { display: inline-block; padding: 12px 0; color: inherit; font-size: var(--ds-text); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
 /* Recipes */
 .recipe { padding: 24px 24px 28px; }
 html :global(.tbb) .recipe p { margin: 4px 0 0 !important; color: var(--soft); font-size: var(--ds-text); line-height: 1.5 !important; }
@@ -185,6 +194,9 @@ html :global(.tbb) .questions h2, html :global(.tbb) .about h2 { font-weight: 70
   .recipes, .steps, .steps[data-steps="2"], .steps[data-steps="4"], .own { grid-template-columns: minmax(0, 1fr); }
   .steps li, .steps[data-steps="4"] li { flex-direction: row; align-items: center; }
   .picture { width: 88px; height: 104px; aspect-ratio: auto !important; -webkit-mask-position: 50% 50%; mask-position: 50% 50%; }
+  .make { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  .videos { gap: 12px; order: -1; }
+  .videos li { flex: 1 1 0; width: auto; min-width: 0; }
   html :global(.tbb) .page .more ul li a { padding: 9px 0; }
   .own > :first-child { padding: 40px 24px 0; }
   .blank { height: 250px; margin-top: 24px; }

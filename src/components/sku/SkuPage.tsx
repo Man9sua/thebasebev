@@ -15,6 +15,8 @@ import { recipesForProduct } from "@/lib/recipes";
 import { LINE_PAGES } from "@/data/line-pages";
 import { getShopProduct } from "@/data/shop";
 import { LINE_HERO } from "@/data/line-hero";
+import { videoForProduct } from "@/data/line-videos";
+import { LoopVideo } from "@/components/video/LoopVideo";
 import { preload } from "react-dom";
 import { ProductAbout } from "@/components/site/ProductAbout";
 import { LINE_NUTRITION } from "@/data/line-nutrition";
@@ -122,6 +124,7 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
   const guidePosts = recipes.filter((post) => !/recipe/i.test(post.title));
   const lineDrinks = productRecipes.length === 0 ? (LINE_PAGES[content.line]?.recipes ?? []).slice(0, 2) : [];
   const paired = pairedSkuPages(page);
+  const video = videoForProduct(content.line, content.flavour);
 
   return (
     <main id="main" className={styles.page} data-sku={content.sku ?? content.id} data-sku-name={content.name}>
@@ -199,6 +202,12 @@ export function SkuPage({ page, packs, market }: { page: SkuPageData; packs: { l
       {description.length > 0 && (
         <section className={styles.block}>
           {description.map((line) => <p key={line}>{line}</p>)}
+        </section>
+      )}
+
+      {video && (
+        <section className={styles.block}>
+          <div className={styles.video}><LoopVideo file={video.file} pauseLabel="Pause video" playLabel="Play video" /></div>
         </section>
       )}
 

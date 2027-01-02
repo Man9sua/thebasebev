@@ -1,4 +1,5 @@
 import { cacheControlFor } from "../src/lib/cache-policy";
+import { withByteRange } from "../src/lib/byte-range";
 import assert from "node:assert/strict";
 import { SELF_RENDERED_MARKETS } from "../src/lib/markets";
 import fs from "node:fs";
@@ -138,6 +139,7 @@ function workerForTest(): TestWorker {
       if (id === "./src/lib/old-addresses") return oldAddresses;
       if (id === "./src/lib/old-store") return oldStore;
       if (id === "./src/lib/cache-policy") return { cacheControlFor };
+      if (id === "./src/lib/byte-range") return { withByteRange };
       if (id === "./src/lib/content-security-policy") return { CONTENT_SECURITY_POLICY_REPORT_ONLY };
       if (id === "./src/lib/reorder-reminder") return { sendDueReminders: async () => 0 };
       if (id === "./src/lib/telegram-bot") return { dailyPost: () => ({}), sendCalls: async () => true };

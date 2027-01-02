@@ -12,6 +12,7 @@ import { CONTENT_SECURITY_POLICY_REPORT_ONLY } from "./src/lib/content-security-
 import { sendDueReminders } from "./src/lib/reorder-reminder";
 import { dailyPost, sendCalls } from "./src/lib/telegram-bot";
 import { cacheControlFor } from "./src/lib/cache-policy";
+import { withByteRange } from "./src/lib/byte-range";
 
 type WorkerEnvironment = {
   APP_ENV?: "staging" | "production";
@@ -165,7 +166,7 @@ async function staticFastPath(
   }
 
   const directAsset = await environment.ASSETS.fetch(request);
-  if (directAsset.status !== 404) return directAsset;
+  if (directAsset.status !== 404) return pathname.endsWith(".mp4") ? withByteRange(request, directAsset) : directAsset;
 
   if (pathname.startsWith("/api/")) return null;
 
