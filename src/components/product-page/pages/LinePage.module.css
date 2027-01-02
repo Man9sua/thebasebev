@@ -223,3 +223,8 @@ html :global(.tbb) .start { margin: 4px 0 24px !important; font-size: var(--ds-t
 /* Breadcrumb links get a 44 px tall touch area (Fitts's law). */
 .crumbs a { position: relative; }
 .crumbs a::after { content: ""; position: absolute; inset: -6px -4px; }
+
+/* Bar idea: three photos in a row, a swipe row on phones. */
+.barIdea { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; padding: 0; list-style: none; }
+.barIdea img { display: block; width: 100%; height: auto; border-radius: 16px; }
+@media (max-width: 767px) { .barIdea { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; } .barIdea li { scroll-snap-align: start; } }
