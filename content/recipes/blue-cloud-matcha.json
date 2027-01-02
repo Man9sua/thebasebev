@@ -1,0 +1,94 @@
+{
+  "slug": "blue-cloud-matcha",
+  "title": "Blue Cloud Matcha",
+  "intro": "Iced matcha latte in three layers: green matcha with vanilla, cold milk and a blue cheese cream foam coloured with butterfly pea.",
+  "image": "/images/recipes/blue-cloud-matcha.webp",
+  "image_alt": "Iced matcha latte in a glass with a green matcha layer, white milk and blue cold foam on top",
+  "line": "colour-collection",
+  "drink_type": "matcha",
+  "temperature": "cold",
+  "season": [
+    "all_year"
+  ],
+  "dairy_free": false,
+  "sugar_free": false,
+  "cup_ml": 355,
+  "prep_time_min": 4,
+  "ingredients": [
+    {
+      "name": "Matcha Pure",
+      "amount": 4,
+      "unit": "g",
+      "product_slug": "matcha-powder-100g"
+    },
+    {
+      "name": "Hot water at 70°C",
+      "amount": 40,
+      "unit": "ml"
+    },
+    {
+      "name": "Vanilla syrup",
+      "amount": 10,
+      "unit": "ml"
+    },
+    {
+      "name": "Cold milk",
+      "amount": 160,
+      "unit": "ml"
+    },
+    {
+      "name": "Ice",
+      "amount": 80,
+      "unit": "g"
+    },
+    {
+      "name": "Blue cold foam",
+      "amount": 70,
+      "unit": "ml"
+    }
+  ],
+  "sub_recipe": {
+    "title": "Blue cold foam",
+    "ingredients": [
+      {
+        "name": "Topping Classic Cheese Cream",
+        "amount": 50,
+        "unit": "g",
+        "product_slug": "cold-foam-classic-cheese-cream-500g"
+      },
+      {
+        "name": "Butterfly pea powder",
+        "amount": 4,
+        "unit": "g",
+        "product_slug": "butterfly-pea-powder-100g"
+      },
+      {
+        "name": "Very chilled milk",
+        "amount": 250,
+        "unit": "ml"
+      },
+      {
+        "name": "Yield",
+        "amount": 600,
+        "unit": "ml foam"
+      }
+    ]
+  },
+  "steps": [
+    "Whip 50 g Topping Classic Cheese Cream and 4 g butterfly pea powder with 250 ml very chilled milk until thick. You get about 600 ml of foam.",
+    "Whisk 4 g Matcha Pure with 40 ml water at 70°C until no lumps are left, then stir in 10 ml vanilla syrup.",
+    "Pour the matcha into a 12 oz glass and add 80 g ice.",
+    "Pour 160 ml cold milk slowly over the ice, so the layers stay apart.",
+    "Spoon 70 ml blue cold foam on top."
+  ],
+  "products": [
+    "matcha-powder-100g",
+    "butterfly-pea-powder-100g",
+    "cold-foam-classic-cheese-cream-500g"
+  ],
+  "tags": [
+    "cold foam"
+  ],
+  "published_at": "2027-01-01",
+  "updated_at": "2027-01-01"
+}

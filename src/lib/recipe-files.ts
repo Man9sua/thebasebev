@@ -21,8 +21,9 @@ import lycheePetalMojito from "../../content/recipes/lychee-petal-mojito.json";
 import icedMatchaNoAddedSugar from "../../content/recipes/iced-matcha-no-added-sugar.json";
 import icedMontBlanc from "../../content/recipes/iced-mont-blanc.json";
 import icedChocolateFoamEspresso from "../../content/recipes/iced-chocolate-foam-espresso.json";
+import blueCloudMatcha from "../../content/recipes/blue-cloud-matcha.json";
 
 // Add each new recipe file here (one import per file).
 
 // Add each new recipe file here (one import per file).
-export const RECIPE_FILES: unknown[] = [icedHojichaCheeseCream, hotHojichaLatte, icedHojichaLatte, persianBlueColdFoam, pinkDragonCloud, blueVanillaHojichaCloud, icedPeachMangoCreamTea, spicedMasala, matchaCheesecakeLatte, rafBananaBreadSaltedCaramel, hotChocolate, icedUbeCheeseCream, icedPinkMatchaCheeseCream, saffronFoamHotChocolate, saffronCloudHotChocolate, karakGingerChaiLatte, sourLemonadeAnyPuree, lycheePetalMojito, icedMatchaNoAddedSugar, icedMontBlanc, icedChocolateFoamEspresso];
+export const RECIPE_FILES: unknown[] = [icedHojichaCheeseCream, hotHojichaLatte, icedHojichaLatte, persianBlueColdFoam, pinkDragonCloud, blueVanillaHojichaCloud, icedPeachMangoCreamTea, spicedMasala, matchaCheesecakeLatte, rafBananaBreadSaltedCaramel, hotChocolate, icedUbeCheeseCream, icedPinkMatchaCheeseCream, saffronFoamHotChocolate, saffronCloudHotChocolate, karakGingerChaiLatte, sourLemonadeAnyPuree, lycheePetalMojito, icedMatchaNoAddedSugar, icedMontBlanc, icedChocolateFoamEspresso, blueCloudMatcha];
