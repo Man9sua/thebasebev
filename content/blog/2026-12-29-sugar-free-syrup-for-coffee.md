@@ -31,7 +31,7 @@ Sachets can also sit on the counter next to the sugar. The guest adds the flavou
 
 ![Cherry, Mango and Pistachio sugar free sachet boxes on a bar](images/sugar-free-sachet-boxes-bar.jpg)
 
-A tall box per flavour with a slot at the bottom keeps the sachets in order: the colour on the side shows the flavour from across the bar. See more ideas on the [Sugar Free page](/sugar-free).
+The sachets arrive in a doypack of 100. A tall box per flavour with a slot at the bottom is an idea to copy: make it from cardboard, wood or acrylic, and the colour on the side shows the flavour from across the bar. See more ideas on the [Sugar Free page](/sugar-free).
 
 ## Flavours
 
