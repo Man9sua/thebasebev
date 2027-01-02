@@ -41,10 +41,20 @@ export function WorldwideShippingPage() {
 
       <section className={styles.part} aria-labelledby="ws-ways">
         <h2 id="ws-ways">Two ways to order</h2>
-        <h3>By air</h3>
-        <p>For a first order or when you need the goods soon. You take a few cartons, test the drinks in your cafés and see what sells. One carton is {pouchesPerCarton} pouches of 500 g, {cartonKg} kg.</p>
-        <h3>On a mixed pallet</h3>
-        <p>For a full menu at a lower shipping cost per pack. One pallet takes {PALLET_CARTONS} cartons of different flavours and lines. It goes by sea or by road, depending on your country.</p>
+        <div className={styles.ways}>
+          <div>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, files ship pre-sized */}
+            <img src="/images/packing/carton-sealing.webp" alt="A carton being closed with The Base tape" width={1200} height={840} loading="lazy" />
+            <h3>By air</h3>
+            <p>For a first order or when you need the goods soon. You take a few cartons, test the drinks in your cafés and see what sells. One carton is {pouchesPerCarton} pouches of 500 g, {cartonKg} kg.</p>
+          </div>
+          <div>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, files ship pre-sized */}
+            <img src="/images/packing/pallet.webp" alt="Cartons of The Base wrapped on a pallet" width={1200} height={840} loading="lazy" />
+            <h3>On a mixed pallet</h3>
+            <p>For a full menu at a lower shipping cost per pack. One pallet takes {PALLET_CARTONS} cartons of different flavours and lines. It goes by sea or by road, depending on your country.</p>
+          </div>
+        </div>
         <p>Dry bases need no cold room. They keep for 18 months below 25 °C.</p>
       </section>
 

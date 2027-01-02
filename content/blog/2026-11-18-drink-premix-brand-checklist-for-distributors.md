@@ -4,8 +4,8 @@ slug: drink-premix-brand-checklist-for-distributors
 excerpt: What a GCC food distributor should check before adding a drink premix brand: certificates, range depth, MOQ, lead time, yield per kg, samples and bar support.
 topic: supply
 published: 2026-11-18
-cover: /images/hero-chai-latte.webp
-coverAlt: Chai latte in a glass cup on a café counter, made from a powder drink base
+cover: /images/packing/pouch-on-cartons.webp
+coverAlt: A 500 g pouch of The Base Cold Foam Hibiscus on shipping cartons
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
 modified: 2026-12-31
 description: "What a GCC food distributor should check before adding a drink premix brand: certificates, range depth, MOQ, lead time, yield per kg."
