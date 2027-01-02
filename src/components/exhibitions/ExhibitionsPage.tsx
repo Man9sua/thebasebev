@@ -21,12 +21,12 @@ export function ExhibitionsPage() {
 
       <section className={shared.section} aria-labelledby="ex-photos">
         <div className={shared.head}><h2 id="ex-photos">From our stands</h2></div>
-        <div className={biz.shots}>
+        <div className={`${biz.shots} ${biz.tall}`}>
           {TRADE_SHOW_PHOTOS.map((photo) => (
             <SiteLink key={photo.file} href={photo.href} className={biz.photoLink}>
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized photo */}
-                <img src={`/images/story/${photo.file}-1200.webp`} srcSet={`/images/story/${photo.file}-640.webp 640w, /images/story/${photo.file}-1200.webp 1200w`} sizes="(max-width: 899px) 50vw, 30vw" width={1200} height={900} alt={photo.alt} loading="lazy" decoding="async" />
+                <img src={`/images/story/${photo.file}-1200.webp`} srcSet={`/images/story/${photo.file}-640.webp 640w, /images/story/${photo.file}-1200.webp 1200w`} sizes="(max-width: 899px) 50vw, 30vw" width={1200} height={1600} alt={photo.alt} loading="lazy" decoding="async" />
                 <figcaption>{photo.caption}<span className={biz.photoMore}>{photo.more}</span></figcaption>
               </figure>
             </SiteLink>

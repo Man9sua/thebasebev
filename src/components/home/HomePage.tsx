@@ -224,7 +224,7 @@ export function HomePage({ market }: { market?: string | null } = {}) {
               <li key={photo.file}>
                 <SiteLink href="/exhibitions">
                   {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized photo */}
-                  <img src={`/images/story/${photo.file}-640.webp`} srcSet={`/images/story/${photo.file}-640.webp 640w, /images/story/${photo.file}-1200.webp 1200w`} sizes="(max-width: 767px) 80vw, 30vw" width={1200} height={900} alt={photo.alt} loading="lazy" decoding="async" />
+                  <img src={`/images/story/${photo.file}-640.webp`} srcSet={`/images/story/${photo.file}-640.webp 640w, /images/story/${photo.file}-1200.webp 1200w`} sizes="(max-width: 767px) 80vw, 30vw" width={1200} height={1600} alt={photo.alt} loading="lazy" decoding="async" />
                   <span>{photo.caption}</span>
                 </SiteLink>
               </li>

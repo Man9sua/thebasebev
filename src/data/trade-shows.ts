@@ -6,11 +6,15 @@ export const TRADE_SHOWS = [
   { name: "HORECA Riyadh", place: "Riyadh, December 2026", what: "A joint stand with our distributor in Saudi Arabia." },
 ] as const;
 
+// Gulfood 2026 photos are portrait (3:4); the World of Coffee one is cropped to match.
 export const TRADE_SHOW_PHOTOS = [
-  { file: "gulfood-stand", alt: "The Base stand at Gulfood in Dubai with visitors at the bar", caption: "Our stand at Gulfood 2026, Dubai", href: "/distributors", more: "Become a distributor" },
-  { file: "gulfood-bar", alt: "Coffee machine and paper cups at The Base stand", caption: "The bar at the stand: every visitor gets a drink", href: "/request-samples", more: "Get free samples" },
-  { file: "coffee-show-barista", alt: "A barista pours a drink in front of shelves with The Base packs", caption: "At World of Coffee Dubai", href: "/masterclasses", more: "Masterclasses for baristas" },
-  { file: "gulfood-range", alt: "The Base chocolate, chai latte and raf packs on lit shelves", caption: "Part of the range on the stand wall", href: "/shop", more: "See the range" },
-  { file: "gulfood-barista", alt: "A barista pours steamed milk into a The Base paper cup", caption: "Drinks are made in front of the guest", href: "/recipes", more: "Recipes with doses" },
-  { file: "gulfood-entrance", alt: "Gulfood 2026 sign at the entrance to the exhibition in Dubai", caption: "Gulfood 2026, Dubai", href: "/contacts", more: "Meet the team" },
+  { file: "gulfood-stand-wall", alt: "The Base stand at Gulfood 2026 in Dubai: big red logo and the pack wall", caption: "Our stand at Gulfood 2026, Dubai", href: "/distributors", more: "Become a distributor" },
+  { file: "gulfood-bar-2026", alt: "Espresso machine, grinder and The Base cups in front of the pack wall", caption: "The bar at the stand: every visitor gets a drink", href: "/request-samples", more: "Get free samples" },
+  { file: "gulfood-pink-matcha", alt: "Pink Matcha pack on the bar with a screen showing a Pink Matcha Iced Latte", caption: "Pink Matcha Iced Latte, poured on the stand", href: "/recipes", more: "Recipes with doses" },
+  { file: "gulfood-taste-wall", alt: "Wall of The Base packs on lit acrylic shelves under the words Where taste begins", caption: "The pack wall: Matcha, Raf, Chai Latte, Chocolate, Jam", href: "/shop", more: "See the range" },
+  { file: "gulfood-wall-angle", alt: "Anchan Blueberry and Pink Matcha packs on lit shelves", caption: "Matcha line on the wall", href: "/matcha", more: "Matcha line" },
+  { file: "gulfood-cups", alt: "Stacks of The Base paper cups on the bar", caption: "Cups ready for tastings", href: "/masterclasses", more: "Masterclasses for baristas" },
+  { file: "gulfood-wall-grid", alt: "Frappe, Milkshake, Cordial and Iced Tea packs on the wall", caption: "Frappe, Milkshake, Cordial, Iced Tea", href: "/shop", more: "All product lines" },
+  { file: "gulfood-wall-close", alt: "Topping, Iced Tea, Sugar Syrup, Matcha and Jam packs close up", caption: "Topping, Sugar Syrup and Jam bases", href: "/request-samples", more: "Try the bases" },
+  { file: "coffee-show-barista", alt: "A barista pours a drink in front of shelves with The Base packs", caption: "At World of Coffee Dubai", href: "/contacts", more: "Meet the team" },
 ] as const;
