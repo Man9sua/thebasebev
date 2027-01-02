@@ -146,6 +146,14 @@ async function staticFastPath(
     url.protocol = "https:";
   }
 
+  // The shop and the customer account live under /ae for every country site (next.config says the same,
+  // but this fast path answers before Next sees the request, so it has to send the visitor on itself).
+  const uaeOnly = pathname.match(/^(?:\/[a-z]{2})?\/(order\/track|account)$/);
+  if (uaeOnly && !pathname.startsWith("/ae/")) {
+    url.pathname = `/ae/${uaeOnly[1]}`;
+    return new Response(null, { status: 302, headers: { Location: url.toString() } });
+  }
+
   const old = oldAddress(pathname);
   const redirect = PERMANENT_REDIRECTS.get(pathname) ?? retiredRouteRedirect(pathname) ?? (old && publicPath(old));
   if (redirect || www) {

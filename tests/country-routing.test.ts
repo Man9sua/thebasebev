@@ -187,6 +187,21 @@ test("Tilda blog and glossary URLs answer with one 301 to /ae/blog and /ae/gloss
   assert.ok(!publicRoutes.some((route: string) => route.startsWith("/tpost/")));
 });
 
+test("order tracking and the account send every country site to /ae, query kept", async () => {
+  const worker = workerForTest();
+  for (const [from, to] of [
+    ["/sa/order/track?session_id=cs_1", "/ae/order/track?session_id=cs_1"],
+    ["/order/track", "/ae/order/track"],
+    ["/sa/account", "/ae/account"],
+  ]) {
+    const response = await worker.fetch(new Request(`https://preview.workers.dev${from}`), {
+      APP_ENV: "staging", ASSETS: { async fetch() { throw new Error(`Expected a redirect for ${from}`); } },
+    }, {});
+    assert.equal(response.status, 302, from);
+    assert.equal(response.headers.get("location"), `https://preview.workers.dev${to}`, from);
+  }
+});
+
 test("all country documents reuse one existing HTML asset and retain preview headers", async () => {
   const worker = workerForTest();
   for (const code of expectedCodes) {
