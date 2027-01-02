@@ -6,9 +6,10 @@ import { PRODUCTS } from "@/data/products";
 import { HIDDEN_LINES, LINE_GROUPS } from "@/lib/line-order";
 import { getShopStartingPriceLabel } from "@/lib/shop-payment";
 import { skuPagesForLine } from "@/lib/sku-pages";
+import { ReadAlso } from "@/components/resources/ReadAlso";
 import styles from "./LineExtras.module.css";
 
-// Shared lower blocks of every line page: custom flavour, then four more lines.
+// Shared lower blocks of every line page: custom flavour, four more lines, then the newest articles.
 
 function related(line: string) {
   const group = LINE_GROUPS.find((items) => items.includes(line)) ?? [];
@@ -48,6 +49,8 @@ export function LineExtras({ line, name, customFlavour = true }: { line: string;
           })}
         </ul>
       </section>
+
+      <div className={styles.section}><ReadAlso line={line} title={`Read next about ${name.toLowerCase()}`} flush /></div>
     </div>
   );
 }

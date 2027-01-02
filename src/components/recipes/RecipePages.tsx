@@ -4,6 +4,7 @@ import blogStyles from "@/components/resources/BlogArticlePage.module.css";
 import { whatsAppHref } from "@/components/resources/blog-contact";
 import { getProductPackshot } from "@/data/product-packshots";
 import { blogProductCard } from "@/data/blog-products";
+import { ReadAlso } from "@/components/resources/ReadAlso";
 import {
   amountText, DRINK_TYPES, LABELS, RECIPE_LINES, RECIPES, recipeCards, recipesForLine, relatedRecipes, SEASONS, TEMPERATURES,
   type Recipe, type RecipeIngredient,
@@ -180,6 +181,8 @@ export function RecipePage({ recipe }: { recipe: Recipe }) {
             </ul>
           </section>
         )}
+
+        <ReadAlso line={recipe.line} />
 
         <HelpBlock title={recipe.title} />
       </article>
