@@ -54,6 +54,20 @@
   font-size: var(--ds-h3);
 }
 
+.ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin: 24px 0;
+}
+
+.ways img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+}
+
 .list,
 .steps {
   display: grid;
@@ -130,6 +144,10 @@
 }
 
 @media (max-width: 599px) {
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .lines {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

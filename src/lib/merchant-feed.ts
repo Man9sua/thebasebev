@@ -36,7 +36,8 @@ function feedEligible(page: SkuPage) {
 
 function item(page: SkuPage) {
   const { content } = page;
-  const images = page.gallery.flatMap((frame) => (frame.src ? [frame.src] : []));
+  // Styled scenes stay out of the feed: Merchant Center wants AI made pictures marked as such.
+  const images = page.gallery.flatMap((frame) => (frame.src && !/\/scene-\d+\./.test(frame.src) ? [frame.src] : []));
   const description = content.description.join(" ").trim() || page.description;
   const fields: Array<[string, string]> = [
     ["g:id", content.sku ?? content.id],

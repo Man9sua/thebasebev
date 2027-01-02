@@ -6,6 +6,14 @@ import availability from "@/data/shop-payment-availability.json";
 import { priceInclVat } from "@/lib/merchant-feed";
 import { keepUnits } from "@/lib/typography";
 
+// Photos of a flavour in a setting, shown right after its pack: public/images/products/<sku id>/<file>.webp.
+const SCENES: Record<string, readonly { file: string; label: string }[]> = {
+  "topping-hibiscus-500g": [
+    { file: "scene-2", label: "Hibiscus foam on an iced coffee" },
+    { file: "scene-1", label: "Pouch and a scoop of the pink powder" },
+  ],
+};
+
 // Gallery order. Own files go to public/images/products/<sku id>/01.webp … 06.webp.
 // Frames 4 to 6 fall back to shared files: the line's preparation card
 // (_lines/<line>.webp) and, for 500 g pouches, the carton and pallet (_shared/).
@@ -169,14 +177,12 @@ export function skuSearchDescription(content: Pick<SkuContent, "line" | "name" |
 function build(raw: SkuContent): SkuPage {
   const content: SkuContent = { ...raw, name: keepUnits(raw.name), pack: keepUnits(raw.pack) };
   const { unitAmount, sellable } = priceFor(content);
-  const gallery = GALLERY_FRAMES.map((label, index) => ({
-    label,
-    src: frameFile(content, index),
-    alt: `${content.name}, ${label.toLowerCase()}`,
-  }));
+  const frames = GALLERY_FRAMES.map((label, index) => ({ label, src: frameFile(content, index) }));
+  const scenes = (SCENES[content.id] ?? []).map(({ file, label }) => ({ label, src: publicFile(`${content.id}/${file}`) }));
+  const gallery = [...frames.slice(0, 1), ...scenes, ...frames.slice(1)].map((frame) => ({ ...frame, alt: `${content.name}, ${frame.label.toLowerCase()}` }));
   const specSheet = content.specSheet && fs.existsSync(path.join(PUBLIC, content.specSheet)) ? content.specSheet : null;
   const missing = [
-    ...gallery.slice(0, 3).filter((frame) => !frame.src).map((frame) => `photo ${frame.label}`),
+    ...frames.slice(0, 3).filter((frame) => !frame.src).map((frame) => `photo ${frame.label}`),
     ...(unitAmount === null ? ["price"] : []),
     ...(content.nutrition ? [] : ["nutrition facts"]),
   ];

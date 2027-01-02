@@ -4,8 +4,8 @@ slug: incoterms-drink-premix-orders-exw-fob-cif
 excerpt: Which Incoterms should a distributor use for drink premix orders from the UAE? EXW, FCA, FOB, CIF and DAP compared: who pays freight, who carries risk, what to agree.
 topic: supply
 published: 2026-12-09
-cover: /images/hero-chai-latte.webp
-coverAlt: Chai latte in a glass cup, made with a dry chai base, on a café counter
+cover: /images/packing/pallet.webp
+coverAlt: Cartons of The Base drink powders wrapped on a pallet in a warehouse
 products: chocolate/Hot Chocolate No Sugar, chai-latte/Karak
 modified: 2026-12-31
 description: "Which Incoterms should a distributor use for drink premix orders from the UAE?"

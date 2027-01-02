@@ -4,8 +4,8 @@ slug: drink-premix-minimum-order-quantity-cafes
 excerpt: "Drink premix minimum order quantity explained for cafés: why suppliers set MOQs, how to check if an MOQ fits your sales, and what to ask before your first order."
 topic: supply
 published: 2026-11-23
-cover: /images/hero-iced-tea.webp
-coverAlt: "Iced tea in a tall glass with ice on a café counter"
+cover: /images/packing/carton-sealing.webp
+coverAlt: A carton being closed with The Base tape
 products: chocolate/Hot Chocolate No Sugar, frappe/Vanilla
 modified: 2026-12-31
 description: "Drink premix minimum order quantity explained for cafés: why suppliers set MOQs, how to check if an MOQ fits your sales."

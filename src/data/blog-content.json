@@ -40553,10 +40553,10 @@
         "label": "Supply & logistics"
       },
       "cover": {
-        "src": "/images/hero-chai-latte.webp",
-        "width": 824,
-        "height": 1190,
-        "alt": "Chai latte in a glass cup, made with a dry chai base, on a café counter"
+        "src": "/images/packing/pallet.webp",
+        "width": 1200,
+        "height": 840,
+        "alt": "Cartons of The Base drink powders wrapped on a pallet in a warehouse"
       },
       "card": {
         "src": "/images/blog/incoterms-drink-premix-orders-exw-fob-cif-card.webp",
@@ -40962,7 +40962,7 @@
         "canonical": "https://thebasebev.com/tpost/tb6bf860b4-incoterms-drink-premix-orders-exw-fob-cif",
         "openGraphTitle": "Incoterms for Drink Premix: EXW, FCA, FOB, CIF, DAP",
         "openGraphDescription": "Which Incoterms should a distributor use for drink premix orders from the UAE?",
-        "openGraphImage": "https://thebasebev.com/images/hero-chai-latte.webp"
+        "openGraphImage": "https://thebasebev.com/images/packing/pallet.webp"
       }
     },
     {
@@ -59052,10 +59052,10 @@
         "label": "Supply & logistics"
       },
       "cover": {
-        "src": "/images/hero-iced-tea.webp",
-        "width": 824,
-        "height": 1190,
-        "alt": "Iced tea in a tall glass with ice on a café counter"
+        "src": "/images/packing/carton-sealing.webp",
+        "width": 1200,
+        "height": 840,
+        "alt": "A carton being closed with The Base tape"
       },
       "card": {
         "src": "/images/blog/drink-premix-minimum-order-quantity-cafes-card.webp",
@@ -59494,7 +59494,7 @@
         "canonical": "https://thebasebev.com/tpost/tb3f96ebca-drink-premix-minimum-order-quantity-cafes",
         "openGraphTitle": "Drink Premix Minimum Order: What Cafés Should Expect",
         "openGraphDescription": "Drink premix minimum order quantity explained for cafés: why suppliers set MOQs, how to check if an MOQ fits your sales.",
-        "openGraphImage": "https://thebasebev.com/images/hero-iced-tea.webp"
+        "openGraphImage": "https://thebasebev.com/images/packing/carton-sealing.webp"
       }
     },
     {
@@ -67168,10 +67168,10 @@
         "label": "Supply & logistics"
       },
       "cover": {
-        "src": "/images/hero-chai-latte.webp",
-        "width": 824,
-        "height": 1190,
-        "alt": "Chai latte in a glass cup on a café counter, made from a powder drink base"
+        "src": "/images/packing/pouch-on-cartons.webp",
+        "width": 1200,
+        "height": 840,
+        "alt": "A 500 g pouch of The Base Cold Foam Hibiscus on shipping cartons"
       },
       "card": {
         "src": "/images/blog/drink-premix-brand-checklist-for-distributors-card.webp",
@@ -67817,7 +67817,7 @@
         "canonical": "https://thebasebev.com/tpost/tb9a4a9e0c-drink-premix-brand-checklist-for-distributors",
         "openGraphTitle": "Drink Premix Brand Checklist for GCC Distributors",
         "openGraphDescription": "What a GCC food distributor should check before adding a drink premix brand: certificates, range depth, MOQ, lead time, yield per kg.",
-        "openGraphImage": "https://thebasebev.com/images/hero-chai-latte.webp"
+        "openGraphImage": "https://thebasebev.com/images/packing/pouch-on-cartons.webp"
       }
     },
     {
