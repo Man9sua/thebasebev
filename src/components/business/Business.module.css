@@ -110,3 +110,5 @@ html :global(.tbb) .photoLink { display: block; color: inherit; text-decoration:
 @media (max-width: 899px) { .priceJump { display: flex; gap: 0 18px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; } .priceJump::-webkit-scrollbar { display: none; } }
 html :global(.tbb) .prices th a { text-decoration: none !important; font-weight: 600; }
 html :global(.tbb) .prices th a:hover { text-decoration: underline !important; text-underline-offset: 4px; }
+/* Portrait stand photos (trade shows page). */
+.tall img { aspect-ratio: 3 / 4; }

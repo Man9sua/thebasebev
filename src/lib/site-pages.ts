@@ -680,6 +680,7 @@ type NativeRoute = { route: string; title: string; description: string };
 
 const NATIVE_ROUTES: NativeRoute[] = [
   { route: "/chain-audit", title: "Free Drink Cost Audit for Café Chains | The Base", description: "Send your current drink recipes and get a written report in 2 working days: cost of each cup now, on our base, and where money leaks." },
+  { route: "/exhibitions", title: "The Base at Trade Shows: Gulfood, World of Coffee | The Base", description: "Photos from our stands at Gulfood 2026 and World of Coffee Dubai, and HORECA Riyadh. Book a meeting at the next show or taste the range in Al Quoz." },
   { route: "/menu-club", title: "Café Drinks Menu Subscription: 4 New Drinks a Month | The Base", description: "4 tested café drinks every month with recipe cards in grams, cost per cup and menu board text. AED 99 a month, sent on the 1st." },
   { route: "/worldwide-shipping", title: "Drink Ingredients Shipped Worldwide from the UAE | The Base", description: "Drink bases, purées and sauces from our UAE factory to your country. Small orders by air, or one mixed pallet of 54 cartons. Price with shipping." },
   // One page per export country (src/data/country-supply.ts). Literal routes: the audits read them as text.
