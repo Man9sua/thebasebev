@@ -8,6 +8,557 @@
   },
   "posts": [
     {
+      "uid": "tb98e7b56e",
+      "path": "/tpost/tb98e7b56e-milk-shake-recipe-for-cafes",
+      "sourceUrl": "https://thebasebev.com/tpost/tb98e7b56e-milk-shake-recipe-for-cafes",
+      "title": "Milk Shake Recipe for Cafés Without Ice Cream",
+      "excerpt": "Milk shake recipe for cafés: 30 g milkshake base, 200 ml cold milk and 100 g ice, blended 30 seconds in a 12 oz glass. No ice cream, no freezer.",
+      "published": "2027-01-02",
+      "topic": {
+        "id": "product",
+        "label": "Product & formulation"
+      },
+      "cover": {
+        "src": "/images/glass-milkshake.webp",
+        "width": 602,
+        "height": 983,
+        "alt": "Thick vanilla milkshake in a tall glass with a chocolate swirl"
+      },
+      "card": {
+        "src": "/images/blog/milk-shake-recipe-for-cafes-card.webp",
+        "width": 600,
+        "height": 750
+      },
+      "tags": [],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A café milk shake recipe needs three things: 30 g of milkshake base, 200 ml of cold milk and 100 g of ice, blended for 30 seconds into a 12 oz glass. No ice cream, no freezer and no syrup, so the drink costs the same and tastes the same at 8:30 and at 16:30."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What replaces the ice cream in a café milk shake"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A home shake gets its body from ice cream: milk fat, sugar and air frozen together. The same cup from a blender and a dry base gets its body from milk solids in the powder plus cold from the ice. The product page puts the two builds side by side: 100 g ice cream, 100 ml ice, 30 ml syrup and 200 ml milk against 30 g of base and 200 ml of milk."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            [],
+            [
+              {
+                "type": "text",
+                "text": "Ice cream build"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Base build"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Body"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Ice cream 100 g"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Base 30 g"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Sweetness and flavour"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Syrup 30 ml"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "In the base"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Cold"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Ice 100 ml"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Ice 100 g"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Milk"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "200 ml"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "200 ml"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "type": "text",
+                  "text": "Equipment"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Freezer and blender"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Blender"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The ice is part of the dose, not an option. The base is balanced for 100 g of melt, so a shake with no ice comes out too sweet and a shake with 200 g comes out thin."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Vanilla milk shake card for a 12 oz glass"
+            }
+          ]
+        },
+        {
+          "type": "recipe",
+          "title": "Vanilla Milk Shake, 12 oz",
+          "sections": [
+            {
+              "title": "Vanilla Milk Shake, 12 oz",
+              "rows": [
+                {
+                  "name": "Milkshake Vanilla base",
+                  "amount": "30 g"
+                },
+                {
+                  "name": "Cold milk",
+                  "amount": "200 ml"
+                },
+                {
+                  "name": "Ice",
+                  "amount": "100 g"
+                }
+              ]
+            },
+            {
+              "title": "Chocolate swirl finish",
+              "rows": [
+                {
+                  "name": "Chocolate sauce",
+                  "amount": "15 to 20 g"
+                },
+                {
+                  "name": "Freeze dried garnish",
+                  "amount": "1 to 2 g"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Steps from blender to counter in about a minute"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Swirl 15 to 20 g of chocolate sauce around the inside of a 12 oz glass."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour 200 ml of milk straight from the fridge into the blender jug, then add 30 g of base and 100 g of ice."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Blend for 30 seconds, until the ice is gone and the surface is glossy."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pour into the glass and leave 10 to 20 ml of headroom for the lid or the straw."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Sprinkle 1 to 2 g of freeze dried garnish on top and serve at once."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Cold milk matters more than blender power: milk left on the counter melts the ice faster and the drink pours like flavoured milk."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Flavours that sit well on the vanilla card"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Vanilla is the neutral base, so the second flavour names the drink on the menu. The pairing chart for the milkshake line gives chocolate, cookies, strawberry, banana, pistachio and biscuit. Keep to two accents in one drink: a sauce and a garnish, or a fruit and a garnish, not all three."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "Chocolate: the swirl above, no change to the blend."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Banana or strawberry: 60 to 70 g of fruit purée into the blender, keep the base at 30 g."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Cookies: see the "
+              },
+              {
+                "type": "link",
+                "text": "cookies and cream milkshake recipe",
+                "href": "/blog/cookies-and-cream-milkshake-recipe"
+              },
+              {
+                "type": "text",
+                "text": ", which blends 25 g of cookies with the base."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Pistachio: 15 to 20 g of sauce around the glass instead of chocolate."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Where the shake fits on a café menu"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A milkshake is the drink for the guest who does not order coffee and for the table after 15:00."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "text",
+                "text": "One 500 g pouch makes 16 to 17 shakes at 30 g (500 g divided by 30 g)."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "Prep time is about a minute per drink, most of it the 30 second blend, so one barista handles shakes and espresso at the same station."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "The base keeps 18 months unopened in a dry cupboard; there is no ice cream tub to rotate and no freezer to clean."
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "A second flavour is one more pouch at the dose printed on its pack, with no new equipment."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The Vanilla and the other flavours are on the "
+            },
+            {
+              "type": "link",
+              "text": "milk shake base",
+              "href": "/milkshake"
+            },
+            {
+              "type": "text",
+              "text": " page; a "
+            },
+            {
+              "type": "link",
+              "text": "milkshake",
+              "href": "/glossary/milkshake"
+            },
+            {
+              "type": "text",
+              "text": " made this way is thick from dairy solids, not slush, which is what separates it from a frappe."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "FAQ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Can you make a milk shake without ice cream?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes. Blend 30 g of milkshake base with 200 ml of cold milk and 100 g of ice for 30 seconds. The milk solids in the base give the body that ice cream gives at home."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why is my milk shake thin?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Three causes in order: the milk was not cold, the ice dose went above 100 g, or the base was scooped instead of weighed. Weigh 30 g, use fridge milk and measure the ice."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Does the recipe work with plant milk?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Yes, at the same 30 g dose with 200 ml of oat, almond or soy milk. Serve straight after blending, while the shake is at its thickest."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Order "
+            },
+            {
+              "type": "link",
+              "text": "free samples",
+              "href": "/request-samples"
+            },
+            {
+              "type": "text",
+              "text": " and run the card on your own blender before it goes on the menu."
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "slug": "milkshake",
+          "flavor": "Vanilla"
+        },
+        {
+          "slug": "sauce",
+          "flavor": "Chocolate"
+        }
+      ],
+      "recipe": {
+        "yield": "1 drink",
+        "prepTime": "PT5M",
+        "steps": [
+          "Swirl 15 to 20 g of chocolate sauce around the inside of a 12 oz glass.",
+          "Pour 200 ml of milk straight from the fridge into the blender jug, then add 30 g of base and 100 g of ice.",
+          "Blend for 30 seconds, until the ice is gone and the surface is glossy.",
+          "Pour into the glass and leave 10 to 20 ml of headroom for the lid or the straw.",
+          "Sprinkle 1 to 2 g of freeze dried garnish on top and serve at once."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Can you make a milk shake without ice cream?",
+          "a": "Yes. Blend 30 g of milkshake base with 200 ml of cold milk and 100 g of ice for 30 seconds. The milk solids in the base give the body that ice cream gives at home."
+        },
+        {
+          "q": "Why is my milk shake thin?",
+          "a": "Three causes in order: the milk was not cold, the ice dose went above 100 g, or the base was scooped instead of weighed. Weigh 30 g, use fridge milk and measure the ice."
+        },
+        {
+          "q": "Does the recipe work with plant milk?",
+          "a": "Yes, at the same 30 g dose with 200 ml of oat, almond or soy milk. Serve straight after blending, while the shake is at its thickest."
+        }
+      ],
+      "bodyText": "A café milk shake recipe needs three things: 30 g of milkshake base, 200 ml of cold milk and 100 g of ice, blended for 30 seconds into a 12 oz glass. No ice cream, no freezer and no syrup, so the drink costs the same and tastes the same at 8:30 and at 16:30.\n\nWhat replaces the ice cream in a café milk shake\n\nA home shake gets its body from ice cream: milk fat, sugar and air frozen together. The same cup from a blender and a dry base gets its body from milk solids in the powder plus cold from the ice. The product page puts the two builds side by side: 100 g ice cream, 100 ml ice, 30 ml syrup and 200 ml milk against 30 g of base and 200 ml of milk.\n\n | Ice cream build | Base build\nBody | Ice cream 100 g | Base 30 g\nSweetness and flavour | Syrup 30 ml | In the base\nCold | Ice 100 ml | Ice 100 g\nMilk | 200 ml | 200 ml\nEquipment | Freezer and blender | Blender\n\nThe ice is part of the dose, not an option. The base is balanced for 100 g of melt, so a shake with no ice comes out too sweet and a shake with 200 g comes out thin.\n\nVanilla milk shake card for a 12 oz glass\n\nVanilla Milk Shake, 12 oz\nMilkshake Vanilla base 30 g\nCold milk 200 ml\nIce 100 g\nChocolate swirl finish\nChocolate sauce 15 to 20 g\nFreeze dried garnish 1 to 2 g\n\nSteps from blender to counter in about a minute\n\nSwirl 15 to 20 g of chocolate sauce around the inside of a 12 oz glass.\nPour 200 ml of milk straight from the fridge into the blender jug, then add 30 g of base and 100 g of ice.\nBlend for 30 seconds, until the ice is gone and the surface is glossy.\nPour into the glass and leave 10 to 20 ml of headroom for the lid or the straw.\nSprinkle 1 to 2 g of freeze dried garnish on top and serve at once.\n\nCold milk matters more than blender power: milk left on the counter melts the ice faster and the drink pours like flavoured milk.\n\nFlavours that sit well on the vanilla card\n\nVanilla is the neutral base, so the second flavour names the drink on the menu. The pairing chart for the milkshake line gives chocolate, cookies, strawberry, banana, pistachio and biscuit. Keep to two accents in one drink: a sauce and a garnish, or a fruit and a garnish, not all three.\n\nChocolate: the swirl above, no change to the blend.\nBanana or strawberry: 60 to 70 g of fruit purée into the blender, keep the base at 30 g.\nCookies: see the cookies and cream milkshake recipe, which blends 25 g of cookies with the base.\nPistachio: 15 to 20 g of sauce around the glass instead of chocolate.\n\nWhere the shake fits on a café menu\n\nA milkshake is the drink for the guest who does not order coffee and for the table after 15:00.\n\nOne 500 g pouch makes 16 to 17 shakes at 30 g (500 g divided by 30 g).\nPrep time is about a minute per drink, most of it the 30 second blend, so one barista handles shakes and espresso at the same station.\nThe base keeps 18 months unopened in a dry cupboard; there is no ice cream tub to rotate and no freezer to clean.\nA second flavour is one more pouch at the dose printed on its pack, with no new equipment.\n\nThe Vanilla and the other flavours are on the milk shake base page; a milkshake made this way is thick from dairy solids, not slush, which is what separates it from a frappe.\n\nFAQ\n\nCan you make a milk shake without ice cream?\n\nYes. Blend 30 g of milkshake base with 200 ml of cold milk and 100 g of ice for 30 seconds. The milk solids in the base give the body that ice cream gives at home.\n\nWhy is my milk shake thin?\n\nThree causes in order: the milk was not cold, the ice dose went above 100 g, or the base was scooped instead of weighed. Weigh 30 g, use fridge milk and measure the ice.\n\nDoes the recipe work with plant milk?\n\nYes, at the same 30 g dose with 200 ml of oat, almond or soy milk. Serve straight after blending, while the shake is at its thickest.\n\nOrder free samples and run the card on your own blender before it goes on the menu.",
+      "readingMinutes": 4,
+      "sourceStatus": 200,
+      "sourceRobots": "index, follow",
+      "sourceTextHash": "a8c1f583e5297efbb25f1fb514da3da4ed70957368af0ebdd2e534bbd2ad9438",
+      "seo": {
+        "title": "Milk Shake Recipe for Cafés Without Ice Cream",
+        "description": "Milk shake recipe for cafés: 30 g milkshake base, 200 ml cold milk and 100 g ice, blended 30 seconds in a 12 oz glass. No ice cream, no freezer.",
+        "canonical": "https://thebasebev.com/tpost/tb98e7b56e-milk-shake-recipe-for-cafes",
+        "openGraphTitle": "Milk Shake Recipe for Cafés Without Ice Cream",
+        "openGraphDescription": "Milk shake recipe for cafés: 30 g milkshake base, 200 ml cold milk and 100 g ice, blended 30 seconds in a 12 oz glass. No ice cream, no freezer.",
+        "openGraphImage": "https://thebasebev.com/images/glass-milkshake.webp"
+      }
+    },
+    {
       "uid": "tb47334a83",
       "path": "/tpost/tb47334a83-tea-bags-vs-tea-powder-cafes",
       "sourceUrl": "https://thebasebev.com/tpost/tb47334a83-tea-bags-vs-tea-powder-cafes",
