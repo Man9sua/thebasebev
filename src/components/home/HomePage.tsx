@@ -23,6 +23,7 @@ import { UAE_DELIVERY_FEE_LABEL, UAE_FREE_DELIVERY_FROM_LABEL } from "@/lib/uae-
 import { Money } from "@/components/shop/Money";
 import { SKU_PAGES, type SkuPage } from "@/lib/sku-pages";
 import { Timeline } from "@/components/site/Timeline";
+import { TRADE_SHOW_PHOTOS } from "@/data/trade-shows";
 import styles from "./HomeRelaunch.module.css";
 import { ArrowRight } from "@/components/site/Icons";
 import type { CSSProperties } from "react";
@@ -210,6 +211,25 @@ export function HomePage({ market }: { market?: string | null } = {}) {
             </div>
             <SiteLink href="/showroom" className="ds-btn-secondary">Book a tasting</SiteLink>
           </div>
+        </section>
+
+        {/* Proof from outside our own walls: buyers met us at the region's trade shows. */}
+        <section className={styles.section} aria-labelledby="shows-title" data-reveal>
+          <div className={styles.head}>
+            <h2 id="shows-title" className={styles.title}>At Gulfood and World of Coffee</h2>
+            <SiteLink href="/exhibitions" className={styles.more}>All trade shows</SiteLink>
+          </div>
+          <ul className={styles.shows}>
+            {TRADE_SHOW_PHOTOS.slice(0, 3).map((photo) => (
+              <li key={photo.file}>
+                <SiteLink href="/exhibitions">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized photo */}
+                  <img src={`/images/story/${photo.file}-640.webp`} srcSet={`/images/story/${photo.file}-640.webp 640w, /images/story/${photo.file}-1200.webp 1200w`} sizes="(max-width: 767px) 80vw, 30vw" width={1200} height={900} alt={photo.alt} loading="lazy" decoding="async" />
+                  <span>{photo.caption}</span>
+                </SiteLink>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className={`${styles.section} ${styles.glassBand}`} style={{ "--glass-bg": "url(/images/about/warehouse-1400.webp)" } as CSSProperties} aria-labelledby="why-title" data-reveal>
